@@ -1,15 +1,26 @@
 package defpackage;
 
-import java.lang.ref.WeakReference;
-import java.util.concurrent.Executor;
-public final class uo7 {
-    public final WeakReference a;
-    public final Executor b;
-    public final cx2 c;
+import android.telephony.TelephonyCallback;
+import android.telephony.TelephonyDisplayInfo;
+public final class uo7 extends TelephonyCallback implements TelephonyCallback.DisplayInfoListener {
+    public final cx2 a;
 
-    public uo7(cx2 cx2Var, qb3 qb3Var, Executor executor) {
-        this.c = cx2Var;
-        this.a = new WeakReference(qb3Var);
-        this.b = executor;
+    public uo7(cx2 cx2Var) {
+        this.a = cx2Var;
+    }
+
+    public final void onDisplayInfoChanged(TelephonyDisplayInfo telephonyDisplayInfo) {
+        boolean z;
+        int overrideNetworkType = telephonyDisplayInfo.getOverrideNetworkType();
+        int i = 5;
+        if (overrideNetworkType != 3 && overrideNetworkType != 4 && overrideNetworkType != 5) {
+            z = false;
+        } else {
+            z = true;
+        }
+        if (z) {
+            i = 10;
+        }
+        this.a.i(i);
     }
 }

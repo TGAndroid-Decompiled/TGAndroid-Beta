@@ -3,9 +3,9 @@ public final class le3 implements Comparable {
     public final boolean a;
     public final boolean b;
 
-    public le3(jq4 jq4Var, int i) {
-        this.a = (jq4Var.e & 1) != 0;
-        this.b = rw6.c(i, false);
+    public le3(kq4 kq4Var, int i) {
+        this.a = (kq4Var.e & 1) != 0;
+        this.b = sw6.c(i, false);
     }
 
     @Override

@@ -6,7 +6,7 @@ import android.graphics.ColorFilter;
 import android.graphics.Paint;
 import android.graphics.Rect;
 import android.util.SparseArray;
-public final class ks2 extends uw3 {
+public final class ks2 extends vw3 {
     public static final Paint i = new Paint(2);
     public static final Rect j = new Rect();
     public ls2 c;
@@ -67,7 +67,7 @@ public final class ks2 extends uw3 {
         int i5;
         if (!a()) {
             b();
-            Paint paint = yw3.d;
+            Paint paint = zw3.d;
             paint.setColor(this.b);
             Rect bounds2 = getBounds();
             canvas.drawCircle(bounds2.centerX(), bounds2.centerY(), bounds2.width() * 0.4f, paint);
@@ -79,28 +79,28 @@ public final class ks2 extends uw3 {
             int centerY = bounds3.centerY();
             boolean z = this.a;
             if (z) {
-                i2 = yw3.c;
+                i2 = zw3.c;
             } else {
-                i2 = yw3.b;
+                i2 = zw3.b;
             }
             bounds = j;
             bounds.left = centerX - (i2 / 2);
             if (z) {
-                i3 = yw3.c;
+                i3 = zw3.c;
             } else {
-                i3 = yw3.b;
+                i3 = zw3.b;
             }
             bounds.right = (i3 / 2) + centerX;
             if (z) {
-                i4 = yw3.c;
+                i4 = zw3.c;
             } else {
-                i4 = yw3.b;
+                i4 = zw3.b;
             }
             bounds.top = centerY - (i4 / 2);
             if (z) {
-                i5 = yw3.c;
+                i5 = zw3.c;
             } else {
-                i5 = yw3.b;
+                i5 = zw3.b;
             }
             bounds.bottom = (i5 / 2) + centerY;
         } else {

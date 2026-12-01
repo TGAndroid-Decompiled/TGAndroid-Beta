@@ -17,7 +17,7 @@ public final class wr0 implements Runnable {
                 cs0Var.k0();
                 return;
             default:
-                cs0Var.getSendMessagesHelper().q0(ica.b("/start", cs0Var.a, null, null, null, false, null, null, null, true, 0, 0, null, false));
+                cs0Var.getSendMessagesHelper().q0(lca.b("/start", cs0Var.a, null, null, null, false, null, null, null, true, 0, 0, null, false));
                 return;
         }
     }

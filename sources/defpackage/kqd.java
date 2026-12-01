@@ -1,17 +1,48 @@
 package defpackage;
-public final class kqd implements dv7 {
-    public static final kqd a = new Object();
+public final class kqd implements qsd {
+    public final short a;
 
-    static {
-        ksb.z(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, new jhd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    public kqd(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
+    public final Class annotationType() {
+        return qsd.class;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof qsd) {
+                qsd qsdVar = (qsd) obj;
+                if (this.a == qsdVar.zza() && jsd.a.equals(qsdVar.zzb())) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
-        throw new ClassCastException();
+        return true;
+    }
+
+    @Override
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (jsd.a.hashCode() ^ 2041407134);
+    }
+
+    @Override
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + jsd.a + ')';
+    }
+
+    @Override
+    public final int zza() {
+        return this.a;
+    }
+
+    @Override
+    public final jsd zzb() {
+        return jsd.a;
     }
 }

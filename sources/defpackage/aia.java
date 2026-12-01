@@ -1,35 +1,31 @@
 package defpackage;
-public final class aia implements Runnable {
-    public final byte a;
-    public final fja b;
 
-    public aia(fja fjaVar, byte b) {
+import android.view.View;
+public final class aia implements zt3 {
+    public final byte a;
+    public final int[] b;
+    public final jr7 c;
+    public final View d;
+
+    public aia(jr7 jr7Var, View view, int[] iArr, byte b) {
         this.a = b;
-        this.b = fjaVar;
+        this.c = jr7Var;
+        this.d = view;
+        this.b = iArr;
     }
 
     @Override
-    public final void run() {
+    public final void a(tua tuaVar, float f, float f2) {
         byte b = this.a;
-        fja fjaVar = this.b;
+        int[] iArr = this.b;
+        View view = this.d;
+        jr7 jr7Var = this.c;
         switch (b) {
             case 0:
-                fjaVar.r2 = true;
-                ps4 ps4Var = fjaVar.p2;
-                ps4Var.r.setText("");
-                gl.F3(ps4Var.r);
+                ((ija) jr7Var).F0((lja) view, iArr, f / 1000.0f);
                 return;
             default:
-                wj6 wj6Var = new wj6((byte) 24);
-                if (fjaVar.d) {
-                    ps4 ps4Var2 = fjaVar.p2;
-                    if (ps4Var2 != null) {
-                        gl.u1(ps4Var2.r);
-                    }
-                    gl.e3(wj6Var, 300L);
-                    return;
-                }
-                wj6Var.run();
+                ((qia) jr7Var).d.F0(view, iArr, f / 1000.0f);
                 return;
         }
     }

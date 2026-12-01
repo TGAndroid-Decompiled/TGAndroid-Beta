@@ -1,94 +1,73 @@
 package defpackage;
 
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.IntentFilter;
-import android.os.Build;
 import android.os.Bundle;
-public final class llf extends BroadcastReceiver {
-    public boolean a;
-    public final boolean b;
-    public final qi0 c;
+import android.util.Log;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class llf {
+    public final int a;
+    public final TaskCompletionSource b = new TaskCompletionSource();
+    public final byte c;
+    public final Bundle d;
+    public final byte e;
 
-    public llf(qi0 qi0Var, boolean z) {
-        this.c = qi0Var;
-        this.b = z;
+    public llf(int i, int i2, Bundle bundle, byte b) {
+        this.e = b;
+        this.a = i;
+        this.c = i2;
+        this.d = bundle;
     }
 
-    public final synchronized void a(Context context, IntentFilter intentFilter) {
-        int i;
-        if (!this.a) {
-            if (Build.VERSION.SDK_INT >= 33) {
-                if (true != this.b) {
-                    i = 4;
-                } else {
-                    i = 2;
-                }
-                context.registerReceiver(this, intentFilter, i);
-            } else {
-                context.registerReceiver(this, intentFilter);
-            }
-            this.a = true;
+    public final boolean a() {
+        switch (this.e) {
+            case 0:
+                return true;
+            default:
+                return false;
         }
     }
 
-    public final synchronized void b(Context context, IntentFilter intentFilter) {
-        llf llfVar;
-        int i;
-        try {
-            try {
-                if (this.a) {
-                    return;
-                }
-                if (Build.VERSION.SDK_INT >= 33) {
-                    if (true != this.b) {
-                        i = 4;
-                    } else {
-                        i = 2;
-                    }
-                    llfVar = this;
-                    context.registerReceiver(llfVar, intentFilter, "com.google.android.finsky.permission.PLAY_BILLING_LIBRARY_BROADCAST", null, i);
-                } else {
-                    llfVar = this;
-                    context.registerReceiver(llfVar, intentFilter, "com.google.android.finsky.permission.PLAY_BILLING_LIBRARY_BROADCAST", null);
-                }
-                llfVar.a = true;
-            } catch (Throwable th) {
-                th = th;
-                throw th;
-            }
-        } catch (Throwable th2) {
-            th = th2;
-            throw th;
+    public final void b(Bundle bundle) {
+        if (Log.isLoggable("MessengerIpcClient", 3)) {
+            String llfVar = toString();
+            String valueOf = String.valueOf(bundle);
+            StringBuilder sb = new StringBuilder(llfVar.length() + 16 + valueOf.length());
+            sb.append("Finishing ");
+            sb.append(llfVar);
+            sb.append(" with ");
+            sb.append(valueOf);
+            Log.d("MessengerIpcClient", sb.toString());
         }
+        this.b.setResult(bundle);
     }
 
-    public final void c(Bundle bundle, ri0 ri0Var, int i, jue jueVar, long j, boolean z) {
-        t7e b;
-        try {
-            byte[] byteArray = bundle.getByteArray("FAILURE_LOGGING_PAYLOAD");
-            qi0 qi0Var = this.c;
-            if (byteArray != null) {
-                mob mobVar = (mob) qi0Var.d;
-                byte[] byteArray2 = bundle.getByteArray("FAILURE_LOGGING_PAYLOAD");
-                int i2 = t7e.a;
-                synchronized (t7e.class) {
-                    int i3 = t7e.a;
-                    oke okeVar = oke.c;
-                    b = w9e.b();
-                    int i4 = t7e.a;
-                }
-                mobVar.w(kre.n(byteArray2, b), j, z);
-                return;
-            }
-            ((mob) qi0Var.d).w(ftd.b(23, i, ri0Var, null, jueVar), j, z);
-        } catch (Throwable unused) {
-            drd.h("BillingBroadcastManager", "Failed parsing Api failure.");
+    public final void c(f40 f40Var) {
+        if (Log.isLoggable("MessengerIpcClient", 3)) {
+            String llfVar = toString();
+            String obj = f40Var.toString();
+            StringBuilder sb = new StringBuilder(llfVar.length() + 14 + obj.length());
+            sb.append("Failing ");
+            sb.append(llfVar);
+            sb.append(" with ");
+            sb.append(obj);
+            Log.d("MessengerIpcClient", sb.toString());
         }
+        this.b.setException(f40Var);
     }
 
-    @Override
-    public final void onReceive(android.content.Context r19, android.content.Intent r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.llf.onReceive(android.content.Context, android.content.Intent):void");
+    public final String toString() {
+        byte b = this.c;
+        int length = String.valueOf((int) b).length();
+        int i = this.a;
+        int length2 = String.valueOf(i).length();
+        boolean a = a();
+        StringBuilder sb = new StringBuilder(length + 19 + length2 + 8 + String.valueOf(a).length() + 1);
+        sb.append("Request { what=");
+        sb.append((int) b);
+        sb.append(" id=");
+        sb.append(i);
+        sb.append(" oneWay=");
+        sb.append(a);
+        sb.append("}");
+        return sb.toString();
     }
 }

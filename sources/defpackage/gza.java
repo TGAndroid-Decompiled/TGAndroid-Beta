@@ -1,41 +1,40 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class gza extends Drawable {
-    public final float a;
-    public final Paint b;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.tl.TL_stars;
+public final class gza extends dza {
+    public final boolean c;
+    public final ImageReceiver d;
 
-    public gza(float f, int i) {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.a = f;
-        paint.setColor(i);
+    public gza(View view, TL_stars.starGiftAttributeModel stargiftattributemodel) {
+        this.a = stargiftattributemodel.name;
+        this.b = stargiftattributemodel.getRarityPermille();
+        this.c = true;
+        ImageReceiver imageReceiver = new ImageReceiver(view);
+        this.d = imageReceiver;
+        l4b.d1(imageReceiver, stargiftattributemodel.document, 160);
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        RectF rectF = gl.P;
-        rectF.set(getBounds());
-        Paint paint = this.b;
-        float f = this.a;
-        canvas.drawRoundRect(rectF, f, f, paint);
-        gl.Q(canvas, rectF, f);
+    public final void a() {
+        if (this.c) {
+            this.d.K();
+        }
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
+    public final boolean b() {
+        if (this.d.y() != null) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public gza(ne0 ne0Var, TL_stars.starGiftAttributeModel stargiftattributemodel) {
+        this.a = stargiftattributemodel.name;
+        this.b = stargiftattributemodel.getRarityPermille();
+        this.c = false;
+        this.d = ne0Var.getImageReceiver();
     }
 }

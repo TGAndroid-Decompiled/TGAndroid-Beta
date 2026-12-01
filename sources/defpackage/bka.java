@@ -1,130 +1,103 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.util.SparseArray;
-import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.ProfileActivity;
-public final class bka implements vr4, si7, sk3 {
-    public final coa a;
-
-    public bka(coa coaVar) {
-        this.a = coaVar;
-    }
-
-    @Override
-    public final boolean F() {
-        return false;
-    }
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import java.util.HashSet;
+import java.util.Random;
+public final class bka extends View implements vsb {
+    public Random a;
+    public Paint b;
+    public Paint c;
+    public Paint d;
+    public Paint e;
+    public float f;
+    public float h;
+    public float n;
 
     @Override
-    public final void a(String str) {
-        this.a.w0(str);
-    }
-
-    public final void b(boolean z) {
-        coa coaVar = this.a;
-        if (!z) {
-            coaVar.requestLayout();
-        }
-        coaVar.setVisibleHeight(coaVar.Q1);
-    }
-
-    @Override
-    public final boolean q(yk3 yk3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, t4c t4cVar) {
-        UndoView undoView;
-        coa coaVar = this.a;
-        SparseArray[] sparseArrayArr = coaVar.c1;
-        e eVar = coaVar.y1;
-        ArrayList arrayList2 = new ArrayList();
-        boolean z3 = true;
-        int i3 = 1;
-        while (true) {
-            int i4 = 0;
-            if (i3 < 0) {
-                break;
-            }
-            ArrayList arrayList3 = new ArrayList();
-            for (int i5 = 0; i5 < sparseArrayArr[i3].size(); i5++) {
-                arrayList3.add(Integer.valueOf(sparseArrayArr[i3].keyAt(i5)));
-            }
-            Collections.sort(arrayList3);
-            int size = arrayList3.size();
-            while (i4 < size) {
-                Object obj = arrayList3.get(i4);
-                i4++;
-                Integer num = (Integer) obj;
-                if (num.intValue() > 0) {
-                    arrayList2.add((z77) sparseArrayArr[i3].get(num.intValue()));
-                }
-            }
-            sparseArrayArr[i3].clear();
-            i3--;
-        }
-        coaVar.d1 = 0;
-        coaVar.l1(false);
-        nna nnaVar = coaVar.U;
-        if (nnaVar != null) {
-            nnaVar.x.clear();
-        }
-        UndoView undoView2 = null;
-        if (arrayList.size() <= 1 && ((ti7) arrayList.get(0)).a != eVar.getUserConfig().e() && charSequence == null) {
-            long j = ((ti7) arrayList.get(0)).a;
-            Bundle l = et2.l("scrollToTopOnResume", true);
-            if (bh3.B(j)) {
-                l.putInt("enc_id", (int) (j & 4294967295L));
-            } else {
-                if (bh3.D(j)) {
-                    l.putLong("user_id", j);
-                } else {
-                    l.putLong("chat_id", -j);
-                }
-                if (!eVar.getMessagesController().C(l, yk3Var, null, null)) {
-                    return true;
-                }
-            }
-            eVar.getNotificationCenter().k(kr7.s, new Object[0]);
-            ov1 ov1Var = new ov1(l);
-            qq4.a(ov1Var, (ti7) arrayList.get(0));
-            yk3Var.presentFragment(ov1Var, true);
-            ov1Var.ac(arrayList2);
-            return true;
-        }
-        coaVar.J1(true);
-        int i6 = 0;
-        while (i6 < arrayList.size()) {
-            long j2 = ((ti7) arrayList.get(i6)).a;
-            if (charSequence != null) {
-                eVar.getSendMessagesHelper().q0(ica.b(charSequence.toString(), j2, null, null, null, true, null, null, null, true, 0, 0, null, false));
-            }
-            eVar.getSendMessagesHelper().p0(arrayList2, j2, false, false, true, 0, 0, null, -1, 0L, 0L, null);
-            i6++;
-            z3 = z3;
-            undoView2 = undoView2;
-        }
-        boolean z4 = z3;
-        UndoView undoView3 = undoView2;
-        yk3Var.finishFragment();
-        if (eVar instanceof ProfileActivity) {
-            undoView = ((ProfileActivity) eVar).M;
+    public final void onDraw(Canvas canvas) {
+        float f;
+        float f2;
+        Paint paint = this.c;
+        Paint paint2 = this.b;
+        super.onDraw(canvas);
+        canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), 255, 31);
+        float f3 = 3.0f;
+        int measuredWidth = (getMeasuredWidth() / 2) - gl.M(3.0f);
+        int M = gl.M(1.0f) + ((gl.M(1.0f) + measuredWidth) * 7);
+        q53 q53Var = q53.g;
+        float f4 = this.f;
+        if (f4 > 0.4f) {
+            f = (f4 - 0.4f) / 0.6f;
         } else {
-            undoView = undoView3;
+            f = 0.0f;
         }
-        if (undoView != null) {
-            if (arrayList.size() == z4) {
-                undoView.m(((ti7) arrayList.get(0)).a, Integer.valueOf(arrayList2.size()), 53);
-                return z4;
+        float interpolation = q53Var.getInterpolation(f);
+        float f5 = (this.n * interpolation) + ((1.0f - interpolation) * this.h);
+        canvas.save();
+        canvas.translate(0.0f, (-mm9.f(4.0f, getMeasuredHeight(), M)) * f5);
+        int i = 0;
+        for (int i2 = 7; i < i2; i2 = 7) {
+            int M2 = ((gl.M(1.0f) + measuredWidth) * i) + gl.M(f3);
+            RectF rectF = gl.P;
+            float f6 = M2;
+            float f7 = M2 + measuredWidth;
+            rectF.set(0.0f, f6, measuredWidth, f7);
+            canvas.drawRoundRect(rectF, gl.M(2.0f), gl.M(2.0f), paint2);
+            rectF.set(gl.M(1.0f) + measuredWidth, f6, mm9.v(1.0f, measuredWidth, measuredWidth), f7);
+            canvas.drawRoundRect(rectF, gl.M(2.0f), gl.M(2.0f), paint2);
+            i++;
+            f3 = f3;
+        }
+        float f8 = f3;
+        canvas.restore();
+        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), gl.M(4.0f), this.d);
+        canvas.translate(0.0f, getMeasuredHeight() - gl.M(4.0f));
+        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), gl.M(4.0f), this.e);
+        canvas.restore();
+        float measuredHeight = ((getMeasuredHeight() - gl.M(21.0f)) * f5) + gl.M(f8);
+        RectF rectF2 = gl.P;
+        rectF2.set(getMeasuredWidth() - gl.M(f8), measuredHeight, getMeasuredWidth(), gl.M(15.0f) + measuredHeight);
+        canvas.drawRoundRect(rectF2, gl.M(1.5f), gl.M(1.5f), paint);
+        float centerY = rectF2.centerY();
+        float M3 = gl.M(0.5f) + measuredWidth;
+        rectF2.set(M3 - gl.M(8.0f), centerY - gl.M(f8), M3 + gl.M(8.0f), centerY + gl.M(f8));
+        canvas.drawRoundRect(rectF2, gl.M(f8), gl.M(f8), paint);
+        float f9 = this.f + 0.016f;
+        this.f = f9;
+        if (f9 > 1.0f) {
+            this.h = this.n;
+            float abs = Math.abs(this.a.nextInt() % 1001) / 1000.0f;
+            this.n = abs;
+            if (abs > this.h) {
+                f2 = abs + 0.3f;
+                this.n = f2;
+            } else {
+                f2 = abs - 0.3f;
+                this.n = f2;
             }
-            undoView.k(0L, 53, Integer.valueOf(arrayList2.size()), Integer.valueOf(arrayList.size()), null, null);
-            return z4;
+            this.n = Math.max(0.0f, Math.min(1.0f, f2));
+            this.f = 0.0f;
         }
-        return z4;
+        invalidate();
     }
 
     @Override
-    public final boolean s(yk3 yk3Var) {
-        return false;
+    public final void updateColors() {
+        try {
+            Paint paint = this.b;
+            int i = ctb.gg;
+            paint.setColor(yn2.o(ctb.w0(null, i, false), 76));
+            this.c.setColor(ctb.w0(null, i, false));
+            invalidate();
+        } catch (Exception e) {
+            ae4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

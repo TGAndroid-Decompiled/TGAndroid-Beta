@@ -7,17 +7,17 @@ public abstract class cg0 implements n83 {
     private t83 dataSpec;
     private final boolean isNetwork;
     private int listenerCount;
-    private final ArrayList<v7c> listeners = new ArrayList<>(1);
+    private final ArrayList<y7c> listeners = new ArrayList<>(1);
 
     public cg0(boolean z) {
         this.isNetwork = z;
     }
 
     @Override
-    public final void addTransferListener(v7c v7cVar) {
-        v7cVar.getClass();
-        if (!this.listeners.contains(v7cVar)) {
-            this.listeners.add(v7cVar);
+    public final void addTransferListener(y7c y7cVar) {
+        y7cVar.getClass();
+        if (!this.listeners.contains(y7cVar)) {
+            this.listeners.add(y7cVar);
             this.listenerCount++;
         }
     }
@@ -33,7 +33,7 @@ public abstract class cg0 implements n83 {
 
     public final void transferEnded() {
         t83 t83Var = this.dataSpec;
-        String str = ghc.a;
+        String str = jhc.a;
         for (int i = 0; i < this.listenerCount; i++) {
             ((rb3) this.listeners.get(i)).g(t83Var, this.isNetwork);
         }

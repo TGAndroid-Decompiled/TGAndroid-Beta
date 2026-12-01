@@ -1,116 +1,157 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import java.util.HashMap;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.content.ActivityNotFoundException;
+import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
+import android.webkit.RenderProcessGoneDetail;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.p;
-public final class v68 implements TextWatcher {
+public final class v68 extends WebViewClient {
     public final byte a;
-    public final p b;
+    public final Context b;
+    public final p c;
 
-    public v68(p pVar, byte b) {
+    public v68(p pVar, Context context, byte b) {
         this.a = b;
-        this.b = pVar;
+        this.c = pVar;
+        this.b = context;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        boolean z;
-        String str;
-        String str2;
+    public final void onPageFinished(WebView webView, String str) {
         byte b = this.a;
-        p pVar = this.b;
+        p pVar = this.c;
         switch (b) {
             case 0:
-                if (pVar.d0 != 0 && editable.length() == pVar.d0) {
-                    pVar.F0(false);
-                    return;
-                }
+                super.onPageFinished(webView, str);
+                pVar.A0 = false;
+                pVar.M0(true, false);
+                pVar.P0();
                 return;
             default:
-                HashMap hashMap = pVar.c;
-                if (!pVar.n0) {
-                    pVar.n0 = true;
-                    String h = lb8.h(pVar.f[8].getText().toString(), false);
-                    pVar.f[8].setText(h);
-                    fj5 fj5Var = (fj5) pVar.f[9];
-                    if (h.length() == 0) {
-                        fj5Var.setHintText((String) null);
-                        fj5Var.setHint(ue6.M0(2131747091, null));
-                    } else {
-                        int i = 4;
-                        if (h.length() > 4) {
-                            while (true) {
-                                if (i >= 1) {
-                                    String substring = h.substring(0, i);
-                                    if (((String) hashMap.get(substring)) != null) {
-                                        pVar.f[8].setText(substring);
-                                        str = h.substring(i) + pVar.f[9].getText().toString();
-                                        h = substring;
-                                        z = true;
-                                    } else {
-                                        i--;
-                                    }
-                                } else {
-                                    z = false;
-                                    str = null;
-                                }
-                            }
-                            if (!z) {
-                                str = h.substring(1) + pVar.f[9].getText().toString();
-                                EditTextBoldCursor editTextBoldCursor = pVar.f[8];
-                                h = h.substring(0, 1);
-                                editTextBoldCursor.setText(h);
-                            }
-                        } else {
-                            z = false;
-                            str = null;
-                        }
-                        String str3 = (String) hashMap.get(h);
-                        if (str3 != null && pVar.a.indexOf(str3) != -1 && (str2 = (String) pVar.d.get(h)) != null) {
-                            fj5Var.setHintText(str2.replace('X', (char) 8211));
-                            fj5Var.setHint((CharSequence) null);
-                        } else {
-                            fj5Var.setHintText((String) null);
-                            fj5Var.setHint(ue6.M0(2131747091, null));
-                        }
-                        if (!z) {
-                            EditTextBoldCursor editTextBoldCursor2 = pVar.f[8];
-                            editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
-                        }
-                        if (str != null) {
-                            fj5Var.requestFocus();
-                            fj5Var.setText(str);
-                            fj5Var.setSelection(fj5Var.length());
-                        }
-                    }
-                    pVar.n0 = false;
-                    return;
-                }
+                super.onPageFinished(webView, str);
+                pVar.A0 = false;
+                pVar.M0(true, false);
+                pVar.P0();
                 return;
         }
     }
 
     @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final boolean onRenderProcessGone(WebView webView, RenderProcessGoneDetail renderProcessGoneDetail) {
         byte b = this.a;
+        p pVar = this.c;
+        switch (b) {
+            case 0:
+                try {
+                    if (gl.L1(pVar.getParentActivity())) {
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, pVar.Z0, pVar.getParentActivity());
+                        hd hdVar = alertDialog$Builder.a;
+                        hdVar.S = ve6.M0(2131752061, null);
+                        hdVar.U = gl.O2(ve6.M0(2131752062, null), -1, 0, new gg7(this, (byte) 29), null);
+                        alertDialog$Builder.j(ve6.M0(2131747550, null), null);
+                        alertDialog$Builder.o();
+                    }
+                    return true;
+                } catch (Exception e) {
+                    ae4.g(e, true);
+                    return false;
+                }
+            default:
+                try {
+                    if (gl.L1(pVar.getParentActivity())) {
+                        AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(0, pVar.Z0, pVar.getParentActivity());
+                        hd hdVar2 = alertDialog$Builder2.a;
+                        hdVar2.S = ve6.M0(2131752061, null);
+                        hdVar2.U = gl.O2(ve6.M0(2131752062, null), -1, 0, new a78(this, (byte) 1), null);
+                        alertDialog$Builder2.j(ve6.M0(2131747550, null), null);
+                        alertDialog$Builder2.o();
+                    }
+                    return true;
+                } catch (Exception e2) {
+                    ae4.g(e2, true);
+                    return false;
+                }
+        }
     }
 
     @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final boolean shouldOverrideUrlLoading(WebView webView, String str) {
+        boolean z;
+        Uri parse;
         byte b = this.a;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+        Context context = this.b;
+        boolean z2 = false;
+        p pVar = this.c;
+        switch (b) {
+            case 0:
+                try {
+                    Uri parse2 = Uri.parse(str);
+                    if ("t.me".equals(parse2.getHost())) {
+                        pVar.h0();
+                    } else if (!p.i1.contains(parse2.getScheme())) {
+                        if (p.h1.contains(parse2.getScheme())) {
+                            return false;
+                        }
+                        try {
+                            if (pVar.getParentActivity() != null) {
+                                z = true;
+                            } else {
+                                z = false;
+                            }
+                            if (z) {
+                                pVar.getParentActivity().startActivityForResult(new Intent("android.intent.action.VIEW", parse2), 210);
+                            }
+                        } catch (ActivityNotFoundException unused) {
+                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(context);
+                            hd hdVar = alertDialog$Builder.a;
+                            hdVar.S = pVar.q0;
+                            hdVar.U = ve6.M0(2131747148, null);
+                            alertDialog$Builder.j(ve6.M0(2131747550, null), null);
+                            alertDialog$Builder.o();
+                        }
+                    }
+                    return true;
+                } catch (Exception unused2) {
+                    return false;
+                }
+            default:
+                pVar.E = !str.equals(pVar.y);
+                try {
+                    parse = Uri.parse(str);
+                } catch (Exception unused3) {
+                }
+                if ("t.me".equals(parse.getHost())) {
+                    pVar.h0();
+                    return true;
+                } else if (p.i1.contains(parse.getScheme())) {
+                    return true;
+                } else {
+                    if (!p.h1.contains(parse.getScheme())) {
+                        try {
+                            if (pVar.getParentActivity() != null) {
+                                z2 = true;
+                            }
+                            if (!z2) {
+                                return true;
+                            }
+                            pVar.getParentActivity().startActivityForResult(new Intent("android.intent.action.VIEW", parse), 210);
+                            return true;
+                        } catch (ActivityNotFoundException unused4) {
+                            AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(context);
+                            hd hdVar2 = alertDialog$Builder2.a;
+                            hdVar2.S = pVar.q0;
+                            hdVar2.U = ve6.M0(2131747148, null);
+                            alertDialog$Builder2.j(ve6.M0(2131747550, null), null);
+                            alertDialog$Builder2.o();
+                            return true;
+                        }
+                    }
+                    return super.shouldOverrideUrlLoading(webView, str);
+                }
+        }
     }
 }

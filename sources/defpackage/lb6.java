@@ -6,12 +6,12 @@ import java.util.List;
 import java.util.ListIterator;
 public final class lb6 extends AbstractSequentialList implements Serializable {
     public final List a;
-    public final cu4 b;
+    public final du4 b;
 
-    public lb6(List list, cu4 cu4Var) {
+    public lb6(List list, du4 du4Var) {
         list.getClass();
         this.a = list;
-        this.b = cu4Var;
+        this.b = du4Var;
     }
 
     @Override

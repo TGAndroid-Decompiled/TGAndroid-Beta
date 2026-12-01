@@ -2,193 +2,157 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.PorterDuff;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.TextUtils;
 import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.ScrollView;
 import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class vyc extends e {
-    public final ArrayList a;
-    public ScrollView b;
-    public ImageView c;
-    public LinearLayout d;
-    public o51 e;
-    public Runnable f;
-    public boolean h;
+import org.telegram.tgnet.TLRPC;
+public final class vyc extends FrameLayout {
+    public final ysb a;
+    public final FrameLayout b;
+    public final bc0 c;
+    public final ne0 d;
+    public ShapeDrawable e;
+    public final TextView f;
+    public final uyc h;
+    public final ImageView n;
+    public TLRPC.User r;
+    public String s;
 
-    public vyc() {
-        super(null);
-        this.a = new ArrayList();
-    }
-
-    public final void Y() {
-        ArrayList arrayList = this.a;
-        if (arrayList.size() != 12 && arrayList.size() != 24) {
-            return;
-        }
-        g0d g0dVar = new g0d(arrayList, new gpc(this, (byte) 20));
-        g0dVar.setCurrentAccount(this.currentAccount);
-        presentFragment(g0dVar);
-    }
-
-    public final void Z() {
-        LinearLayout linearLayout = this.d;
-        if (linearLayout != null) {
-            linearLayout.removeAllViews();
-            Context context = this.d.getContext();
-            ArrayList arrayList = this.a;
-            boolean z = true;
-            int size = (arrayList.size() + 1) / 2;
-            this.d.addView(oyc.i0(0, size, this.resourceProvider, context, arrayList), rxe.p(0, -2, 1.0f, 48));
-            this.d.addView(new View(context), rxe.o(10, 0));
-            this.d.addView(oyc.i0(size, arrayList.size(), this.resourceProvider, context, arrayList), rxe.p(0, -2, 1.0f, 48));
-            o51 o51Var = this.e;
-            if (o51Var != null) {
-                if (arrayList.size() != 12 && arrayList.size() != 24) {
-                    z = false;
-                }
-                o51Var.setEnabled(z);
-            }
-        }
-    }
-
-    @Override
-    public final View createView(Context context) {
-        int i;
-        int i2;
-        this.actionBar.setAddToContainer(false);
-        this.actionBar.setOccupyStatusBar(false);
+    public vyc(ysb ysbVar, Context context, Runnable runnable, Runnable runnable2) {
+        super(context);
+        this.c = new bc0((ysb) null);
+        this.a = ysbVar;
         FrameLayout frameLayout = new FrameLayout(context);
-        xtb.h(zsb.d6, this.resourceProvider, frameLayout);
-        this.fragmentView = frameLayout;
-        ScrollView scrollView = new ScrollView(context);
-        this.b = scrollView;
-        scrollView.setFillViewport(true);
-        this.b.setVerticalScrollBarEnabled(false);
-        this.b.setClipToPadding(false);
-        this.b.setPadding(0, gl.M(96.0f), 0, 0);
-        frameLayout.addView(this.b, rxe.c(-1.0f, -1));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        linearLayout.setPadding(gl.M(36.0f), 0, gl.M(36.0f), gl.M(24.0f));
-        linearLayout.setClipToPadding(false);
-        this.b.addView(linearLayout, new FrameLayout.LayoutParams(-1, -2));
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        ImageView imageView2 = this.c;
-        int i3 = zsb.G6;
-        xtb.s(imageView2, i3, this.resourceProvider, PorterDuff.Mode.SRC_IN);
-        this.c.setImageResource(2131231247);
-        ImageView imageView3 = this.c;
-        int i4 = zsb.i6;
-        xtb.R(imageView3, zsb.f0(zsb.v0(i4, this.resourceProvider), 3, -1), null, xtb.M(i4), this.resourceProvider);
-        this.c.setOnClickListener(new View.OnClickListener(this) {
-            public final vyc b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                vyc vycVar = this.b;
-                switch (b) {
-                    case 0:
-                        vycVar.finishFragment();
-                        return;
-                    default:
-                        vycVar.Y();
-                        return;
-                }
-            }
-        });
-        frameLayout.addView(this.c, rxe.d(48, 48.0f, 51, 4.0f, 12.0f, 0.0f, 0.0f));
+        this.b = frameLayout;
+        frameLayout.setDuplicateParentStateEnabled(true);
+        frameLayout.setPivotX(0.0f);
+        frameLayout.setPivotY(0.0f);
+        addView(frameLayout, uxe.c(-1.0f, -1));
+        int i = ctb.a7;
+        int v0 = ctb.v0(i, ysbVar);
+        int v02 = ctb.v0(i, ysbVar);
+        int i2 = ctb.i6;
+        rf0 Z = ctb.Z(v0, ctb.v(v02, ctb.v0(i2, ysbVar)), gl.M(32.0f), gl.M(32.0f));
+        wtb M = aub.M(i);
+        wtb p = aub.p(i, i2);
+        frameLayout.setBackground(Z);
+        aub.j(frameLayout, Z, M, p, ysbVar);
+        f4f.b(this, 0.02f, 1.2f);
         ne0 ne0Var = new ne0(context);
-        ne0Var.setAspectFit(true);
-        ne0Var.getImageReceiver().d = gl.u0();
-        nv6.d0(gl.u0()).f2(ne0Var, "RestrictedEmoji", "📝", "100_100");
-        ne0Var.getImageReceiver().N(1);
-        linearLayout.addView(ne0Var, rxe.t(100, 100, 1, 0, 0, 0, 12));
+        this.d = ne0Var;
+        ne0Var.setRoundRadius(gl.M(18.0f));
+        frameLayout.addView(ne0Var, uxe.d(34, 34.0f, 19, 15.0f, 0.0f, 0.0f, 0.0f));
         TextView textView = new TextView(context);
-        textView.setTextSize(1, 20.0f);
+        this.f = textView;
+        textView.setTextSize(1, 14.0f);
+        aub.X(textView, ctb.G6, ysbVar);
+        textView.setSingleLine();
+        textView.setEllipsize(TextUtils.TruncateAt.END);
         textView.setTypeface(gl.o());
-        textView.setGravity(1);
-        xtb.X(textView, i3, this.resourceProvider);
-        if (this.h) {
-            i = 2131742789;
-        } else {
-            i = 2131742712;
-        }
-        textView.setText(ue6.M0(i, null));
-        TextView m = vo8.m(linearLayout, textView, rxe.t(-1, -2, 1, 32, 0, 32, 10), context);
-        m.setTextSize(1, 14.0f);
-        m.setGravity(1);
-        xtb.X(m, zsb.z6, this.resourceProvider);
-        if (this.h) {
-            i2 = 2131742788;
-        } else {
-            i2 = 2131742711;
-        }
-        m.setText(ue6.M0(i2, null));
-        linearLayout.addView(m, rxe.t(-1, -2, 1, 32, 0, 32, 8));
-        LinearLayout linearLayout2 = new LinearLayout(context);
-        this.d = linearLayout2;
-        linearLayout2.setOrientation(0);
-        this.d.setGravity(1);
-        linearLayout.addView(this.d, rxe.t(-1, -2, 1, 4, 24, 4, 0));
-        linearLayout.addView(new View(context), rxe.l(1.0f, -1, 0));
-        o51 o51Var = new o51(this.resourceProvider, context, true);
-        this.e = o51Var;
-        o51Var.f();
-        this.e.setText(ue6.M0(2131742797, null));
-        this.e.setOnClickListener(new View.OnClickListener(this) {
-            public final vyc b;
+        frameLayout.addView(textView, uxe.d(-1, -2.0f, 51, 60.0f, 7.0f, 52.0f, 0.0f));
+        uyc uycVar = new uyc(this, context);
+        this.h = uycVar;
+        frameLayout.addView(uycVar, uxe.d(-1, -2.0f, 51, 60.0f, 26.0f, 52.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.n = imageView;
+        imageView.setImageResource(2131232036);
+        aub.s(imageView, ctb.D6, ysbVar, PorterDuff.Mode.SRC_IN);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setScaleX(0.9f);
+        imageView.setScaleY(0.9f);
+        frameLayout.addView(imageView, uxe.d(24, 24.0f, 21, 0.0f, 0.0f, 14.0f, 0.0f));
+        setOnClickListener(new bg(this, ysbVar, runnable, runnable2, (byte) 20));
+    }
 
-            {
-                this.b = this;
+    public final void a(String str, TLRPC.User user) {
+        long j;
+        boolean z;
+        TLRPC.User user2 = this.r;
+        long j2 = 0;
+        if (user2 == null) {
+            j = 0;
+        } else {
+            j = user2.id;
+        }
+        if (user != null) {
+            j2 = user.id;
+        }
+        if (j != j2) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.r = user;
+        this.s = str;
+        setClickable(!TextUtils.isEmpty(str));
+        TLRPC.User user3 = this.r;
+        TextView textView = this.f;
+        ImageView imageView = this.n;
+        uyc uycVar = this.h;
+        ne0 ne0Var = this.d;
+        if (user3 != null) {
+            setClickable(true);
+            setVisibility(0);
+            TLRPC.User user4 = this.r;
+            bc0 bc0Var = this.c;
+            bc0Var.q(user4);
+            ne0Var.g(this.r, bc0Var);
+            textView.setText(ogc.r(this.r));
+            if (!TextUtils.isEmpty(str)) {
+                uycVar.c(str, z);
+                imageView.setVisibility(0);
+                return;
             }
+            uycVar.c(null, z);
+            imageView.setVisibility(8);
+        } else if (!TextUtils.isEmpty(str)) {
+            setClickable(false);
+            setVisibility(0);
+            if (this.e == null) {
+                ShapeDrawable K = ctb.K(gl.M(34.0f), -1);
+                this.e = K;
+                aub.x(ne0Var, K, ctb.Fi, this.a, PorterDuff.Mode.SRC_IN);
+            }
+            ne0Var.setImageDrawable(new co2(this.e, getContext().getResources().getDrawable(2131231836).mutate()));
+            textView.setText(ve6.M0(2131742741, null));
+            uycVar.c(str, z);
+            imageView.setVisibility(8);
+        } else {
+            setClickable(false);
+            setVisibility(8);
+            uycVar.c(null, true);
+        }
+    }
 
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                vyc vycVar = this.b;
-                switch (b) {
-                    case 0:
-                        vycVar.finishFragment();
-                        return;
-                    default:
-                        vycVar.Y();
-                        return;
-                }
-            }
-        });
-        linearLayout.addView(this.e, rxe.t(-1, 48, 1, 0, 24, 0, 0));
-        Z();
-        return this.fragmentView;
+    public float getContentBottom() {
+        FrameLayout frameLayout = this.b;
+        return (frameLayout.getScaleY() * (frameLayout.getHeight() - frameLayout.getPivotY())) + frameLayout.getPivotY() + frameLayout.getY();
     }
 
     @Override
-    public final boolean isSupportEdgeToEdge() {
-        return true;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        FrameLayout frameLayout = this.b;
+        int round = Math.round((getMeasuredHeight() - (frameLayout.getScaleY() * frameLayout.getMeasuredHeight())) / 2.0f);
+        frameLayout.layout(0, round, frameLayout.getMeasuredWidth(), frameLayout.getMeasuredHeight() + round);
     }
 
     @Override
-    public final void onInsets(int i, int i2, int i3, int i4) {
-        ScrollView scrollView = this.b;
-        if (scrollView != null) {
-            scrollView.setPadding(i, gl.M(96.0f) + i2, i3, i4);
-        }
-        ImageView imageView = this.c;
-        if (imageView != null) {
-            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) imageView.getLayoutParams();
-            layoutParams.leftMargin = gl.M(4.0f) + i;
-            layoutParams.topMargin = gl.M(12.0f) + i2;
-            this.c.setLayoutParams(layoutParams);
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        uyc uycVar = this.h;
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) uycVar.getLayoutParams();
+        int ceil = ((int) Math.ceil(uycVar.a())) + 1 + layoutParams.leftMargin + layoutParams.rightMargin;
+        setMeasuredDimension(View.resolveSize(Math.max(getMeasuredWidth(), ceil), i), getMeasuredHeight());
+        int max = Math.max(getMeasuredWidth(), ceil);
+        float measuredWidth = getMeasuredWidth() / max;
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(max, 1073741824);
+        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824);
+        FrameLayout frameLayout = this.b;
+        frameLayout.measure(makeMeasureSpec, makeMeasureSpec2);
+        frameLayout.setScaleX(measuredWidth);
+        frameLayout.setScaleY(measuredWidth);
     }
 }

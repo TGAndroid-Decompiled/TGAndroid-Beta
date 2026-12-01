@@ -1,94 +1,121 @@
 package defpackage;
-public abstract class mrf {
-    public static final tld a;
 
-    static {
-        if (krf.e && krf.d) {
-            int i = rnf.a;
-        }
-        a = new tld((byte) 4);
+import sun.misc.Unsafe;
+public final class mrf extends ffc {
+    public final byte b;
+
+    public mrf(Unsafe unsafe, byte b) {
+        super(unsafe);
+        this.b = b;
     }
 
-    public static int a(byte[] bArr, int i, int i2) {
-        int i3;
-        int i4 = i2 - i;
-        int i5 = bArr[i - 1];
-        if (i4 != 0) {
-            if (i4 != 1) {
-                if (i4 == 2) {
-                    int i6 = bArr[i];
-                    int i7 = bArr[i + 1];
-                    if (i5 <= -12 && i6 <= -65 && i7 <= -65) {
-                        i3 = i7 << 16;
-                        i5 ^= i6 << 8;
-                    } else {
-                        return -1;
-                    }
+    @Override
+    public final double k(Object obj, long j) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+            case 0:
+                return Double.longBitsToDouble(unsafe.getLong(obj, j));
+            default:
+                return Double.longBitsToDouble(unsafe.getLong(obj, j));
+        }
+    }
+
+    @Override
+    public final float p(Object obj, long j) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+            case 0:
+                return Float.intBitsToFloat(unsafe.getInt(obj, j));
+            default:
+                return Float.intBitsToFloat(unsafe.getInt(obj, j));
+        }
+    }
+
+    @Override
+    public final void s(Object obj, long j, boolean z) {
+        switch (this.b) {
+            case 0:
+                if (nrf.g) {
+                    nrf.c(obj, j, z ? (byte) 1 : (byte) 0);
+                    return;
                 } else {
-                    a95.g();
-                    return 0;
+                    nrf.d(obj, j, z ? (byte) 1 : (byte) 0);
+                    return;
                 }
-            } else {
-                int i8 = bArr[i];
-                if (i5 <= -12 && i8 <= -65) {
-                    i3 = i8 << 8;
+            default:
+                if (nrf.g) {
+                    nrf.c(obj, j, z ? (byte) 1 : (byte) 0);
+                    return;
                 } else {
-                    return -1;
+                    nrf.d(obj, j, z ? (byte) 1 : (byte) 0);
+                    return;
                 }
-            }
-            return i5 ^ i3;
-        } else if (i5 <= -12) {
-            return i5;
-        } else {
-            return -1;
         }
     }
 
-    public static int b(java.lang.String r9, byte[] r10, int r11, int r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mrf.b(java.lang.String, byte[], int, int):int");
+    @Override
+    public final void u(Object obj, long j, byte b) {
+        switch (this.b) {
+            case 0:
+                if (nrf.g) {
+                    nrf.c(obj, j, b);
+                    return;
+                } else {
+                    nrf.d(obj, j, b);
+                    return;
+                }
+            default:
+                if (nrf.g) {
+                    nrf.c(obj, j, b);
+                    return;
+                } else {
+                    nrf.d(obj, j, b);
+                    return;
+                }
+        }
     }
 
-    public static int c(String str) {
-        int length = str.length();
-        int i = 0;
-        while (i < length && str.charAt(i) < 128) {
-            i++;
+    @Override
+    public final void v(Object obj, long j, double d) {
+        switch (this.b) {
+            case 0:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                return;
+            default:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                return;
         }
-        int i2 = length;
-        while (true) {
-            if (i >= length) {
-                break;
-            }
-            char charAt = str.charAt(i);
-            if (charAt < 2048) {
-                i2 += (127 - charAt) >>> 31;
-                i++;
-            } else {
-                int length2 = str.length();
-                int i3 = 0;
-                while (i < length2) {
-                    char charAt2 = str.charAt(i);
-                    if (charAt2 < 2048) {
-                        i3 += (127 - charAt2) >>> 31;
-                    } else {
-                        i3 += 2;
-                        if (charAt2 >= 55296 && charAt2 <= 57343) {
-                            if (Character.codePointAt(str, i) >= 65536) {
-                                i++;
-                            } else {
-                                throw new lrf(i, length2);
-                            }
-                        }
-                    }
-                    i++;
+    }
+
+    @Override
+    public final void w(Object obj, long j, float f) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+            case 0:
+                unsafe.putInt(obj, j, Float.floatToIntBits(f));
+                return;
+            default:
+                unsafe.putInt(obj, j, Float.floatToIntBits(f));
+                return;
+        }
+    }
+
+    @Override
+    public final boolean x(Object obj, long j) {
+        switch (this.b) {
+            case 0:
+                if (nrf.g) {
+                    return nrf.j(obj, j);
                 }
-                i2 += i3;
-            }
+                return nrf.k(obj, j);
+            default:
+                if (nrf.g) {
+                    return nrf.j(obj, j);
+                }
+                return nrf.k(obj, j);
         }
-        if (i2 >= length) {
-            return i2;
-        }
-        p5d.i(i2 + 4294967296L);
-        return 0;
     }
 }

@@ -1,27 +1,24 @@
 package defpackage;
 
 import android.content.Context;
-import java.util.ArrayList;
-public final class f4c extends r4c {
-    public final t4c p3;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class f4c extends nw5 {
+    public final long q2;
+    public final h4c r2;
 
-    public f4c(t4c t4cVar, Context context) {
-        super(t4cVar, context);
-        this.p3 = t4cVar;
+    public f4c(h4c h4cVar, Context context, int i, gl6 gl6Var, long j, e eVar, long j2) {
+        super(context, i, gl6Var, j, eVar, null);
+        this.r2 = h4cVar;
+        this.q2 = j2;
     }
 
     @Override
-    public final boolean W0() {
-        ArrayList arrayList = this.p3.b;
-        if (getAdapter() == null || this.W1 || (arrayList == null || arrayList.size() != 1 || arrayList.get(0) == null || ((l4c) arrayList.get(0)).c == null || ((l4c) arrayList.get(0)).c.id != 1 ? getAdapter().b() > 1 : getAdapter().b() > 2)) {
-            return false;
+    public final boolean H0() {
+        TLRPC.Chat M0 = this.r2.b.getMessagesController().M0(Long.valueOf(this.q2));
+        if (M0 != null && ae2.y(3, M0)) {
+            return true;
         }
-        return true;
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.p3.y0();
+        return false;
     }
 }

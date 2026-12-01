@@ -1,51 +1,36 @@
 package defpackage;
-public final class mea {
-    public static final lea Companion = new Object();
-    public final String a;
-    public final String b;
-    public final int c;
-    public final long d;
 
-    public mea(int i, String str, String str2, int i2, long j) {
-        if (15 == (i & 15)) {
-            this.a = str;
-            this.b = str2;
-            this.c = i2;
-            this.d = j;
-            return;
-        }
-        n1f.a(i, 15, kea.a.d());
-        throw null;
+import java.io.FileInputStream;
+import java.io.IOException;
+public final class mea implements pda {
+    public final wea a;
+
+    public mea(wea weaVar) {
+        weaVar.getClass();
+        this.a = weaVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof mea)) {
-            return false;
-        }
-        mea meaVar = (mea) obj;
-        if (uu5.a(this.a, meaVar.a) && uu5.a(this.b, meaVar.b) && this.c == meaVar.c && this.d == meaVar.d) {
-            return true;
-        }
-        return false;
+    @Override
+    public final Object e() {
+        return new lea(this.a.a(null), null, null);
     }
 
-    public final int hashCode() {
-        long j = this.d;
-        return ((et2.j(this.a.hashCode() * 31, 31, this.b) + this.c) * 31) + ((int) (j ^ (j >>> 32)));
+    @Override
+    public final void k(Object obj, sdc sdcVar) {
+        byte[] bytes = sz5.d.b(lea.Companion.serializer(), (lea) obj).getBytes(yk1.a);
+        bytes.getClass();
+        sdcVar.a.write(bytes);
     }
 
-    public final String toString() {
-        return "SessionDetails(sessionId=" + this.a + ", firstSessionId=" + this.b + ", sessionIndex=" + this.c + ", sessionStartTimestampUs=" + this.d + ')';
-    }
-
-    public mea(long j, String str, String str2, int i) {
-        str2.getClass();
-        this.a = str;
-        this.b = str2;
-        this.c = i;
-        this.d = j;
+    @Override
+    public final Object o(FileInputStream fileInputStream) {
+        try {
+            sz5 sz5Var = sz5.d;
+            String str = new String(t0e.b(fileInputStream), yk1.a);
+            jpf jpfVar = sz5Var.b;
+            return (lea) sz5Var.a(lea.Companion.serializer(), str);
+        } catch (Exception e) {
+            throw new IOException("Cannot parse session data", e);
+        }
     }
 }

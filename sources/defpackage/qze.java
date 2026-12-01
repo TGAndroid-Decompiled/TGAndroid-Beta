@@ -1,11 +1,9 @@
 package defpackage;
-
-import java.util.List;
-import java.util.RandomAccess;
-public interface qze extends List, RandomAccess {
-    qze zza(int i);
-
-    boolean zza();
-
-    void zzb();
+public final class qze {
+    public Long a;
+    public Long b;
+    public Long c;
+    public Long d;
+    public Long e;
+    public Long f;
 }

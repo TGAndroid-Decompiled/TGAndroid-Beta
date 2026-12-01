@@ -4,8 +4,8 @@ import android.content.Context;
 public final class ut1 extends zo0 {
     public final xt1 f;
 
-    public ut1(xt1 xt1Var, Context context, int i, vsb vsbVar) {
-        super(i, vsbVar, context);
+    public ut1(xt1 xt1Var, Context context, int i, ysb ysbVar) {
+        super(i, ysbVar, context);
         this.f = xt1Var;
     }
 

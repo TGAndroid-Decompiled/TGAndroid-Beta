@@ -1,26 +1,29 @@
 package defpackage;
 
-import android.content.Context;
+import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLRPC;
-public final class jb5 extends fja {
-    public final jc5 Q2;
+import org.telegram.ui.LaunchActivity;
+public final class jb5 implements jr7 {
+    public final long a;
+    public final LaunchActivity b;
+    public final k5 c;
 
-    public jb5(jc5 jc5Var, Context context, String str, String str2, String str3, String str4) {
-        super(context, null, str, str2, false, str3, str4, true);
-        this.Q2 = jc5Var;
+    public jb5(long j, LaunchActivity launchActivity, k5 k5Var) {
+        this.a = j;
+        this.b = launchActivity;
+        this.c = k5Var;
     }
 
     @Override
-    public final void G0(fl6 fl6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (!z) {
-            return;
-        }
-        int m = fl6Var.m();
-        jc5 jc5Var = this.Q2;
-        if (m == 1) {
-            jc5Var.X0().m(((TLRPC.Dialog) fl6Var.n(0)).id, Integer.valueOf(i), 41);
-        } else {
-            jc5Var.X0().k(0L, 41, Integer.valueOf(i), Integer.valueOf(fl6Var.m()), null, null);
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        yd2 yd2Var;
+        TLRPC.GroupCall groupCall;
+        if (VoIPService.getSharedInstance() != null) {
+            nr7.e().n(this, nr7.u2);
+            VoIPService sharedInstance = VoIPService.getSharedInstance();
+            if (sharedInstance != null && (yd2Var = sharedInstance.groupCall) != null && (groupCall = yd2Var.b) != null && groupCall.id == this.a && !this.b.isFinishing()) {
+                jc5.N0(this.b, this.c, null, null, false, null);
+            }
         }
     }
 }

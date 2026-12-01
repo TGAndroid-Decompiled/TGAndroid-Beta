@@ -1,7 +1,39 @@
 package defpackage;
-public final class rxd extends zj7 implements cjb {
+
+import android.os.IBinder;
+import android.os.Messenger;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class rxd implements Parcelable {
+    public static final Parcelable.Creator<rxd> CREATOR = new ujd((byte) 17);
+    public final Messenger a;
+
+    public rxd(IBinder iBinder) {
+        this.a = new Messenger(iBinder);
+    }
+
     @Override
-    public final ga4[] a() {
-        return new ga4[]{dy7.c};
+    public final int describeContents() {
+        return 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj != null) {
+            try {
+                return this.a.getBinder().equals(((rxd) obj).a.getBinder());
+            } catch (ClassCastException unused) {
+                return false;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.getBinder().hashCode();
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeStrongBinder(this.a.getBinder());
     }
 }

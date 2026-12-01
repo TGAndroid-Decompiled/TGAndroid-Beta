@@ -1,19 +1,22 @@
 package defpackage;
-public final class aif extends zof {
+public final class aif extends cpf {
     private static final aif zzb;
     private int zzd;
-    private int zze;
-    private int zzf;
-    private jhf zzg;
+    private kpf zze = yqf.d;
+    private boolean zzf;
+    private boolean zzg;
+    private long zzh;
+    private long zzi;
+    private long zzj;
 
     static {
-        ?? zofVar = new zof();
-        zzb = zofVar;
-        zof.e(aif.class, zofVar);
+        aif aifVar = new aif();
+        zzb = aifVar;
+        cpf.e(aif.class, aifVar);
     }
 
     @Override
-    public final Object h(int i, zof zofVar) {
+    public final Object h(int i, cpf cpfVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -24,11 +27,11 @@ public final class aif extends zof {
                         }
                         return zzb;
                     }
-                    return new yof(zzb);
+                    return new bpf(zzb);
                 }
-                return new zof();
+                return new aif();
             }
-            return new wqf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001\u0003ဉ\u0002", new Object[]{"zzd", "zze", "zzf", "zzg"});
+            return new zqf(zzb, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0001\u0000\u0001\u001b\u0002ဇ\u0000\u0003ဇ\u0001\u0004ဂ\u0002\u0005ဂ\u0003\u0006ဂ\u0004", new Object[]{"zzd", "zze", dhf.class, "zzf", "zzg", "zzh", "zzi", "zzj"});
         }
         return (byte) 1;
     }

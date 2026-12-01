@@ -1,13 +1,14 @@
 package defpackage;
-public final class o6a extends fd3 {
-    public final t6a F;
 
-    public o6a(t6a t6aVar) {
-        this.F = t6aVar;
-    }
-
+import android.view.MotionEvent;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class o6a extends EditTextBoldCursor {
     @Override
-    public final void P(vc9 vc9Var) {
-        this.F.V0();
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0 && !gl.F3(this)) {
+            clearFocus();
+            requestFocus();
+        }
+        return super.onTouchEvent(motionEvent);
     }
 }

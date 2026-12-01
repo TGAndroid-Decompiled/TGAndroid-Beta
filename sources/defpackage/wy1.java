@@ -18,12 +18,12 @@ public final class wy1 implements ViewTreeObserver.OnPreDrawListener {
 
     @Override
     public final boolean onPreDraw() {
-        wca wcaVar;
+        zca zcaVar;
         iy1 iy1Var = this.a;
         iy1Var.getViewTreeObserver().removeOnPreDrawListener(this);
         ChatActivityEnterView chatActivityEnterView = this.d;
         ix1 ix1Var = chatActivityEnterView.R0;
-        if (chatActivityEnterView.F0 == iy1Var && (wcaVar = chatActivityEnterView.q0) != null && wcaVar.getVisibility() != 0) {
+        if (chatActivityEnterView.F0 == iy1Var && (zcaVar = chatActivityEnterView.q0) != null && zcaVar.getVisibility() != 0) {
             float left = (this.b - iy1Var.getLeft()) - chatActivityEnterView.I;
             float left2 = this.c - ix1Var.getLeft();
             ValueAnimator duration = ValueAnimator.ofFloat(1.0f, 0.0f).setDuration(150L);

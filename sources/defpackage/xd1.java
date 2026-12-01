@@ -8,45 +8,45 @@ import android.os.RemoteException;
 public final class xd1 extends c4 {
     public final String a;
     public final String b;
-    public final kld c;
-    public final qs7 d;
+    public final nld c;
+    public final ts7 d;
     public final boolean e;
     public final boolean f;
-    public static final oh6 h = new oh6("CastMediaOptions", null);
-    public static final Parcelable.Creator<xd1> CREATOR = new hbd((byte) 28);
+    public static final ph6 h = new ph6("CastMediaOptions", null);
+    public static final Parcelable.Creator<xd1> CREATOR = new kbd((byte) 28);
 
-    public xd1(String str, String str2, IBinder iBinder, qs7 qs7Var, boolean z, boolean z2) {
-        kld k9dVar;
+    public xd1(String str, String str2, IBinder iBinder, ts7 ts7Var, boolean z, boolean z2) {
+        nld n9dVar;
         this.a = str;
         this.b = str2;
         if (iBinder == null) {
-            k9dVar = 0;
+            n9dVar = 0;
         } else {
             IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cast.framework.media.IImagePicker");
-            if (queryLocalInterface instanceof kld) {
-                k9dVar = (kld) queryLocalInterface;
+            if (queryLocalInterface instanceof nld) {
+                n9dVar = (nld) queryLocalInterface;
             } else {
-                k9dVar = new k9d(iBinder, "com.google.android.gms.cast.framework.media.IImagePicker", (byte) 3);
+                n9dVar = new n9d(iBinder, "com.google.android.gms.cast.framework.media.IImagePicker", (byte) 3);
             }
         }
-        this.c = k9dVar;
-        this.d = qs7Var;
+        this.c = n9dVar;
+        this.d = ts7Var;
         this.e = z;
         this.f = z2;
     }
 
     public final void b() {
-        kld kldVar = this.c;
-        if (kldVar != null) {
+        nld nldVar = this.c;
+        if (nldVar != null) {
             try {
-                Parcel T = kldVar.T(kldVar.R(), 2);
-                ao5 T2 = fv7.T(T.readStrongBinder());
+                Parcel T = nldVar.T(nldVar.R(), 2);
+                bo5 T2 = iv7.T(T.readStrongBinder());
                 T.recycle();
-                if (fv7.U(T2) != null) {
+                if (iv7.U(T2) != null) {
                     throw new ClassCastException();
                 }
             } catch (RemoteException e) {
-                h.a(e, "Unable to call %s on %s.", "getWrappedClientObject", kld.class.getSimpleName());
+                h.a(e, "Unable to call %s on %s.", "getWrappedClientObject", nld.class.getSimpleName());
             }
         }
     }
@@ -54,21 +54,21 @@ public final class xd1 extends c4 {
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
         IBinder iBinder;
-        int r = u3f.r(parcel, 20293);
-        u3f.l(parcel, 2, this.a);
-        u3f.l(parcel, 3, this.b);
-        kld kldVar = this.c;
-        if (kldVar == null) {
+        int r = x3f.r(parcel, 20293);
+        x3f.l(parcel, 2, this.a);
+        x3f.l(parcel, 3, this.b);
+        nld nldVar = this.c;
+        if (nldVar == null) {
             iBinder = null;
         } else {
-            iBinder = kldVar.b;
+            iBinder = nldVar.b;
         }
-        u3f.f(parcel, 4, iBinder);
-        u3f.k(parcel, 5, this.d, i);
-        u3f.q(parcel, 6, 4);
+        x3f.f(parcel, 4, iBinder);
+        x3f.k(parcel, 5, this.d, i);
+        x3f.q(parcel, 6, 4);
         parcel.writeInt(this.e ? 1 : 0);
-        u3f.q(parcel, 7, 4);
+        x3f.q(parcel, 7, 4);
         parcel.writeInt(this.f ? 1 : 0);
-        u3f.s(parcel, r);
+        x3f.s(parcel, r);
     }
 }

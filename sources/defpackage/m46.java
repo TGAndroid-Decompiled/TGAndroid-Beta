@@ -1,71 +1,54 @@
 package defpackage;
 
 import android.content.Context;
-import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public final class m46 implements phc {
+public final class m46 implements shc {
     public final byte a;
-    public final int b;
-    public final String c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
+    public final LaunchActivity b;
 
-    public m46(Object obj, Object obj2, Object obj3, int i, String str, byte b) {
+    public m46(LaunchActivity launchActivity, byte b) {
         this.a = b;
-        this.d = obj;
-        this.e = obj2;
-        this.f = obj3;
-        this.b = i;
-        this.c = str;
+        this.b = launchActivity;
     }
 
     @Override
     public final void a(Object obj) {
-        TLRPC.User user;
+        e lastFragment;
         byte b = this.a;
-        Object obj2 = this.f;
-        Object obj3 = this.e;
-        Object obj4 = this.d;
+        LaunchActivity launchActivity = this.b;
         switch (b) {
             case 0:
-                LaunchActivity launchActivity = (LaunchActivity) obj4;
-                fg7 fg7Var = (fg7) obj3;
-                x01 x01Var = (x01) obj2;
-                Long l = (Long) obj;
+                TLRPC.User user = (TLRPC.User) obj;
                 String str = LaunchActivity.C1;
-                if (l != null && l.longValue() > 0 && l.longValue() != Long.MAX_VALUE) {
-                    user = fg7Var.X1(l);
-                } else {
-                    user = null;
-                }
-                int i = this.b;
-                if (user != null && !lgc.D(user)) {
-                    launchActivity.X(i, user, this.c, x01Var);
-                    return;
-                }
-                if (x01Var != null) {
-                    x01Var.b();
-                }
-                if (user != null) {
-                    launchActivity.m0(i, user.id, null);
-                    return;
-                }
-                e Q = LaunchActivity.Q();
-                if (Q != null) {
-                    ksb.y(null, 2131747857, p31.b0(Q), null);
-                    return;
-                }
+                fg7.s1(launchActivity.P).G3(null, user, null, 0, null, false, false);
                 return;
             default:
-                Context context = (Context) obj3;
-                vsb vsbVar = (vsb) obj2;
-                ArrayList arrayList = (ArrayList) obj;
-                ((boolean[]) obj4)[0] = false;
-                if (arrayList != null) {
-                    new bwa(context, vsbVar, this.b, this.c, arrayList, false).show();
+                boolean booleanValue = ((Boolean) obj).booleanValue();
+                String str2 = LaunchActivity.C1;
+                if (launchActivity.p0 != null && booleanValue && mb6.c() < 100 && (lastFragment = launchActivity.p0.getLastFragment()) != null && !(lastFragment instanceof ub6)) {
+                    int b2 = mb6.b();
+                    p31 b0 = p31.b0(lastFragment);
+                    nh0 nh0Var = new nh0(b2 / 100.0f, lastFragment.getThemedColor(ctb.Y5));
+                    String M0 = ve6.M0(2131748461, null);
+                    String a0 = ve6.a0("LowPowerEnabledSubtitle", null, 2131748462, String.format("%d%%", Integer.valueOf(b2)));
+                    String M02 = ve6.M0(2131751392, null);
+                    v26 v26Var = new v26(launchActivity, (byte) 9);
+                    b0.getClass();
+                    Context X = b0.X();
+                    ysb ysbVar = b0.c;
+                    e31 e31Var = new e31(X, ysbVar);
+                    e31Var.a.setImageDrawable(nh0Var);
+                    e31Var.b.setText(M0);
+                    e31Var.c.setText(a0);
+                    f31 f31Var = new f31(ysbVar, b0.X(), true);
+                    f31Var.e(M02);
+                    f31Var.b = v26Var;
+                    e31Var.setButton(f31Var);
+                    h31 b3 = b0.b(e31Var, 2750);
+                    b3.j = 5000;
+                    b3.j();
                     return;
                 }
                 return;

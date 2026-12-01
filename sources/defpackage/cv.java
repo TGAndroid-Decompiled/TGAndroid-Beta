@@ -17,26 +17,26 @@ public final class cv implements View.OnScrollChangeListener {
         Object obj = this.b;
         switch (b) {
             case 0:
-                brb brbVar = ((o) ((xl5) obj)).Q0;
-                if (brbVar != null && brbVar.w()) {
-                    brbVar.v();
+                erb erbVar = ((o) ((yl5) obj)).Q0;
+                if (erbVar != null && erbVar.w()) {
+                    erbVar.v();
                     return;
                 }
                 return;
             default:
-                mb4 mb4Var = (mb4) obj;
-                float f = mb4Var.S;
+                nb4 nb4Var = (nb4) obj;
+                float f = nb4Var.S;
                 if (f <= 0.0f || f >= 1.0f) {
                     if (f >= 1.0f) {
-                        for (int i5 = 0; i5 < mb4Var.P; i5++) {
-                            if (mb4Var.j(i5)) {
+                        for (int i5 = 0; i5 < nb4Var.P; i5++) {
+                            if (nb4Var.j(i5)) {
                             }
                         }
                         return;
                     }
                     return;
                 }
-                mb4Var.requestLayout();
+                nb4Var.requestLayout();
                 return;
         }
     }

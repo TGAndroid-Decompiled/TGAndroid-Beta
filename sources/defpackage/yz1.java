@@ -2,7 +2,7 @@ package defpackage;
 
 import org.telegram.tgnet.TLRPC;
 public interface yz1 {
-    sra C();
+    vra C();
 
     void J(int i, int i2, int i3, int i4, boolean z, boolean z2);
 

@@ -1,5 +1,5 @@
 package defpackage;
-public final class qc1 implements kcb, wc1 {
+public final class qc1 implements ncb, wc1 {
     public final byte a;
     public final sc1 b;
 

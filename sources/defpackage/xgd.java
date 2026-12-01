@@ -1,70 +1,133 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Looper;
-import android.os.Parcel;
-import android.util.Log;
-import j$.util.DesugarCollections;
-import java.util.HashSet;
-import java.util.Set;
-public final class xgd extends j9d {
-    public static final oh6 d = new oh6("AppVisibilityProxy", null);
-    public static final boolean e = true;
-    public final Set b;
-    public byte c;
+import java.util.AbstractSet;
+import java.util.Iterator;
+import java.util.Map;
+public final class xgd extends AbstractSet {
+    public final byte a;
+    public final oq2 b;
 
-    public xgd() {
-        super("com.google.android.gms.cast.framework.IAppVisibilityListener", (byte) 4);
-        this.b = DesugarCollections.synchronizedSet(new HashSet());
-        this.c = e ? (byte) 1 : (byte) 0;
+    public xgd(oq2 oq2Var, byte b) {
+        this.a = b;
+        this.b = oq2Var;
     }
 
     @Override
-    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        if (i != 1) {
-            Set<wkd> set = this.b;
-            oh6 oh6Var = d;
-            if (i != 2) {
-                if (i != 3) {
-                    if (i != 4) {
-                        return false;
+    public final void clear() {
+        byte b = this.a;
+        oq2 oq2Var = this.b;
+        switch (b) {
+            case 0:
+                oq2Var.clear();
+                return;
+            default:
+                oq2Var.clear();
+                return;
+        }
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        byte b = this.a;
+        oq2 oq2Var = this.b;
+        switch (b) {
+            case 0:
+                Map m = oq2Var.m();
+                if (m != null) {
+                    return m.entrySet().contains(obj);
+                }
+                if (obj instanceof Map.Entry) {
+                    Map.Entry entry = (Map.Entry) obj;
+                    int s = oq2Var.s(entry.getKey());
+                    if (s != -1) {
+                        Object[] objArr = oq2Var.e;
+                        objArr.getClass();
+                        if (ybf.a(objArr[s], entry.getValue())) {
+                            return true;
+                        }
                     }
-                    parcel2.writeNoException();
-                    parcel2.writeInt(12451000);
+                }
+                return false;
+            default:
+                return oq2Var.containsKey(obj);
+        }
+    }
+
+    @Override
+    public final Iterator iterator() {
+        byte b = this.a;
+        oq2 oq2Var = this.b;
+        switch (b) {
+            case 0:
+                Map m = oq2Var.m();
+                if (m != null) {
+                    return m.entrySet().iterator();
+                }
+                return new egd(oq2Var, (byte) 1);
+            default:
+                Map m2 = oq2Var.m();
+                if (m2 != null) {
+                    return m2.keySet().iterator();
+                }
+                return new egd(oq2Var, (byte) 0);
+        }
+    }
+
+    @Override
+    public final boolean remove(Object obj) {
+        byte b = this.a;
+        oq2 oq2Var = this.b;
+        switch (b) {
+            case 0:
+                Map m = oq2Var.m();
+                if (m != null) {
+                    return m.entrySet().remove(obj);
+                }
+                if (obj instanceof Map.Entry) {
+                    Map.Entry entry = (Map.Entry) obj;
+                    if (!oq2Var.p()) {
+                        int q = oq2Var.q();
+                        Object key = entry.getKey();
+                        Object value = entry.getValue();
+                        Object obj2 = oq2Var.b;
+                        obj2.getClass();
+                        int[] iArr = oq2Var.c;
+                        iArr.getClass();
+                        Object[] objArr = oq2Var.d;
+                        objArr.getClass();
+                        Object[] objArr2 = oq2Var.e;
+                        objArr2.getClass();
+                        int a = x9f.a(key, value, q, obj2, iArr, objArr, objArr2);
+                        if (a != -1) {
+                            oq2Var.o(a, q);
+                            oq2Var.h--;
+                            oq2Var.f += 32;
+                            return true;
+                        }
+                    }
+                }
+                return false;
+            default:
+                Map m2 = oq2Var.m();
+                if (m2 != null) {
+                    return m2.keySet().remove(obj);
+                }
+                if (oq2Var.v(obj) != oq2.x) {
                     return true;
                 }
-                Log.i(oh6Var.a, oh6Var.d("onAppEnteredBackground", new Object[0]));
-                this.c = (byte) 2;
-                for (wkd wkdVar : set) {
-                    zkd zkdVar = wkdVar.a;
-                    zkd.f.b("Stopping RouteDiscovery.", new Object[0]);
-                    zkdVar.c.clear();
-                    if (Looper.myLooper() == Looper.getMainLooper()) {
-                        thb thbVar = zkdVar.e;
-                        oz6 oz6Var = (oz6) thbVar.c;
-                        if (oz6Var == null) {
-                            oz6Var = oz6.d((Context) thbVar.b);
-                            thbVar.c = oz6Var;
-                        }
-                        oz6Var.h(zkdVar);
-                    } else {
-                        new rd9(Looper.getMainLooper(), (byte) 3).post(new dkd(zkdVar, (byte) 0));
-                    }
-                }
-                parcel2.writeNoException();
-                return true;
-            }
-            Log.i(oh6Var.a, oh6Var.d("onAppEnteredForeground", new Object[0]));
-            this.c = (byte) 1;
-            for (wkd wkdVar2 : set) {
-                wkdVar2.a.m();
-            }
-            parcel2.writeNoException();
-            return true;
+                return false;
         }
-        fv7 fv7Var = new fv7(this);
-        parcel2.writeNoException();
-        pqd.d(parcel2, fv7Var);
-        return true;
+    }
+
+    @Override
+    public final int size() {
+        byte b = this.a;
+        oq2 oq2Var = this.b;
+        switch (b) {
+            case 0:
+                return oq2Var.size();
+            default:
+                return oq2Var.size();
+        }
     }
 }

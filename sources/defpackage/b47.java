@@ -1,158 +1,50 @@
 package defpackage;
 
-import android.util.LongSparseArray;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import java.util.List;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class b47 extends pb9 {
-    public final i47 c;
+import org.telegram.tgnet.tl.TL_stars;
+public final class b47 implements RequestDelegate {
+    public final byte a = 0;
+    public final boolean b;
+    public final boolean c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
 
-    public b47(i47 i47Var) {
-        this.c = i47Var;
+    public b47(j47 j47Var, boolean z, a47 a47Var, String str, boolean z2) {
+        this.d = j47Var;
+        this.b = z;
+        this.e = a47Var;
+        this.f = str;
+        this.c = z2;
     }
 
     @Override
-    public final boolean D(vc9 vc9Var) {
-        if (vc9Var.f == 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void E(List list) {
-        i47 i47Var = this.c;
-        ArrayList arrayList = i47Var.c;
-        boolean isEmpty = arrayList.isEmpty();
-        int i = 0;
-        while (i < list.size()) {
-            long j = ((TLRPC.TL_chatInviteImporter) list.get(i)).user_id;
-            int i2 = i + 1;
-            while (true) {
-                if (i2 >= list.size()) {
-                    break;
-                } else if (((TLRPC.TL_chatInviteImporter) list.get(i2)).user_id == j) {
-                    list.remove(i);
-                    i--;
-                    break;
-                } else {
-                    i2++;
-                }
-            }
-            i++;
-        }
-        arrayList.clear();
-        arrayList.addAll(list);
-        if (isEmpty) {
-            p(!i47Var.B ? 1 : 0, arrayList.size());
-        } else {
-            f();
-        }
-    }
-
-    @Override
-    public final int b() {
-        i47 i47Var = this.c;
-        int i = 1;
-        return ((i47Var.c.isEmpty() || !i47Var.x) ? 0 : 0) + i47Var.c.size() + (!i47Var.B ? 1 : 0);
-    }
-
-    @Override
-    public final int d(int i) {
-        i47 i47Var = this.c;
-        if (i == 0 && !i47Var.B) {
-            return 2;
-        }
-        if (i == b() - 1 && !i47Var.c.isEmpty() && i47Var.x) {
-            return 4;
-        }
-        return 0;
-    }
-
-    @Override
-    public final void t(vc9 vc9Var, int i) {
-        boolean z;
-        i47 i47Var = this.c;
-        ArrayList arrayList = i47Var.c;
-        int i2 = vc9Var.f;
-        View view = vc9Var.a;
-        if (i2 == 0) {
-            w37 w37Var = (w37) view;
-            int i3 = i - (!i47Var.B ? 1 : 0);
-            LongSparseArray longSparseArray = i47Var.d;
-            TLRPC.TL_chatInviteImporter tL_chatInviteImporter = (TLRPC.TL_chatInviteImporter) arrayList.get(i3);
-            if (i3 == arrayList.size() - 1 && !i47Var.x) {
-                z = false;
-            } else {
-                z = true;
-            }
-            ara araVar = w37Var.d;
-            w37Var.e = tL_chatInviteImporter;
-            w37Var.f = z;
-            w37Var.setWillNotDraw(!z);
-            TLRPC.User user = (TLRPC.User) longSparseArray.get(tL_chatInviteImporter.user_id);
-            bc0 bc0Var = w37Var.a;
-            bc0Var.q(user);
-            w37Var.b.g(user, bc0Var);
-            w37Var.c.l(lgc.r(user), false);
-            String s = ue6.s(tL_chatInviteImporter.date, false);
-            if (tL_chatInviteImporter.via_chatlist) {
-                araVar.l(ue6.M0(2131748815, null), false);
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        switch (b) {
+            case 0:
+                j47 j47Var = (j47) obj3;
+                j47Var.getClass();
+                gl.d3(new iu6(j47Var, this.b, (a47) obj2, (String) obj, tL_error, tLObject, this.c));
                 return;
-            }
-            long j = tL_chatInviteImporter.approved_by;
-            if (j == 0) {
-                araVar.l(ue6.a0("RequestedToJoinAt", null, 2131745879, s), false);
+            default:
+                wza wzaVar = (wza) obj3;
+                wzaVar.getClass();
+                gl.d3(new iu6(wzaVar, tLObject, this.b, (TLRPC.Document) obj2, this.c, tL_error, (TL_stars.saveStarGift) obj));
                 return;
-            }
-            TLRPC.User user2 = (TLRPC.User) longSparseArray.get(j);
-            if (user2 != null) {
-                araVar.l(ue6.a0("AddedBy", null, 2131754354, lgc.k(user2, true), s), false);
-            } else {
-                araVar.l("", false);
-            }
-        } else if (i2 == 2) {
-            view.requestLayout();
         }
     }
 
-    @Override
-    public final vc9 x(ViewGroup viewGroup, int i) {
-        w37 w37Var;
-        i47 i47Var = this.c;
-        boolean z = i47Var.a;
-        if (i != 1) {
-            if (i != 2) {
-                if (i != 3) {
-                    if (i != 4) {
-                        w37Var = new w37(viewGroup.getContext(), i47Var, z);
-                    } else {
-                        e eVar = i47Var.g;
-                        um2 um2Var = new um2(eVar.getParentActivity(), eVar.getResourceProvider(), (byte) 2);
-                        if (i47Var.B) {
-                            xtb.h(zsb.d6, eVar.getResourceProvider(), um2Var);
-                        }
-                        um2Var.e(zsb.d6, zsb.a7, -1);
-                        um2Var.setViewType(15);
-                        um2Var.setMemberRequestButton(z);
-                        um2Var.setIsSingleCell(true);
-                        um2Var.setItemsCount(1);
-                        um2Var.setTag(-33024);
-                        w37Var = um2Var;
-                    }
-                } else {
-                    w37Var = new View(viewGroup.getContext());
-                }
-            } else {
-                u72 u72Var = new u72(viewGroup.getContext(), (byte) 12);
-                u72Var.setTag(-33024);
-                w37Var = u72Var;
-            }
-        } else {
-            w37Var = new View(viewGroup.getContext());
-        }
-        return new vc9(w37Var);
+    public b47(wza wzaVar, boolean z, TLRPC.Document document, boolean z2, TL_stars.saveStarGift savestargift) {
+        this.d = wzaVar;
+        this.b = z;
+        this.e = document;
+        this.c = z2;
+        this.f = savestargift;
     }
 }

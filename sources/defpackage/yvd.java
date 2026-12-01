@@ -1,82 +1,50 @@
 package defpackage;
-public abstract class yvd {
-    public abstract void a(uk0 uk0Var);
 
-    public abstract void b(s11 s11Var);
+import j$.util.Objects;
+public final class yvd extends gsd {
+    public static final yvd w = new yvd(0, new Object[0]);
+    public final transient Object[] r;
+    public final transient int s;
 
-    public void c(al2 al2Var) {
-        v(al2Var);
+    public yvd(int i, Object[] objArr) {
+        super((byte) 4);
+        this.r = objArr;
+        this.s = i;
     }
 
-    public void d(m63 m63Var) {
-        v(m63Var);
+    @Override
+    public final Object get(int i) {
+        xaf.a(i, this.s);
+        Object obj = this.r[i];
+        Objects.requireNonNull(obj);
+        return obj;
     }
 
-    public void e(x34 x34Var) {
-        v(x34Var);
+    @Override
+    public final int p(Object[] objArr) {
+        Object[] objArr2 = this.r;
+        int i = this.s;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
     }
 
-    public void f(lc4 lc4Var) {
-        v(lc4Var);
+    @Override
+    public final int q() {
+        return this.s;
     }
 
-    public void g(ni5 ni5Var) {
-        v(ni5Var);
+    @Override
+    public final int s() {
+        return 0;
     }
 
-    public void h(el5 el5Var) {
-        v(el5Var);
+    @Override
+    public final int size() {
+        return this.s;
     }
 
-    public void i(dp5 dp5Var) {
-        v(dp5Var);
-    }
-
-    public void j(js5 js5Var) {
-        v(js5Var);
-    }
-
-    public abstract void k(ga6 ga6Var);
-
-    public void l(na6 na6Var) {
-        v(na6Var);
-    }
-
-    public abstract void m(hy7 hy7Var);
-
-    public abstract void n(f28 f28Var);
-
-    public void o(qpb qpbVar) {
-        v(qpbVar);
-    }
-
-    public void p(isb isbVar) {
-        v(isbVar);
-    }
-
-    public void q(al2 al2Var) {
-        v(al2Var);
-    }
-
-    public void r(x34 x34Var) {
-        v(x34Var);
-    }
-
-    public void s(dp5 dp5Var) {
-        v(dp5Var);
-    }
-
-    public void t(x34 x34Var) {
-        v(x34Var);
-    }
-
-    public void u(x34 x34Var) {
-        v(x34Var);
-    }
-
-    public final void v(em6 em6Var) {
-        for (em6 em6Var2 = (em6) em6Var.c; em6Var2 != null; em6Var2 = (em6) em6Var2.f) {
-            em6Var2.a(this);
-        }
+    @Override
+    public final Object[] v() {
+        return this.r;
     }
 }

@@ -11,25 +11,25 @@ public final class jh1 implements Runnable {
     public final byte a = 1;
     public final TLObject b;
     public final TLRPC.TL_error c;
-    public final phc d;
+    public final shc d;
 
-    public jh1(f2b f2bVar, TLObject tLObject, TLRPC.TL_error tL_error, phc phcVar) {
+    public jh1(i2b i2bVar, TLObject tLObject, TLRPC.TL_error tL_error, shc shcVar) {
         this.b = tLObject;
         this.c = tL_error;
-        this.d = phcVar;
+        this.d = shcVar;
     }
 
     @Override
     public final void run() {
         String str;
         byte b = this.a;
-        phc phcVar = this.d;
+        shc shcVar = this.d;
         TLRPC.TL_error tL_error = this.c;
         TLObject tLObject = this.b;
         switch (b) {
             case 0:
                 if (tLObject != null) {
-                    phcVar.a((TL_stories.TL_premium_boostsStatus) tLObject);
+                    shcVar.a((TL_stories.TL_premium_boostsStatus) tLObject);
                     return;
                 }
                 e Q = LaunchActivity.Q();
@@ -37,23 +37,23 @@ public final class jh1 implements Runnable {
                     LaunchActivity launchActivity = LaunchActivity.H1;
                     if (launchActivity == null || !launchActivity.isFinishing()) {
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, Q.getResourceProvider(), Q.getContext());
-                        String M0 = ue6.M0(2131689472, null);
+                        String M0 = ve6.M0(2131689472, null);
                         hd hdVar = alertDialog$Builder.a;
                         hdVar.S = M0;
                         HashMap hashMap = new HashMap();
-                        int i = zsb.L5;
-                        hashMap.put("info1", Integer.valueOf(zsb.w0(null, i, false)));
-                        hashMap.put("info2", Integer.valueOf(zsb.w0(null, i, false)));
-                        alertDialog$Builder.l(2131624110, 52, zsb.w0(null, i, false), hashMap);
+                        int i = ctb.L5;
+                        hashMap.put("info1", Integer.valueOf(ctb.w0(null, i, false)));
+                        hashMap.put("info2", Integer.valueOf(ctb.w0(null, i, false)));
+                        alertDialog$Builder.l(2131624110, 52, ctb.w0(null, i, false), hashMap);
                         hdVar.X = true;
-                        hdVar.S = ue6.M0(2131752291, null);
-                        hdVar.U = ue6.M0(2131752407, null);
+                        hdVar.S = ve6.M0(2131752291, null);
+                        hdVar.U = ve6.M0(2131752407, null);
                         m00.u(null, 2131751998, alertDialog$Builder, null);
                     }
                 } else {
                     p31.Y().g0(tL_error, false);
                 }
-                phcVar.a(null);
+                shcVar.a(null);
                 return;
             default:
                 if (!(tLObject instanceof TLRPC.TL_payments_paymentFormStarGift)) {
@@ -62,18 +62,18 @@ public final class jh1 implements Runnable {
                     } else {
                         str = tL_error.text;
                     }
-                    f2b.c(str);
-                    phcVar.a(null);
+                    i2b.c(str);
+                    shcVar.a(null);
                     return;
                 }
-                phcVar.a((TLRPC.TL_payments_paymentFormStarGift) tLObject);
+                shcVar.a((TLRPC.TL_payments_paymentFormStarGift) tLObject);
                 return;
         }
     }
 
-    public jh1(TLObject tLObject, phc phcVar, TLRPC.TL_error tL_error) {
+    public jh1(TLObject tLObject, shc shcVar, TLRPC.TL_error tL_error) {
         this.b = tLObject;
-        this.d = phcVar;
+        this.d = shcVar;
         this.c = tL_error;
     }
 }

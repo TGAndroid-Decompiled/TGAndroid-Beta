@@ -3,135 +3,280 @@ package defpackage;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Path;
 import android.graphics.RectF;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class m88 extends FrameLayout {
-    public int E;
-    public int F;
-    public v78 G;
-    public ul0 H;
-    public ul0 I;
-    public boolean J;
-    private Path K;
-    public int L;
-    public final eu a;
-    public final a86 b;
-    public final ir c;
-    public int d;
-    public final lm e;
-    public final ArrayList f;
-    public y78 h;
-    public final RectF n;
-    public final RectF r;
-    public final RectF s;
-    public final Paint w;
-    public final Paint x;
-    public int y;
+import java.util.HashSet;
+public final class m88 extends View implements vsb {
+    public final ysb a;
+    public final Paint b;
+    public final byte c;
+    public final int d;
+    public boolean e;
+    public l88[] f;
+    public final int[] h;
+    public final Paint n;
+    public boolean r;
+    public int s;
+    public shc w;
+    public l88 x;
 
-    public m88(Context context, vsb vsbVar) {
+    public m88(int i, int i2, ysb ysbVar, Context context) {
         super(context);
-        this.f = new ArrayList();
-        this.n = new RectF();
-        this.r = new RectF();
-        this.s = new RectF();
-        this.w = new Paint(1);
-        this.x = new Paint(1);
-        this.K = new Path();
-        this.L = Integer.MIN_VALUE;
-        eu euVar = new eu(this, context, vsbVar, (byte) 27);
-        this.a = euVar;
-        euVar.setClipToPadding(false);
-        euVar.setClipChildren(false);
-        euVar.setPadding(gl.M(4.0f), gl.M(4.0f), gl.M(4.0f), gl.M(4.0f));
-        euVar.setOverScrollMode(2);
-        euVar.setHorizontalScrollBarEnabled(false);
-        euVar.setItemAnimator(null);
-        a86 a86Var = new a86(0, false);
-        this.b = a86Var;
-        euVar.setLayoutManager(a86Var);
-        ir irVar = new ir(this, (byte) 6);
-        this.c = irVar;
-        euVar.setAdapter(irVar);
-        euVar.setOnItemClickListener(new aj4(this, (byte) 17));
-        addView(euVar, rxe.e(-1, -1, 119));
-        setHorizontalScrollBarEnabled(false);
-        setClipToPadding(false);
-        setClipChildren(false);
-        this.e = new lm(euVar, 0L, 320L, q53.h);
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        this.h = new int[]{5, 3, 1, 0, 2, 4, 6, -1};
+        this.n = new Paint(1);
+        this.r = true;
+        this.s = 0;
+        this.c = i;
+        this.d = i2;
+        this.a = ysbVar;
     }
 
     public final void a(int i, boolean z) {
-        int i2 = this.d;
-        this.d = i;
-        if (!z) {
-            this.e.e(true, i);
-        }
-        b(i2);
-        if (i != i2) {
-            b(i);
-        }
-        ArrayList arrayList = this.f;
-        boolean isEmpty = arrayList.isEmpty();
-        eu euVar = this.a;
-        if (!isEmpty) {
-            int j = Utilities.j(i, arrayList.size() - 1, 0);
-            if (z) {
-                euVar.C0(j);
-            } else {
-                euVar.z0(j);
+        boolean z2;
+        this.s = i;
+        if (this.f != null) {
+            int i2 = 0;
+            while (true) {
+                l88[] l88VarArr = this.f;
+                if (i2 < l88VarArr.length) {
+                    l88 l88Var = l88VarArr[i2];
+                    if (l88Var.o == i) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    l88Var.m = z2;
+                    if (!z) {
+                        l88Var.n.f(z2, true);
+                    }
+                    l88Var.r.invalidate();
+                    i2++;
+                } else {
+                    return;
+                }
             }
-        }
-        euVar.invalidate();
-    }
-
-    public final void b(int i) {
-        int i2;
-        View m = this.b.m(i);
-        if (m instanceof TextView) {
-            TextView textView = (TextView) m;
-            if (i == this.d) {
-                i2 = this.F;
-            } else {
-                i2 = this.E;
-            }
-            textView.setTextColor(i2);
-            m.invalidate();
         }
     }
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
-        ul0 ul0Var;
-        is3.g(this.H, 0, 0, getWidth(), getHeight());
-        is3.g(this.I, 0, 0, getWidth(), getHeight());
-        if (this.J) {
-            ul0Var = this.I;
-        } else {
-            ul0Var = this.H;
+        if (this.f != null) {
+            int i = 0;
+            while (true) {
+                l88[] l88VarArr = this.f;
+                if (i >= l88VarArr.length) {
+                    break;
+                }
+                l88VarArr[i].a(canvas);
+                i++;
+            }
         }
-        ul0Var.draw(canvas);
-        canvas.save();
-        canvas.clipPath(this.K);
-        super.dispatchDraw(canvas);
-        canvas.restore();
+        if (this.r) {
+            int v0 = ctb.v0(ctb.d7, this.a);
+            Paint paint = this.n;
+            paint.setColor(v0);
+            canvas.drawRect(gl.M(21.0f), getMeasuredHeight() - 1, getMeasuredWidth() - gl.M(21.0f), getMeasuredHeight(), paint);
+        }
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(android.view.MotionEvent r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.m88.dispatchTouchEvent(android.view.MotionEvent):boolean");
+    }
+
+    public int getColorId() {
+        return this.s;
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+        wf7 wf7Var;
+        int size;
+        int i3;
+        boolean z;
+        int i4;
+        boolean z2;
+        int size2 = View.MeasureSpec.getSize(i);
+        fg7 s1 = fg7.s1(this.d);
+        byte b = this.c;
+        if (b == 1) {
+            wf7Var = s1.F3;
+        } else {
+            wf7Var = s1.G3;
+        }
+        if (wf7Var == null) {
+            size = 0;
+        } else {
+            size = wf7Var.c.size();
+        }
+        int i5 = 8;
+        byte b2 = 2;
+        if (b == 2) {
+            size = 8;
+        }
+        if (b != 2 && b == 1) {
+            i5 = 7;
+        }
+        float f = size2;
+        float f2 = i5;
+        float f3 = i5 + 1;
+        float min = Math.min(gl.M(54.0f), f / ((f3 * 0.28947f) + f2));
+        float min2 = Math.min(0.28947f * min, gl.M(8.0f));
+        float min3 = Math.min(0.31578946f * min, gl.M(11.33f));
+        boolean z3 = true;
+        setMeasuredDimension(size2, (int) (((i3 + 1) * min3) + ((size / i5) * min)));
+        l88[] l88VarArr = this.f;
+        if (l88VarArr == null || l88VarArr.length != size) {
+            this.f = new l88[size];
+            int i6 = 0;
+            while (i6 < size) {
+                this.f[i6] = new l88(this);
+                if (b == b2) {
+                    l88 l88Var = this.f[i6];
+                    int i7 = this.h[i6];
+                    l88Var.o = i7;
+                    if (i7 < 0) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    l88Var.h = z;
+                    if (i7 < 0) {
+                        i4 = ctb.c8;
+                    } else {
+                        int[] iArr = ctb.r8;
+                        i4 = iArr[i7 % iArr.length];
+                    }
+                    int v0 = ctb.v0(i4, this.a);
+                    l88Var.g = false;
+                    l88Var.f = false;
+                    l88Var.a.setColor(v0);
+                } else if (wf7Var != null) {
+                    ArrayList arrayList = wf7Var.c;
+                    if (i6 >= 0 && i6 < arrayList.size()) {
+                        this.f[i6].o = ((vf7) arrayList.get(i6)).c;
+                        this.f[i6].b((vf7) arrayList.get(i6));
+                    }
+                }
+                i6++;
+                b2 = 2;
+            }
+        }
+        float f4 = ((f - ((f3 * min2) + (f2 * min))) / 2.0f) + min2;
+        if (this.f != null) {
+            int i8 = 0;
+            float f5 = f4;
+            float f6 = min3;
+            while (i8 < this.f.length) {
+                RectF rectF = gl.P;
+                rectF.set(f5, f6, f5 + min, f6 + min);
+                this.f[i8].p.set(rectF);
+                rectF.inset((-min2) / 2.0f, (-min3) / 2.0f);
+                this.f[i8].q.set(rectF);
+                l88 l88Var2 = this.f[i8];
+                if (l88Var2.o == this.s) {
+                    z2 = z3;
+                } else {
+                    z2 = false;
+                }
+                l88Var2.m = z2;
+                boolean z4 = z3;
+                l88Var2.n.f(z2, z4);
+                l88Var2.r.invalidate();
+                if (i8 % i5 == i5 - 1) {
+                    f6 += min + min3;
+                    f5 = f4;
+                } else {
+                    f5 = min + min2 + f5;
+                }
+                i8++;
+                z3 = z4;
+            }
+        }
+    }
+
+    public void setCloseAsLock(boolean z) {
+        this.e = z;
+    }
+
+    public void setDivider(boolean z) {
+        this.r = z;
+        invalidate();
+    }
+
+    public void setOnColorClick(shc shcVar) {
+        this.w = shcVar;
     }
 
     @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        int M = gl.M(3.0f);
-        this.K.rewind();
-        float f = M;
-        this.K.addRoundRect(f, f, i - M, i2 - M, gl.M(18.0f) - M, gl.M(18.0f) - M, Path.Direction.CW);
+    public final void updateColors() {
+        wf7 wf7Var;
+        boolean z;
+        int i;
+        if (this.f == null) {
+            return;
+        }
+        fg7 s1 = fg7.s1(this.d);
+        byte b = this.c;
+        if (b == 1) {
+            wf7Var = s1.F3;
+        } else {
+            wf7Var = s1.G3;
+        }
+        int i2 = 0;
+        while (true) {
+            l88[] l88VarArr = this.f;
+            if (i2 < l88VarArr.length) {
+                ysb ysbVar = this.a;
+                int[] iArr = this.h;
+                if (b == 2) {
+                    l88 l88Var = l88VarArr[i2];
+                    int i3 = iArr[i2];
+                    l88Var.o = i3;
+                    if (i3 < 0) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    l88Var.h = z;
+                    if (i3 < 0) {
+                        i = ctb.c8;
+                    } else {
+                        int[] iArr2 = ctb.r8;
+                        i = iArr2[i3 % iArr2.length];
+                    }
+                    int v0 = ctb.v0(i, ysbVar);
+                    l88Var.g = false;
+                    l88Var.f = false;
+                    l88Var.a.setColor(v0);
+                } else if (i2 < 7 && b == 1) {
+                    l88 l88Var2 = l88VarArr[i2];
+                    int i4 = iArr[i2];
+                    l88Var2.o = i4;
+                    int v02 = ctb.v0(ctb.r8[i4], ysbVar);
+                    l88Var2.g = false;
+                    l88Var2.f = false;
+                    l88Var2.a.setColor(v02);
+                } else if (wf7Var != null) {
+                    ArrayList arrayList = wf7Var.c;
+                    if (i2 >= 0 && i2 < arrayList.size()) {
+                        this.f[i2].o = ((vf7) arrayList.get(i2)).c;
+                        this.f[i2].b((vf7) arrayList.get(i2));
+                    }
+                }
+                i2++;
+            } else {
+                invalidate();
+                return;
+            }
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

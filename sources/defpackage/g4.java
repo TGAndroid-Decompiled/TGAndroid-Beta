@@ -1,18 +1,18 @@
 package defpackage;
-public final class g4 implements jw3 {
+public final class g4 implements kw3 {
     public final byte a;
     public final ne1 b;
-    public final j28 c;
+    public final m28 c;
     public final String d;
     public final int e;
     public final String f;
     public String g;
-    public x6c h;
+    public a7c h;
     public byte i;
     public int j;
     public boolean k;
     public long l;
-    public jq4 m;
+    public kq4 m;
     public int n;
     public long o;
 
@@ -22,7 +22,7 @@ public final class g4 implements jw3 {
             case 1:
                 ne1 ne1Var = new ne1(16, new byte[16]);
                 this.b = ne1Var;
-                this.c = new j28(ne1Var.b);
+                this.c = new m28(ne1Var.b);
                 this.i = (byte) 0;
                 this.j = 0;
                 this.k = false;
@@ -34,7 +34,7 @@ public final class g4 implements jw3 {
             default:
                 ne1 ne1Var2 = new ne1(128, new byte[128]);
                 this.b = ne1Var2;
-                this.c = new j28(ne1Var2.b);
+                this.c = new m28(ne1Var2.b);
                 this.i = (byte) 0;
                 this.o = -9223372036854775807L;
                 this.d = str;
@@ -45,8 +45,8 @@ public final class g4 implements jw3 {
     }
 
     @Override
-    public final void b(defpackage.j28 r34) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.g4.b(j28):void");
+    public final void b(defpackage.m28 r34) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.g4.b(m28):void");
     }
 
     @Override
@@ -90,21 +90,21 @@ public final class g4 implements jw3 {
     }
 
     @Override
-    public final void h(m94 m94Var, kbc kbcVar) {
+    public final void h(n94 n94Var, nbc nbcVar) {
         switch (this.a) {
             case 0:
-                kbcVar.a();
-                kbcVar.b();
-                this.g = kbcVar.e;
-                kbcVar.b();
-                this.h = m94Var.c0(kbcVar.d, 1);
+                nbcVar.a();
+                nbcVar.b();
+                this.g = nbcVar.e;
+                nbcVar.b();
+                this.h = n94Var.c0(nbcVar.d, 1);
                 return;
             default:
-                kbcVar.a();
-                kbcVar.b();
-                this.g = kbcVar.e;
-                kbcVar.b();
-                this.h = m94Var.c0(kbcVar.d, 1);
+                nbcVar.a();
+                nbcVar.b();
+                this.g = nbcVar.e;
+                nbcVar.b();
+                this.h = n94Var.c0(nbcVar.d, 1);
                 return;
         }
     }

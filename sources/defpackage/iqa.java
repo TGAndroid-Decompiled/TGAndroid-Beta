@@ -1,22 +1,24 @@
 package defpackage;
-public final class iqa {
-    public static final iqa a;
-    public static final iqa b;
-    public static final iqa[] c;
+public final class iqa implements Runnable {
+    public final byte a;
+    public final dra b;
 
-    static {
-        ?? r0 = new Enum("ICON", 0);
-        a = r0;
-        ?? r1 = new Enum("TEXT", 1);
-        b = r1;
-        c = new iqa[]{r0, r1};
+    public iqa(dra draVar, byte b) {
+        this.a = b;
+        this.b = draVar;
     }
 
-    public static iqa valueOf(String str) {
-        return (iqa) Enum.valueOf(iqa.class, str);
-    }
-
-    public static iqa[] values() {
-        return (iqa[]) c.clone();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        dra draVar = this.b;
+        switch (b) {
+            case 0:
+                draVar.setVisibility(8);
+                return;
+            default:
+                draVar.setVisibility(8);
+                return;
+        }
     }
 }

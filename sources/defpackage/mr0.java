@@ -17,15 +17,15 @@ public final class mr0 extends qr0 {
         if (rr0Var.r.getVisibility() == 0) {
             rr0Var.x.f();
         }
-        w7b w7bVar = rr0Var.E;
-        if (w7bVar != null) {
-            nab nabVar = this.e;
-            if (nabVar != null && nabVar.C) {
+        z7b z7bVar = rr0Var.E;
+        if (z7bVar != null) {
+            qab qabVar = this.e;
+            if (qabVar != null && qabVar.C) {
                 z = true;
             } else {
                 z = false;
             }
-            w7bVar.e(z, true);
+            z7bVar.e(z, true);
         }
     }
 }

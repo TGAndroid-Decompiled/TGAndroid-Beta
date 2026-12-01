@@ -1,17 +1,16 @@
 package defpackage;
-public final class zxd implements dv7 {
-    public static final zxd a = new Object();
 
-    static {
-        ksb.z(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, new lgd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
+import android.os.IBinder;
+import android.os.IInterface;
+public abstract class zxd extends old implements j3e {
+    public static j3e asInterface(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        throw new ClassCastException();
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.flags.IFlagProvider");
+        if (queryLocalInterface instanceof j3e) {
+            return (j3e) queryLocalInterface;
+        }
+        return new rrd(iBinder);
     }
 }

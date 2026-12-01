@@ -1,19 +1,17 @@
 package defpackage;
+public final class xve implements gv7 {
+    public static final xve a = new Object();
 
-import java.io.Serializable;
-import java.util.Arrays;
-public abstract class xve {
-    public static final Object a(cn7 cn7Var, mo8 mo8Var, Serializable serializable) {
-        cn7Var.getClass();
-        mo8Var.getClass();
-        Object obj = cn7Var.a.get(mo8Var);
-        if (obj instanceof byte[]) {
-            byte[] bArr = (byte[]) obj;
-            obj = Arrays.copyOf(bArr, bArr.length);
-        }
+    static {
+        nsb.z(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, new kqd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            return serializable;
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
         }
-        return obj;
+        throw new ClassCastException();
     }
 }

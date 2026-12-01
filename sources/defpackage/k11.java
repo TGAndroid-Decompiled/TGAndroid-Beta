@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
-public final class k11 implements rtc {
+public final class k11 implements utc {
     public Object a = n11.p;
     public jb1 b;
     public final l11 c;
@@ -11,14 +11,14 @@ public final class k11 implements rtc {
     }
 
     @Override
-    public final void a(y3a y3aVar, int i) {
+    public final void a(b4a b4aVar, int i) {
         jb1 jb1Var = this.b;
         if (jb1Var != null) {
-            jb1Var.a(y3aVar, i);
+            jb1Var.a(b4aVar, i);
         }
     }
 
-    public final Object b(no4 no4Var) {
+    public final Object b(oo4 oo4Var) {
         ek1 ek1Var;
         ek1 ek1Var2;
         Object obj = this.a;
@@ -34,7 +34,7 @@ public final class k11 implements rtc {
                     if (k == null) {
                         z = false;
                     } else {
-                        int i = gva.a;
+                        int i = jva.a;
                         throw k;
                     }
                 } else {
@@ -62,7 +62,7 @@ public final class k11 implements rtc {
                             }
                             ek1Var3 = ek1Var;
                         } else if (C == n11.n) {
-                            jb1 a = x0e.a(pve.a(no4Var));
+                            jb1 a = a1e.a(sve.a(oo4Var));
                             try {
                                 this.b = a;
                                 Object C2 = l11Var.C(ek1Var, i2, andIncrement, this);
@@ -84,7 +84,7 @@ public final class k11 implements rtc {
                                                 if (k2 == null) {
                                                     jb1Var.resumeWith(Boolean.FALSE);
                                                 } else {
-                                                    jb1Var.resumeWith(new yi9(k2));
+                                                    jb1Var.resumeWith(new bj9(k2));
                                                 }
                                             } else {
                                                 long andIncrement2 = l11.c.getAndIncrement(l11Var);
@@ -102,17 +102,17 @@ public final class k11 implements rtc {
                                                     ek1Var2 = ek1Var4;
                                                 }
                                                 C2 = l11Var.C(ek1Var2, i3, andIncrement2, this);
-                                                y3a y3aVar = ek1Var2;
+                                                b4a b4aVar = ek1Var2;
                                                 if (C2 == n11.m) {
-                                                    a(y3aVar, i3);
+                                                    a(b4aVar, i3);
                                                     break;
                                                 } else if (C2 == n11.o) {
                                                     if (andIncrement2 < l11Var.o()) {
-                                                        y3aVar.b();
+                                                        b4aVar.b();
                                                     }
-                                                    ek1Var4 = y3aVar;
+                                                    ek1Var4 = b4aVar;
                                                 } else if (C2 != n11.n) {
-                                                    y3aVar.b();
+                                                    b4aVar.b();
                                                 } else {
                                                     throw new IllegalStateException("unexpected");
                                                 }
@@ -135,7 +135,7 @@ public final class k11 implements rtc {
                             this.a = C;
                         }
                     } else {
-                        nmb.g("unreachable");
+                        qmb.g("unreachable");
                         return null;
                     }
                 }

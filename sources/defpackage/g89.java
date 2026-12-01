@@ -1,196 +1,128 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.Rect;
 import android.view.View;
-import android.view.ViewGroup;
 import j$.util.Objects;
-public final class g89 extends o54 {
-    public boolean A0;
-    public float B0;
-    public mra s0;
-    public yeb t0;
-    public yeb u0;
-    public d89 v0;
-    public d89 w0;
-    public k99 x0;
-    public lm y0;
-    public lm z0;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class g89 {
+    public final ImageReceiver a;
+    public vl b;
+    public m99 e;
+    public View f;
+    public boolean g;
+    public boolean i;
+    public int j;
+    public PorterDuffColorFilter k;
+    public final Rect c = new Rect();
+    public final int d = bgc.t0;
+    public float h = 1.0f;
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int i;
-        mra mraVar = this.s0;
-        int padding = getPadding();
-        float e = this.z0.e(false, 1.0f);
-        if (e == 1.0f) {
-            this.u0 = null;
-        }
-        canvas.save();
-        float f = this.B0;
-        canvas.scale(f, f, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
-        yeb yebVar = this.u0;
-        if (yebVar != null) {
-            yebVar.e = (int) ((1.0f - e) * 255.0f);
-            yebVar.setBounds(padding, padding, ((int) mraVar.a) - padding, ((int) mraVar.b) - padding);
-            this.u0.draw(canvas);
-        }
-        yeb yebVar2 = this.t0;
-        yebVar2.e = (int) (e * 255.0f);
-        yebVar2.setBounds(padding, padding, ((int) mraVar.a) - padding, ((int) mraVar.b) - padding);
-        this.t0.draw(canvas);
-        Rect rect = gl.Q;
-        float width = (this.t0.getBounds().width() * 0.61f) / 2.0f;
-        rect.set((int) (this.t0.getBounds().centerX() - width), (int) (this.t0.getBounds().centerY() - width), (int) (this.t0.getBounds().centerX() + width), (int) (this.t0.getBounds().centerY() + width));
-        float e2 = this.y0.e(false, 1.0f);
-        this.v0.c(rect);
-        this.w0.c(rect);
-        d89 d89Var = this.v0;
-        if (this.t0.a == 1) {
-            i = -1;
-        } else {
-            i = -16777216;
-        }
-        d89Var.d(i);
-        if (e2 == 1.0f) {
-            this.v0.a(canvas);
-        } else {
-            canvas.save();
-            float f2 = 1.0f - e2;
-            canvas.scale(f2, f2, rect.centerX(), rect.top);
-            d89 d89Var2 = this.w0;
-            d89Var2.h = f2;
-            d89Var2.a(canvas);
-            canvas.restore();
-            canvas.save();
-            canvas.scale(e2, e2, rect.centerX(), rect.bottom);
-            d89 d89Var3 = this.v0;
-            d89Var3.h = e2;
-            d89Var3.a(canvas);
-            canvas.restore();
-        }
-        canvas.restore();
+    public g89(View view) {
+        this.f = view;
+        ImageReceiver imageReceiver = new ImageReceiver(view);
+        this.a = imageReceiver;
+        imageReceiver.A1 = true;
     }
 
-    public k99 getCurrentReaction() {
-        return this.x0;
-    }
-
-    @Override
-    public float getMaxScale() {
-        return 1.8f;
-    }
-
-    @Override
-    public float getMinScale() {
-        return 0.5f;
-    }
-
-    public int getPadding() {
-        return (int) ((this.s0.b - gl.M(84.0f)) / 2.0f);
-    }
-
-    @Override
-    public na9 getSelectionBounds() {
-        ViewGroup viewGroup = (ViewGroup) getParent();
-        if (viewGroup == null) {
-            return new Object();
-        }
-        float scaleX = viewGroup.getScaleX();
-        float scale = (getScale() + 0.4f) * getMeasuredWidth();
-        float f = scale / 2.0f;
-        float f2 = scale * scaleX;
-        return new na9((getPositionX() - f) * scaleX, (getPositionY() - f) * scaleX, f2, f2);
-    }
-
-    @Override
-    public final void k() {
-        mra mraVar = this.s0;
-        setX(getPositionX() - (mraVar.a / 2.0f));
-        setY(getPositionY() - (mraVar.b / 2.0f));
-        m();
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.v0.b(true);
-        this.w0.b(true);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.v0.b(false);
-        this.w0.b(false);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        mra mraVar = this.s0;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) mraVar.a, 1073741824), View.MeasureSpec.makeMeasureSpec((int) mraVar.b, 1073741824));
-    }
-
-    public final void q(boolean z) {
-        yeb yebVar = this.t0;
-        if (!z) {
-            yebVar.a();
-        } else {
-            this.u0 = yebVar;
-            yeb yebVar2 = new yeb(this);
-            this.t0 = yebVar2;
-            if (this.u0.a != 1) {
-                yebVar2.a();
+    public final void a(Canvas canvas) {
+        vl vlVar = this.b;
+        Rect rect = this.c;
+        if (vlVar != null) {
+            ml mlVar = vlVar.k;
+            if (mlVar != null) {
+                mlVar.q0((int) (rect.width() * 0.1f));
             }
-            this.t0.b(this.A0, false);
-            this.t0.c(getScaleX());
-            this.z0.e(true, 0.0f);
-        }
-        invalidate();
-    }
-
-    public final void r(boolean z) {
-        boolean z2 = !this.A0;
-        this.A0 = z2;
-        if (!z) {
-            this.t0.b(z2, z);
+            this.b.setColorFilter(this.k);
+            this.b.setBounds(rect);
+            this.b.setAlpha((int) (this.h * 255.0f));
+            this.b.draw(canvas);
             return;
         }
-        boolean[] zArr = {false};
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        ofFloat.addUpdateListener(new kk(this, zArr, (byte) 24));
-        ofFloat.addListener(new gi8(this, zArr, (byte) 5));
-        ofFloat.setInterpolator(q53.g);
-        ofFloat.setDuration(350L);
-        ofFloat.start();
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.i0(rect.left, rect.top, rect.width(), rect.height());
+        imageReceiver.setAlpha(this.h);
+        imageReceiver.h(canvas, null);
     }
 
-    public final void s(k99 k99Var, boolean z) {
-        if (Objects.equals(this.x0, k99Var)) {
+    public final void b(boolean z) {
+        this.g = z;
+        ImageReceiver imageReceiver = this.a;
+        if (z) {
+            imageReceiver.I();
+            vl vlVar = this.b;
+            if (vlVar != null) {
+                vlVar.b(this.f);
+                return;
+            }
             return;
         }
-        if (!z) {
-            this.x0 = k99Var;
-            this.v0.e(k99Var);
-            invalidate();
-            return;
+        imageReceiver.K();
+        vl vlVar2 = this.b;
+        if (vlVar2 != null) {
+            vlVar2.o(this.f);
         }
-        this.x0 = k99Var;
-        this.w0.e(k99Var);
-        d89 d89Var = this.v0;
-        this.v0 = this.w0;
-        this.w0 = d89Var;
-        this.y0.e(true, 0.0f);
-        invalidate();
     }
 
-    @Override
-    public void setScaleX(float f) {
-        if (getScaleX() != f) {
-            super.setScaleX(f);
-            this.t0.c(f);
-            invalidate();
+    public final void c(Rect rect) {
+        this.c.set(rect);
+    }
+
+    public final void d(int i) {
+        if (this.j != i) {
+            this.j = i;
+            this.k = new PorterDuffColorFilter(this.j, PorterDuff.Mode.SRC_ATOP);
+            View view = this.f;
+            if (view != null) {
+                view.invalidate();
+            }
+        }
+    }
+
+    public final void e(m99 m99Var) {
+        String str;
+        int i;
+        if (!Objects.equals(this.e, m99Var)) {
+            ImageReceiver imageReceiver = this.a;
+            imageReceiver.f();
+            vl vlVar = this.b;
+            if (vlVar != null) {
+                vlVar.o(this.f);
+                this.b = null;
+            }
+            this.e = m99Var;
+            boolean z = this.i;
+            if (z) {
+                str = "60_60_firstframe";
+            } else {
+                str = "60_60";
+            }
+            if (m99Var.f != null) {
+                TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) ov6.d0(this.d).r.get(m99Var.f);
+                if (tL_availableReaction != null) {
+                    imageReceiver.Z(jq5.b(tL_availableReaction.select_animation), str, null, null, sq3.f(tL_availableReaction.select_animation, ctb.m6, 0.2f, null), 0L, "tgs", m99Var, 0);
+                    return;
+                }
+                return;
+            }
+            if (z) {
+                i = 13;
+            } else {
+                i = 1;
+            }
+            vl vlVar2 = new vl(i, bgc.t0, m99Var.g);
+            this.b = vlVar2;
+            if (this.g) {
+                vlVar2.b(this.f);
+            }
+            vl vlVar3 = this.b;
+            this.j = -16777216;
+            PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(-16777216, PorterDuff.Mode.SRC_ATOP);
+            this.k = porterDuffColorFilter;
+            vlVar3.setColorFilter(porterDuffColorFilter);
         }
     }
 }

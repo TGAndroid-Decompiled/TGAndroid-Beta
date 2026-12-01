@@ -1,25 +1,20 @@
 package defpackage;
-public final class d15 implements Runnable {
-    public int a;
-    public int b;
-    public final e3a c;
-    public final j15 d;
 
-    public d15(j15 j15Var, e3a e3aVar) {
-        this.d = j15Var;
-        this.c = e3aVar;
+import android.view.View;
+public final class d15 implements lc9 {
+    public final k15 a;
+
+    public d15(k15 k15Var) {
+        this.a = k15Var;
     }
 
     @Override
-    public final void run() {
-        e3a e3aVar = this.c;
-        int scrollX = e3aVar.getScrollX();
-        int scrollY = e3aVar.getScrollY();
-        j15 j15Var = this.d;
-        j15Var.k = (scrollX - this.a) + j15Var.k;
-        j15Var.l = (scrollY - this.b) + j15Var.l;
-        this.a = scrollX;
-        this.b = scrollY;
-        j15Var.g++;
+    public final void b(View view) {
+        this.a.i++;
+    }
+
+    @Override
+    public final void c() {
+        this.a.i++;
     }
 }

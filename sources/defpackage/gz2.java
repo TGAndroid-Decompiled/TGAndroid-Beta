@@ -17,12 +17,12 @@ public final class gz2 extends Drawable {
     public final Paint f;
     public final Object g;
 
-    public gz2(uv9 uv9Var) {
-        this.g = uv9Var;
+    public gz2(xv9 xv9Var) {
+        this.g = xv9Var;
         TextPaint textPaint = new TextPaint(1);
         this.b = textPaint;
         this.f = new Paint(1);
-        String M0 = ue6.M0(2131743118, null);
+        String M0 = ve6.M0(2131743118, null);
         this.c = M0;
         this.d = new RectF();
         textPaint.setTextSize(gl.M(11.0f));
@@ -57,13 +57,13 @@ public final class gz2 extends Drawable {
                 int i = bounds2.left;
                 int M = gl.M(6.0f) + bounds2.left;
                 float f = this.e;
-                rectF.set(gl.M(6.0f) + i, bounds2.top, jm9.v(16.0f, (int) Math.ceil(f), M), bounds2.bottom);
-                uv9 uv9Var = (uv9) obj;
-                paint.setColor(yn2.f(uv9Var.x0, -12761513, -1163700));
+                rectF.set(gl.M(6.0f) + i, bounds2.top, mm9.v(16.0f, (int) Math.ceil(f), M), bounds2.bottom);
+                xv9 xv9Var = (xv9) obj;
+                paint.setColor(yn2.f(xv9Var.x0, -12761513, -1163700));
                 canvas.drawRoundRect(rectF, gl.M(9.0f), gl.M(9.0f), paint);
                 Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
                 canvas.drawText(this.c, rectF.centerX() - (f / 2.0f), et2.B(fontMetrics.ascent, fontMetrics.descent, 2.0f, rectF.centerY()), textPaint);
-                if (uv9Var.w0) {
+                if (xv9Var.w0) {
                     paint.setColor(-1163700);
                     canvas.drawCircle(rectF.right + gl.M(10.0f), rectF.centerY(), gl.M(4.0f), paint);
                     return;
@@ -89,8 +89,8 @@ public final class gz2 extends Drawable {
             case 0:
                 return (int) (gl.M(23.0f) + this.e);
             default:
-                int v = jm9.v(16.0f, (int) Math.ceil(this.e), gl.M(6.0f));
-                if (((uv9) this.g).w0) {
+                int v = mm9.v(16.0f, (int) Math.ceil(this.e), gl.M(6.0f));
+                if (((xv9) this.g).w0) {
                     i = gl.M(14.0f);
                 } else {
                     i = 0;

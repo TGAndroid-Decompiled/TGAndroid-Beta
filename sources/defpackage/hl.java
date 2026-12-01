@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class hl extends nmc {
+public abstract class hl extends qmc {
 }

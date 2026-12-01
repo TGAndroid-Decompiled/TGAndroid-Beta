@@ -1,16 +1,16 @@
 package defpackage;
-public final class nlf {
-    public final fef a;
-    public final vdf b;
-    public final smf c;
-    public final bod d;
-    public final bod e;
 
-    public nlf(dn2 dn2Var) {
-        this.a = (fef) dn2Var.b;
-        this.b = (vdf) dn2Var.c;
-        this.c = (smf) dn2Var.d;
-        this.d = (bod) dn2Var.e;
-        this.e = (bod) dn2Var.f;
+import android.os.Build;
+public abstract class nlf {
+    public static final int a;
+
+    static {
+        int i;
+        if (Build.VERSION.SDK_INT >= 31) {
+            i = 33554432;
+        } else {
+            i = 0;
+        }
+        a = i;
     }
 }

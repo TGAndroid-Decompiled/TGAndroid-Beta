@@ -1,8 +1,11 @@
 package defpackage;
 
-import java.util.List;
-public interface yq7 {
-    void a(int i);
-
-    List b();
+import android.graphics.Path;
+import android.graphics.RectF;
+public final class yq7 {
+    public byte a;
+    public boolean b;
+    public boolean c;
+    public Path d;
+    public RectF e;
 }

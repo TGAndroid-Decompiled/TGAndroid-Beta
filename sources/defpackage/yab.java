@@ -1,49 +1,103 @@
 package defpackage;
 
-import java.io.File;
-import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.TLRPC;
-public final class yab implements phc {
-    public final byte a;
-    public final zab b;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.tgnet.tl.TL_stories;
+public final class yab extends wab {
+    public final ArrayList C;
 
-    public yab(zab zabVar, byte b) {
-        this.a = b;
-        this.b = zabVar;
+    public yab(int i, ArrayList arrayList) {
+        super(i, 0L, 3, -1, null);
+        this.C = new ArrayList();
+        F(arrayList);
+    }
+
+    public final void F(ArrayList arrayList) {
+        int i;
+        ArrayList arrayList2 = this.i;
+        arrayList2.size();
+        int i2 = 0;
+        int i3 = 0;
+        while (true) {
+            int size = arrayList.size();
+            i = this.c;
+            if (i2 >= size) {
+                break;
+            }
+            TL_stories.StoryItem storyItem = (TL_stories.StoryItem) arrayList.get(i2);
+            if (storyItem != null) {
+                storyItem.messageId = arrayList2.size();
+                a87 a87Var = new a87(i, storyItem);
+                a87Var.r0(false);
+                ArrayList arrayList3 = new ArrayList();
+                arrayList3.add(Integer.valueOf(arrayList2.size()));
+                this.C.add(arrayList3);
+                arrayList2.add(a87Var);
+                i3++;
+            }
+            i2++;
+        }
+        if (i3 > 0) {
+            nr7.f(i).k(nr7.A5, this);
+        }
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        zab zabVar = this.b;
-        switch (b) {
-            case 0:
-                zcb zcbVar = zabVar.c;
-                zcbVar.c0 = (TLRPC.Document) obj;
-                TLRPC.TL_inputFileStoryDocument tL_inputFileStoryDocument = new TLRPC.TL_inputFileStoryDocument();
-                TLRPC.Document document = zcbVar.c0;
-                int i = fg7.s5;
-                TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
-                tL_inputDocument.id = document.id;
-                tL_inputDocument.access_hash = document.access_hash;
-                tL_inputDocument.file_reference = document.file_reference;
-                tL_inputFileStoryDocument.doc = tL_inputDocument;
-                zabVar.c(tL_inputFileStoryDocument);
-                return;
-            default:
-                pjc pjcVar = (pjc) obj;
-                zabVar.G = pjcVar;
-                zabVar.F.r0 = pjcVar;
-                zabVar.E = pjcVar.r / 1000;
-                if (pjcVar.b()) {
-                    MediaController.z().j0(zabVar.F, false, false, false);
-                    return;
-                } else if (new File(zabVar.F.r0.o).renameTo(new File(zabVar.e))) {
-                    ud4.H(zabVar.N.a).j0(false, 33554432, zabVar.e, false);
-                    return;
-                } else {
-                    return;
-                }
+    public final a87 f(int i) {
+        if (i >= 0) {
+            ArrayList arrayList = this.i;
+            if (i < arrayList.size()) {
+                return (a87) arrayList.get(i);
+            }
+            return null;
         }
+        return null;
+    }
+
+    @Override
+    public final int g() {
+        return this.i.size();
+    }
+
+    @Override
+    public final ArrayList h() {
+        return new ArrayList(this.C);
+    }
+
+    @Override
+    public final int i() {
+        return this.i.size();
+    }
+
+    @Override
+    public final boolean k() {
+        return false;
+    }
+
+    @Override
+    public final boolean l() {
+        return false;
+    }
+
+    @Override
+    public final boolean q(int i, List list, boolean z) {
+        return false;
+    }
+
+    @Override
+    public final boolean r(int i) {
+        return false;
+    }
+
+    @Override
+    public final void j() {
+    }
+
+    @Override
+    public final void s() {
+    }
+
+    @Override
+    public final void x() {
     }
 }

@@ -1,17 +1,10 @@
 package defpackage;
-public final class o4e implements dv7 {
-    public static final o4e a = new Object();
+public final class o4e {
+    public final ftd a;
+    public final p4e b;
 
-    static {
-        ksb.z(ksb.o(ohd.class, new lgd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public o4e(ftd ftdVar, String str, Object[] objArr) {
+        this.a = ftdVar;
+        this.b = new p4e(ftdVar.getClass(), str, objArr);
     }
 }

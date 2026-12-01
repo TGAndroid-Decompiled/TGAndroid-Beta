@@ -1,36 +1,17 @@
 package defpackage;
+public final class upd implements gv7 {
+    public static final upd a = new Object();
 
-import java.io.Serializable;
-import java.util.Comparator;
-public final class upd extends rvd implements Serializable {
-    public final Comparator a;
-
-    public upd(Comparator comparator) {
-        comparator.getClass();
-        this.a = comparator;
+    static {
+        nsb.z(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, new mhd(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
-        return this.a.compare(obj, obj2);
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
         }
-        if (obj instanceof upd) {
-            return this.a.equals(((upd) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString();
+        throw new ClassCastException();
     }
 }

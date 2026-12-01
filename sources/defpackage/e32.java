@@ -13,7 +13,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
-public final class e32 extends x12 implements gr7 {
+public final class e32 extends x12 implements jr7 {
     public final ax0 J;
     public boolean K;
     public long L;
@@ -26,7 +26,7 @@ public final class e32 extends x12 implements gr7 {
     public boolean S;
     public final y22 T;
     public final zw0 U;
-    public final oqa V;
+    public final rqa V;
     public final a8 W;
     public final a8 a0;
     public int b0;
@@ -42,47 +42,47 @@ public final class e32 extends x12 implements gr7 {
     public boolean l0;
     public int m0;
 
-    public e32(j22 j22Var, vsb vsbVar, Context context) {
-        super(j22Var, vsbVar, context);
+    public e32(j22 j22Var, ysb ysbVar, Context context) {
+        super(j22Var, ysbVar, context);
         this.h0 = new u22(this, (byte) 2);
         this.k0 = new Paint();
         this.m0 = -1;
-        oqa a = this.d.h2.F().a(0, 2131231250);
+        rqa a = this.d.h2.F().a(0, 2131231250);
         this.V = a;
         a.setVisibility(8);
-        a.e(2131296502, 2131232080, ue6.M0(2131752885, null));
-        a8 e = a.e(2131296508, 2131232368, ue6.M0(2131752870, null));
+        a.e(2131296502, 2131232080, ve6.M0(2131752885, null));
+        a8 e = a.e(2131296508, 2131232368, ve6.M0(2131752870, null));
         this.W = e;
         e.setVisibility(8);
-        a.e(2131296506, 2131232350, ue6.M0(2131752884, null));
-        a8 e2 = a.e(2131296492, 2131232191, ue6.M0(2131754383, null));
+        a.e(2131296506, 2131232350, ve6.M0(2131752884, null));
+        a8 e2 = a.e(2131296492, 2131232191, ve6.M0(2131754383, null));
         this.a0 = e2;
         e2.setVisibility(8);
-        a.e(2131296512, 2131231842, ue6.M0(2131752867, null));
-        a.e(2131296507, 2131232341, ue6.M0(2131752883, null));
-        a.e(2131296497, 2131232116, ue6.M0(2131752888, null));
-        ax0 ax0Var = new ax0(this, context, vsbVar, zsb.v0(zsb.h5, this.c), (byte) 1);
+        a.e(2131296512, 2131231842, ve6.M0(2131752867, null));
+        a.e(2131296507, 2131232341, ve6.M0(2131752883, null));
+        a.e(2131296497, 2131232116, ve6.M0(2131752888, null));
+        ax0 ax0Var = new ax0(this, context, ysbVar, ctb.v0(ctb.h5, this.c), (byte) 1);
         this.J = ax0Var;
         zw0 zw0Var = new zw0((byte) 1, context, this);
         this.U = zw0Var;
-        zw0Var.addView(ax0Var, rxe.c(-1.0f, -1));
+        zw0Var.addView(ax0Var, uxe.c(-1.0f, -1));
         zw0Var.setScrollListener(new u22(this, (byte) 3));
         zw0Var.setScrollEndListener(new u22(this, (byte) 4));
         zw0Var.setDelegate(new v22(this));
         zw0Var.setIsKeyboardVisible(new v22(this));
-        addView(zw0Var, rxe.c(-1.0f, -1));
-        y22 y22Var = new y22(context, vsbVar);
+        addView(zw0Var, uxe.c(-1.0f, -1));
+        y22 y22Var = new y22(context, ysbVar);
         this.T = y22Var;
-        addView(y22Var, rxe.d(-1, -2.0f, 80, 0.0f, 0.0f, 0.0f, 84.0f));
+        addView(y22Var, uxe.d(-1, -2.0f, 80, 0.0f, 0.0f, 0.0f, 84.0f));
         ax0Var.setWebViewProgressListener(new fw(this, (byte) 5));
-        kr7.e().b(this, kr7.q4);
+        nr7.e().b(this, nr7.q4);
     }
 
     private int getCaptureColor() {
         if (this.d0) {
             return this.e0;
         }
-        return zsb.v0(zsb.h5, this.c);
+        return ctb.v0(ctb.h5, this.c);
     }
 
     @Override
@@ -157,9 +157,9 @@ public final class e32 extends x12 implements gr7 {
             y22Var.setVisibility(0);
             ax0Var.setBotUser(fg7.s1(this.Q).X1(Long.valueOf(this.L)));
             ax0Var.p(this.Q, this.L);
-            kr7.f(ax0Var.N).d(new nu0(ax0Var, (byte) 1));
+            nr7.f(ax0Var.N).d(new nu0(ax0Var, (byte) 1));
         } else if (i == 2131296497) {
-            ArrayList<TLRPC.TL_attachMenuBot> arrayList = nv6.d0(this.Q).b.bots;
+            ArrayList<TLRPC.TL_attachMenuBot> arrayList = ov6.d0(this.Q).b.bots;
             int size = arrayList.size();
             while (i2 < size) {
                 TLRPC.TL_attachMenuBot tL_attachMenuBot = arrayList.get(i2);
@@ -175,11 +175,11 @@ public final class e32 extends x12 implements gr7 {
             ax0Var.Q = System.currentTimeMillis();
             ax0Var.v("settings_button_pressed", null);
         } else if (i == 2131296492) {
-            nv6.d0(this.Q).z0(this.L, nv6.f2 ? 1 : 0, null);
+            ov6.d0(this.Q).z0(this.L, ov6.f2 ? 1 : 0, null);
         } else if (i == 2131296512) {
-            y01.u(getContext(), ue6.M0(2131752866, null));
+            y01.u(getContext(), ve6.M0(2131752866, null));
         } else if (i == 2131296507) {
-            fg9.z0(this.Q, getContext(), new p31(a21.a(getContext()), this.c), this.L);
+            ig9.z0(this.Q, getContext(), new p31(a21.a(getContext()), this.c), this.L);
         }
     }
 
@@ -208,12 +208,12 @@ public final class e32 extends x12 implements gr7 {
 
     @Override
     public final void T(x12 x12Var) {
-        CharSequence r = lgc.r(fg7.s1(this.Q).X1(Long.valueOf(this.L)));
+        CharSequence r = ogc.r(fg7.s1(this.Q).X1(Long.valueOf(this.L)));
         int i = 0;
         try {
             TextPaint textPaint = new TextPaint();
             textPaint.setTextSize(gl.M(20.0f));
-            r = yw3.m(r, textPaint.getFontMetricsInt(), false, null, 0);
+            r = zw3.m(r, textPaint.getFontMetricsInt(), false, null, 0);
         } catch (Exception unused) {
         }
         setHeaderTitle(r);
@@ -271,11 +271,11 @@ public final class e32 extends x12 implements gr7 {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getContext());
             hd hdVar = alertDialog$Builder.a;
             hdVar.S = str;
-            hdVar.U = ue6.M0(2131752890, null);
-            alertDialog$Builder.j(ue6.M0(2131752889, null), new v22(this));
-            alertDialog$Builder.g(ue6.M0(2131752562, null), null);
+            hdVar.U = ve6.M0(2131752890, null);
+            alertDialog$Builder.j(ve6.M0(2131752889, null), new v22(this));
+            alertDialog$Builder.g(ve6.M0(2131752562, null), null);
             hdVar.show();
-            xtb.X((TextView) hdVar.c(-1), zsb.q7, this.c);
+            aub.X((TextView) hdVar.c(-1), ctb.q7, this.c);
             return false;
         }
         this.d.dismiss();
@@ -303,7 +303,7 @@ public final class e32 extends x12 implements gr7 {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = kr7.z1;
+        int i3 = nr7.z1;
         ax0 ax0Var = this.J;
         if (i == i3) {
             if (this.N == ((Long) objArr[0]).longValue()) {
@@ -311,8 +311,8 @@ public final class e32 extends x12 implements gr7 {
                 this.S = true;
                 this.d.dismiss();
             }
-        } else if (i == kr7.q4) {
-            ax0Var.n.b(zsb.v0(zsb.h5, this.c), 153);
+        } else if (i == nr7.q4) {
+            ax0Var.n.b(ctb.v0(ctb.h5, this.c), 153);
         }
     }
 
@@ -454,15 +454,15 @@ public final class e32 extends x12 implements gr7 {
 
     @Override
     public final void w() {
-        kr7.f(this.Q).n(this, kr7.z1);
-        kr7.e().n(this, kr7.q4);
-        nqa F = this.d.h2.F();
-        oqa oqaVar = this.V;
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = oqaVar.b;
+        nr7.f(this.Q).n(this, nr7.z1);
+        nr7.e().n(this, nr7.q4);
+        qqa F = this.d.h2.F();
+        rqa rqaVar = this.V;
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = rqaVar.b;
         if (actionBarPopupWindow$ActionBarPopupWindowLayout != null) {
             actionBarPopupWindow$ActionBarPopupWindowLayout.d();
         }
-        F.removeView(oqaVar);
+        F.removeView(rqaVar);
         this.J.f();
         this.g0 = true;
         gl.r(this.h0);

@@ -1,4 +1,12 @@
 package defpackage;
+
+import java.util.List;
 public interface kjb {
-    public static final fc9 A = new fc9((byte) 16);
+    int h(long j);
+
+    long u(int i);
+
+    List w(long j);
+
+    int y();
 }

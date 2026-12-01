@@ -4,8 +4,8 @@ import java.util.ArrayDeque;
 public final class ec3 {
     public final byte[] a = new byte[8];
     public final ArrayDeque b = new ArrayDeque();
-    public final cic c = new cic();
-    public sq3 d;
+    public final fic c = new fic();
+    public tq3 d;
     public byte e;
     public int f;
     public long g;

@@ -12,7 +12,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class c implements ihc {
+public final class c implements lhc {
     public final byte a;
     public final Object b;
 
@@ -22,7 +22,7 @@ public final class c implements ihc {
     }
 
     private final void b(Object obj, Object obj2) {
-        lec lecVar;
+        oec oecVar;
         s41 s41Var = (s41) this.b;
         s41Var.M.dismiss();
         s41Var.E = (String) obj;
@@ -32,8 +32,8 @@ public final class c implements ihc {
         s41Var.n.setSticker(s41Var.E);
         s41Var.f0(true);
         va vaVar = s41Var.a;
-        if (vaVar != null && (lecVar = vaVar.g3) != null) {
-            lecVar.O(true);
+        if (vaVar != null && (oecVar = vaVar.g3) != null) {
+            oecVar.O(true);
         }
     }
 
@@ -41,20 +41,20 @@ public final class c implements ihc {
         TLRPC.Chat M0;
         w91 w91Var = (w91) this.b;
         ArrayList arrayList = (ArrayList) obj;
-        lec lecVar = (lec) obj2;
+        oec oecVar = (oec) obj2;
         boolean isEmpty = w91Var.G.isEmpty();
         ArrayList arrayList2 = w91Var.x;
         boolean isEmpty2 = arrayList2.isEmpty();
         if (!isEmpty || !isEmpty2) {
-            cdc c = cdc.c(1, 2131231777, ue6.M0(2131749236, null));
+            fdc c = fdc.c(1, 2131231777, ve6.M0(2131749236, null));
             c.r = true;
             arrayList.add(c);
             if (!w91Var.getUserConfig().X && !w91Var.getMessagesController().E3()) {
-                cdc c2 = cdc.c(2, 2131231771, ue6.M0(2131749207, null));
+                fdc c2 = fdc.c(2, 2131231771, ve6.M0(2131749207, null));
                 c2.r = true;
                 arrayList.add(c2);
             }
-            arrayList.add(cdc.C(null));
+            arrayList.add(fdc.D(null));
         }
         int i = 0;
         if (!isEmpty) {
@@ -68,13 +68,13 @@ public final class c implements ihc {
                 if (l != null && (M0 = w91Var.getMessagesController().M0(l)) != null) {
                     y81 y81Var = new y81(w91Var, (byte) 0);
                     int i3 = u91.b;
-                    cdc K = cdc.K(u91.class);
-                    K.H = M0;
-                    K.E = y81Var;
-                    arrayList.add(K);
+                    fdc L = fdc.L(u91.class);
+                    L.H = M0;
+                    L.E = y81Var;
+                    arrayList.add(L);
                 }
             }
-            arrayList.add(cdc.C(null));
+            arrayList.add(fdc.D(null));
         }
         if (!isEmpty2) {
             int size2 = arrayList2.size();
@@ -84,16 +84,16 @@ public final class c implements ihc {
                 t91 t91Var = (t91) obj4;
                 t tVar = new t(w91Var, t91Var, (byte) 29);
                 int i4 = r91.b;
-                cdc K2 = cdc.K(r91.class);
-                K2.H = t91Var;
-                K2.E = tVar;
-                K2.L(w91Var.e0(t91Var.c));
-                arrayList.add(K2);
+                fdc L2 = fdc.L(r91.class);
+                L2.H = t91Var;
+                L2.E = tVar;
+                L2.M(w91Var.e0(t91Var.c));
+                arrayList.add(L2);
             }
             if (!w91Var.F) {
-                arrayList.add(cdc.q(-1, 8));
-                arrayList.add(cdc.q(-2, 8));
-                arrayList.add(cdc.q(-3, 8));
+                arrayList.add(fdc.q(-1, 8));
+                arrayList.add(fdc.q(-2, 8));
+                arrayList.add(fdc.q(-3, 8));
             }
         }
     }
@@ -111,7 +111,7 @@ public final class c implements ihc {
                 runnable.run();
                 return;
             }
-            fv3 editText = xb1Var.getEditText();
+            gv3 editText = xb1Var.getEditText();
             canvas.translate(-editText.q0, 0.0f);
             canvas.saveLayerAlpha(0.0f, 0.0f, dc1Var.H.getWidth(), dc1Var.H.getHeight(), 255, 31);
             rectF.set(0.0f, 1.0f, dc1Var.H.getWidth(), dc1Var.H.getHeight() - 1);
@@ -124,7 +124,7 @@ public final class c implements ihc {
             return;
         }
         Paint c = dc1Var.Q.c(1.0f);
-        fv3 editText2 = xb1Var.getEditText();
+        gv3 editText2 = xb1Var.getEditText();
         if (c != null) {
             i = -1;
         } else {
@@ -135,7 +135,7 @@ public final class c implements ihc {
             runnable.run();
             return;
         }
-        fv3 editText3 = xb1Var.getEditText();
+        gv3 editText3 = xb1Var.getEditText();
         canvas.saveLayerAlpha(0.0f, 0.0f, editText3.getWidth(), editText3.getHeight(), 255, 31);
         runnable.run();
         canvas.drawRect(0.0f, 0.0f, editText3.getWidth(), editText3.getHeight(), c);
@@ -143,16 +143,16 @@ public final class c implements ihc {
     }
 
     private final void e(Object obj, Object obj2) {
-        ((bh1) this.b).C0((ArrayList) obj, (lec) obj2);
+        ((bh1) this.b).C0((ArrayList) obj, (oec) obj2);
     }
 
     private final void f(Object obj, Object obj2) {
         int i;
         int i2;
-        e6b e6bVar;
+        h6b h6bVar;
         wj1 wj1Var = (wj1) this.b;
         ArrayList arrayList = (ArrayList) obj;
-        lec lecVar = (lec) obj2;
+        oec oecVar = (oec) obj2;
         wj1Var.R0 = -1;
         TLRPC.Chat M0 = fg7.s1(wj1Var.o0).M0(Long.valueOf(-wj1Var.p0));
         TLRPC.ChatFull N0 = fg7.s1(wj1Var.o0).N0(-wj1Var.p0);
@@ -162,36 +162,36 @@ public final class c implements ihc {
             i = -1;
         }
         if (wj1Var.b1) {
-            arrayList.add(cdc.g(wj1Var.s0));
-            e6b e6bVar2 = wj1Var.l1;
-            if (e6bVar2 != null && !e6bVar2.l) {
-                arrayList.add(cdc.h(5, i, e6bVar2));
-                arrayList.add(cdc.B(-1, null));
+            arrayList.add(fdc.g(wj1Var.s0));
+            h6b h6bVar2 = wj1Var.l1;
+            if (h6bVar2 != null && !h6bVar2.l) {
+                arrayList.add(fdc.h(5, i, h6bVar2));
+                arrayList.add(fdc.C(-1, null));
             }
-            e6b e6bVar3 = wj1Var.m1;
-            if (e6bVar3 != null && !e6bVar3.l) {
-                arrayList.add(cdc.h(2, i, e6bVar3));
-                arrayList.add(cdc.B(-2, null));
+            h6b h6bVar3 = wj1Var.m1;
+            if (h6bVar3 != null && !h6bVar3.l) {
+                arrayList.add(fdc.h(2, i, h6bVar3));
+                arrayList.add(fdc.C(-2, null));
             }
         }
-        if (wj1Var.c1 && (e6bVar = wj1Var.n1) != null && !e6bVar.l) {
-            arrayList.add(cdc.h(2, i, e6bVar));
-            arrayList.add(cdc.B(-3, null));
+        if (wj1Var.c1 && (h6bVar = wj1Var.n1) != null && !h6bVar.l) {
+            arrayList.add(fdc.h(2, i, h6bVar));
+            arrayList.add(fdc.C(-3, null));
         }
         if (wj1Var.o1) {
-            arrayList.add(cdc.b(ue6.M0(2131748131, null)));
-            arrayList.add(cdc.v(wj1Var.p1));
-            arrayList.add(cdc.v(wj1Var.q1));
-            arrayList.add(cdc.v(wj1Var.r1));
-            arrayList.add(cdc.B(-4, wj1Var.u0));
+            arrayList.add(fdc.b(ve6.M0(2131748131, null)));
+            arrayList.add(fdc.w(wj1Var.p1));
+            arrayList.add(fdc.w(wj1Var.q1));
+            arrayList.add(fdc.w(wj1Var.r1));
+            arrayList.add(fdc.C(-4, wj1Var.u0));
         }
         if (M0 != null && M0.creator) {
             if (wj1Var.b1) {
-                arrayList.add(cdc.b(ue6.M0(2131748152, null)));
-                arrayList.add(cdc.k(wj1Var.w0));
-                arrayList.add(cdc.B(-5, wj1Var.t0));
+                arrayList.add(fdc.b(ve6.M0(2131748152, null)));
+                arrayList.add(fdc.k(wj1Var.w0));
+                arrayList.add(fdc.C(-5, wj1Var.t0));
                 int f = fg7.s1(wj1Var.o0).l4.c2.f();
-                String M02 = ue6.M0(2131748111, null);
+                String M02 = ve6.M0(2131748111, null);
                 boolean z = false;
                 if (wj1Var.r0 < f) {
                     i2 = f;
@@ -207,30 +207,30 @@ public final class c implements ihc {
                     spannableStringBuilder.setSpan(zn2Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
                     M02 = spannableStringBuilder;
                 }
-                cdc i3 = cdc.i(1, M02);
+                fdc i3 = fdc.i(1, M02);
                 if (wj1Var.r0 >= f && wj1Var.j1) {
                     z = true;
                 }
-                i3.L(z);
+                i3.M(z);
                 arrayList.add(i3);
-                arrayList.add(cdc.B(-8, ue6.M0(2131748110, null)));
+                arrayList.add(fdc.C(-8, ve6.M0(2131748110, null)));
             }
             if (wj1Var.c1) {
-                arrayList.add(cdc.b(ue6.M0(2131748119, null)));
-                arrayList.add(cdc.j(3, wj1Var.C0));
-                arrayList.add(cdc.B(-6, wj1Var.v0));
+                arrayList.add(fdc.b(ve6.M0(2131748119, null)));
+                arrayList.add(fdc.j(3, wj1Var.C0));
+                arrayList.add(fdc.C(-6, wj1Var.v0));
             }
         }
         if (ae2.V(fg7.s1(wj1Var.o0).M0(Long.valueOf(-wj1Var.p0))) && fg7.s1(wj1Var.o0).l4.L2.f) {
-            arrayList.add(xb.i(4, zsb.v0(zsb.lk, wj1Var.n0), ha2.a0(ue6.M0(2131752441, null)), ue6.M0(2131752442, null)));
-            arrayList.add(cdc.B(-7, null));
+            arrayList.add(xb.i(4, ctb.v0(ctb.lk, wj1Var.n0), ha2.a0(ve6.M0(2131752441, null)), ve6.M0(2131752442, null)));
+            arrayList.add(fdc.C(-7, null));
         }
         if (wj1Var.a1.a()) {
             wj1Var.R0 = arrayList.size();
-            arrayList.add(cdc.n(wj1Var.T0, -2));
+            arrayList.add(fdc.n(wj1Var.T0, -2));
             return;
         }
-        arrayList.add(cdc.B(-10, null));
+        arrayList.add(fdc.C(-10, null));
     }
 
     private final void g(Object obj, Object obj2) {
@@ -238,7 +238,7 @@ public final class c implements ihc {
         String str;
         qj1 qj1Var = (qj1) this.b;
         ArrayList arrayList2 = (ArrayList) obj;
-        lec lecVar = (lec) obj2;
+        oec oecVar = (oec) obj2;
         sj1 sj1Var = qj1Var.f;
         int i = qj1Var.d;
         int i2 = sj1.y;
@@ -252,11 +252,11 @@ public final class c implements ihc {
         while (i3 < size) {
             Object obj3 = arrayList.get(i3);
             i3++;
-            int i4 = c4b.b;
-            cdc K = cdc.K(c4b.class);
-            K.H = (TL_stars.StarsTransaction) obj3;
-            K.r = true;
-            arrayList2.add(K);
+            int i4 = f4b.b;
+            fdc L = fdc.L(f4b.class);
+            L.H = (TL_stars.StarsTransaction) obj3;
+            L.r = true;
+            arrayList2.add(L);
         }
         if (i == 0) {
             str = sj1Var.s;
@@ -264,14 +264,14 @@ public final class c implements ihc {
             str = sj1Var.h;
         }
         if (!TextUtils.isEmpty(str)) {
-            arrayList2.add(cdc.q(arrayList2.size(), 7));
-            arrayList2.add(cdc.q(arrayList2.size(), 7));
-            arrayList2.add(cdc.q(arrayList2.size(), 7));
+            arrayList2.add(fdc.q(arrayList2.size(), 7));
+            arrayList2.add(fdc.q(arrayList2.size(), 7));
+            arrayList2.add(fdc.q(arrayList2.size(), 7));
         }
     }
 
     private final void h(Object obj, Object obj2) {
-        ((ChatActivityEnterView) this.b).y0((Canvas) obj, (hhc) obj2);
+        ((ChatActivityEnterView) this.b).y0((Canvas) obj, (khc) obj2);
     }
 
     private final void i(java.lang.Object r21, java.lang.Object r22) {

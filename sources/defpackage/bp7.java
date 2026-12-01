@@ -1,510 +1,215 @@
 package defpackage;
 
-import android.content.Intent;
+import android.content.Context;
 import android.graphics.RectF;
-import android.location.Address;
-import android.location.Geocoder;
-import android.net.Uri;
-import android.os.Bundle;
-import android.text.TextUtils;
-import android.util.SparseArray;
-import android.view.View;
-import java.io.File;
-import java.nio.ByteBuffer;
 import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Locale;
-import org.telegram.messenger.NotificationBadge$ZukHomeBadger;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.tgnet.tl.TL_feed;
 import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tgnet.tl.TL_update;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.NotificationsCustomSettingsActivity;
-import org.telegram.ui.PasscodeActivity;
-import org.telegram.ui.PasskeysActivity;
+import org.telegram.ui.PrivacyControlActivity;
+import org.telegram.ui.PrivacySettingsActivity;
 import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.TwoStepVerificationActivity;
 import org.telegram.ui.p;
-public final class bp7 implements Runnable {
+public final class bp7 implements RequestDelegate {
     public final byte a;
     public final Object b;
     public final Object c;
 
     public bp7(Object obj, Object obj2, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = obj2;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final void run() {
-        long j;
-        p31 Y;
-        h31 Q;
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        String G;
-        switch (this.a) {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
             case 0:
-                TLRPC.User user = (TLRPC.User) this.b;
-                ((dp7) this.c).dismiss();
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    S.presentFragment(ProfileActivity.P2(user.id));
-                    return;
-                }
+                gl.d3(new zg7((ep7) obj2, tLObject, (a65) obj, (byte) 8));
                 return;
             case 1:
-                ((z55) this.c).a((TLRPC.User) this.b);
+                gq7 gq7Var = (gq7) obj2;
+                gq7Var.getClass();
+                gl.d3(new zg7(gq7Var, tLObject, (TL_feed.TL_feed_setInterestCategories) obj, (byte) 9));
                 return;
             case 2:
-                dq7 dq7Var = (dq7) this.c;
-                TLObject tLObject = (TLObject) this.b;
-                ArrayList arrayList = dq7Var.c;
-                aq7[] aq7VarArr = dq7Var.b;
-                HashSet hashSet = dq7Var.e;
-                HashSet hashSet2 = dq7Var.d;
-                if (!dq7Var.h) {
-                    dq7Var.n = false;
-                    if (!(tLObject instanceof TL_feed.TL_interestCategories)) {
-                        dq7Var.r = true;
-                        dq7.a1(aq7VarArr[0]);
-                        return;
-                    }
-                    TL_feed.TL_interestCategories tL_interestCategories = (TL_feed.TL_interestCategories) tLObject;
-                    arrayList.clear();
-                    arrayList.addAll(tL_interestCategories.categories);
-                    if (!dq7Var.f && hashSet2.equals(hashSet)) {
-                        hashSet2.clear();
-                        hashSet2.addAll(tL_interestCategories.selected);
-                        hashSet.clear();
-                        hashSet.addAll(tL_interestCategories.selected);
-                    }
-                    dq7Var.b1(false);
-                    dq7.a1(aq7VarArr[0]);
-                    return;
-                }
+                ((q48) obj2).a(tL_error, (TLRPC.TL_secureValue) tLObject, (TLRPC.TL_secureValue) obj);
                 return;
             case 3:
-                ((mq7) this.c).a.presentFragment(ov1.fa(((TLRPC.User) this.b).id));
+                gl.d3(new zg7((f58) obj2, tL_error, (TL_account.verifyPhone) obj, (byte) 24));
                 return;
             case 4:
-                ((mq7) this.c).a.presentFragment(ProfileActivity.P2(((TLRPC.User[]) this.b)[0].id));
-                return;
+                p pVar = (p) obj2;
+                TLObject tLObject2 = (TLObject) obj;
+                pVar.getClass();
+                if (tLObject instanceof TLRPC.TL_payments_validatedRequestedInfo) {
+                    gl.d3(new l68(pVar, (TLRPC.TL_payments_validatedRequestedInfo) tLObject, (byte) 0));
+                    return;
+                } else {
+                    gl.d3(new k68(pVar, tL_error, tLObject2, (byte) 1));
+                    return;
+                }
             case 5:
-                y01.r(((mq7) this.c).a.getParentActivity(), Uri.parse(((TLRPC.TL_bankCardOpenUrl) this.b).url), true, false);
+                p pVar2 = (p) obj2;
+                TLRPC.TL_payments_sendPaymentForm tL_payments_sendPaymentForm = (TLRPC.TL_payments_sendPaymentForm) obj;
+                if (tLObject != null) {
+                    if (tLObject instanceof TLRPC.TL_payments_paymentResult) {
+                        shc shcVar = pVar2.d1;
+                        if (shcVar != null) {
+                            shcVar.a((TLRPC.TL_payments_paymentResult) tLObject);
+                            return;
+                        }
+                        TLRPC.Updates updates = ((TLRPC.TL_payments_paymentResult) tLObject).updates;
+                        TLRPC.Message[] messageArr = new TLRPC.Message[1];
+                        int size = updates.updates.size();
+                        int i = 0;
+                        while (true) {
+                            if (i < size) {
+                                TLRPC.Update update = updates.updates.get(i);
+                                if (update instanceof TL_update.TL_updateNewMessage) {
+                                    messageArr[0] = ((TL_update.TL_updateNewMessage) update).message;
+                                } else if (update instanceof TL_update.TL_updateNewChannelMessage) {
+                                    messageArr[0] = ((TL_update.TL_updateNewChannelMessage) update).message;
+                                } else {
+                                    i++;
+                                }
+                            }
+                        }
+                        pVar2.getMessagesController().Y3(updates, false);
+                        gl.d3(new l68(pVar2, messageArr, (byte) 1));
+                        return;
+                    } else if (tLObject instanceof TLRPC.TL_payments_paymentVerificationNeeded) {
+                        gl.d3(new l68(pVar2, (TLRPC.TL_payments_paymentVerificationNeeded) tLObject, (byte) 2));
+                        return;
+                    } else {
+                        return;
+                    }
+                }
+                l22 l22Var = pVar2.f1;
+                if (l22Var == null || !((Boolean) l22Var.a(tL_error)).booleanValue()) {
+                    gl.d3(new zg7(pVar2, tL_error, tL_payments_sendPaymentForm, (byte) 27));
+                    return;
+                }
                 return;
             case 6:
-                ((l75) this.c).a((TLRPC.User) this.b);
+                gl.d3(new s17((p) obj2, tLObject, tL_error, (TL_account.getTmpPassword) obj, (byte) 17));
                 return;
             case 7:
-                a.b.sendBroadcast((Intent) this.c);
-                a.b.sendBroadcast((Intent) this.b);
+                ra8 ra8Var = (ra8) obj2;
+                yeb yebVar = (yeb) obj;
+                if (tLObject instanceof TLRPC.Updates) {
+                    fg7.s1(ra8Var.x.s2).Y3((TLRPC.Updates) tLObject, false);
+                }
+                gl.d3(new ja8(yebVar, (byte) 0));
                 return;
             case 8:
-                try {
-                    a.b.getContentResolver().call(((NotificationBadge$ZukHomeBadger) this.c).a, "setAppBadgeCount", (String) null, (Bundle) this.b);
-                    return;
-                } catch (Exception e) {
-                    zd4.g(e, true);
-                    return;
-                }
+                gl.d3(new pa8((ln8) obj2, (kn8) obj, tLObject, (byte) 8));
+                return;
             case 9:
-                Uri uri = (Uri) this.c;
-                File file = (File) this.b;
-                try {
-                    a.b.revokeUriPermission(uri, 1);
-                } catch (Exception e2) {
-                    zd4.g(e2, true);
-                }
-                if (file != null) {
-                    try {
-                        file.delete();
-                        return;
-                    } catch (Exception e3) {
-                        zd4.g(e3, true);
-                        return;
-                    }
-                }
+                yn8 yn8Var = (yn8) obj2;
+                yn8Var.getClass();
+                gl.d3(new s17(yn8Var, tL_error, tLObject, (TL_stars.updatePaidMessagesPrice) obj, (byte) 24));
                 return;
             case 10:
-                lt7 lt7Var = (lt7) this.c;
-                if (lt7Var.s.remove((String) this.b)) {
-                    lt7Var.Z(true);
-                    return;
-                }
+                gl.d3(new s17((PrivacyControlActivity) obj2, tL_error, tLObject, (boolean[]) obj, (byte) 26));
                 return;
             case 11:
-                ((iu8) this.c).accept((HashSet) this.b);
+                PrivacySettingsActivity privacySettingsActivity = (PrivacySettingsActivity) obj2;
+                privacySettingsActivity.getClass();
+                gl.d3(new is8(privacySettingsActivity, (zpb) obj, (byte) 1));
                 return;
             case 12:
-                lt7 lt7Var2 = (lt7) this.c;
-                fl6 fl6Var = (fl6) this.b;
-                ArrayList arrayList2 = lt7Var2.b;
-                ArrayList arrayList3 = lt7Var2.a;
-                int m = fl6Var.m();
-                boolean z = false;
-                for (int i5 = 0; i5 < m; i5++) {
-                    fl6Var.j(i5);
-                    ArrayList arrayList4 = (ArrayList) fl6Var.n(i5);
-                    int size = arrayList4.size();
-                    for (int i6 = 0; i6 < size; i6++) {
-                        z77 z77Var = (z77) arrayList4.get(i6);
-                        boolean z2 = z77Var.J;
-                        TLRPC.Message message = z77Var.k;
-                        if (z2) {
-                            j = z77.B0(message);
-                        } else {
-                            long j2 = message.peer_id.channel_id;
-                            if (j2 != 0) {
-                                j = -j2;
-                            } else {
-                                j = 0;
-                            }
-                        }
-                        SparseArray sparseArray = (SparseArray) lt7Var2.c.f(j);
-                        if (sparseArray != null) {
-                            z77 z77Var2 = (z77) sparseArray.get(z77Var.e1());
-                            if (z77Var2 != null && (z77Var2.I || z77Var2.J)) {
-                                z77Var2 = null;
-                            }
-                            if (z77Var2 != null) {
-                                sparseArray.put(z77Var.e1(), z77Var);
-                                int indexOf = arrayList3.indexOf(z77Var2);
-                                if (indexOf >= 0) {
-                                    arrayList3.set(indexOf, z77Var);
-                                }
-                                int indexOf2 = arrayList2.indexOf(z77Var2);
-                                if (indexOf2 >= 0) {
-                                    arrayList2.set(indexOf2, z77Var);
-                                }
-                                z = true;
-                            }
-                        }
-                    }
-                }
-                if (z) {
-                    lt7Var2.Z(false);
-                    return;
-                }
+                RectF rectF = ProfileActivity.Z6;
+                gl.d3(new s17((ProfileActivity) obj2, tLObject, (TLRPC.TL_username) obj, tL_error, (byte) 29));
                 return;
             case 13:
-                ((NotificationsCustomSettingsActivity) this.c).m0((ArrayList) this.b);
+                ProfileActivity profileActivity = (ProfileActivity) obj2;
+                RectF rectF2 = ProfileActivity.Z6;
+                profileActivity.getClass();
+                gl.d3(new du8(profileActivity, tLObject, tL_error, (int[]) obj, (byte) 0));
                 return;
             case 14:
-                ((yx0[]) this.c)[0] = null;
-                yu7.a = null;
-                ((boolean[]) this.b)[0] = true;
+                ProfileActivity profileActivity2 = (ProfileActivity) obj2;
+                RectF rectF3 = ProfileActivity.Z6;
+                profileActivity2.getClass();
+                gl.d3(new du8((e) profileActivity2, tL_error, tLObject, (String) obj, (byte) 2));
                 return;
             case 15:
-                TL_stars.StarGift starGift = (TL_stars.StarGift) this.c;
-                String str = (String) this.b;
-                e S2 = LaunchActivity.S();
-                if (S2 != null) {
-                    Y = p31.b0(S2);
-                } else {
-                    Y = p31.Y();
-                }
-                TLRPC.Document document = starGift.getDocument();
-                if (document != null) {
-                    Q = Y.q(document, str);
-                } else {
-                    Q = Y.Q(2131623990, 36, str);
-                }
-                Q.u = true;
-                Q.j();
+                gl.d3(new du8((Object) ((gw8) obj2), tLObject, (Object) ((TLRPC.TL_username) obj), tL_error, (byte) 4));
                 return;
             case 16:
-                ((zx7) this.c).Y(((cdc) this.b).d);
+                gl.d3(new pa8((bla) obj2, tL_error, (e) obj, (byte) 14));
                 return;
             case 17:
-                i18 i18Var = (i18) this.c;
-                View view = (View) this.b;
-                if (view instanceof o54) {
-                    o54 o54Var = (o54) view;
-                    o54Var.m();
-                    i18Var.C0(o54Var, true);
-                    return;
-                }
+                gl.d3(new pa8((zh9) obj2, tLObject, (String) obj, (byte) 23));
                 return;
             case 18:
-                TLRPC.MessageMedia messageMedia = (TLRPC.MessageMedia) this.c;
-                TL_stories.TL_mediaAreaGeoPoint tL_mediaAreaGeoPoint = (TL_stories.TL_mediaAreaGeoPoint) this.b;
-                try {
-                    List<Address> fromLocationName = new Geocoder(a.b, ue6.D0().y).getFromLocationName(messageMedia.title, 1);
-                    if (fromLocationName.size() > 0) {
-                        tL_mediaAreaGeoPoint.geo.lat = fromLocationName.get(0).getLatitude();
-                        tL_mediaAreaGeoPoint.geo._long = fromLocationName.get(0).getLongitude();
-                        return;
-                    }
-                    return;
-                } catch (Exception unused) {
-                    return;
-                }
+                gl.d3(new os9((xv9) obj2, tLObject, (String) obj, (byte) 3));
+                return;
             case 19:
-                s18 s18Var = (s18) this.c;
-                s18Var.v = true;
-                RectF f = s18Var.f();
-                Object obj = s18Var.a.b;
-                s18Var.w = new px((ByteBuffer) s18Var.h(s18Var.f(), true, false, false).c, 0, f);
-                s18Var.a(false);
-                ((af9) this.b).run();
+                gl.d3(new os9((xv9) obj2, tLObject, (TLRPC.ChatFull) obj, (byte) 4));
                 return;
             case 20:
-                Runnable runnable = (Runnable) this.b;
-                for (rl2 rl2Var : ((PasscodeActivity) this.c).n.f) {
-                    rl2Var.D(0.0f);
-                }
-                runnable.run();
+                gl.d3(new du8((Object) ((gy9) obj2), tLObject, (Object) ((ArrayList) obj), tL_error, (byte) 13));
                 return;
             case 21:
-                a8 a8Var = (a8) this.b;
-                PasscodeActivity passcodeActivity = (PasscodeActivity) ((u28) this.c).c;
-                if (!passcodeActivity.E) {
-                    i = 2131747372;
-                } else {
-                    i = 2131747373;
-                }
-                a8Var.setText(ue6.M0(i, null));
-                if (!passcodeActivity.E) {
-                    i2 = 2131232284;
-                } else {
-                    i2 = 2131232302;
-                }
-                a8Var.setIcon(i2);
-                passcodeActivity.w0();
-                if (passcodeActivity.p0()) {
-                    passcodeActivity.h.setInputType(524417);
-                    gl.U3(passcodeActivity.s, true, 0.1f, true, false);
+                nca ncaVar = (nca) obj2;
+                mq1 mq1Var = (mq1) obj;
+                if (tLObject != null) {
+                    ncaVar.getMessagesController().Y3((TLRPC.Updates) tLObject, false);
+                    if (mq1Var != null) {
+                        gl.d3(mq1Var);
+                        return;
+                    }
                     return;
                 }
+                ncaVar.getClass();
                 return;
             case 22:
-                ((PasskeysActivity) this.c).Y((TL_account.Passkey) this.b);
+                gl.d3(new os9((qfa) obj2, tL_error, (TLRPC.TL_authorization) obj, (byte) 15));
                 return;
             case 23:
-                ((ihc) this.c).a(null, ((Throwable) this.b).getMessage());
+                gl.d3(new os9((rfa) obj2, tL_error, (TLRPC.TL_authorization) obj, (byte) 16));
                 return;
             case 24:
-                h58 h58Var = (h58) this.c;
-                ql7 ql7Var = (ql7) this.b;
-                int[] iArr = h58Var.y;
-                byte b = ql7Var.a;
-                if (b == 2) {
-                    if (!(h58Var.G.type instanceof TLRPC.TL_secureValueTypeIdentityCard)) {
-                        int size2 = h58Var.H.size();
-                        int i7 = 0;
-                        while (true) {
-                            if (i7 < size2) {
-                                TLRPC.TL_secureRequiredType tL_secureRequiredType = (TLRPC.TL_secureRequiredType) h58Var.H.get(i7);
-                                if (tL_secureRequiredType.type instanceof TLRPC.TL_secureValueTypeIdentityCard) {
-                                    h58Var.G = tL_secureRequiredType;
-                                    h58Var.S1();
-                                } else {
-                                    i7++;
-                                }
-                            }
-                        }
-                    }
-                } else if (b == 1) {
-                    if (!(h58Var.G.type instanceof TLRPC.TL_secureValueTypePassport)) {
-                        int size3 = h58Var.H.size();
-                        int i8 = 0;
-                        while (true) {
-                            if (i8 < size3) {
-                                TLRPC.TL_secureRequiredType tL_secureRequiredType2 = (TLRPC.TL_secureRequiredType) h58Var.H.get(i8);
-                                if (tL_secureRequiredType2.type instanceof TLRPC.TL_secureValueTypePassport) {
-                                    h58Var.G = tL_secureRequiredType2;
-                                    h58Var.S1();
-                                } else {
-                                    i8++;
-                                }
-                            }
-                        }
-                    }
-                } else if (b == 3) {
-                    if (!(h58Var.G.type instanceof TLRPC.TL_secureValueTypeInternalPassport)) {
-                        int size4 = h58Var.H.size();
-                        int i9 = 0;
-                        while (true) {
-                            if (i9 < size4) {
-                                TLRPC.TL_secureRequiredType tL_secureRequiredType3 = (TLRPC.TL_secureRequiredType) h58Var.H.get(i9);
-                                if (tL_secureRequiredType3.type instanceof TLRPC.TL_secureValueTypeInternalPassport) {
-                                    h58Var.G = tL_secureRequiredType3;
-                                    h58Var.S1();
-                                } else {
-                                    i9++;
-                                }
-                            }
-                        }
-                    }
-                } else if (b == 4 && !(h58Var.G.type instanceof TLRPC.TL_secureValueTypeDriverLicense)) {
-                    int size5 = h58Var.H.size();
-                    int i10 = 0;
-                    while (true) {
-                        if (i10 < size5) {
-                            TLRPC.TL_secureRequiredType tL_secureRequiredType4 = (TLRPC.TL_secureRequiredType) h58Var.H.get(i10);
-                            if (tL_secureRequiredType4.type instanceof TLRPC.TL_secureValueTypeDriverLicense) {
-                                h58Var.G = tL_secureRequiredType4;
-                                h58Var.S1();
-                            } else {
-                                i10++;
-                            }
-                        }
-                    }
-                }
-                if (!TextUtils.isEmpty(ql7Var.b)) {
-                    h58Var.Z[0].setText(ql7Var.b);
-                }
-                if (!TextUtils.isEmpty(ql7Var.d)) {
-                    h58Var.Z[1].setText(ql7Var.d);
-                }
-                if (!TextUtils.isEmpty(ql7Var.c)) {
-                    h58Var.Z[2].setText(ql7Var.c);
-                }
-                if (!TextUtils.isEmpty(ql7Var.e)) {
-                    h58Var.Z[7].setText(ql7Var.e);
-                }
-                int i11 = ql7Var.n;
-                if (i11 != 0) {
-                    if (i11 != 1) {
-                        if (i11 == 2) {
-                            h58Var.x = "female";
-                            h58Var.Z[4].setText(ue6.M0(2131747288, null));
-                        }
-                    } else {
-                        h58Var.x = "male";
-                        h58Var.Z[4].setText(ue6.M0(2131747227, null));
-                    }
-                }
-                if (!TextUtils.isEmpty(ql7Var.m)) {
-                    String str2 = ql7Var.m;
-                    h58Var.s = str2;
-                    String str3 = (String) h58Var.Z0.get(str2);
-                    if (str3 != null) {
-                        h58Var.Z[5].setText(str3);
-                    }
-                }
-                if (!TextUtils.isEmpty(ql7Var.l)) {
-                    String str4 = ql7Var.l;
-                    h58Var.w = str4;
-                    String str5 = (String) h58Var.Z0.get(str4);
-                    if (str5 != null) {
-                        h58Var.Z[6].setText(str5);
-                    }
-                }
-                int i12 = ql7Var.k;
-                if (i12 > 0 && ql7Var.j > 0 && ql7Var.i > 0) {
-                    h58Var.Z[3].setText(String.format(Locale.US, "%02d.%02d.%d", Integer.valueOf(i12), Integer.valueOf(ql7Var.j), Integer.valueOf(ql7Var.i)));
-                }
-                int i13 = ql7Var.h;
-                if (i13 > 0 && (i3 = ql7Var.g) > 0 && (i4 = ql7Var.f) > 0) {
-                    iArr[0] = i4;
-                    iArr[1] = i3;
-                    iArr[2] = i13;
-                    h58Var.Z[8].setText(String.format(Locale.US, "%02d.%02d.%d", Integer.valueOf(i13), Integer.valueOf(ql7Var.g), Integer.valueOf(ql7Var.f)));
-                    return;
-                }
-                iArr[2] = 0;
-                iArr[1] = 0;
-                iArr[0] = 0;
-                h58Var.Z[8].setText(ue6.M0(2131747213, null));
+                gl.d3(new du8((tfa) obj2, tLObject, tL_error, (ra1) obj, (byte) 22));
                 return;
             case 25:
-                h58 h58Var2 = (h58) this.c;
-                TLObject tLObject2 = (TLObject) this.b;
-                if (tLObject2 != null) {
-                    TL_account.Password password = (TL_account.Password) tLObject2;
-                    h58Var2.K = password;
-                    if (!TwoStepVerificationActivity.a0(password, false)) {
-                        ij.u0(h58Var2.getParentActivity(), ue6.M0(2131743467, null), true);
-                        return;
-                    }
-                    TwoStepVerificationActivity.e0(h58Var2.K);
-                    h58Var2.U1();
-                    if (h58Var2.a0[0].getVisibility() == 0) {
-                        h58Var2.Z[0].requestFocus();
-                        gl.F3(h58Var2.Z[0]);
-                    }
-                    if (h58Var2.O0 == 1) {
-                        h58Var2.D1(true);
-                        return;
-                    }
-                    return;
-                }
+                gl.d3(new bca((qga) obj2, (TLRPC.TL_attachMenuBot) obj, (byte) 5));
                 return;
             case 26:
-                h58 h58Var3 = (h58) this.c;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) this.b;
-                if (tL_error == null) {
-                    h58Var3.g1 = true;
-                    h58Var3.M0(true);
-                    h58Var3.finishFragment();
-                    return;
-                }
-                h58Var3.P1(false, false);
-                if ("APP_VERSION_OUTDATED".equals(tL_error.text)) {
-                    ij.u0(h58Var3.getParentActivity(), ue6.M0(2131743467, null), true);
-                    return;
-                } else {
-                    h58Var3.O1(ue6.M0(2131689472, null), tL_error.text);
-                    return;
-                }
+                qga qgaVar = (qga) obj2;
+                qgaVar.getClass();
+                gl.d3(new du8((e) qgaVar, tL_error, tLObject, (String) obj, (byte) 23));
+                return;
             case 27:
-                ((c58) this.c).a.L = ((TLRPC.TL_error) this.b).text;
+                gl.d3(new bca((ija) obj2, tLObject, (Context) obj));
                 return;
             case 28:
-                ((p) this.c).I0(false);
-                ((View) this.b).callOnClick();
-                return;
-            default:
-                p pVar = (p) this.c;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) this.b;
-                pVar.M0(true, false);
-                if (tL_error2 == null) {
-                    if (pVar.getParentActivity() != null) {
-                        d68 d68Var = pVar.e0;
-                        if (d68Var != null) {
-                            gl.r(d68Var);
-                            pVar.e0 = null;
-                        }
-                        pVar.h0();
+                wza wzaVar = (wza) obj2;
+                hd hdVar = (hd) obj;
+                if (tLObject instanceof TL_stars.TL_payments_uniqueStarGift) {
+                    TL_stars.TL_payments_uniqueStarGift tL_payments_uniqueStarGift = (TL_stars.TL_payments_uniqueStarGift) tLObject;
+                    fg7.s1(wzaVar.a).j4(tL_payments_uniqueStarGift.users, false);
+                    fg7.s1(wzaVar.a).c4(tL_payments_uniqueStarGift.chats, false);
+                    if (tL_payments_uniqueStarGift.gift instanceof TL_stars.TL_starGiftUnique) {
+                        gl.d3(new bca(wzaVar, tL_payments_uniqueStarGift, (byte) 25));
                         return;
                     }
-                    return;
-                } else if (tL_error2.text.startsWith("CODE_INVALID")) {
-                    vv3 vv3Var = pVar.T;
-                    try {
-                        vv3Var.performHapticFeedback(3, 2);
-                    } catch (Exception unused2) {
-                    }
-                    gl.B3(2.5f, vv3Var, null);
-                    vv3 vv3Var2 = pVar.T;
-                    vv3Var2.a.setText("");
-                    vv3Var2.setWillNotDraw(true);
-                    return;
-                } else if (tL_error2.text.startsWith("FLOOD_WAIT")) {
-                    int intValue = Utilities.z(tL_error2.text).intValue();
-                    if (intValue < 60) {
-                        G = ue6.G(intValue, "Seconds", new Object[0]);
-                    } else {
-                        G = ue6.G(intValue / 60, "Minutes", new Object[0]);
-                    }
-                    pVar.K0(ue6.M0(2131689472, null), ue6.a0("FloodWaitTime", null, 2131750638, G));
-                    return;
-                } else {
-                    pVar.K0(ue6.M0(2131689472, null), tL_error2.text);
-                    return;
                 }
+                gl.d3(new bca(hdVar, tL_error, (byte) 26));
+                return;
+            default:
+                gl.d3(new du8((Object) ((wza) obj2), tLObject, (Object) ((os9) obj), tL_error, (byte) 28));
+                return;
         }
     }
 }

@@ -1,16 +1,17 @@
 package defpackage;
-public interface b5e {
-    Object a();
+public final class b5e implements gv7 {
+    public static final b5e a = new Object();
 
-    void b(Object obj);
+    static {
+        nsb.z(nsb.r(uud.class, nsb.v(nsb.r(uud.class, nsb.v(nsb.r(uud.class, new mtd(1)), 2)), 3)));
+    }
 
-    void c(Object obj, byte[] bArr, int i, int i2, ald aldVar);
-
-    void d(ctd ctdVar, ctd ctdVar2);
-
-    int e(ctd ctdVar);
-
-    boolean f(ctd ctdVar, ctd ctdVar2);
-
-    boolean g(Object obj);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

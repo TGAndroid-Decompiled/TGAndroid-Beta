@@ -1,15 +1,19 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class az5 extends lc9 {
-    public final dz5 a;
+import android.content.Context;
+public final class az5 extends tb9 {
+    public final ez5 f3;
 
-    public az5(dz5 dz5Var) {
-        this.a = dz5Var;
+    public az5(ez5 ez5Var, Context context) {
+        super(context, null);
+        this.f3 = ez5Var;
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        this.a.C0();
+    public final void requestLayout() {
+        if (this.f3.p1) {
+            return;
+        }
+        super.requestLayout();
     }
 }

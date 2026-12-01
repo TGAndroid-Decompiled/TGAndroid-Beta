@@ -20,14 +20,14 @@ public final class dc7 implements Runnable {
     }
 
     private final void a() {
-        ui7 ui7Var = (ui7) this.b;
-        kt7 kt7Var = (kt7) this.c;
-        long j = kt7Var.a;
+        vi7 vi7Var = (vi7) this.b;
+        nt7 nt7Var = (nt7) this.c;
+        long j = nt7Var.a;
         try {
-            SQLiteDatabase sQLiteDatabase = ui7Var.b;
+            SQLiteDatabase sQLiteDatabase = vi7Var.b;
             sQLiteDatabase.executeFast("DELETE FROM story_pushes WHERE uid = " + j).stepThis().dispose();
-            SQLitePreparedStatement executeFast = ui7Var.b.executeFast("REPLACE INTO story_pushes VALUES(?, ?, ?, ?, ?, ?)");
-            for (Map.Entry entry : kt7Var.c.entrySet()) {
+            SQLitePreparedStatement executeFast = vi7Var.b.executeFast("REPLACE INTO story_pushes VALUES(?, ?, ?, ?, ?, ?)");
+            for (Map.Entry entry : nt7Var.c.entrySet()) {
                 int intValue = ((Integer) entry.getKey()).intValue();
                 long longValue = ((Long) ((Pair) entry.getValue()).first).longValue();
                 long longValue2 = ((Long) ((Pair) entry.getValue()).second).longValue();
@@ -35,19 +35,19 @@ public final class dc7 implements Runnable {
                 executeFast.bindLong(1, j);
                 executeFast.bindInteger(2, intValue);
                 executeFast.bindLong(3, longValue);
-                String str = kt7Var.b;
+                String str = nt7Var.b;
                 if (str == null) {
                     str = "";
-                    kt7Var.b = "";
+                    nt7Var.b = "";
                 }
                 executeFast.bindString(4, str);
-                executeFast.bindInteger(5, kt7Var.d ? 1 : 0);
+                executeFast.bindInteger(5, nt7Var.d ? 1 : 0);
                 executeFast.bindLong(6, longValue2);
                 executeFast.step();
             }
             executeFast.dispose();
         } catch (Exception e) {
-            ui7Var.p(e, true);
+            vi7Var.p(e, true);
         }
     }
 

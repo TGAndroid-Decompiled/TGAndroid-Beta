@@ -3,6 +3,6 @@ public abstract class vd1 {
     public static final int a = 0;
 
     static {
-        wn wnVar = did.a;
+        wn wnVar = gid.a;
     }
 }

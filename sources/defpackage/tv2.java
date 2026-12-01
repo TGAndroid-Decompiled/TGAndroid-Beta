@@ -32,7 +32,7 @@ public final class tv2 implements Runnable {
         synchronized (pw2Var.c) {
             pw2Var.b = false;
         }
-        pw2Var.getNotificationCenter().k(kr7.N, new Object[0]);
+        pw2Var.getNotificationCenter().k(nr7.N, new Object[0]);
     }
 
     @Override
@@ -49,7 +49,7 @@ public final class tv2 implements Runnable {
                         int i2 = 0;
                         while (true) {
                             if (i2 < 4) {
-                                if (yfc.h(i2).f() != null) {
+                                if (bgc.h(i2).f() != null) {
                                     if (account.name.equals("" + f.id)) {
                                         if (i2 == pw2Var.currentAccount) {
                                             pw2Var.a = account;
@@ -90,7 +90,7 @@ public final class tv2 implements Runnable {
             case 1:
                 pw2 pw2Var2 = this.b;
                 if (r11.a) {
-                    zd4.b("force import contacts");
+                    ae4.b("force import contacts");
                 }
                 pw2Var2.F(new HashMap(), true, true, true, true, false, false);
                 return;
@@ -101,7 +101,7 @@ public final class tv2 implements Runnable {
                 pw2 pw2Var3 = this.b;
                 if (pw2Var3.e()) {
                     if (r11.a) {
-                        zd4.b("detected contacts change");
+                        ae4.b("detected contacts change");
                     }
                     pw2Var3.F(pw2.q(pw2Var3.Z), true, false, true, false, true, false);
                     return;
@@ -130,8 +130,8 @@ public final class tv2 implements Runnable {
                 b();
                 return;
             case 8:
-                ui7 messagesStorage = this.b.getMessagesStorage();
-                messagesStorage.a.c(new uh7(messagesStorage, true, (byte) 0));
+                vi7 messagesStorage = this.b.getMessagesStorage();
+                messagesStorage.a.c(new vh7(messagesStorage, true, (byte) 0));
                 return;
             default:
                 pw2 pw2Var6 = this.b;

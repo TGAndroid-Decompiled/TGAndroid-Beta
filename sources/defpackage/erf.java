@@ -1,42 +1,37 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class erf extends s25 {
-    @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.util.Log;
+import java.util.ArrayList;
+public abstract class erf {
+    public static final ph6 a = new ph6("MediaSessionUtils", null);
+
+    public static ArrayList a(m3e m3eVar) {
+        try {
+            Parcel T = m3eVar.T(m3eVar.R(), 3);
+            ArrayList createTypedArrayList = T.createTypedArrayList(zq7.CREATOR);
+            T.recycle();
+            return createTypedArrayList;
+        } catch (RemoteException e) {
+            Object[] objArr = {"getNotificationActions", m3e.class.getSimpleName()};
+            ph6 ph6Var = a;
+            Log.e(ph6Var.a, ph6Var.d("Unable to call %s on %s.", objArr), e);
             return null;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService");
-        if (queryLocalInterface instanceof rme) {
-            return (rme) queryLocalInterface;
+    }
+
+    public static int[] b(m3e m3eVar) {
+        try {
+            Parcel T = m3eVar.T(m3eVar.R(), 4);
+            int[] createIntArray = T.createIntArray();
+            T.recycle();
+            return createIntArray;
+        } catch (RemoteException e) {
+            Object[] objArr = {"getCompactViewActionIndices", m3e.class.getSimpleName()};
+            ph6 ph6Var = a;
+            Log.e(ph6Var.a, ph6Var.d("Unable to call %s on %s.", objArr), e);
+            return null;
         }
-        return new rme(iBinder);
-    }
-
-    @Override
-    public final ga4[] f() {
-        return ood.b;
-    }
-
-    @Override
-    public final int i() {
-        return 12451000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.auth.api.phone.service.SmsRetrieverApiService.START";
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
     }
 }

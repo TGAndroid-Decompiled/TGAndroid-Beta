@@ -183,13 +183,13 @@ public final class y7 extends AnimatorListenerAdapter {
                     f4 = 0.0f;
                 }
                 vr0Var.x = f4;
-                tnc tncVar = vr0Var.r;
+                wnc wncVar = vr0Var.r;
                 if (z4) {
                     f = 0.0f;
                 } else {
                     f = -42.0f;
                 }
-                tncVar.setTranslationY(gl.M(f));
+                wncVar.setTranslationY(gl.M(f));
                 fr0 fr0Var = vr0Var.n;
                 if (z4) {
                     f3 = 42.0f;
@@ -198,7 +198,7 @@ public final class y7 extends AnimatorListenerAdapter {
                 return;
             case 7:
                 rr0 rr0Var = (rr0) obj;
-                oec oecVar = rr0Var.h;
+                rec recVar = rr0Var.h;
                 jr0 jr0Var = rr0Var.f;
                 mr0 mr0Var = rr0Var.w;
                 rr0Var.b = false;
@@ -207,11 +207,11 @@ public final class y7 extends AnimatorListenerAdapter {
                     int i2 = rr0Var.e;
                     rr0Var.d = i2;
                     rr0Var.a0.E = i2;
-                    sja.E(i2);
+                    vja.E(i2);
                 }
                 int b2 = mr0Var.b();
                 if (z5) {
-                    oecVar.x1(rr0Var.d);
+                    recVar.x1(rr0Var.d);
                     jr0Var.c0();
                     if (mr0Var.b() == b2) {
                         gl.W3(jr0Var);
@@ -225,7 +225,7 @@ public final class y7 extends AnimatorListenerAdapter {
                     if (z5 && (m = rr0Var.s.m(i3)) != null) {
                         rr0Var.U = m.getTop();
                     }
-                    oecVar.g1(rr0Var.T, (-jr0Var.getPaddingTop()) + rr0Var.U);
+                    recVar.g1(rr0Var.T, (-jr0Var.getPaddingTop()) + rr0Var.U);
                 }
                 super.onAnimationEnd(animator);
                 return;
@@ -441,7 +441,7 @@ public final class y7 extends AnimatorListenerAdapter {
                 return;
             case 27:
                 k63 k63Var = (k63) obj;
-                w89 w89Var = k63Var.n;
+                y89 y89Var = k63Var.n;
                 k63Var.k();
                 k63Var.l();
                 boolean z9 = this.b;
@@ -457,17 +457,17 @@ public final class y7 extends AnimatorListenerAdapter {
                     k63Var.k = true;
                     k63Var.a.invalidate();
                 }
-                w89Var.setCustomEmojiEnterProgress(Utilities.i(k63Var.j, 1.0f, 0.0f));
+                y89Var.setCustomEmojiEnterProgress(Utilities.i(k63Var.j, 1.0f, 0.0f));
                 if (!z9) {
-                    w89Var.setImportantForAccessibility(0);
-                    w89Var.setSkipDraw(false);
+                    y89Var.setImportantForAccessibility(0);
+                    y89Var.setSkipDraw(false);
                     k63Var.f();
                     Runtime.getRuntime().gc();
                     byte b4 = k63Var.z;
                     if (b4 == 4 || b4 == 5) {
                         z = false;
                     }
-                    w89Var.setCustomEmojiReactionsBackground(z);
+                    y89Var.setCustomEmojiReactionsBackground(z);
                 }
                 k63Var.D = false;
                 return;
@@ -480,14 +480,14 @@ public final class y7 extends AnimatorListenerAdapter {
                 uh3Var.b();
                 return;
             default:
-                c04 c04Var = (c04) obj;
-                f04 f04Var = c04Var.O;
-                if (f04Var.U && !c04Var.h) {
-                    if (!this.b && !c04Var.n) {
-                        c04Var.setBackground(null);
+                d04 d04Var = (d04) obj;
+                g04 g04Var = d04Var.O;
+                if (g04Var.U && !d04Var.h) {
+                    if (!this.b && !d04Var.n) {
+                        d04Var.setBackground(null);
                         return;
-                    } else if (c04Var.getBackground() == null) {
-                        c04Var.setBackground(zsb.Y(f04Var.k(), 8, 8));
+                    } else if (d04Var.getBackground() == null) {
+                        d04Var.setBackground(ctb.Y(g04Var.k(), 8, 8));
                         return;
                     } else {
                         return;

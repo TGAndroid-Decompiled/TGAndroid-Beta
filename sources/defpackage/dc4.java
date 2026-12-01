@@ -1,39 +1,45 @@
 package defpackage;
 public final class dc4 {
-    public long a;
-    public int b;
-    public final long c;
-    public final long d;
-    public final int e;
-    public final float f;
-    public final float g;
-    public final float h;
-    public final float i;
-    public final cc4 j;
+    public final Long a;
+    public final int b;
+    public final String c;
 
-    public dc4(long j, int i, long j2, float f, float f2, float f3, float f4, cc4 cc4Var) {
-        this.c = j;
-        this.e = i;
-        this.d = j2;
-        this.f = f;
-        this.g = f2;
-        this.h = f3;
-        this.i = f4;
-        this.j = cc4Var;
+    public dc4(Long l, int i, String str) {
+        this.a = l;
+        this.b = i;
+        this.c = str;
     }
 
-    public final String a() {
-        Object valueOf;
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.c);
-        sb.append(":");
-        long j = this.d;
-        if (j != 0) {
-            valueOf = rw6.n(j, "g");
-        } else {
-            valueOf = Integer.valueOf(this.e);
+    public final boolean equals(Object obj) {
+        if ((obj instanceof dc4) && obj.toString().equals(toString())) {
+            return true;
         }
-        sb.append(valueOf);
+        return false;
+    }
+
+    public final int hashCode() {
+        return toString().hashCode();
+    }
+
+    public final String toString() {
+        String l;
+        StringBuilder sb = new StringBuilder();
+        String str = "-";
+        Long l2 = this.a;
+        if (l2 == null) {
+            l = "-";
+        } else {
+            l = l2.toString();
+        }
+        sb.append(l);
+        sb.append("#");
+        sb.append(this.b);
+        sb.append(" ");
+        String str2 = this.c;
+        if (str2 != null) {
+            str = str2;
+        }
+        sb.append(str);
         return sb.toString();
     }
 }

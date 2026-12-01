@@ -53,7 +53,7 @@ public final class lc2 {
                         yc2Var.N5 = i3;
                         yc2Var.r2();
                         if (hp0Var.s == null) {
-                            rf0 Y = zsb.Y(zsb.v0(zsb.ed, yc2Var.dc), 6, 6);
+                            rf0 Y = ctb.Y(ctb.v0(ctb.ed, yc2Var.dc), 6, 6);
                             hp0Var.s = Y;
                             Y.setCallback(yc2Var);
                             rf0 rf0Var = hp0Var.s;
@@ -77,7 +77,7 @@ public final class lc2 {
                     }
                     hp0Var2.c(false);
                     if (yc2Var.Q5.r1) {
-                        Toast.makeText(yc2Var.getContext(), ue6.M0(2131748276, null), 1).show();
+                        Toast.makeText(yc2Var.getContext(), ve6.M0(2131748276, null), 1).show();
                     } else {
                         sc2 sc2Var = yc2Var.fb;
                         if (sc2Var != null && !hp0Var2.m) {
@@ -114,7 +114,7 @@ public final class lc2 {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.lc2.b(android.graphics.Canvas, java.util.ArrayList, int):void");
     }
 
-    public final void c(defpackage.z77 r32, defpackage.dd r33, int r34, boolean r35) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lc2.c(z77, dd, int, boolean):void");
+    public final void c(defpackage.a87 r32, defpackage.dd r33, int r34, boolean r35) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lc2.c(a87, dd, int, boolean):void");
     }
 }

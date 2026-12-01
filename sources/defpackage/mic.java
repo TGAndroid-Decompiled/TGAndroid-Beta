@@ -1,229 +1,232 @@
 package defpackage;
 
-import android.graphics.Matrix;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import java.util.ArrayList;
-public final class mic extends nic {
-    public final Matrix a;
-    public final ArrayList b;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import java.util.HashSet;
+import java.util.Iterator;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class mic extends Drawable implements dm, ly, jr7 {
+    public final e45 a;
+    public final byte b;
     public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
-    public final Matrix j;
-    public String k;
+    public final boolean d;
+    public ImageReceiver e;
+    public final HashSet f;
+    public final vl h;
+    public final lic n;
+    public final ImageReceiver r;
+    public final int s;
+    public boolean w;
+    public final TLRPC.TL_videoSizeStickerMarkup x;
 
-    public mic(mic micVar, os osVar) {
-        oic oicVar;
-        this.a = new Matrix();
-        this.b = new ArrayList();
-        this.c = 0.0f;
-        this.d = 0.0f;
-        this.e = 0.0f;
-        this.f = 1.0f;
-        this.g = 1.0f;
-        this.h = 0.0f;
-        this.i = 0.0f;
-        Matrix matrix = new Matrix();
-        this.j = matrix;
-        this.k = null;
-        this.c = micVar.c;
-        this.d = micVar.d;
-        this.e = micVar.e;
-        this.f = micVar.f;
-        this.g = micVar.g;
-        this.h = micVar.h;
-        this.i = micVar.i;
-        String str = micVar.k;
-        this.k = str;
-        if (str != null) {
-            osVar.put(str, this);
+    public mic(TLRPC.VideoSize videoSize, boolean z, int i) {
+        int i2;
+        int i3;
+        int i4;
+        e45 e45Var = new e45();
+        this.a = e45Var;
+        this.f = new HashSet();
+        this.r = new ImageReceiver(null);
+        this.s = bgc.t0;
+        this.b = i;
+        this.d = z;
+        int o = yn2.o(videoSize.background_colors.get(0).intValue(), 255);
+        if (videoSize.background_colors.size() > 1) {
+            i2 = yn2.o(videoSize.background_colors.get(1).intValue(), 255);
+        } else {
+            i2 = 0;
         }
-        matrix.set(micVar.j);
-        ArrayList arrayList = micVar.b;
-        for (int i = 0; i < arrayList.size(); i++) {
-            Object obj = arrayList.get(i);
-            if (obj instanceof mic) {
-                this.b.add(new mic((mic) obj, osVar));
+        if (videoSize.background_colors.size() > 2) {
+            i3 = yn2.o(videoSize.background_colors.get(2).intValue(), 255);
+        } else {
+            i3 = 0;
+        }
+        e45Var.d(o, i2, i3, videoSize.background_colors.size() > 3 ? yn2.o(videoSize.background_colors.get(3).intValue(), 255) : 0);
+        if (videoSize instanceof TLRPC.TL_videoSizeEmojiMarkup) {
+            TLRPC.TL_videoSizeEmojiMarkup tL_videoSizeEmojiMarkup = (TLRPC.TL_videoSizeEmojiMarkup) videoSize;
+            if (i == 1 && z) {
+                i4 = 7;
+            } else if (i == 2) {
+                i4 = 15;
             } else {
-                if (obj instanceof lic) {
-                    lic licVar = (lic) obj;
-                    ?? oicVar2 = new oic(licVar);
-                    oicVar2.e = 0.0f;
-                    oicVar2.g = 1.0f;
-                    oicVar2.h = 1.0f;
-                    oicVar2.i = 0.0f;
-                    oicVar2.j = 1.0f;
-                    oicVar2.k = 0.0f;
-                    oicVar2.l = Paint.Cap.BUTT;
-                    oicVar2.m = Paint.Join.MITER;
-                    oicVar2.n = 4.0f;
-                    oicVar2.d = licVar.d;
-                    oicVar2.e = licVar.e;
-                    oicVar2.g = licVar.g;
-                    oicVar2.f = licVar.f;
-                    oicVar2.c = licVar.c;
-                    oicVar2.h = licVar.h;
-                    oicVar2.i = licVar.i;
-                    oicVar2.j = licVar.j;
-                    oicVar2.k = licVar.k;
-                    oicVar2.l = licVar.l;
-                    oicVar2.m = licVar.m;
-                    oicVar2.n = licVar.n;
-                    oicVar = oicVar2;
-                } else if (obj instanceof kic) {
-                    oicVar = new oic((kic) obj);
-                } else {
-                    nmb.g("Unknown object in the tree!");
-                    throw null;
-                }
-                this.b.add(oicVar);
-                Object obj2 = oicVar.b;
-                if (obj2 != null) {
-                    osVar.put(obj2, oicVar);
-                }
+                i4 = 8;
             }
+            vl vlVar = new vl(i4, bgc.t0, tL_videoSizeEmojiMarkup.emoji_id);
+            this.h = vlVar;
+            vlVar.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        } else if (videoSize instanceof TLRPC.TL_videoSizeStickerMarkup) {
+            this.x = (TLRPC.TL_videoSizeStickerMarkup) videoSize;
+            lic licVar = new lic(this);
+            this.n = licVar;
+            licVar.K0 = true;
+            if (i == 1) {
+                licVar.N(2);
+            }
+            d();
         }
     }
 
     @Override
-    public final boolean a() {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i >= arrayList.size()) {
+    public final void b(ImageReceiver imageReceiver) {
+        HashSet hashSet = this.f;
+        hashSet.remove(imageReceiver);
+        if (hashSet.isEmpty()) {
+            vl vlVar = this.h;
+            if (vlVar != null) {
+                vlVar.n(this);
+            }
+            lic licVar = this.n;
+            if (licVar != null) {
+                licVar.K();
+            }
+            ImageReceiver imageReceiver2 = this.r;
+            if (imageReceiver2 != null) {
+                imageReceiver2.K();
+            }
+        }
+        if (this.x != null) {
+            nr7.f(this.s).n(this, nr7.B0);
+        }
+    }
+
+    @Override
+    public final void c(ImageReceiver imageReceiver) {
+        if (imageReceiver != null) {
+            this.c = imageReceiver.X0[0];
+            HashSet hashSet = this.f;
+            if (hashSet.isEmpty()) {
+                vl vlVar = this.h;
+                if (vlVar != null) {
+                    vlVar.a(this);
+                }
+                lic licVar = this.n;
+                if (licVar != null) {
+                    licVar.I();
+                }
+                ImageReceiver imageReceiver2 = this.r;
+                if (imageReceiver2 != null) {
+                    imageReceiver2.I();
+                }
+            }
+            hashSet.add(imageReceiver);
+            if (this.x != null) {
+                nr7.f(this.s).b(this, nr7.B0);
+            }
+        }
+    }
+
+    public final void d() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mic.d():void");
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == nr7.B0 && !this.w) {
+            d();
+        }
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        ImageReceiver imageReceiver;
+        e45 e45Var = this.a;
+        e45Var.b(getBounds().left, getBounds().top, getBounds().right, getBounds().bottom);
+        Paint paint = e45Var.c;
+        if (this.e != null) {
+            this.c = imageReceiver.X0[0];
+        }
+        float f = this.c;
+        if (f == 0.0f) {
+            canvas.drawRect(getBounds(), paint);
+        } else {
+            canvas.drawRoundRect(e45Var.h, f, f, paint);
+        }
+        int centerX = getBounds().centerX();
+        int centerY = getBounds().centerY();
+        int width = ((int) (getBounds().width() * 0.7f)) >> 1;
+        vl vlVar = this.h;
+        if (vlVar != null) {
+            ml mlVar = vlVar.k;
+            if (mlVar != null) {
+                mlVar.q0((int) ((width << 1) * 0.13f));
+            }
+            vlVar.setBounds(centerX - width, centerY - width, centerX + width, centerY + width);
+            vlVar.draw(canvas);
+        }
+        lic licVar = this.n;
+        if (licVar != null) {
+            float f2 = width << 1;
+            licVar.q0((int) (0.13f * f2));
+            licVar.i0(centerX - width, centerY - width, f2, f2);
+            licVar.h(canvas, null);
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        TLRPC.TL_videoSizeStickerMarkup tL_videoSizeStickerMarkup;
+        if (this != obj) {
+            if (obj != null && mic.class == obj.getClass()) {
+                mic micVar = (mic) obj;
+                vl vlVar = micVar.h;
+                if (this.b == micVar.b) {
+                    e45 e45Var = this.a;
+                    int i = e45Var.d;
+                    e45 e45Var2 = micVar.a;
+                    if (i == e45Var2.d && e45Var.e == e45Var2.e && e45Var.f == e45Var2.f && e45Var.g == e45Var2.g) {
+                        vl vlVar2 = this.h;
+                        if (vlVar2 != null && vlVar != null) {
+                            if (vlVar2.h() == vlVar.h()) {
+                                return true;
+                            }
+                            return false;
+                        }
+                        TLRPC.TL_videoSizeStickerMarkup tL_videoSizeStickerMarkup2 = this.x;
+                        if (tL_videoSizeStickerMarkup2 != null && (tL_videoSizeStickerMarkup = micVar.x) != null && tL_videoSizeStickerMarkup2.stickerset.id == tL_videoSizeStickerMarkup.stickerset.id && tL_videoSizeStickerMarkup2.sticker_id == tL_videoSizeStickerMarkup.sticker_id) {
+                            return true;
+                        }
+                        return false;
+                    }
+                    return false;
+                }
                 return false;
             }
-            if (((nic) arrayList.get(i)).a()) {
-                return true;
-            }
-            i++;
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override
+    public final void invalidate() {
+        Iterator it = this.f.iterator();
+        while (it.hasNext()) {
+            ((ImageReceiver) it.next()).invalidate();
         }
     }
 
     @Override
-    public final boolean b(int[] iArr) {
-        int i = 0;
-        boolean z = false;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i < arrayList.size()) {
-                z |= ((nic) arrayList.get(i)).b(iArr);
-                i++;
-            } else {
-                return z;
-            }
+    public final void setAlpha(int i) {
+        this.a.c.setAlpha(i);
+        vl vlVar = this.h;
+        if (vlVar != null) {
+            vlVar.setAlpha(i);
         }
     }
 
-    public final void c() {
-        Matrix matrix = this.j;
-        matrix.reset();
-        matrix.postTranslate(-this.d, -this.e);
-        matrix.postScale(this.f, this.g);
-        matrix.postRotate(this.c, 0.0f, 0.0f);
-        matrix.postTranslate(this.h + this.d, this.i + this.e);
+    @Override
+    public final void a(u69 u69Var) {
     }
 
-    public String getGroupName() {
-        return this.k;
-    }
-
-    public Matrix getLocalMatrix() {
-        return this.j;
-    }
-
-    public float getPivotX() {
-        return this.d;
-    }
-
-    public float getPivotY() {
-        return this.e;
-    }
-
-    public float getRotation() {
-        return this.c;
-    }
-
-    public float getScaleX() {
-        return this.f;
-    }
-
-    public float getScaleY() {
-        return this.g;
-    }
-
-    public float getTranslateX() {
-        return this.h;
-    }
-
-    public float getTranslateY() {
-        return this.i;
-    }
-
-    public void setPivotX(float f) {
-        if (f != this.d) {
-            this.d = f;
-            c();
-        }
-    }
-
-    public void setPivotY(float f) {
-        if (f != this.e) {
-            this.e = f;
-            c();
-        }
-    }
-
-    public void setRotation(float f) {
-        if (f != this.c) {
-            this.c = f;
-            c();
-        }
-    }
-
-    public void setScaleX(float f) {
-        if (f != this.f) {
-            this.f = f;
-            c();
-        }
-    }
-
-    public void setScaleY(float f) {
-        if (f != this.g) {
-            this.g = f;
-            c();
-        }
-    }
-
-    public void setTranslateX(float f) {
-        if (f != this.h) {
-            this.h = f;
-            c();
-        }
-    }
-
-    public void setTranslateY(float f) {
-        if (f != this.i) {
-            this.i = f;
-            c();
-        }
-    }
-
-    public mic() {
-        this.a = new Matrix();
-        this.b = new ArrayList();
-        this.c = 0.0f;
-        this.d = 0.0f;
-        this.e = 0.0f;
-        this.f = 1.0f;
-        this.g = 1.0f;
-        this.h = 0.0f;
-        this.i = 0.0f;
-        this.j = new Matrix();
-        this.k = null;
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

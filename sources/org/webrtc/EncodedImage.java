@@ -31,7 +31,7 @@ public class EncodedImage implements RefCounted {
                     return frameType;
                 }
             }
-            te6.j(jm9.j(i, "Unknown native frame type: "));
+            ue6.j(mm9.j(i, "Unknown native frame type: "));
             return null;
         }
 

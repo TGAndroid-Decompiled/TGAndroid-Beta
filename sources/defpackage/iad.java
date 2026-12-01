@@ -1,3 +1,36 @@
 package defpackage;
-public final class iad extends k9d implements kad {
+public final class iad {
+    public final byte a;
+    public final long b;
+
+    public iad(int i, long j) {
+        this.a = i;
+        this.b = j;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof iad) {
+                iad iadVar = (iad) obj;
+                if (this.a == iadVar.a && this.b == iadVar.b) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        long j = this.b;
+        return ((this.a ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j));
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("EventRecord{eventType=");
+        sb.append((int) this.a);
+        sb.append(", eventTimestamp=");
+        return sw6.q(sb, this.b, "}");
+    }
 }

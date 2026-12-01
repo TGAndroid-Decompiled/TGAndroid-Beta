@@ -1,51 +1,129 @@
 package defpackage;
-public abstract class j3f {
-    public static void a(qf9 qf9Var, vsb vsbVar) {
-        boolean o;
-        if (vsbVar != null) {
-            o = vsbVar.b();
-        } else {
-            o = zsb.I.o();
-        }
-        qf9Var.p(zsb.v0(zsb.Fi, vsbVar), o);
+
+import java.nio.charset.Charset;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Set;
+public final class j3f extends LinkedHashMap {
+    public static final j3f b;
+    public boolean a = true;
+
+    static {
+        j3f j3fVar = new j3f();
+        b = j3fVar;
+        j3fVar.a = false;
     }
 
-    public static int b(xk0 xk0Var) {
+    public static int b(Object obj) {
+        if (obj instanceof byte[]) {
+            byte[] bArr = (byte[]) obj;
+            int length = bArr.length;
+            Charset charset = pye.a;
+            int i = length;
+            for (byte b2 : bArr) {
+                i = (i * 31) + b2;
+            }
+            if (i == 0) {
+                return 1;
+            }
+            return i;
+        } else if (!(obj instanceof kye)) {
+            return obj.hashCode();
+        } else {
+            s5d.b();
+            return 0;
+        }
+    }
+
+    public final void c() {
+        if (this.a) {
+            return;
+        }
+        s5d.b();
+    }
+
+    @Override
+    public final void clear() {
+        c();
+        super.clear();
+    }
+
+    @Override
+    public final Set entrySet() {
+        if (isEmpty()) {
+            return Collections.EMPTY_SET;
+        }
+        return super.entrySet();
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        boolean equals;
+        if (obj instanceof Map) {
+            Map map = (Map) obj;
+            if (this != map) {
+                if (size() == map.size()) {
+                    for (Map.Entry entry : entrySet()) {
+                        if (map.containsKey(entry.getKey())) {
+                            Object value = entry.getValue();
+                            Object obj2 = map.get(entry.getKey());
+                            if ((value instanceof byte[]) && (obj2 instanceof byte[])) {
+                                equals = Arrays.equals((byte[]) value, (byte[]) obj2);
+                                continue;
+                            } else {
+                                equals = value.equals(obj2);
+                                continue;
+                            }
+                            if (!equals) {
+                                return false;
+                            }
+                        } else {
+                            return false;
+                        }
+                    }
+                    return true;
+                }
+                return false;
+            }
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final int hashCode() {
         int i = 0;
-        if (xk0Var == null) {
-            return 0;
+        for (Map.Entry entry : entrySet()) {
+            i += b(entry.getKey()) ^ b(entry.getValue());
         }
-        int c = c(xk0Var);
-        int max = Math.max(0, xk0Var.c);
-        if (max > 0) {
-            i = gl.M(pp1.h(max, 1, 24, 28));
-        }
-        return c + i;
+        return i;
     }
 
-    public static int c(xk0 xk0Var) {
-        int size;
-        if (xk0Var == null) {
-            size = 0;
-        } else {
-            size = xk0Var.k.size();
-        }
-        if (size <= 0) {
-            return 0;
-        }
-        return gl.M(((size - 1) << 4) + 12);
+    @Override
+    public final Object put(Object obj, Object obj2) {
+        c();
+        Charset charset = pye.a;
+        obj.getClass();
+        obj2.getClass();
+        return super.put(obj, obj2);
     }
 
-    public static int d(xk0 xk0Var) {
-        int size;
-        if (xk0Var == null) {
-            size = 0;
-        } else {
-            size = xk0Var.k.size();
+    @Override
+    public final void putAll(Map map) {
+        c();
+        for (Object obj : map.keySet()) {
+            Charset charset = pye.a;
+            obj.getClass();
+            map.get(obj).getClass();
         }
-        if (size <= 0) {
-            return 0;
-        }
-        return gl.M(((size - 1) << 4) + 8);
+        super.putAll(map);
+    }
+
+    @Override
+    public final Object remove(Object obj) {
+        c();
+        return super.remove(obj);
     }
 }

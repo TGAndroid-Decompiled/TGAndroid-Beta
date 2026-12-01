@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class fs1 extends yec {
+public final class fs1 extends bfc {
     public final ov1 O;
 
     public fs1(ov1 ov1Var, Context context) {
@@ -10,7 +10,7 @@ public final class fs1 extends yec {
     }
 
     @Override
-    public final vsb getResourceProvider() {
+    public final ysb getResourceProvider() {
         return this.O.Da;
     }
 }

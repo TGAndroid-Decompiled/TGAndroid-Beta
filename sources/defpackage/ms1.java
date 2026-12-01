@@ -4,11 +4,11 @@ import android.content.Context;
 import android.text.TextUtils;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class ms1 extends g1a {
+public final class ms1 extends j1a {
     public final ov1 J;
 
-    public ms1(ov1 ov1Var, Context context, ov1 ov1Var2, int i, long j, vsb vsbVar) {
-        super(context, ov1Var2, i, j, vsbVar);
+    public ms1(ov1 ov1Var, Context context, ov1 ov1Var2, int i, long j, ysb ysbVar) {
+        super(context, ov1Var2, i, j, ysbVar);
         this.J = ov1Var;
     }
 
@@ -28,20 +28,20 @@ public final class ms1 extends g1a {
     }
 
     @Override
-    public final boolean f(k99 k99Var) {
+    public final boolean f(m99 m99Var) {
         boolean z;
         int i;
         boolean z2;
         ov1 ov1Var = this.J;
-        ov1Var.F3 = k99Var;
-        if (k99Var != null) {
+        ov1Var.F3 = m99Var;
+        if (m99Var != null) {
             z = true;
         } else {
             z = false;
         }
         ov1Var.G3 = z;
-        if (k99Var == null) {
-            nv6 mediaDataController = ov1Var.getMediaDataController();
+        if (m99Var == null) {
+            ov6 mediaDataController = ov1Var.getMediaDataController();
             mediaDataController.Z0.clear();
             mediaDataController.a1.clear();
             mediaDataController.b1.clear();
@@ -51,7 +51,7 @@ public final class ms1 extends g1a {
         ov1Var.od();
         ov1Var.bd();
         ov1Var.I3 = ov1Var.k0.getSearchField().getText().toString();
-        nv6 mediaDataController2 = ov1Var.getMediaDataController();
+        ov6 mediaDataController2 = ov1Var.getMediaDataController();
         String str = ov1Var.I3;
         long j = ov1Var.l6;
         long j2 = ov1Var.d7;

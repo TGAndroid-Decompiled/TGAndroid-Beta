@@ -1,27 +1,25 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.messenger.Utilities;
-import org.telegram.utils.twidget.x;
-public final class p6d implements hq4 {
-    public final Context a;
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+public abstract class p6d {
+    public static final ExecutorService a = Executors.newFixedThreadPool(4, new h30((byte) 12));
+    public static File b;
 
-    public p6d(Context context) {
-        this.a = context;
-    }
-
-    @Override
-    public final void a() {
-        x xVar = x.v;
-        synchronized (xVar.a) {
-            xVar.l = false;
+    public static String a(InputStream inputStream) {
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+        byte[] bArr = new byte[16384];
+        while (true) {
+            int read = inputStream.read(bArr);
+            if (read != -1) {
+                byteArrayOutputStream.write(bArr, 0, read);
+            } else {
+                return new String(byteArrayOutputStream.toByteArray(), StandardCharsets.UTF_8);
+            }
         }
-        xVar.b.removeCallbacks(xVar.u);
-        xVar.b.postDelayed(xVar.u, 30000L);
-    }
-
-    @Override
-    public final void b() {
-        Utilities.e.c(new lg1(this.a, (byte) 29));
     }
 }

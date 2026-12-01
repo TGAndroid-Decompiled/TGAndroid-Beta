@@ -3,7 +3,7 @@ package defpackage;
 import android.util.Log;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-public final class ek extends nh6 {
+public final class ek extends oh6 {
     public final byte a;
     public Object b;
 

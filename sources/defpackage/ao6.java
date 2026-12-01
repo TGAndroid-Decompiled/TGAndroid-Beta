@@ -1,72 +1,67 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.NoSuchElementException;
+import android.content.Context;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.util.Log;
 public abstract class ao6 {
-    public static Object a(Map map, Object obj) {
-        map.getClass();
-        if (map instanceof sn6) {
-            return ((sn6) map).a();
-        }
-        Object obj2 = map.get(obj);
-        if (obj2 == null && !map.containsKey(obj)) {
-            throw new NoSuchElementException("Key " + obj + " is missing in the map.");
-        }
-        return obj2;
-    }
+    public static boolean a = false;
+    public static int b = 1;
+    public static final jpf c = new jpf((byte) 16);
 
-    public static int b(int i) {
-        if (i < 0) {
-            return i;
-        }
-        if (i < 3) {
-            return i + 1;
-        }
-        if (i < 1073741824) {
-            return (int) ((i / 0.75f) + 1.0f);
-        }
-        return Integer.MAX_VALUE;
-    }
-
-    public static Map c(w18... w18VarArr) {
-        if (w18VarArr.length > 0) {
-            LinkedHashMap linkedHashMap = new LinkedHashMap(b(w18VarArr.length));
-            d(linkedHashMap, w18VarArr);
-            return linkedHashMap;
-        }
-        return g44.a;
-    }
-
-    public static final void d(LinkedHashMap linkedHashMap, w18[] w18VarArr) {
-        for (w18 w18Var : w18VarArr) {
-            linkedHashMap.put(w18Var.a, w18Var.b);
-        }
-    }
-
-    public static Map e(ArrayList arrayList) {
-        int size = arrayList.size();
-        if (size != 0) {
-            int i = 0;
-            if (size != 1) {
-                LinkedHashMap linkedHashMap = new LinkedHashMap(b(arrayList.size()));
-                int size2 = arrayList.size();
-                while (i < size2) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    w18 w18Var = (w18) obj;
-                    linkedHashMap.put(w18Var.a, w18Var.b);
-                }
-                return linkedHashMap;
+    public static synchronized int a(Context context) {
+        String str;
+        synchronized (ao6.class) {
+            w1f.i(context, "Context is null");
+            Log.d("ao6", "preferredRenderer: null");
+            if (a) {
+                return 0;
             }
-            w18 w18Var2 = (w18) arrayList.get(0);
-            w18Var2.getClass();
-            Map singletonMap = Collections.singletonMap(w18Var2.a, w18Var2.b);
-            singletonMap.getClass();
-            return singletonMap;
+            try {
+                q3e a2 = ibf.a(context);
+                try {
+                    sld Z = a2.Z();
+                    w1f.h(Z);
+                    u0e.a = Z;
+                    xre b0 = a2.b0();
+                    if (wyd.a == null) {
+                        w1f.i(b0, "delegate must not be null");
+                        wyd.a = b0;
+                    }
+                    a = true;
+                    try {
+                        Parcel Q = a2.Q(a2.R(), 9);
+                        int readInt = Q.readInt();
+                        Q.recycle();
+                        if (readInt == 2) {
+                            b = 2;
+                        }
+                        iv7 iv7Var = new iv7(context);
+                        Parcel R = a2.R();
+                        brd.c(R, iv7Var);
+                        R.writeInt(0);
+                        a2.V(R, 10);
+                    } catch (RemoteException e) {
+                        Log.e("ao6", "Failed to retrieve renderer type or log initialization.", e);
+                    }
+                    int i = b;
+                    if (i != 1) {
+                        if (i != 2) {
+                            str = "null";
+                        } else {
+                            str = "LATEST";
+                        }
+                    } else {
+                        str = "LEGACY";
+                    }
+                    Log.d("ao6", "loadedRenderer: ".concat(str));
+                    return 0;
+                } catch (RemoteException e2) {
+                    throw new RuntimeException(e2);
+                }
+            } catch (r35 e3) {
+                return e3.a;
+            }
         }
-        return g44.a;
     }
 }

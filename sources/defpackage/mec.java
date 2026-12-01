@@ -1,20 +1,19 @@
 package defpackage;
 
 import android.view.View;
-import java.io.Serializable;
-public final class mec implements nhc, ohc {
-    public final nec a;
+public final class mec extends View {
+    public int a;
 
     @Override
-    public final Boolean e(cdc cdcVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.valueOf(this.a.b0(cdcVar, view));
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(this.a, 1073741824));
     }
 
-    @Override
-    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.a.a0((cdc) obj, (View) obj2);
+    public void setHeight(int i) {
+        if (this.a == i) {
+            return;
+        }
+        this.a = i;
+        requestLayout();
     }
 }

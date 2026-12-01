@@ -1,29 +1,35 @@
 package defpackage;
+
+import android.content.Context;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.util.Log;
 public final class grf {
-    public static final grf e = new grf(new int[0], new Object[0], false);
-    public final int[] a;
-    public final Object[] b;
-    public int c = -1;
-    public boolean d;
+    public final Context a;
+    public int b;
+    public byte c = 0;
 
-    public grf(int[] iArr, Object[] objArr, boolean z) {
-        this.a = iArr;
-        this.b = objArr;
-        this.d = z;
+    public grf(Context context) {
+        this.a = context;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || !(obj instanceof grf)) {
-            return false;
-        }
-        grf grfVar = (grf) obj;
-        return true;
+    public final synchronized int a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.grf.a():int");
     }
 
-    public final int hashCode() {
-        return 506991;
+    public final synchronized int b() {
+        PackageInfo packageInfo;
+        if (this.b == 0) {
+            try {
+                packageInfo = a9d.a(this.a).b(0, "com.google.android.gms");
+            } catch (PackageManager.NameNotFoundException e) {
+                Log.w("Metadata", "Failed to find package ".concat(e.toString()));
+                packageInfo = null;
+            }
+            if (packageInfo != null) {
+                this.b = packageInfo.versionCode;
+            }
+        }
+        return this.b;
     }
 }

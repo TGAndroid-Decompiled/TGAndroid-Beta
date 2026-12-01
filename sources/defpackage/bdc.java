@@ -1,57 +1,64 @@
 package defpackage;
 
-import android.content.Context;
-import android.util.LongSparseArray;
-import android.view.View;
-import java.util.HashMap;
-public abstract class bdc {
-    public final int a;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Typeface;
+import android.text.style.ReplacementSpan;
+public final class bdc extends ReplacementSpan {
+    public final zy3 b;
+    public final Paint.FontMetricsInt a = new Paint.FontMetricsInt();
+    public float c = 1.0f;
 
-    public bdc() {
-        int i = cdc.K;
-        cdc.K = i + 1;
-        this.a = i;
+    public bdc(zy3 zy3Var) {
+        b2f.a(zy3Var, "metadata cannot be null");
+        this.b = zy3Var;
     }
 
-    public static void h(bdc bdcVar) {
-        if (cdc.M == null) {
-            cdc.M = new HashMap();
+    @Override
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        qy3.a().getClass();
+        zy3 zy3Var = this.b;
+        rda rdaVar = zy3Var.b;
+        Typeface typeface = paint.getTypeface();
+        paint.setTypeface((Typeface) rdaVar.d);
+        int i6 = zy3Var.a << 1;
+        canvas.drawText((char[]) rdaVar.b, i6, 2, f, i4, paint);
+        paint.setTypeface(typeface);
+    }
+
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        short s;
+        Paint.FontMetricsInt fontMetricsInt2 = this.a;
+        paint.getFontMetricsInt(fontMetricsInt2);
+        float abs = Math.abs(fontMetricsInt2.descent - fontMetricsInt2.ascent) * 1.0f;
+        zy3 zy3Var = this.b;
+        jj7 b = zy3Var.b();
+        int a = b.a(14);
+        short s2 = 0;
+        if (a != 0) {
+            s = b.b.getShort(a + b.a);
+        } else {
+            s = 0;
         }
-        if (cdc.L == null) {
-            cdc.L = new LongSparseArray();
+        this.c = abs / s;
+        jj7 b2 = zy3Var.b();
+        int a2 = b2.a(14);
+        if (a2 != 0) {
+            b2.b.getShort(a2 + b2.a);
         }
-        Class<?> cls = bdcVar.getClass();
-        if (!cdc.M.containsKey(cls)) {
-            cdc.M.put(cls, bdcVar);
-            cdc.L.put(bdcVar.a, bdcVar);
+        jj7 b3 = zy3Var.b();
+        int a3 = b3.a(12);
+        if (a3 != 0) {
+            s2 = b3.b.getShort(a3 + b3.a);
         }
-    }
-
-    public boolean c(cdc cdcVar, cdc cdcVar2) {
-        return cdcVar.I(cdcVar2);
-    }
-
-    public View d(Context context, qb9 qb9Var, int i, vsb vsbVar) {
-        o5 o5Var = new o5(i, vsbVar, context);
-        o5Var.setLayoutParams(rxe.c(-2.0f, -1));
-        return o5Var;
-    }
-
-    public boolean e(cdc cdcVar, cdc cdcVar2) {
-        return cdcVar.J(cdcVar2);
-    }
-
-    public boolean f() {
-        return !(this instanceof no9);
-    }
-
-    public boolean g() {
-        return this instanceof r22;
-    }
-
-    public void a(qb9 qb9Var, View view, cdc cdcVar) {
-    }
-
-    public void b(View view, cdc cdcVar, boolean z, lec lecVar, qec qecVar) {
+        short s3 = (short) (s2 * this.c);
+        if (fontMetricsInt != null) {
+            fontMetricsInt.ascent = fontMetricsInt2.ascent;
+            fontMetricsInt.descent = fontMetricsInt2.descent;
+            fontMetricsInt.top = fontMetricsInt2.top;
+            fontMetricsInt.bottom = fontMetricsInt2.bottom;
+        }
+        return s3;
     }
 }

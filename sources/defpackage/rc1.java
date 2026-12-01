@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.text.TextPaint;
-public final class rc1 implements kwc {
+public final class rc1 implements nwc {
     public final byte a;
     public final TextPaint b;
 

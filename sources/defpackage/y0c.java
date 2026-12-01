@@ -1,42 +1,42 @@
 package defpackage;
-public enum y0c extends s1c {
+public enum y0c extends v1c {
     public y0c() {
-        super("DoctypeName", 52);
+        super("CommentEndBang", 49);
     }
 
     @Override
-    public final void c(czb czbVar, wk1 wk1Var) {
-        tyb tybVar = czbVar.m;
-        if (wk1Var.o()) {
-            tybVar.e.append(wk1Var.e());
-            return;
-        }
+    public final void c(fzb fzbVar, wk1 wk1Var) {
+        vyb vybVar = fzbVar.n;
         char d = wk1Var.d();
+        u0c u0cVar = v1c.k0;
         if (d != 0) {
-            if (d != ' ') {
-                nzb nzbVar = s1c.a;
+            if (d != '-') {
+                qzb qzbVar = v1c.a;
                 if (d != '>') {
                     if (d != 65535) {
-                        if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
-                            tybVar.e.append(d);
-                            return;
-                        }
-                    } else {
-                        czbVar.l(this);
-                        czbVar.j();
-                        czbVar.c = nzbVar;
+                        StringBuilder sb = vybVar.e;
+                        sb.append("--!");
+                        sb.append(d);
+                        fzbVar.c = u0cVar;
                         return;
                     }
-                } else {
-                    czbVar.j();
-                    czbVar.c = nzbVar;
+                    fzbVar.l(this);
+                    fzbVar.i();
+                    fzbVar.c = qzbVar;
                     return;
                 }
+                fzbVar.i();
+                fzbVar.c = qzbVar;
+                return;
             }
-            czbVar.c = s1c.r0;
+            vybVar.e.append("--!");
+            fzbVar.c = v1c.l0;
             return;
         }
-        czbVar.m(this);
-        tybVar.e.append((char) 65533);
+        fzbVar.m(this);
+        StringBuilder sb2 = vybVar.e;
+        sb2.append("--!");
+        sb2.append((char) 65533);
+        fzbVar.c = u0cVar;
     }
 }

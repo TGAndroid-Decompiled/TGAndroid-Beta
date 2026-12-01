@@ -1,25 +1,22 @@
 package defpackage;
 
-import android.content.Context;
-public final class p3e extends i33 {
-    public final uj7 b;
+import java.util.concurrent.CancellationException;
+public final class p3e {
+    public static final p3e b;
+    public static final p3e c;
+    public final CancellationException a;
 
-    public p3e(uj7 uj7Var) {
-        super((byte) 4);
-        this.b = uj7Var;
+    static {
+        if (gff.d) {
+            c = null;
+            b = null;
+            return;
+        }
+        c = new p3e(null);
+        b = new p3e(null);
     }
 
-    @Override
-    public final Object a(Object obj) {
-        vld c41Var;
-        kp5 kp5Var = (kp5) obj;
-        Context b = this.b.b();
-        y25.b.getClass();
-        if (r35.a(b) >= 204700000) {
-            c41Var = new utc(b, kp5Var);
-        } else {
-            c41Var = new c41(b, kp5Var);
-        }
-        return new pme(kp5Var, c41Var, qff.c());
+    public p3e(CancellationException cancellationException) {
+        this.a = cancellationException;
     }
 }

@@ -34,7 +34,7 @@ public final class ql implements Runnable {
                 HashSet hashSet = new HashSet(arrayList);
                 if (tLObject instanceof Vector) {
                     ArrayList arrayList2 = ((Vector) tLObject).objects;
-                    ui7.a0(i).a.c(new nl(rlVar, arrayList2, (byte) 1));
+                    vi7.a0(i).a.c(new nl(rlVar, arrayList2, (byte) 1));
                     rlVar.d(arrayList2);
                     for (int i2 = 0; i2 < arrayList2.size(); i2++) {
                         if (arrayList2.get(i2) instanceof TLRPC.Document) {

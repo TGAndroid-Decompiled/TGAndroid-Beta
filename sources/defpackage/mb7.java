@@ -62,7 +62,7 @@ public final class mb7 implements Runnable {
                     while (i < size) {
                         Object obj = arrayList.get(i);
                         i++;
-                        ((phc) obj).a(fg7Var.c5);
+                        ((shc) obj).a(fg7Var.c5);
                     }
                     fg7Var.a5.clear();
                     fg7Var.a5 = null;

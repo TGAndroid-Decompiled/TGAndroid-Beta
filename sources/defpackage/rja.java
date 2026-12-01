@@ -1,68 +1,75 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
-import org.telegram.tgnet.SerializedData;
-public final class rja {
-    public y19 a;
-    public long b;
-    public boolean c;
-    public boolean d;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class rja extends FrameLayout {
+    public final ne0 a;
+    public final jja b;
+    public final TextView c;
+    public long d;
     public long e;
+    public final int f;
+    public final ysb h;
 
-    public rja(y19 y19Var) {
-        this.a = y19Var;
+    public rja(Context context, ysb ysbVar) {
+        super(context);
+        this.f = bgc.t0;
+        this.h = ysbVar;
+        setWillNotDraw(false);
+        ne0 ne0Var = new ne0(context);
+        this.a = ne0Var;
+        ne0Var.setRoundRadius(gl.M(28.0f));
+        addView(ne0Var, uxe.d(56, 56.0f, 49, 0.0f, 7.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        aub.X(textView, ctb.j5, ysbVar);
+        textView.setTextSize(1, 12.0f);
+        textView.setMaxLines(2);
+        textView.setGravity(49);
+        textView.setLines(2);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        addView(textView, uxe.d(-1, -2.0f, 51, 6.0f, 66.0f, 6.0f, 0.0f));
+        this.b = new jja(this, ysbVar, (byte) 1);
+        int i = ctb.i6;
+        Drawable Y = ctb.Y(ctb.w0(null, i, false), gl.M(2.0f), gl.M(2.0f));
+        wtb M = aub.M(i);
+        setBackground(Y);
+        aub.j(this, Y, null, M, null);
     }
 
-    public static rja a(int i, SerializedData serializedData) {
-        long j;
-        long j2;
-        q96 a = y19.a();
-        boolean z = false;
-        String readString = serializedData.readString(false);
-        String str = "";
-        if (readString == null) {
-            readString = "";
-        }
-        a.c = readString;
-        a.b = serializedData.readInt32(false);
-        String readString2 = serializedData.readString(false);
-        if (readString2 == null) {
-            readString2 = "";
-        }
-        a.d = readString2;
-        String readString3 = serializedData.readString(false);
-        if (readString3 == null) {
-            readString3 = "";
-        }
-        a.e = readString3;
-        String readString4 = serializedData.readString(false);
-        if (readString4 != null) {
-            str = readString4;
-        }
-        a.f = str;
-        int i2 = 2;
-        if (i >= 2) {
-            j = serializedData.readInt64(false);
-            j2 = serializedData.readInt64(false);
+    public long getCurrentDialog() {
+        return this.d;
+    }
+
+    public long getCurrentTopic() {
+        return this.e;
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(103.0f), 1073741824));
+    }
+
+    public void setAsNewBotForumTopic(boolean z) {
+        int i;
+        if (z) {
+            i = 2131745155;
         } else {
-            j = 0;
-            j2 = 0;
+            i = 2131745154;
         }
-        if (i >= 3) {
-            a.o(y19.f(serializedData.readInt32(false)));
-        } else {
-            if (TextUtils.isEmpty(readString4)) {
-                i2 = 1;
-            }
-            a.o(i2);
-        }
-        rja rjaVar = new rja(a.c());
-        rjaVar.e = j2;
-        rjaVar.b = j;
-        if (j > 0) {
-            z = true;
-        }
-        rjaVar.d = z;
-        return rjaVar;
+        this.c.setText(ve6.M0(i, null));
+        ne0 ne0Var = this.a;
+        ne0Var.setAnimatedEmojiDrawable(null);
+        oq4 oq4Var = new oq4(oq4.k[0]);
+        v56 v56Var = new v56(1, null);
+        v56Var.a("");
+        v56Var.i = 1.8f;
+        co2 co2Var = new co2(oq4Var, v56Var, 0, 0);
+        co2Var.x = true;
+        ne0Var.setImageDrawable(co2Var);
     }
 }

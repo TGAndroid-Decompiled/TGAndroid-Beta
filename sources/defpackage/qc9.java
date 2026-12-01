@@ -1,51 +1,31 @@
 package defpackage;
 
-import android.util.Log;
-import android.view.animation.Interpolator;
-import androidx.recyclerview.widget.RecyclerView;
+import android.util.SparseArray;
 public final class qc9 {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public Interpolator e;
-    public boolean f;
-    public int g;
+    public final SparseArray a = new SparseArray();
+    public int b = 0;
 
-    public final void a(RecyclerView recyclerView) {
-        int i = this.d;
-        if (i >= 0) {
-            this.d = -1;
-            recyclerView.f0(i);
-            this.f = false;
-        } else if (this.f) {
-            Interpolator interpolator = this.e;
-            if (interpolator != null && this.c < 1) {
-                nmb.g("If you provide an interpolator, you must set a positive duration");
+    public final void a() {
+        int i = 0;
+        while (true) {
+            SparseArray sparseArray = this.a;
+            if (i < sparseArray.size()) {
+                ((pc9) sparseArray.valueAt(i)).a.clear();
+                i++;
+            } else {
                 return;
             }
-            int i2 = this.c;
-            if (i2 >= 1) {
-                recyclerView.s0.b(this.a, this.b, i2, interpolator);
-                int i3 = this.g + 1;
-                this.g = i3;
-                if (i3 > 10) {
-                    Log.e("RecyclerView", "Smooth Scroll action is being updated too frequently. Make sure you are not changing it unless necessary");
-                }
-                this.f = false;
-                return;
-            }
-            nmb.g("Scroll duration must be a positive number");
-        } else {
-            this.g = 0;
         }
     }
 
-    public final void b(int i, int i2, int i3, Interpolator interpolator) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.e = interpolator;
-        this.f = true;
+    public final pc9 b(int i) {
+        SparseArray sparseArray = this.a;
+        pc9 pc9Var = (pc9) sparseArray.get(i);
+        if (pc9Var == null) {
+            pc9 pc9Var2 = new pc9();
+            sparseArray.put(i, pc9Var2);
+            return pc9Var2;
+        }
+        return pc9Var;
     }
 }

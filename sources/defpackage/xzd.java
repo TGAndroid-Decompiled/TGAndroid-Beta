@@ -1,60 +1,56 @@
 package defpackage;
 
-import java.text.SimpleDateFormat;
-import java.util.Locale;
+import android.util.LongSparseArray;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 public abstract class xzd {
-    public static final StringBuilder a;
+    public static boolean a;
+    public static boolean b;
+    public static ArrayList c;
+    public static LongSparseArray d;
+    public static ArrayList e;
 
-    static {
-        Locale locale = Locale.ROOT;
-        new SimpleDateFormat("MM-dd HH:mm:ss.SSS", locale);
-        new SimpleDateFormat("MM-dd HH:mm:ss", locale);
-        a = new StringBuilder(33);
+    public static ArrayList a(shc shcVar) {
+        boolean z;
+        if (shcVar != null && !b) {
+            ArrayList arrayList = e;
+            if (arrayList == null) {
+                arrayList = new ArrayList();
+                e = arrayList;
+            }
+            arrayList.add(shcVar);
+            z = true;
+        } else {
+            z = false;
+        }
+        b();
+        if (z) {
+            return null;
+        }
+        return c;
     }
 
-    public static void a(long j, StringBuilder sb) {
-        int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-        if (i == 0) {
-            sb.append("0s");
-            return;
+    public static void b() {
+        if (!a && !b) {
+            a = true;
+            c = new ArrayList();
+            d = new LongSparseArray();
+            Utilities.e.c(new jc((byte) 12));
         }
-        sb.ensureCapacity(sb.length() + 27);
-        boolean z = false;
-        if (i < 0) {
-            sb.append("-");
-            if (j != Long.MIN_VALUE) {
-                j = -j;
+    }
+
+    public static void c(z01 z01Var) {
+        if (z01Var != null && z01Var.d != null) {
+            b();
+            z01 z01Var2 = (z01) d.get(z01Var.a);
+            if (z01Var2 != null) {
+                z01Var2.d = z01Var.d;
             } else {
-                j = Long.MAX_VALUE;
-                z = true;
+                c.add(z01Var);
+                d.put(z01Var.a, z01Var);
             }
-        }
-        if (j >= 86400000) {
-            sb.append(j / 86400000);
-            sb.append("d");
-            j %= 86400000;
-        }
-        if (true == z) {
-            j = 25975808;
-        }
-        if (j >= 3600000) {
-            sb.append(j / 3600000);
-            sb.append("h");
-            j %= 3600000;
-        }
-        if (j >= 60000) {
-            sb.append(j / 60000);
-            sb.append("m");
-            j %= 60000;
-        }
-        if (j >= 1000) {
-            sb.append(j / 1000);
-            sb.append("s");
-            j %= 1000;
-        }
-        if (j > 0) {
-            sb.append(j);
-            sb.append("ms");
+            gl.r(new jc((byte) 11));
+            gl.e3(new jc((byte) 11), 1000L);
         }
     }
 }

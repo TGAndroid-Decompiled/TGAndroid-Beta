@@ -1,19 +1,484 @@
 package defpackage;
 
-import android.graphics.RuntimeShader;
-public abstract class lo3 {
-    public static RuntimeShader a() {
-        return new RuntimeShader("uniform float2 uSize;\nuniform float2 uOrigin;\nuniform float uRadius;\nuniform float uTime;\nuniform float uIntensity;\nuniform float uSweep;\nuniform float uDark;\nuniform float uHalo;\nuniform float uDp;\nuniform float uLevel;\nuniform float uPulse;\nuniform float uPulseAng;\nuniform float3 uL0;\nuniform float3 uL1;\nuniform float3 uL2;\nuniform float3 uLHi;\nuniform float uHaloW;\nuniform float uHaloS;\nuniform float uLift;\nuniform float uRimW;\nuniform float uRimB;\nuniform float3 uRim;\nuniform float uThin;\nuniform float uNStroke;\nuniform float uNGlow;\nuniform float uNSat;\nuniform float uHue;\nfloat3 hueShift(float3 c, float h) {\n  float mx = max(c.r, max(c.g, c.b)), mn = min(c.r, min(c.g, c.b)), d = mx - mn;\n  if (d < 0.0001) return c;\n  float hh = mx == c.r ? (c.g - c.b) / d : (mx == c.g ? 2.0 + (c.b - c.r) / d : 4.0 + (c.r - c.g) / d);\n  hh = fract(hh / 6.0 + h);\n  float3 k = clamp(abs(fract(hh + float3(1.0, 2.0 / 3.0, 1.0 / 3.0)) * 6.0 - 3.0) - 1.0, 0.0, 1.0);\n  return mx * mix(float3(1.0), k, d / mx);\n}\nfloat sdRound(float2 p, float2 b, float r) {\n  float2 q = abs(p) - b + r;\n  return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;\n}\nfloat hotAt(float a, float t) {\n  float h = 0.5 + 0.5 * sin(a * 2.0 + t * 1.15) * sin(a * 3.0 - t * 0.73 + 1.7);\n  h = smoothstep(0.15, 1.0, h);\n  return clamp(h * (0.75 + 0.6 * uLevel) + 0.12 * uLevel, 0.0, 1.0);\n}\nhalf4 main(float2 fc) {\n  float2 hs = uSize * 0.5;\n  float2 c = uOrigin + hs;\n  float2 p = fc - c;\n  float d = sdRound(p, hs, uRadius);\n  float t = uTime;\n  float2 uv = (fc - uOrigin) / max(uSize.y, 1.0);\n  float ang = atan(p.y / max(hs.y, 1.0), p.x / max(hs.x, 1.0));\n  float hot = 0.5 + 0.5 * sin(ang * 2.0 + t * 1.15) * sin(ang * 3.0 - t * 0.73 + 1.7);\n  hot = smoothstep(0.15, 1.0, hot);\n  hot = clamp(hot * (0.75 + 0.6 * uLevel) + 0.12 * uLevel, 0.0, 1.0);\n  float3 cA = mix(uL0, float3(0.12, 0.40, 1.0), uDark);\n  float3 cB = mix(uL1, float3(0.22, 0.86, 1.0), uDark);\n  float3 cC = mix(uL2, float3(0.43, 0.33, 1.0), uDark);\n  float tc = t * uDark;\n  float3 col = mix(cA, cB, 0.5 + 0.5 * sin(ang * 1.0 + tc * 0.9));\n  col = mix(col, cC, 0.5 + 0.5 * sin(ang * 2.0 - tc * 0.6 + uv.x * 1.3));\n  float dO = max(d, 0.0), dI = min(d, 0.0);\n  float aO = 0.0; float3 cO = col;\n  {\n    float hw = mix(uHaloW, 1.0, uDark), hsx = mix(uHaloS, 1.0, uDark);\n    float wav = 1.0 + (1.0 - uDark) * 0.40 * sin(ang * 3.0 + t * 1.3) * sin(ang * 2.0 - t * 0.8 + 1.1);\n    float halo = exp(-dO / (uHalo * mix(0.22, 0.36, uDark) * hw * wav)) * (mix(0.58, 0.22, uDark) + mix(0.42, 0.78, uDark) * hot);\n    halo *= 1.0 - smoothstep(uHalo * 0.7 * hw, uHalo * hw, dO);\n    aO = clamp(halo * mix(1.0 + 0.35 * uLevel, 0.85, uDark) * hsx, 0.0, 1.0);\n    float lift = (1.0 - uDark) * 0.5 * uLift * exp(-dO / (uHalo * 0.32 * hw)) * (1.0 - smoothstep(uHalo * 0.8 * hw, uHalo * 1.1 * hw, dO));\n    cO = (cO * aO + float3(1.0) * lift * (1.0 - aO)) / max(aO + lift * (1.0 - aO), 0.0001);\n    aO = aO + lift * (1.0 - aO);\n    float qb = dO / (0.6 * uDp);\n    float bline = (1.0 - uDark) * exp(-qb * qb) * 0.26;\n    float3 bc = mix(col, uRim, 0.5) * 0.72;\n    cO = (cO * aO + bc * bline) / max(aO + bline, 0.0001);\n    aO = min(1.0, aO + bline);\n    aO *= mix(1.0, uNGlow, uDark);\n  }\n  float aI = 0.0; float3 cI = col;\n  {\n    float mI = smoothstep(0.0, 9.0 * uDp, -dI) * uDark * 0.55;\n    if (mI > 0.0) {\n      float wy = smoothstep(-0.35 * hs.y, 0.35 * hs.y, p.y);\n      float aN = atan(-1.0, p.x / max(hs.x, 1.0)), aS = atan(1.0, p.x / max(hs.x, 1.0));\n      float hb = mix(hotAt(aN, t), hotAt(aS, t), wy);\n      float3 cN = mix(mix(cA, cB, 0.5 + 0.5 * sin(aN + tc * 0.9)), cC, 0.5 + 0.5 * sin(aN * 2.0 - tc * 0.6 + uv.x * 1.3));\n      float3 cS = mix(mix(cA, cB, 0.5 + 0.5 * sin(aS + tc * 0.9)), cC, 0.5 + 0.5 * sin(aS * 2.0 - tc * 0.6 + uv.x * 1.3));\n      hot = mix(hot, hb, mI);\n      col = mix(col, mix(cN, cS, wy), mI);\n    }\n  }\n  {\n    float rim = exp(dI / (mix(0.9 * uRimW, 1.4, uDark) * uDp)) * (mix(0.62, 0.45, uDark) + mix(0.38, 0.55, uDark) * hot) * mix(uRimB, 1.0, uDark);\n    float band = (exp(dI / (11.0 * uDp)) + exp(-(2.0 * hs.y + dI) / (11.0 * uDp))) * (0.25 + 0.75 * hot);\n    float n = sin(uv.x * 3.1 + t * 0.8 + sin(uv.y * 4.0 - t * 0.5) * 1.2) * sin(uv.y * 5.0 - t * 0.6 + sin(uv.x * 2.3 + t * 0.4) * 1.4);\n    n = 0.5 + 0.5 * n; n = n * n;\n    float inner = n * mix(0.0, 0.20, uDark) * (0.7 + 0.5 * uLevel);\n    float rim2 = exp(dI / (mix(1.8, 2.2, uDark) * uDp)) * (0.5 + 0.5 * hot);\n    float thinK = 1.0 - 0.45 * uThin * uDark;\n    aI = rim * mix(0.22, 0.95, uDark) * mix(1.0, uNStroke, uDark) + rim2 * mix(0.02, 0.0, uDark) + (band * mix(0.0, 0.42, uDark) * mix(1.0, uNGlow, uDark) + inner) * thinK;\n    cI = mix(col, mix(uLHi, float3(0.86, 0.95, 1.0), uDark), clamp(rim, 0.0, 1.0) * mix(0.12, 0.55, uDark));\n    cI = mix(cI, uRim, (1.0 - uDark) * clamp(rim * 1.2, 0.0, 1.0) * 0.85);\n    float wf = (1.0 - uDark) * 0.55 * (1.0 - clamp(rim * 1.3 + rim2 * 0.6, 0.0, 1.0));\n    cI = (cI * aI + float3(1.0) * wf) / max(aI + wf, 0.0001);\n    aI += wf;\n    float ql = (dI + 1.4 * uDp) / (0.6 * uDp);\n    float hl = (1.0 - uDark) * exp(-ql * ql) * 0.6;\n    float3 hlc = mix(uLHi, float3(1.0), 0.35);\n    cI = (cI * aI + hlc * hl) / max(aI + hl, 0.0001);\n    aI = min(1.0, aI + hl);\n  }\n  float kx = smoothstep(-0.7 * uDp, 0.7 * uDp, d);\n  float a = mix(aI, aO, kx);\n  float3 outc = (cI * aI * (1.0 - kx) + cO * aO * kx) / max(a, 0.0001);\n  if (uPulse >= 0.0) {\n    float head = uPulseAng + uPulse * 3.77;\n    float da = abs(mod(ang - head + 3.14159, 6.28318) - 3.14159);\n    float seg = exp(-da * da / 0.8) * sin(uPulse * 3.14159);\n    float edge = exp(-abs(d) / (1.6 * uDp));\n    float pa = seg * edge * 0.38;\n    outc = mix(outc, mix(uLHi, float3(0.80, 0.93, 1.0), uDark), clamp(pa / max(a + pa, 0.0001), 0.0, 1.0));\n    a += pa;\n  }\n  if (uSweep >= 0.0) {\n    float x = (fc.x - uOrigin.x) / max(uSize.x, 1.0);\n    float pos = mix(-0.35, 1.35, uSweep);\n    float k = (x - pos + (fc.y - c.y) / max(uSize.x, 1.0) * 0.9) / 0.15;\n    float core = exp(-k * k * 1.6);\n    float body = exp(-k * k * 0.22);\n    float trail = k < 0.0 ? exp(k * 0.32) * (1.0 - exp(-k * k * 0.5)) : 0.0;\n    float inside = 1.0 - smoothstep(-1.0, 1.0, d);\n    float near = exp(-max(d, 0.0) / (uHalo * 0.3));\n    float m = inside * mix(0.22, 1.0, uDark) + 0.6 * near * (1.0 - inside);\n    float3 cBand = mix(uL0, float3(0.18, 0.55, 1.0), uDark);\n    float3 cCore = mix(uLHi, float3(0.62, 0.95, 1.0), uDark);\n    float3 cTrail = mix(uL2, float3(0.42, 0.30, 0.95), uDark);\n    float aB = body * 0.30 * m, aC = core * mix(0.30, 0.34, uDark) * m, aT = trail * mix(0.20, 0.26, uDark) * m;\n    float sa = aB + aC + aT;\n    float3 sc = (cBand * aB + cCore * aC + cTrail * aT) / max(sa, 0.0001);\n    outc = mix(outc, sc, clamp(sa / max(a + sa, 0.0001), 0.0, 1.0));\n    a += sa;\n  }\n  if (uDark > 0.5 && uHue != 0.0) outc = hueShift(clamp(outc, 0.0, 1.0), uHue);\n  if (uDark > 0.5 && uNSat != 1.0) { float lu = dot(outc, float3(0.299, 0.587, 0.114)); outc = clamp(mix(float3(lu), outc, uNSat), 0.0, 1.0); }\n  a = clamp(a * uIntensity, 0.0, 1.0);\n  return half4(half3(outc * a), half(a));\n}\n");
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RadialGradient;
+import android.graphics.RectF;
+import android.graphics.SweepGradient;
+import android.graphics.drawable.Drawable;
+import android.text.Editable;
+import android.util.SparseArray;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewParent;
+import org.telegram.ui.Components.a;
+import org.telegram.ui.Components.d;
+public final class lo3 extends View {
+    public boolean A0;
+    public float B0;
+    public float C0;
+    public float D0;
+    public boolean E;
+    public int E0;
+    public final lm F;
+    public long F0;
+    public final lm G;
+    public long G0;
+    public final lm H;
+    public long H0;
+    public final lm I;
+    public long I0;
+    public final lm J;
+    public Drawable J0;
+    public final lm K;
+    public final int[] K0;
+    public int L;
+    public boolean L0;
+    public float M;
+    public final lm M0;
+    public float N;
+    public final lm N0;
+    public float O;
+    public final lm O0;
+    public final float[] P;
+    public final Paint P0;
+    public int Q;
+    public final RectF Q0;
+    public boolean R;
+    public long R0;
+    public float S;
+    public final Matrix S0;
+    public float T;
+    public final SparseArray T0;
+    public final Paint U;
+    public final Paint U0;
+    private final Path V;
+    public jo3 V0;
+    public r69 W;
+    public ul0 W0;
+    private final Path X0;
+    public Paint Y0;
+    public float Z0;
+    public final io3 a;
+    public int a0;
+    public float a1;
+    public ix1 b;
+    public final Paint b0;
+    public long b1;
+    public a c;
+    public final Paint c0;
+    public long c1;
+    public final Paint d;
+    public final Paint d0;
+    public ko3 d1;
+    public final Paint e;
+    public final Paint e0;
+    public int e1;
+    public final Paint f;
+    public final Paint f0;
+    public int f1;
+    public final lm g0;
+    public int g1;
+    public final Paint h;
+    public final lm h0;
+    public int h1;
+    public float i0;
+    public int i1;
+    public float j0;
+    public boolean j1;
+    public float k0;
+    public final p1 k1;
+    public boolean l0;
+    public boolean l1;
+    public final RectF m0;
+    public float m1;
+    public final Drawable n;
+    public final RectF n0;
+    public float n1;
+    public final int[] o0;
+    public boolean p0;
+    public int q0;
+    public final RectF r;
+    public int r0;
+    public final RectF s;
+    public LinearGradient s0;
+    public RadialGradient t0;
+    public LinearGradient u0;
+    public final Paint v0;
+    public final RectF w;
+    public final Paint w0;
+    public final float[] x;
+    public final Matrix x0;
+    public boolean y;
+    public boolean y0;
+    public final float[] z0;
+
+    public lo3(Context context, io3 io3Var) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.d = paint;
+        this.e = new Paint(1);
+        this.f = new Paint(1);
+        Paint paint2 = new Paint(1);
+        this.h = paint2;
+        this.r = new RectF();
+        this.s = new RectF();
+        this.w = new RectF();
+        this.x = new float[2];
+        q53 q53Var = q53.g;
+        this.F = new lm(this, 0L, 220L, q53Var);
+        q53 q53Var2 = q53.h;
+        this.G = new lm(this, 0L, 320L, q53Var2);
+        q53 q53Var3 = q53.j;
+        this.H = new lm(this, 0L, 200L, q53Var3);
+        this.I = new lm(this, 0L, 300L, q53Var2);
+        this.J = new lm(this, 0L, 200L, q53Var3);
+        this.K = new lm(this, 0L, 160L, q53Var2);
+        this.L = 0;
+        this.P = new float[3];
+        this.Q = -1;
+        this.U = new Paint(1);
+        this.V = new Path();
+        this.b0 = new Paint(1);
+        this.c0 = new Paint(1);
+        this.d0 = new Paint(1);
+        this.e0 = new Paint(1);
+        this.f0 = new Paint(1);
+        this.g0 = new lm(this, 0L, 320L, new q53(0.25d, 0.1d, 0.25d, 1.0d));
+        this.h0 = new lm(this, 0L, 150L, q53Var);
+        this.m0 = new RectF();
+        this.n0 = new RectF();
+        this.o0 = new int[2];
+        this.v0 = new Paint(1);
+        this.w0 = new Paint(1);
+        this.x0 = new Matrix();
+        this.z0 = new float[5];
+        this.K0 = new int[2];
+        this.M0 = new lm(this, 0L, 220L, q53Var);
+        this.N0 = new lm(this, 0L, 420L, q53Var3);
+        this.O0 = new lm(this, 0L, 260L, q53Var);
+        this.P0 = new Paint(1);
+        this.Q0 = new RectF();
+        this.S0 = new Matrix();
+        this.T0 = new SparseArray();
+        this.U0 = new Paint(1);
+        this.X0 = new Path();
+        this.e1 = -15820126;
+        this.f1 = -14910766;
+        this.g1 = -14910766;
+        this.h1 = -7696492;
+        this.i1 = -1726275033;
+        this.k1 = new p1(this, (byte) 24);
+        this.a = io3Var;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeWidth(gl.O(2.0f));
+        paint2.setColor(-1);
+        Drawable e = m00.e(context, 2131232713);
+        this.n = e;
+        e.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
     }
 
-    public static RuntimeShader b(String str) {
-        return new RuntimeShader(str);
+    public final boolean a(View view, float[] fArr) {
+        if (view != null && view.getWidth() != 0) {
+            float width = view.getWidth() / 2.0f;
+            float height = view.getHeight() / 2.0f;
+            ViewParent parent = getParent();
+            while (view != null) {
+                if (view != parent) {
+                    width += view.getTranslationX() + view.getLeft();
+                    height += view.getTranslationY() + view.getTop();
+                    ViewParent parent2 = view.getParent();
+                    if (parent2 instanceof View) {
+                        view = (View) parent2;
+                    } else {
+                        view = null;
+                    }
+                } else {
+                    fArr[0] = width - getLeft();
+                    fArr[1] = height - getTop();
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
-    public static void c() {
+    public final int b(int i) {
+        if (this.p0) {
+            return g(i);
+        }
+        float max = Math.max(0.0f, Math.min(1.0f, this.a1)) * oo3.c(11);
+        int i2 = (max > 0.004f ? 1 : (max == 0.004f ? 0 : -1));
+        int i3 = this.i1;
+        if (i2 <= 0) {
+            return i3;
+        }
+        return yn2.f(max, i3, yn2.f(0.5f, i, this.g1) | (-16777216));
     }
 
-    public static RuntimeShader d() {
-        return new RuntimeShader("uniform shader content;\nuniform shader alphaMask;\nuniform shader overlay;\nuniform float4 background_color_premultiplied;\nuniform float2 shader_offset;\nhalf4 main(float2 coord) {\n    half4 source = content.eval(coord);\n    half4 background = half4(background_color_premultiplied);\n    half4 base = source + background * (1.0 - source.a);\n    float2 shaderCoord = coord + shader_offset;\n    base *= alphaMask.eval(shaderCoord).a;\n    half4 top = overlay.eval(shaderCoord);\n    return top + base * (1.0 - top.a);\n}");
+    public final void c(Canvas canvas, float f, float f2, float f3, float f4, int i, float f5) {
+        if (f5 <= 0.01f) {
+            return;
+        }
+        int i2 = (i & 16316664) | (-16777216);
+        SparseArray sparseArray = this.T0;
+        SweepGradient sweepGradient = (SweepGradient) sparseArray.get(i2);
+        if (sweepGradient == null) {
+            int i3 = 16777215 & i2;
+            SweepGradient sweepGradient2 = new SweepGradient(0.0f, 0.0f, new int[]{i3, i2, i3, i3}, new float[]{0.0f, 0.19444445f, 0.3888889f, 1.0f});
+            if (sparseArray.size() > 256) {
+                sparseArray.clear();
+            }
+            sparseArray.put(i2, sweepGradient2);
+            sweepGradient = sweepGradient2;
+        }
+        float f6 = f4 - 70.0f;
+        Matrix matrix = this.S0;
+        matrix.setRotate(f6);
+        matrix.postTranslate(f, f2);
+        sweepGradient.setLocalMatrix(matrix);
+        Paint paint = this.U0;
+        paint.setShader(sweepGradient);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.BUTT);
+        paint.setStrokeWidth(Math.max(1.0f, gl.O(1.1f)));
+        paint.setColor(-1);
+        paint.setAlpha((int) (Math.min(1.0f, f5) * 255.0f));
+        RectF rectF = this.w;
+        rectF.set(f - f3, f2 - f3, f + f3, f2 + f3);
+        canvas.drawArc(rectF, f6, 140.0f, false, paint);
+        paint.setShader(null);
+    }
+
+    public final void d(android.graphics.Canvas r28) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lo3.d(android.graphics.Canvas):void");
+    }
+
+    public final void e() {
+        this.y = false;
+        this.E = false;
+        this.F.e(true, 0.0f);
+        this.G.e(true, 0.0f);
+        setVisibility(8);
+    }
+
+    public final int f(float f, float f2) {
+        if (this.l0) {
+            RectF rectF = this.m0;
+            if (!rectF.isEmpty() && this.g0.c > 0.7f && rectF.contains(f, f2)) {
+                return 1;
+            }
+        }
+        if (this.F.c >= 0.6f && this.y) {
+            RectF rectF2 = this.r;
+            if (!rectF2.isEmpty() && this.E && rectF2.contains(f, f2)) {
+                return 0;
+            }
+            if (this.s.contains(f, f2)) {
+                return 2;
+            }
+        }
+        return -1;
+    }
+
+    public final int g(int i) {
+        if (this.p0) {
+            return yn2.f(0.4f, i, -1);
+        }
+        return yn2.f(oo3.c(11), this.h1, yn2.f(0.5f, i, this.g1));
+    }
+
+    public int getRightMode() {
+        return this.L;
+    }
+
+    public final void h() {
+        if (!this.j1 && isAttachedToWindow()) {
+            this.j1 = true;
+            postOnAnimation(this.k1);
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        if (getVisibility() == 0) {
+            h();
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        removeCallbacks(this.k1);
+        this.j1 = false;
+    }
+
+    @Override
+    public final void onDraw(android.graphics.Canvas r71) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lo3.onDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (this.y) {
+            int actionMasked = motionEvent.getActionMasked();
+            if (actionMasked == 0) {
+                this.Q = f(motionEvent.getX(), motionEvent.getY());
+                invalidate();
+                if (this.Q < 0) {
+                    return false;
+                }
+            } else if (actionMasked == 1) {
+                int f = f(motionEvent.getX(), motionEvent.getY());
+                int i = this.Q;
+                this.Q = -1;
+                invalidate();
+                if (i >= 0 && i == f) {
+                    try {
+                        performHapticFeedback(3, 2);
+                    } catch (Exception unused) {
+                    }
+                    io3 io3Var = this.a;
+                    if (i == 0) {
+                        io3Var.v();
+                    } else if (i == 1) {
+                        io3Var.w();
+                    } else {
+                        d dVar = io3Var.f;
+                        byte b = io3Var.r;
+                        if (b == 1) {
+                            Editable text = dVar.a.F0.getText();
+                            if (io3Var.s.getRightMode() == 2 || (text != null && ((io3Var.z() > 0 || io3Var.O > 0) && text.toString().trim().length() > 0))) {
+                                io3Var.E();
+                            }
+                        } else if (b == 3) {
+                            dVar.a.E1();
+                        }
+                    }
+                }
+            } else {
+                if (actionMasked == 3) {
+                    this.Q = -1;
+                    invalidate();
+                }
+                if (this.Q < 0) {
+                    return false;
+                }
+            }
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void onVisibilityChanged(View view, int i) {
+        super.onVisibilityChanged(view, i);
+        if (i == 0 && getVisibility() == 0) {
+            h();
+        }
+    }
+
+    public void setBorderColorSource(jo3 jo3Var) {
+        this.V0 = jo3Var;
+    }
+
+    public void setBubbleProvider(ko3 ko3Var) {
+        this.d1 = ko3Var;
+    }
+
+    public void setCancelShown(boolean z) {
+        this.E = z;
+        if (!z) {
+            this.R = false;
+        }
+        invalidate();
+    }
+
+    public void setDayIconBase(int i) {
+        this.h1 = (-16777216) | i;
+        this.i1 = i;
+    }
+
+    public void setHandOff(boolean z) {
+        this.l1 = z;
+        invalidate();
+    }
+
+    public void setLevel(float f) {
+        this.N = f;
+    }
+
+    public void setRightMode(int i) {
+        if (this.L == i) {
+            return;
+        }
+        this.L = i;
+        invalidate();
+    }
+
+    public void setSendIconColor(int i) {
+        this.n.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
+    }
+
+    public void setShown(boolean z) {
+        float f;
+        if (this.y == z && this.E == z) {
+            return;
+        }
+        this.y = z;
+        this.E = z;
+        if (z) {
+            setVisibility(0);
+            h();
+            this.G.e(true, 0.0f);
+            this.L0 = false;
+            this.l1 = false;
+            this.M0.e(true, 0.0f);
+            this.G0 = 0L;
+            if (this.A0) {
+                f = 1.0f;
+            } else {
+                f = 0.0f;
+            }
+            this.F.e(true, f);
+            this.L = 0;
+            this.H.e(true, 1.0f);
+            this.I.e(true, 0.0f);
+            this.J.e(true, 0.0f);
+        }
+        invalidate();
+    }
+
+    public void setStopGlass(ul0 ul0Var) {
+        this.W0 = ul0Var;
+        if (ul0Var != null) {
+            ul0Var.s(0.0f);
+            ul0Var.X = 0.0f;
+        }
+    }
+
+    public void setStopIsland(boolean z) {
+        if (this.l0 == z) {
+            return;
+        }
+        this.l0 = z;
+        lm lmVar = this.g0;
+        if (z) {
+            lmVar.e(true, 0.0f);
+            this.h0.e(true, 0.0f);
+        } else {
+            float f = lmVar.c;
+            this.i0 = f;
+            lmVar.e(true, f);
+        }
+        invalidate();
     }
 }

@@ -1,61 +1,53 @@
 package defpackage;
 
-import android.os.ParcelFileDescriptor;
 import androidx.datastore.core.NativeSharedCounter;
-import java.io.File;
-import java.io.IOException;
-public final class im7 extends c26 implements qt4 {
-    public final byte b;
-    public final lm7 c;
+public final class im7 extends alb implements hu4 {
+    public final byte a;
+    public final mm7 b;
 
-    public im7(lm7 lm7Var, byte b) {
-        super(0);
-        this.b = b;
-        this.c = lm7Var;
+    public im7(mm7 mm7Var, dy2 dy2Var, byte b) {
+        super(2, dy2Var);
+        this.a = b;
+        this.b = mm7Var;
     }
 
     @Override
-    public final Object invoke() {
-        ParcelFileDescriptor parcelFileDescriptor;
-        byte b = this.b;
-        lm7 lm7Var = this.c;
+    public final dy2 create(Object obj, dy2 dy2Var) {
+        byte b = this.a;
+        mm7 mm7Var = this.b;
         switch (b) {
             case 0:
-                System.loadLibrary("datastore_shared_counter");
-                String str = lm7Var.e;
-                File file = new File(lm7Var.b.getAbsolutePath() + str);
-                lm7.f(file);
-                try {
-                    parcelFileDescriptor = ParcelFileDescriptor.open(file, 939524096);
-                    try {
-                        int fd = parcelFileDescriptor.getFd();
-                        NativeSharedCounter nativeSharedCounter = tja.b;
-                        if (nativeSharedCounter.nativeTruncateFile(fd) == 0) {
-                            long nativeCreateSharedCounter = nativeSharedCounter.nativeCreateSharedCounter(fd);
-                            if (nativeCreateSharedCounter >= 0) {
-                                tja tjaVar = new tja(nativeCreateSharedCounter);
-                                parcelFileDescriptor.close();
-                                return tjaVar;
-                            }
-                            throw new IOException("Failed to mmap counter file");
-                        }
-                        throw new IOException("Failed to truncate counter file");
-                    } catch (Throwable th) {
-                        th = th;
-                        if (parcelFileDescriptor != null) {
-                            parcelFileDescriptor.close();
-                        }
-                        throw th;
-                    }
-                } catch (Throwable th2) {
-                    th = th2;
-                    parcelFileDescriptor = null;
-                }
+                return new im7(mm7Var, dy2Var, (byte) 0);
             default:
-                String str2 = lm7Var.d;
-                File file2 = new File(lm7Var.b.getAbsolutePath() + str2);
-                lm7.f(file2);
-                return file2;
+                return new im7(mm7Var, dy2Var, (byte) 1);
+        }
+    }
+
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        jec jecVar = jec.a;
+        yy2 yy2Var = (yy2) obj;
+        dy2 dy2Var = (dy2) obj2;
+        switch (b) {
+            case 0:
+                return ((im7) create(yy2Var, dy2Var)).invokeSuspend(jecVar);
+            default:
+                return ((im7) create(yy2Var, dy2Var)).invokeSuspend(jecVar);
+        }
+    }
+
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        NativeSharedCounter nativeSharedCounter = wja.b;
+        mm7 mm7Var = this.b;
+        l3f.b(obj);
+        switch (b) {
+            case 0:
+                return new Integer(nativeSharedCounter.nativeGetCounterValue(((wja) mm7Var.i.getValue()).a));
+            default:
+                return new Integer(nativeSharedCounter.nativeIncrementAndGetCounterValue(((wja) mm7Var.i.getValue()).a));
         }
     }
 }

@@ -1,71 +1,61 @@
 package defpackage;
 
-import android.graphics.Canvas;
+import android.content.Context;
 import android.graphics.RectF;
-import android.view.ViewGroup;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
-public final class cv8 extends oi8 {
-    public final ProfileActivity T;
+public final class cv8 extends jl {
+    public final ProfileActivity V0;
 
-    public cv8(ProfileActivity profileActivity, ViewGroup viewGroup, ViewGroup viewGroup2) {
-        super(viewGroup, viewGroup2);
-        this.T = profileActivity;
+    public cv8(ProfileActivity profileActivity, Context context) {
+        super(context);
+        this.V0 = profileActivity;
     }
 
     @Override
-    public final void d(Canvas canvas, float f, float f2, float f3, float f4, float f5) {
-        a aVar;
-        a aVar2;
-        a aVar3;
-        if (f > 0.0f) {
-            RectF rectF = gl.P;
-            ProfileActivity profileActivity = this.T;
-            rectF.set(0.0f, 0.0f, profileActivity.o0.getMeasuredWidth(), gl.M(30.0f) + profileActivity.o0.getMeasuredHeight());
-            canvas.saveLayerAlpha(rectF, (int) (255.0f * f), 31);
-            profileActivity.Z.draw(canvas);
-            canvas.save();
-            aVar = ((e) profileActivity).actionBar;
-            float x = aVar.getX();
-            aVar2 = ((e) profileActivity).actionBar;
-            canvas.translate(x, aVar2.getY());
-            aVar3 = ((e) profileActivity).actionBar;
-            aVar3.draw(canvas);
-            canvas.restore();
-            r69 r69Var = profileActivity.s;
-            if (r69Var != null && r69Var.getVisibility() == 0 && profileActivity.s.getAlpha() > 0.0f) {
-                canvas.save();
-                float f6 = (f * 0.5f) + 0.5f;
-                canvas.scale(f6, f6, (profileActivity.s.getMeasuredWidth() / 2.0f) + profileActivity.s.getX(), (profileActivity.s.getMeasuredHeight() / 2.0f) + profileActivity.s.getY());
-                canvas.translate(profileActivity.s.getX(), profileActivity.s.getY());
-                profileActivity.s.draw(canvas);
-                canvas.restore();
-            }
-            canvas.restore();
+    public final void setAlpha(float f) {
+        super.setAlpha(f);
+        RectF rectF = ProfileActivity.Z6;
+        this.V0.H1();
+    }
+
+    @Override
+    public final void setTextColor(int i) {
+        int p1;
+        ProfileActivity profileActivity = this.V0;
+        profileActivity.K5 = i;
+        int f = yn2.f(profileActivity.G5, i, ctb.v0(ctb.y6, profileActivity.A0));
+        super.setTextColor(f);
+        yw8 yw8Var = profileActivity.F6;
+        if (yw8Var != null && yw8Var.c != (p1 = ctb.p1(1.4f, ctb.a(-0.02f, 0.15f, f)))) {
+            yw8Var.c = p1;
+            yw8Var.invalidateSelf();
         }
     }
 
     @Override
-    public final void f() {
-        super.f();
-        ProfileActivity profileActivity = this.T;
-        profileActivity.fragmentView.invalidate();
-        for (int i = 0; i < profileActivity.o0.getChildCount(); i++) {
-            profileActivity.o0.getChildAt(i).invalidate();
-        }
-        r69 r69Var = profileActivity.s;
-        if (r69Var != null) {
-            r69Var.invalidate();
+    public final void setTranslationX(float f) {
+        super.setTranslationX(f);
+        RectF rectF = ProfileActivity.Z6;
+        ProfileActivity profileActivity = this.V0;
+        profileActivity.k2();
+        i0b i0bVar = profileActivity.T;
+        if (i0bVar != null) {
+            i0bVar.setTranslationX(f - profileActivity.k2());
         }
     }
 
     @Override
-    public final boolean j(ViewGroup viewGroup, ImageReceiver imageReceiver) {
-        if (super.j(viewGroup, imageReceiver) && this.T.a.getScrollState() != 1) {
-            return true;
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        RectF rectF = ProfileActivity.Z6;
+        ProfileActivity profileActivity = this.V0;
+        if (profileActivity.T != null) {
+            gl.M(3.0f);
+            profileActivity.T.getVisibilityFactor();
         }
-        return false;
+        i0b i0bVar = profileActivity.T;
+        if (i0bVar != null) {
+            i0bVar.setTranslationY(f - gl.M(5.0f));
+        }
     }
 }

@@ -1,88 +1,84 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.KeyEvent;
-public final class hl9 extends sra {
-    public boolean m0;
-    public final Paint n0;
-    private final Path o0;
-    public final RectF p0;
-    public final nl9 q0;
+import android.text.Editable;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+public final class hl9 implements d22 {
+    public final j22 a;
+    public final ql9 b;
 
-    public hl9(nl9 nl9Var, Context context) {
-        super(context, null);
-        this.q0 = nl9Var;
-        this.n0 = new Paint(1);
-        this.o0 = new Path();
-        this.p0 = new RectF();
+    public hl9(ql9 ql9Var, j22 j22Var) {
+        this.b = ql9Var;
+        this.a = j22Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        nl9 nl9Var = this.q0;
-        Rect rect = nl9Var.x;
-        int p1 = zsb.p1(nl9Var.J, nl9Var.getThemedColor(zsb.d6));
-        Paint paint = this.n0;
-        paint.setColor(p1);
-        if (nl9Var.F && nl9Var.y != null) {
-            RectF rectF = this.p0;
-            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-            rectF.inset(-gl.M(7.0f), -gl.M(7.0f));
-            float S1 = gl.S1(gl.O(22.0f), 0.0f, nl9Var.J);
-            gl.W1(nl9Var.J, nl9Var.E, rectF, rectF);
-            rect.set(nl9Var.y.getBounds());
-            nl9Var.y.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-            nl9Var.y.s(S1);
-            nl9Var.y.setAlpha((int) ((1.0f - nl9Var.J) * 255.0f));
-            nl9Var.y.draw(canvas);
-            nl9Var.y.setBounds(rect);
-            rectF.inset(gl.M(7.0f), gl.M(7.0f));
-            canvas.drawRoundRect(rectF, S1, S1, paint);
-            if (nl9Var.w != null) {
-                canvas.save();
-                canvas.translate(gl.V1(nl9Var.J, nl9Var.H[0], nl9Var.I[0]), gl.V1(nl9Var.J, nl9Var.H[1], nl9Var.I[1]));
-                canvas.saveLayerAlpha(0.0f, 0.0f, nl9Var.w.getWidth(), nl9Var.w.getHeight(), (int) ((1.0f - nl9Var.J) * 255.0f), 31);
-                nl9Var.w.draw(canvas);
-                canvas.restore();
-                canvas.restore();
-                canvas.save();
-                canvas.translate(gl.S1(rectF.right, (nl9Var.z0.getX() + (nl9Var.b0.getX() + (nl9Var.a0.getX() + nl9Var.Z.getX()))) + nl9Var.z0.getWidth(), nl9Var.J) - nl9Var.w.p2.getWidth(), gl.S1(rectF.bottom, (nl9Var.z0.getY() + (nl9Var.b0.getY() + (nl9Var.a0.getY() + nl9Var.Z.getY()))) + nl9Var.z0.getHeight(), nl9Var.J) - nl9Var.w.p2.getHeight());
-                canvas.saveLayerAlpha(-gl.M(6.0f), -gl.M(6.0f), nl9Var.w.p2.getWidth(), nl9Var.w.p2.getHeight(), (int) ((1.0f - nl9Var.J) * 255.0f), 31);
-                nl9Var.w.p2.draw(canvas);
-                canvas.restore();
-                canvas.restore();
+    public final boolean B0() {
+        return false;
+    }
+
+    @Override
+    public final void p(p1 p1Var) {
+        nr7.f(this.b.getCurrentAccount()).d(p1Var);
+    }
+
+    @Override
+    public final boolean x() {
+        return false;
+    }
+
+    @Override
+    public final void z0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
+        j22 j22Var = this.a;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = j22Var.p1;
+        ql9 ql9Var = this.b;
+        if (i == 7 || i == 8) {
+            HashMap<Object, Object> selectedPhotos = chatAttachAlertPhotoLayout.getSelectedPhotos();
+            ArrayList<Object> selectedPhotosOrder = chatAttachAlertPhotoLayout.getSelectedPhotosOrder();
+            hn9 hn9Var = ql9Var.Q;
+            xk0 xk0Var = hn9Var.j4;
+            hn9Var.j4 = null;
+            int i4 = 0;
+            while (true) {
+                if (i4 >= selectedPhotosOrder.size()) {
+                    break;
+                }
+                Object obj = selectedPhotos.get(selectedPhotosOrder.get(i4));
+                if (obj instanceof sr6) {
+                    hn9 hn9Var2 = ql9Var.Q;
+                    if (xk0Var != null) {
+                        hn9Var2.V1(xk0Var, (sr6) obj);
+                    } else {
+                        hn9Var2.g2((sr6) obj);
+                    }
+                } else {
+                    i4++;
+                }
             }
-            canvas.save();
-            super.dispatchDraw(canvas);
-            canvas.restore();
-            return;
         }
-        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
-        super.dispatchDraw(canvas);
+        ql9Var.Q.j4 = null;
+        j22Var.W(true);
     }
 
     @Override
-    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        int action = keyEvent.getAction();
-        nl9 nl9Var = this.q0;
-        if (action == 0 && keyEvent.getKeyCode() == 47 && keyEvent.isCtrlPressed()) {
-            if (nl9Var.r0()) {
-                et2.u(null, 2131745722, new p31(nl9Var.Y, nl9Var.getResourceProvider()), 2131623990, 36);
-                return true;
-            }
-        } else if (!nl9Var.Q.j3(keyEvent)) {
-            return super.dispatchKeyEvent(keyEvent);
-        }
-        return true;
+    public final void L() {
     }
 
     @Override
-    public final boolean dispatchTouchEvent(android.view.MotionEvent r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hl9.dispatchTouchEvent(android.view.MotionEvent):boolean");
+    public final void b0() {
+    }
+
+    @Override
+    public final void f0(Object obj) {
+    }
+
+    @Override
+    public final void q0(TLRPC.User user) {
+    }
+
+    @Override
+    public final void n0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
     }
 }

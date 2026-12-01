@@ -1,19 +1,17 @@
 package defpackage;
-
-import j$.util.Objects;
-import java.util.Comparator;
-public abstract class wie {
-    public static final Comparator a;
+public final class wie implements gv7 {
+    public static final wie a = new Object();
 
     static {
-        Comparator comparator;
-        try {
-            Object[] enumConstants = Class.forName(wie.class.getName().concat("$UnsafeComparator")).getEnumConstants();
-            Objects.requireNonNull(enumConstants);
-            comparator = (Comparator) enumConstants[0];
-        } catch (Throwable unused) {
-            comparator = rie.a;
+        nsb.z(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, new ogd(3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
         }
-        a = comparator;
+        throw new ClassCastException();
     }
 }

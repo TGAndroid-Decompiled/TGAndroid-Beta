@@ -1,4 +1,6 @@
 package defpackage;
-public final class vhc {
-    public static final vhc a = new Object();
+
+import org.telegram.tgnet.TLObject;
+public interface vhc {
+    void b(int i, TLObject tLObject);
 }

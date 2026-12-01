@@ -1,17 +1,52 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class a26 extends c4 {
-    public static final Parcelable.Creator<a26> CREATOR = new oqd((byte) 22);
-    public String a;
-    public String b;
+import j$.util.Objects;
+public final class a26 {
+    public static final String c;
+    public static final String d;
+    public final String a;
+    public final String b;
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u3f.r(parcel, 20293);
-        u3f.l(parcel, 2, this.a);
-        u3f.l(parcel, 3, this.b);
-        u3f.s(parcel, r);
+    static {
+        String str = jhc.a;
+        c = "0";
+        d = "1";
+    }
+
+    public a26(String str, String str2) {
+        this.a = jhc.U(str);
+        this.b = str2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && a26.class == obj.getClass()) {
+            a26 a26Var = (a26) obj;
+            if (Objects.equals(this.a, a26Var.a) && Objects.equals(this.b, a26Var.b)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int i;
+        int hashCode = this.b.hashCode() * 31;
+        String str = this.a;
+        if (str != null) {
+            i = str.hashCode();
+        } else {
+            i = 0;
+        }
+        return hashCode + i;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("{ lang=");
+        sb.append(this.a);
+        sb.append(", '");
+        return m00.k(sb, this.b, "' }");
     }
 }

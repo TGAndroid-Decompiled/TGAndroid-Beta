@@ -1,59 +1,58 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.p;
-public final class w68 implements f78 {
-    public final Runnable a;
-    public final p b;
+public final class w68 extends d6 {
+    public final p a;
 
-    public w68(p pVar, Runnable runnable) {
-        this.b = pVar;
-        this.a = runnable;
+    public w68(p pVar) {
+        this.a = pVar;
     }
 
     @Override
-    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
-        String str3;
-        p pVar = this.b;
-        pVar.z0 = tL_paymentSavedCredentialsCard;
-        pVar.x0 = str;
-        pVar.V0 = z;
-        pVar.y0 = str2;
-        pVar.K0 = tL_inputPaymentCredentialsGooglePay;
-        dqb[] dqbVarArr = pVar.Z;
-        dqb dqbVar = dqbVarArr[0];
-        if (dqbVar != null) {
-            dqbVar.setVisibility(0);
-            dqb dqbVar2 = dqbVarArr[0];
-            String str4 = pVar.y0;
-            if (str4 != null && str4.length() > 1) {
-                str3 = pVar.y0.substring(0, 1).toUpperCase() + pVar.y0.substring(1);
-            } else {
-                str3 = pVar.y0;
+    public final void b(int i) {
+        p pVar = this.a;
+        if (i == -1) {
+            if (!pVar.Q0) {
+                pVar.finishFragment();
             }
-            dqbVar2.b(2131232281, str3, ue6.M0(2131747133, null), true);
-            dqb dqbVar3 = dqbVarArr[1];
-            if (dqbVar3 != null) {
-                dqbVar3.setVisibility(0);
+        } else if (i == 1 && !pVar.Q0) {
+            if (pVar.v0 != 3) {
+                gl.u1(pVar.getParentActivity().getCurrentFocus());
             }
+            byte b = pVar.v0;
+            if (b != 0) {
+                int i2 = 0;
+                if (b != 1) {
+                    if (b != 2) {
+                        if (b != 3) {
+                            if (b == 6) {
+                                pVar.F0(false);
+                                return;
+                            }
+                            return;
+                        }
+                        pVar.Z();
+                        return;
+                    }
+                    pVar.C0();
+                    return;
+                }
+                while (true) {
+                    y69[] y69VarArr = pVar.h;
+                    if (i2 >= y69VarArr.length) {
+                        break;
+                    } else if (y69VarArr[i2].b.f) {
+                        pVar.H0 = pVar.F0.shipping_options.get(i2);
+                        break;
+                    } else {
+                        i2++;
+                    }
+                }
+                pVar.h0();
+                return;
+            }
+            pVar.I0(true);
+            pVar.E0();
         }
-        Runnable runnable = this.a;
-        if (runnable != null) {
-            runnable.run();
-        }
-        return false;
-    }
-
-    @Override
-    public final void b() {
-    }
-
-    @Override
-    public final void a(TL_account.Password password) {
-    }
-
-    @Override
-    public final void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo) {
     }
 }

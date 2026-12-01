@@ -1,167 +1,181 @@
 package defpackage;
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class i88 {
-    public boolean f;
-    public boolean g;
-    public boolean h;
-    private Path i;
-    public Paint j;
-    public Drawable k;
-    public final h51 l;
-    public boolean m;
-    public final lm n;
-    public int o;
-    public final j88 r;
-    public final Paint a = new Paint(1);
-    public final Paint b = new Paint(1);
-    public final Paint c = new Paint(1);
-    private final Path d = new Path();
-    private final Path e = new Path();
-    public final RectF p = new RectF();
-    public final RectF q = new RectF();
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.ui.ActionBar.e;
+public final class i88 extends FrameLayout implements vsb {
+    public final TextView a;
+    public spb b;
+    public final tl c;
+    public final j88 d;
 
-    public i88(j88 j88Var) {
-        this.r = j88Var;
-        this.l = new h51(j88Var);
-        this.n = new lm(j88Var, 0L, 320L, q53.h);
+    public i88(j88 j88Var, Context context) {
+        super(context);
+        int i;
+        int i2;
+        this.d = j88Var;
+        int i3 = ctb.d6;
+        q88 q88Var = j88Var.q0;
+        aub.h(i3, q88Var.getResourceProvider(), this);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setTextSize(1, 16.0f);
+        aub.X(textView, ctb.G6, q88Var.getResourceProvider());
+        boolean z = j88Var.n0;
+        boolean z2 = q88Var.a;
+        if (z) {
+            if (z2) {
+                i2 = 2131752270;
+            } else {
+                i2 = 2131743377;
+            }
+            textView.setText(ve6.M0(i2, null));
+        } else {
+            if (z2) {
+                i = 2131752283;
+            } else {
+                i = 2131743380;
+            }
+            textView.setText(ve6.M0(i, null));
+        }
+        addView(textView, uxe.d(-1, -2.0f, 23, 20.0f, 0.0f, 20.0f, 0.0f));
+        this.c = new tl(gl.M(24.0f), 13, this, false);
     }
 
-    public final void a(Canvas canvas) {
-        j88 j88Var = this.r;
-        Paint paint = j88Var.b;
-        canvas.save();
-        float a = this.l.a(0.05f);
-        RectF rectF = this.p;
-        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-        canvas.save();
-        this.d.rewind();
-        this.d.addCircle(rectF.centerX(), rectF.centerY(), Math.min(rectF.height() / 2.0f, rectF.width() / 2.0f), Path.Direction.CW);
-        canvas.clipPath(this.d);
-        canvas.drawPaint(this.a);
-        if (this.f) {
-            this.e.rewind();
-            this.e.moveTo(rectF.right, rectF.top);
-            this.e.lineTo(rectF.right, rectF.bottom);
-            this.e.lineTo(rectF.left, rectF.bottom);
-            this.e.close();
-            canvas.drawPath(this.e, this.b);
-        }
-        canvas.restore();
-        if (this.g) {
-            canvas.save();
-            RectF rectF2 = gl.P;
-            float width = (rectF.width() * 0.315f) / 2.0f;
-            rectF2.set(rectF.centerX() - width, rectF.centerY() - width, rectF.centerX() + width, rectF.centerY() + width);
-            canvas.rotate(45.0f, rectF.centerX(), rectF.centerY());
-            canvas.drawRoundRect(rectF2, gl.M(2.33f), gl.M(2.33f), this.c);
-            canvas.restore();
-        }
-        float d = this.n.d(this.m);
-        if (d > 0.0f) {
-            paint.setStrokeWidth(gl.O(2.0f));
-            paint.setColor(zsb.v0(zsb.d6, j88Var.a));
-            canvas.drawCircle(rectF.centerX(), rectF.centerY(), (gl.S1(0.5f, -2.0f, d) * paint.getStrokeWidth()) + Math.min(rectF.height() / 2.0f, rectF.width() / 2.0f), paint);
-        }
-        if (this.h) {
-            if (j88Var.e) {
-                if (this.k == null) {
-                    Drawable drawable = j88Var.getContext().getResources().getDrawable(2131232251);
-                    this.k = drawable;
-                    drawable.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-                }
-                this.k.setBounds((int) jm9.x(this.k.getIntrinsicWidth(), 2.0f, 1.2f, rectF.centerX()), (int) jm9.x(this.k.getIntrinsicHeight(), 2.0f, 1.2f, rectF.centerY()), (int) m00.B(this.k.getIntrinsicWidth(), 2.0f, 1.2f, rectF.centerX()), (int) m00.B(this.k.getIntrinsicHeight(), 2.0f, 1.2f, rectF.centerY()));
-                this.k.draw(canvas);
+    public final int a() {
+        int i;
+        wf7 wf7Var;
+        vf7 d;
+        int i2;
+        ysb ysbVar;
+        ysb ysbVar2;
+        ysb ysbVar3;
+        ysb ysbVar4;
+        j88 j88Var = this.d;
+        q88 q88Var = j88Var.q0;
+        int i3 = j88Var.h;
+        if (i3 < 0) {
+            int i4 = ctb.s8;
+            if (gl.B(q88Var.getThemedColor(i4)) > 0.8f) {
+                int i5 = ctb.n6;
+                ysbVar4 = ((e) q88Var).resourceProvider;
+                return ctb.v0(i5, ysbVar4);
+            } else if (gl.B(q88Var.getThemedColor(i4)) < 0.2f) {
+                int i6 = ctb.A8;
+                ysbVar3 = ((e) q88Var).resourceProvider;
+                return ctb.p1(0.5f, ctb.v0(i6, ysbVar3));
             } else {
-                if (this.i == null) {
-                    this.i = new Path();
-                }
-                if (this.j == null) {
-                    Paint paint2 = new Paint(1);
-                    this.j = paint2;
-                    paint2.setColor(-1);
-                    this.j.setStyle(Paint.Style.STROKE);
-                    this.j.setStrokeCap(Paint.Cap.ROUND);
-                }
-                this.j.setStrokeWidth(gl.M(2.0f));
-                this.i.rewind();
-                float V1 = gl.V1(d, gl.M(5.0f), gl.M(4.0f));
-                this.i.moveTo(rectF.centerX() - V1, rectF.centerY() - V1);
-                this.i.lineTo(rectF.centerX() + V1, rectF.centerY() + V1);
-                this.i.moveTo(rectF.centerX() + V1, rectF.centerY() - V1);
-                this.i.lineTo(rectF.centerX() - V1, rectF.centerY() + V1);
-                canvas.drawPath(this.i, this.j);
+                int i7 = ctb.d6;
+                ysbVar = ((e) q88Var).resourceProvider;
+                int v0 = ctb.v0(i7, ysbVar);
+                ysbVar2 = ((e) q88Var).resourceProvider;
+                return ctb.v(v0, ctb.p1(0.7f, q88.y0(ctb.v0(i4, ysbVar2))));
             }
+        } else if (i3 < 7) {
+            return q88Var.getThemedColor(ctb.r8[i3]);
+        } else {
+            if (j88Var.n0) {
+                i2 = ((e) q88Var).currentAccount;
+                wf7Var = fg7.s1(i2).F3;
+            } else {
+                i = ((e) q88Var).currentAccount;
+                wf7Var = fg7.s1(i).G3;
+            }
+            if (wf7Var != null && (d = wf7Var.d(j88Var.h)) != null) {
+                return d.f();
+            }
+            return q88Var.getThemedColor(ctb.r8[0]);
         }
-        canvas.restore();
     }
 
-    public final void b(vf7 vf7Var) {
-        boolean b;
-        int e;
-        int[] iArr;
-        boolean z;
-        j88 j88Var = this.r;
-        vsb vsbVar = j88Var.a;
-        if (vf7Var == null) {
+    public final void b(boolean z) {
+        int i;
+        j88 j88Var = this.d;
+        long j = j88Var.n;
+        int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+        tl tlVar = this.c;
+        if (i2 != 0) {
+            tlVar.j(j, z);
+            this.b = null;
             return;
         }
-        int[] iArr2 = vf7Var.g;
-        int[] iArr3 = vf7Var.h;
-        if (vsbVar == null) {
-            b = zsb.I.o();
+        tlVar.g(null, z);
+        if (this.b == null) {
+            if (j88Var.q0.a) {
+                i = 2131752269;
+            } else {
+                i = 2131743376;
+            }
+            this.b = new spb(ve6.M0(i, null), 16.0f, null);
+        }
+    }
+
+    public final void c() {
+        int width;
+        int width2;
+        boolean z = ve6.a0;
+        tl tlVar = this.c;
+        if (z) {
+            width = gl.M(21.0f);
         } else {
-            b = vsbVar.b();
+            width = (getWidth() - tlVar.s) - gl.M(21.0f);
         }
-        byte b2 = j88Var.c;
-        Paint paint = this.b;
-        Paint paint2 = this.a;
-        boolean z2 = true;
-        if (b2 == 1) {
-            if (b && vf7Var.g() != vf7Var.f() && vf7Var.i() == vf7Var.f()) {
-                paint2.setColor(vf7Var.e(1, vsbVar));
-                paint.setColor(vf7Var.e(0, vsbVar));
-            } else {
-                paint2.setColor(vf7Var.e(0, vsbVar));
-                paint.setColor(vf7Var.e(1, vsbVar));
-            }
-            this.c.setColor(vf7Var.e(2, vsbVar));
-            int h = vf7Var.h(b);
-            if (b) {
-                iArr = iArr3;
-            } else {
-                iArr = iArr2;
-            }
-            if (h != iArr[0]) {
-                z = true;
-            } else {
-                z = false;
-            }
-            this.f = z;
-            int j = vf7Var.j(b);
-            if (b) {
-                iArr2 = iArr3;
-            }
-            if (j == iArr2[0]) {
-                z2 = false;
-            }
-            this.g = z2;
-            return;
-        }
-        paint2.setColor(vf7Var.e(0, vsbVar));
-        if (vf7Var.o(b)) {
-            e = vf7Var.e(1, vsbVar);
+        int height = getHeight();
+        int i = tlVar.s;
+        int i2 = tlVar.s;
+        int i3 = (height - i) / 2;
+        if (ve6.a0) {
+            width2 = gl.M(21.0f) + i2;
         } else {
-            e = vf7Var.e(0, vsbVar);
+            width2 = getWidth() - gl.M(21.0f);
         }
-        paint.setColor(e);
-        this.f = vf7Var.o(b);
-        this.g = false;
+        tlVar.setBounds(width, i3, width2, (getHeight() + i2) / 2);
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        c();
+        Integer valueOf = Integer.valueOf(a());
+        tl tlVar = this.c;
+        tlVar.k(valueOf);
+        spb spbVar = this.b;
+        if (spbVar != null) {
+            spbVar.c((getMeasuredWidth() - this.b.j()) - gl.M(19.0f), getMeasuredHeight() / 2.0f, 1.0f, this.d.q0.getThemedColor(ctb.q6), canvas);
+        } else {
+            tlVar.draw(canvas);
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.c.a();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.c.b();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(50.0f), 1073741824));
+    }
+
+    @Override
+    public final void updateColors() {
+        q88 q88Var = this.d.q0;
+        setBackgroundColor(q88Var.getThemedColor(ctb.d6));
+        this.a.setTextColor(q88Var.getThemedColor(ctb.G6));
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

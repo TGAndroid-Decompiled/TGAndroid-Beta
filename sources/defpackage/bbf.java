@@ -1,26 +1,28 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.ArrayList;
-public final class bbf implements taf {
-    public final ArrayList a;
-
-    public bbf(Context context, paf pafVar) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        pafVar.getClass();
-        arrayList.add(new ybf(context, pafVar));
-    }
-
-    @Override
-    public final void a(mob mobVar) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((taf) obj).a(mobVar);
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Set;
+public abstract class bbf {
+    public static boolean a(cga cgaVar, Collection collection) {
+        collection.getClass();
+        if (collection instanceof xnd) {
+            collection = ((xnd) collection).zza();
         }
+        boolean z = false;
+        if ((collection instanceof Set) && collection.size() > cgaVar.size()) {
+            Iterator<E> it = cgaVar.iterator();
+            while (it.hasNext()) {
+                if (collection.contains(it.next())) {
+                    it.remove();
+                    z = true;
+                }
+            }
+            return z;
+        }
+        for (Object obj : collection) {
+            z |= cgaVar.remove(obj);
+        }
+        return z;
     }
 }

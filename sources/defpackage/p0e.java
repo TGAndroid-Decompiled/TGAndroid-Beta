@@ -1,17 +1,18 @@
 package defpackage;
-public final class p0e implements dv7 {
-    public static final p0e a = new Object();
 
-    static {
-        ksb.z(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, new lgd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
+import android.content.Intent;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Parcelable;
+public abstract class p0e {
+    public static Object a(Bundle bundle) {
+        if (Build.VERSION.SDK_INT >= 34) {
+            return t4.g(bundle);
         }
-        throw new ClassCastException();
+        Parcelable parcelable = bundle.getParcelable("RESULT_DATA");
+        if (Intent.class.isInstance(parcelable)) {
+            return parcelable;
+        }
+        return null;
     }
 }

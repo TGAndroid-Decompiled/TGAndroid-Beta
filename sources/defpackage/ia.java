@@ -2,7 +2,7 @@ package defpackage;
 
 import j$.util.Objects;
 import java.util.ArrayList;
-public final class ia extends poe {
+public final class ia extends soe {
     public final byte a = 0;
     public ArrayList b;
     public ArrayList c;
@@ -38,9 +38,9 @@ public final class ia extends poe {
                 }
                 return jaVar.equals(jaVar2);
             default:
-                k5c k5cVar = (k5c) this.b.get(i);
-                k5c k5cVar2 = (k5c) this.c.get(i2);
-                if (k5cVar.a != k5cVar2.a || !Objects.equals(k5cVar.b, k5cVar2.b)) {
+                n5c n5cVar = (n5c) this.b.get(i);
+                n5c n5cVar2 = (n5c) this.c.get(i2);
+                if (n5cVar.a != n5cVar2.a || !Objects.equals(n5cVar.b, n5cVar2.b)) {
                     return false;
                 }
                 return true;

@@ -3,7 +3,7 @@ package defpackage;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-public final class pr1 extends lc9 {
+public final class pr1 extends oc9 {
     public boolean b;
     public final ov1 d;
     public float a = 0.0f;
@@ -28,20 +28,20 @@ public final class pr1 extends lc9 {
             ov1Var.B3 = false;
             ov1Var.D7(true);
             ov1Var.E7(true);
-            if (sja.o() == 0) {
+            if (vja.o() == 0) {
                 int i2 = ov1.Ed;
-                kr7.e().k(kr7.k1, 512);
+                nr7.e().k(nr7.k1, 512);
             }
-            kr7.e().k(kr7.m1, new Object[0]);
+            nr7.e().k(nr7.m1, new Object[0]);
             ov1Var.A0.setOverScrollMode(0);
             ov1Var.w9.U();
             ov1Var.Ed(false);
             ov1Var.Ra = false;
             return;
         }
-        kj5 kj5Var = ov1Var.N1;
-        if (kj5Var != null && kj5Var.W) {
-            kj5Var.f(true);
+        lj5 lj5Var = ov1Var.N1;
+        if (lj5Var != null && lj5Var.W) {
+            lj5Var.f(true);
         }
         hn hnVar = ov1Var.l3;
         if (hnVar != null && hnVar.getVisibility() == 0 && ov1Var.W7()) {
@@ -59,11 +59,11 @@ public final class pr1 extends lc9 {
             ov1Var.B3 = true;
             ov1Var.A3 = true;
         }
-        if (sja.o() == 0) {
+        if (vja.o() == 0) {
             int i3 = ov1.Ed;
-            kr7.e().k(kr7.j1, 512);
+            nr7.e().k(nr7.j1, 512);
         }
-        kr7.e().k(kr7.l1, new Object[0]);
+        nr7.e().k(nr7.l1, new Object[0]);
         ze2 ze2Var = ov1Var.xa;
         if (ze2Var != null && ze2Var.d()) {
             ov1Var.xa.setHiddenByScroll(true);
@@ -85,21 +85,21 @@ public final class pr1 extends lc9 {
         }
         this.b = z;
         int K0 = ov1Var.C0.K0();
-        u07 u07Var = null;
+        v07 v07Var = null;
         if (((i2 != 0 && ov1Var.Ra && recyclerView.getScrollState() == 2) || recyclerView.getScrollState() == 1) && ov1Var.b5 != 0) {
             if (this.b && !ov1Var.c5) {
                 if (!ov1Var.A0.W1 && K0 != -1) {
                     int M0 = ov1Var.C0.M0();
-                    z77 z77Var = null;
+                    a87 a87Var = null;
                     while (true) {
                         if (M0 >= K0) {
                             View m = ov1Var.C0.m(M0);
                             if (m instanceof yc2) {
-                                z77Var = ((yc2) m).getMessageObject();
+                                a87Var = ((yc2) m).getMessageObject();
                             } else if (m instanceof rl1) {
-                                z77Var = ((rl1) m).getMessageObject();
+                                a87Var = ((rl1) m).getMessageObject();
                             }
-                            if (z77Var != null && ov1Var.b5 == z77Var.e1()) {
+                            if (a87Var != null && ov1Var.b5 == a87Var.e1()) {
                                 z4 = true;
                                 break;
                             }
@@ -109,7 +109,7 @@ public final class pr1 extends lc9 {
                             break;
                         }
                     }
-                    if (!z4 && z77Var != null && z77Var.e1() < ov1Var.b5) {
+                    if (!z4 && a87Var != null && a87Var.e1() < ov1Var.b5) {
                         ov1Var.b5 = 0;
                     }
                 }
@@ -150,11 +150,11 @@ public final class pr1 extends lc9 {
                     ov1Var.bd();
                 }
             } else {
-                u07[] u07VarArr = ov1Var.y1.e;
-                if (1 < u07VarArr.length) {
-                    u07Var = u07VarArr[1];
+                v07[] v07VarArr = ov1Var.y1.e;
+                if (1 < v07VarArr.length) {
+                    v07Var = v07VarArr[1];
                 }
-                if (u07Var != null && ((qm0) u07Var.c).f) {
+                if (v07Var != null && ((qm0) v07Var.c).f) {
                     z3 = true;
                 } else {
                     z3 = false;
@@ -190,18 +190,18 @@ public final class pr1 extends lc9 {
                 ((cx3) arrayList.get(i4)).b -= i2;
             }
         }
-        g99 g99Var = g99.B;
-        if (g99Var != null) {
-            g99Var.r -= i2;
+        i99 i99Var = i99.B;
+        if (i99Var != null) {
+            i99Var.r -= i2;
             if (i2 != 0) {
-                g99Var.u = true;
+                i99Var.u = true;
             }
         }
         ov1Var.t5(false);
-        kj5 kj5Var = ov1Var.M1;
-        if (kj5Var != null) {
-            if (kj5Var.W) {
-                kj5Var.f(true);
+        lj5 lj5Var = ov1Var.M1;
+        if (lj5Var != null) {
+            if (lj5Var.W) {
+                lj5Var.f(true);
             } else if (!ov1Var.Oc) {
                 ov1Var.Nc = System.currentTimeMillis();
                 gl.r(new np1(ov1Var, (byte) 5));
@@ -212,24 +212,24 @@ public final class pr1 extends lc9 {
         if (mt1Var != null && mt1Var.W) {
             mt1Var.f(true);
         }
-        kj5 kj5Var2 = ov1Var.O1;
-        if (kj5Var2 != null && kj5Var2.W) {
-            kj5Var2.f(true);
+        lj5 lj5Var2 = ov1Var.O1;
+        if (lj5Var2 != null && lj5Var2.W) {
+            lj5Var2.f(true);
         } else {
             gl.r(new np1(ov1Var, (byte) 6));
             gl.e3(new np1(ov1Var, (byte) 6), 2000L);
         }
-        kj5 kj5Var3 = ov1Var.P1;
-        if (kj5Var3 != null) {
-            kj5Var3.f(true);
+        lj5 lj5Var3 = ov1Var.P1;
+        if (lj5Var3 != null) {
+            lj5Var3.f(true);
         }
         as1 as1Var = ov1Var.a0;
         if (as1Var != null) {
             as1Var.M0();
         }
-        h0b h0bVar = ov1Var.pd;
-        if (h0bVar != null) {
-            h0bVar.invalidate();
+        k0b k0bVar = ov1Var.pd;
+        if (k0bVar != null) {
+            k0bVar.invalidate();
         }
         xv1 xv1Var = ov1Var.Jc;
         if (xv1Var != null && xv1Var.b > 0) {

@@ -36,16 +36,16 @@ public final class zc3 implements Runnable {
             default:
                 int i2 = Integer.MAX_VALUE;
                 for (int size2 = arrayList.size() - 1; size2 >= 0; size2--) {
-                    i2 = Math.min(i2, ((vc9) arrayList.get(size2)).b());
+                    i2 = Math.min(i2, ((yc9) arrayList.get(size2)).b());
                 }
                 for (int size3 = arrayList.size() - 1; size3 >= 0; size3--) {
-                    vc9 vc9Var = (vc9) arrayList.get(size3);
-                    View view = vc9Var.a;
+                    yc9 yc9Var = (yc9) arrayList.get(size3);
+                    View view = yc9Var.a;
                     ViewPropertyAnimator animate = view.animate();
-                    fd3Var.y.add(vc9Var);
-                    animate.alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(fd3Var.h()).setStartDelay((vc9Var.b() - i2) * fd3Var.D).setInterpolator(fd3Var.h);
-                    animate.setUpdateListener(new xc3(fd3Var, vc9Var, (byte) 1));
-                    animate.setListener(new ad3(fd3Var, vc9Var, view, animate)).start();
+                    fd3Var.y.add(yc9Var);
+                    animate.alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(fd3Var.h()).setStartDelay((yc9Var.b() - i2) * fd3Var.D).setInterpolator(fd3Var.h);
+                    animate.setUpdateListener(new xc3(fd3Var, yc9Var, (byte) 1));
+                    animate.setListener(new ad3(fd3Var, yc9Var, view, animate)).start();
                 }
                 arrayList.clear();
                 fd3Var.t.remove(arrayList);

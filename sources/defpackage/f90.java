@@ -151,6 +151,6 @@ public final class f90 extends v03 {
         sb.append(", appProcessDetails=");
         sb.append(this.f);
         sb.append(", uiOrientation=");
-        return jm9.k(sb, this.g, "}");
+        return mm9.k(sb, this.g, "}");
     }
 }

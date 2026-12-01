@@ -1,38 +1,12 @@
 package defpackage;
-public abstract class owe {
-    public static final int[] a;
-    public static final int[] b;
+public final class owe {
+    public final x6f a;
+    public final dwe b;
+    public final gve c;
 
-    static {
-        int[] iArr = new int[vze.values().length];
-        b = iArr;
-        try {
-            iArr[vze.BYTE_STRING.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
-        }
-        try {
-            b[vze.MESSAGE.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            int[] iArr2 = b;
-            vze vzeVar = vze.VOID;
-            iArr2[6] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        int[] iArr3 = new int[vo8.G(4).length];
-        a = iArr3;
-        try {
-            iArr3[3] = 1;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            a[1] = 2;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            a[0] = 3;
-        } catch (NoSuchFieldError unused6) {
-        }
+    public owe(mxd mxdVar) {
+        this.a = (x6f) mxdVar.b;
+        this.b = (dwe) mxdVar.c;
+        this.c = (gve) mxdVar.d;
     }
 }

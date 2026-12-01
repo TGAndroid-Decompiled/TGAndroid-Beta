@@ -14,25 +14,25 @@ public final class y12 extends a22 {
         setWillNotDraw(false);
         setFocusable(true);
         setFocusableInTouchMode(true);
-        vsb vsbVar = j22Var.a;
-        j25 j25Var = new j25(context);
-        j25Var.d = vsbVar;
-        j25Var.U = true;
-        TextView textView = j25Var.a;
+        ysb ysbVar = j22Var.a;
+        k25 k25Var = new k25(context);
+        k25Var.d = ysbVar;
+        k25Var.U = true;
+        TextView textView = k25Var.a;
         textView.setTextSize(1, 11.0f);
         textView.setPadding(gl.M(8.0f), 0, gl.M(8.0f), 0);
-        j25Var.b.setVisibility(8);
-        j25Var.b(false);
+        k25Var.b.setVisibility(8);
+        k25Var.b(false);
         ne0 ne0Var = new ne0(context);
-        j25Var.c = ne0Var;
-        j25Var.addView(ne0Var, rxe.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
-        j25Var.x = zsb.v0(zsb.Tl, vsbVar);
-        j25Var.s = zsb.v0(zsb.Rl, vsbVar);
-        j25Var.w = zsb.v0(zsb.Sl, vsbVar);
-        j25Var.a();
-        this.a = j25Var;
-        j25Var.getBackupImageView().a.h1 = new cn0((byte) 29);
-        addView(this.a, rxe.c(-1.0f, -1));
+        k25Var.c = ne0Var;
+        k25Var.addView(ne0Var, uxe.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
+        k25Var.x = ctb.v0(ctb.Tl, ysbVar);
+        k25Var.s = ctb.v0(ctb.Rl, ysbVar);
+        k25Var.w = ctb.v0(ctb.Sl, ysbVar);
+        k25Var.a();
+        this.a = k25Var;
+        k25Var.getBackupImageView().a.h1 = new cn0((byte) 29);
+        addView(this.a, uxe.c(-1.0f, -1));
     }
 
     public final void a(boolean z) {
@@ -43,7 +43,7 @@ public final class y12 extends a22 {
             z2 = false;
         }
         this.a.f(z2, z);
-        o69 y = this.a.getBackupImageView().getImageReceiver().y();
+        r69 y = this.a.getBackupImageView().getImageReceiver().y();
         if (z) {
             if (z2 && y != null) {
                 y.F(0);

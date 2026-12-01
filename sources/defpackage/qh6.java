@@ -1,36 +1,38 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class qh6 implements ValueAnimator.AnimatorUpdateListener {
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class qh6 implements Runnable {
     public final byte a;
-    public final xk6 b;
+    public final yk6 b;
 
-    public qh6(xk6 xk6Var, byte b) {
+    public qh6(yk6 yk6Var, byte b) {
         this.a = b;
-        this.b = xk6Var;
+        this.b = yk6Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
         byte b = this.a;
-        xk6 xk6Var = this.b;
+        yk6 yk6Var = this.b;
         switch (b) {
             case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xk6Var.c.setAlpha(floatValue);
-                xk6Var.c.setTranslationY((1.0f - floatValue) * gl.M(230.0f));
+                yk6Var.d0 = false;
                 return;
             case 1:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xk6Var.c.setAlpha(floatValue2);
-                xk6Var.c.setTranslationY((1.0f - floatValue2) * gl.M(230.0f));
+                yk6Var.y0 = false;
+                yk6Var.M1(true, true);
                 return;
             default:
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float f = (0.9f * floatValue3) + 0.1f;
-                xk6Var.W.setScaleX(f);
-                xk6Var.W.setScaleY(f);
-                xk6Var.W.setAlpha(floatValue3);
+                if (yk6Var.getParentActivity() != null && !yk6Var.getParentActivity().isFinishing() && yk6Var.getParentActivity() != null) {
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(yk6Var.getParentActivity());
+                    String M0 = ve6.M0(2131745790, null);
+                    hd hdVar = alertDialog$Builder.a;
+                    hdVar.S = M0;
+                    hdVar.U = ve6.M0(2131745669, null);
+                    alertDialog$Builder.j(ve6.M0(2131747550, null), new sh6(yk6Var, (byte) 1));
+                    alertDialog$Builder.o();
+                    return;
+                }
                 return;
         }
     }

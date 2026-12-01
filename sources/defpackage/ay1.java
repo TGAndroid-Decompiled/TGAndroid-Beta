@@ -1,16 +1,16 @@
 package defpackage;
-public final class ay1 implements yt3 {
+public final class ay1 implements zt3 {
     public boolean a = false;
     public final float b;
-    public final sqa c;
+    public final vqa c;
 
-    public ay1(float f, sqa sqaVar) {
+    public ay1(float f, vqa vqaVar) {
         this.b = f;
-        this.c = sqaVar;
+        this.c = vqaVar;
     }
 
     @Override
-    public final void a(qua quaVar, float f, float f2) {
+    public final void a(tua tuaVar, float f, float f2) {
         if (!this.a && f >= this.b) {
             this.a = true;
             try {

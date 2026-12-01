@@ -1,94 +1,79 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.view.View;
-public final class o5b implements gb9, y94 {
-    public final s6b a;
+import java.util.ArrayList;
+public final class o5b implements Runnable {
+    public final byte a;
+    public final v6b b;
+    public final ArrayList c;
 
-    public o5b(s6b s6bVar) {
-        this.a = s6bVar;
+    public o5b(v6b v6bVar, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = v6bVar;
+        this.c = arrayList;
     }
 
     @Override
-    public final boolean c(int i, View view) {
-        final s6b s6bVar = this.a;
-        hd[] hdVarArr = s6bVar.h0;
-        x5b x5bVar = s6bVar.X;
-        int i2 = x5bVar.J;
-        if (i >= i2 && i <= x5bVar.K) {
-            final z77 z77Var = ((p6b) s6bVar.z0.get(i - i2)).b;
-            if (!z77Var.w4()) {
-                hx5 K = hx5.K(s6bVar, view);
-                K.b(2131232386, ue6.M0(2131743193, null), new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b = r3;
-                        z77 z77Var2 = z77Var;
-                        s6b s6bVar2 = s6bVar;
-                        switch (b) {
-                            case 0:
-                                s6bVar2.presentFragment(new ia7(z77Var2));
-                                return;
-                            default:
-                                Bundle bundle = new Bundle();
-                                bundle.putLong("chat_id", s6bVar2.b);
-                                bundle.putInt("message_id", z77Var2.e1());
-                                bundle.putBoolean("need_remove_previous_same_chat_activity", false);
-                                s6bVar2.presentFragment(new ov1(bundle), false);
-                                return;
+    public final void run() {
+        boolean z;
+        byte b = this.a;
+        int i = 0;
+        ArrayList arrayList = this.c;
+        v6b v6bVar = this.b;
+        switch (b) {
+            case 0:
+                wab wabVar = v6bVar.D0;
+                wabVar.getClass();
+                int size = arrayList.size();
+                int i2 = 0;
+                while (true) {
+                    if (i2 < size) {
+                        Object obj = arrayList.get(i2);
+                        i2++;
+                        if (!wabVar.j.containsKey((Integer) obj)) {
+                            z = true;
+                        }
+                    } else {
+                        z = false;
+                    }
+                }
+                if (!wabVar.q(0, arrayList, z)) {
+                    v6bVar.l0();
+                    v6bVar.q0();
+                    return;
+                }
+                return;
+            default:
+                ArrayList arrayList2 = v6bVar.w0;
+                ArrayList arrayList3 = v6bVar.v0;
+                v6bVar.A0 = false;
+                if (!arrayList.isEmpty()) {
+                    int size2 = arrayList.size();
+                    for (int i3 = 0; i3 < size2; i3++) {
+                        a87 a87Var = (a87) arrayList.get(i3);
+                        int i4 = v6bVar.t0.get(a87Var.e1(), -1);
+                        if (i4 >= 0 && ((s6b) arrayList3.get(i4)).b() == a87Var.e1()) {
+                            ((s6b) arrayList3.get(i4)).b = a87Var;
                         }
                     }
-                }, false);
-                K.b(2131232263, ue6.M0(2131743194, null), new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b = r3;
-                        z77 z77Var2 = z77Var;
-                        s6b s6bVar2 = s6bVar;
-                        switch (b) {
-                            case 0:
-                                s6bVar2.presentFragment(new ia7(z77Var2));
-                                return;
-                            default:
-                                Bundle bundle = new Bundle();
-                                bundle.putLong("chat_id", s6bVar2.b);
-                                bundle.putInt("message_id", z77Var2.e1());
-                                bundle.putBoolean("need_remove_previous_same_chat_activity", false);
-                                s6bVar2.presentFragment(new ov1(bundle), false);
-                                return;
+                    arrayList2.clear();
+                    int size3 = arrayList3.size();
+                    while (true) {
+                        if (i < size3) {
+                            s6b s6bVar = (s6b) arrayList3.get(i);
+                            if (s6bVar.b == null) {
+                                v6bVar.s0 = s6bVar.b();
+                            } else {
+                                arrayList2.add(s6bVar);
+                                i++;
+                            }
                         }
                     }
-                }, false);
-                K.Z(s6bVar.T.Z0(view, false));
-                K.c0();
-                return true;
-            }
-        } else {
-            int i3 = x5bVar.V;
-            if (i >= i3 && i <= x5bVar.W) {
-                ((l6b) s6bVar.R.get(i - i3)).c(s6bVar.a, s6bVar, hdVarArr, true);
-                return true;
-            }
-            int i4 = x5bVar.S;
-            if (i >= i4 && i <= x5bVar.T) {
-                ((l6b) s6bVar.P.get(i - i4)).c(s6bVar.a, s6bVar, hdVarArr, true);
-                return true;
-            }
-            int i5 = x5bVar.Y;
-            if (i >= i5 && i <= x5bVar.Z) {
-                ((l6b) s6bVar.Q.get(i - i5)).c(s6bVar.a, s6bVar, hdVarArr, true);
-                return true;
-            }
+                    v6bVar.q0();
+                    v6bVar.T.setItemAnimator(null);
+                    v6bVar.C0.e();
+                    return;
+                }
+                return;
         }
-        return false;
-    }
-
-    @Override
-    public final void v(int i, float f, float f2, z94 z94Var) {
-        this.a.s0();
-    }
-
-    @Override
-    public final void D(float f, int i) {
     }
 }

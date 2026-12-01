@@ -1,33 +1,44 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-public final class nfd implements IInterface {
-    public final IBinder a;
+import java.util.Iterator;
+import java.util.Map;
+public final class nfd extends qrf {
+    public final transient qhd h;
+    public final transient Object[] n;
+    public final transient boolean r;
 
-    public nfd(IBinder iBinder) {
-        this.a = iBinder;
-    }
-
-    public final void a(uxd uxdVar, ux4 ux4Var) {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("com.google.android.gms.common.internal.IGmsServiceBroker");
-            obtain.writeStrongBinder(uxdVar);
-            obtain.writeInt(1);
-            haf.a(ux4Var, obtain, 0);
-            this.a.transact(46, obtain, obtain2, 0);
-            obtain2.readException();
-        } finally {
-            obtain2.recycle();
-            obtain.recycle();
-        }
+    public nfd(qhd qhdVar, Object[] objArr) {
+        super((byte) 3);
+        this.h = qhdVar;
+        this.n = objArr;
+        this.r = true;
     }
 
     @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.h.get(key))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final int h(Object[] objArr) {
+        return l().h(objArr);
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return l().listIterator(0);
+    }
+
+    @Override
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

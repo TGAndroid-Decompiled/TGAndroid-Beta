@@ -1,45 +1,66 @@
 package defpackage;
-public final class bw9 implements Runnable {
-    public final byte a;
-    public final iw9 b;
-    public final Runnable c;
 
-    public bw9(iw9 iw9Var, Runnable runnable, byte b) {
-        this.a = b;
-        this.b = iw9Var;
-        this.c = runnable;
+import android.os.SystemClock;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+import android.widget.FrameLayout;
+import org.telegram.messenger.voip.VideoCapturerDevice;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.LaunchActivity;
+import org.webrtc.RendererCommon;
+public final class bw9 extends FrameLayout {
+    public final nrc a;
+    public boolean b;
+    public boolean c;
+    public final long d;
+    public final g87 e;
+    public final cw9 f;
+
+    public bw9(cw9 cw9Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.f = cw9Var;
+        this.c = true;
+        this.d = SystemClock.elapsedRealtime();
+        this.e = new g87(this, (byte) 25);
+        setBackgroundColor(-16777216);
+        z91 z91Var = new z91(launchActivity);
+        addView(z91Var, uxe.c(-1.0f, -1));
+        nrc nrcVar = new nrc(launchActivity, false, false, false, false);
+        this.a = nrcVar;
+        RendererCommon.ScalingType scalingType = RendererCommon.ScalingType.SCALE_ASPECT_FILL;
+        mrc mrcVar = nrcVar.d;
+        mrcVar.setScalingType(scalingType);
+        nrcVar.b0 = (byte) 0;
+        mrcVar.setRotateTextureWithScreen(true);
+        mrcVar.b(VideoCapturerDevice.getEglBase().getEglBaseContext(), null);
+        View view = nrcVar.h;
+        if (view != null) {
+            view.setVisibility(8);
+        }
+        addView(nrcVar, uxe.c(-1.0f, -1));
+        yd2 c = cw9.c();
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (c != null && sharedInstance != null && sharedInstance.getChat() != null) {
+            sharedInstance.getAccount();
+            z91Var.a(sharedInstance.getChat());
+        }
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        Runnable runnable = this.c;
-        iw9 iw9Var = this.b;
-        switch (b) {
-            case 0:
-                if (!iw9Var.h) {
-                    runnable.run();
-                    return;
-                }
-                return;
-            default:
-                if (!iw9Var.h) {
-                    iw9Var.h = true;
-                    iw9Var.e.C();
-                    iw9Var.b.removeCallbacks(iw9Var.n);
-                    y74 y74Var = iw9Var.f;
-                    if (y74Var != null) {
-                        y74Var.g1();
-                        iw9Var.f = null;
-                    }
-                    iw9Var.g = null;
-                    iw9Var.a.quitSafely();
-                }
-                if (runnable != null) {
-                    runnable.run();
-                    return;
-                }
-                return;
+    public final void a() {
+        float f;
+        boolean a = this.f.b.a(this.d);
+        if (this.c == a) {
+            return;
         }
+        this.c = a;
+        nrc nrcVar = this.a;
+        nrcVar.animate().cancel();
+        ViewPropertyAnimator animate = nrcVar.animate();
+        if (a) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        yo8.s(animate, f, 200L);
     }
 }

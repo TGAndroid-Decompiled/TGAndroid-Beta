@@ -25,7 +25,7 @@ public final class xc7 implements Runnable {
                     int keyAt = sparseArray.keyAt(i);
                     long[] jArr = (long[]) sparseArray.valueAt(i);
                     fg7Var.getSendMessagesHelper().c0((int) jArr[1]);
-                    kr7 notificationCenter = fg7Var.getNotificationCenter();
+                    nr7 notificationCenter = fg7Var.getNotificationCenter();
                     Integer valueOf = Integer.valueOf((int) jArr[1]);
                     Integer valueOf2 = Integer.valueOf(keyAt);
                     Long valueOf3 = Long.valueOf(jArr[0]);
@@ -40,7 +40,7 @@ public final class xc7 implements Runnable {
                     objArr[5] = -1;
                     objArr[6] = bool;
                     notificationCenter.k(21, objArr);
-                    kr7 notificationCenter2 = fg7Var.getNotificationCenter();
+                    nr7 notificationCenter2 = fg7Var.getNotificationCenter();
                     Integer valueOf4 = Integer.valueOf((int) jArr[1]);
                     Integer valueOf5 = Integer.valueOf(keyAt);
                     Long valueOf6 = Long.valueOf(jArr[0]);
@@ -62,7 +62,7 @@ public final class xc7 implements Runnable {
                     int keyAt2 = sparseArray.keyAt(i2);
                     long[] jArr2 = (long[]) sparseArray.valueAt(i2);
                     fg7Var.getSendMessagesHelper().c0((int) jArr2[1]);
-                    kr7 notificationCenter3 = fg7Var.getNotificationCenter();
+                    nr7 notificationCenter3 = fg7Var.getNotificationCenter();
                     Integer valueOf7 = Integer.valueOf((int) jArr2[1]);
                     Integer valueOf8 = Integer.valueOf(keyAt2);
                     Long valueOf9 = Long.valueOf(jArr2[0]);

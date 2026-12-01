@@ -8,12 +8,12 @@ public final class gu0 implements TextWatcher {
     public boolean a;
     public final EditTextBoldCursor b;
     public final int c;
-    public final oy7 d;
+    public final ry7 d;
 
-    public gu0(EditTextBoldCursor editTextBoldCursor, int i, oy7 oy7Var) {
+    public gu0(EditTextBoldCursor editTextBoldCursor, int i, ry7 ry7Var) {
         this.b = editTextBoldCursor;
         this.c = i;
-        this.d = oy7Var;
+        this.d = ry7Var;
     }
 
     @Override

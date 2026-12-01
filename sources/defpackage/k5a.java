@@ -1,32 +1,21 @@
 package defpackage;
 
 import android.animation.ValueAnimator;
-public final class k5a implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final n5a b;
-
-    public k5a(n5a n5aVar, byte b) {
-        this.a = b;
-        this.b = n5aVar;
-    }
+import android.view.View;
+import android.widget.FrameLayout;
+public final class k5a extends FrameLayout {
+    public FrameLayout a;
+    public ri b;
+    public ep8 c;
+    public String d;
+    public ValueAnimator e;
+    public float f;
+    public Boolean h;
+    public ValueAnimator n;
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        n5a n5aVar = this.b;
-        switch (b) {
-            case 0:
-                n5aVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                n5aVar.W.i0.invalidate();
-                return;
-            case 1:
-                n5aVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                n5aVar.W.i0.invalidate();
-                return;
-            default:
-                n5aVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                n5aVar.W.i0.invalidate();
-                return;
-        }
+    public final void onMeasure(int i, int i2) {
+        setPadding(gl.M(5.0f), gl.M(8.0f), gl.M(5.0f), gl.M(8.0f));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + gl.M(44.0f), 1073741824));
     }
 }

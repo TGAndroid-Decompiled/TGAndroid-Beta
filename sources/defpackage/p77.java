@@ -1,29 +1,22 @@
 package defpackage;
 
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLRPC;
-public final class p77 implements sl {
-    public final byte a;
-    public final Object b;
-
-    public p77(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+import org.telegram.tgnet.tl.TL_stories;
+public final class p77 extends TLRPC.TL_messageMediaStory {
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.user_id = inputSerializedData.readInt64(z);
+        this.id = inputSerializedData.readInt32(z);
+        this.storyItem = TL_stories.StoryItem.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override
-    public final void a(TLRPC.Document document) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                gl.d3(new sq6((z77) obj, document, (byte) 17));
-                return;
-            case 1:
-                gl.d3(new h39((r39) obj, document));
-                return;
-            default:
-                gl.d3(new v1b((n8b) obj, document, (byte) 5));
-                return;
-        }
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-946147809);
+        outputSerializedData.writeInt64(this.user_id);
+        outputSerializedData.writeInt32(this.id);
+        this.storyItem.serializeToStream(outputSerializedData);
     }
 }

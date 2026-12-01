@@ -27,7 +27,7 @@ public final class dj3 extends jl3 {
         hd hdVar = new hd(3, null, yk3Var.getParentActivity());
         TLRPC.RequestPeerType requestPeerType = yk3Var.H;
         if (requestPeerType instanceof TLRPC.TL_requestPeerTypeBroadcast) {
-            Bundle j = rw6.j(0, "step");
+            Bundle j = sw6.j(0, "step");
             Boolean bool = yk3Var.H.has_username;
             if (bool != null) {
                 j.putBoolean("forcePublic", bool.booleanValue());
@@ -47,9 +47,9 @@ public final class dj3 extends jl3 {
             }
             bundle.putInt("chatType", i);
             bundle.putBoolean("canToggleTopics", false);
-            xf5 xf5Var = new xf5(bundle);
-            xf5Var.Z = new vj3(yk3Var, hdVar);
-            yk3Var.presentFragment(xf5Var);
+            yf5 yf5Var = new yf5(bundle);
+            yf5Var.Z = new vj3(yk3Var, hdVar);
+            yk3Var.presentFragment(yf5Var);
         }
     }
 
@@ -74,7 +74,7 @@ public final class dj3 extends jl3 {
         try {
             super.f();
         } catch (Exception e) {
-            zd4.g(e, true);
+            ae4.g(e, true);
         }
         yk3 yk3Var = this.d0;
         if (yk3Var.T0 == 15) {
@@ -92,12 +92,12 @@ public final class dj3 extends jl3 {
     public final void o(tg3 tg3Var) {
         if (tg3Var.getMessage() != null) {
             yk3 yk3Var = this.d0;
-            TLRPC.TL_forumTopic f = yk3Var.getMessagesController().h4.f(-tg3Var.getDialogId(), z77.b2(yk3.e2(yk3Var), tg3Var.getMessage().k, true, false));
+            TLRPC.TL_forumTopic f = yk3Var.getMessagesController().h4.f(-tg3Var.getDialogId(), a87.b2(yk3.e2(yk3Var), tg3Var.getMessage().k, true, false));
             if (f != null) {
                 if (yk3Var.n2) {
                     yk3Var.j3(tg3Var.getDialogId(), f.id, false, null);
                 } else {
-                    qq4.n(yk3Var, -tg3Var.getDialogId(), f, 0);
+                    rq4.n(yk3Var, -tg3Var.getDialogId(), f, 0);
                 }
             }
         }

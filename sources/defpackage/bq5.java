@@ -1,35 +1,35 @@
 package defpackage;
-
-import j$.util.concurrent.ConcurrentHashMap;
 public final class bq5 implements Runnable {
     public final byte a;
-    public final cq5 b;
-    public final long c;
-    public final long d;
+    public final dq5 b;
+    public final Boolean c;
 
-    public bq5(cq5 cq5Var, long j, long j2, byte b) {
+    public bq5(dq5 dq5Var, Boolean bool, byte b) {
         this.a = b;
-        this.b = cq5Var;
-        this.c = j;
-        this.d = j2;
+        this.b = dq5Var;
+        this.c = bool;
     }
 
     @Override
     public final void run() {
-        switch (this.a) {
+        byte b = this.a;
+        Boolean bool = this.c;
+        dq5 dq5Var = this.b;
+        switch (b) {
             case 0:
-                cq5 cq5Var = this.b;
-                ConcurrentHashMap concurrentHashMap = cq5Var.h.u;
-                String str = cq5Var.a.e;
-                long j = this.c;
-                long j2 = this.d;
-                concurrentHashMap.put(str, new long[]{j, j2});
-                gl.d3(new bq5(cq5Var, j, j2, (byte) 1));
+                dq5Var.h.u.remove(dq5Var.a.e);
+                gl.d3(new bq5(dq5Var, bool, (byte) 1));
                 return;
             default:
-                vp5 vp5Var = this.b.a;
-                kr7.f(vp5Var.o).k(142, vp5Var.e, Long.valueOf(this.c), Long.valueOf(this.d));
-                return;
+                boolean booleanValue = bool.booleanValue();
+                wp5 wp5Var = dq5Var.a;
+                if (booleanValue) {
+                    nr7.f(wp5Var.o).k(143, wp5Var.e, wp5Var.p);
+                    return;
+                } else {
+                    nr7.f(wp5Var.o).k(144, wp5Var.e, 2);
+                    return;
+                }
         }
     }
 }

@@ -1,22 +1,18 @@
 package defpackage;
-public interface l94 extends f83 {
-    void b(int i, int i2, byte[] bArr);
 
-    boolean c(byte[] bArr, int i, int i2, boolean z);
+import java.util.List;
+public interface l94 {
+    l94 a();
 
-    boolean d(byte[] bArr, int i, int i2, boolean z);
+    int b(m94 m94Var, h21 h21Var);
 
-    long e();
+    boolean c(m94 m94Var);
 
-    void g(int i);
+    void d(long j, long j2);
 
-    long getLength();
+    List e();
 
-    long getPosition();
+    void f(n94 n94Var);
 
-    void k();
-
-    void n(int i);
-
-    void readFully(byte[] bArr, int i, int i2);
+    void release();
 }

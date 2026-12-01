@@ -9,61 +9,61 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 public final class ga3 extends e {
     public static final int[][] r = {new int[]{-14899731, -15431455}, new int[]{-11154873, -14175180}, new int[]{-11565578, -13276952}, new int[]{-1007845, -1996271}, new int[]{-765355, -2148011}, new int[]{-3903756, -6335009}, new int[]{-13451058, -14836538}};
-    public static final int[] s = {zsb.Yj, zsb.Zj, zsb.ck, zsb.bk, zsb.ak, zsb.gk, zsb.hk};
+    public static final int[] s = {ctb.Yj, ctb.Zj, ctb.ck, ctb.bk, ctb.ak, ctb.gk, ctb.hk};
     public static final int[] w = {2131232149, 2131232143, 2131232146, 2131232144, 2131232145, 2131232150, 2131232142};
     public static final int[] x = {2131748505, 2131748514, 2131748509, 2131748195, 2131748511, 2131748521, 2131752568};
     public static final int[] y = {2, 5, 4, 1, 7, 3, 0};
-    public unc a;
-    public tnc b;
+    public xnc a;
+    public wnc b;
     public FrameLayout c;
     public View d;
-    public final hd9 e;
+    public final kd9 e;
     public boolean f;
     public int h;
     public int n;
 
     public ga3() {
         super(null);
-        this.e = new hd9(0, false);
+        this.e = new kd9(0, false);
     }
 
     @Override
     public final View createView(Context context) {
         this.simpleActionBar.setBackButtonImage(2131231246);
-        this.simpleActionBar.setTitle(ue6.M0(2131748044, null));
+        this.simpleActionBar.setTitle(ve6.M0(2131748044, null));
         this.simpleActionBar.setActionBarMenuOnItemClick(new ro2(this, (byte) 10));
         b6 b6Var = new b6(context, (byte) 10);
-        xtb.h(zsb.a7, null, b6Var);
-        unc uncVar = new unc(context, null);
-        this.a = uncVar;
-        uncVar.setAdapter(new pn2(this, (byte) 2));
+        aub.h(ctb.a7, null, b6Var);
+        xnc xncVar = new xnc(context, null);
+        this.a = xncVar;
+        xncVar.setAdapter(new pn2(this, (byte) 2));
         this.c = new FrameLayout(context);
         this.b = this.a.k(-2, true);
-        b6Var.addView(this.a, rxe.e(-1, -1, 119));
+        b6Var.addView(this.a, uxe.e(-1, -1, 119));
         View view = new View(context);
         this.d = view;
-        b6Var.addView(view, rxe.e(-1, 0, 48));
+        b6Var.addView(view, uxe.e(-1, 0, 48));
         this.d.getLayoutParams().height = gl.M(44.0f) + a.getCurrentActionBarHeight() + this.h;
         this.c.setTranslationY(pg0.h(this.h) - gl.M(9.66f));
-        this.c.addView(this.b, rxe.c(48.0f, -1));
+        this.c.addView(this.b, uxe.c(48.0f, -1));
         this.c.setPadding(gl.M(4.0f), gl.M(4.0f), gl.M(4.0f), gl.M(4.0f));
         FrameLayout frameLayout = this.c;
         ul0 c = getBaseSimpleGlass().c.c(this.c, null, false);
-        c.q(ezd.l(this.resourceProvider));
+        c.q(hzd.l(this.resourceProvider));
         c.r(gl.M(9.66f));
         c.s(gl.M(18.0f));
         frameLayout.setBackground(c);
         pg0 baseSimpleGlass = getBaseSimpleGlass();
-        unc uncVar2 = this.a;
-        hqa hqaVar = this.simpleActionBar;
-        vsb vsbVar = this.resourceProvider;
+        xnc xncVar2 = this.a;
+        kqa kqaVar = this.simpleActionBar;
+        ysb ysbVar = this.resourceProvider;
         baseSimpleGlass.m = b6Var;
-        baseSimpleGlass.n = uncVar2;
-        baseSimpleGlass.a.c(uncVar2);
-        baseSimpleGlass.l(b6Var, hqaVar, vsbVar);
+        baseSimpleGlass.n = xncVar2;
+        baseSimpleGlass.a.c(xncVar2);
+        baseSimpleGlass.l(b6Var, kqaVar, ysbVar);
         getBaseSimpleGlass().o = new og0(this, b6Var, (byte) 4);
         getBaseSimpleGlass().n = null;
-        b6Var.addView(this.c, rxe.d(-1, -2.0f, 48, -4.0f, 0.0f, -4.0f, 0.0f));
+        b6Var.addView(this.c, uxe.d(-1, -2.0f, 48, -4.0f, 0.0f, -4.0f, 0.0f));
         this.d.setBackground(getBaseSimpleGlass().b(this.d));
         this.simpleActionBar.setBackground(null);
         this.fragmentView = b6Var;
@@ -71,7 +71,7 @@ public final class ga3 extends e {
     }
 
     @Override
-    public final vsb getResourceProvider() {
+    public final ysb getResourceProvider() {
         return null;
     }
 
@@ -80,7 +80,7 @@ public final class ga3 extends e {
         if (!this.f) {
             return super.isLightStatusBar();
         }
-        if (gl.B(zsb.w0(null, zsb.w8, false)) <= 0.721f) {
+        if (gl.B(ctb.w0(null, ctb.w8, false)) <= 0.721f) {
             return false;
         }
         return true;
@@ -122,7 +122,7 @@ public final class ga3 extends e {
     public final void onTransitionAnimationProgress(boolean z, float f) {
         if (f > 0.5f && !this.f) {
             this.f = true;
-            kr7.e().k(kr7.u4, new Object[0]);
+            nr7.e().k(nr7.u4, new Object[0]);
         }
         super.onTransitionAnimationProgress(z, f);
     }

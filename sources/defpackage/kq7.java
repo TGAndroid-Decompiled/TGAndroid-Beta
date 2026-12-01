@@ -1,38 +1,63 @@
 package defpackage;
 
 import android.app.Activity;
-import org.telegram.ui.ProfileActivity;
+import android.net.Uri;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import org.telegram.ui.o;
 public final class kq7 implements Runnable {
     public final byte a;
-    public final mq7 b;
-    public final long c;
+    public final pq7 b;
+    public final String c;
 
-    public kq7(mq7 mq7Var, long j, byte b) {
+    public kq7(pq7 pq7Var, String str, byte b) {
         this.a = b;
-        this.b = mq7Var;
-        this.c = j;
+        this.b = pq7Var;
+        this.c = str;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        long j = this.c;
-        mq7 mq7Var = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                mq7Var.a.presentFragment(ov1.fa(j));
+                y01.u(this.b.a.getParentActivity(), "tel:".concat(this.c));
                 return;
             case 1:
-                mq7Var.a.presentFragment(ProfileActivity.P2(j));
+                pq7 pq7Var = this.b;
+                gl.g(this.c);
+                p31.b0(pq7Var.a).i(ve6.M0(2131747014, null)).j();
+                return;
+            case 2:
+                y01.u(this.b.a.getParentActivity(), "tel:".concat(this.c));
+                return;
+            case 3:
+                pq7 pq7Var2 = this.b;
+                gl.g(this.c);
+                p31.b0(pq7Var2.a).i(ve6.M0(2131747014, null)).j();
+                return;
+            case 4:
+                this.b.a.presentFragment(new nzc(this.c));
+                return;
+            case 5:
+                pq7 pq7Var3 = this.b;
+                String str = this.c;
+                String str2 = pq7Var3.a().l4.P1.f;
+                if (TextUtils.isEmpty(str2)) {
+                    str2 = "https://tonviewer.com/";
+                } else if (!str2.endsWith("/")) {
+                    str2 = str2.concat("/");
+                }
+                Activity parentActivity = pq7Var3.a.getParentActivity();
+                y01.w(parentActivity, str2 + Uri.encode(str), false);
+                return;
+            case 6:
+                y01.u(this.b.a.getParentActivity(), "https://fragment.com/username/".concat(this.c));
                 return;
             default:
-                dq7 dq7Var = mq7Var.a;
-                Activity parentActivity = dq7Var.getParentActivity();
-                int i = zsb.wj;
-                vsb vsbVar = mq7Var.b;
-                h31 v = p31.v(parentActivity, dq7Var, null, 1, this.c, 1, zsb.v0(i, vsbVar), zsb.v0(zsb.yj, vsbVar), 5000, true, null);
-                v.k = true;
-                v.k(true);
+                pq7 pq7Var4 = this.b;
+                String str3 = this.c;
+                gq7 gq7Var = pq7Var4.a;
+                o.c(str3, gq7Var.getCurrentAccount(), (FrameLayout) gq7Var.getFragmentView(), null, pq7Var4.b);
                 return;
         }
     }

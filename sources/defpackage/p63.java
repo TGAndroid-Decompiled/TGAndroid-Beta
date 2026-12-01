@@ -6,7 +6,7 @@ import android.graphics.Rect;
 import android.text.TextPaint;
 import android.view.View;
 import java.util.HashSet;
-public final class p63 extends View implements ssb {
+public final class p63 extends View implements vsb {
     public final TextPaint a;
     public final TextPaint b;
     public final String c;
@@ -24,8 +24,8 @@ public final class p63 extends View implements ssb {
         this.d = str2;
         textPaint.setTextSize(gl.M(24.0f));
         textPaint2.setTextSize(gl.M(14.0f));
-        textPaint.setColor(zsb.w0(null, zsb.G6, false));
-        textPaint2.setColor(zsb.w0(null, zsb.H6, false));
+        textPaint.setColor(ctb.w0(null, ctb.G6, false));
+        textPaint2.setColor(ctb.w0(null, ctb.H6, false));
     }
 
     @Override
@@ -46,8 +46,8 @@ public final class p63 extends View implements ssb {
 
     @Override
     public final void updateColors() {
-        this.a.setColor(zsb.w0(null, zsb.G6, false));
-        this.b.setColor(zsb.w0(null, zsb.H6, false));
+        this.a.setColor(ctb.w0(null, ctb.G6, false));
+        this.b.setColor(ctb.w0(null, ctb.H6, false));
         invalidate();
     }
 

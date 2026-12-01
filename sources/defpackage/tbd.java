@@ -1,35 +1,70 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class tbd extends c4 {
-    public static final Parcelable.Creator<tbd> CREATOR = new hbd((byte) 4);
-    public final int a;
-    public final String b;
-    public final long c;
-    public final int d;
-    public final boolean e;
+import android.os.Looper;
+import android.os.Message;
+import android.util.Log;
+import java.util.concurrent.locks.ReentrantLock;
+public final class tbd extends ud9 {
+    public final byte a;
+    public final Object b;
 
-    public tbd(int i, int i2, long j, String str, boolean z) {
-        this.a = i;
-        this.b = str;
-        this.c = j;
-        this.d = i2;
-        this.e = z;
+    public tbd(Object obj, Looper looper, byte b) {
+        super(looper, (byte) 1);
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u3f.r(parcel, 20293);
-        u3f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        u3f.l(parcel, 2, this.b);
-        u3f.q(parcel, 3, 8);
-        parcel.writeLong(this.c);
-        u3f.q(parcel, 4, 4);
-        parcel.writeInt(this.d);
-        u3f.q(parcel, 5, 4);
-        parcel.writeInt(this.e ? 1 : 0);
-        u3f.s(parcel, r);
+    public final void handleMessage(Message message) {
+        switch (this.a) {
+            case 0:
+                vbd vbdVar = (vbd) this.b;
+                int i = message.what;
+                if (i != 1) {
+                    if (i != 2) {
+                        StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 20);
+                        sb.append("Unknown message id: ");
+                        sb.append(i);
+                        Log.w("GoogleApiClientImpl", sb.toString());
+                        return;
+                    }
+                    vbdVar.g();
+                    return;
+                }
+                ReentrantLock reentrantLock = vbdVar.b;
+                reentrantLock.lock();
+                try {
+                    if (vbdVar.e()) {
+                        vbdVar.i();
+                    }
+                    return;
+                } finally {
+                    reentrantLock.unlock();
+                }
+            default:
+                int i2 = message.what;
+                if (i2 != 1) {
+                    if (i2 != 2) {
+                        StringBuilder sb2 = new StringBuilder(String.valueOf(i2).length() + 20);
+                        sb2.append("Unknown message id: ");
+                        sb2.append(i2);
+                        Log.w("GACStateManager", sb2.toString());
+                        return;
+                    }
+                    throw ((RuntimeException) message.obj);
+                }
+                zbd zbdVar = (zbd) message.obj;
+                acd acdVar = (acd) this.b;
+                zbdVar.getClass();
+                acdVar.a.lock();
+                try {
+                    if (acdVar.m == zbdVar.a) {
+                        zbdVar.a();
+                    }
+                    return;
+                } finally {
+                    acdVar.a.unlock();
+                }
+        }
     }
 }

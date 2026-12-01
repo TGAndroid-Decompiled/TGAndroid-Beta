@@ -1,23 +1,19 @@
 package defpackage;
 
-import org.webrtc.RendererCommon;
+import org.webrtc.VideoFrame;
 public abstract class rrc {
     public static final int[] a;
 
     static {
-        int[] iArr = new int[RendererCommon.ScalingType.values().length];
+        int[] iArr = new int[VideoFrame.TextureBuffer.Type.values().length];
         a = iArr;
         try {
-            iArr[RendererCommon.ScalingType.SCALE_ASPECT_FIT.ordinal()] = 1;
+            iArr[VideoFrame.TextureBuffer.Type.OES.ordinal()] = 1;
         } catch (NoSuchFieldError unused) {
         }
         try {
-            a[RendererCommon.ScalingType.SCALE_ASPECT_FILL.ordinal()] = 2;
+            a[VideoFrame.TextureBuffer.Type.RGB.ordinal()] = 2;
         } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            a[RendererCommon.ScalingType.SCALE_ASPECT_BALANCED.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
         }
     }
 }

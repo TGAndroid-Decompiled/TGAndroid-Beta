@@ -1,93 +1,175 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class lhd extends c4 {
-    public static final Parcelable.Creator<lhd> CREATOR = new bfd((byte) 19);
-    public final vke a;
-    public final vke b;
-    public final vke c;
-    public final int d;
+import j$.util.List;
+import j$.util.Objects;
+import java.util.Collection;
+import java.util.Comparator;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
+import java.util.function.UnaryOperator;
+public abstract class lhd extends t9d implements List, RandomAccess, j$.util.List {
+    public static final sgd n = new sgd(bid.w, 0);
 
-    public lhd(vke vkeVar, vke vkeVar2, vke vkeVar3, int i) {
-        this.a = vkeVar;
-        this.b = vkeVar2;
-        this.c = vkeVar3;
-        this.d = i;
+    @Override
+    public final sgd listIterator(int i) {
+        int size = size();
+        if (i >= 0 && i <= size) {
+            if (isEmpty()) {
+                return n;
+            }
+            return new sgd(this, i);
+        }
+        et3.g(qef.c(i, size, "index"));
+        return null;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof lhd) {
-            lhd lhdVar = (lhd) obj;
-            if (o0f.a(this.a, lhdVar.a) && o0f.a(this.b, lhdVar.b) && o0f.a(this.c, lhdVar.c) && this.d == lhdVar.d) {
-                return true;
-            }
-            return false;
+    @Override
+    public final void add(int i, Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean addAll(int i, Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public boolean contains(Object obj) {
+        if (indexOf(obj) >= 0) {
+            return true;
         }
         return false;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, Integer.valueOf(this.d)});
-    }
-
-    public final String toString() {
-        byte[] p;
-        byte[] p2;
-        byte[] bArr = null;
-        vke vkeVar = this.a;
-        if (vkeVar == null) {
-            p = null;
-        } else {
-            p = vkeVar.p();
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof List) {
+                List list = (List) obj;
+                int size = size();
+                if (size == list.size()) {
+                    if (list instanceof RandomAccess) {
+                        for (int i = 0; i < size; i++) {
+                            if (Objects.equals(get(i), list.get(i))) {
+                            }
+                        }
+                        return true;
+                    }
+                    sgd listIterator = listIterator(0);
+                    Iterator it = list.iterator();
+                    while (true) {
+                        if (listIterator.hasNext()) {
+                            if (it.hasNext()) {
+                                if (!Objects.equals(listIterator.next(), it.next())) {
+                                    break;
+                                }
+                            } else {
+                                break;
+                            }
+                        } else if (!it.hasNext()) {
+                            return true;
+                        }
+                    }
+                }
+            }
+            return false;
         }
-        String b = hyd.b(p);
-        vke vkeVar2 = this.b;
-        if (vkeVar2 == null) {
-            p2 = null;
-        } else {
-            p2 = vkeVar2.p();
-        }
-        String b2 = hyd.b(p2);
-        vke vkeVar3 = this.c;
-        if (vkeVar3 != null) {
-            bArr = vkeVar3.p();
-        }
-        String b3 = hyd.b(bArr);
-        StringBuilder m = ksb.m("HmacSecretExtension{coseKeyAgreement=", b, ", saltEnc=", b2, ", saltAuth=");
-        m.append(b3);
-        m.append(", getPinUvAuthProtocol=");
-        return jm9.k(m, this.d, "}");
+        return true;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        byte[] p;
-        byte[] p2;
-        int r = u3f.r(parcel, 20293);
-        byte[] bArr = null;
-        vke vkeVar = this.a;
-        if (vkeVar == null) {
-            p = null;
-        } else {
-            p = vkeVar.p();
+    public final int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
         }
-        u3f.c(parcel, 1, p);
-        vke vkeVar2 = this.b;
-        if (vkeVar2 == null) {
-            p2 = null;
-        } else {
-            p2 = vkeVar2.p();
+        return i;
+    }
+
+    public int indexOf(Object obj) {
+        if (obj == null) {
+            return -1;
         }
-        u3f.c(parcel, 2, p2);
-        vke vkeVar3 = this.c;
-        if (vkeVar3 != null) {
-            bArr = vkeVar3.p();
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            if (obj.equals(get(i))) {
+                return i;
+            }
         }
-        u3f.c(parcel, 3, bArr);
-        u3f.q(parcel, 4, 4);
-        parcel.writeInt(this.d);
-        u3f.s(parcel, r);
+        return -1;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return listIterator(0);
+    }
+
+    public int lastIndexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        for (int size = size() - 1; size >= 0; size--) {
+            if (obj.equals(get(size))) {
+                return size;
+            }
+        }
+        return -1;
+    }
+
+    @Override
+    public final ListIterator listIterator() {
+        return listIterator(0);
+    }
+
+    @Override
+    public final Object remove(int i) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void replaceAll(UnaryOperator unaryOperator) {
+        List.CC.$default$replaceAll(this, unaryOperator);
+    }
+
+    @Override
+    public final Object set(int i, Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void sort(Comparator comparator) {
+        List.CC.$default$sort(this, comparator);
+    }
+
+    @Override
+    public int w(Object[] objArr) {
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            objArr[i] = get(i);
+        }
+        return size;
+    }
+
+    public lhd y() {
+        if (size() <= 1) {
+            return this;
+        }
+        return new bhd(this);
+    }
+
+    @Override
+    public lhd subList(int i, int i2) {
+        qef.b(i, i2, size());
+        int i3 = i2 - i;
+        if (i3 == size()) {
+            return this;
+        }
+        if (i3 == 0) {
+            return bid.w;
+        }
+        return new fhd(this, i, i3);
     }
 }

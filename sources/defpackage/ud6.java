@@ -1,4 +1,6 @@
 package defpackage;
 public interface ud6 {
-    void b();
+    void a();
+
+    void e();
 }

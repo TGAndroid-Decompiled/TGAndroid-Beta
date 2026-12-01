@@ -1,121 +1,125 @@
 package defpackage;
+public final class f5b {
+    public static final f5b f = new f5b(bzb.b, 0, 0, 0);
+    public final int a;
+    public final bzb b;
+    public final int c;
+    public final int d;
+    public final byte e;
 
-import java.util.concurrent.atomic.AtomicReference;
-import sun.misc.Unsafe;
-public final class f5b implements lo4, tu4, mo4 {
-    public static final long e = dx.a.objectFieldOffset(f5b.class.getDeclaredField("_state$volatile"));
-    private volatile Object _state$volatile;
-    public g5b[] a;
-    public int b;
-    public int c;
-    public int d;
-
-    public f5b(Object obj) {
-        this._state$volatile = obj;
+    public f5b(bzb bzbVar, int i, int i2, int i3) {
+        byte b;
+        this.b = bzbVar;
+        this.a = i;
+        this.c = i2;
+        this.d = i3;
+        if (i2 > 62) {
+            b = 21;
+        } else if (i2 > 31) {
+            b = 20;
+        } else if (i2 > 0) {
+            b = 10;
+        } else {
+            b = 0;
+        }
+        this.e = b;
     }
 
-    @Override
-    public final lo4 D(int i, j11 j11Var) {
-        if ((((i >= 0 && i < 2) || i == -2) && j11Var == j11.b) || ((i == 0 || i == -3) && j11Var == j11.a)) {
+    public final f5b a(int i) {
+        int i2;
+        bzb bzbVar = this.b;
+        int i3 = this.a;
+        int i4 = this.d;
+        if (i3 == 4 || i3 == 2) {
+            int[] iArr = bj5.b[i3];
+            i3 = 0;
+            int i5 = iArr[0];
+            int i6 = 65535 & i5;
+            int i7 = i5 >> 16;
+            bzbVar.getClass();
+            i4 += i7;
+            bzbVar = new era(bzbVar, i6, i7);
+        }
+        int i8 = this.c;
+        if (i8 != 0 && i8 != 31) {
+            if (i8 == 62) {
+                i2 = 9;
+            } else {
+                i2 = 8;
+            }
+        } else {
+            i2 = 18;
+        }
+        int i9 = i8 + 1;
+        f5b f5bVar = new f5b(bzbVar, i3, i9, i4 + i2);
+        if (i9 == 2078) {
+            return f5bVar.b(i + 1);
+        }
+        return f5bVar;
+    }
+
+    public final f5b b(int i) {
+        int i2 = this.c;
+        if (i2 == 0) {
             return this;
         }
-        return new xi1(this, c44.a, i, j11Var, (byte) 1);
+        bzb bzbVar = this.b;
+        bzbVar.getClass();
+        return new f5b(new aj0(bzbVar, i - i2, i2), this.a, 0, this.d);
     }
 
-    public final void a(g5b g5bVar) {
-        synchronized (this) {
-            int i = this.b - 1;
-            this.b = i;
-            if (i == 0) {
-                this.c = 0;
-            }
-            g5bVar.getClass();
-            g5bVar.a.set(null);
+    public final boolean c(f5b f5bVar) {
+        int i = this.d + (bj5.b[this.a][f5bVar.a] >> 16);
+        int i2 = f5bVar.c;
+        int i3 = this.c;
+        if (i3 < i2) {
+            i += f5bVar.e - this.e;
+        } else if (i3 > i2 && i2 > 0) {
+            i += 10;
         }
-    }
-
-    public final void b(Object obj) {
-        if (obj == null) {
-            obj = zld.a;
+        if (i <= f5bVar.d) {
+            return true;
         }
-        d(null, obj);
+        return false;
     }
 
-    @Override
-    public final Object c(Object obj, dy2 dy2Var) {
-        b(obj);
-        return gec.a;
-    }
-
-    public final boolean d(Object obj, Object obj2) {
-        int i;
-        g5b[] g5bVarArr;
-        yd3 yd3Var;
-        synchronized (this) {
-            Unsafe unsafe = dx.a;
-            long j = e;
-            Object objectVolatile = unsafe.getObjectVolatile(this, j);
-            if (obj != null && !uu5.a(objectVolatile, obj)) {
-                return false;
-            }
-            if (uu5.a(objectVolatile, obj2)) {
-                return true;
-            }
-            unsafe.putObjectVolatile(this, j, obj2);
-            int i2 = this.d;
-            if ((i2 & 1) == 0) {
-                int i3 = i2 + 1;
-                this.d = i3;
-                g5b[] g5bVarArr2 = this.a;
-                while (true) {
-                    if (g5bVarArr2 != null) {
-                        for (g5b g5bVar : g5bVarArr2) {
-                            if (g5bVar != null) {
-                                AtomicReference atomicReference = g5bVar.a;
-                                while (true) {
-                                    Object obj3 = atomicReference.get();
-                                    if (obj3 != null && obj3 != (yd3Var = snd.b)) {
-                                        yd3 yd3Var2 = snd.a;
-                                        if (obj3 == yd3Var2) {
-                                            while (!atomicReference.compareAndSet(obj3, yd3Var)) {
-                                                if (atomicReference.get() != obj3) {
-                                                    break;
-                                                }
-                                            }
-                                        } else {
-                                            while (!atomicReference.compareAndSet(obj3, yd3Var2)) {
-                                                if (atomicReference.get() != obj3) {
-                                                    break;
-                                                }
-                                            }
-                                            ((jb1) obj3).resumeWith(gec.a);
-                                            break;
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    synchronized (this) {
-                        i = this.d;
-                        if (i == i3) {
-                            this.d = i3 + 1;
-                            return true;
-                        }
-                        g5bVarArr = this.a;
-                    }
-                    g5bVarArr2 = g5bVarArr;
-                    i3 = i;
-                }
-            } else {
-                this.d = i2 + 2;
-                return true;
-            }
+    public final f5b d(int i, int i2) {
+        int i3;
+        int i4 = this.d;
+        bzb bzbVar = this.b;
+        int i5 = this.a;
+        if (i != i5) {
+            int i6 = bj5.b[i5][i];
+            int i7 = 65535 & i6;
+            int i8 = i6 >> 16;
+            bzbVar.getClass();
+            i4 += i8;
+            bzbVar = new era(bzbVar, i7, i8);
         }
+        if (i == 2) {
+            i3 = 4;
+        } else {
+            i3 = 5;
+        }
+        bzbVar.getClass();
+        return new f5b(new era(bzbVar, i2, i3), i, 0, i4 + i3);
     }
 
-    @Override
-    public final java.lang.Object k(defpackage.mo4 r14, defpackage.dy2 r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.f5b.k(mo4, dy2):java.lang.Object");
+    public final f5b e(int i, int i2) {
+        int i3;
+        int i4 = this.a;
+        if (i4 == 2) {
+            i3 = 4;
+        } else {
+            i3 = 5;
+        }
+        int i5 = bj5.d[i4][i];
+        bzb bzbVar = this.b;
+        bzbVar.getClass();
+        return new f5b(new era(new era(bzbVar, i5, i3), i2, 5), i4, 0, this.d + i3 + 5);
+    }
+
+    public final String toString() {
+        return String.format("%s bits=%d bytes=%d", bj5.a[this.a], Integer.valueOf(this.d), Integer.valueOf(this.c));
     }
 }

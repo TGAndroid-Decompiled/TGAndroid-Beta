@@ -1,30 +1,24 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class y4c extends ja {
-    public final TLRPC.TL_forumTopic c;
+public final class y4c implements qz8 {
+    public final TLRPC.TL_forumTopic a;
+    public final z4c b;
 
-    public y4c(int i, TLRPC.TL_forumTopic tL_forumTopic) {
-        super(i, false);
-        this.c = tL_forumTopic;
+    public y4c(z4c z4cVar, TLRPC.TL_forumTopic tL_forumTopic) {
+        this.b = z4cVar;
+        this.a = tL_forumTopic;
     }
 
-    public final boolean equals(Object obj) {
-        TLRPC.TL_forumTopic tL_forumTopic;
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || y4c.class != obj.getClass()) {
-            return false;
-        }
-        y4c y4cVar = (y4c) obj;
-        if (this.a != y4cVar.a) {
-            return false;
-        }
-        TLRPC.TL_forumTopic tL_forumTopic2 = this.c;
-        if (tL_forumTopic2 == null || (tL_forumTopic = y4cVar.c) == null || tL_forumTopic2.id == tL_forumTopic.id) {
-            return true;
-        }
-        return false;
+    @Override
+    public final void m() {
+        c5c c5cVar = this.b.a;
+        TLRPC.TL_forumTopic tL_forumTopic = this.a;
+        c5cVar.Y(tL_forumTopic.id);
+        gl.e3(new sdb(this, tL_forumTopic, (byte) 22), 300L);
+    }
+
+    @Override
+    public final void e(cu7 cu7Var) {
     }
 }

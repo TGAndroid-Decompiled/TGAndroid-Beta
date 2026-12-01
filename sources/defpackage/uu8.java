@@ -1,83 +1,30 @@
 package defpackage;
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.ProfileActivity;
-public final class uu8 extends lc9 {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class uu8 implements RequestDelegate {
     public final byte a;
-    public final ProfileActivity b;
+    public final wu8 b;
 
-    public uu8(ProfileActivity profileActivity, byte b) {
+    public uu8(wu8 wu8Var, byte b) {
         this.a = b;
-        this.b = profileActivity;
+        this.b = wu8Var;
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, int i) {
-        boolean z;
-        View m;
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        boolean z2 = true;
-        ProfileActivity profileActivity = this.b;
+        wu8 wu8Var = this.b;
         switch (b) {
             case 0:
-                if (i == 1) {
-                    gl.u1(profileActivity.getParentActivity().getCurrentFocus());
-                    return;
-                }
+                TLRPC.TL_help_dismissSuggestion tL_help_dismissSuggestion = new TLRPC.TL_help_dismissSuggestion();
+                tL_help_dismissSuggestion.suggestion = "VALIDATE_PASSWORD";
+                tL_help_dismissSuggestion.peer = new TLRPC.TL_inputPeerEmpty();
+                wu8Var.c.getConnectionsManager().sendRequest(tL_help_dismissSuggestion, new uu8(wu8Var, (byte) 1));
                 return;
             default:
-                if (i == 1) {
-                    gl.u1(profileActivity.getParentActivity().getCurrentFocus());
-                }
-                if (profileActivity.G0 && i != 2) {
-                    profileActivity.G0 = false;
-                }
-                if (i == 0 && !profileActivity.G1 && (m = profileActivity.c.m(0)) != null) {
-                    profileActivity.z3(m, 0.0f);
-                }
-                oqa oqaVar = profileActivity.U0;
-                if (oqaVar != null) {
-                    if (i != 0) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    profileActivity.z1 = z;
-                    if (z || profileActivity.q2) {
-                        z2 = false;
-                    }
-                    oqaVar.setEnabled(z2);
-                }
-                vv8 vv8Var = profileActivity.O;
-                boolean z3 = profileActivity.a.J1;
-                vv8Var.getClass();
-                return;
-        }
-    }
-
-    @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        switch (this.a) {
-            case 1:
-                ProfileActivity profileActivity = this.b;
-                kj5 kj5Var = profileActivity.X;
-                boolean z = true;
-                if (kj5Var != null) {
-                    kj5Var.f(true);
-                }
-                profileActivity.F1();
-                if (profileActivity.C1 != null && !profileActivity.D1 && profileActivity.c.M0() > profileActivity.y4 - 8) {
-                    profileActivity.Z1(false);
-                }
-                vv8 vv8Var = profileActivity.O;
-                if (vv8Var.getY() > 0.0f) {
-                    z = false;
-                }
-                vv8Var.setPinnedToTop(z);
-                profileActivity.I3();
-                return;
-            default:
+                wu8Var.c.getMessagesController().a3(true);
                 return;
         }
     }

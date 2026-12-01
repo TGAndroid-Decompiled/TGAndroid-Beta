@@ -1,38 +1,100 @@
 package defpackage;
 
 import android.app.Activity;
-import android.text.TextUtils;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.LinearLayout;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.os.Build;
+import android.view.KeyEvent;
+import org.telegram.messenger.voip.OrientationHelper;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.messenger.voip.VoIPServiceState;
-public final class lpc extends LinearLayout {
-    public final ppc a;
+public final class lpc extends wrc {
+    private final Path s;
+    public final RectF w;
+    public to x;
+    public final spc y;
 
-    public lpc(ppc ppcVar, Activity activity) {
+    public lpc(Activity activity, boolean z, spc spcVar) {
         super(activity);
-        this.a = ppcVar;
+        this.y = spcVar;
+        this.c = new on((int[]) null);
+        this.a = activity;
+        setSystemUiVisibility(1792);
+        gl.f2(activity);
+        OrientationHelper.cameraRotationDisabled = true;
+        if (!z) {
+            this.e = true;
+        }
+        this.s = new Path();
+        this.w = new RectF();
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        VoIPServiceState sharedState = VoIPService.getSharedState();
-        CharSequence text = this.a.F.getText();
-        if (sharedState != null && !TextUtils.isEmpty(text)) {
-            StringBuilder sb = new StringBuilder(text);
-            sb.append(", ");
-            if (sharedState.getPrivateCall() != null && sharedState.getPrivateCall().video) {
-                sb.append(ue6.M0(2131742941, null));
-            } else {
-                sb.append(ue6.M0(2131742944, null));
-            }
-            long callDuration = sharedState.getCallDuration();
-            if (callDuration > 0) {
-                sb.append(", ");
-                sb.append(ue6.z((int) (callDuration / 1000)));
-            }
-            accessibilityNodeInfo.setText(sb);
+    public final void dispatchDraw(Canvas canvas) {
+        spc spcVar = this.y;
+        if (spcVar.E0 && getAlpha() != 0.0f) {
+            float scaleX = spcVar.d0.getScaleX() * spcVar.d0.getWidth();
+            float scaleY = spcVar.d0.getScaleY() * spcVar.d0.getHeight();
+            float x = spcVar.d0.getX() + ((spcVar.d0.getWidth() - scaleX) / 2.0f);
+            float y = spcVar.d0.getY() + ((spcVar.d0.getHeight() - scaleY) / 2.0f);
+            canvas.save();
+            this.s.rewind();
+            RectF rectF = this.w;
+            rectF.set(x, y, scaleX + x, scaleY + y);
+            float M = gl.M(4.0f);
+            this.s.addRoundRect(rectF, M, M, Path.Direction.CW);
+            this.s.close();
+            canvas.clipPath(this.s);
+            super.dispatchDraw(canvas);
+            canvas.restore();
+            return;
         }
+        super.dispatchDraw(canvas);
+    }
+
+    @Override
+    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        VoIPServiceState sharedState;
+        spc spcVar = this.y;
+        if (!spcVar.G0 && !spcVar.E0) {
+            int keyCode = keyEvent.getKeyCode();
+            if (keyCode == 4 && keyEvent.getAction() == 1) {
+                spcVar.g();
+                return true;
+            } else if ((keyCode == 25 || keyCode == 24) && spcVar.p0 == 15 && (sharedState = VoIPService.getSharedState()) != null) {
+                sharedState.stopRinging();
+                return true;
+            } else {
+                return super.dispatchKeyEvent(keyEvent);
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        if (this.y.l1) {
+            return;
+        }
+        super.draw(canvas);
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        if (Build.VERSION.SDK_INT >= 33 && this.x == null) {
+            this.x = t4.j(this, new cpc(this.y, (byte) 14));
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        to toVar;
+        if (Build.VERSION.SDK_INT >= 33 && (toVar = this.x) != null) {
+            t4.l(this, toVar);
+            this.x = null;
+        }
+        super.onDetachedFromWindow();
     }
 }

@@ -1,47 +1,54 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.FrameLayout;
-public final class hec extends FrameLayout {
-    public int a;
-    public boolean b;
+import android.text.TextUtils;
+import org.json.JSONObject;
+public final class hec {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final int d;
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        View view;
-        int i3 = this.a;
-        if (getParent() instanceof View) {
-            view = (View) getParent();
+    public hec(String str) {
+        int i;
+        this.a = str;
+        JSONObject jSONObject = new JSONObject(str);
+        this.b = jSONObject.optString("productId");
+        String optString = jSONObject.optString("type");
+        this.c = optString;
+        if (jSONObject.has("statusCode")) {
+            i = jSONObject.optInt("statusCode");
         } else {
-            view = null;
+            i = 0;
         }
-        if (this.b && view != null) {
-            i3 = view.getPaddingBottom() + view.getPaddingTop() + i3;
-        }
-        if (view != null && view.getMeasuredHeight() > 0) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(view.getMeasuredHeight() - i3, 1073741824));
-        } else if (View.MeasureSpec.getMode(i2) != 0) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2) - i3, 1073741824));
+        this.d = i;
+        if (!TextUtils.isEmpty(optString)) {
+            jSONObject.optString("serializedDocid");
         } else {
-            int size = View.MeasureSpec.getSize(i2);
-            int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
-            measureChildren(makeMeasureSpec, i2);
-            int i4 = 0;
-            for (int i5 = 0; i5 < getChildCount(); i5++) {
-                i4 = Math.max(i4, getChildAt(i5).getMeasuredHeight());
-            }
-            if (size > 0) {
-                i4 = Math.min(i4, size - i3);
-            }
-            super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(i4, 1073741824));
+            ue6.j("Product type cannot be empty.");
+            throw null;
         }
     }
 
-    public void setMinusHeight(int i) {
-        this.a = i;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof hec)) {
+            return false;
+        }
+        return TextUtils.equals(this.a, ((hec) obj).a);
     }
 
-    public void setMinusPadding(boolean z) {
-        this.b = z;
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("UnfetchedProduct{productId='");
+        sb.append(this.b);
+        sb.append("', productType='");
+        sb.append(this.c);
+        sb.append("', statusCode=");
+        return mm9.k(sb, this.d, "}");
     }
 }

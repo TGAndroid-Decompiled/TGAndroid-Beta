@@ -11,7 +11,7 @@ public final class fm3 extends LinearLayout {
 
     @Override
     public final void onDraw(Canvas canvas) {
-        int w0 = zsb.w0(null, zsb.d6, false);
+        int w0 = ctb.w0(null, ctb.d6, false);
         Paint paint = this.b;
         if (paint.getColor() != w0) {
             paint.setColor(w0);

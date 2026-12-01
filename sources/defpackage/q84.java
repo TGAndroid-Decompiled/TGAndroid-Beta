@@ -1,68 +1,28 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-public final class q84 extends LinearLayout {
-    public final ImageView a;
-    public final t96 b;
-    public final t96 c;
-
-    public q84(int i, vsb vsbVar, Context context) {
-        super(context);
-        float f;
-        float f2;
-        setOrientation(0);
-        if (i == 1) {
-            f = 11.0f;
-        } else {
-            f = 32.0f;
-        }
-        int M = gl.M(f);
-        int M2 = gl.M(i == 1 ? 11.0f : 32.0f);
-        if (i == 1) {
-            f2 = 8.0f;
-        } else {
-            f2 = 12.0f;
-        }
-        setPadding(M, 0, M2, gl.M(f2));
-        ImageView imageView = new ImageView(context);
-        this.a = imageView;
-        int i2 = zsb.G6;
-        xtb.s(imageView, i2, null, PorterDuff.Mode.SRC_IN);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, rxe.t(24, 24, 51, 0, 6, 16, 0));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        t96 t96Var = new t96(context, null);
-        this.b = t96Var;
-        t96Var.setTypeface(gl.o());
-        t96Var.setTextSize(1, 14.0f);
-        xtb.X(t96Var, i2, vsbVar);
-        int i3 = zsb.Xc;
-        xtb.G(t96Var, i3, vsbVar);
-        linearLayout.addView(t96Var, rxe.t(-1, -2, 7, 0, 0, 0, 3));
-        t96 t96Var2 = new t96(context, null);
-        this.c = t96Var2;
-        t96Var2.setTextSize(1, 14.0f);
-        xtb.X(t96Var2, zsb.z6, vsbVar);
-        xtb.G(t96Var2, i3, vsbVar);
-        linearLayout.addView(t96Var2, rxe.r(-1, -2, 7));
-        addView(linearLayout, rxe.q(-1, -2, 1.0f, 55, 0, 0, 0, 0));
+import android.view.View;
+public final class q84 extends edc {
+    static {
+        edc.h(new edc());
     }
 
-    public final void a(int i, CharSequence charSequence, CharSequence charSequence2) {
-        this.a.setImageResource(i);
-        this.b.setText(charSequence);
-        this.c.setText(charSequence2);
+    public static fdc i(String str, CharSequence charSequence, int i) {
+        fdc L = fdc.L(q84.class);
+        L.b = false;
+        L.A = i;
+        L.m = str;
+        L.n = charSequence;
+        return L;
     }
 
-    public void setSubtitle(CharSequence charSequence) {
-        this.c.setText(charSequence);
+    @Override
+    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
+        ((r84) view).a(fdcVar.A, fdcVar.m, fdcVar.n);
     }
 
-    public void setTitle(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    @Override
+    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
+        return new r84(0, ysbVar, context);
     }
 }

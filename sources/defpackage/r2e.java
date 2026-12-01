@@ -1,17 +1,24 @@
 package defpackage;
-public final class r2e implements dv7 {
-    public static final r2e a = new Object();
 
-    static {
-        ksb.z(ksb.o(ohd.class, new lgd(1)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class r2e extends c4 {
+    public static final Parcelable.Creator<r2e> CREATOR = new zzd((byte) 10);
+    public final int a;
+    public final boolean b;
+
+    public r2e(int i, boolean z) {
+        this.a = i;
+        this.b = z;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        x3f.q(parcel, 3, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        x3f.s(parcel, r);
     }
 }

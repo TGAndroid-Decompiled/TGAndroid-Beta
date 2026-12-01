@@ -36,8 +36,8 @@ public final class up1 implements ViewTreeObserver.OnPreDrawListener {
                 return ov1Var.N6();
             default:
                 jc5 jc5Var = (jc5) obj2;
-                rb5 rb5Var = jc5Var.F1;
-                rb5Var.getViewTreeObserver().removeOnPreDrawListener(this);
+                sb5 sb5Var = jc5Var.F1;
+                sb5Var.getViewTreeObserver().removeOnPreDrawListener(this);
                 jc5Var.e4 = null;
                 zd2 zd2Var = (zd2) obj;
                 jc5Var.P3.h(zd2Var);
@@ -45,7 +45,7 @@ public final class up1 implements ViewTreeObserver.OnPreDrawListener {
                     jc5Var.h2 = false;
                     jc5Var.y0(true);
                     if (this.b && zd2Var != null) {
-                        rb5Var.z0(0);
+                        sb5Var.z0(0);
                     }
                     jc5Var.h2 = true;
                 } else {

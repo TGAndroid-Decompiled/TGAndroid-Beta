@@ -1,71 +1,42 @@
 package defpackage;
+public final class p9d extends bbd {
+    public final byte h;
+    public final Object n;
 
-import android.content.Context;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
-import android.content.pm.Signature;
-import android.os.Build;
-import android.util.Base64;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
-import java.util.ArrayList;
-import java.util.Iterator;
-public abstract class p9d {
-    public static final wad a = new wad("PhoneskyVerificationUtils");
-
-    public static int a(Context context) {
-        try {
-            PackageInfo packageInfo = context.getPackageManager().getPackageInfo("com.android.vending", 64);
-            ApplicationInfo applicationInfo = packageInfo.applicationInfo;
-            if (applicationInfo != null && applicationInfo.enabled && b(packageInfo.signatures)) {
-                return packageInfo.versionCode;
-            }
-            return 0;
-        } catch (PackageManager.NameNotFoundException unused) {
-            return 0;
-        }
+    public p9d(Object obj, byte b) {
+        this.h = b;
+        this.n = obj;
     }
 
-    public static boolean b(Signature[] signatureArr) {
-        String str;
-        wad wadVar = a;
-        if (signatureArr != null && (r2 = signatureArr.length) != 0) {
-            ArrayList arrayList = new ArrayList();
-            for (Signature signature : signatureArr) {
-                byte[] byteArray = signature.toByteArray();
-                try {
-                    MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
-                    messageDigest.update(byteArray);
-                    str = Base64.encodeToString(messageDigest.digest(), 11);
-                } catch (NoSuchAlgorithmException unused) {
-                    str = "";
-                }
-                arrayList.add(str);
-                if (!"8P1sW0EPJcslw7UzRsiXL64w-O50Ed-RBICtay1g24M".equals(str)) {
-                    String str2 = Build.TAGS;
-                    if ((str2.contains("dev-keys") || str2.contains("test-keys")) && "GXWy8XF3vIml3_MfnmSmyuKBpT3B0dWbHRR_4cgq-gA".equals(str)) {
-                        return true;
+    @Override
+    public final void b() {
+        switch (this.h) {
+            case 0:
+                q9d q9dVar = (q9d) ((qda) this.n).b;
+                q9dVar.b.b("unlinkToDeath", new Object[0]);
+                q9dVar.n.asBinder().unlinkToDeath(q9dVar.k, 0);
+                q9dVar.n = null;
+                q9dVar.g = false;
+                return;
+            default:
+                synchronized (((q9d) this.n).f) {
+                    if (((q9d) this.n).l.get() > 0 && ((q9d) this.n).l.decrementAndGet() > 0) {
+                        ((q9d) this.n).b.b("Leaving the connection open for other ongoing calls.", new Object[0]);
+                        return;
                     }
-                } else {
-                    return true;
-                }
-            }
-            StringBuilder sb = new StringBuilder();
-            Iterator it = arrayList.iterator();
-            if (it.hasNext()) {
-                while (true) {
-                    sb.append((CharSequence) it.next());
-                    if (!it.hasNext()) {
-                        break;
+                    q9d q9dVar2 = (q9d) this.n;
+                    if (q9dVar2.n != null) {
+                        q9dVar2.b.b("Unbind from service.", new Object[0]);
+                        q9d q9dVar3 = (q9d) this.n;
+                        q9dVar3.a.unbindService(q9dVar3.m);
+                        q9dVar2 = (q9d) this.n;
+                        q9dVar2.g = false;
+                        q9dVar2.n = null;
+                        q9dVar2.m = null;
                     }
-                    sb.append((CharSequence) ", ");
+                    q9dVar2.e();
+                    return;
                 }
-            }
-            wadVar.c(rw6.o("Play Store package certs are not valid. Found these sha256 certs: [", sb.toString(), "]."), new Object[0]);
-            return false;
         }
-        wadVar.c("Play Store package is not signed -- possibly self-built package. Could not verify.", new Object[0]);
-        return false;
     }
 }

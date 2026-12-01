@@ -1,32 +1,34 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.HashSet;
-public final class cea {
-    public static final cea b = new cea(new HashSet());
-    public static final String c;
-    public final as5 a;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.SessionsActivity;
+public final class cea extends yx0 {
+    public TLRPC.TL_authorization h1;
+    public SessionsActivity i1;
+    public u69 j1;
 
-    static {
-        String str = ghc.a;
-        c = "0";
+    @Override
+    public final void show() {
+        super.show();
+        this.j1.d();
     }
 
-    public cea(HashSet hashSet) {
-        this.a = as5.q(hashSet);
+    public final void y0(String str) {
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getContext());
+        alertDialog$Builder.e(new CharSequence[]{ve6.M0(2131751724, null)}, new nh(this, str, (byte) 11));
+        alertDialog$Builder.o();
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof cea)) {
-            return false;
-        }
-        return this.a.equals(((cea) obj).a);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a);
+    public final void z0() {
+        TL_account.changeAuthorizationSettings changeauthorizationsettings = new TL_account.changeAuthorizationSettings();
+        TLRPC.TL_authorization tL_authorization = this.h1;
+        changeauthorizationsettings.encrypted_requests_disabled = tL_authorization.encrypted_requests_disabled;
+        changeauthorizationsettings.call_requests_disabled = tL_authorization.call_requests_disabled;
+        changeauthorizationsettings.flags = 3;
+        changeauthorizationsettings.hash = tL_authorization.hash;
+        ConnectionsManager.getInstance(this.a).sendRequest(changeauthorizationsettings, new ag2((byte) 0));
     }
 }

@@ -1,27 +1,27 @@
 package defpackage;
 
-import com.google.android.gms.location.LocationRequest;
-public final class i35 implements qm5 {
-    public LocationRequest a;
+import android.os.Bundle;
+import org.telegram.messenger.a;
+public final class i35 implements a35 {
+    public final om5 a;
 
-    public final void a() {
-        this.a.c = 1000L;
+    public i35(om5 om5Var) {
+        this.a = om5Var;
     }
 
-    public final void b() {
-        LocationRequest locationRequest = this.a;
-        long j = locationRequest.c;
-        long j2 = locationRequest.b;
-        if (j == j2 / 6) {
-            locationRequest.c = 166L;
+    @Override
+    public final void onConnected(Bundle bundle) {
+        pg6 pg6Var = (pg6) this.a;
+        pg6Var.M = true;
+        try {
+            ((vn3) a.i()).checkLocationSettings(pg6Var.O, new ig6(pg6Var, (byte) 1));
+        } catch (Throwable th) {
+            ae4.g(th, true);
         }
-        if (locationRequest.r == j2) {
-            locationRequest.r = 1000L;
-        }
-        locationRequest.b = 1000L;
     }
 
-    public final void c() {
-        this.a.a = 100;
+    @Override
+    public final void onConnectionSuspended(int i) {
+        this.a.getClass();
     }
 }

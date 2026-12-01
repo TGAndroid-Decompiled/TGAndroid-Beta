@@ -18,8 +18,8 @@ public final class a21 extends Dialog {
         this.a = z11Var;
         setContentView(z11Var, new ViewGroup.LayoutParams(-1, -1));
         ng0 ng0Var = new ng0(this, (byte) 18);
-        WeakHashMap weakHashMap = imc.a;
-        amc.i(z11Var, ng0Var);
+        WeakHashMap weakHashMap = lmc.a;
+        dmc.i(z11Var, ng0Var);
         int i = Build.VERSION.SDK_INT;
         if (i >= 30) {
             z11Var.setSystemUiVisibility(1792);
@@ -43,7 +43,7 @@ public final class a21 extends Dialog {
                 attributes.layoutInDisplayCutoutMode = 1;
             }
             window.setAttributes(attributes);
-            gl.j3(this, gl.B(zsb.w0(null, zsb.a7, false)) > 0.721f);
+            gl.j3(this, gl.B(ctb.w0(null, ctb.a7, false)) > 0.721f);
         } catch (Exception unused) {
         }
     }

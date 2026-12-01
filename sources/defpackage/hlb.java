@@ -1,16 +1,15 @@
 package defpackage;
+
+import java.util.HashMap;
 public final class hlb {
-    public int a;
-    public float b;
-    public float c;
+    public final HashMap a = new HashMap();
 
-    public hlb(float f, float f2, int i) {
-        this.a = i;
-        this.b = f;
-        this.c = f2;
-    }
-
-    public final Object clone() {
-        return new hlb(this.b, this.c, this.a);
+    public hlb(String str) {
+        for (String str2 : str.split(";")) {
+            String[] split = str2.split(":");
+            if (split.length == 2) {
+                this.a.put(split[0].trim(), split[1].trim());
+            }
+        }
     }
 }

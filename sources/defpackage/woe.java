@@ -1,40 +1,110 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Color;
-import org.telegram.messenger.Utilities;
-public abstract class woe {
-    public static float[] a;
+import java.util.AbstractList;
+import java.util.Collection;
+import java.util.List;
+import java.util.RandomAccess;
+public abstract class woe extends AbstractList implements tze {
+    public boolean a = true;
 
-    public static int a(int i, boolean z) {
-        float f;
-        float[] fArr = a;
-        if (fArr == null) {
-            fArr = new float[3];
-            a = fArr;
-        }
-        Color.colorToHSV(i, fArr);
-        float[] fArr2 = a;
-        float f2 = fArr2[2];
-        if (z) {
-            f = -0.05f;
-        } else {
-            f = 0.07f;
-        }
-        fArr2[2] = Utilities.i(f2 + f, 0.85f, 0.15f);
-        float[] fArr3 = a;
-        float f3 = fArr3[1];
-        if (f3 > 0.1f && f3 <= 0.95f) {
-            if (f3 <= 0.5f) {
-                fArr3[1] = Utilities.i(f3 + 0.2f, 1.0f, 0.0f);
-            } else if (f3 > 0.8f) {
-                fArr3[1] = Utilities.i(f3 - 0.4f, 1.0f, 0.0f);
-            }
-        }
-        return Color.HSVToColor(a);
+    @Override
+    public boolean add(Object obj) {
+        h();
+        return super.add(obj);
     }
 
-    public static int[] b(Bitmap bitmap, boolean z) {
-        return new int[]{a(bitmap.getPixel(bitmap.getWidth() / 2, (int) (bitmap.getHeight() * 0.1f)), z), a(bitmap.getPixel(bitmap.getWidth() / 2, (int) (bitmap.getHeight() * 0.9f)), z)};
+    @Override
+    public boolean addAll(Collection collection) {
+        h();
+        return super.addAll(collection);
+    }
+
+    @Override
+    public void clear() {
+        h();
+        super.clear();
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof List)) {
+            return false;
+        }
+        if (!(obj instanceof RandomAccess)) {
+            return super.equals(obj);
+        }
+        List list = (List) obj;
+        int size = size();
+        if (size != list.size()) {
+            return false;
+        }
+        for (int i = 0; i < size; i++) {
+            if (!get(i).equals(list.get(i))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public final void h() {
+        if (this.a) {
+            return;
+        }
+        s5d.b();
+    }
+
+    @Override
+    public int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
+        }
+        return i;
+    }
+
+    @Override
+    public abstract Object remove(int i);
+
+    @Override
+    public final boolean remove(Object obj) {
+        h();
+        int indexOf = indexOf(obj);
+        if (indexOf == -1) {
+            return false;
+        }
+        remove(indexOf);
+        return true;
+    }
+
+    @Override
+    public final boolean removeAll(Collection collection) {
+        h();
+        return super.removeAll(collection);
+    }
+
+    @Override
+    public final boolean retainAll(Collection collection) {
+        h();
+        return super.retainAll(collection);
+    }
+
+    @Override
+    public final boolean zza() {
+        return this.a;
+    }
+
+    @Override
+    public final void zzb() {
+        this.a = false;
+    }
+
+    @Override
+    public boolean addAll(int i, Collection collection) {
+        h();
+        return super.addAll(i, collection);
     }
 }

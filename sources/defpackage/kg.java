@@ -36,9 +36,9 @@ public final class kg implements Runnable {
     public final Object d;
     public final Object e;
 
-    public kg(nv6 nv6Var, TLRPC.TL_error tL_error, TLObject tLObject, String str, boolean z) {
+    public kg(ov6 ov6Var, TLRPC.TL_error tL_error, TLObject tLObject, String str, boolean z) {
         this.a = (byte) 28;
-        this.c = nv6Var;
+        this.c = ov6Var;
         this.d = tLObject;
         this.e = str;
         this.b = z;
@@ -55,8 +55,8 @@ public final class kg implements Runnable {
         int f;
         int i4;
         int i5;
-        vsb vsbVar;
-        ev8 ev8Var;
+        ysb ysbVar;
+        hv8 hv8Var;
         int i6;
         boolean z;
         boolean z2;
@@ -92,16 +92,16 @@ public final class kg implements Runnable {
                             } else {
                                 i = 2131751487;
                             }
-                            textView.setText(ue6.M0(i, null));
+                            textView.setText(ve6.M0(i, null));
                             return;
                         } else if (chat.monoforum) {
-                            textView.setText(ue6.M0(2131748741, null));
+                            textView.setText(ve6.M0(2131748741, null));
                             return;
                         } else if (chat.megagroup) {
-                            textView.setText(ue6.M0(2131748737, null));
+                            textView.setText(ve6.M0(2131748737, null));
                             return;
                         } else {
-                            textView.setText(ue6.M0(2131748750, null));
+                            textView.setText(ve6.M0(2131748750, null));
                             return;
                         }
                     }
@@ -112,11 +112,11 @@ public final class kg implements Runnable {
                 p31 p31Var = (p31) this.d;
                 boolean z5 = this.b;
                 TLRPC.Chat chat2 = (TLRPC.Chat) this.c;
-                vsb vsbVar2 = (vsb) this.e;
+                ysb ysbVar2 = (ysb) this.e;
                 if (z5) {
-                    M0 = ue6.M0(2131753466, "BoostingGiveawayCreated");
+                    M0 = ve6.M0(2131753466, "BoostingGiveawayCreated");
                 } else {
-                    M0 = ue6.M0(2131753577, "BoostingAwardsCreated");
+                    M0 = ve6.M0(2131753577, "BoostingAwardsCreated");
                 }
                 if (z5) {
                     if (ae2.V(chat2)) {
@@ -124,16 +124,16 @@ public final class kg implements Runnable {
                     } else {
                         i3 = 2131753539;
                     }
-                    M02 = ue6.M0(i3, null);
+                    M02 = ve6.M0(i3, null);
                 } else {
                     if (ae2.V(chat2)) {
                         i2 = 2131753542;
                     } else {
                         i2 = 2131753541;
                     }
-                    M02 = ue6.M0(i2, null);
+                    M02 = ve6.M0(i2, null);
                 }
-                h31 I = p31Var.I(2131624213, M0, gl.O2(M02, zsb.xj, 0, new dn0(chat2), vsbVar2));
+                h31 I = p31Var.I(2131624213, M0, gl.O2(M02, ctb.xj, 0, new dn0(chat2), ysbVar2));
                 I.j = 5000;
                 I.j();
                 return;
@@ -149,7 +149,7 @@ public final class kg implements Runnable {
                     while (i12 < size) {
                         Object obj2 = arrayList.get(i12);
                         i12++;
-                        ((phc) obj2).a(obj);
+                        ((shc) obj2).a(obj);
                     }
                     if (z6) {
                         arrayList.clear();
@@ -163,31 +163,31 @@ public final class kg implements Runnable {
                 ((CameraController) this.c).lambda$initCamera$3(this.b, (Exception) this.d, (Runnable) this.e);
                 return;
             case 4:
-                ysb ysbVar = (ysb) this.e;
+                btb btbVar = (btb) this.e;
                 boolean z7 = this.b;
-                xsb i13 = ysbVar.i(false);
-                int i14 = ((xsb) this.d).a;
+                atb i13 = btbVar.i(false);
+                int i14 = ((atb) this.d).a;
                 UndoView undoView = ((ov1) this.c).N3;
                 if (undoView != null) {
                     view = undoView.getUndoButton();
                 }
-                zsb.I1(ysbVar, false, i14, view);
+                ctb.I1(btbVar, false, i14, view);
                 if (z7) {
-                    zsb.j0(ysbVar, i13, true);
+                    ctb.j0(btbVar, i13, true);
                     return;
                 }
                 return;
             case 5:
-                ((ov1) this.c).T8((String) this.d, (z77) this.e, this.b);
+                ((ov1) this.c).T8((String) this.d, (a87) this.e, this.b);
                 return;
             case 6:
                 yu1 yu1Var = (yu1) this.c;
                 TLRPC.Message message = (TLRPC.Message) this.d;
                 boolean z8 = this.b;
-                z77 z77Var = (z77) this.e;
+                a87 a87Var = (a87) this.e;
                 SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
                 ov1 ov1Var = yu1Var.a;
-                rw6.t(null, null, 2131744039, new Object[]{ov1Var.getMessagesController().A1(bh3.n(message.from_id), false)}, spannableStringBuilder);
+                sw6.t(null, null, 2131744039, new Object[]{ov1Var.getMessagesController().A1(bh3.n(message.from_id), false)}, spannableStringBuilder);
                 spannableStringBuilder.append((CharSequence) "\n\n");
                 nj n = nj.n(message.suggested_post.price);
                 if (n.a == oj.b) {
@@ -200,34 +200,34 @@ public final class kg implements Runnable {
                 }
                 if (message.suggested_post.schedule_date == 0) {
                     if (z8) {
-                        rw6.t(null, null, 2131744036, new Object[]{n.g(), bc.I0(f)}, spannableStringBuilder);
+                        sw6.t(null, null, 2131744036, new Object[]{n.g(), bc.I0(f)}, spannableStringBuilder);
                     } else {
-                        rw6.t(null, null, 2131744035, new Object[]{n.g()}, spannableStringBuilder);
+                        sw6.t(null, null, 2131744035, new Object[]{n.g()}, spannableStringBuilder);
                     }
                 } else if (z8) {
-                    rw6.t(null, null, 2131744037, new Object[]{n.g(), ka7.A0(message.suggested_post.schedule_date), bc.I0(f)}, spannableStringBuilder);
+                    sw6.t(null, null, 2131744037, new Object[]{n.g(), ka7.A0(message.suggested_post.schedule_date), bc.I0(f)}, spannableStringBuilder);
                 } else {
-                    rw6.t(null, null, 2131744034, new Object[]{n.g(), ka7.A0(message.suggested_post.schedule_date)}, spannableStringBuilder);
+                    sw6.t(null, null, 2131744034, new Object[]{n.g(), ka7.A0(message.suggested_post.schedule_date)}, spannableStringBuilder);
                 }
                 spannableStringBuilder.append(' ');
                 i4 = ((e) ov1Var).currentAccount;
-                rw6.t(null, null, 2131744038, new Object[]{Long.valueOf(fg7.s1(i4).l4.h.g(TimeUnit.HOURS))}, spannableStringBuilder);
+                sw6.t(null, null, 2131744038, new Object[]{Long.valueOf(fg7.s1(i4).l4.h.g(TimeUnit.HOURS))}, spannableStringBuilder);
                 h31[] h31VarArr = new h31[1];
                 o1 o1Var = new o1(h31VarArr, (byte) 13);
                 hd[] hdVarArr = new hd[1];
-                String M03 = ue6.M0(2131744019, null);
+                String M03 = ve6.M0(2131744019, null);
                 if (message.suggested_post.schedule_date == 0) {
                     i5 = 2131747973;
                 } else {
                     i5 = 2131744018;
                 }
-                hd s0 = ij.s0(ov1Var, M03, spannableStringBuilder, ue6.M0(i5, null), false, new wd7(yu1Var, message, hdVarArr, z77Var, o1Var, (byte) 19));
+                hd s0 = ij.s0(ov1Var, M03, spannableStringBuilder, ve6.M0(i5, null), false, new wd7(yu1Var, message, hdVarArr, a87Var, o1Var, (byte) 19));
                 hdVarArr[0] = s0;
                 s0.setOnDismissListener(o1Var);
                 if (z8 && n.a == oj.a) {
                     z11 a = a21.a(ov1Var.getParentActivity());
-                    vsbVar = ((e) ov1Var).resourceProvider;
-                    h31 G = new p31(a, vsbVar).G(2131624068, 10, ue6.M0(2131744033, null));
+                    ysbVar = ((e) ov1Var).resourceProvider;
+                    h31 G = new p31(a, ysbVar).G(2131624068, 10, ve6.M0(2131744033, null));
                     G.j = 60000;
                     G.k(true);
                     h31VarArr[0] = G;
@@ -236,11 +236,11 @@ public final class kg implements Runnable {
                 return;
             case 7:
                 mv1 mv1Var = (mv1) this.c;
-                mv1Var.r((m04) this.d, (TLRPC.WallPaper) this.e, this.b);
+                mv1Var.r((n04) this.d, (TLRPC.WallPaper) this.e, this.b);
                 mv1Var.o(mv1Var.h);
                 cu1 cu1Var = mv1Var.G.m1;
-                if (cu1Var != null && (ev8Var = cu1Var.M) != null) {
-                    ev8Var.invalidate();
+                if (cu1Var != null && (hv8Var = cu1Var.M) != null) {
+                    hv8Var.invalidate();
                     return;
                 }
                 return;
@@ -254,7 +254,7 @@ public final class kg implements Runnable {
                     gl.d3(new sy1(o42Var, new ArrayList(), (byte) 15));
                     return;
                 }
-                String S0 = ue6.D0().S0(lowerCase, true, false);
+                String S0 = ve6.D0().S0(lowerCase, true, false);
                 if (!lowerCase.equals(S0) && S0.length() != 0) {
                     str2 = S0;
                 }
@@ -312,22 +312,22 @@ public final class kg implements Runnable {
                     if (z10) {
                         if (wa2Var.getParentActivity() != null) {
                             AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(wa2Var.getParentActivity());
-                            alertDialog$Builder2.a.U = ue6.M0(2131745744, null);
-                            alertDialog$Builder2.a.S = ue6.M0(2131745742, null);
-                            alertDialog$Builder2.g(ue6.M0(2131747550, null), null);
+                            alertDialog$Builder2.a.U = ve6.M0(2131745744, null);
+                            alertDialog$Builder2.a.S = ve6.M0(2131745742, null);
+                            alertDialog$Builder2.g(ve6.M0(2131747550, null), null);
                             wa2Var.showDialog(alertDialog$Builder2.a);
                         } else {
                             return;
                         }
                     }
                 }
-                l86 l86Var = wa2Var.H;
-                if (l86Var != null) {
+                m86 m86Var = wa2Var.H;
+                if (m86Var != null) {
                     TLRPC.TL_chatInviteExported tL_chatInviteExported2 = wa2Var.m0;
                     if (tL_chatInviteExported2 != null) {
                         str = tL_chatInviteExported2.link;
                     }
-                    l86Var.setLink(str);
+                    m86Var.setLink(str);
                     wa2Var.H.c(wa2Var.m0, wa2Var.a0);
                     return;
                 }
@@ -340,19 +340,19 @@ public final class kg implements Runnable {
                 fg7 messagesController = lb2Var.y.d.getMessagesController();
                 long j = chat3.id;
                 kd7 kd7Var = new kd7(lb2Var, z11, chat3, (byte) 14);
-                kb2 kb2Var = new kb2(lb2Var, (oz5) this.e, (byte) 1);
+                kb2 kb2Var = new kb2(lb2Var, (pz5) this.e, (byte) 1);
                 messagesController.getClass();
                 TLRPC.TL_channels_toggleJoinToSend tL_channels_toggleJoinToSend = new TLRPC.TL_channels_toggleJoinToSend();
                 tL_channels_toggleJoinToSend.channel = messagesController.h1(j);
                 tL_channels_toggleJoinToSend.enabled = z11;
-                messagesController.getConnectionsManager().sendRequest(tL_channels_toggleJoinToSend, new k95(messagesController, kd7Var, kb2Var, (byte) 22), 64);
+                messagesController.getConnectionsManager().sendRequest(tL_channels_toggleJoinToSend, new l95(messagesController, kd7Var, kb2Var, (byte) 22), 64);
                 return;
             case 11:
                 lb2 lb2Var2 = (lb2) this.d;
                 TLRPC.Chat chat4 = (TLRPC.Chat) this.c;
                 boolean z12 = this.b;
                 chat4.join_request = z12;
-                lb2Var2.y.d.getMessagesController().q5(chat4.id, 0L, z12, false, false, new jb2(lb2Var2, (byte) 0), new kb2(lb2Var2, (nz5) this.e, (byte) 0));
+                lb2Var2.y.d.getMessagesController().q5(chat4.id, 0L, z12, false, false, new jb2(lb2Var2, (byte) 0), new kb2(lb2Var2, (oz5) this.e, (byte) 0));
                 return;
             case 12:
                 yd2 yd2Var = (yd2) this.c;
@@ -399,88 +399,88 @@ public final class kg implements Runnable {
                 if (z16) {
                     pw2Var.d(false);
                 }
-                kr7 notificationCenter = pw2Var.getNotificationCenter();
+                nr7 notificationCenter = pw2Var.getNotificationCenter();
                 int i19 = fg7.s5;
                 notificationCenter.k(2, 1);
                 pw2Var.getNotificationCenter().k(25, new Object[0]);
                 if (z15) {
-                    kr7.e().k(296, 1, ue6.a0("DeletedFromYourContacts", null, 2131751423, str5));
+                    nr7.e().k(296, 1, ve6.a0("DeletedFromYourContacts", null, 2131751423, str5));
                     return;
                 }
                 return;
             case 15:
-                xm3 xm3Var = (xm3) this.c;
+                ym3 ym3Var = (ym3) this.c;
                 boolean z17 = this.b;
-                m85 m85Var = (m85) this.d;
-                um3 um3Var = (um3) this.e;
+                n85 n85Var = (n85) this.d;
+                vm3 vm3Var = (vm3) this.e;
                 if (!z17) {
-                    xm3Var.c = um3Var;
-                    m85Var.setRightText(xm3Var.H(um3Var));
-                    m85Var.setRightTextMargin(6);
-                    xm3Var.J.clear();
-                    xm3Var.d = true;
-                    xm3Var.f();
-                    xm3Var.P();
+                    ym3Var.c = vm3Var;
+                    n85Var.setRightText(ym3Var.H(vm3Var));
+                    n85Var.setRightTextMargin(6);
+                    ym3Var.J.clear();
+                    ym3Var.d = true;
+                    ym3Var.f();
+                    ym3Var.P();
                     return;
                 }
                 return;
             case 16:
-                px3 px3Var = (px3) this.c;
+                qx3 qx3Var = (qx3) this.c;
                 TLObject tLObject3 = (TLObject) this.d;
                 String str6 = (String) this.e;
                 boolean z18 = this.b;
-                rx3 rx3Var = px3Var.s;
-                if (px3Var.r) {
+                sx3 sx3Var = qx3Var.s;
+                if (qx3Var.r) {
                     if (tLObject3 instanceof TLRPC.messages_BotResults) {
                         TLRPC.messages_BotResults messages_botresults = (TLRPC.messages_BotResults) tLObject3;
-                        iy3 iy3Var = rx3Var.r;
-                        ArrayList arrayList6 = rx3Var.n;
-                        int i20 = iy3.y1;
-                        ui7.a0(iy3Var.a).w1(str6, messages_botresults);
-                        px3Var.h = messages_botresults.next_offset;
+                        jy3 jy3Var = sx3Var.r;
+                        ArrayList arrayList6 = sx3Var.n;
+                        int i20 = jy3.y1;
+                        vi7.a0(jy3Var.a).w1(str6, messages_botresults);
+                        qx3Var.h = messages_botresults.next_offset;
                         if (z18) {
                             arrayList6.clear();
                         }
                         arrayList6.size();
                         arrayList6.addAll(messages_botresults.results);
-                        px3Var.f();
+                        qx3Var.f();
                     }
-                    rx3Var.d.c(false);
-                    px3Var.r = false;
+                    sx3Var.d.c(false);
+                    qx3Var.r = false;
                     return;
                 }
                 return;
             case 17:
                 boolean z19 = this.b;
-                y74 y74Var = (y74) this.d;
-                uk8 uk8Var = (uk8) this.e;
-                zw6 b = zw6.b((Context) this.c);
+                z74 z74Var = (z74) this.d;
+                wk8 wk8Var = (wk8) this.e;
+                ax6 b = ax6.b((Context) this.c);
                 if (b == null) {
-                    xkd.f("ExoPlayerImpl", "MediaMetricsService unavailable.");
+                    ald.f("ExoPlayerImpl", "MediaMetricsService unavailable.");
                     return;
                 }
                 if (z19) {
-                    kb3 kb3Var = y74Var.s;
+                    kb3 kb3Var = z74Var.s;
                     kb3Var.getClass();
                     kb3Var.f.a(b);
                 }
                 LogSessionId d = b.d();
-                synchronized (uk8Var) {
-                    tk8 tk8Var = uk8Var.b;
-                    tk8Var.getClass();
-                    tk8Var.a(d);
+                synchronized (wk8Var) {
+                    vk8 vk8Var = wk8Var.b;
+                    vk8Var.getClass();
+                    vk8Var.a(d);
                 }
                 return;
             case 18:
                 boolean z20 = this.b;
-                vsb vsbVar3 = (vsb) this.e;
+                ysb ysbVar3 = (ysb) this.e;
                 gl.g((String) this.c);
                 px0 px0Var = ((yx0) this.d).c;
                 if (z20) {
-                    new p31(px0Var, vsbVar3).i(ue6.M0(2131747014, null)).j();
+                    new p31(px0Var, ysbVar3).i(ve6.M0(2131747014, null)).j();
                     return;
                 } else {
-                    new p31(px0Var, vsbVar3).k(false).j();
+                    new p31(px0Var, ysbVar3).k(false).j();
                     return;
                 }
             case 19:
@@ -524,42 +524,42 @@ public final class kg implements Runnable {
                 }
                 return;
             case 21:
-                cg5 cg5Var = (cg5) this.c;
+                dg5 dg5Var = (dg5) this.c;
                 TLRPC.TL_error tL_error2 = (TLRPC.TL_error) this.d;
                 TLObject tLObject5 = (TLObject) this.e;
                 boolean z23 = this.b;
                 if (tL_error2 == null) {
-                    cg5Var.f = (TLRPC.TL_chatInviteExported) tLObject5;
+                    dg5Var.f = (TLRPC.TL_chatInviteExported) tLObject5;
                     if (z23) {
-                        if (cg5Var.getParentActivity() != null) {
-                            AlertDialog$Builder alertDialog$Builder3 = new AlertDialog$Builder(cg5Var.getParentActivity());
-                            alertDialog$Builder3.a.U = ue6.M0(2131745744, null);
-                            alertDialog$Builder3.a.S = ue6.M0(2131745742, null);
-                            alertDialog$Builder3.g(ue6.M0(2131747550, null), null);
-                            cg5Var.showDialog(alertDialog$Builder3.a);
+                        if (dg5Var.getParentActivity() != null) {
+                            AlertDialog$Builder alertDialog$Builder3 = new AlertDialog$Builder(dg5Var.getParentActivity());
+                            alertDialog$Builder3.a.U = ve6.M0(2131745744, null);
+                            alertDialog$Builder3.a.S = ve6.M0(2131745742, null);
+                            alertDialog$Builder3.g(ve6.M0(2131747550, null), null);
+                            dg5Var.showDialog(alertDialog$Builder3.a);
                         } else {
                             return;
                         }
                     }
                 }
-                cg5Var.e = false;
-                cg5Var.a.f();
+                dg5Var.e = false;
+                dg5Var.a.f();
                 return;
             case 22:
-                lz5 lz5Var = (lz5) this.c;
+                mz5 mz5Var = (mz5) this.c;
                 TLRPC.TL_error tL_error3 = (TLRPC.TL_error) this.d;
                 boolean z24 = this.b;
                 TLRPC.TL_messages_importChatInvite tL_messages_importChatInvite = (TLRPC.TL_messages_importChatInvite) this.e;
-                e eVar = lz5Var.j1;
+                e eVar = mz5Var.j1;
                 if (eVar != null && eVar.getParentActivity() != null) {
                     if (tL_error3 != null) {
                         if ("INVITE_REQUEST_SENT".equals(tL_error3.text)) {
-                            lz5Var.setOnDismissListener(new hz5(lz5Var, z24, (byte) 1));
+                            mz5Var.setOnDismissListener(new iz5(mz5Var, z24, (byte) 1));
                         } else {
-                            ij.c0(lz5Var.a, tL_error3, eVar, tL_messages_importChatInvite, new Object[0]);
+                            ij.c0(mz5Var.a, tL_error3, eVar, tL_messages_importChatInvite, new Object[0]);
                         }
                     }
-                    lz5Var.dismiss();
+                    mz5Var.dismiss();
                     return;
                 }
                 return;
@@ -575,16 +575,16 @@ public final class kg implements Runnable {
                 tL_document.mime_type = "sound/ogg";
                 tL_document.file_reference = qf7Var.c;
                 tL_document.dc_id = ConnectionsManager.getInstance(k5Var.a).getCurrentDatacenterId();
-                ud4.H(k5Var.a);
-                File L = ud4.L(tL_document, null, true, true);
+                vd4.H(k5Var.a);
+                File L = vd4.L(tL_document, null, true, true);
                 if (L.exists()) {
                     if (!z25) {
-                        gl.d3(new c96(mediaController, L, (byte) 29));
+                        gl.d3(new d96(mediaController, L, (byte) 29));
                         return;
                     }
                     return;
                 }
-                gl.d3(new sq6(k5Var, tL_document, (byte) 0));
+                gl.d3(new tq6(k5Var, tL_document, (byte) 0));
                 return;
             case 24:
                 MediaController mediaController2 = (MediaController) this.c;
@@ -595,9 +595,9 @@ public final class kg implements Runnable {
                 mediaController2.getClass();
                 if (!file2.exists()) {
                     boolean z27 = r11.a;
-                    zd4.g(new RuntimeException("file not found :( recordTimeCount " + mediaController2.l1 + " writedFrames" + mediaController2.m1), true);
+                    ae4.g(new RuntimeException("file not found :( recordTimeCount " + mediaController2.l1 + " writedFrames" + mediaController2.m1), true);
                 } else {
-                    nv6.d0(mediaController2.i1).E1(mediaController2.n1, mediaController2.o1, iv6.a(mediaController2, file2.getAbsolutePath(), z26));
+                    ov6.d0(mediaController2.i1).E1(mediaController2.n1, mediaController2.o1, jv6.a(mediaController2, file2.getAbsolutePath(), z26));
                 }
                 tL_document2.date = ConnectionsManager.getInstance(mediaController2.i1).getCurrentTime();
                 tL_document2.size = (int) file2.length();
@@ -611,47 +611,47 @@ public final class kg implements Runnable {
                 tL_documentAttributeAudio.duration = mediaController2.l1 / 1000.0d;
                 tL_document2.attributes.clear();
                 tL_document2.attributes.add(tL_documentAttributeAudio);
-                kr7.f(mediaController2.i1).k(159, new Object[0]);
-                kr7.f(mediaController2.i1).k(162, Integer.valueOf(mediaController2.h1), tL_document2, file2.getAbsolutePath());
+                nr7.f(mediaController2.i1).k(159, new Object[0]);
+                nr7.f(mediaController2.i1).k(162, Integer.valueOf(mediaController2.h1), tL_document2, file2.getAbsolutePath());
                 mediaController2.b0(false);
                 return;
             case 25:
-                nv6 nv6Var = (nv6) this.c;
+                ov6 ov6Var = (ov6) this.c;
                 boolean z28 = this.b;
-                nv6Var.getMessagesController().j4((ArrayList) this.d, z28);
-                nv6Var.getMessagesController().c4((ArrayList) this.e, z28);
+                ov6Var.getMessagesController().j4((ArrayList) this.d, z28);
+                ov6Var.getMessagesController().c4((ArrayList) this.e, z28);
                 return;
             case 26:
-                nv6 nv6Var2 = (nv6) this.c;
+                ov6 ov6Var2 = (ov6) this.c;
                 boolean z29 = this.b;
                 ArrayList arrayList7 = (ArrayList) this.d;
-                fl6 fl6Var = (fl6) this.e;
+                gl6 gl6Var = (gl6) this.e;
                 try {
-                    nv6Var2.getMessagesStorage().b.beginTransaction();
+                    ov6Var2.getMessagesStorage().b.beginTransaction();
                     if (z29) {
                         try {
-                            executeFast = nv6Var2.getMessagesStorage().b.executeFast("UPDATE scheduled_messages_v2 SET replydata = ?, reply_to_message_id = ? WHERE mid = ? AND uid = ?");
+                            executeFast = ov6Var2.getMessagesStorage().b.executeFast("UPDATE scheduled_messages_v2 SET replydata = ?, reply_to_message_id = ? WHERE mid = ? AND uid = ?");
                         } catch (Exception e) {
                             e = e;
                             z2 = true;
-                            zd4.g(e, z2);
+                            ae4.g(e, z2);
                             return;
                         }
                     } else {
-                        executeFast = nv6Var2.getMessagesStorage().b.executeFast("UPDATE messages_v2 SET replydata = ?, reply_to_message_id = ? WHERE mid = ? AND uid = ?");
-                        sQLitePreparedStatement4 = nv6Var2.getMessagesStorage().b.executeFast("UPDATE messages_topics SET replydata = ?, reply_to_message_id = ? WHERE mid = ? AND uid = ?");
+                        executeFast = ov6Var2.getMessagesStorage().b.executeFast("UPDATE messages_v2 SET replydata = ?, reply_to_message_id = ? WHERE mid = ? AND uid = ?");
+                        sQLitePreparedStatement4 = ov6Var2.getMessagesStorage().b.executeFast("UPDATE messages_topics SET replydata = ?, reply_to_message_id = ? WHERE mid = ? AND uid = ?");
                     }
                     int i21 = 0;
                     while (i21 < arrayList7.size()) {
                         TLRPC.Message message2 = (TLRPC.Message) arrayList7.get(i21);
-                        SparseArray sparseArray = (SparseArray) fl6Var.f(z77.B0(message2));
+                        SparseArray sparseArray = (SparseArray) gl6Var.f(a87.B0(message2));
                         if (sparseArray != null && (arrayList2 = (ArrayList) sparseArray.get(message2.id)) != null) {
-                            z77.p5(message2);
+                            a87.p5(message2);
                             NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(message2.getObjectSize());
                             message2.serializeToStream(nativeByteBuffer);
                             int i22 = i11;
                             while (i22 < arrayList2.size()) {
-                                z77 z77Var2 = (z77) arrayList2.get(i22);
+                                a87 a87Var2 = (a87) arrayList2.get(i22);
                                 while (i11 < i9) {
                                     if (i11 == 0) {
                                         sQLitePreparedStatement2 = executeFast;
@@ -665,10 +665,10 @@ public final class kg implements Runnable {
                                         sQLitePreparedStatement2.requery();
                                         sQLitePreparedStatement2.bindByteBuffer(i10, nativeByteBuffer);
                                         sQLitePreparedStatement2.bindInteger(i9, message2.id);
-                                        sQLitePreparedStatement2.bindInteger(3, z77Var2.e1());
+                                        sQLitePreparedStatement2.bindInteger(3, a87Var2.e1());
                                         i8 = i9;
                                         sQLitePreparedStatement3 = sQLitePreparedStatement4;
-                                        sQLitePreparedStatement2.bindLong(4, z77.B0(z77Var2.k));
+                                        sQLitePreparedStatement2.bindLong(4, a87.B0(a87Var2.k));
                                         sQLitePreparedStatement2.step();
                                     }
                                     i11++;
@@ -698,7 +698,7 @@ public final class kg implements Runnable {
                     if (sQLitePreparedStatement5 != null) {
                         sQLitePreparedStatement5.dispose();
                     }
-                    nv6Var2.getMessagesStorage().b.commitTransaction();
+                    ov6Var2.getMessagesStorage().b.commitTransaction();
                     return;
                 } catch (Exception e2) {
                     e = e2;
@@ -706,7 +706,7 @@ public final class kg implements Runnable {
                 }
                 break;
             case 27:
-                nv6 nv6Var3 = (nv6) this.c;
+                ov6 ov6Var3 = (ov6) this.c;
                 TLObject tLObject6 = (TLObject) this.d;
                 SharedPreferences sharedPreferences = (SharedPreferences) this.e;
                 boolean z30 = this.b;
@@ -715,11 +715,11 @@ public final class kg implements Runnable {
                     tLObject6.serializeToStream(serializedData);
                     SharedPreferences.Editor edit = sharedPreferences.edit();
                     if (z30) {
-                        nv6Var3.M1 = (TLRPC.TL_emojiList) tLObject6;
+                        ov6Var3.M1 = (TLRPC.TL_emojiList) tLObject6;
                         edit.putString("profile", Utilities.f(serializedData.toByteArray()));
                         edit.putLong("profile_last_check", System.currentTimeMillis());
                     } else {
-                        nv6Var3.N1 = (TLRPC.TL_emojiList) tLObject6;
+                        ov6Var3.N1 = (TLRPC.TL_emojiList) tLObject6;
                         edit.putString("group", Utilities.f(serializedData.toByteArray()));
                         edit.putLong("group_last_check", System.currentTimeMillis());
                     }
@@ -728,15 +728,15 @@ public final class kg implements Runnable {
                 }
                 return;
             case 28:
-                nv6 nv6Var4 = (nv6) this.c;
+                ov6 ov6Var4 = (ov6) this.c;
                 TLObject tLObject7 = (TLObject) this.d;
                 String str7 = (String) this.e;
                 boolean z31 = this.b;
                 if (tLObject7 instanceof TLRPC.TL_messages_stickerSet) {
-                    nv6Var4.u1(str7, z31, (TLRPC.TL_messages_stickerSet) tLObject7, false, (int) (System.currentTimeMillis() / 1000));
+                    ov6Var4.u1(str7, z31, (TLRPC.TL_messages_stickerSet) tLObject7, false, (int) (System.currentTimeMillis() / 1000));
                     return;
                 } else {
-                    nv6Var4.u1(str7, z31, null, false, (int) (System.currentTimeMillis() / 1000));
+                    ov6Var4.u1(str7, z31, null, false, (int) (System.currentTimeMillis() / 1000));
                     return;
                 }
             default:
@@ -762,7 +762,7 @@ public final class kg implements Runnable {
                     fg7Var.z0 = z3;
                     int size3 = contacts_blocked.blocked.size();
                     for (int i23 = 0; i23 < size3; i23++) {
-                        longSparseIntArray.put(z77.B1(contacts_blocked.blocked.get(i23).peer_id), 1);
+                        longSparseIntArray.put(a87.B1(contacts_blocked.blocked.get(i23).peer_id), 1);
                     }
                     fg7Var.w0 = false;
                     fg7Var.getNotificationCenter().k(44, new Object[0]);
@@ -780,12 +780,12 @@ public final class kg implements Runnable {
         this.e = runnable;
     }
 
-    public kg(p31 p31Var, boolean z, TLRPC.Chat chat, vsb vsbVar) {
+    public kg(p31 p31Var, boolean z, TLRPC.Chat chat, ysb ysbVar) {
         this.a = (byte) 1;
         this.d = p31Var;
         this.b = z;
         this.c = chat;
-        this.e = vsbVar;
+        this.e = ysbVar;
     }
 
     public kg(Object obj, Object obj2, Object obj3, boolean z, byte b) {
@@ -812,12 +812,12 @@ public final class kg implements Runnable {
         this.e = obj3;
     }
 
-    public kg(String str, int i, yx0 yx0Var, vsb vsbVar) {
+    public kg(String str, int i, yx0 yx0Var, ysb ysbVar) {
         this.a = (byte) 18;
         this.c = str;
         this.b = i;
         this.d = yx0Var;
-        this.e = vsbVar;
+        this.e = ysbVar;
     }
 
     public kg(boolean z, TLRPC.Chat chat, AlertDialog$Builder alertDialog$Builder, boolean[] zArr) {

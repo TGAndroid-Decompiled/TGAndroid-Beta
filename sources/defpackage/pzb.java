@@ -1,16 +1,11 @@
 package defpackage;
-public enum pzb extends s1c {
+public enum pzb extends v1c {
     public pzb() {
-        super("ScriptDataEscapeStartDash", 20);
+        super("ScriptDataEndTagName", 18);
     }
 
     @Override
-    public final void c(czb czbVar, wk1 wk1Var) {
-        if (wk1Var.m('-')) {
-            czbVar.f('-');
-            czbVar.a(s1c.N);
-            return;
-        }
-        czbVar.c = s1c.f;
+    public final void c(fzb fzbVar, wk1 wk1Var) {
+        v1c.b(fzbVar, wk1Var, v1c.f);
     }
 }

@@ -1,61 +1,79 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class nyc extends LinearLayout implements ssb {
-    public final vsb a;
-    public final TextView b;
-    public final TextView c;
-    public final ImageView d;
+import java.util.ArrayList;
+import org.telegram.ui.Wallet.c;
+public final class nyc implements lhc {
+    public final byte a;
+    public final ryc b;
+    public final x01 c;
+    public final c d;
 
-    public nyc(Context context, vsb vsbVar) {
-        super(context);
-        setOrientation(0);
-        this.a = vsbVar;
-        setPadding(gl.M(20.0f), 0, gl.M(13.0f), 0);
-        LinearLayout i = jm9.i(context, 1);
-        i.setPadding(0, gl.M(10.0f), 0, gl.M(10.0f));
-        addView(i, rxe.q(0, -2, 1.0f, 19, 0, 0, 0, 0));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTextSize(1, 15.0f);
-        textView.setTypeface(gl.o1("fonts/rmono.ttf"));
-        TextView m = vo8.m(i, textView, rxe.t(-1, -2, 55, 0, 0, 0, 2), context);
-        this.c = m;
-        m.setTextSize(1, 14.0f);
-        i.addView(m, rxe.t(-1, -2, 55, 0, 0, 0, 0));
-        ImageView imageView = new ImageView(context);
-        this.d = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(2131230878);
-        addView(imageView, rxe.t(21, 21, 21, 9, 0, 0, 0));
-        updateColors();
+    public nyc(ryc rycVar, x01 x01Var, c cVar, byte b) {
+        this.a = b;
+        this.b = rycVar;
+        this.c = x01Var;
+        this.d = cVar;
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(zsb.G6));
-        hashSet.add(Integer.valueOf(zsb.z6));
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
-    }
-
-    @Override
-    public final void updateColors() {
-        int i = zsb.G6;
-        vsb vsbVar = this.a;
-        this.b.setTextColor(zsb.v0(i, vsbVar));
-        int i2 = zsb.z6;
-        this.c.setTextColor(zsb.v0(i2, vsbVar));
-        this.d.setColorFilter(new PorterDuffColorFilter(zsb.v0(i2, vsbVar), PorterDuff.Mode.SRC_IN));
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        String str = "NULL_ERROR";
+        c cVar = this.d;
+        x01 x01Var = this.c;
+        ryc rycVar = this.b;
+        switch (b) {
+            case 0:
+                s55 s55Var = (s55) obj;
+                String str2 = (String) obj2;
+                x01Var.c(false);
+                if (s55Var == null) {
+                    p31 b0 = p31.b0(rycVar);
+                    if (str2 != null) {
+                        str = str2;
+                    }
+                    b0.f0(str, false);
+                    return;
+                }
+                yyc yycVar = new yyc();
+                yycVar.h = true;
+                ArrayList arrayList = yycVar.a;
+                arrayList.clear();
+                if (!s55Var.d()) {
+                    arrayList.addAll(s55Var.f());
+                }
+                yycVar.Z();
+                yycVar.f = new roc(rycVar, cVar, (byte) 28);
+                rycVar.presentFragment(yycVar);
+                return;
+            default:
+                p55 p55Var = (p55) obj;
+                String str3 = (String) obj2;
+                x01Var.c(false);
+                if (p55Var == null) {
+                    p31 b02 = p31.b0(rycVar);
+                    if (str3 != null) {
+                        str = str3;
+                    }
+                    b02.f0(str, false);
+                    return;
+                } else if (rycVar.f) {
+                    p55Var.close();
+                    return;
+                } else {
+                    rycVar.e.add(p55Var);
+                    yyc yycVar2 = new yyc();
+                    s55 s55Var2 = p55Var.b;
+                    ArrayList arrayList2 = yycVar2.a;
+                    arrayList2.clear();
+                    if (!s55Var2.d()) {
+                        arrayList2.addAll(s55Var2.f());
+                    }
+                    yycVar2.Z();
+                    yycVar2.f = new pxc(rycVar, cVar, p55Var, (byte) 3);
+                    rycVar.presentFragment(yycVar2);
+                    return;
+                }
+        }
     }
 }

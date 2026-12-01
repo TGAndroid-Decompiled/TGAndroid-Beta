@@ -1,86 +1,97 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.content.Context;
 import android.view.MotionEvent;
-public final class gw4 extends yx0 {
-    public final fw4 h1;
-    public ValueAnimator i1;
-    public qua j1;
-    public Boolean k1;
-    public phc l1;
+import org.telegram.messenger.Utilities;
+public final class gw4 extends zv4 {
+    public final byte n0 = 0;
+    public final Object o0;
 
-    public gw4(Context context, vsb vsbVar, String str, float f) {
-        super(1, vsbVar, context, false);
-        H(-14737633);
-        fw4 fw4Var = new fw4(yfc.t0, context, new d73(), f, str);
-        this.h1 = fw4Var;
-        fw4Var.H.setVisibility(8);
-        fw4Var.setMultipleOnClick(false);
-        fw4Var.setOnBackClickListener(new dw4(this, (byte) 0));
-        fw4Var.setOnSelectListener(new ew4(this, (byte) 0));
-        sra sraVar = new sra(context, null);
-        this.b = sraVar;
-        int i = this.s0;
-        sraVar.setPadding(i, 0, i, 0);
-        this.b.addView(fw4Var);
+    public gw4(int i, Context context, d73 d73Var, float f, String str) {
+        super(i, context, d73Var, null, true, f, false, false);
+        this.o0 = str;
     }
 
     @Override
-    public final boolean A() {
-        return !this.h1.x;
+    public final void a() {
+        switch (this.n0) {
+            case 1:
+                ugb ugbVar = (ugb) this.o0;
+                ugbVar.N0.setTranslationY(ugbVar.n.getMeasuredHeight() - ugbVar.N0.h());
+                ffb ffbVar = ugbVar.r2;
+                if (ffbVar != null) {
+                    ffbVar.run();
+                    ugbVar.r2 = null;
+                    return;
+                }
+                return;
+            default:
+                return;
+        }
     }
 
     @Override
-    public final void dismiss() {
-        y0(false, new dw4(this, (byte) 1));
-        super.dismiss();
+    public final void c(boolean z) {
+        switch (this.n0) {
+            case 1:
+                if (((ugb) this.o0).g0 == 0 && z) {
+                    gl.d3(new ubb(this, (byte) 8));
+                    return;
+                }
+                return;
+            default:
+                return;
+        }
     }
 
     @Override
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0 && motionEvent.getY() < this.h1.h()) {
-            dismiss();
-            return true;
+        switch (this.n0) {
+            case 1:
+                if (motionEvent.getAction() == 0 && motionEvent.getY() < h()) {
+                    ugb ugbVar = (ugb) this.o0;
+                    ugbVar.M0 = true;
+                    ugbVar.d(false);
+                    return true;
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            default:
+                return super.dispatchTouchEvent(motionEvent);
         }
-        return super.dispatchTouchEvent(motionEvent);
     }
 
     @Override
-    public final void show() {
-        super.show();
-        y0(true, null);
+    public final String getTitle() {
+        switch (this.n0) {
+            case 0:
+                return (String) this.o0;
+            default:
+                return super.getTitle();
+        }
     }
 
-    public final void y0(boolean z, dw4 dw4Var) {
-        float height;
-        fw4 fw4Var = this.h1;
-        float translationY = fw4Var.getTranslationY();
-        if (z) {
-            height = 0.0f;
-        } else {
-            height = (this.b.getHeight() - fw4Var.h()) + (gl.n * 2.5f);
+    @Override
+    public final void setTranslationY(float f) {
+        switch (this.n0) {
+            case 1:
+                super.setTranslationY(f);
+                ugb ugbVar = (ugb) this.o0;
+                if (ugbVar.l2) {
+                    float i = Utilities.i(1.0f - (f / (ugbVar.n.getMeasuredHeight() - ugbVar.N0.h())), 1.0f, 0.0f);
+                    ugbVar.r.b(gl.M(-32.0f) * i);
+                    ugbVar.r.setAlpha(1.0f - (0.6f * i));
+                    ugbVar.j0.setAlpha(1.0f - i);
+                    return;
+                }
+                return;
+            default:
+                super.setTranslationY(f);
+                return;
         }
-        this.k1 = Boolean.valueOf(z);
-        if (z) {
-            qua quaVar = new qua(fw4Var, qua.p, height);
-            this.j1 = quaVar;
-            quaVar.m.a(0.75f);
-            this.j1.m.b(350.0f);
-            this.j1.a(new jk(this, height, dw4Var));
-            this.j1.h();
-            return;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(translationY, height);
-        this.i1 = ofFloat;
-        ofFloat.addUpdateListener(new ch4(this, (byte) 7));
-        this.i1.addListener(new v5(this, dw4Var, (byte) 25));
-        this.i1.setDuration(450L);
-        this.i1.setInterpolator(q53.h);
-        this.i1.start();
     }
 
-    public final void z0() {
-        super.dismiss();
+    public gw4(ugb ugbVar, int i, Context context, d73 d73Var, ir6 ir6Var, boolean z, boolean z2, boolean z3) {
+        super(i, context, d73Var, ir6Var, z, 1.39f, z2, z3);
+        this.o0 = ugbVar;
     }
 }

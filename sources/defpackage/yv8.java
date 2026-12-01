@@ -1,190 +1,168 @@
 package defpackage;
 
-import android.util.SparseIntArray;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.RectF;
+import android.util.SparseArray;
+import android.view.View;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
-public final class yv8 extends poe {
-    public int a;
-    public final SparseIntArray b = new SparseIntArray();
-    public final SparseIntArray c = new SparseIntArray();
-    public final ArrayList d = new ArrayList();
-    public final ArrayList e = new ArrayList();
-    public int f;
-    public int g;
-    public final ProfileActivity h;
+public final class yv8 extends eoa {
+    public boolean x2;
+    public final ProfileActivity y2;
 
-    public yv8(ProfileActivity profileActivity) {
-        this.h = profileActivity;
+    public yv8(ProfileActivity profileActivity, Context context, long j, wna wnaVar, int i, ArrayList arrayList, TLRPC.ChatFull chatFull, TLRPC.UserFull userFull, int i2, int i3, ProfileActivity profileActivity2, ProfileActivity profileActivity3, ysb ysbVar, wl0 wl0Var) {
+        super(context, j, wnaVar, i, arrayList, chatFull, userFull, i2, i3, profileActivity2, profileActivity3, 1, ysbVar, wl0Var);
+        this.y2 = profileActivity;
     }
 
-    public static void f(int i, int i2, SparseIntArray sparseIntArray) {
-        if (i2 >= 0) {
-            sparseIntArray.put(i2, i);
+    @Override
+    public final void J0(SparseArray sparseArray) {
+        char c;
+        ProfileActivity profileActivity = this.y2;
+        if (profileActivity.s1) {
+            int size = sparseArray.size();
+            int selectedTab = getSelectedTab();
+            if (!eoa.t0(selectedTab) && selectedTab != 8) {
+                if (selectedTab == 9) {
+                    c = 1;
+                } else {
+                    c = 65535;
+                }
+            } else {
+                c = 0;
+            }
+            if (c >= 0) {
+                if (c == 0) {
+                    profileActivity.J1(size);
+                }
+                profileActivity.C5[c].c(size, true);
+            }
         }
     }
 
     @Override
-    public final boolean a(int i, int i2) {
-        return b(i, i2);
+    public final void K0() {
+        FrameLayout frameLayout;
+        yv8 yv8Var;
+        ProfileActivity profileActivity = this.y2;
+        if (profileActivity.s1 && (frameLayout = profileActivity.z5[0]) != null && (yv8Var = profileActivity.O) != null) {
+            ProfileActivity.o3(frameLayout, 1.0f - yv8Var.getBottomButtonStoriesVisibility());
+        }
     }
 
     @Override
-    public final boolean b(int i, int i2) {
-        TLRPC.ChatParticipant chatParticipant;
-        TLRPC.ChatParticipant chatParticipant2;
-        ProfileActivity profileActivity = this.h;
-        if (i2 >= profileActivity.x4 && i2 < profileActivity.y4 && i >= this.f && i < this.g) {
-            ArrayList arrayList = this.e;
-            boolean isEmpty = arrayList.isEmpty();
-            int i3 = this.f;
-            ArrayList arrayList2 = this.d;
-            int i4 = i - i3;
-            if (!isEmpty) {
-                chatParticipant = (TLRPC.ChatParticipant) arrayList2.get(((Integer) arrayList.get(i4)).intValue());
-            } else {
-                chatParticipant = (TLRPC.ChatParticipant) arrayList2.get(i4);
+    public final void N1(boolean z) {
+        int i;
+        int i2;
+        super.N1(z);
+        ProfileActivity profileActivity = this.y2;
+        boolean z2 = profileActivity.t1;
+        bla blaVar = this.b0;
+        if (z2 && !profileActivity.w1 && this.L0.d(14)) {
+            if (!this.x2 && (i2 = profileActivity.u1) > 0 && blaVar != null) {
+                this.x2 = true;
+                blaVar.Q = i2;
+                blaVar.e();
             }
-            boolean isEmpty2 = profileActivity.D2.isEmpty();
-            ArrayList arrayList3 = profileActivity.U4;
-            if (!isEmpty2) {
-                chatParticipant2 = (TLRPC.ChatParticipant) arrayList3.get(((Integer) profileActivity.V4.get(i2 - profileActivity.x4)).intValue());
-            } else {
-                chatParticipant2 = (TLRPC.ChatParticipant) arrayList3.get(i2 - profileActivity.x4);
-            }
-            if (chatParticipant.user_id == chatParticipant2.user_id) {
-                return true;
-            }
-            return false;
+            profileActivity.w1 = true;
+            f1(14);
+        } else if (profileActivity.t1 && profileActivity.w1 && !this.x2 && (i = profileActivity.u1) > 0 && blaVar != null) {
+            this.x2 = true;
+            blaVar.Q = i;
+            blaVar.e();
         }
-        int i5 = this.b.get(i, -1);
-        if (i5 == this.c.get(i2, -1) && i5 >= 0) {
+    }
+
+    @Override
+    public final boolean O0(TLRPC.ChatParticipant chatParticipant, boolean z, View view) {
+        return this.y2.g(chatParticipant, z, false, view);
+    }
+
+    @Override
+    public final void Q0() {
+        RectF rectF = ProfileActivity.Z6;
+        this.y2.W3(true);
+    }
+
+    @Override
+    public final void R0(boolean z) {
+        int i;
+        ProfileActivity profileActivity = this.y2;
+        Activity parentActivity = profileActivity.getParentActivity();
+        i = ((e) profileActivity).classGuid;
+        gl.z2(parentActivity, i);
+        profileActivity.a.G0();
+        profileActivity.Z.setPivotY((profileActivity.Y.getMeasuredHeight() / 2.0f) + profileActivity.Y.getPivotY());
+        rt rtVar = profileActivity.Z;
+        rtVar.setPivotX(rtVar.getMeasuredWidth() / 2.0f);
+        gl.U3(profileActivity.Z, !z, 0.95f, true, true);
+        profileActivity.h4(false);
+    }
+
+    @Override
+    public final void S0() {
+        this.y2.V();
+    }
+
+    @Override
+    public final void T0(float f) {
+        K0();
+        ProfileActivity profileActivity = this.y2;
+        yv8 yv8Var = profileActivity.O;
+        if (yv8Var != null && profileActivity.s1) {
+            if (profileActivity.z5[0] != null) {
+                profileActivity.z5[0].setTranslationX(yv8Var.a0(8, true));
+            }
+            if (profileActivity.z5[1] != null) {
+                profileActivity.z5[1].setTranslationX(profileActivity.O.a0(9, false));
+            }
+            profileActivity.J1(profileActivity.L6);
+            profileActivity.I3();
+        }
+    }
+
+    @Override
+    public final int c1(int i) {
+        RectF rectF = ProfileActivity.Z6;
+        return i;
+    }
+
+    @Override
+    public final int getInitialTab() {
+        return 8;
+    }
+
+    @Override
+    public final boolean h0() {
+        ProfileActivity profileActivity = this.y2;
+        if (profileActivity.i1 == profileActivity.getUserConfig().e() && !profileActivity.h1) {
             return true;
         }
         return false;
     }
 
     @Override
-    public final int c() {
-        return this.h.O2;
+    public final void l1(boolean r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yv8.l1(boolean):void");
     }
 
     @Override
-    public final int d() {
-        return this.a;
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        gl.d3(new dl8(this, (byte) 12));
     }
 
-    public final void e(SparseIntArray sparseIntArray) {
-        int i;
-        int i2;
-        int i3;
-        sparseIntArray.clear();
-        ProfileActivity profileActivity = this.h;
-        f(1, profileActivity.P2, sparseIntArray);
-        f(2, profileActivity.Q2, sparseIntArray);
-        f(3, profileActivity.T2, sparseIntArray);
-        f(4, profileActivity.U2, sparseIntArray);
-        f(5, profileActivity.W2, sparseIntArray);
-        f(6, profileActivity.X2, sparseIntArray);
-        f(7, profileActivity.b3, sparseIntArray);
-        f(8, profileActivity.Y2, sparseIntArray);
-        f(9, profileActivity.d3, sparseIntArray);
-        f(10, profileActivity.c3, sparseIntArray);
-        f(11, profileActivity.Z2, sparseIntArray);
-        f(12, profileActivity.a3, sparseIntArray);
-        f(13, profileActivity.e3, sparseIntArray);
-        f(14, profileActivity.f3, sparseIntArray);
-        f(15, profileActivity.g3, sparseIntArray);
-        f(16, profileActivity.h3, sparseIntArray);
-        f(17, profileActivity.f4, sparseIntArray);
-        f(18, profileActivity.g4, sparseIntArray);
-        f(19, profileActivity.i4, sparseIntArray);
-        f(20, profileActivity.k4, sparseIntArray);
-        f(21, profileActivity.j4, sparseIntArray);
-        f(22, profileActivity.i3, sparseIntArray);
-        f(23, profileActivity.j3, sparseIntArray);
-        f(24, profileActivity.m3, sparseIntArray);
-        f(25, profileActivity.k3, sparseIntArray);
-        f(26, profileActivity.l3, sparseIntArray);
-        f(27, profileActivity.n3, sparseIntArray);
-        f(28, profileActivity.o3, sparseIntArray);
-        f(29, profileActivity.p3, sparseIntArray);
-        f(30, profileActivity.q3, sparseIntArray);
-        f(31, profileActivity.r3, sparseIntArray);
-        f(32, profileActivity.s3, sparseIntArray);
-        f(33, profileActivity.t3, sparseIntArray);
-        f(34, profileActivity.u3, sparseIntArray);
-        f(35, profileActivity.v3, sparseIntArray);
-        f(36, profileActivity.w3, sparseIntArray);
-        f(37, profileActivity.x3, sparseIntArray);
-        f(38, profileActivity.y3, sparseIntArray);
-        f(39, profileActivity.z3, sparseIntArray);
-        f(40, profileActivity.A3, sparseIntArray);
-        f(41, profileActivity.B3, sparseIntArray);
-        f(42, profileActivity.C3, sparseIntArray);
-        f(43, profileActivity.D3, sparseIntArray);
-        f(44, profileActivity.E3, sparseIntArray);
-        f(45, profileActivity.F3, sparseIntArray);
-        f(46, profileActivity.G3, sparseIntArray);
-        f(47, profileActivity.H3, sparseIntArray);
-        f(48, profileActivity.I3, sparseIntArray);
-        f(49, profileActivity.J3, sparseIntArray);
-        f(50, profileActivity.K3, sparseIntArray);
-        f(51, profileActivity.L3, sparseIntArray);
-        f(52, profileActivity.M3, sparseIntArray);
-        f(53, profileActivity.N3, sparseIntArray);
-        f(54, profileActivity.Z3, sparseIntArray);
-        f(55, profileActivity.O3, sparseIntArray);
-        f(56, profileActivity.S3, sparseIntArray);
-        f(57, profileActivity.T3, sparseIntArray);
-        f(58, profileActivity.U3, sparseIntArray);
-        f(59, profileActivity.m4, sparseIntArray);
-        f(60, profileActivity.V3, sparseIntArray);
-        f(61, profileActivity.W3, sparseIntArray);
-        f(62, profileActivity.X3, sparseIntArray);
-        f(63, profileActivity.Y3, sparseIntArray);
-        f(64, profileActivity.a4, sparseIntArray);
-        f(65, profileActivity.t4, sparseIntArray);
-        f(66, profileActivity.u4, sparseIntArray);
-        f(67, profileActivity.v4, sparseIntArray);
-        f(68, profileActivity.w4, sparseIntArray);
-        f(69, profileActivity.z4, sparseIntArray);
-        f(70, profileActivity.A4, sparseIntArray);
-        f(71, profileActivity.B4, sparseIntArray);
-        f(72, profileActivity.C4, sparseIntArray);
-        f(73, profileActivity.D4, sparseIntArray);
-        f(74, profileActivity.J4, sparseIntArray);
-        f(75, profileActivity.K4, sparseIntArray);
-        f(76, profileActivity.H4, sparseIntArray);
-        f(77, profileActivity.N4, sparseIntArray);
-        f(78, profileActivity.O4, sparseIntArray);
-        f(79, profileActivity.b4, sparseIntArray);
-        f(80, profileActivity.c4, sparseIntArray);
-        f(81, profileActivity.d4, sparseIntArray);
-        f(82, profileActivity.e4, sparseIntArray);
-        f(83, profileActivity.P4, sparseIntArray);
-        f(84, profileActivity.Q4, sparseIntArray);
-        f(85, profileActivity.R3, sparseIntArray);
-        f(86, profileActivity.P3, sparseIntArray);
-        f(87, profileActivity.Q3, sparseIntArray);
-        f(88, profileActivity.V2, sparseIntArray);
-        f(89, profileActivity.R2, sparseIntArray);
-        f(90, profileActivity.E4, sparseIntArray);
-        f(91, profileActivity.F4, sparseIntArray);
-        f(92, profileActivity.G4, sparseIntArray);
-        f(93, profileActivity.I4, sparseIntArray);
-        f(94, profileActivity.l4, sparseIntArray);
-        f(95, profileActivity.q4, sparseIntArray);
-        i = profileActivity.botPermissionLocation;
-        f(96, i, sparseIntArray);
-        i2 = profileActivity.botPermissionEmojiStatus;
-        f(97, i2, sparseIntArray);
-        i3 = profileActivity.botPermissionBiometry;
-        f(98, i3, sparseIntArray);
-        f(99, profileActivity.s4, sparseIntArray);
-        f(100, profileActivity.S2, sparseIntArray);
-        f(101, profileActivity.n4, sparseIntArray);
-        f(102, profileActivity.o4, sparseIntArray);
-        f(103, profileActivity.p4, sparseIntArray);
+    @Override
+    public final boolean r0() {
+        return this.y2.s1;
+    }
+
+    @Override
+    public final boolean s0() {
+        return this.y2.s1;
     }
 }

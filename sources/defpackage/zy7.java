@@ -1,51 +1,24 @@
 package defpackage;
 
-import android.database.DataSetObservable;
-import android.database.DataSetObserver;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
 import android.view.View;
-public abstract class zy7 {
-    public final DataSetObservable a = new DataSetObservable();
-    public DataSetObserver b;
+public final class zy7 {
+    public Paint a;
+    public Paint b;
+    public View c;
+    public oq1 d;
+    public long e;
+    public RectF f;
+    public float g;
+    public float h;
+    public float i;
+    private Path j;
+    public boolean k;
+    public boolean l;
 
-    public void a(enc encVar, Object obj) {
-        encVar.removeView(((lv) obj).b);
-    }
-
-    public abstract int b();
-
-    public int c(Object obj) {
-        return -1;
-    }
-
-    public CharSequence d(int i) {
-        return null;
-    }
-
-    public abstract Object e(enc encVar, int i);
-
-    public boolean f(View view, Object obj) {
-        if (((lv) obj).b == view) {
-            return true;
-        }
-        return false;
-    }
-
-    public void g() {
-        synchronized (this) {
-            DataSetObserver dataSetObserver = this.b;
-            if (dataSetObserver != null) {
-                dataSetObserver.onChanged();
-            }
-        }
-        this.a.notifyChanged();
-    }
-
-    public final void i(DataSetObserver dataSetObserver) {
-        synchronized (this) {
-            this.b = dataSetObserver;
-        }
-    }
-
-    public void h(int i) {
+    public final void a(android.graphics.Canvas r28, int r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zy7.a(android.graphics.Canvas, int):void");
     }
 }

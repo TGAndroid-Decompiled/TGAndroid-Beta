@@ -160,9 +160,9 @@ public final class h20 extends a {
         switch (this.I1) {
             case 5:
                 ProfileActivity profileActivity = (ProfileActivity) this.J1;
-                f56 f56Var = profileActivity.Y;
+                g56 g56Var = profileActivity.Y;
                 Rect rect = profileActivity.M2;
-                f56Var.getHitRect(rect);
+                g56Var.getHitRect(rect);
                 if (rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
                     return false;
                 }
@@ -210,12 +210,12 @@ public final class h20 extends a {
                 return;
             case 3:
                 super.setAlpha(f);
-                ((in8) obj).b.invalidate();
+                ((ln8) obj).b.invalidate();
                 return;
             case 4:
                 if (getAlpha() != f) {
                     super.setAlpha(f);
-                    ((kp8) obj).b.invalidate();
+                    ((np8) obj).b.invalidate();
                     return;
                 }
                 return;
@@ -234,20 +234,20 @@ public final class h20 extends a {
         switch (this.I1) {
             case 4:
                 super.setTag(obj);
-                kp8 kp8Var = (kp8) this.J1;
-                h20 h20Var = kp8Var.D1;
+                np8 np8Var = (np8) this.J1;
+                h20 h20Var = np8Var.D1;
                 if (h20Var != null && h20Var.getTag() != null) {
-                    if (yn2.h(zsb.v0(zsb.h5, kp8Var.H0)) > 0.699999988079071d) {
+                    if (yn2.h(ctb.v0(ctb.h5, np8Var.H0)) > 0.699999988079071d) {
                         z = true;
                     } else {
                         z = false;
                     }
-                    gl.m3(kp8Var, z);
+                    gl.m3(np8Var, z);
                     return;
                 }
-                e eVar = kp8Var.h1;
+                e eVar = np8Var.h1;
                 if (eVar != null) {
-                    gl.m3(kp8Var, eVar.isLightStatusBar());
+                    gl.m3(np8Var, eVar.isLightStatusBar());
                     return;
                 }
                 return;
@@ -273,9 +273,9 @@ public final class h20 extends a {
         }
     }
 
-    public h20(gr7 gr7Var, Context context, vsb vsbVar, byte b) {
-        super(context, vsbVar);
+    public h20(jr7 jr7Var, Context context, ysb ysbVar, byte b) {
+        super(context, ysbVar);
         this.I1 = b;
-        this.J1 = gr7Var;
+        this.J1 = jr7Var;
     }
 }

@@ -66,8 +66,8 @@ public class ColorPicker extends FrameLayout {
         return null;
     }
 
-    public hlb getSwatch() {
-        return new hlb(this.a, this.b, a(this.a));
+    public klb getSwatch() {
+        return new klb(this.a, this.b, a(this.a));
     }
 
     @Override
@@ -101,9 +101,9 @@ public class ColorPicker extends FrameLayout {
         throw null;
     }
 
-    public void setSwatch(hlb hlbVar) {
-        setLocation(hlbVar.b);
-        setWeight(hlbVar.c);
+    public void setSwatch(klb klbVar) {
+        setLocation(klbVar.b);
+        setWeight(klbVar.c);
     }
 
     public void setUndoEnabled(boolean z) {

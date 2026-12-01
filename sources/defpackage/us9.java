@@ -1,24 +1,15 @@
 package defpackage;
 
-import android.opengl.GLES20;
-public class us9 extends bd0 {
-    public final int d;
+import android.media.MediaCodec;
+import java.nio.ByteBuffer;
+public final class us9 {
+    public final boolean a;
+    public final ByteBuffer b;
+    public final MediaCodec.BufferInfo c;
 
-    public us9(String str, byte b) {
-        super("uniform mat4 uTextureMatrix;\nattribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvarying vec2 vScreenTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = (uTextureMatrix * vec4(aTextureCoord.xy, 0.0, 1.0)).xy;\n    vScreenTextureCoord = aPosition.xy * 0.5 + 0.5;\n}\n", str);
-        switch (b) {
-            case 1:
-                super("attribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = aTextureCoord.xy;\n}\n", str);
-                this.d = GLES20.glGetUniformLocation(this.a, "texOffset");
-                return;
-            default:
-                this.d = GLES20.glGetUniformLocation(this.a, "uTextureMatrix");
-                return;
-        }
-    }
-
-    public us9() {
-        super("attribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = aTextureCoord.xy;\n}\n", zs9.G);
-        this.d = GLES20.glGetUniformLocation(this.a, "texOffset");
+    public us9(boolean z, ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
+        this.a = z;
+        this.b = byteBuffer;
+        this.c = bufferInfo;
     }
 }

@@ -1,17 +1,32 @@
 package defpackage;
-public final class dhd {
-    public final Object a;
-    public final Object b;
-    public final Object c;
 
-    public dhd(Object obj, Object obj2, Object obj3) {
-        this.a = obj;
-        this.b = obj2;
-        this.c = obj3;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class dhd extends c4 {
+    public static final Parcelable.Creator<dhd> CREATOR = new efd((byte) 18);
+    public final String a;
+
+    public dhd(String str) {
+        w1f.h(str);
+        this.a = str;
     }
 
-    public final IllegalArgumentException a() {
-        Object obj = this.a;
-        return new IllegalArgumentException(rw6.p(String.valueOf(obj), "=", String.valueOf(this.c), ksb.m("Multiple entries with same key: ", String.valueOf(obj), "=", String.valueOf(this.b), " and ")));
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof dhd)) {
+            return false;
+        }
+        return this.a.equals(((dhd) obj).a);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.l(parcel, 1, this.a);
+        x3f.s(parcel, r);
     }
 }

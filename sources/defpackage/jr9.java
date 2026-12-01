@@ -1,69 +1,46 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class jr9 implements Iterator {
-    public byte a;
-    public Object b;
-    public int c;
-    public int d;
-    public final kr9 e;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class jr9 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final kr9 b;
 
-    public jr9(kr9 kr9Var) {
-        this.e = kr9Var;
-        this.c = kr9Var.d;
-        this.d = kr9Var.c;
-    }
-
-    public final boolean a() {
-        this.a = (byte) 3;
-        int i = this.c;
-        if (i == 0) {
-            this.a = (byte) 2;
-            return false;
-        }
-        kr9 kr9Var = this.e;
-        Object[] objArr = kr9Var.a;
-        int i2 = this.d;
-        this.b = objArr[i2];
-        this.a = (byte) 1;
-        this.d = (i2 + 1) % kr9Var.b;
-        this.c = i - 1;
-        return true;
+    public jr9(kr9 kr9Var, byte b) {
+        this.a = b;
+        this.b = kr9Var;
     }
 
     @Override
-    public final boolean hasNext() {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        if (b != 0) {
-            if (b == 1) {
-                return true;
-            }
-            if (b == 2) {
-                return false;
-            }
-            te6.j("hasNext called when the iterator is in the FAILED state.");
-            return false;
+        kr9 kr9Var = this.b;
+        switch (b) {
+            case 0:
+                if (kr9Var.h != null) {
+                    kr9Var.h = null;
+                    kr9Var.e = 0.0f;
+                    kr9Var.g();
+                    kr9Var.n.e();
+                    xj3 xj3Var = kr9Var.a;
+                    if (xj3Var != null) {
+                        xj3Var.onPause();
+                        kr9Var.a.onFragmentDestroy();
+                        kr9Var.removeAllViews();
+                        kr9Var.a = null;
+                        nr7.e().k(272, new Object[0]);
+                    }
+                    kr9Var.d(false);
+                    return;
+                }
+                return;
+            default:
+                if (kr9Var.h != null) {
+                    kr9Var.h = null;
+                    kr9Var.d(true);
+                    return;
+                }
+                return;
         }
-        return a();
-    }
-
-    @Override
-    public final Object next() {
-        byte b = this.a;
-        if (b == 1) {
-            this.a = (byte) 0;
-            return this.b;
-        } else if (b != 2 && a()) {
-            this.a = (byte) 0;
-            return this.b;
-        } else {
-            a95.m();
-            return null;
-        }
-    }
-
-    @Override
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

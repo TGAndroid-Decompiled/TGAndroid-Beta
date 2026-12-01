@@ -1,17 +1,24 @@
 package defpackage;
-public final class oge implements dv7 {
-    public static final oge a = new Object();
 
-    static {
-        ksb.z(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, new jhd(1)), 2)), 3)), 4)), 5)));
+import android.os.Bundle;
+public final class oge extends wed {
+    public final sg0 g;
+
+    public oge(sg0 sg0Var, int i, Bundle bundle) {
+        super(sg0Var, i, bundle);
+        this.g = sg0Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final boolean a() {
+        this.g.o.a(zt2.f);
+        return true;
+    }
+
+    @Override
+    public final void b(zt2 zt2Var) {
+        sg0 sg0Var = this.g;
+        sg0Var.o.a(zt2Var);
+        sg0Var.s(zt2Var);
     }
 }

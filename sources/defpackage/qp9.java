@@ -1,97 +1,179 @@
 package defpackage;
 
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.Rect;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
 import android.view.MotionEvent;
 import android.view.View;
-public final class qp9 extends so9 implements Drawable.Callback {
-    public final ffc Z;
-    public final int a0;
-    public final int b0;
-    public final int c0;
-    public final int d0;
-    public gpf e0;
-    public Bitmap f0;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.tl.TL_iv;
+public final class qp9 extends pp9 {
+    public vn3 f0;
+    public h51 g0;
+    public boolean h0;
+    public boolean i0;
+    public boolean j0;
+    public boolean k0;
+    public float l0;
+    public int m0;
+    public final Drawable n0;
+    public int o0;
 
-    public qp9(wp9 wp9Var, Rect rect, int i, int i2, int i3) {
-        super(wp9Var, rect, i);
-        this.c0 = i2;
-        this.d0 = i3;
-        ffc ffcVar = new ffc();
-        this.Z = ffcVar;
-        ffcVar.setCallback(this);
-        ffcVar.n = ue6.M0(2131743478, null);
-        ffcVar.o = ue6.M0(2131743479, null);
-        ffcVar.p = ue6.M0(2131743473, null);
-        ffcVar.j = new r89(wp9Var, (byte) 17);
-        int i4 = this.c;
-        this.a0 = i4;
-        this.b0 = ffcVar.a(i4);
+    public qp9(zp9 zp9Var, Rect rect, int i, TL_iv.pageBlockBlockquote pageblockblockquote, SpannableStringBuilder spannableStringBuilder) {
+        super(zp9Var, rect, i, spannableStringBuilder);
+        this.n0 = m00.e(a.b, 2131230874);
+        boolean z = pageblockblockquote.collapsed;
+        this.j0 = z;
+        this.k0 = z;
+    }
+
+    @Override
+    public final float A() {
+        h51 h51Var = this.g0;
+        if (h51Var != null) {
+            return h51Var.a(0.01f);
+        }
+        return 1.0f;
     }
 
     @Override
     public final int J() {
-        Rect rect = this.b;
-        return rect.top + this.b0 + rect.bottom;
+        if (this.j0) {
+            Rect rect = this.b;
+            return (int) Math.min((this.Z.b.getPaint().getTextSize() * 1.4f * 3.0f) + rect.top + this.c0 + rect.bottom, super.J());
+        }
+        return super.J();
+    }
+
+    @Override
+    public final void X(Canvas canvas) {
+        float f;
+        boolean z;
+        h51 h51Var = this.g0;
+        if (h51Var != null) {
+            f = h51Var.a(0.01f);
+        } else {
+            f = 1.0f;
+        }
+        int i = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
+        int i2 = this.c;
+        if (i != 0) {
+            canvas.save();
+            canvas.scale(f, f, i2 / 2.0f, J() / 2.0f);
+        }
+        if (this.l0 > 0.0f) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int i3 = (this.m0 - this.b.bottom) - this.d0;
+        canvas.save();
+        canvas.clipRect(0, 0, i2, i3);
+        if (z) {
+            canvas.saveLayer(0.0f, 0.0f, i2, i3, null);
+        }
+        super.X(canvas);
+        if (z) {
+            if (this.f0 == null) {
+                this.f0 = new vn3((byte) 8);
+            }
+            RectF rectF = gl.P;
+            rectF.set(0.0f, i3 - gl.M(24.0f), i2, i3 + 1);
+            this.f0.s(canvas, rectF, 3, this.l0);
+            canvas.restore();
+        }
+        canvas.restore();
+        zp9 zp9Var = this.a;
+        int h = zp9Var.y.h();
+        int i4 = this.o0;
+        Drawable drawable = this.n0;
+        if (h != i4) {
+            int h2 = zp9Var.y.h();
+            this.o0 = h2;
+            drawable.setColorFilter(new PorterDuffColorFilter(h2, PorterDuff.Mode.SRC_IN));
+        }
+        js3.e(this.n0, zp9Var.C - gl.M(24.0f), gl.M(8.0f) + ((i3 - gl.M(16.0f)) - gl.M(2.0f)), gl.M(16.0f), gl.M(16.0f), 17);
+        canvas.save();
+        canvas.rotate(gl.V1(this.l0, 180, 0), drawable.getBounds().exactCenterX(), drawable.getBounds().exactCenterY());
+        drawable.draw(canvas);
+        canvas.restore();
+        if (i != 0) {
+            canvas.restore();
+        }
     }
 
     @Override
     public final boolean Z(MotionEvent motionEvent) {
-        View view = this.Y;
-        if (view != null) {
-            return this.Z.i.a(view, motionEvent);
-        }
-        return false;
-    }
-
-    @Override
-    public final void invalidateDrawable(Drawable drawable) {
-        View view = this.Y;
-        if (view != null) {
-            view.invalidate();
-        }
-    }
-
-    public final float j0(fd2 fd2Var) {
-        int i;
-        if (fd2Var != null) {
-            wp9 wp9Var = this.a;
-            if (wp9Var.s || wp9Var.u) {
-                i = gl.V1(Math.max(0.0f, Math.min(1.0f, fd2Var.L1)), this.S, this.Q);
-                return i;
+        View view;
+        int actionMasked = motionEvent.getActionMasked();
+        if (this.i0) {
+            if (actionMasked == 1 || actionMasked == 3) {
+                this.i0 = false;
             }
+            return super.Z(motionEvent);
         }
-        i = this.Q;
-        return i;
-    }
-
-    public final float k0(fd2 fd2Var) {
-        if (fd2Var != null) {
-            wp9 wp9Var = this.a;
-            if (wp9Var.s || wp9Var.u) {
-                return gl.S1(this.R, this.P, Math.max(0.0f, Math.min(1.0f, fd2Var.L1)));
+        zp9 zp9Var = this.a;
+        if (actionMasked == 0) {
+            boolean Z = super.Z(motionEvent);
+            this.i0 = Z;
+            if (!Z) {
+                this.h0 = true;
+                h51 h51Var = this.g0;
+                if (h51Var == null && (view = zp9Var.Q) != null) {
+                    h51Var = new h51(view);
+                    this.g0 = h51Var;
+                }
+                if (h51Var != null) {
+                    h51Var.c(true);
+                    return true;
+                }
             }
+        } else if (actionMasked == 1) {
+            if (!this.h0) {
+                return false;
+            }
+            this.h0 = false;
+            h51 h51Var2 = this.g0;
+            if (h51Var2 != null) {
+                h51Var2.c(false);
+            }
+            View view2 = zp9Var.Q;
+            if (view2 != null) {
+                view2.playSoundEffect(0);
+            }
+            zp9Var.W();
+            this.j0 = !this.j0;
+            zp9Var.u = true;
+            zp9Var.P();
+            View view3 = zp9Var.Q;
+            if (view3 != null) {
+                view3.invalidate();
+            }
+            yc2 yc2Var = zp9Var.E;
+            sc2 sc2Var = zp9Var.F;
+            if (yc2Var != null && sc2Var != null) {
+                sc2Var.u1(yc2Var, true, true);
+            }
+        } else {
+            if (actionMasked == 3) {
+                this.h0 = false;
+                h51 h51Var3 = this.g0;
+                if (h51Var3 != null) {
+                    h51Var3.c(false);
+                }
+            }
+            return this.h0;
         }
-        return this.P;
+        return true;
     }
 
     @Override
-    public final void r(Canvas canvas) {
-        Rect rect = this.b;
-        int i = rect.left;
-        int i2 = rect.top;
-        ffc ffcVar = this.Z;
-        ffcVar.setBounds(i, i2, this.a0 + i, this.b0 + i2);
-        ffcVar.draw(canvas);
-    }
-
-    @Override
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-    }
-
-    @Override
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+    public final void e0() {
+        super.e0();
+        this.k0 = this.j0;
     }
 }

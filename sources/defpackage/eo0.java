@@ -3,7 +3,7 @@ package defpackage;
 import java.util.ArrayList;
 import java.util.List;
 import org.telegram.tgnet.TLRPC;
-public final class eo0 implements phc {
+public final class eo0 implements shc {
     public final byte a;
     public final lo0 b;
 

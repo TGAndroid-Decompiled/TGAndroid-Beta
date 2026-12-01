@@ -1,4 +1,4 @@
 package defpackage;
 public interface g15 {
-    int g();
+    void o(int i);
 }

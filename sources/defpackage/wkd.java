@@ -1,8 +1,9 @@
 package defpackage;
-public final class wkd {
-    public final zkd a;
+public abstract class wkd {
+    public static final qi5 a = new qi5((byte) 18);
 
-    public wkd(zkd zkdVar) {
-        this.a = zkdVar;
+    public static final void a(sz5 sz5Var, lda ldaVar) {
+        ldaVar.getClass();
+        vu5.a(ldaVar.e(), wib.b);
     }
 }

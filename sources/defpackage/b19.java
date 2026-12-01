@@ -1,19 +1,18 @@
 package defpackage;
-public final class b19 {
-    public static final b19 a;
-    public static final b19[] b;
+
+import java.util.HashMap;
+public abstract class b19 {
+    public static final j19 a;
 
     static {
-        ?? r0 = new Enum("DEFAULT", 0);
-        a = r0;
-        b = new b19[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
-    }
-
-    public static b19 valueOf(String str) {
-        return (b19) Enum.valueOf(b19.class, str);
-    }
-
-    public static b19[] values() {
-        return (b19[]) b.clone();
+        HashMap hashMap = new HashMap();
+        HashMap hashMap2 = new HashMap();
+        hashMap.put(b19.class, t70.a);
+        hashMap2.remove(b19.class);
+        hashMap.put(aj7.class, s70.a);
+        hashMap2.remove(aj7.class);
+        hashMap.put(zi7.class, r70.a);
+        hashMap2.remove(zi7.class);
+        a = new j19(new HashMap(hashMap), new HashMap(hashMap2));
     }
 }

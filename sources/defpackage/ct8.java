@@ -1,108 +1,87 @@
 package defpackage;
 
-import android.app.ActivityManager;
-import android.app.Application;
 import android.content.Context;
-import android.os.Build;
 import android.os.Process;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
 public final class ct8 {
-    public static final ct8 a = new Object();
+    public final Context a;
+    public final vlb b;
+    public final int c;
+    public final vlb d;
+    public final vlb e;
+    public boolean f;
 
-    public static ArrayList a(Context context) {
-        ActivityManager activityManager;
-        List<ActivityManager.RunningAppProcessInfo> list;
+    public ct8(Context context, yhc yhcVar) {
         context.getClass();
-        int i = context.getApplicationInfo().uid;
-        String str = context.getApplicationInfo().processName;
-        Object systemService = context.getSystemService("activity");
-        if (systemService instanceof ActivityManager) {
-            activityManager = (ActivityManager) systemService;
-        } else {
-            activityManager = null;
-        }
-        if (activityManager == null || (list = activityManager.getRunningAppProcesses()) == null) {
-            list = f44.a;
-        }
-        ArrayList arrayList = new ArrayList();
-        for (Object obj : list) {
-            if (obj != null) {
-                arrayList.add(obj);
+        yhcVar.getClass();
+        this.a = context;
+        this.b = new vlb(new rt4(this) {
+            public final ct8 b;
+
+            {
+                this.b = this;
             }
-        }
-        ArrayList arrayList2 = new ArrayList();
-        int size = arrayList.size();
-        int i2 = 0;
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj2 = arrayList.get(i3);
-            i3++;
-            if (((ActivityManager.RunningAppProcessInfo) obj2).uid == i) {
-                arrayList2.add(obj2);
+
+            @Override
+            public final Object invoke() {
+                byte b = r2;
+                ct8 ct8Var = this.b;
+                switch (b) {
+                    case 0:
+                        return ((et8) ct8Var.e.getValue()).a;
+                    default:
+                        return t4.f(ct8Var.a);
+                }
             }
-        }
-        ArrayList arrayList3 = new ArrayList(xm2.c(arrayList2, 10));
-        int size2 = arrayList2.size();
-        while (i2 < size2) {
-            Object obj3 = arrayList2.get(i2);
-            i2++;
-            ActivityManager.RunningAppProcessInfo runningAppProcessInfo = (ActivityManager.RunningAppProcessInfo) obj3;
-            ?? obj4 = new Object();
-            String str2 = runningAppProcessInfo.processName;
-            if (str2 != null) {
-                obj4.e = str2;
-                obj4.a = runningAppProcessInfo.pid;
-                obj4.b = runningAppProcessInfo.importance;
-                obj4.d = (byte) (((byte) (obj4.d | 1)) | 2);
-                obj4.c = uu5.a(str2, str);
-                obj4.d = (byte) (obj4.d | 4);
-                arrayList3.add(obj4.a());
-            } else {
-                p5d.j("Null processName");
-                return null;
+        });
+        this.c = Process.myPid();
+        this.d = new vlb(new jr2(yhcVar, (byte) 2));
+        this.e = new vlb(new rt4(this) {
+            public final ct8 b;
+
+            {
+                this.b = this;
             }
-        }
-        return arrayList3;
+
+            @Override
+            public final Object invoke() {
+                byte b = r2;
+                ct8 ct8Var = this.b;
+                switch (b) {
+                    case 0:
+                        return ((et8) ct8Var.e.getValue()).a;
+                    default:
+                        return t4.f(ct8Var.a);
+                }
+            }
+        });
     }
 
-    public final u03 b(Context context) {
-        Object obj;
-        String str;
-        context.getClass();
-        int myPid = Process.myPid();
-        ArrayList a2 = a(context);
-        int size = a2.size();
-        int i = 0;
-        while (true) {
-            if (i < size) {
-                obj = a2.get(i);
-                i++;
-                if (((n90) ((u03) obj)).b == myPid) {
-                    break;
+    public final String a() {
+        return (String) this.b.getValue();
+    }
+
+    public final Map b(Map map) {
+        vlb vlbVar = this.d;
+        if (map != null) {
+            LinkedHashMap linkedHashMap = new LinkedHashMap(map);
+            linkedHashMap.put(a(), new at8(Process.myPid(), (String) vlbVar.getValue()));
+            int size = linkedHashMap.size();
+            if (size != 0) {
+                if (size != 1) {
+                    return new LinkedHashMap(linkedHashMap);
                 }
-            } else {
-                obj = null;
-                break;
+                Map.Entry entry = (Map.Entry) linkedHashMap.entrySet().iterator().next();
+                Map singletonMap = Collections.singletonMap(entry.getKey(), entry.getValue());
+                singletonMap.getClass();
+                return singletonMap;
             }
+            return h44.a;
         }
-        u03 u03Var = (u03) obj;
-        if (u03Var == null) {
-            int i2 = Build.VERSION.SDK_INT;
-            if (i2 > 33) {
-                str = Process.myProcessName();
-                str.getClass();
-            } else if (i2 < 28 || (str = Application.getProcessName()) == null) {
-                str = "";
-            }
-            ?? obj2 = new Object();
-            obj2.e = str;
-            obj2.a = myPid;
-            obj2.b = 0;
-            obj2.c = false;
-            obj2.d = (byte) (((byte) (((byte) (obj2.d | 1)) | 2)) | 4);
-            return obj2.a();
-        }
-        return u03Var;
+        Map singletonMap2 = Collections.singletonMap(a(), new at8(Process.myPid(), (String) vlbVar.getValue()));
+        singletonMap2.getClass();
+        return singletonMap2;
     }
 }

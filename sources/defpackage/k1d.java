@@ -1,30 +1,23 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
+import android.graphics.Bitmap;
+import java.io.File;
 import org.telegram.ui.WallpapersListActivity;
-public final class k1d extends View {
-    public int a;
-    public final WallpapersListActivity b;
+public final class k1d implements g1d {
+    public final WallpapersListActivity a;
 
-    public k1d(WallpapersListActivity wallpapersListActivity, Context context) {
-        super(context);
-        this.b = wallpapersListActivity;
+    public k1d(WallpapersListActivity wallpapersListActivity) {
+        this.a = wallpapersListActivity;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        WallpapersListActivity wallpapersListActivity = this.b;
-        wallpapersListActivity.s.setColor(this.a);
-        canvas.drawCircle(gl.M(25.0f), gl.M(31.0f), gl.M(18.0f), wallpapersListActivity.s);
-        if (this.a == zsb.w0(null, zsb.d6, false)) {
-            canvas.drawCircle(gl.M(25.0f), gl.M(31.0f), gl.M(18.0f), wallpapersListActivity.w);
-        }
+    public final void b(File file, Bitmap bitmap, boolean z) {
+        svb svbVar = new svb(new p1d(file, file, ""), bitmap, false);
+        svbVar.g1(0L);
+        this.a.presentFragment(svbVar, z);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(gl.M(50.0f), gl.M(62.0f));
+    public final void a() {
     }
 }

@@ -1,126 +1,125 @@
 package defpackage;
 
 import android.graphics.RectF;
-import android.os.Bundle;
-import android.view.View;
-import java.util.HashSet;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashSet;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
-public final class ut8 implements View.OnClickListener {
-    public final byte a;
-    public final ProfileActivity b;
+public final class ut8 implements shc {
+    public final byte a = 1;
+    public final boolean b;
+    public final Object c;
+    public final jr7 d;
+    public final Object e;
+    public final Object f;
+    public final Object g;
 
-    public ut8(ProfileActivity profileActivity, byte b) {
-        this.a = b;
-        this.b = profileActivity;
+    public ut8(h6a h6aVar, boolean z, LinkedHashSet linkedHashSet, String str, HashMap hashMap, ArrayList arrayList) {
+        this.d = h6aVar;
+        this.b = z;
+        this.e = linkedHashSet;
+        this.c = str;
+        this.f = hashMap;
+        this.g = arrayList;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void a(Object obj) {
+        boolean z;
+        ArrayList<TLRPC.Document> arrayList;
+        ArrayList<TLRPC.Document> arrayList2;
         byte b = this.a;
-        ProfileActivity profileActivity = this.b;
+        Object obj2 = this.c;
+        Object obj3 = this.g;
+        Object obj4 = this.f;
+        Object obj5 = this.e;
+        jr7 jr7Var = this.d;
         switch (b) {
             case 0:
+                ProfileActivity profileActivity = (ProfileActivity) jr7Var;
+                TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) obj5;
+                TLRPC.User user = (TLRPC.User) obj4;
+                TLRPC.ChatParticipant chatParticipant = (TLRPC.ChatParticipant) obj3;
+                String str = (String) obj2;
+                Integer num = (Integer) obj;
                 RectF rectF = ProfileActivity.Z6;
-                profileActivity.finishPreviewFragment();
-                return;
-            case 1:
-                RectF rectF2 = ProfileActivity.Z6;
-                profileActivity.E3();
-                return;
-            case 2:
-                RectF rectF3 = ProfileActivity.Z6;
-                TLRPC.UserFull userFull = profileActivity.w2;
-                if (userFull != null && userFull.wallet_card != null && profileActivity.getParentActivity() != null) {
-                    profileActivity.showDialog(new h09(profileActivity, profileActivity.d0, profileActivity.getMessagesController().X1(Long.valueOf(profileActivity.e1)), profileActivity.w2.wallet_card));
+                boolean z2 = this.b;
+                if (channelParticipant != null) {
+                    profileActivity.d3(num.intValue(), user, chatParticipant, channelParticipant.admin_rights, channelParticipant.banned_rights, channelParticipant.rank, z2);
+                    return;
+                } else {
+                    profileActivity.d3(num.intValue(), user, chatParticipant, null, null, str, z2);
                     return;
                 }
-                return;
-            case 3:
-                RectF rectF4 = ProfileActivity.Z6;
-                profileActivity.s2();
-                return;
-            case 4:
-                RectF rectF5 = ProfileActivity.Z6;
-                Bundle bundle = new Bundle();
-                bundle.putLong("chat_id", profileActivity.f1);
-                bundle.putLong("user_id", profileActivity.e1);
-                profileActivity.presentFragment(new g49(bundle));
-                return;
-            case 5:
-                RectF rectF6 = ProfileActivity.Z6;
-                profileActivity.I2();
-                return;
-            case 6:
-                RectF rectF7 = ProfileActivity.Z6;
-                profileActivity.D3();
-                return;
-            case 7:
-                RectF rectF8 = ProfileActivity.Z6;
-                profileActivity.D3();
-                return;
-            case 8:
-                RectF rectF9 = ProfileActivity.Z6;
-                if (profileActivity.getParentLayout() != null && profileActivity.getParentLayout().getFragmentStack() != null) {
-                    int i = 0;
-                    while (i < profileActivity.getParentLayout().getFragmentStack().size()) {
-                        e eVar = (e) profileActivity.getParentLayout().getFragmentStack().get(i);
-                        if (eVar instanceof yk3) {
-                            yk3 yk3Var = (yk3) eVar;
-                            qj3 qj3Var = yk3Var.H3;
-                            if (qj3Var != null) {
-                                e fragment = qj3Var.getFragment();
-                                if ((fragment instanceof t4c) && (-((t4c) fragment).a) == profileActivity.a()) {
-                                    yk3Var.H3.a();
+            case 1:
+                h6a h6aVar = (h6a) jr7Var;
+                LinkedHashSet linkedHashSet = (LinkedHashSet) obj5;
+                String str2 = (String) obj2;
+                HashMap hashMap = (HashMap) obj4;
+                ArrayList arrayList3 = (ArrayList) obj3;
+                Runnable runnable = (Runnable) obj;
+                int i = h6aVar.W;
+                if (this.b) {
+                    ArrayList t0 = ov6.d0(i).t0(5);
+                    for (int i2 = 0; i2 < t0.size(); i2++) {
+                        if (((TLRPC.TL_messages_stickerSet) t0.get(i2)).documents != null && (arrayList2 = ((TLRPC.TL_messages_stickerSet) t0.get(i2)).documents) != null) {
+                            for (int i3 = 0; i3 < arrayList2.size(); i3++) {
+                                String V = a87.V(arrayList2.get(i3), null, null);
+                                long j = arrayList2.get(i3).id;
+                                if (V != null && !linkedHashSet.contains(Long.valueOf(j)) && str2.contains(V.toLowerCase())) {
+                                    linkedHashSet.add(Long.valueOf(j));
                                 }
                             }
-                        } else if (eVar instanceof ov1) {
-                            if (((ov1) eVar).a() == profileActivity.a()) {
-                                ((ActionBarLayout) profileActivity.getParentLayout()).c0(eVar, false);
-                                i--;
-                            }
-                        } else if (eVar instanceof t4c) {
-                            if ((-((t4c) eVar).a) == profileActivity.a()) {
-                                ((ActionBarLayout) profileActivity.getParentLayout()).c0(eVar, false);
-                                i--;
-                            }
-                        } else if ((eVar instanceof ProfileActivity) && eVar != profileActivity) {
-                            ProfileActivity profileActivity2 = (ProfileActivity) eVar;
-                            if (profileActivity2.a() == profileActivity.a() && profileActivity2.q1) {
-                                ((ActionBarLayout) profileActivity.getParentLayout()).c0(eVar, false);
-                                i--;
+                        }
+                    }
+                    ArrayList arrayList4 = ov6.d0(i).t0[1];
+                    for (int i4 = 0; i4 < arrayList4.size(); i4++) {
+                        if ((arrayList4.get(i4) instanceof TLRPC.TL_stickerSetFullCovered) && ((TLRPC.TL_stickerSetFullCovered) arrayList4.get(i4)).keywords != null && (arrayList = ((TLRPC.TL_stickerSetFullCovered) arrayList4.get(i4)).documents) != null) {
+                            for (int i5 = 0; i5 < arrayList.size(); i5++) {
+                                String V2 = a87.V(arrayList.get(i5), null, null);
+                                long j2 = arrayList.get(i5).id;
+                                if (V2 != null && !linkedHashSet.contains(Long.valueOf(j2)) && str2.contains(V2)) {
+                                    linkedHashSet.add(Long.valueOf(j2));
+                                }
                             }
                         }
-                        i++;
                     }
-                }
-                profileActivity.J1 = (byte) 0;
-                Bundle bundle2 = new Bundle();
-                bundle2.putLong("chat_id", profileActivity.f1);
-                HashSet hashSet = t4c.s1;
-                profileActivity.presentFragment(t4c.E0(profileActivity.getMessagesController(), profileActivity.getMessagesStorage(), bundle2));
-                return;
-            case 9:
-                RectF rectF10 = ProfileActivity.Z6;
-                profileActivity.z2();
-                return;
-            case 10:
-                RectF rectF11 = ProfileActivity.Z6;
-                profileActivity.C3();
-                return;
-            case 11:
-                RectF rectF12 = ProfileActivity.Z6;
-                if (profileActivity.s.getTag() == null) {
-                    profileActivity.X2();
+                    runnable.run();
                     return;
                 }
+                ov6 d0 = ov6.d0(i);
+                String[] strArr = h6a.c2;
+                wg wgVar = new wg(h6aVar, linkedHashSet, hashMap, arrayList3, runnable);
+                if (h6aVar.a0 == 3) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                d0.X(strArr, str2, false, wgVar, true, z, false, false, 30);
                 return;
             default:
-                RectF rectF13 = ProfileActivity.Z6;
-                profileActivity.W2(view);
+                ((nca) jr7Var).O((TLObject) obj, (ArrayList) obj5, (ArrayList) obj4, (ArrayList) obj3, (yba) obj2, this.b);
                 return;
         }
+    }
+
+    public ut8(nca ncaVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, yba ybaVar, boolean z) {
+        this.d = ncaVar;
+        this.e = arrayList;
+        this.f = arrayList2;
+        this.g = arrayList3;
+        this.c = ybaVar;
+        this.b = z;
+    }
+
+    public ut8(ProfileActivity profileActivity, TLRPC.ChannelParticipant channelParticipant, TLRPC.User user, TLRPC.ChatParticipant chatParticipant, boolean z, String str) {
+        this.d = profileActivity;
+        this.e = channelParticipant;
+        this.f = user;
+        this.g = chatParticipant;
+        this.b = z;
+        this.c = str;
     }
 }

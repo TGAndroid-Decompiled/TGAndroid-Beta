@@ -1,85 +1,102 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.LinearLayout;
+import android.widget.FrameLayout;
 import android.widget.TextView;
-public final class b4b extends LinearLayout {
-    public final int a;
-    public final vsb b;
-    public final ne0 c;
-    public final ara d;
-    public final TextView e;
-    public final TextView f;
-    public final TextView h;
-    public final TextView n;
-    public boolean r;
-    public boolean s;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class b4b extends zy0 implements jr7 {
+    public final long O1;
+    public final or0 P1;
+    public final FrameLayout Q1;
+    public final sl4 R1;
+    public Runnable S1;
+    public final TLRPC.InputPeer T1;
+    public final boolean U1;
+    public oec V1;
+    public boolean W1;
 
-    public b4b(int i, vsb vsbVar, Context context) {
-        super(context);
-        this.a = i;
-        this.b = vsbVar;
-        setOrientation(0);
-        ne0 ne0Var = new ne0(context);
-        this.c = ne0Var;
-        ne0Var.setRoundRadius(gl.M(46.0f));
-        addView(ne0Var, rxe.q(46, 46, 0.0f, 19, 13, 0, 13, 0));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, rxe.q(-1, -2, 1.0f, 16, 0, 0, 0, 0));
-        ara araVar = new ara(context);
-        this.d = araVar;
-        int i2 = zsb.G6;
-        xtb.W(araVar, i2, vsbVar);
-        araVar.setTextSize(16);
-        araVar.setTypeface(gl.o());
-        kr7.i(araVar);
-        linearLayout.addView(araVar, rxe.k(0.0f, 0.0f, 0.0f, 2.0f, -1, -2));
-        TextView textView = new TextView(context);
-        this.e = textView;
-        xtb.X(textView, i2, vsbVar);
-        textView.setTextSize(1, 13.0f);
-        textView.setVisibility(8);
-        TextView m = vo8.m(linearLayout, textView, rxe.k(0.0f, 0.0f, 0.0f, 1.0f, -1, -2), context);
-        this.f = m;
-        int i3 = zsb.z6;
-        xtb.X(m, i3, vsbVar);
-        m.setTextSize(1, 14.0f);
-        linearLayout.addView(m, rxe.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
-        LinearLayout linearLayout2 = new LinearLayout(context);
-        linearLayout2.setOrientation(1);
-        addView(linearLayout2, rxe.q(-2, -2, 0.0f, 16, 0, 0, 18, 0));
-        TextView textView2 = new TextView(context);
-        this.h = textView2;
-        nf4.x(textView2, i2, vsbVar, 1, 16.0f);
-        textView2.setGravity(5);
-        TextView m2 = vo8.m(linearLayout2, textView2, rxe.t(-1, -2, 5, 0, 0, 0, 1), context);
-        this.n = m2;
-        xtb.X(m2, i3, vsbVar);
-        m2.setTextSize(1, 13.0f);
-        m2.setGravity(5);
-        linearLayout2.addView(m2, rxe.t(-1, -2, 5, 0, 0, 0, 0));
+    public b4b(android.content.Context r17, defpackage.ysb r18, long r19, int r21, java.lang.String r22, java.lang.Runnable r23, long r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.b4b.<init>(android.content.Context, ysb, long, int, java.lang.String, java.lang.Runnable, long):void");
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.s) {
-            canvas.drawRect(gl.M(72.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight(), zsb.j0);
+    public final sb9 B0(tb9 tb9Var) {
+        oec oecVar = new oec(this.j1, getContext(), this.a, 0, true, new bn8(this, (byte) 27), this.H0);
+        this.V1 = oecVar;
+        return oecVar;
+    }
+
+    @Override
+    public final CharSequence E0() {
+        or0 or0Var = this.P1;
+        if (or0Var == null) {
+            return null;
+        }
+        return ((TextView) or0Var.b).getText();
+    }
+
+    @Override
+    public final void F() {
+        super.F();
+        nr7.f(this.a).n(this, nr7.w3);
+        nr7.f(this.a).n(this, nr7.z3);
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        Runnable runnable;
+        if (i == nr7.w3 || i == nr7.z3) {
+            oec oecVar = this.V1;
+            if (oecVar != null) {
+                oecVar.O(true);
+            }
+            long j = i2b.v(this.a, false).m().amount;
+            long j2 = this.O1;
+            ((TextView) this.P1.b).setText(ve6.H(',', "StarsNeededTitle", (int) (j2 - j)));
+            vy0 vy0Var = this.k1;
+            if (vy0Var != null) {
+                vy0Var.setTitle(E0());
+            }
+            if (j >= j2 && (runnable = this.S1) != null) {
+                runnable.run();
+                this.S1 = null;
+                dismiss();
+            }
         }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        float f;
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
-        if (this.r) {
-            f = 68.0f;
+    public final void dismiss() {
+        super.dismiss();
+        or0 or0Var = this.P1;
+        if (or0Var != null) {
+            ((hv4) or0Var.c).setPaused(true);
+        }
+    }
+
+    @Override
+    public final void show() {
+        as1 as1Var;
+        if (!this.U1) {
+            et2.u(null, 2131747116, new p31(a21.a(getContext()), this.H0), 2131624223, 36);
+        } else if (i2b.v(this.a, false).m().amount >= this.O1) {
+            Runnable runnable = this.S1;
+            if (runnable != null) {
+                runnable.run();
+                this.S1 = null;
+            }
         } else {
-            f = 58.0f;
+            e Q = LaunchActivity.Q();
+            if (Q instanceof ov1) {
+                ov1 ov1Var = (ov1) Q;
+                if (ov1Var.W7() && (as1Var = ov1Var.a0) != null) {
+                    as1Var.V();
+                }
+            }
+            super.show();
+            nr7.f(this.a).b(this, nr7.w3);
+            nr7.f(this.a).b(this, nr7.z3);
         }
-        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(gl.M(f), 1073741824));
     }
 }

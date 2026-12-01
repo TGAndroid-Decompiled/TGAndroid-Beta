@@ -7,7 +7,7 @@ public final class jf3 extends b4 implements ScheduledFuture {
     public final ScheduledFuture n;
 
     public jf3(if3 if3Var) {
-        this.n = if3Var.a(new l25(this));
+        this.n = if3Var.a(new m25(this));
     }
 
     @Override

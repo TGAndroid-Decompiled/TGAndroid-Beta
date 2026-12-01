@@ -6,8 +6,8 @@ import android.view.View;
 public final class ex0 extends kp0 {
     public final ix0 s;
 
-    public ex0(ix0 ix0Var, Context context, vsb vsbVar) {
-        super(context, vsbVar);
+    public ex0(ix0 ix0Var, Context context, ysb ysbVar) {
+        super(context, ysbVar);
         this.s = ix0Var;
     }
 

@@ -2,7 +2,7 @@ package defpackage;
 
 import android.media.session.MediaSessionManager;
 import android.text.TextUtils;
-public class l07 extends h07 {
+public class l07 extends k07 {
     @Override
     public final v17 c() {
         MediaSessionManager.RemoteUserInfo currentControllerInfo = this.a.getCurrentControllerInfo();
@@ -10,17 +10,17 @@ public class l07 extends h07 {
         String packageName = currentControllerInfo.getPackageName();
         if (packageName != null) {
             if (!TextUtils.isEmpty(packageName)) {
-                obj.a = new z17(currentControllerInfo.getPackageName(), currentControllerInfo.getPid(), currentControllerInfo.getUid());
+                obj.a = new y17(currentControllerInfo.getPackageName(), currentControllerInfo.getPid(), currentControllerInfo.getUid());
                 return obj;
             }
-            te6.j("packageName should be nonempty");
+            ue6.j("packageName should be nonempty");
             return null;
         }
-        p5d.j("package shouldn't be null");
+        s5d.j("package shouldn't be null");
         return null;
     }
 
     @Override
-    public final void e(v17 v17Var) {
+    public final void d(v17 v17Var) {
     }
 }

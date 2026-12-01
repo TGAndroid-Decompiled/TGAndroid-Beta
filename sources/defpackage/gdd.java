@@ -1,3 +1,23 @@
 package defpackage;
-public final class gdd extends k9d {
+
+import android.os.RemoteException;
+import com.google.android.gms.common.api.Status;
+public abstract class gdd {
+    public final byte a;
+
+    public gdd(int i) {
+        this.a = i;
+    }
+
+    public static Status e(RemoteException remoteException) {
+        return new Status(19, remoteException.getClass().getSimpleName() + ": " + remoteException.getLocalizedMessage(), null, null);
+    }
+
+    public abstract void a(Status status);
+
+    public abstract void b(RuntimeException runtimeException);
+
+    public abstract void c(pob pobVar, boolean z);
+
+    public abstract void d(dcd dcdVar);
 }

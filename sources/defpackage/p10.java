@@ -7,7 +7,7 @@ import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 public final class p10 implements RequestDelegate {
-    public final byte a = 0;
+    public final byte a = 1;
     public final boolean b;
     public final boolean c;
     public final long d;
@@ -16,10 +16,10 @@ public final class p10 implements RequestDelegate {
     public final Object g;
     public final Object h;
 
-    public p10(s20 s20Var, boolean z, z77 z77Var, boolean z2, Runnable runnable, long j, TLRPC.Document document) {
+    public p10(s20 s20Var, boolean z, a87 a87Var, boolean z2, Runnable runnable, long j, TLRPC.Document document) {
         this.e = s20Var;
         this.b = z;
-        this.f = z77Var;
+        this.f = a87Var;
         this.c = z2;
         this.g = runnable;
         this.d = j;
@@ -36,15 +36,15 @@ public final class p10 implements RequestDelegate {
         switch (b) {
             case 0:
                 final s20 s20Var = (s20) callback;
-                z77 z77Var = (z77) obj3;
+                a87 a87Var = (a87) obj3;
                 final Runnable runnable = (Runnable) obj2;
                 TLRPC.Document document = (TLRPC.Document) obj;
                 final boolean z = this.c;
                 if (tL_error != null) {
-                    if (ue4.r(tL_error.text)) {
-                        if (!this.b && z77Var.e1() >= 0) {
-                            if (z77.B0(z77Var.k) >= 0) {
-                                final int e1 = z77Var.e1();
+                    if (ve4.r(tL_error.text)) {
+                        if (!this.b && a87Var.e1() >= 0) {
+                            if (a87.B0(a87Var.k) >= 0) {
+                                final int e1 = a87Var.e1();
                                 TLRPC.TL_messages_getMessages tL_messages_getMessages = new TLRPC.TL_messages_getMessages();
                                 tL_messages_getMessages.id.add(Integer.valueOf(e1));
                                 ConnectionsManager.getInstance(s20Var.a).sendRequest(tL_messages_getMessages, new RequestDelegate() {
@@ -71,7 +71,7 @@ public final class p10 implements RequestDelegate {
                                                         }
                                                     }
                                                     if (message != null) {
-                                                        s20Var2.G0(new z77(s20Var2.a, message, false, true), z2, runnable2, true);
+                                                        s20Var2.G0(new a87(s20Var2.a, message, false, true), z2, runnable2, true);
                                                         return;
                                                     } else {
                                                         gl.d3(new Runnable() {
@@ -81,10 +81,10 @@ public final class p10 implements RequestDelegate {
                                                                 s20 s20Var3 = s20Var2;
                                                                 switch (b3) {
                                                                     case 0:
-                                                                        new p31((FrameLayout) s20Var3.b, s20Var3.H0).t(ue6.a0(null, null, 2131743525, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
+                                                                        new p31((FrameLayout) s20Var3.b, s20Var3.H0).t(ve6.a0(null, null, 2131743525, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
                                                                         return;
                                                                     default:
-                                                                        new p31((FrameLayout) s20Var3.b, s20Var3.H0).t(ue6.a0(null, null, 2131743525, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
+                                                                        new p31((FrameLayout) s20Var3.b, s20Var3.H0).t(ve6.a0(null, null, 2131743525, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
                                                                         return;
                                                                 }
                                                             }
@@ -111,7 +111,7 @@ public final class p10 implements RequestDelegate {
                                                         }
                                                     }
                                                     if (message != null) {
-                                                        s20Var2.G0(new z77(s20Var2.a, message, false, true), z2, runnable2, true);
+                                                        s20Var2.G0(new a87(s20Var2.a, message, false, true), z2, runnable2, true);
                                                         return;
                                                     } else {
                                                         gl.d3(new Runnable() {
@@ -121,10 +121,10 @@ public final class p10 implements RequestDelegate {
                                                                 s20 s20Var3 = s20Var2;
                                                                 switch (b3) {
                                                                     case 0:
-                                                                        new p31((FrameLayout) s20Var3.b, s20Var3.H0).t(ue6.a0(null, null, 2131743525, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
+                                                                        new p31((FrameLayout) s20Var3.b, s20Var3.H0).t(ve6.a0(null, null, 2131743525, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
                                                                         return;
                                                                     default:
-                                                                        new p31((FrameLayout) s20Var3.b, s20Var3.H0).t(ue6.a0(null, null, 2131743525, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
+                                                                        new p31((FrameLayout) s20Var3.b, s20Var3.H0).t(ve6.a0(null, null, 2131743525, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
                                                                         return;
                                                                 }
                                                             }
@@ -142,9 +142,9 @@ public final class p10 implements RequestDelegate {
                                 });
                                 return;
                             }
-                            final int e12 = z77Var.e1();
+                            final int e12 = a87Var.e1();
                             TLRPC.TL_channels_getMessages tL_channels_getMessages = new TLRPC.TL_channels_getMessages();
-                            tL_channels_getMessages.channel = fg7.s1(s20Var.a).h1(-z77.B0(z77Var.k));
+                            tL_channels_getMessages.channel = fg7.s1(s20Var.a).h1(-a87.B0(a87Var.k));
                             tL_channels_getMessages.id.add(Integer.valueOf(e12));
                             ConnectionsManager.getInstance(s20Var.a).sendRequest(tL_channels_getMessages, new RequestDelegate() {
                                 @Override
@@ -170,7 +170,7 @@ public final class p10 implements RequestDelegate {
                                                     }
                                                 }
                                                 if (message != null) {
-                                                    s20Var2.G0(new z77(s20Var2.a, message, false, true), z2, runnable2, true);
+                                                    s20Var2.G0(new a87(s20Var2.a, message, false, true), z2, runnable2, true);
                                                     return;
                                                 } else {
                                                     gl.d3(new Runnable() {
@@ -180,10 +180,10 @@ public final class p10 implements RequestDelegate {
                                                             s20 s20Var3 = s20Var2;
                                                             switch (b3) {
                                                                 case 0:
-                                                                    new p31((FrameLayout) s20Var3.b, s20Var3.H0).t(ue6.a0(null, null, 2131743525, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
+                                                                    new p31((FrameLayout) s20Var3.b, s20Var3.H0).t(ve6.a0(null, null, 2131743525, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
                                                                     return;
                                                                 default:
-                                                                    new p31((FrameLayout) s20Var3.b, s20Var3.H0).t(ue6.a0(null, null, 2131743525, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
+                                                                    new p31((FrameLayout) s20Var3.b, s20Var3.H0).t(ve6.a0(null, null, 2131743525, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
                                                                     return;
                                                             }
                                                         }
@@ -210,7 +210,7 @@ public final class p10 implements RequestDelegate {
                                                     }
                                                 }
                                                 if (message != null) {
-                                                    s20Var2.G0(new z77(s20Var2.a, message, false, true), z2, runnable2, true);
+                                                    s20Var2.G0(new a87(s20Var2.a, message, false, true), z2, runnable2, true);
                                                     return;
                                                 } else {
                                                     gl.d3(new Runnable() {
@@ -220,10 +220,10 @@ public final class p10 implements RequestDelegate {
                                                             s20 s20Var3 = s20Var2;
                                                             switch (b3) {
                                                                 case 0:
-                                                                    new p31((FrameLayout) s20Var3.b, s20Var3.H0).t(ue6.a0(null, null, 2131743525, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
+                                                                    new p31((FrameLayout) s20Var3.b, s20Var3.H0).t(ve6.a0(null, null, 2131743525, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
                                                                     return;
                                                                 default:
-                                                                    new p31((FrameLayout) s20Var3.b, s20Var3.H0).t(ue6.a0(null, null, 2131743525, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
+                                                                    new p31((FrameLayout) s20Var3.b, s20Var3.H0).t(ve6.a0(null, null, 2131743525, "CLIENT_MESSAGE_NOT_FOUND"), null).j();
                                                                     return;
                                                             }
                                                         }
@@ -249,7 +249,7 @@ public final class p10 implements RequestDelegate {
                 gl.d3(new uf2(s20Var, this.d, z, document, runnable));
                 return;
             default:
-                final zn8 zn8Var = (zn8) callback;
+                final co8 co8Var = (co8) callback;
                 final fg7 fg7Var = (fg7) obj3;
                 final TLRPC.TL_channels_searchPosts tL_channels_searchPosts = (TLRPC.TL_channels_searchPosts) obj2;
                 final ConnectionsManager connectionsManager = (ConnectionsManager) obj;
@@ -259,15 +259,15 @@ public final class p10 implements RequestDelegate {
                 gl.d3(new Runnable() {
                     @Override
                     public final void run() {
-                        throw new UnsupportedOperationException("Method not decompiled: defpackage.yn8.run():void");
+                        throw new UnsupportedOperationException("Method not decompiled: defpackage.bo8.run():void");
                     }
                 });
                 return;
         }
     }
 
-    public p10(zn8 zn8Var, fg7 fg7Var, boolean z, TLRPC.TL_channels_searchPosts tL_channels_searchPosts, boolean z2, long j, ConnectionsManager connectionsManager) {
-        this.e = zn8Var;
+    public p10(co8 co8Var, fg7 fg7Var, boolean z, TLRPC.TL_channels_searchPosts tL_channels_searchPosts, boolean z2, long j, ConnectionsManager connectionsManager) {
+        this.e = co8Var;
         this.f = fg7Var;
         this.b = z;
         this.g = tL_channels_searchPosts;

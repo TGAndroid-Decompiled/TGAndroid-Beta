@@ -1,6 +1,5 @@
 package defpackage;
-public @interface qid {
-    int zza();
 
-    kid zzb() default kid.a;
+import android.os.IInterface;
+public interface qid extends IInterface {
 }

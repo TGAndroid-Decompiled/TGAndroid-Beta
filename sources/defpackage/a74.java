@@ -1,178 +1,238 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.nio.ByteBuffer;
+import android.util.Log;
+import java.io.DataInput;
+import java.io.DataInputStream;
+import java.io.EOFException;
+import java.io.InputStream;
 import java.nio.ByteOrder;
-public final class a74 {
-    public final int a;
-    public final int b;
-    public final long c;
-    public final byte[] d;
+public class a74 extends InputStream implements DataInput {
+    public static final ByteOrder e = ByteOrder.LITTLE_ENDIAN;
+    public static final ByteOrder f = ByteOrder.BIG_ENDIAN;
+    public final DataInputStream a;
+    public ByteOrder b;
+    public int c;
+    public byte[] d;
 
-    public a74(long j, byte[] bArr, int i, int i2) {
-        this.a = i;
-        this.b = i2;
-        this.c = j;
-        this.d = bArr;
+    public a74(int i, InputStream inputStream) {
+        ByteOrder byteOrder = ByteOrder.BIG_ENDIAN;
+        this.b = byteOrder;
+        DataInputStream dataInputStream = new DataInputStream(inputStream);
+        this.a = dataInputStream;
+        dataInputStream.mark(0);
+        this.c = 0;
+        this.b = byteOrder;
     }
 
-    public static a74 a(long j, ByteOrder byteOrder) {
-        long[] jArr = {j};
-        ByteBuffer wrap = ByteBuffer.wrap(new byte[e74.F[4]]);
-        wrap.order(byteOrder);
-        wrap.putInt((int) jArr[0]);
-        return new a74(4, 1, wrap.array());
-    }
-
-    public static a74 b(c74 c74Var, ByteOrder byteOrder) {
-        c74[] c74VarArr = {c74Var};
-        ByteBuffer wrap = ByteBuffer.wrap(new byte[e74.F[5]]);
-        wrap.order(byteOrder);
-        c74 c74Var2 = c74VarArr[0];
-        wrap.putInt((int) c74Var2.a);
-        wrap.putInt((int) c74Var2.b);
-        return new a74(5, 1, wrap.array());
-    }
-
-    public static a74 c(int i, ByteOrder byteOrder) {
-        ByteBuffer wrap = ByteBuffer.wrap(new byte[e74.F[3]]);
-        wrap.order(byteOrder);
-        wrap.putShort((short) new int[]{i}[0]);
-        return new a74(3, 1, wrap.array());
-    }
-
-    public final double d(ByteOrder byteOrder) {
-        Serializable g = g(byteOrder);
-        if (g != null) {
-            if (g instanceof String) {
-                return Double.parseDouble((String) g);
+    public final void a(int i) {
+        int i2 = 0;
+        while (i2 < i) {
+            int i3 = i - i2;
+            DataInputStream dataInputStream = this.a;
+            int skip = (int) dataInputStream.skip(i3);
+            if (skip <= 0) {
+                if (this.d == null) {
+                    this.d = new byte[8192];
+                }
+                skip = dataInputStream.read(this.d, 0, Math.min(8192, i3));
+                if (skip == -1) {
+                    throw new EOFException(of4.o(i, "Reached EOF while skipping ", " bytes."));
+                }
             }
-            if (g instanceof long[]) {
-                long[] jArr = (long[]) g;
-                if (jArr.length == 1) {
-                    return jArr[0];
-                }
-                throw new NumberFormatException("There are more than one component");
-            } else if (g instanceof int[]) {
-                int[] iArr = (int[]) g;
-                if (iArr.length == 1) {
-                    return iArr[0];
-                }
-                throw new NumberFormatException("There are more than one component");
-            } else if (g instanceof double[]) {
-                double[] dArr = (double[]) g;
-                if (dArr.length == 1) {
-                    return dArr[0];
-                }
-                throw new NumberFormatException("There are more than one component");
-            } else if (g instanceof c74[]) {
-                c74[] c74VarArr = (c74[]) g;
-                if (c74VarArr.length == 1) {
-                    c74 c74Var = c74VarArr[0];
-                    return c74Var.a / c74Var.b;
-                }
-                throw new NumberFormatException("There are more than one component");
-            } else {
-                throw new NumberFormatException("Couldn't find a double value");
-            }
+            i2 += skip;
         }
-        throw new NumberFormatException("NULL can't be converted to a double value");
+        this.c += i2;
     }
 
-    public final int e(ByteOrder byteOrder) {
-        Serializable g = g(byteOrder);
-        if (g != null) {
-            if (g instanceof String) {
-                return Integer.parseInt((String) g);
-            }
-            if (g instanceof long[]) {
-                long[] jArr = (long[]) g;
-                if (jArr.length == 1) {
-                    return (int) jArr[0];
-                }
-                throw new NumberFormatException("There are more than one component");
-            } else if (g instanceof int[]) {
-                int[] iArr = (int[]) g;
-                if (iArr.length == 1) {
-                    return iArr[0];
-                }
-                throw new NumberFormatException("There are more than one component");
-            } else {
-                throw new NumberFormatException("Couldn't find a integer value");
-            }
-        }
-        throw new NumberFormatException("NULL can't be converted to a integer value");
+    @Override
+    public final int available() {
+        return this.a.available();
     }
 
-    public final String f(ByteOrder byteOrder) {
-        Serializable g = g(byteOrder);
-        if (g != null) {
-            if (g instanceof String) {
-                return (String) g;
-            }
-            StringBuilder sb = new StringBuilder();
-            int i = 0;
-            if (g instanceof long[]) {
-                long[] jArr = (long[]) g;
-                while (i < jArr.length) {
-                    sb.append(jArr[i]);
-                    i++;
-                    if (i != jArr.length) {
-                        sb.append(",");
-                    }
-                }
-                return sb.toString();
-            } else if (g instanceof int[]) {
-                int[] iArr = (int[]) g;
-                while (i < iArr.length) {
-                    sb.append(iArr[i]);
-                    i++;
-                    if (i != iArr.length) {
-                        sb.append(",");
-                    }
-                }
-                return sb.toString();
-            } else if (g instanceof double[]) {
-                double[] dArr = (double[]) g;
-                while (i < dArr.length) {
-                    sb.append(dArr[i]);
-                    i++;
-                    if (i != dArr.length) {
-                        sb.append(",");
-                    }
-                }
-                return sb.toString();
-            } else if (g instanceof c74[]) {
-                c74[] c74VarArr = (c74[]) g;
-                while (i < c74VarArr.length) {
-                    sb.append(c74VarArr[i].a);
-                    sb.append('/');
-                    sb.append(c74VarArr[i].b);
-                    i++;
-                    if (i != c74VarArr.length) {
-                        sb.append(",");
-                    }
-                }
-                return sb.toString();
-            } else {
-                return null;
-            }
+    @Override
+    public final void mark(int i) {
+        throw new UnsupportedOperationException("Mark is currently unsupported");
+    }
+
+    @Override
+    public final int read() {
+        this.c++;
+        return this.a.read();
+    }
+
+    @Override
+    public final boolean readBoolean() {
+        this.c++;
+        return this.a.readBoolean();
+    }
+
+    @Override
+    public final byte readByte() {
+        this.c++;
+        int read = this.a.read();
+        if (read >= 0) {
+            return (byte) read;
         }
+        throw new EOFException();
+    }
+
+    @Override
+    public final char readChar() {
+        this.c += 2;
+        return this.a.readChar();
+    }
+
+    @Override
+    public final double readDouble() {
+        return Double.longBitsToDouble(readLong());
+    }
+
+    @Override
+    public final float readFloat() {
+        return Float.intBitsToFloat(readInt());
+    }
+
+    @Override
+    public final void readFully(byte[] bArr) {
+        this.c += bArr.length;
+        this.a.readFully(bArr);
+    }
+
+    @Override
+    public final int readInt() {
+        this.c += 4;
+        DataInputStream dataInputStream = this.a;
+        int read = dataInputStream.read();
+        int read2 = dataInputStream.read();
+        int read3 = dataInputStream.read();
+        int read4 = dataInputStream.read();
+        if ((read | read2 | read3 | read4) >= 0) {
+            ByteOrder byteOrder = this.b;
+            if (byteOrder == e) {
+                return (read4 << 24) + (read3 << 16) + (read2 << 8) + read;
+            }
+            if (byteOrder == f) {
+                return (read << 24) + (read2 << 16) + (read3 << 8) + read4;
+            }
+            et3.c(this.b, "Invalid byte order: ");
+            return 0;
+        }
+        throw new EOFException();
+    }
+
+    @Override
+    public final String readLine() {
+        Log.d("ExifInterface", "Currently unsupported");
         return null;
     }
 
-    public final java.io.Serializable g(java.nio.ByteOrder r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.a74.g(java.nio.ByteOrder):java.io.Serializable");
+    @Override
+    public final long readLong() {
+        this.c += 8;
+        DataInputStream dataInputStream = this.a;
+        int read = dataInputStream.read();
+        int read2 = dataInputStream.read();
+        int read3 = dataInputStream.read();
+        int read4 = dataInputStream.read();
+        int read5 = dataInputStream.read();
+        int read6 = dataInputStream.read();
+        int read7 = dataInputStream.read();
+        int read8 = dataInputStream.read();
+        if ((read | read2 | read3 | read4 | read5 | read6 | read7 | read8) >= 0) {
+            ByteOrder byteOrder = this.b;
+            if (byteOrder == e) {
+                return (read8 << 56) + (read7 << 48) + (read6 << 40) + (read5 << 32) + (read4 << 24) + (read3 << 16) + (read2 << 8) + read;
+            }
+            if (byteOrder == f) {
+                return (read << 56) + (read2 << 48) + (read3 << 40) + (read4 << 32) + (read5 << 24) + (read6 << 16) + (read7 << 8) + read8;
+            }
+            et3.c(this.b, "Invalid byte order: ");
+            return 0L;
+        }
+        throw new EOFException();
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("(");
-        sb.append(e74.E[this.a]);
-        sb.append(", data length:");
-        return jm9.k(sb, this.d.length, ")");
+    @Override
+    public final short readShort() {
+        this.c += 2;
+        DataInputStream dataInputStream = this.a;
+        int read = dataInputStream.read();
+        int read2 = dataInputStream.read();
+        if ((read | read2) >= 0) {
+            ByteOrder byteOrder = this.b;
+            if (byteOrder == e) {
+                return (short) ((read2 << 8) + read);
+            }
+            if (byteOrder == f) {
+                return (short) ((read << 8) + read2);
+            }
+            et3.c(this.b, "Invalid byte order: ");
+            return (short) 0;
+        }
+        throw new EOFException();
     }
 
-    public a74(int i, int i2, byte[] bArr) {
-        this(-1L, bArr, i, i2);
+    @Override
+    public final String readUTF() {
+        this.c += 2;
+        return this.a.readUTF();
+    }
+
+    @Override
+    public final int readUnsignedByte() {
+        this.c++;
+        return this.a.readUnsignedByte();
+    }
+
+    @Override
+    public final int readUnsignedShort() {
+        this.c += 2;
+        DataInputStream dataInputStream = this.a;
+        int read = dataInputStream.read();
+        int read2 = dataInputStream.read();
+        if ((read | read2) >= 0) {
+            ByteOrder byteOrder = this.b;
+            if (byteOrder == e) {
+                return (read2 << 8) + read;
+            }
+            if (byteOrder == f) {
+                return (read << 8) + read2;
+            }
+            et3.c(this.b, "Invalid byte order: ");
+            return 0;
+        }
+        throw new EOFException();
+    }
+
+    @Override
+    public final void reset() {
+        throw new UnsupportedOperationException("Reset is currently unsupported");
+    }
+
+    @Override
+    public final int skipBytes(int i) {
+        throw new UnsupportedOperationException("skipBytes is currently unsupported");
+    }
+
+    @Override
+    public final void readFully(byte[] bArr, int i, int i2) {
+        this.c += i2;
+        this.a.readFully(bArr, i, i2);
+    }
+
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        int read = this.a.read(bArr, i, i2);
+        this.c += read;
+        return read;
+    }
+
+    public a74(InputStream inputStream) {
+        this(0, inputStream);
+        ByteOrder byteOrder = ByteOrder.BIG_ENDIAN;
+    }
+
+    public a74(byte[] r2) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.a74.<init>(byte[]):void");
     }
 }

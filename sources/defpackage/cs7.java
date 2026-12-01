@@ -1,13 +1,16 @@
 package defpackage;
 
 import android.app.Notification;
-import android.net.Uri;
 public abstract class cs7 {
-    public static Notification.MessagingStyle.Message a(CharSequence charSequence, long j, CharSequence charSequence2) {
-        return new Notification.MessagingStyle.Message(charSequence, j, charSequence2);
+    public static Notification.MessagingStyle a(Notification.MessagingStyle messagingStyle, Notification.MessagingStyle.Message message) {
+        return messagingStyle.addMessage(message);
     }
 
-    public static Notification.MessagingStyle.Message b(Notification.MessagingStyle.Message message, String str, Uri uri) {
-        return message.setData(str, uri);
+    public static Notification.MessagingStyle b(CharSequence charSequence) {
+        return new Notification.MessagingStyle(charSequence);
+    }
+
+    public static Notification.MessagingStyle c(Notification.MessagingStyle messagingStyle, CharSequence charSequence) {
+        return messagingStyle.setConversationTitle(charSequence);
     }
 }

@@ -1,184 +1,171 @@
 package defpackage;
 
-import java.math.BigInteger;
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
-public abstract class sy7 {
-    public static final byte[] c;
-    public static final byte[] a = {48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 38, 13, 9, 44, 58, 35, 45, 46, 36, 47, 43, 37, 42, 61, 94, 0, 32, 0, 0, 0};
-    public static final byte[] b = {59, 60, 62, 64, 91, 92, 93, 95, 96, 126, 33, 13, 9, 44, 58, 10, 45, 46, 36, 47, 34, 124, 42, 40, 41, 63, 123, 125, 39, 0};
-    public static final byte[] d = new byte[128];
-    public static final Charset e = StandardCharsets.ISO_8859_1;
+import android.app.Dialog;
+import android.content.Context;
+import android.content.ContextWrapper;
+import android.os.Build;
+import android.os.Bundle;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class sy7 extends Dialog implements tn5 {
+    public final ActionBarLayout a;
+    public final FrameLayout b;
+    public final o38 c;
 
-    static {
-        byte[] bArr = new byte[128];
-        c = bArr;
-        Arrays.fill(bArr, (byte) -1);
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            byte[] bArr2 = a;
-            if (i2 >= 30) {
-                break;
-            }
-            byte b2 = bArr2[i2];
-            if (b2 > 0) {
-                c[b2] = (byte) i2;
-            }
-            i2++;
+    public sy7(Context context) {
+        super(context, 2131755352);
+        ActionBarLayout actionBarLayout = new ActionBarLayout(context, false);
+        this.a = actionBarLayout;
+        actionBarLayout.setFragmentStack(new ArrayList());
+        un5 un5Var = new un5(new cv0(this, (byte) 7));
+        un5Var.c = true;
+        actionBarLayout.R(un5Var);
+        actionBarLayout.setDelegate(this);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.b = frameLayout;
+        frameLayout.setLayoutParams(new ViewGroup.LayoutParams(-1, -1));
+        frameLayout.addView(actionBarLayout.getView(), new FrameLayout.LayoutParams(-1, -1, 17));
+        if (gl.P1() && !gl.E && !gl.O1()) {
+            frameLayout.setBackgroundColor(-1728053248);
+            frameLayout.setOnClickListener(new xu7(this, (byte) 1));
+            actionBarLayout.setRemoveActionBarExtraHeight(true);
+            gs9.b(actionBarLayout.getView());
         }
-        Arrays.fill(d, (byte) -1);
-        while (true) {
-            byte[] bArr3 = b;
-            if (i < 30) {
-                byte b3 = bArr3[i];
-                if (b3 > 0) {
-                    d[b3] = (byte) i;
-                }
-                i++;
-            } else {
+        o38 o38Var = new o38(context);
+        this.c = o38Var;
+        frameLayout.addView(o38Var, uxe.c(-1.0f, -1));
+        setContentView(frameLayout);
+    }
+
+    public final void c(e eVar) {
+        boolean z;
+        if (gl.P1() && !gl.E && !gl.O1()) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.a.T(eVar, z);
+    }
+
+    @Override
+    public final void e(int[] iArr) {
+        if (gl.P1() && !gl.E && !gl.O1()) {
+            iArr[0] = View.MeasureSpec.makeMeasureSpec(Math.min(gl.M(530.0f), View.MeasureSpec.getSize(iArr[0])), 1073741824);
+            iArr[1] = View.MeasureSpec.makeMeasureSpec(Math.min(gl.M(528.0f), View.MeasureSpec.getSize(iArr[1])), 1073741824);
+        }
+    }
+
+    @Override
+    public final boolean h(e eVar, ActionBarLayout actionBarLayout) {
+        return true;
+    }
+
+    @Override
+    public final boolean j() {
+        return false;
+    }
+
+    @Override
+    public final boolean k(ActionBarLayout actionBarLayout) {
+        if (actionBarLayout.getFragmentStack().size() <= 1) {
+            dismiss();
+        }
+        return true;
+    }
+
+    @Override
+    public final boolean l(ActionBarLayout actionBarLayout, un5 un5Var) {
+        e eVar = un5Var.a;
+        return true;
+    }
+
+    @Override
+    public final void onBackPressed() {
+        if (this.c.getVisibility() == 0) {
+            if (getOwnerActivity() != null) {
+                getOwnerActivity().finish();
                 return;
             }
+            return;
+        }
+        ActionBarLayout actionBarLayout = this.a;
+        actionBarLayout.G();
+        if (actionBarLayout.getFragmentStack().size() <= 1) {
+            dismiss();
         }
     }
 
-    public static void a(int i, String str, String str2) {
-        for (int i2 = 0; i2 < str.length(); i2++) {
-            if (str.charAt(i2) > i) {
-                char charAt = str.charAt(i2);
-                char charAt2 = str.charAt(i2);
-                throw new Exception("Non-encodable character detected: " + charAt + " (Unicode: " + ((int) charAt2) + ") at position #" + i2 + " - " + str2);
-            }
-        }
-    }
-
-    public static void b(int i, int i2, StringBuilder sb, byte[] bArr) {
-        if (i == 1 && i2 == 0) {
-            sb.append((char) 913);
-        } else if (i % 6 == 0) {
-            sb.append((char) 924);
+    @Override
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        Window window = getWindow();
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 30) {
+            window.addFlags(-2147483392);
         } else {
-            sb.append((char) 901);
+            window.addFlags(-2147417856);
         }
-        int i3 = 0;
-        if (i >= 6) {
-            char[] cArr = new char[5];
-            int i4 = 0;
-            while (i - i4 >= 6) {
-                long j = 0;
-                for (int i5 = 0; i5 < 6; i5++) {
-                    j = (j << 8) + (bArr[i4 + i5] & 255);
-                }
-                for (int i6 = 0; i6 < 5; i6++) {
-                    cArr[i6] = (char) (j % 900);
-                    j /= 900;
-                }
-                for (int i7 = 4; i7 >= 0; i7--) {
-                    sb.append(cArr[i7]);
-                }
-                i4 += 6;
+        window.setWindowAnimations(2131755178);
+        WindowManager.LayoutParams attributes = window.getAttributes();
+        attributes.width = -1;
+        attributes.gravity = 51;
+        attributes.dimAmount = 0.0f;
+        attributes.flags &= -3;
+        attributes.softInputMode = 16;
+        attributes.height = -1;
+        boolean z = true;
+        if (i >= 28) {
+            attributes.layoutInDisplayCutoutMode = 1;
+        }
+        window.setAttributes(attributes);
+        window.setStatusBarColor(0);
+        FrameLayout frameLayout = this.b;
+        frameLayout.setSystemUiVisibility(1280);
+        frameLayout.setOnApplyWindowInsetsListener(new ss((byte) 2));
+        if (i >= 26) {
+            if (yn2.h(ctb.w0(null, ctb.d6, true)) < 0.9d) {
+                z = false;
             }
-            i3 = i4;
-        }
-        while (i3 < i) {
-            sb.append((char) (bArr[i3] & 255));
-            i3++;
+            gl.j3(this, z);
         }
     }
 
-    public static void c(int i, int i2, int i3, gu3 gu3Var, StringBuilder sb) {
-        int i4;
-        int min = Math.min(i2 + i, gu3Var.length());
-        int i5 = i;
-        while (true) {
-            if (i5 < min && gu3Var.b(i5)) {
-                f(gu3Var.a(i5), sb);
-                i5++;
-            } else {
-                int i6 = i5;
-                while (i6 < min && !gu3Var.b(i6)) {
-                    i6++;
-                }
-                int i7 = i6 - i5;
-                if (i7 <= 0) {
-                    return;
-                }
-                byte[] bArr = new byte[i7];
-                for (int i8 = i5; i8 < i6; i8++) {
-                    bArr[i8 - i5] = (byte) (gu3Var.charAt(i8) & 255);
-                }
-                if (i5 == i) {
-                    i4 = i3;
-                } else {
-                    i4 = 1;
-                }
-                b(i7, i4, sb, bArr);
-                i5 = i6;
-            }
+    @Override
+    public final void onStart() {
+        super.onStart();
+        Context context = getContext();
+        if ((context instanceof ContextWrapper) && !(context instanceof LaunchActivity)) {
+            context = ((ContextWrapper) context).getBaseContext();
+        }
+        if (context instanceof LaunchActivity) {
+            ((LaunchActivity) context).A0.add(this.c);
         }
     }
 
-    public static void d(gu3 gu3Var, int i, int i2, StringBuilder sb) {
-        StringBuilder sb2 = new StringBuilder((i2 / 3) + 1);
-        BigInteger valueOf = BigInteger.valueOf(900L);
-        BigInteger valueOf2 = BigInteger.valueOf(0L);
-        int i3 = 0;
-        while (i3 < i2) {
-            sb2.setLength(0);
-            int min = Math.min(44, i2 - i3);
-            StringBuilder sb3 = new StringBuilder("1");
-            int i4 = i + i3;
-            sb3.append((Object) gu3Var.subSequence(i4, i4 + min));
-            BigInteger bigInteger = new BigInteger(sb3.toString());
-            do {
-                sb2.append((char) bigInteger.mod(valueOf).intValue());
-                bigInteger = bigInteger.divide(valueOf);
-            } while (!bigInteger.equals(valueOf2));
-            for (int length = sb2.length() - 1; length >= 0; length--) {
-                sb.append(sb2.charAt(length));
-            }
-            i3 += min;
+    @Override
+    public final void onStop() {
+        super.onStop();
+        Context context = getContext();
+        if ((context instanceof ContextWrapper) && !(context instanceof LaunchActivity)) {
+            context = ((ContextWrapper) context).getBaseContext();
+        }
+        if (context instanceof LaunchActivity) {
+            ((LaunchActivity) context).A0.remove(this.c);
         }
     }
 
-    public static int e(int r17, int r18, int r19, defpackage.gu3 r20, java.lang.StringBuilder r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sy7.e(int, int, int, gu3, java.lang.StringBuilder):int");
+    @Override
+    public final void a(float f) {
     }
 
-    public static void f(int i, StringBuilder sb) {
-        if (i >= 0 && i < 900) {
-            sb.append((char) 927);
-            sb.append((char) i);
-        } else if (i < 810900) {
-            sb.append((char) 926);
-            sb.append((char) ((i / 900) - 1));
-            sb.append((char) (i % 900));
-        } else if (i < 811800) {
-            sb.append((char) 925);
-            sb.append((char) (810900 - i));
-        } else {
-            throw new Exception(jm9.j(i, "ECI number not in valid range from 0..811799, but was "));
-        }
-    }
-
-    public static boolean g(char c2) {
-        if (c2 != ' ') {
-            if (c2 < 'a' || c2 > 'z') {
-                return false;
-            }
-            return true;
-        }
-        return true;
-    }
-
-    public static boolean h(char c2) {
-        if (c2 != ' ') {
-            if (c2 < 'A' || c2 > 'Z') {
-                return false;
-            }
-            return true;
-        }
-        return true;
+    @Override
+    public final void b(ActionBarLayout actionBarLayout, boolean z) {
     }
 }

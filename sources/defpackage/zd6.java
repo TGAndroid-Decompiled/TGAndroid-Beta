@@ -1,26 +1,44 @@
 package defpackage;
-
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.ui.Components.RadialProgressView;
-public final class zd6 extends FrameLayout {
-    public final int a;
-
-    public zd6(Context context, int i, int i2) {
-        super(context);
-        this.a = i2;
-        RadialProgressView radialProgressView = new RadialProgressView(context, null);
-        radialProgressView.setSize(i);
-        addView(radialProgressView, rxe.e(-2, -2, 17));
-    }
+public class zd6 extends qmc {
+    public static final qi5 d = new qi5((byte) 21);
+    public final jta b = new jta();
+    public boolean c = false;
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(this.a, 1073741824));
-    }
-
-    public zd6(Context context) {
-        this(context, gl.M(40.0f), gl.M(54.0f));
+    public final void b() {
+        jta jtaVar = this.b;
+        int i = jtaVar.c;
+        for (int i2 = 0; i2 < i; i2++) {
+            yd6 yd6Var = (yd6) jtaVar.b[i2];
+            eed eedVar = yd6Var.l;
+            eedVar.b();
+            eedVar.c = true;
+            z31 z31Var = yd6Var.n;
+            if (z31Var != null) {
+                yd6Var.h(z31Var);
+            }
+            yd6 yd6Var2 = eedVar.a;
+            if (yd6Var2 != null) {
+                if (yd6Var2 == yd6Var) {
+                    eedVar.a = null;
+                    eedVar.d = true;
+                    eedVar.b = false;
+                    eedVar.c = false;
+                    eedVar.e = false;
+                } else {
+                    ue6.j("Attempting to unregister the wrong listener");
+                    return;
+                }
+            } else {
+                qmb.g("No listener register");
+                return;
+            }
+        }
+        int i3 = jtaVar.c;
+        Object[] objArr = jtaVar.b;
+        for (int i4 = 0; i4 < i3; i4++) {
+            objArr[i4] = null;
+        }
+        jtaVar.c = 0;
     }
 }

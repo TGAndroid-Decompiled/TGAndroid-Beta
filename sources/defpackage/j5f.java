@@ -1,16 +1,17 @@
 package defpackage;
-public abstract class j5f {
-    public static final long a(java.lang.String r21, long r22, long r24, long r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.j5f.a(java.lang.String, long, long, long):long");
-    }
 
-    public static int b(int i, int i2, String str) {
-        int i3;
-        if ((i2 & 8) != 0) {
-            i3 = Integer.MAX_VALUE;
-        } else {
-            i3 = 2097150;
+import java.io.Serializable;
+public abstract class j5f {
+    public static okb a(okb okbVar) {
+        if (!(okbVar instanceof qkb)) {
+            if (okbVar instanceof pkb) {
+                return okbVar;
+            }
+            if (okbVar instanceof Serializable) {
+                return new pkb(okbVar);
+            }
+            return new qkb(okbVar);
         }
-        return (int) a(str, i, 1L, i3);
+        return okbVar;
     }
 }

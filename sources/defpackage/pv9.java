@@ -1,27 +1,12 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.UndoView;
-public final class pv9 extends fja {
-    public final uv9 Q2;
-
-    public pv9(uv9 uv9Var, Context context, String str, String str2) {
-        super(context, null, str, null, false, str2, null, true);
-        this.Q2 = uv9Var;
-    }
-
+import android.view.View;
+public final class pv9 extends wl0 {
     @Override
-    public final void G0(fl6 fl6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (!z) {
-            return;
-        }
-        int m = fl6Var.m();
-        UndoView undoView = this.Q2.J;
-        if (m == 1) {
-            undoView.m(((TLRPC.Dialog) fl6Var.n(0)).id, Integer.valueOf(i), 41);
-        } else {
-            undoView.k(0L, 41, Integer.valueOf(i), Integer.valueOf(fl6Var.m()), null, null);
-        }
+    public final ul0 c(View view, ml0 ml0Var, boolean z) {
+        ul0 c = super.c(view, ml0Var, z);
+        c.P = new x15(gl.O(1.1f), (Math.round(68.85f) << 24) | 16777215, gl.O(1.05f), (Math.round(58.65f) << 24) | 16777215, gl.O(1.15f), -16777216, 0.02f, 0.03f, 0.33f, 3.8f);
+        c.invalidateSelf();
+        return c;
     }
 }

@@ -1,3 +1,5 @@
 package defpackage;
-public final class kjd extends k9d implements vjd {
+public abstract class kjd {
+    public static final yd3 a = new yd3("REMOVED_TASK", (byte) 2);
+    public static final yd3 b = new yd3("CLOSED_EMPTY", (byte) 2);
 }

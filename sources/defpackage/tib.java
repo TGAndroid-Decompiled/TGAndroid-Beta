@@ -1,7 +1,28 @@
 package defpackage;
-public final class tib extends g4f {
-    public static final tib b = new g4f();
-    public static final tib c = new g4f();
-    public static final tib d = new g4f();
-    public static final tib e = new g4f();
+
+import java.io.IOException;
+public abstract class tib extends Exception {
+    public final String a;
+
+    public tib(String str, String str2) {
+        super(str, null);
+        this.a = str2;
+    }
+
+    @Override
+    public final String toString() {
+        String str;
+        String str2 = this.a;
+        if (str2 != null) {
+            str = m00.i("; request-id: ", str2);
+        } else {
+            str = "";
+        }
+        return m00.k(new StringBuilder(), super.toString(), str);
+    }
+
+    public tib(String str, String str2, IOException iOException) {
+        super(str, iOException);
+        this.a = str2;
+    }
 }

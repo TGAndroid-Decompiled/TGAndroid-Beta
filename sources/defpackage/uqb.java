@@ -1,101 +1,105 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Typeface;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class uqb extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+public final class uqb extends o54 {
+    public final Paint n;
+    private Path r;
 
-    public uqb(Context context) {
-        super(context);
-        int i;
-        int i2;
-        int i3;
-        setWillNotDraw(false);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        vo8.w(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        if (ue6.a0) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        textView.setGravity(i | 16);
-        if (ue6.a0) {
-            i2 = 5;
-        } else {
-            i2 = 3;
-        }
-        addView(textView, rxe.d(-2, -1.0f, i2 | 48, 21.0f, 0.0f, 21.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        textView2.setTextSize(1, 16.0f);
-        textView2.setTypeface(gl.o());
-        textView2.setLines(1);
-        textView2.setMaxLines(1);
-        textView2.setSingleLine(true);
-        textView2.setEllipsize(truncateAt);
-        if (ue6.a0) {
-            i3 = 3;
-        } else {
-            i3 = 5;
-        }
-        textView2.setGravity(i3 | 16);
-        addView(textView2, rxe.d(-2, -1.0f, (ue6.a0 ? 3 : 5) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
-    }
-
-    public final void a(String str, String str2, boolean z) {
-        TextView textView = this.a;
-        textView.setText(str);
-        TextView textView2 = this.b;
-        if (str2 != null) {
-            textView2.setText(str2);
-            textView2.setVisibility(0);
-        } else {
-            textView2.setVisibility(4);
-        }
-        if (z) {
-            int i = zsb.G6;
-            setTag(Integer.valueOf(i));
-            xtb.X(textView, i, null);
-            xtb.X(textView2, i, null);
-            textView.setTypeface(gl.o());
-            textView2.setTypeface(gl.o());
-        } else {
-            int i2 = zsb.z6;
-            setTag(Integer.valueOf(i2));
-            xtb.X(textView, i2, null);
-            xtb.X(textView2, i2, null);
-            Typeface typeface = Typeface.DEFAULT;
-            textView.setTypeface(typeface);
-            textView2.setTypeface(typeface);
-        }
-        requestLayout();
+    public uqb(vqb vqbVar, Context context) {
+        super(vqbVar, context);
+        Paint paint = new Paint(1);
+        this.n = paint;
+        this.r = new Path();
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), gl.M(40.0f));
-        int measuredWidth = ((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - gl.M(34.0f);
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(measuredWidth / 2, Integer.MIN_VALUE);
-        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824);
-        TextView textView = this.b;
-        textView.measure(makeMeasureSpec, makeMeasureSpec2);
-        this.a.measure(View.MeasureSpec.makeMeasureSpec((measuredWidth - textView.getMeasuredWidth()) - gl.M(8.0f), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824));
+    public final int a(float f, float f2) {
+        float M = gl.M(19.5f);
+        float M2 = gl.M(1.0f) + M;
+        float f3 = M2 * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f3;
+        float z = pp1.z(getMeasuredHeight(), f3, 2.0f, M2);
+        if (f > M2 - M && f2 > z - M && f < M2 + M && f2 < z + M) {
+            return 1;
+        }
+        float f4 = M2 + measuredWidth;
+        if (f > f4 - M && f2 > z - M && f < f4 + M && f2 < z + M) {
+            return 2;
+        }
+        return 0;
     }
 
-    public void setTextColor(int i) {
-        this.a.setTextColor(i);
-    }
-
-    public void setTextValueColor(int i) {
-        this.b.setTextColor(i);
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        super.onDraw(canvas);
+        int saveCount = canvas.getSaveCount();
+        float showAlpha = getShowAlpha();
+        if (showAlpha <= 0.0f) {
+            return;
+        }
+        if (showAlpha < 1.0f) {
+            int i = (int) (showAlpha * 255.0f);
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
+        } else {
+            canvas2 = canvas;
+        }
+        float O = gl.O(5.66f);
+        float M = gl.M(2.0f) + O + gl.M(15.0f);
+        float f = M * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f;
+        float measuredHeight = getMeasuredHeight() - f;
+        RectF rectF = gl.P;
+        float f2 = M + measuredWidth;
+        float f3 = M + measuredHeight;
+        rectF.set(M, M, f2, f3);
+        float M2 = gl.M(12.0f);
+        float min = Math.min(M2, measuredWidth / 2.0f);
+        float f4 = measuredHeight / 2.0f;
+        float min2 = Math.min(M2, f4);
+        this.r.rewind();
+        float f5 = min * 2.0f;
+        float f6 = M + f5;
+        float f7 = 2.0f * min2;
+        float f8 = M + f7;
+        rectF.set(M, M, f6, f8);
+        this.r.arcTo(rectF, 180.0f, 90.0f);
+        float f9 = f2 - f5;
+        rectF.set(f9, M, f2, f8);
+        this.r.arcTo(rectF, 270.0f, 90.0f);
+        Path path = this.r;
+        Paint paint = this.a;
+        canvas2.drawPath(path, paint);
+        this.r.rewind();
+        float f10 = f3 - f7;
+        rectF.set(M, f10, f6, f3);
+        this.r.arcTo(rectF, 180.0f, -90.0f);
+        rectF.set(f9, f10, f2, f3);
+        this.r.arcTo(rectF, 90.0f, -90.0f);
+        canvas2.drawPath(this.r, paint);
+        float f11 = M + f4;
+        Paint paint2 = this.c;
+        canvas2.drawCircle(M, f11, O, paint2);
+        Paint paint3 = this.b;
+        canvas2.drawCircle(M, f11, (O - gl.M(1.0f)) + 1.0f, paint3);
+        canvas2.drawCircle(f2, f11, O, paint2);
+        canvas2.drawCircle(f2, f11, (O - gl.M(1.0f)) + 1.0f, paint3);
+        canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+        float f12 = M + min2;
+        float f13 = f3 - min2;
+        canvas.drawLine(M, f12, M, f13, paint);
+        canvas.drawLine(f2, f12, f2, f13, paint);
+        Paint paint4 = this.n;
+        canvas.drawCircle(f2, f11, (gl.M(1.0f) + O) - 1.0f, paint4);
+        canvas.drawCircle(M, f11, (O + gl.M(1.0f)) - 1.0f, paint4);
+        canvas.restoreToCount(saveCount);
     }
 }

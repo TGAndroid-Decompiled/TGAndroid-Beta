@@ -1,110 +1,106 @@
 package defpackage;
 
+import android.net.Uri;
+import android.os.Build;
+import android.os.SystemClock;
 import java.io.IOException;
-import java.util.Arrays;
-import java.util.LinkedHashMap;
+import java.util.Collections;
+import java.util.List;
 import java.util.Map;
-public final class ipe extends xpe {
-    public final int a;
-    public final utd b;
-
-    public ipe(utd utdVar) {
-        utdVar.getClass();
-        this.b = utdVar;
-        vec u = utdVar.entrySet().u();
+public abstract class ipe {
+    public static sv6 a(n83 n83Var, String str, byte[] bArr, Map map) {
+        Throwable th;
+        Map map2;
+        List list;
+        byte[] b;
+        t83 t83Var;
+        a7b a7bVar = new a7b(n83Var);
+        Map map3 = Collections.EMPTY_MAP;
+        Uri parse = Uri.parse(str);
+        x1f.l(parse, "The uri must be set.");
+        t83 t83Var2 = new t83(parse, 2, bArr, map, 0L, -1L, null, 1);
         int i = 0;
-        while (u.hasNext()) {
-            Map.Entry entry = (Map.Entry) u.next();
-            int a = ((xpe) entry.getKey()).a();
-            i = i < a ? a : i;
-            int a2 = ((xpe) entry.getValue()).a();
-            if (i < a2) {
-                i = a2;
+        t83 t83Var3 = t83Var2;
+        while (true) {
+            try {
+                r83 r83Var = new r83(a7bVar, t83Var3);
+                try {
+                    b = v51.b(r83Var);
+                    t83Var = t83Var2;
+                } catch (ol5 e) {
+                    e = e;
+                }
+                try {
+                    od6 od6Var = new od6(-1L, t83Var, SystemClock.elapsedRealtime());
+                    od6Var.d = a7bVar.c;
+                    od6Var.e = a7bVar.d;
+                    od6Var.g = b.length;
+                    pd6 pd6Var = new pd6(od6Var);
+                    jl4 jl4Var = new jl4(b);
+                    jl4Var.c = pd6Var;
+                    sv6 sv6Var = new sv6(jl4Var);
+                    String str2 = jhc.a;
+                    try {
+                        r83Var.close();
+                    } catch (IOException unused) {
+                    }
+                    return sv6Var;
+                } catch (ol5 e2) {
+                    e = e2;
+                    t83Var2 = t83Var;
+                    try {
+                        int i2 = e.c;
+                        String str3 = null;
+                        if ((i2 == 307 || i2 == 308) && i < 5 && (map2 = e.d) != null && (list = (List) map2.get("Location")) != null && !list.isEmpty()) {
+                            str3 = (String) list.get(0);
+                        }
+                        if (str3 != null) {
+                            i++;
+                            s83 a = t83Var3.a();
+                            a.a = Uri.parse(str3);
+                            t83Var3 = a.a();
+                            String str4 = jhc.a;
+                            try {
+                                r83Var.close();
+                            } catch (IOException unused2) {
+                            }
+                        } else {
+                            throw e;
+                        }
+                    } catch (Throwable th2) {
+                        th = th2;
+                        Throwable th3 = th;
+                        String str5 = jhc.a;
+                        try {
+                            r83Var.close();
+                        } catch (IOException unused3) {
+                        }
+                        throw th3;
+                    }
+                } catch (Throwable th4) {
+                    th = th4;
+                    Throwable th32 = th;
+                    String str52 = jhc.a;
+                    r83Var.close();
+                    throw th32;
+                }
+            } catch (Exception e3) {
+                throw new tv6(t83Var2, a7bVar.c, a7bVar.a.getResponseHeaders(), a7bVar.b, e3);
             }
         }
-        int i2 = i + 1;
-        this.a = i2;
-        if (i2 <= 8) {
-            return;
-        }
-        throw new IOException("Exceeded cutoff limit for max depth of cbor value");
     }
 
-    @Override
-    public final int a() {
-        return this.a;
-    }
-
-    @Override
-    public final int compareTo(Object obj) {
-        int compareTo;
-        xpe xpeVar = (xpe) obj;
-        int zza = xpeVar.zza();
-        int c = xpe.c((byte) -96);
-        if (c != zza) {
-            return c - xpeVar.zza();
-        }
-        utd utdVar = ((ipe) xpeVar).b;
-        utd utdVar2 = this.b;
-        if (utdVar2.d.size() != utdVar.d.size()) {
-            return utdVar2.d.size() - utdVar.d.size();
-        }
-        vec u = utdVar2.entrySet().u();
-        vec u2 = utdVar.entrySet().u();
-        do {
-            if (!u.hasNext() && !u2.hasNext()) {
-                return 0;
-            }
-            Map.Entry entry = (Map.Entry) u.next();
-            Map.Entry entry2 = (Map.Entry) u2.next();
-            int compareTo2 = ((xpe) entry.getKey()).compareTo((xpe) entry2.getKey());
-            if (compareTo2 != 0) {
-                return compareTo2;
-            }
-            compareTo = ((xpe) entry.getValue()).compareTo((xpe) entry2.getValue());
-        } while (compareTo == 0);
-        return compareTo;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
+    public static boolean b(Throwable th) {
+        if (Build.VERSION.SDK_INT == 34 && (th instanceof NoSuchMethodError) && th.getMessage() != null && th.getMessage().contains("Landroid/media/NotProvisionedException;.<init>(")) {
             return true;
         }
-        if (obj == null || ipe.class != obj.getClass()) {
-            return false;
-        }
-        return this.b.equals(((ipe) obj).b);
+        return false;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(xpe.c((byte) -96)), this.b});
-    }
-
-    public final String toString() {
-        utd utdVar = this.b;
-        if (utdVar.isEmpty()) {
-            return "{}";
+    public static boolean c(Throwable th) {
+        if (Build.VERSION.SDK_INT == 34 && (th instanceof NoSuchMethodError) && th.getMessage() != null && th.getMessage().contains("Landroid/media/ResourceBusyException;.<init>(")) {
+            return true;
         }
-        LinkedHashMap linkedHashMap = new LinkedHashMap();
-        vec u = utdVar.entrySet().u();
-        while (u.hasNext()) {
-            Map.Entry entry = (Map.Entry) u.next();
-            linkedHashMap.put(((xpe) entry.getKey()).toString().replace("\n", "\n  "), ((xpe) entry.getValue()).toString().replace("\n", "\n  "));
-        }
-        ?? obj = new Object();
-        StringBuilder sb = new StringBuilder("{\n  ");
-        try {
-            maf.a(sb, linkedHashMap.entrySet().iterator(), obj);
-            sb.append("\n}");
-            return sb.toString();
-        } catch (IOException e) {
-            h27.c(e);
-            return null;
-        }
-    }
-
-    @Override
-    public final int zza() {
-        return xpe.c((byte) -96);
+        return false;
     }
 }

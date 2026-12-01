@@ -2,93 +2,68 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class ll9 extends Drawable {
-    public final Context a;
-    public final Drawable b;
-    public Drawable c;
-    public int d;
-    public int e;
-    public Drawable f;
-    public boolean g;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.HorizontalScrollView;
+public final class ll9 extends HorizontalScrollView {
+    public final vn3 a;
+    public final lm b;
+    public final lm c;
+    public final ql9 d;
 
-    public ll9(Context context, int i) {
-        Drawable e = m00.e(context, i);
-        this.d = zsb.d6;
-        this.g = true;
-        this.a = context;
-        this.b = e;
+    public ll9(ql9 ql9Var, Context context) {
+        super(context);
+        this.d = ql9Var;
+        this.a = new vn3((byte) 8);
+        q53 q53Var = q53.h;
+        this.b = new lm(300L, this, q53Var);
+        this.c = new lm(300L, this, q53Var);
     }
 
-    public final void a(boolean z) {
-        if (this.g == z) {
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        float d = this.b.d(canScrollHorizontally(-1));
+        float d2 = this.c.d(canScrollHorizontally(1));
+        int i = (d > 0.0f ? 1 : (d == 0.0f ? 0 : -1));
+        if (i <= 0 && d2 <= 0.0f) {
+            canvas2 = canvas;
+        } else {
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(getScrollX(), 0.0f, getWidth() + getScrollX(), getHeight(), 255, 31);
+        }
+        super.dispatchDraw(canvas2);
+        if (i <= 0 && d2 <= 0.0f) {
             return;
         }
-        this.g = z;
-        invalidateSelf();
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        int centerX = bounds.centerX();
-        int centerY = bounds.centerY();
-        Drawable drawable = this.b;
-        drawable.setBounds(pp1.A(2, centerX, drawable), pp1.y(2, centerY, drawable), pp1.w(2, centerX, drawable), pp1.i(2, centerY, drawable));
-        drawable.draw(canvas);
-        if (this.g) {
-            int M = gl.M(9.0f) + centerX;
-            int M2 = gl.M(9.0f) + centerY;
-            int w0 = zsb.w0(null, this.d, false);
-            Drawable drawable2 = this.c;
-            Context context = this.a;
-            if (drawable2 == null) {
-                Drawable e = m00.e(context, 2131232776);
-                this.c = e;
-                this.e = w0;
-                e.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.SRC_IN));
-            }
-            if (w0 != this.e) {
-                Drawable drawable3 = this.c;
-                this.e = w0;
-                drawable3.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.SRC_IN));
-            }
-            if (this.f == null) {
-                this.f = m00.e(context, 2131232775);
-            }
-            this.c.setBounds(M - gl.M(9.0f), M2 - gl.M(9.0f), gl.M(9.0f) + M, gl.M(9.0f) + M2);
-            this.c.draw(canvas);
-            this.f.setBounds(M - gl.M(9.0f), M2 - gl.M(9.0f), gl.M(9.0f) + M, gl.M(9.0f) + M2);
-            this.f.draw(canvas);
+        canvas2.save();
+        vn3 vn3Var = this.a;
+        if (i > 0) {
+            RectF rectF = gl.P;
+            rectF.set(getScrollX(), 0.0f, gl.M(48.0f) + getScrollX(), getHeight());
+            vn3Var.s(canvas2, rectF, 0, d);
         }
+        if (d2 > 0.0f) {
+            RectF rectF2 = gl.P;
+            rectF2.set((getWidth() + getScrollX()) - gl.M(48.0f), 0.0f, getWidth() + getScrollX(), getHeight());
+            vn3Var.s(canvas2, rectF2, 2, d2);
+        }
+        canvas2.restore();
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        return Math.max(gl.M(38.0f), this.b.getIntrinsicHeight());
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return Math.max(gl.M(38.0f), this.b.getIntrinsicWidth());
-    }
-
-    @Override
-    public final int getOpacity() {
-        return this.b.getOpacity();
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.b.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.b.setColorFilter(colorFilter);
+    public final void onMeasure(int i, int i2) {
+        int mode = View.MeasureSpec.getMode(i);
+        if (mode == 1073741824) {
+            super.onMeasure(i, i2);
+            return;
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 0), i2);
+        int measuredWidth = getMeasuredWidth();
+        int i3 = this.d.l0;
+        if (mode == Integer.MIN_VALUE) {
+            i3 = Math.min(i3, View.MeasureSpec.getSize(i));
+        }
+        setMeasuredDimension(Math.min(measuredWidth, i3), getMeasuredHeight());
     }
 }

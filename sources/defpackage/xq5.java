@@ -1,20 +1,23 @@
 package defpackage;
 
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public interface xq5 {
-    void H(float f);
+public final class xq5 {
+    public final TLObject a;
+    public TLRPC.User b;
+    public final byte c;
+    public final boolean d;
+    public boolean e;
 
-    void O(boolean z, boolean z2);
-
-    void T();
-
-    void U(TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize);
-
-    boolean d();
-
-    oh8 getCloseIntoObject();
-
-    String getInitialSearchString();
-
-    boolean x();
+    public xq5(int i, TLObject tLObject) {
+        boolean z;
+        this.a = tLObject;
+        this.c = i;
+        if ((tLObject instanceof TLRPC.User) && ((TLRPC.User) tLObject).self) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.d = z;
+    }
 }

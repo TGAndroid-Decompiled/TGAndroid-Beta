@@ -1,17 +1,6 @@
 package defpackage;
-public final class wde implements dv7 {
-    public static final wde a = new Object();
-
-    static {
-        ksb.z(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, new lgd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public final class wde extends cee {
+    public wde() {
+        super("Protocol message tag had invalid wire type.");
     }
 }

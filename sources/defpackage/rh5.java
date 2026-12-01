@@ -1,40 +1,48 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class rh5 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final th5 b;
+import android.content.Context;
+import android.util.SparseArray;
+public final class rh5 extends eoa {
+    public final uh5 x2;
 
-    public rh5(th5 th5Var, byte b) {
-        this.a = b;
-        this.b = th5Var;
+    public rh5(uh5 uh5Var, Context context, wna wnaVar, uh5 uh5Var2, qh5 qh5Var, ysb ysbVar) {
+        super(context, 0L, wnaVar, 0, null, null, null, 8, 0, uh5Var2, qh5Var, 0, ysbVar, null);
+        this.x2 = uh5Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        vv1 vv1Var;
-        eu euVar;
-        byte b = this.a;
-        th5 th5Var = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                th5Var.x = floatValue;
-                th5Var.e.setTranslationY(floatValue * gl.M(48.0f));
-                th5Var.e.setPadding(0, 0, 0, (int) (th5Var.x * gl.M(48.0f)));
-                return;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                th5Var.F = floatValue2;
-                th5Var.n.setScaleX(gl.S1(0.95f, 1.0f, floatValue2));
-                th5Var.n.setScaleY(gl.S1(0.95f, 1.0f, th5Var.F));
-                wr1 wr1Var = th5Var.f;
-                if (wr1Var != null && (vv1Var = wr1Var.a) != null && (euVar = vv1Var.a4) != null) {
-                    euVar.setScaleX(gl.S1(1.0f, 0.95f, th5Var.F));
-                    th5Var.f.a.a4.setScaleY(gl.S1(1.0f, 0.95f, th5Var.F));
-                }
-                th5Var.h.setAlpha(th5Var.F);
-                return;
-        }
+    public final int getInitialTab() {
+        return 8;
+    }
+
+    @Override
+    public final String getStoriesHashtag() {
+        return this.x2.b;
+    }
+
+    @Override
+    public final String getStoriesHashtagUsername() {
+        return this.x2.c;
+    }
+
+    @Override
+    public final boolean q0() {
+        return true;
+    }
+
+    @Override
+    public final void J0(SparseArray sparseArray) {
+    }
+
+    @Override
+    public final void R0(boolean z) {
+    }
+
+    @Override
+    public final void T0(float f) {
+    }
+
+    @Override
+    public final void l1(boolean z) {
     }
 }

@@ -51,7 +51,7 @@ public final class s53 {
 
     static {
         new s53("", null, null, null, -3.4028235E38f, Integer.MIN_VALUE, Integer.MIN_VALUE, -3.4028235E38f, Integer.MIN_VALUE, Integer.MIN_VALUE, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, Integer.MIN_VALUE, 0.0f, 0);
-        String str = ghc.a;
+        String str = jhc.a;
         s = "0";
         t = "h";
         u = "1";
@@ -84,7 +84,7 @@ public final class s53 {
             } else {
                 z3 = false;
             }
-            u1f.f(z3);
+            x1f.f(z3);
         }
         if (charSequence instanceof Spanned) {
             this.a = SpannedString.valueOf(charSequence);
@@ -113,9 +113,9 @@ public final class s53 {
     }
 
     public final Bundle a() {
-        mw9[] mw9VarArr;
-        gqb[] gqbVarArr;
-        etc[] etcVarArr;
+        pw9[] pw9VarArr;
+        jqb[] jqbVarArr;
+        htc[] htcVarArr;
         Bundle bundle = new Bundle();
         CharSequence charSequence = this.a;
         if (charSequence != null) {
@@ -124,29 +124,29 @@ public final class s53 {
                 Spanned spanned = (Spanned) charSequence;
                 String str = u63.a;
                 ArrayList<? extends Parcelable> arrayList = new ArrayList<>();
-                for (mw9 mw9Var : (mw9[]) spanned.getSpans(0, spanned.length(), mw9.class)) {
-                    mw9Var.getClass();
+                for (pw9 pw9Var : (pw9[]) spanned.getSpans(0, spanned.length(), pw9.class)) {
+                    pw9Var.getClass();
                     Bundle bundle2 = new Bundle();
-                    bundle2.putString(mw9.c, mw9Var.a);
-                    bundle2.putInt(mw9.d, mw9Var.b);
-                    arrayList.add(u63.a(spanned, mw9Var, 1, bundle2));
+                    bundle2.putString(pw9.c, pw9Var.a);
+                    bundle2.putInt(pw9.d, pw9Var.b);
+                    arrayList.add(u63.a(spanned, pw9Var, 1, bundle2));
                 }
-                for (gqb gqbVar : (gqb[]) spanned.getSpans(0, spanned.length(), gqb.class)) {
-                    gqbVar.getClass();
+                for (jqb jqbVar : (jqb[]) spanned.getSpans(0, spanned.length(), jqb.class)) {
+                    jqbVar.getClass();
                     Bundle bundle3 = new Bundle();
-                    bundle3.putInt(gqb.d, gqbVar.a);
-                    bundle3.putInt(gqb.e, gqbVar.b);
-                    bundle3.putInt(gqb.f, gqbVar.c);
-                    arrayList.add(u63.a(spanned, gqbVar, 2, bundle3));
+                    bundle3.putInt(jqb.d, jqbVar.a);
+                    bundle3.putInt(jqb.e, jqbVar.b);
+                    bundle3.putInt(jqb.f, jqbVar.c);
+                    arrayList.add(u63.a(spanned, jqbVar, 2, bundle3));
                 }
-                for (al5 al5Var : (al5[]) spanned.getSpans(0, spanned.length(), al5.class)) {
-                    arrayList.add(u63.a(spanned, al5Var, 3, null));
+                for (bl5 bl5Var : (bl5[]) spanned.getSpans(0, spanned.length(), bl5.class)) {
+                    arrayList.add(u63.a(spanned, bl5Var, 3, null));
                 }
-                for (etc etcVar : (etc[]) spanned.getSpans(0, spanned.length(), etc.class)) {
-                    etcVar.getClass();
+                for (htc htcVar : (htc[]) spanned.getSpans(0, spanned.length(), htc.class)) {
+                    htcVar.getClass();
                     Bundle bundle4 = new Bundle();
-                    bundle4.putString(etc.b, etcVar.a);
-                    arrayList.add(u63.a(spanned, etcVar, 4, bundle4));
+                    bundle4.putString(htc.b, htcVar.a);
+                    arrayList.add(u63.a(spanned, htcVar, 4, bundle4));
                 }
                 if (!arrayList.isEmpty()) {
                     bundle.putParcelableArrayList(t, arrayList);

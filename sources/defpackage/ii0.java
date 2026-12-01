@@ -21,7 +21,7 @@ public final class ii0 implements Runnable {
                     ni0Var.o(Collections.singletonList(ni0.k), new ji0(ni0Var, (byte) 0));
                     return;
                 } catch (Exception e) {
-                    zd4.g(e, true);
+                    ae4.g(e, true);
                     return;
                 }
             default:

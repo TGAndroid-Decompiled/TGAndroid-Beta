@@ -1,46 +1,62 @@
 package defpackage;
 
-import android.net.Uri;
-import java.util.Map;
-import org.telegram.messenger.secretmedia.ExtendedDefaultDataSource;
-public final class hkc implements n83 {
-    public final ExtendedDefaultDataSource a;
-    public final long b;
+import java.nio.ByteBuffer;
+public final class hkc extends o3 {
+    public static final mi4 h;
+    public static final mi4 n;
+    public static final mi4 r;
+    public int e;
+    public int[] f;
 
-    public hkc(ExtendedDefaultDataSource extendedDefaultDataSource, long j) {
-        this.a = extendedDefaultDataSource;
-        this.b = j;
+    static {
+        ba4 ba4Var = new ba4(hkc.class, "VideoMediaHeaderBox.java");
+        h = ba4Var.e(ba4Var.d("getGraphicsmode", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "", "", "int"));
+        n = ba4Var.e(ba4Var.d("getOpcolor", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "", "", "[I"));
+        r = ba4Var.e(ba4Var.d("toString", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "", "", "java.lang.String"));
+        ba4Var.e(ba4Var.d("setOpcolor", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "[I", "opcolor", "void"));
+        ba4Var.e(ba4Var.d("setGraphicsmode", "com.coremedia.iso.boxes.VideoMediaHeaderBox", "int", "graphicsmode", "void"));
     }
 
     @Override
-    public final void addTransferListener(v7c v7cVar) {
-        this.a.addTransferListener(v7cVar);
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        this.e = wve.f(byteBuffer);
+        this.f = new int[3];
+        for (int i = 0; i < 3; i++) {
+            this.f[i] = wve.f(byteBuffer);
+        }
     }
 
     @Override
-    public final void close() {
-        this.a.close();
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        yve.d(this.e, byteBuffer);
+        for (int i : this.f) {
+            yve.d(i, byteBuffer);
+        }
     }
 
     @Override
-    public final Map getResponseHeaders() {
-        return this.a.getResponseHeaders();
+    public final long getContentSize() {
+        return 12L;
     }
 
-    @Override
-    public final Uri getUri() {
-        return this.a.getUri();
-    }
-
-    @Override
-    public final long open(t83 t83Var) {
-        s83 a = t83Var.a();
-        a.e = t83Var.e + this.b;
-        return this.a.open(a.a());
-    }
-
-    @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        return this.a.read(bArr, i, i2);
+    public final String toString() {
+        d4d b = ba4.b(r, this, this);
+        ug9.a().getClass();
+        ug9.b(b);
+        StringBuilder sb = new StringBuilder("VideoMediaHeaderBox[graphicsmode=");
+        pp1.r(ba4.b(h, this, this));
+        sb.append(this.e);
+        sb.append(";opcolor0=");
+        mi4 mi4Var = n;
+        pp1.r(ba4.b(mi4Var, this, this));
+        sb.append(this.f[0]);
+        sb.append(";opcolor1=");
+        pp1.r(ba4.b(mi4Var, this, this));
+        sb.append(this.f[1]);
+        sb.append(";opcolor2=");
+        pp1.r(ba4.b(mi4Var, this, this));
+        return mm9.k(sb, this.f[2], "]");
     }
 }

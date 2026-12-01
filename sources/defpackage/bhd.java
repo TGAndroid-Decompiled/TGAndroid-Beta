@@ -1,52 +1,58 @@
 package defpackage;
+public final class bhd extends lhd {
+    public final transient lhd r;
 
-import android.content.Context;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-import java.util.HashMap;
-public abstract class bhd {
-    public static final oh6 a = new oh6("CastDynamiteModule", null);
-
-    public static uhd a(Context context, zd1 zd1Var, xmd xmdVar, HashMap hashMap) {
-        uhd k9dVar;
-        whd b = b(context);
-        fv7 fv7Var = new fv7(context.getApplicationContext());
-        Parcel R = b.R();
-        pqd.d(R, fv7Var);
-        pqd.c(R, zd1Var);
-        pqd.d(R, xmdVar);
-        R.writeMap(hashMap);
-        Parcel T = b.T(R, 1);
-        IBinder readStrongBinder = T.readStrongBinder();
-        int i = qhd.b;
-        if (readStrongBinder == null) {
-            k9dVar = 0;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.ICastContext");
-            if (queryLocalInterface instanceof uhd) {
-                k9dVar = (uhd) queryLocalInterface;
-            } else {
-                k9dVar = new k9d(readStrongBinder, "com.google.android.gms.cast.framework.ICastContext", (byte) 3);
-            }
-        }
-        T.recycle();
-        return k9dVar;
+    public bhd(lhd lhdVar) {
+        super((byte) 3);
+        this.r = lhdVar;
     }
 
-    public static whd b(Context context) {
-        try {
-            IBinder b = du3.c(context, du3.b, "com.google.android.gms.cast.framework.dynamite").b("com.google.android.gms.cast.framework.internal.CastDynamiteModuleImpl");
-            if (b == null) {
-                return null;
-            }
-            IInterface queryLocalInterface = b.queryLocalInterface("com.google.android.gms.cast.framework.internal.ICastDynamiteModule");
-            if (queryLocalInterface instanceof whd) {
-                return (whd) queryLocalInterface;
-            }
-            return new k9d(b, "com.google.android.gms.cast.framework.internal.ICastDynamiteModule", (byte) 3);
-        } catch (au3 e) {
-            throw new Exception(e);
+    @Override
+    public final boolean contains(Object obj) {
+        return this.r.contains(obj);
+    }
+
+    @Override
+    public final Object get(int i) {
+        lhd lhdVar = this.r;
+        qef.a(i, lhdVar.size());
+        return lhdVar.get((lhdVar.size() - 1) - i);
+    }
+
+    @Override
+    public final int indexOf(Object obj) {
+        lhd lhdVar = this.r;
+        int lastIndexOf = lhdVar.lastIndexOf(obj);
+        if (lastIndexOf < 0) {
+            return -1;
         }
+        return (lhdVar.size() - 1) - lastIndexOf;
+    }
+
+    @Override
+    public final int lastIndexOf(Object obj) {
+        lhd lhdVar = this.r;
+        int indexOf = lhdVar.indexOf(obj);
+        if (indexOf < 0) {
+            return -1;
+        }
+        return (lhdVar.size() - 1) - indexOf;
+    }
+
+    @Override
+    public final int size() {
+        return this.r.size();
+    }
+
+    @Override
+    public final lhd y() {
+        return this.r;
+    }
+
+    @Override
+    public final lhd subList(int i, int i2) {
+        lhd lhdVar = this.r;
+        qef.b(i, i2, lhdVar.size());
+        return lhdVar.subList(lhdVar.size() - i2, lhdVar.size() - i).y();
     }
 }

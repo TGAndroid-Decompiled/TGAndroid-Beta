@@ -1,157 +1,56 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Path;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.Spanned;
-import android.text.style.ClickableSpan;
-import java.util.ArrayList;
-public final class eh8 extends oua {
-    public final krb V;
-    public ArrayList W;
-    public boolean a0;
-    public Layout b0;
-    public cm c0;
-    public boolean d0;
-    public ae6 e0;
-    public Layout f0;
-    private Path g0;
+import org.telegram.ui.PhotoViewer;
+public final class eh8 extends v7b {
+    private final Path t0;
+    public boolean u0;
+    public final lm v0;
+    public final PhotoViewer w0;
 
-    public eh8(Context context, ch8 ch8Var, krb krbVar, final ihc ihcVar, final khc khcVar) {
-        super(context);
-        setClearLinkOnLongPress(false);
-        setDisablePaddingsOffsetY(false);
-        this.G = new s96(this) {
-            public final eh8 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void a(ClickableSpan clickableSpan) {
-                byte b = r3;
-                Object obj = ihcVar;
-                eh8 eh8Var = this.b;
-                switch (b) {
-                    case 0:
-                        ((ihc) obj).a(clickableSpan, eh8Var);
-                        return;
-                    default:
-                        ((khc) obj).a(clickableSpan, eh8Var, new b58(eh8Var, (byte) 22));
-                        return;
-                }
-            }
-        };
-        this.H = new s96(this) {
-            public final eh8 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void a(ClickableSpan clickableSpan) {
-                byte b = r3;
-                Object obj = khcVar;
-                eh8 eh8Var = this.b;
-                switch (b) {
-                    case 0:
-                        ((ihc) obj).a(clickableSpan, eh8Var);
-                        return;
-                    default:
-                        ((khc) obj).a(clickableSpan, eh8Var, new b58(eh8Var, (byte) 22));
-                        return;
-                }
-            }
-        };
-        this.V = krbVar;
-        f8f.a(this, 16.0f, 8.0f, 16.0f, 8.0f);
-        setLinkTextColor(-8796932);
-        setTextColor(-1);
-        setHighlightColor(872415231);
-        setGravity(rxe.y() | 16);
-        setTextSize(1, 16.0f);
-        setOnClickListener(new uu7(ch8Var, (byte) 15));
+    public eh8(PhotoViewer photoViewer) {
+        super(photoViewer.o5, photoViewer.F, photoViewer.w2, photoViewer.c0);
+        this.w0 = photoViewer;
+        this.t0 = new Path();
+        this.v0 = new lm(this, 0L, 420L, q53.h);
     }
 
-    @Override
-    public final void dispatchDraw(android.graphics.Canvas r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.eh8.dispatchDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        gm.release(this, this.c0);
-        this.W = e69.g(null, this.W);
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        krb krbVar = this.V;
-        if (krbVar != null && krbVar.w()) {
-            canvas.save();
-            canvas.translate(getPaddingLeft(), getPaddingTop());
-            if (getStaticTextLayout() != null && krbVar.p0 == this) {
-                krbVar.V(canvas);
-            }
-            canvas.restore();
+    public final void m(boolean z, boolean z2) {
+        this.u0 = z;
+        if (!z2) {
+            this.v0.f(z, true);
         }
-        super.onDraw(canvas);
-        if (this.b0 != getLayout()) {
-            boolean z = true;
-            int i = 0;
-            this.c0 = gm.update(0, this, this.c0, getLayout());
-            this.W = e69.g(getLayout(), this.W);
-            if (getLayout() == null || !(getLayout().getText() instanceof Spanned) || ((d69[]) ((Spanned) getLayout().getText()).getSpans(0, getLayout().getText().length(), d69.class)).length <= 0) {
-                z = false;
-            }
-            this.a0 = z;
-            if (z) {
-                i = 32;
-            }
-            f8f.a(this, 16.0f, 8.0f, i + 16, 8.0f);
-            this.b0 = getLayout();
-        }
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        super.onTextChanged(charSequence, i, i2, i3);
-        this.c0 = gm.update(0, this, this.c0, getLayout());
-        this.W = e69.g(getLayout(), this.W);
-    }
-
-    public void setLoading(boolean z) {
-        if (this.d0 == z) {
-            return;
-        }
-        this.d0 = z;
         invalidate();
     }
 
     @Override
-    public void setPressed(boolean z) {
-        boolean z2;
-        if (z != isPressed()) {
-            z2 = true;
-        } else {
-            z2 = false;
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        this.t0.rewind();
+        Path.Direction direction = Path.Direction.CW;
+        this.t0.addRoundRect(this.n0, gl.M(this.r0), gl.M(this.r0), direction);
+        canvas.clipPath(this.t0);
+        canvas.translate(-getX(), -getY());
+        PhotoViewer photoViewer = this.w0;
+        if (this == photoViewer.u5 || this == photoViewer.v5) {
+            canvas.translate(-photoViewer.t5.getX(), -photoViewer.t5.getY());
         }
-        super.setPressed(z);
-        if (z2) {
-            invalidate();
+        photoViewer.Q(canvas, this.m0, -13948117, 855638016, false, true, false);
+        float d = this.v0.d(this.u0);
+        if (d > 0.0f) {
+            canvas.drawColor(ctb.p1(d, -1));
         }
+        setTextColor(yn2.f(d, -1, -16777216));
+        canvas.restore();
+        super.onDraw(canvas);
     }
 
     @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.e0 && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
+    public final void onDrawForeground(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.t0);
+        super.onDrawForeground(canvas);
+        canvas.restore();
     }
 }

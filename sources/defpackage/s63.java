@@ -11,16 +11,16 @@ import android.view.GestureDetector;
 import android.view.Menu;
 import android.view.MotionEvent;
 import java.util.HashSet;
-public abstract class s63 extends fv3 implements ssb {
-    public final vsb f2;
-    public final sq3 g2;
+public abstract class s63 extends gv3 implements vsb {
+    public final ysb f2;
+    public final tq3 g2;
     public Runnable h2;
     public int i2;
 
-    public s63(int i, vsb vsbVar, Context context) {
-        super(context, vsbVar);
-        this.f2 = vsbVar;
-        this.g2 = new sq3(getContext(), new GestureDetector.SimpleOnGestureListener());
+    public s63(int i, ysb ysbVar, Context context) {
+        super(context, ysbVar);
+        this.f2 = ysbVar;
+        this.g2 = new tq3(getContext(), new GestureDetector.SimpleOnGestureListener());
         setBackground(null);
         setIncludeFontPadding(true);
         setShowSoftInputOnFocus(false);
@@ -31,14 +31,14 @@ public abstract class s63 extends fv3 implements ssb {
         setTextSize(1, 22.0f);
         setGravity(80);
         setPadding(gl.M(18.0f), gl.M(4.0f), gl.M(18.0f), gl.M(12.0f));
-        xtb.X(this, zsb.Le, vsbVar);
-        xtb.G(this, zsb.Yc, vsbVar);
-        xtb.C(this, zsb.lg, vsbVar);
-        int i2 = zsb.Me;
-        xtb.l(this, 34, i2, vsbVar);
-        xtb.D(this, i2, vsbVar);
-        xtb.l(this, 30, zsb.Ne, vsbVar);
-        xtb.l(this, 36, zsb.mg, vsbVar);
+        aub.X(this, ctb.Le, ysbVar);
+        aub.G(this, ctb.Yc, ysbVar);
+        aub.C(this, ctb.lg, ysbVar);
+        int i2 = ctb.Me;
+        aub.l(this, 34, i2, ysbVar);
+        aub.D(this, i2, ysbVar);
+        aub.l(this, 30, ctb.Ne, ysbVar);
+        aub.l(this, 36, ctb.mg, ysbVar);
         if (Build.VERSION.SDK_INT >= 28) {
             setFallbackLineSpacing(false);
         }
@@ -112,7 +112,7 @@ public abstract class s63 extends fv3 implements ssb {
     @Override
     public final void o(ActionMode actionMode, Menu menu) {
         menu.clear();
-        menu.add(2131296496, 2131296496, 0, ue6.M0(2131751555, null));
+        menu.add(2131296496, 2131296496, 0, ve6.M0(2131751555, null));
     }
 
     @Override
@@ -136,14 +136,14 @@ public abstract class s63 extends fv3 implements ssb {
 
     @Override
     public final void updateColors() {
-        vsb vsbVar = this.f2;
+        ysb ysbVar = this.f2;
         try {
-            setHintColor(zsb.v0(zsb.Me, vsbVar));
-            setCursorColor(zsb.v0(zsb.Ne, vsbVar));
-            setHandlesColor(zsb.v0(zsb.mg, vsbVar));
+            setHintColor(ctb.v0(ctb.Me, ysbVar));
+            setCursorColor(ctb.v0(ctb.Ne, ysbVar));
+            setHandlesColor(ctb.v0(ctb.mg, ysbVar));
             invalidate();
         } catch (Exception e) {
-            zd4.g(e, true);
+            ae4.g(e, true);
         }
     }
 

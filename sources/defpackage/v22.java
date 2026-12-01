@@ -1,5 +1,5 @@
 package defpackage;
-public final class v22 implements ed, c32, bx4 {
+public final class v22 implements ed, c32, cx4 {
     public final e32 a;
 
     public v22(e32 e32Var) {

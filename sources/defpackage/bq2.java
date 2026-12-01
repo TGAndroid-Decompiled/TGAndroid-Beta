@@ -28,7 +28,7 @@ public final class bq2 implements DialogInterface.OnCancelListener {
                 return;
             default:
                 ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                ((ihc) obj).a(null, "CANCELLED");
+                ((lhc) obj).a(null, "CANCELLED");
                 return;
         }
     }

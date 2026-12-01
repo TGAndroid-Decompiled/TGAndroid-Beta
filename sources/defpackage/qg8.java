@@ -1,85 +1,122 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.widget.FrameLayout;
-import java.io.File;
-import java.util.ArrayList;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.util.Property;
+import android.view.View;
 import org.telegram.ui.PhotoViewer;
-public final class qg8 extends y16 {
-    public boolean i2;
-    public final PhotoViewer j2;
+public final class qg8 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final boolean b;
+    public final PhotoViewer c;
 
-    public qg8(PhotoViewer photoViewer, Context context, Activity activity, int i, Bitmap bitmap, Bitmap bitmap2, int i2, ArrayList arrayList, jr6 jr6Var, fe8 fe8Var, vsb vsbVar) {
-        super(context, activity, i, bitmap, bitmap2, i2, arrayList, jr6Var, fe8Var, vsbVar);
-        this.j2 = photoViewer;
+    public qg8(PhotoViewer photoViewer, boolean z, byte b) {
+        this.a = b;
+        this.c = photoViewer;
+        this.b = z;
     }
 
     @Override
-    public final FrameLayout getCaptionsBulletinContainer() {
-        return this.j2.f0;
-    }
-
-    @Override
-    public final long getCaptionsTrimEnd() {
-        PhotoViewer photoViewer = this.j2;
-        uf8 uf8Var = photoViewer.Y7;
-        if (uf8Var == null) {
-            return 0L;
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        PhotoViewer photoViewer = this.c;
+        switch (b) {
+            case 1:
+                if (animator.equals(photoViewer.x)) {
+                    photoViewer.x = null;
+                    return;
+                }
+                return;
+            case 2:
+                if (animator.equals(photoViewer.M)) {
+                    photoViewer.M = null;
+                    return;
+                }
+                return;
+            case 3:
+                photoViewer.a8 = null;
+                return;
+            default:
+                super.onAnimationCancel(animator);
+                return;
         }
-        return uf8Var.getRightProgress() * ((float) photoViewer.z0());
     }
 
     @Override
-    public final long getCaptionsTrimStart() {
-        PhotoViewer photoViewer = this.j2;
-        uf8 uf8Var = photoViewer.Y7;
-        if (uf8Var == null) {
-            return 0L;
-        }
-        return uf8Var.getLeftProgress() * ((float) photoViewer.z0());
-    }
-
-    @Override
-    public final File getCaptionsVideoFile() {
+    public final void onAnimationEnd(Animator animator) {
         int i;
-        PhotoViewer photoViewer = this.j2;
-        if (photoViewer.s1 && photoViewer.d5 != null && (i = photoViewer.d2) != 1 && i != 11) {
-            return new File(photoViewer.d5);
-        }
-        return null;
-    }
-
-    @Override
-    public final long getCaptionsVideoPosition() {
-        lkc lkcVar = this.j2.G2;
-        if (lkcVar != null) {
-            return lkcVar.S();
-        }
-        return 0L;
-    }
-
-    @Override
-    public final int getPKeyboardHeight() {
-        s06 s06Var = this.j2.L1;
-        if (s06Var != null) {
-            return s06Var.l;
-        }
-        return 0;
-    }
-
-    @Override
-    public final void q0(boolean z) {
-        PhotoViewer photoViewer = this.j2;
-        if (photoViewer.G2 != null) {
-            photoViewer.H2 = false;
-            photoViewer.m();
-            if (z) {
-                photoViewer.G2.f0();
-            } else if (!photoViewer.T0()) {
-                photoViewer.G2.g0();
-            }
+        byte b = this.a;
+        boolean z = this.b;
+        PhotoViewer photoViewer = this.c;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    photoViewer.i3.setVisibility(8);
+                    return;
+                }
+                return;
+            case 1:
+                if (animator.equals(photoViewer.x)) {
+                    if (!z) {
+                        photoViewer.Y0.setVisibility(4);
+                    }
+                    photoViewer.x = null;
+                    return;
+                }
+                return;
+            case 2:
+                if (animator.equals(photoViewer.M)) {
+                    if (!z) {
+                        photoViewer.G.setVisibility(4);
+                        if (photoViewer.j0.getTag() != null) {
+                            photoViewer.j0.setVisibility(4);
+                        }
+                        if (photoViewer.R1.getTag() != null) {
+                            photoViewer.R1.setVisibility(4);
+                        }
+                    }
+                    photoViewer.M = null;
+                    return;
+                }
+                return;
+            default:
+                if (animator.equals(photoViewer.a8)) {
+                    photoViewer.a8 = new AnimatorSet();
+                    if (z) {
+                        photoViewer.U7.setVisibility(0);
+                        photoViewer.V7.setVisibility(0);
+                        AnimatorSet animatorSet = photoViewer.a8;
+                        sh8 sh8Var = photoViewer.U7;
+                        Property property = View.TRANSLATION_Y;
+                        animatorSet.playTogether(ObjectAnimator.ofFloat(sh8Var, property, 0.0f), ObjectAnimator.ofFloat(photoViewer.V7, property, 0.0f));
+                    } else {
+                        if (photoViewer.R4) {
+                            photoViewer.k0.setVisibility(8);
+                            photoViewer.k0.setAlpha(0.0f);
+                            View view = photoViewer.k0;
+                            if (photoViewer.d2 == 11) {
+                                i = -16777216;
+                            } else {
+                                i = 2130706432;
+                            }
+                            view.setBackgroundColor(i);
+                        }
+                        photoViewer.U7.setVisibility(4);
+                        photoViewer.V7.setVisibility(4);
+                        AnimatorSet animatorSet2 = photoViewer.a8;
+                        uo0 uo0Var = photoViewer.Q0;
+                        Property property2 = View.TRANSLATION_Y;
+                        animatorSet2.playTogether(ObjectAnimator.ofFloat(uo0Var, property2, 0.0f), ObjectAnimator.ofFloat(photoViewer.Q0, View.ALPHA, 1.0f), ObjectAnimator.ofFloat(photoViewer.T0, property2, 0.0f));
+                    }
+                    photoViewer.a8.addListener(new ta8(this, (byte) 12));
+                    photoViewer.a8.setDuration(200L);
+                    photoViewer.a8.setInterpolator(gl.F);
+                    photoViewer.a8.start();
+                    return;
+                }
+                return;
         }
     }
 }

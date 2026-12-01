@@ -1,26 +1,17 @@
 package defpackage;
-public final class zge extends aee {
-    public final transient Object[] r;
-    public final transient boolean s;
-    public final transient int w;
+public final class zge implements gv7 {
+    public static final zge a = new Object();
 
-    public zge(int i, int i2, Object[] objArr) {
-        super((byte) 5);
-        this.r = objArr;
-        this.s = i;
-        this.w = i2;
+    static {
+        nsb.z(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, new ogd(1)), 2)), 3)), 4)), 5)));
     }
 
     @Override
-    public final Object get(int i) {
-        zbf.a(i, this.w);
-        Object obj = this.r[(i << 1) + (this.s ? 1 : 0)];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override
-    public final int size() {
-        return this.w;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

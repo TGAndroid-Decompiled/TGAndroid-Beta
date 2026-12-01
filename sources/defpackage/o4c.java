@@ -1,21 +1,25 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class o4c extends lc9 {
-    public final byte a;
+import org.telegram.tgnet.TLRPC;
+public final class o4c extends ja {
+    public final TLRPC.TL_forumTopic c;
 
-    public o4c(byte b) {
-        this.a = b;
+    public o4c(int i, TLRPC.TL_forumTopic tL_forumTopic) {
+        super(i, true);
+        this.c = tL_forumTopic;
     }
 
-    @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        byte b = this.a;
-    }
-
-    private final void c(RecyclerView recyclerView, int i, int i2) {
-    }
-
-    private final void d(RecyclerView recyclerView, int i, int i2) {
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && o4c.class == obj.getClass()) {
+            o4c o4cVar = (o4c) obj;
+            int i = this.a;
+            if (i == o4cVar.a && i == 0 && this.c.id == o4cVar.c.id) {
+                return true;
+            }
+        }
+        return false;
     }
 }

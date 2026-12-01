@@ -2,24 +2,27 @@ package defpackage;
 
 import java.util.ArrayList;
 public final class qg7 implements Runnable {
-    public final ui7 a;
-    public final int b;
-    public final long c;
-    public final int d;
-    public final ArrayList e;
-    public final int f;
+    public final byte a;
+    public final vi7 b;
+    public final ArrayList c;
+    public final boolean d;
 
-    public qg7(ui7 ui7Var, int i, long j, int i2, ArrayList arrayList, int i3) {
-        this.a = ui7Var;
-        this.b = i;
-        this.c = j;
-        this.d = i2;
-        this.e = arrayList;
-        this.f = i3;
+    public qg7(vi7 vi7Var, boolean z, ArrayList arrayList) {
+        this.a = (byte) 2;
+        this.b = vi7Var;
+        this.d = z;
+        this.c = arrayList;
     }
 
     @Override
     public final void run() {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.qg7.run():void");
+    }
+
+    public qg7(vi7 vi7Var, ArrayList arrayList, boolean z, byte b) {
+        this.a = b;
+        this.b = vi7Var;
+        this.c = arrayList;
+        this.d = z;
     }
 }

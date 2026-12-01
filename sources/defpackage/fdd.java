@@ -1,38 +1,23 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class fdd extends fbd {
-    public final byte c;
-    public final TaskCompletionSource d;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class fdd extends c4 {
+    public static final Parcelable.Creator<fdd> CREATOR = new kbd((byte) 11);
+    public final int a;
+    public final sdd b;
 
-    public fdd(nc4 nc4Var, TaskCompletionSource taskCompletionSource, byte b) {
-        super((byte) 0);
-        this.c = b;
-        this.d = taskCompletionSource;
+    public fdd(int i, sdd sddVar) {
+        this.a = i;
+        this.b = sddVar;
     }
 
     @Override
-    public final void T(Status status, gk7 gk7Var) {
-        switch (this.c) {
-            case 0:
-                n5f.b(status, gk7Var, this.d);
-                return;
-            default:
-                super.T(status, gk7Var);
-                return;
-        }
-    }
-
-    @Override
-    public final void V(Status status, ik7 ik7Var) {
-        switch (this.c) {
-            case 1:
-                n5f.b(status, ik7Var, this.d);
-                return;
-            default:
-                super.V(status, ik7Var);
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        x3f.k(parcel, 2, this.b, i);
+        x3f.s(parcel, r);
     }
 }

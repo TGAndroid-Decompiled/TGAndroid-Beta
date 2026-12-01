@@ -13,7 +13,7 @@ public class AutoMessageHeardReceiver extends BroadcastReceiver {
         final long longExtra = intent.getLongExtra("dialog_id", 0L);
         final int intExtra = intent.getIntExtra("max_id", 0);
         final int intExtra2 = intent.getIntExtra("currentAccount", 0);
-        if (longExtra != 0 && intExtra != 0 && yfc.q(intExtra2)) {
+        if (longExtra != 0 && intExtra != 0 && bgc.q(intExtra2)) {
             final k5 a2 = k5.a(intExtra2);
             if (bh3.D(longExtra)) {
                 if (fg7.s1(a2.a).X1(Long.valueOf(longExtra)) == null) {
@@ -24,14 +24,14 @@ public class AutoMessageHeardReceiver extends BroadcastReceiver {
                                 case 0:
                                     int i = AutoMessageHeardReceiver.a;
                                     k5 k5Var = a2;
-                                    ui7 a0 = ui7.a0(k5Var.a);
+                                    vi7 a0 = vi7.a0(k5Var.a);
                                     long j = longExtra;
                                     gl.d3(new m70(k5Var, a0.j0(j), intExtra2, j, intExtra, (byte) 0));
                                     return;
                                 default:
                                     int i2 = AutoMessageHeardReceiver.a;
                                     k5 k5Var2 = a2;
-                                    ui7 a02 = ui7.a0(k5Var2.a);
+                                    vi7 a02 = vi7.a0(k5Var2.a);
                                     long j2 = longExtra;
                                     gl.d3(new m70(k5Var2, a02.Q(-j2), intExtra2, j2, intExtra, (byte) 1));
                                     return;
@@ -48,14 +48,14 @@ public class AutoMessageHeardReceiver extends BroadcastReceiver {
                             case 0:
                                 int i = AutoMessageHeardReceiver.a;
                                 k5 k5Var = a2;
-                                ui7 a0 = ui7.a0(k5Var.a);
+                                vi7 a0 = vi7.a0(k5Var.a);
                                 long j = longExtra;
                                 gl.d3(new m70(k5Var, a0.j0(j), intExtra2, j, intExtra, (byte) 0));
                                 return;
                             default:
                                 int i2 = AutoMessageHeardReceiver.a;
                                 k5 k5Var2 = a2;
-                                ui7 a02 = ui7.a0(k5Var2.a);
+                                vi7 a02 = vi7.a0(k5Var2.a);
                                 long j2 = longExtra;
                                 gl.d3(new m70(k5Var2, a02.Q(-j2), intExtra2, j2, intExtra, (byte) 1));
                                 return;

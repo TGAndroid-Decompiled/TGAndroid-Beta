@@ -1,52 +1,75 @@
 package defpackage;
 
+import android.content.Context;
 import android.view.View;
-import android.widget.LinearLayout;
-public final class y79 extends LinearLayout {
-    public boolean a;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
+public final class y79 extends bc9 {
+    public final int c;
+    public final Context d;
+    public final ysb e;
+    public final boolean f;
+    public final f89 h;
+
+    public y79(f89 f89Var, int i, Context context, ysb ysbVar, boolean z) {
+        this.h = f89Var;
+        this.c = i;
+        this.d = context;
+        this.e = ysbVar;
+        this.f = z;
+    }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        u79 u79Var = null;
-        if (!this.a) {
-            i3 = 0;
-            for (int i4 = 0; i4 < getChildCount(); i4++) {
-                if (getChildAt(i4) instanceof c89) {
-                    u79Var = ((c89) getChildAt(i4)).e;
-                    if (u79Var.getAdapter().b() == u79Var.getChildCount()) {
-                        int childCount = u79Var.getChildCount();
-                        for (int i5 = 0; i5 < childCount; i5++) {
-                            u79Var.getChildAt(i5).measure(View.MeasureSpec.makeMeasureSpec(gl.M(1000.0f), 0), i2);
-                            if (u79Var.getChildAt(i5).getMeasuredWidth() > i3) {
-                                i3 = u79Var.getChildAt(i5).getMeasuredWidth();
-                            }
-                        }
-                        i3 += gl.M(16.0f);
-                    }
-                }
-            }
+    public final int b() {
+        int i;
+        f89 f89Var = this.h;
+        int size = f89Var.n.size();
+        if (!f89Var.I.isEmpty() && !fg7.s1(this.c).M3()) {
+            i = 1;
         } else {
-            i3 = 0;
+            i = 0;
         }
-        int size = View.MeasureSpec.getSize(i);
-        if (size < gl.M(240.0f)) {
-            size = gl.M(240.0f);
+        return size + i;
+    }
+
+    @Override
+    public final int d(int i) {
+        if (i < this.h.n.size()) {
+            return 0;
         }
-        if (size > gl.M(280.0f)) {
-            size = gl.M(280.0f);
+        return 1;
+    }
+
+    @Override
+    public final void t(yc9 yc9Var, int i) {
+        if (yc9Var.f == 0) {
+            ((u79) yc9Var.a).setUserReaction((TLRPC.MessagePeerReaction) this.h.n.get(i));
         }
-        if (size < 0) {
-            size = 0;
-        }
-        if (i3 == 0 || i3 >= size) {
-            i3 = size;
-        }
-        if (u79Var != null) {
-            for (int i6 = 0; i6 < u79Var.getChildCount(); i6++) {
-                u79Var.getChildAt(i6).measure(View.MeasureSpec.makeMeasureSpec(i3, 1073741824), i2);
+    }
+
+    @Override
+    public final yc9 x(ViewGroup viewGroup, int i) {
+        FrameLayout u79Var;
+        if (i != 0) {
+            f89 f89Var = this.h;
+            v67 v67Var = f89Var.K;
+            if (v67Var != null) {
+                if (v67Var.getParent() != null) {
+                    ((ViewGroup) f89Var.K.getParent()).removeView(f89Var.K);
+                }
+            } else {
+                f89Var.e();
             }
+            Context context = this.d;
+            u79Var = new FrameLayout(context);
+            View view = new View(context);
+            aub.i(view, aub.K(0.06f, ctb.E8), this.e);
+            u79Var.addView(view, uxe.c(8.0f, -1));
+            u79Var.addView(f89Var.K, uxe.d(-1, -1.0f, 0, 0.0f, 8.0f, 0.0f, 0.0f));
+        } else {
+            u79Var = new u79(0, this.c, this.e, this.d, true, this.f);
         }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(i3, 1073741824), i2);
+        return new yc9(u79Var);
     }
 }

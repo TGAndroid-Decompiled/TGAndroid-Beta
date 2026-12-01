@@ -1,23 +1,13 @@
 package defpackage;
-
-import android.view.View;
-import org.telegram.ui.LaunchActivity;
-public final class b56 implements View.OnAttachStateChangeListener {
-    public final LaunchActivity a;
-
-    public b56(LaunchActivity launchActivity) {
-        this.a = launchActivity;
+public final class b56 extends sl4 {
+    @Override
+    public final void b() {
+        setVisibility(8);
     }
 
     @Override
-    public final void onViewAttachedToWindow(View view) {
-        LaunchActivity launchActivity = this.a;
-        launchActivity.getWindowManager().addCrossWindowBlurEnabledListener(launchActivity.d1);
-    }
-
-    @Override
-    public final void onViewDetachedFromWindow(View view) {
-        LaunchActivity launchActivity = this.a;
-        launchActivity.getWindowManager().removeCrossWindowBlurEnabledListener(launchActivity.d1);
+    public final void c(boolean z) {
+        setVisibility(0);
+        super.c(z);
     }
 }

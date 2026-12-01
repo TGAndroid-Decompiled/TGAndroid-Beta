@@ -4,10 +4,10 @@ import android.app.Activity;
 import android.content.Context;
 public final class bf1 extends ff1 {
     public final byte K = 0;
-    public final pb9 L;
+    public final sb9 L;
 
-    public bf1(cf1 cf1Var, Activity activity, vsb vsbVar) {
-        super(activity, vsbVar);
+    public bf1(cf1 cf1Var, Activity activity, ysb ysbVar) {
+        super(activity, ysbVar);
         this.L = cf1Var;
         this.a = true;
     }
@@ -15,12 +15,12 @@ public final class bf1 extends ff1 {
     @Override
     public final String getUsernameEditable() {
         byte b = this.K;
-        pb9 pb9Var = this.L;
+        sb9 sb9Var = this.L;
         switch (b) {
             case 0:
-                return ((cf1) pb9Var).c.r;
+                return ((cf1) sb9Var).c.r;
             default:
-                l7 l7Var = ((ua2) pb9Var).c.i3.b;
+                l7 l7Var = ((ua2) sb9Var).c.i3.b;
                 if (l7Var == null) {
                     return null;
                 }
@@ -28,8 +28,8 @@ public final class bf1 extends ff1 {
         }
     }
 
-    public bf1(ua2 ua2Var, Context context, vsb vsbVar) {
-        super(context, vsbVar);
+    public bf1(ua2 ua2Var, Context context, ysb ysbVar) {
+        super(context, ysbVar);
         this.L = ua2Var;
     }
 }

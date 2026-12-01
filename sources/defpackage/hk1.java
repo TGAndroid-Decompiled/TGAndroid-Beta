@@ -5,24 +5,24 @@ public final class hk1 implements fk1 {
     public final long a;
     public final long b;
     public final boolean c;
-    public final z16 d;
+    public final a26 d;
 
-    public hk1(long j, long j2, boolean z, z16 z16Var) {
+    public hk1(long j, long j2, boolean z, a26 a26Var) {
         boolean z2;
         if (j != -9223372036854775807L && j2 != -9223372036854775807L && j > j2) {
             z2 = false;
         } else {
             z2 = true;
         }
-        u1f.f(z2);
+        x1f.f(z2);
         this.a = j;
         this.b = j2;
         this.c = z;
-        this.d = z16Var;
+        this.d = a26Var;
     }
 
     @Override
-    public final jq4 a() {
+    public final kq4 a() {
         return null;
     }
 
@@ -47,10 +47,10 @@ public final class hk1 implements fk1 {
 
     public final int hashCode() {
         int i;
-        int b = (((pye.b(this.b) + ((pye.b(this.a) + 527) * 31)) * 31) + (this.c ? 1 : 0)) * 31;
-        z16 z16Var = this.d;
-        if (z16Var != null) {
-            i = z16Var.hashCode();
+        int b = (((sye.b(this.b) + ((sye.b(this.a) + 527) * 31)) * 31) + (this.c ? 1 : 0)) * 31;
+        a26 a26Var = this.d;
+        if (a26Var != null) {
+            i = a26Var.hashCode();
         } else {
             i = 0;
         }
@@ -74,7 +74,7 @@ public final class hk1 implements fk1 {
         if (j2 == -9223372036854775807L) {
             n = "";
         } else {
-            n = rw6.n(j2, ", endTimeMs=");
+            n = sw6.n(j2, ", endTimeMs=");
         }
         sb.append(n);
         if (!this.c) {
@@ -83,15 +83,15 @@ public final class hk1 implements fk1 {
             str = ", hidden";
         }
         sb.append(str);
-        z16 z16Var = this.d;
-        if (z16Var != null) {
-            str2 = ", title=" + z16Var;
+        a26 a26Var = this.d;
+        if (a26Var != null) {
+            str2 = ", title=" + a26Var;
         }
         sb.append(str2);
         return sb.toString();
     }
 
     @Override
-    public final void b(ow6 ow6Var) {
+    public final void b(pw6 pw6Var) {
     }
 }

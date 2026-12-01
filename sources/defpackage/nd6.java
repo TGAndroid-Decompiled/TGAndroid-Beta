@@ -1,20 +1,17 @@
 package defpackage;
-
-import android.net.Uri;
-import java.util.Map;
 public final class nd6 {
-    public long a;
-    public t83 b;
-    public long c;
-    public Uri d;
-    public Map e = ee9.h;
-    public long f;
-    public long g;
+    public final byte a;
+    public final int b;
 
-    public nd6(long j, t83 t83Var, long j2) {
-        this.a = j;
-        this.b = t83Var;
-        this.d = t83Var.a;
-        this.c = j2;
+    public nd6(int i, long j) {
+        boolean z;
+        if (j >= 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        x1f.f(z);
+        this.a = i;
+        this.b = (int) j;
     }
 }

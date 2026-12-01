@@ -58,11 +58,11 @@ public final class ze1 implements Runnable {
                         tL_username.active = z2;
                         jf1Var.m0(i2, z2, false);
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, jf1Var.getResourceProvider(), jf1Var.getParentActivity());
-                        String M0 = ue6.M0(2131743319, null);
+                        String M0 = ve6.M0(2131743319, null);
                         hd hdVar = alertDialog$Builder.a;
                         hdVar.S = M0;
-                        hdVar.U = ue6.M0(2131743320, null);
-                        alertDialog$Builder.j(ue6.M0(2131747550, null), new ah(af1Var, tL_username, z3, (byte) 4));
+                        hdVar.U = ve6.M0(2131743320, null);
+                        alertDialog$Builder.j(ve6.M0(2131747550, null), new ah(af1Var, tL_username, z3, (byte) 4));
                         alertDialog$Builder.o();
                     } else {
                         jf1Var.n0(tL_username, z3, true);
@@ -102,17 +102,17 @@ public final class ze1 implements Runnable {
                 }
                 return;
             default:
-                kca kcaVar = (kca) obj3;
-                ui7 messagesStorage = kcaVar.getMessagesStorage();
+                nca ncaVar = (nca) obj3;
+                vi7 messagesStorage = ncaVar.getMessagesStorage();
                 boolean z4 = this.b;
                 messagesStorage.k1((ArrayList) serializable, true, false, false, 0, false, !z4 ? 1 : 0, 0L);
-                gl.d3(new lt9(kcaVar, this.c, (TLRPC.Message) tLObject, (ArrayList) obj2, z4, (ArrayList) obj, this.d));
+                gl.d3(new ot9(ncaVar, this.c, (TLRPC.Message) tLObject, (ArrayList) obj2, z4, (ArrayList) obj, this.d));
                 return;
         }
     }
 
-    public ze1(kca kcaVar, ArrayList arrayList, boolean z, boolean z2, TLRPC.Message message, ArrayList arrayList2, ArrayList arrayList3, int i) {
-        this.e = kcaVar;
+    public ze1(nca ncaVar, ArrayList arrayList, boolean z, boolean z2, TLRPC.Message message, ArrayList arrayList2, ArrayList arrayList3, int i) {
+        this.e = ncaVar;
         this.f = arrayList;
         this.b = z;
         this.c = z2;

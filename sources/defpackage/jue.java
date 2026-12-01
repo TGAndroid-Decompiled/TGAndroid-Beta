@@ -1,18 +1,21 @@
 package defpackage;
-public enum jue {
-    BROADCAST_ACTION_UNSPECIFIED(0),
-    PURCHASES_UPDATED_ACTION(1),
-    LOCAL_PURCHASES_UPDATED_ACTION(2),
-    ALTERNATIVE_BILLING_ACTION(3);
-    
-    public final byte a;
 
-    jue(int i) {
-        this.a = i;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class jue {
+    public static Object a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() != 0) {
+            return creator.createFromParcel(parcel);
+        }
+        return null;
     }
 
-    @Override
-    public final String toString() {
-        return Integer.toString(this.a);
+    public static void b(Parcel parcel, Parcelable parcelable, int i) {
+        if (parcelable != null) {
+            parcel.writeInt(1);
+            parcelable.writeToParcel(parcel, i);
+            return;
+        }
+        parcel.writeInt(0);
     }
 }

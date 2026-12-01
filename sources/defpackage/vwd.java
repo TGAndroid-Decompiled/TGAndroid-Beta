@@ -1,17 +1,9 @@
 package defpackage;
-public final class vwd implements dv7 {
-    public static final vwd a = new Object();
 
-    static {
-        ksb.z(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, new jhd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+public abstract class vwd {
+    public static Drawable a(Context context, int i) {
+        return qi9.d().g(context, i);
     }
 }

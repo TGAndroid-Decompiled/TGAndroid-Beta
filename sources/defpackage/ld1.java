@@ -35,7 +35,7 @@ public final class ld1 {
         while (it.hasNext()) {
             Class<?> cls = ((CarText.SpanWrapper) it.next()).getCarSpan().getClass();
             if (!this.a.contains(cls)) {
-                te6.j("CarSpan type is not allowed: ".concat(cls.getSimpleName()));
+                ue6.j("CarSpan type is not allowed: ".concat(cls.getSimpleName()));
                 return;
             }
         }

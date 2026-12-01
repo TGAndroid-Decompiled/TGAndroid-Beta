@@ -1,81 +1,17 @@
 package defpackage;
+public final class ape implements gv7 {
+    public static final ape a = new Object();
 
-import java.math.RoundingMode;
-public abstract class ape {
-    public static boolean a(double d) {
-        if (bpe.b(d)) {
-            if (d == 0.0d || 52 - Long.numberOfTrailingZeros(bpe.a(d)) <= Math.getExponent(d)) {
-                return true;
-            }
-            return false;
-        }
-        return false;
+    static {
+        nsb.z(nsb.r(uud.class, nsb.v(nsb.r(uud.class, nsb.v(nsb.r(uud.class, nsb.v(nsb.r(uud.class, nsb.v(nsb.r(uud.class, new mtd(1)), 2)), 3)), 4)), 5)));
     }
 
-    public static boolean b(double d) {
-        if (d > 0.0d && bpe.b(d)) {
-            long a = bpe.a(d);
-            if ((a & (a - 1)) == 0) {
-                return true;
-            }
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    public static int c(double d) {
-        boolean z;
-        boolean b;
-        RoundingMode roundingMode = RoundingMode.CEILING;
-        boolean z2 = false;
-        if (d > 0.0d && bpe.b(d)) {
-            z = true;
-        } else {
-            z = false;
-        }
-        u1f.e("x must be positive and finite", z);
-        int exponent = Math.getExponent(d);
-        if (Math.getExponent(d) >= -1022) {
-            switch (br3.a[roundingMode.ordinal()]) {
-                case 1:
-                    uye.b(b(d));
-                    break;
-                case 2:
-                    break;
-                case 3:
-                    z2 = !b(d);
-                    break;
-                case 4:
-                    if (exponent < 0) {
-                        z2 = true;
-                    }
-                    b = b(d);
-                    z2 &= !b;
-                    break;
-                case 5:
-                    if (exponent >= 0) {
-                        z2 = true;
-                    }
-                    b = b(d);
-                    z2 &= !b;
-                    break;
-                case 6:
-                case 7:
-                case 8:
-                    double longBitsToDouble = Double.longBitsToDouble((Double.doubleToRawLongBits(d) & 4503599627370495L) | 4607182418800017408L);
-                    if (longBitsToDouble * longBitsToDouble > 2.0d) {
-                        z2 = true;
-                        break;
-                    }
-                    break;
-                default:
-                    a95.g();
-                    return 0;
-            }
-            if (z2) {
-                return exponent + 1;
-            }
-            return exponent;
-        }
-        return c(d * 4.503599627370496E15d) - 52;
+        throw new ClassCastException();
     }
 }

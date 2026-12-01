@@ -1,9 +1,9 @@
 package defpackage;
-public abstract class ij2 extends zy7 {
+public abstract class ij2 extends cz7 {
     public abstract int j();
 
     public final int k(int i) {
-        int size = ((sx8) this).c.size();
+        int size = ((vx8) this).c.size();
         int j = j();
         if (i < j) {
             return ((size - (j << 1)) - ((j - i) - 1)) - 1;

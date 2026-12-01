@@ -1,18 +1,106 @@
 package defpackage;
-public final class lxb extends wq4 {
-    public final iw6 f;
 
-    public lxb(zwb zwbVar, iw6 iw6Var) {
-        super(zwbVar);
-        this.f = iw6Var;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.media.MediaMetadataRetriever;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public final class lxb {
+    public long a;
+    public volatile long b;
+    public int c;
+    public volatile int f;
+    public volatile int g;
+    public final boolean h;
+    public boolean i;
+    public long j;
+    private Path m;
+    public final nxb n;
+    public final ArrayList d = new ArrayList();
+    public boolean k = false;
+    public final Paint l = new Paint(3);
+    public MediaMetadataRetriever e = new MediaMetadataRetriever();
+
+    public lxb(nxb nxbVar, boolean z, final String str, final int i, final int i2, final Long l, final long j, final long j2, final long j3, final Runnable runnable) {
+        this.n = nxbVar;
+        this.h = z;
+        Utilities.i.c(new Runnable() {
+            @Override
+            public final void run() {
+                throw new UnsupportedOperationException("Method not decompiled: defpackage.jxb.run():void");
+            }
+        });
     }
 
-    @Override
-    public final ywb m(int i, ywb ywbVar, long j) {
-        super.m(i, ywbVar, j);
-        iw6 iw6Var = this.f;
-        ywbVar.b = iw6Var;
-        dw6 dw6Var = iw6Var.b;
-        return ywbVar;
+    public final void a() {
+        this.i = true;
+        int i = 0;
+        Utilities.i.a(new ixb(this, (byte) 0));
+        ArrayList arrayList = this.d;
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            Bitmap bitmap = ((kxb) obj).a;
+            if (bitmap != null) {
+                bitmap.recycle();
+            }
+        }
+        this.d.clear();
+        MediaMetadataRetriever mediaMetadataRetriever = this.e;
+        if (mediaMetadataRetriever != null) {
+            try {
+                mediaMetadataRetriever.release();
+            } catch (Exception e) {
+                this.e = null;
+                ae4.g(e, true);
+            }
+        }
+    }
+
+    public final void b() {
+        if (!this.k && this.e != null && this.d.size() < this.c) {
+            this.k = true;
+            this.j += this.b;
+            Utilities.i.a(new ixb(this, (byte) 0));
+            Utilities.i.c(new ixb(this, (byte) 0));
+        }
+    }
+
+    public final void c() {
+        MediaMetadataRetriever mediaMetadataRetriever = this.e;
+        if (mediaMetadataRetriever == null) {
+            return;
+        }
+        Bitmap bitmap = null;
+        try {
+            bitmap = mediaMetadataRetriever.getFrameAtTime(this.j * 1000, 2);
+            if (bitmap != null) {
+                Bitmap createBitmap = Bitmap.createBitmap(this.f, this.g, Bitmap.Config.ARGB_8888);
+                Canvas canvas = new Canvas(createBitmap);
+                float max = Math.max(this.f / bitmap.getWidth(), this.g / bitmap.getHeight());
+                Rect rect = new Rect(0, 0, bitmap.getWidth(), bitmap.getHeight());
+                Rect rect2 = new Rect((int) ((createBitmap.getWidth() - (bitmap.getWidth() * max)) / 2.0f), (int) ((createBitmap.getHeight() - (bitmap.getHeight() * max)) / 2.0f), (int) (((bitmap.getWidth() * max) + createBitmap.getWidth()) / 2.0f), (int) (((bitmap.getHeight() * max) + createBitmap.getHeight()) / 2.0f));
+                if (this.h) {
+                    Path path = this.m;
+                    if (path == null) {
+                        path = new Path();
+                        this.m = path;
+                    }
+                    path.rewind();
+                    this.m.addCircle(this.f / 2.0f, this.g / 2.0f, Math.min(this.f, this.g) / 2.0f, Path.Direction.CW);
+                    canvas.clipPath(this.m);
+                }
+                canvas.drawBitmap(bitmap, rect, rect2, this.l);
+                bitmap.recycle();
+                bitmap = createBitmap;
+            }
+        } catch (Exception e) {
+            ae4.g(e, true);
+        }
+        gl.d3(new sdb(this, bitmap, (byte) 16));
     }
 }

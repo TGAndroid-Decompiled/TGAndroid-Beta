@@ -1,96 +1,329 @@
 package defpackage;
 
+import android.os.Bundle;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.io.File;
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.atomic.AtomicReference;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.messenger.MediaController;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_payments;
-import org.telegram.tgnet.tl.TL_stars;
-public final class wx4 implements ihc {
+import org.telegram.tgnet.tl.TL_stories;
+public final class wx4 implements Runnable {
     public final byte a;
     public final long b;
-    public final Object c;
+    public final long c;
     public final Object d;
+    public final Object e;
+    public final Object f;
 
-    public wx4(Object obj, long j, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
+    public wx4(v3c v3cVar, long j, ArrayList arrayList, long j2, x30 x30Var) {
+        this.a = (byte) 9;
+        this.d = v3cVar;
         this.b = j;
-        this.d = obj2;
+        this.e = arrayList;
+        this.c = j2;
+        this.f = x30Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        TLRPC.Updates updates = null;
-        long j = this.b;
-        Object obj3 = this.d;
-        Object obj4 = this.c;
-        switch (b) {
+    public final void run() {
+        boolean z;
+        ?? tL_inputStorePaymentStarsGiveaway;
+        int i = 0;
+        switch (this.a) {
             case 0:
-                TL_payments.TL_StarGiftAuctionState tL_StarGiftAuctionState = (TL_payments.TL_StarGiftAuctionState) obj;
-                ((mg) obj3).a(((cy4) obj4).b(j), (TLRPC.TL_error) obj2);
-                return;
-            case 1:
-                lz5 lz5Var = (lz5) obj4;
-                TLRPC.TL_messages_importChatInvite tL_messages_importChatInvite = (TLRPC.TL_messages_importChatInvite) obj3;
-                TLRPC.ChatInviteJoinResult chatInviteJoinResult = (TLRPC.ChatInviteJoinResult) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (chatInviteJoinResult instanceof TLRPC.TL_chatInviteJoinResultOk) {
-                    updates = ((TLRPC.TL_chatInviteJoinResultOk) chatInviteJoinResult).updates;
-                    fg7.s1(lz5Var.a).Y3(updates, false);
-                } else if (chatInviteJoinResult instanceof TLRPC.TL_chatInviteJoinResultWebView) {
-                    gl.d3(new gz5(lz5Var, (TLRPC.TL_chatInviteJoinResultWebView) chatInviteJoinResult, this.b, (byte) 1));
-                }
-                gl.d3(new e95(lz5Var, tL_error, updates, tL_messages_importChatInvite, (byte) 8));
-                return;
-            case 2:
-                fg7 fg7Var = (fg7) obj4;
-                fq2 fq2Var = (fq2) obj3;
-                TLRPC.Bool bool = (TLRPC.Bool) obj;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                if (bool != null) {
-                    fg7Var.e3(0, j, true);
-                }
-                fq2Var.a(bool, tL_error2);
-                return;
-            case 3:
-                fg7 fg7Var2 = (fg7) obj4;
-                fq2 fq2Var2 = (fq2) obj3;
-                TLRPC.Bool bool2 = (TLRPC.Bool) obj;
-                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
-                if (bool2 != null) {
-                    fg7Var2.e3(0, j, true);
-                }
-                fq2Var2.a(bool2, tL_error3);
-                return;
-            case 4:
-                pk6 pk6Var = (pk6) obj3;
-                TLRPC.auth_Authorization auth_authorization = (TLRPC.auth_Authorization) obj;
-                TLRPC.TL_error tL_error4 = (TLRPC.TL_error) obj2;
-                ((hd) obj4).dismiss();
-                if (tL_error4 != null) {
-                    pk6Var.a(Long.valueOf(j), null, tL_error4.text);
+                dy4 dy4Var = (dy4) this.d;
+                vy vyVar = (vy) this.e;
+                long j = this.b;
+                ez ezVar = (ez) this.f;
+                long j2 = this.c;
+                if (!i2b.v(dy4Var.currentAccount, false).e) {
+                    vyVar.a(Boolean.FALSE, "NO_BALANCE");
                     return;
                 } else {
-                    pk6Var.a(Long.valueOf(j), auth_authorization, null);
+                    dy4Var.k(j, ezVar, j2, vyVar);
                     return;
                 }
+            case 1:
+                v3c v3cVar = (v3c) this.d;
+                TLObject tLObject = (TLObject) this.e;
+                TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) this.f;
+                long j3 = this.b;
+                long j4 = this.c;
+                if (tLObject != null) {
+                    TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+                    tL_forumTopic.totalMessagesCount = messages_messages.count;
+                    v3cVar.getMessagesStorage().h2(j3, tL_forumTopic, 16);
+                    if (messages_messages.count == 0 && v3cVar.getMessagesController().B2(j3)) {
+                        vi7 messagesStorage = v3cVar.getMessagesStorage();
+                        messagesStorage.a.c(new kh7(messagesStorage, j3, j4, (byte) 2));
+                        v3cVar.s(-j3, j4);
+                    }
+                    nr7.f(v3cVar.currentAccount).k(323, Long.valueOf(-j3), Boolean.TRUE);
+                    return;
+                }
+                return;
+            case 2:
+                lo0 lo0Var = (lo0) this.d;
+                TL_stories.PrepaidGiveaway prepaidGiveaway = (TL_stories.PrepaidGiveaway) this.e;
+                TL_stories.TL_prepaidStarsGiveaway tL_prepaidStarsGiveaway = (TL_stories.TL_prepaidStarsGiveaway) this.f;
+                long j5 = this.b;
+                long j6 = this.c;
+                int n = zn0.n(lo0Var.d2);
+                int i2 = lo0Var.a2;
+                int i3 = s28.w;
+                if (i2 == 1) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                lo0Var.h2.b(true);
+                ArrayList arrayList = lo0Var.T1;
+                ArrayList arrayList2 = lo0Var.V1;
+                TLRPC.Chat chat = lo0Var.S1;
+                boolean z2 = lo0Var.o2;
+                boolean z3 = lo0Var.n2;
+                int i4 = prepaidGiveaway.quantity;
+                String str = lo0Var.m2;
+                ho0 ho0Var = new ho0(lo0Var, tL_prepaidStarsGiveaway, j5, j6, prepaidGiveaway);
+                eo0 eo0Var = new eo0(lo0Var, (byte) 6);
+                fg7 s1 = fg7.s1(bgc.t0);
+                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(bgc.t0);
+                if (prepaidGiveaway instanceof TL_stories.TL_prepaidGiveaway) {
+                    tL_inputStorePaymentStarsGiveaway = new TLRPC.TL_inputStorePaymentPremiumGiveaway();
+                    tL_inputStorePaymentStarsGiveaway.only_new_subscribers = z;
+                    tL_inputStorePaymentStarsGiveaway.winners_are_visible = z2;
+                    tL_inputStorePaymentStarsGiveaway.prize_description = str;
+                    tL_inputStorePaymentStarsGiveaway.until_date = n;
+                    int i5 = tL_inputStorePaymentStarsGiveaway.flags;
+                    tL_inputStorePaymentStarsGiveaway.flags = i5 | 6;
+                    if (z3) {
+                        tL_inputStorePaymentStarsGiveaway.flags = i5 | 22;
+                    }
+                    tL_inputStorePaymentStarsGiveaway.random_id = System.currentTimeMillis();
+                    tL_inputStorePaymentStarsGiveaway.additional_peers = new ArrayList<>();
+                    tL_inputStorePaymentStarsGiveaway.boost_peer = s1.j1(-chat.id);
+                    tL_inputStorePaymentStarsGiveaway.currency = "";
+                    int size = arrayList2.size();
+                    int i6 = 0;
+                    while (i6 < size) {
+                        Object obj = arrayList2.get(i6);
+                        i6++;
+                        tL_inputStorePaymentStarsGiveaway.countries_iso2.add(((TLRPC.TL_help_country) ((TLObject) obj)).iso2);
+                    }
+                    int size2 = arrayList.size();
+                    int i7 = 0;
+                    while (i7 < size2) {
+                        Object obj2 = arrayList.get(i7);
+                        i7++;
+                        TLObject tLObject2 = (TLObject) obj2;
+                        if (tLObject2 instanceof TLRPC.Chat) {
+                            tL_inputStorePaymentStarsGiveaway.additional_peers.add(s1.j1(-((TLRPC.Chat) tLObject2).id));
+                        }
+                    }
+                } else if (prepaidGiveaway instanceof TL_stories.TL_prepaidStarsGiveaway) {
+                    tL_inputStorePaymentStarsGiveaway = new TLRPC.TL_inputStorePaymentStarsGiveaway();
+                    tL_inputStorePaymentStarsGiveaway.only_new_subscribers = z;
+                    tL_inputStorePaymentStarsGiveaway.winners_are_visible = z2;
+                    tL_inputStorePaymentStarsGiveaway.prize_description = str;
+                    tL_inputStorePaymentStarsGiveaway.until_date = n;
+                    int i8 = tL_inputStorePaymentStarsGiveaway.flags;
+                    tL_inputStorePaymentStarsGiveaway.flags = i8 | 6;
+                    if (z3) {
+                        tL_inputStorePaymentStarsGiveaway.flags = i8 | 22;
+                    }
+                    tL_inputStorePaymentStarsGiveaway.random_id = System.currentTimeMillis();
+                    tL_inputStorePaymentStarsGiveaway.additional_peers = new ArrayList<>();
+                    tL_inputStorePaymentStarsGiveaway.boost_peer = s1.j1(-chat.id);
+                    tL_inputStorePaymentStarsGiveaway.currency = "";
+                    tL_inputStorePaymentStarsGiveaway.stars = ((TL_stories.TL_prepaidStarsGiveaway) prepaidGiveaway).stars;
+                    tL_inputStorePaymentStarsGiveaway.users = prepaidGiveaway.quantity;
+                    int size3 = arrayList2.size();
+                    int i9 = 0;
+                    while (i9 < size3) {
+                        Object obj3 = arrayList2.get(i9);
+                        i9++;
+                        tL_inputStorePaymentStarsGiveaway.countries_iso2.add(((TLRPC.TL_help_country) ((TLObject) obj3)).iso2);
+                    }
+                    int size4 = arrayList.size();
+                    int i10 = 0;
+                    while (i10 < size4) {
+                        Object obj4 = arrayList.get(i10);
+                        i10++;
+                        TLObject tLObject3 = (TLObject) obj4;
+                        if (tLObject3 instanceof TLRPC.Chat) {
+                            tL_inputStorePaymentStarsGiveaway.additional_peers.add(s1.j1(-((TLRPC.Chat) tLObject3).id));
+                        }
+                    }
+                } else {
+                    return;
+                }
+                TLRPC.TL_payments_launchPrepaidGiveaway tL_payments_launchPrepaidGiveaway = new TLRPC.TL_payments_launchPrepaidGiveaway();
+                tL_payments_launchPrepaidGiveaway.giveaway_id = prepaidGiveaway.id;
+                tL_payments_launchPrepaidGiveaway.peer = s1.j1(-chat.id);
+                tL_payments_launchPrepaidGiveaway.purpose = tL_inputStorePaymentStarsGiveaway;
+                connectionsManager.sendRequest(tL_payments_launchPrepaidGiveaway, new qn0((shc) eo0Var, s1, (shc) ho0Var, (byte) 2));
+                return;
+            case 3:
+                long j7 = this.b;
+                long j8 = this.c;
+                ((ix5) this.d).v();
+                Bundle bundle = new Bundle();
+                bundle.putLong("dialog_id", j7);
+                bundle.putLong("topic_id", j8);
+                ((ov1) this.e).presentFragment(new rz8(bundle, (ysb) this.f));
+                return;
+            case 4:
+                fd4 fd4Var = (fd4) this.d;
+                long[] jArr = (long[]) this.e;
+                long j9 = this.b;
+                long j10 = this.c;
+                CountDownLatch countDownLatch = (CountDownLatch) this.f;
+                try {
+                    jArr[0] = fd4Var.f(j9, j10, fd4Var.M);
+                } catch (Throwable th) {
+                    ae4.g(th, true);
+                    jArr[0] = 0;
+                }
+                if (fd4Var.Y == 3) {
+                    jArr[1] = 1;
+                }
+                countDownLatch.countDown();
+                return;
             case 5:
-                ei9 ei9Var = (ei9) obj4;
-                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj3;
-                wya wyaVar = (wya) obj;
-                x01 x01Var = (x01) obj2;
-                x01Var.d();
-                f2b.u(ei9Var.a, wyaVar.a).f(wyaVar.b, tL_starGiftUnique, this.b, null, true, new p(ei9Var, x01Var, tL_starGiftUnique, (byte) 26));
+                MediaController mediaController = (MediaController) this.d;
+                br6 br6Var = (br6) this.e;
+                long j11 = this.b;
+                long j12 = this.c;
+                no1 no1Var = (no1) this.f;
+                ConcurrentHashMap concurrentHashMap = MediaController.W1;
+                if (MediaController.cropOpusFile(mediaController.k1.getAbsolutePath(), br6Var.getAbsolutePath(), j11, j12)) {
+                    File file = mediaController.k1;
+                    if (file != null) {
+                        file.delete();
+                    }
+                    mediaController.k1 = br6Var;
+                    mediaController.l1 = j12 - j11;
+                    gl.d3(no1Var);
+                    return;
+                }
+                return;
+            case 6:
+                ((ov6) this.d).getNotificationCenter().k(74, Long.valueOf(this.b), (ArrayList) this.e, (ArrayList) this.f, Long.valueOf(this.c));
+                return;
+            case 7:
+                vi7 vi7Var = (vi7) this.d;
+                long j13 = this.b;
+                long j14 = this.c;
+                AtomicReference atomicReference = (AtomicReference) this.e;
+                CountDownLatch countDownLatch2 = (CountDownLatch) this.f;
+                vi7Var.getClass();
+                SQLiteCursor sQLiteCursor = null;
+                try {
+                    try {
+                        sQLiteCursor = vi7Var.b.queryFinalized("SELECT data FROM messages_v2 WHERE uid = " + j13 + " AND mid = " + j14 + " LIMIT 1", new Object[0]);
+                        while (sQLiteCursor.next()) {
+                            NativeByteBuffer byteBufferValue = sQLiteCursor.byteBufferValue(0);
+                            if (byteBufferValue != null) {
+                                TLRPC.Message TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
+                                byteBufferValue.reuse();
+                                atomicReference.set(TLdeserialize);
+                            }
+                        }
+                        sQLiteCursor.dispose();
+                    } catch (Exception e) {
+                        vi7Var.p(e, true);
+                        if (sQLiteCursor != null) {
+                            sQLiteCursor.dispose();
+                        }
+                    }
+                    countDownLatch2.countDown();
+                    return;
+                } catch (Throwable th2) {
+                    if (sQLiteCursor != null) {
+                        sQLiteCursor.dispose();
+                    }
+                    countDownLatch2.countDown();
+                    throw th2;
+                }
+            case 8:
+                ((vi7) this.d).U1(this.b, this.c, (ArrayList) this.e, (ArrayList) this.f);
                 return;
             default:
-                ((u3b) obj4).T0((cdc) obj3, this.b, (Boolean) obj, (String) obj2);
+                v3c v3cVar2 = (v3c) this.d;
+                long j15 = this.b;
+                ArrayList arrayList3 = (ArrayList) this.e;
+                long j16 = this.c;
+                x30 x30Var = (x30) this.f;
+                v3cVar2.getClass();
+                if (r11.a) {
+                    StringBuilder o = yo8.o(j15, "loaded from cache ", " topics_count=");
+                    if (arrayList3 != null) {
+                        i = arrayList3.size();
+                    }
+                    m00.q(i, o);
+                }
+                v3cVar2.u(j15, arrayList3, null, true, 0, -1);
+                v3cVar2.y(j15, true);
+                if (v3cVar2.f(j15, j16) != null) {
+                    x30Var.run();
+                    return;
+                }
+                ArrayList arrayList4 = new ArrayList();
+                new TLRPC.TL_forumTopic().id = (int) j16;
+                v3cVar2.v(j15, arrayList4, x30Var);
                 return;
         }
     }
 
-    public wx4(Object obj, Object obj2, long j, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
+    public wx4(ov6 ov6Var, long j, ArrayList arrayList, ArrayList arrayList2, long j2) {
+        this.a = (byte) 6;
+        this.d = ov6Var;
         this.b = j;
+        this.e = arrayList;
+        this.f = arrayList2;
+        this.c = j2;
+    }
+
+    public wx4(dy4 dy4Var, vy vyVar, long j, ez ezVar, long j2) {
+        this.a = (byte) 0;
+        this.d = dy4Var;
+        this.e = vyVar;
+        this.b = j;
+        this.f = ezVar;
+        this.c = j2;
+    }
+
+    public wx4(Object obj, long j, long j2, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = j;
+        this.c = j2;
+        this.e = obj2;
+        this.f = obj3;
+    }
+
+    public wx4(Object obj, Serializable serializable, long j, long j2, Object obj2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.e = serializable;
+        this.b = j;
+        this.c = j2;
+        this.f = obj2;
+    }
+
+    public wx4(Object obj, TLObject tLObject, TLObject tLObject2, long j, long j2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.e = tLObject;
+        this.f = tLObject2;
+        this.b = j;
+        this.c = j2;
     }
 }

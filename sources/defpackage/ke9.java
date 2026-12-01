@@ -1,50 +1,18 @@
 package defpackage;
 
-import com.google.android.gms.cast.MediaError;
-import java.util.ArrayList;
-public abstract class ke9 {
-    public void a() {
+import java.util.concurrent.Executor;
+import java.util.concurrent.ExecutorService;
+public final class ke9 implements Executor {
+    public final ExecutorService a;
+    public final b95 b;
+
+    public ke9(ExecutorService executorService, b95 b95Var) {
+        this.a = executorService;
+        this.b = b95Var;
     }
 
-    public void c() {
-    }
-
-    public void d() {
-    }
-
-    public void e() {
-    }
-
-    public void f() {
-    }
-
-    public void g() {
-    }
-
-    public void o() {
-    }
-
-    public void b(MediaError mediaError) {
-    }
-
-    public void i(int[] iArr) {
-    }
-
-    public void k(ix6[] ix6VarArr) {
-    }
-
-    public void l(int[] iArr) {
-    }
-
-    public void n(int[] iArr) {
-    }
-
-    public void j(int[] iArr, int i) {
-    }
-
-    public void m(ArrayList arrayList, ArrayList arrayList2, int i) {
-    }
-
-    public void h(String str, long j, int i, long j2, long j3) {
+    @Override
+    public final void execute(Runnable runnable) {
+        this.a.execute(runnable);
     }
 }

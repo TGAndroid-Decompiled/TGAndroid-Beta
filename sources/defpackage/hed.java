@@ -1,83 +1,61 @@
 package defpackage;
 
-import java.util.ListIterator;
-public final class hed extends vec implements ListIterator {
-    public final int b;
-    public int c;
-    public final ked d;
+import android.content.Context;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+public final class hed extends t25 {
+    public final ged F;
 
-    public hed(ked kedVar, int i) {
-        super((byte) 2);
-        int size = kedVar.size();
-        if (i >= 0 && i <= size) {
-            this.b = size;
-            this.c = i;
-            this.d = kedVar;
-            return;
+    public hed(Context context, Looper looper, ef4 ef4Var, ged gedVar, a35 a35Var, b35 b35Var) {
+        super(68, ef4Var, a35Var, b35Var, context, looper);
+        gedVar = gedVar == null ? ged.c : gedVar;
+        pob pobVar = new pob((byte) 9, false);
+        pobVar.b = Boolean.FALSE;
+        ged gedVar2 = ged.c;
+        gedVar.getClass();
+        pobVar.b = Boolean.valueOf(gedVar.a);
+        pobVar.c = gedVar.b;
+        pobVar.c = bed.a();
+        this.F = new ged(pobVar);
+    }
+
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        dt3.g(j9f.c(i, size, "index"));
-        throw null;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.credentials.internal.ICredentialsService");
+        if (queryLocalInterface instanceof jed) {
+            return (jed) queryLocalInterface;
         }
-        return false;
+        return new n9d(iBinder, "com.google.android.gms.auth.api.credentials.internal.ICredentialsService", (byte) 2);
     }
 
     @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
+    public final Bundle h() {
+        ged gedVar = this.F;
+        gedVar.getClass();
+        Bundle bundle = new Bundle();
+        bundle.putString("consumer_package", null);
+        bundle.putBoolean("force_save_dialog", gedVar.a);
+        bundle.putString("log_session_id", gedVar.b);
+        return bundle;
     }
 
     @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        a95.m();
-        return null;
+    public final int i() {
+        return 12800000;
     }
 
     @Override
-    public final int nextIndex() {
-        return this.c;
+    public final String l() {
+        return "com.google.android.gms.auth.api.credentials.internal.ICredentialsService";
     }
 
     @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        a95.m();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    public final String n() {
+        return "com.google.android.gms.auth.api.credentials.service.START";
     }
 }

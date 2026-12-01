@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class lf2 implements hvb {
+public final class lf2 implements kvb {
     public final rf2 a;
 
     public lf2(rf2 rf2Var) {
@@ -28,13 +28,13 @@ public final class lf2 implements hvb {
                 wallPaper = rf2Var.n1.g;
             }
             TLRPC.WallPaper wallPaper2 = wallPaper;
-            m04 m04Var = rf2Var.B1.a;
-            boolean z2 = m04Var.a;
+            n04 n04Var = rf2Var.B1.a;
+            boolean z2 = n04Var.a;
             mv1 mv1Var = rf2Var.n1;
             if (z2) {
                 mv1Var.q(null, wallPaper2, z, Boolean.valueOf(rf2Var.C1), false);
             } else {
-                mv1Var.q(m04Var, wallPaper2, z, Boolean.valueOf(rf2Var.C1), false);
+                mv1Var.q(n04Var, wallPaper2, z, Boolean.valueOf(rf2Var.C1), false);
             }
             ov1Var.w7 = false;
         }

@@ -1,40 +1,17 @@
 package defpackage;
+public final class osd implements gv7 {
+    public static final osd a = new Object();
 
-import java.util.Iterator;
-public final class osd extends dqd {
-    public final transient xsd c;
-    public final transient rsd d;
-
-    public osd(xsd xsdVar, rsd rsdVar) {
-        this.c = xsdVar;
-        this.d = rsdVar;
+    static {
+        nsb.z(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, new mhd(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (this.c.get(obj) != null) {
-            return true;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        return this.d.h(objArr);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return this.d.listIterator(0);
-    }
-
-    @Override
-    public final lpd k() {
-        return this.d;
-    }
-
-    @Override
-    public final int size() {
-        return this.c.h;
+        throw new ClassCastException();
     }
 }

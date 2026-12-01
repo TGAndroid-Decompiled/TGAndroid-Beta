@@ -1,22 +1,48 @@
 package defpackage;
-public abstract class hr5 {
-    public static int b(int i, int i2) {
-        if (i2 >= 0) {
-            if (i2 <= i) {
-                return i;
-            }
-            int i3 = i + (i >> 1) + 1;
-            if (i3 < i2) {
-                i3 = Integer.highestOneBit(i2 - 1) << 1;
-            }
-            if (i3 < 0) {
-                return Integer.MAX_VALUE;
-            }
-            return i3;
-        }
-        te6.j("cannot store more than MAX_VALUE elements");
-        return 0;
+
+import java.util.Arrays;
+import java.util.Collection;
+public abstract class hr5 extends ir5 {
+    public Object[] a;
+    public int b;
+    public boolean c;
+
+    public hr5(int i) {
+        e2e.b(i, "initialCapacity");
+        this.a = new Object[i];
+        this.b = 0;
     }
 
-    public abstract hr5 a(Object obj);
+    public final void c(Object obj) {
+        obj.getClass();
+        e(1);
+        Object[] objArr = this.a;
+        int i = this.b;
+        this.b = i + 1;
+        objArr[i] = obj;
+    }
+
+    public final void d(Iterable iterable) {
+        if (iterable instanceof Collection) {
+            Collection collection = (Collection) iterable;
+            e(collection.size());
+            if (collection instanceof jr5) {
+                this.b = ((jr5) collection).i(this.b, this.a);
+                return;
+            }
+        }
+        for (Object obj : iterable) {
+            a(obj);
+        }
+    }
+
+    public final void e(int i) {
+        Object[] objArr = this.a;
+        int b = ir5.b(objArr.length, this.b + i);
+        if (b <= objArr.length && !this.c) {
+            return;
+        }
+        this.a = Arrays.copyOf(this.a, b);
+        this.c = false;
+    }
 }

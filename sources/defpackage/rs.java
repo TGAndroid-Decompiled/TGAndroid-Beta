@@ -3,7 +3,7 @@ package defpackage;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-public abstract class rs extends cxd {
+public abstract class rs extends fxd {
     public static boolean a(Object[] objArr, Object obj) {
         int i;
         objArr.getClass();
@@ -67,7 +67,7 @@ public abstract class rs extends cxd {
             if (i > 1) {
                 sb.append((CharSequence) ",");
             }
-            eib.a(sb, obj, null);
+            hib.a(sb, obj, null);
         }
         sb.append((CharSequence) "]");
         return sb.toString();
@@ -82,13 +82,13 @@ public abstract class rs extends cxd {
                 ArrayList arrayList = new ArrayList(jArr.length);
                 int length2 = jArr.length;
                 while (i < length2) {
-                    i = qte.c(i, 1, jArr[i], arrayList);
+                    i = tte.c(i, 1, jArr[i], arrayList);
                 }
                 return arrayList;
             }
             return wm2.a(Long.valueOf(jArr[0]));
         }
-        return f44.a;
+        return g44.a;
     }
 
     public static List h(Object[] objArr) {
@@ -100,6 +100,6 @@ public abstract class rs extends cxd {
             }
             return wm2.a(objArr[0]);
         }
-        return f44.a;
+        return g44.a;
     }
 }

@@ -2,7 +2,7 @@ package defpackage;
 
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
-public final class oh1 implements phc {
+public final class oh1 implements shc {
     public final byte a;
     public final ki1 b;
 

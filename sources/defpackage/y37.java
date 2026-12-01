@@ -1,46 +1,50 @@
 package defpackage;
 
-import android.util.LongSparseArray;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_update;
-public final class y37 extends bg0 {
-    public static final y37[] b = new y37[4];
-    public final LongSparseArray a;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
+public final class y37 extends j47 {
+    public final byte E = 1;
+    public final Object F;
 
-    public y37(int i) {
-        super(i);
-        this.a = new LongSparseArray();
+    public y37(cv0 cv0Var, cv0 cv0Var2, FrameLayout frameLayout, long j) {
+        super(cv0Var2, frameLayout, j, true);
+        this.F = cv0Var;
     }
 
-    public static y37 a(int i) {
-        y37 y37Var;
-        y37[] y37VarArr = b;
-        y37 y37Var2 = y37VarArr[i];
-        if (y37Var2 == null) {
-            synchronized (y37.class) {
-                y37Var = y37VarArr[i];
-                if (y37Var == null) {
-                    y37Var = new y37(i);
-                    y37VarArr[i] = y37Var;
+    @Override
+    public final void f(String str, boolean z, boolean z2) {
+        byte b = this.E;
+        Object obj = this.F;
+        switch (b) {
+            case 0:
+                if (z2) {
+                    cv0.Y((cv0) obj).setSearchFieldText("");
+                    return;
+                } else {
+                    super.f(str, z, z2);
+                    return;
                 }
-            }
-            return y37Var;
+            default:
+                b02 b02Var = (b02) obj;
+                z7b z7bVar = b02Var.M1;
+                if (this.e.isEmpty()) {
+                    if (z7bVar.getVisibility() != 4) {
+                        z7bVar.setVisibility(4);
+                        return;
+                    }
+                    return;
+                } else if (z2) {
+                    b02Var.r1.L.setText("");
+                    return;
+                } else {
+                    super.f(str, z, z2);
+                    return;
+                }
         }
-        return y37Var2;
     }
 
-    public final void b(TL_update.TL_updatePendingJoinRequests tL_updatePendingJoinRequests) {
-        long j = -z77.B1(tL_updatePendingJoinRequests.peer);
-        this.a.put(j, null);
-        TLRPC.ChatFull N0 = getMessagesController().N0(j);
-        if (N0 != null) {
-            N0.requests_pending = tL_updatePendingJoinRequests.requests_pending;
-            N0.recent_requesters = tL_updatePendingJoinRequests.recent_requesters;
-            N0.flags |= 131072;
-            getMessagesStorage().P1(N0, false);
-            kr7 notificationCenter = getNotificationCenter();
-            Boolean bool = Boolean.FALSE;
-            notificationCenter.k(kr7.T, N0, 0, bool, bool);
-        }
+    public y37(b02 b02Var, e eVar, px0 px0Var, long j) {
+        super(eVar, px0Var, j, false);
+        this.F = b02Var;
     }
 }

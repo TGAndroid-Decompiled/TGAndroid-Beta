@@ -20,7 +20,7 @@ public final class i91 implements RequestDelegate {
     public final Object g;
     public final Object h;
 
-    public i91(int i, TLRPC.InputGroupCall inputGroupCall, String[] strArr, FrameLayout frameLayout, t96 t96Var, yx0 yx0Var, vsb vsbVar) {
+    public i91(int i, TLRPC.InputGroupCall inputGroupCall, String[] strArr, FrameLayout frameLayout, t96 t96Var, yx0 yx0Var, ysb ysbVar) {
         this.a = (byte) 0;
         this.b = i;
         this.c = inputGroupCall;
@@ -28,7 +28,7 @@ public final class i91 implements RequestDelegate {
         this.e = frameLayout;
         this.f = t96Var;
         this.g = yx0Var;
-        this.h = vsbVar;
+        this.h = ysbVar;
     }
 
     @Override
@@ -47,7 +47,7 @@ public final class i91 implements RequestDelegate {
                 FrameLayout frameLayout = (FrameLayout) obj4;
                 t96 t96Var = (t96) obj3;
                 yx0 yx0Var = (yx0) obj2;
-                vsb vsbVar = (vsb) obj;
+                ysb ysbVar = (ysb) obj;
                 boolean z = tLObject instanceof TLRPC.Updates;
                 int i = this.b;
                 if (z) {
@@ -55,7 +55,7 @@ public final class i91 implements RequestDelegate {
                 }
                 TL_phone.exportGroupCallInvite exportgroupcallinvite = new TL_phone.exportGroupCallInvite();
                 exportgroupcallinvite.call = inputGroupCall;
-                ConnectionsManager.getInstance(i).sendRequest(exportgroupcallinvite, new tn0(strArr, frameLayout, t96Var, yx0Var, vsbVar, (byte) 2));
+                ConnectionsManager.getInstance(i).sendRequest(exportgroupcallinvite, new tn0(strArr, frameLayout, t96Var, yx0Var, ysbVar, (byte) 2));
                 return;
             case 1:
                 ExternalActionActivity externalActionActivity = (ExternalActionActivity) obj6;
@@ -78,10 +78,10 @@ public final class i91 implements RequestDelegate {
                 String str3 = (String) obj2;
                 String str4 = (String) obj;
                 ArrayList arrayList2 = ExternalActionActivity.y;
-                gl.d3(new g94((ExternalActionActivity) obj6, (hd) obj5, tLObject, this.b, (TL_account.authorizationForm) obj4, (TL_account.getAuthorizationForm) obj3, str3, str4));
+                gl.d3(new h94((ExternalActionActivity) obj6, (hd) obj5, tLObject, this.b, (TL_account.authorizationForm) obj4, (TL_account.getAuthorizationForm) obj3, str3, str4));
                 return;
             default:
-                gl.d3(new oy1((fk6) obj6, tLObject, tL_error, (it8) obj5, this.b, (lt8) obj4, (TLRPC.TL_inputStorePaymentAuthCode) obj3, (String) obj2, (TLRPC.TL_payments_canPurchaseStore) obj));
+                gl.d3(new oy1((gk6) obj6, tLObject, tL_error, (lt8) obj5, this.b, (ot8) obj4, (TLRPC.TL_inputStorePaymentAuthCode) obj3, (String) obj2, (TLRPC.TL_payments_canPurchaseStore) obj));
                 return;
         }
     }

@@ -14,7 +14,7 @@ import android.text.TextPaint;
 import android.view.View;
 import java.util.Arrays;
 import org.telegram.ui.ActionBar.a;
-public abstract class cc0 extends View implements px8 {
+public abstract class cc0 extends View implements sx8 {
     public final GradientDrawable[] E;
     public final boolean[] F;
     public final float[] G;
@@ -27,7 +27,7 @@ public abstract class cc0 extends View implements px8 {
     public int N;
     public float O;
     public int P;
-    public tx8 Q;
+    public wx8 Q;
     public final TextPaint R;
     public float S;
     public int T;
@@ -128,7 +128,7 @@ public abstract class cc0 extends View implements px8 {
         invalidate();
     }
 
-    public tx8 getProfileGalleryView() {
+    public wx8 getProfileGalleryView() {
         return this.Q;
     }
 
@@ -203,7 +203,7 @@ public abstract class cc0 extends View implements px8 {
                 paint6.setAlpha((int) (this.H * 255.0f));
             }
             z = true;
-            int D = vo8.D((realCount - 1) << 1, getMeasuredWidth() - gl.M(10.0f), realCount);
+            int D = yo8.D((realCount - 1) << 1, getMeasuredWidth() - gl.M(10.0f), realCount);
             int M = gl.M(8.0f);
             int i4 = 0;
             z2 = false;
@@ -438,8 +438,8 @@ public abstract class cc0 extends View implements px8 {
         gradientDrawableArr[1].setBounds(i - i5, 0, i, i2);
     }
 
-    public void setProfileGalleryView(tx8 tx8Var) {
-        this.Q = tx8Var;
+    public void setProfileGalleryView(wx8 wx8Var) {
+        this.Q = wx8Var;
     }
 
     @Override

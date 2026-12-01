@@ -2,11 +2,11 @@ package defpackage;
 
 import android.content.ComponentName;
 public final class ii2 implements Comparable {
-    public final epa a;
+    public final hpa a;
     public final ComponentName b;
 
-    public ii2(epa epaVar, ComponentName componentName) {
-        this.a = epaVar;
+    public ii2(hpa hpaVar, ComponentName componentName) {
+        this.a = hpaVar;
         this.b = componentName;
     }
 

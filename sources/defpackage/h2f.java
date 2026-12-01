@@ -1,3 +1,4 @@
 package defpackage;
-public final class h2f extends k9d implements xre {
+public abstract class h2f extends m9d implements q6f {
+    public static final int b = 0;
 }

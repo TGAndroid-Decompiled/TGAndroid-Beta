@@ -1,51 +1,47 @@
 package defpackage;
 
+import android.content.Context;
+import j$.util.DesugarCollections;
+import j$.util.Objects;
 import java.util.ArrayList;
-public final class xp4 implements su2 {
+import java.util.List;
+import java.util.concurrent.Callable;
+public final class xp4 implements Callable {
     public final byte a;
-    public final Object b;
+    public final String b;
+    public final Context c;
+    public final int d;
+    public final Object e;
 
-    public xp4(pu2 pu2Var, qu2 qu2Var) {
-        this.a = (byte) 3;
-        this.b = qu2Var;
+    public xp4(String str, Context context, Object obj, int i, byte b) {
+        this.a = b;
+        this.b = str;
+        this.c = context;
+        this.e = obj;
+        this.d = i;
     }
 
     @Override
-    public final void accept(Object obj) {
-        switch (this.a) {
+    public final Object call() {
+        byte b = this.a;
+        int i = this.d;
+        Object obj = this.e;
+        Context context = this.c;
+        String str = this.b;
+        switch (b) {
             case 0:
-                yp4 yp4Var = (yp4) obj;
-                if (yp4Var == null) {
-                    yp4Var = new yp4(-3);
-                }
-                ((t07) this.b).O(yp4Var);
-                return;
-            case 1:
-                yp4 yp4Var2 = (yp4) obj;
-                synchronized (zp4.c) {
-                    rqa rqaVar = zp4.d;
-                    ArrayList arrayList = (ArrayList) rqaVar.get((String) this.b);
-                    if (arrayList != null) {
-                        rqaVar.remove((String) this.b);
-                        for (int i = 0; i < arrayList.size(); i++) {
-                            ((su2) arrayList.get(i)).accept(yp4Var2);
-                        }
-                        return;
-                    }
-                    return;
-                }
-            case 2:
-                ArrayList arrayList2 = new ArrayList();
-                ((mi0) ((ng0) this.b).b).b((ri0) obj, arrayList2);
-                return;
+                Object[] objArr = {(up4) obj};
+                ArrayList arrayList = new ArrayList(1);
+                Object obj2 = objArr[0];
+                Objects.requireNonNull(obj2);
+                arrayList.add(obj2);
+                return aq4.b(str, context, DesugarCollections.unmodifiableList(arrayList), i);
             default:
-                ((qu2) this.b).d((ri0) obj);
-                return;
+                try {
+                    return aq4.b(str, context, (List) obj, i);
+                } catch (Throwable unused) {
+                    return new zp4(-3);
+                }
         }
-    }
-
-    public xp4(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
     }
 }

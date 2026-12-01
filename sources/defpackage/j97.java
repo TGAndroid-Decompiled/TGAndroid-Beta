@@ -1,215 +1,181 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
 import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.ArrayList;
+import android.widget.TextView;
 import java.util.HashSet;
-import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class j97 extends FrameLayout implements ssb {
-    public final ArrayList a;
-    public final ArrayList b;
-    public final ArrayList c;
-    public final tc0 d;
-    public final ara e;
-    public final int f;
-    public final boolean h;
-    public final rm4 n;
-    public boolean r;
-    public ptb s;
-    public int w;
+public final class j97 extends FrameLayout implements jr7, vsb {
+    public static final g97 n;
+    public static final g97 r;
+    public final int a;
+    public final ne0 b;
+    public final dra c;
+    public final TextView d;
+    public final bc0 e;
+    public final b7b f;
+    public TLObject h;
 
-    public j97(Context context, int i, z77 z77Var, TLRPC.Chat chat) {
+    static {
+        int i = ctb.y6;
+        n = new g97(2131232242, i);
+        r = new g97(2131231946, i);
+    }
+
+    public j97(Context context) {
         super(context);
-        boolean z;
-        int i2;
-        long j;
-        this.a = new ArrayList();
-        this.b = new ArrayList();
-        this.c = new ArrayList();
-        this.f = i;
-        if (!z77Var.g4() && !z77.Q4(z77Var.k)) {
-            z = false;
+        int i;
+        this.a = bgc.t0;
+        this.e = new bc0((ysb) null);
+        ne0 ne0Var = new ne0(context);
+        this.b = ne0Var;
+        ne0Var.setRoundRadius(gl.M(18.0f));
+        dra draVar = new dra(context);
+        this.c = draVar;
+        draVar.setTextSize(16);
+        draVar.setEllipsizeByGradient(!ve6.a0);
+        draVar.setImportantForAccessibility(2);
+        aub.W(draVar, ctb.E8, null);
+        if (ve6.a0) {
+            i = 5;
         } else {
-            z = true;
+            i = 3;
         }
-        this.h = z;
-        rm4 rm4Var = new rm4(context, null);
-        this.n = rm4Var;
-        rm4Var.e(zsb.G8, zsb.i6, -1);
-        rm4Var.setViewType(13);
-        rm4Var.setIsSingleCell(false);
-        addView(rm4Var, rxe.c(-1.0f, -2));
-        ara araVar = new ara(context);
-        this.e = araVar;
-        araVar.setTextSize(16);
-        araVar.setEllipsizeByGradient(true);
-        araVar.setRightPadding(gl.M(62.0f));
-        addView(araVar, rxe.d(0, -2.0f, 19, 40.0f, 0.0f, 0.0f, 0.0f));
-        tc0 tc0Var = new tc0(context, false);
-        this.d = tc0Var;
-        tc0Var.setStyle(11);
-        tc0Var.setAvatarsTextSize(gl.M(22.0f));
-        addView(tc0Var, rxe.d(56, -1.0f, 21, 0.0f, 0.0f, 0.0f, 0.0f));
-        xtb.W(araVar, zsb.E8, null);
-        TLRPC.TL_messages_getMessageReadParticipants tL_messages_getMessageReadParticipants = new TLRPC.TL_messages_getMessageReadParticipants();
-        tL_messages_getMessageReadParticipants.msg_id = z77Var.e1();
-        tL_messages_getMessageReadParticipants.peer = fg7.s1(i).j1(z77.B0(z77Var.k));
-        ImageView imageView = new ImageView(context);
-        addView(imageView, rxe.d(24, 24.0f, 19, 11.0f, 0.0f, 0.0f, 0.0f));
-        if (z) {
-            i2 = 2131232306;
-        } else {
-            i2 = 2131232364;
-        }
-        Drawable mutate = context.getDrawable(i2).mutate();
-        xtb.x(this, mutate, zsb.F8, null, PorterDuff.Mode.MULTIPLY);
-        imageView.setImageDrawable(mutate);
-        tc0Var.setAlpha(0.0f);
-        araVar.setAlpha(0.0f);
-        TLRPC.Peer peer = z77Var.k.from_id;
-        if (peer != null) {
-            j = peer.user_id;
-        } else {
-            j = 0;
-        }
-        ConnectionsManager.getInstance(i).sendRequest(tL_messages_getMessageReadParticipants, new fg(this, j, i, chat));
-        int w0 = zsb.w0(null, zsb.I5, false);
-        this.w = w0;
-        setBackground(zsb.Y(w0, 6, 0));
-        setEnabled(false);
-    }
-
-    public final qb9 a() {
-        ptb ptbVar = this.s;
-        if (ptbVar != null) {
-            return ptbVar;
-        }
-        ptb ptbVar2 = new ptb(getContext(), null, (byte) 9);
-        this.s = ptbVar2;
-        getContext();
-        ptbVar2.setLayoutManager(new a86());
-        this.s.i(new jr(this, (byte) 6));
-        this.s.setAdapter(new zx0(this, (byte) 4));
-        return this.s;
-    }
-
-    public final void b() {
-        boolean z;
-        tc0 tc0Var;
-        String str;
-        ArrayList arrayList = this.c;
-        if (arrayList.size() > 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        setEnabled(z);
-        int i = 0;
-        while (true) {
-            tc0Var = this.d;
-            if (i >= 3) {
-                break;
-            }
-            int size = arrayList.size();
-            int i2 = this.f;
-            if (i < size) {
-                tc0Var.b(i, i2, (TLObject) arrayList.get(i));
-            } else {
-                tc0Var.b(i, i2, null);
-            }
-            i++;
-        }
-        if (arrayList.size() == 1) {
-            tc0Var.setTranslationX(gl.M(24.0f));
-        } else if (arrayList.size() == 2) {
-            tc0Var.setTranslationX(gl.M(12.0f));
-        } else {
-            tc0Var.setTranslationX(0.0f);
-        }
-        int M = gl.M((Math.min(2, arrayList.size() - 1) * 12) + 38);
-        ara araVar = this.e;
-        araVar.setRightPadding(M);
-        tc0Var.a(false);
-        ArrayList arrayList2 = this.a;
-        if (arrayList2.size() == 1 && arrayList.get(0) != null) {
-            araVar.l(pw2.o((TLObject) arrayList.get(0)), false);
-        } else if (arrayList2.size() == 0) {
-            araVar.l(ue6.M0(2131747847, null), false);
-        } else {
-            if (this.h) {
-                str = "MessagePlayed";
-            } else {
-                str = "MessageSeen";
-            }
-            araVar.l(ue6.G(arrayList2.size(), str, new Object[0]), false);
-        }
-        araVar.animate().alpha(1.0f).setDuration(220L).start();
-        tc0Var.animate().alpha(1.0f).setDuration(220L).start();
-        rm4 rm4Var = this.n;
-        rm4Var.animate().alpha(0.0f).setDuration(220L).setListener(new eh4(rm4Var)).start();
-        ptb ptbVar = this.s;
-        if (ptbVar != null) {
-            ptbVar.getAdapter();
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        View view = (View) getParent();
-        if (view != null && view.getWidth() > 0) {
-            i = View.MeasureSpec.makeMeasureSpec(view.getWidth(), 1073741824);
-        }
-        boolean z = true;
-        this.r = true;
-        rm4 rm4Var = this.n;
-        if (rm4Var.getVisibility() != 0) {
-            z = false;
-        }
-        ara araVar = this.e;
-        araVar.setVisibility(8);
-        if (z) {
-            rm4Var.setVisibility(8);
-        }
-        super.onMeasure(i, i2);
-        if (z) {
-            rm4Var.getLayoutParams().width = getMeasuredWidth();
-            rm4Var.setVisibility(0);
-        }
-        araVar.setVisibility(0);
-        araVar.getLayoutParams().width = getMeasuredWidth() - gl.M(40.0f);
-        this.r = false;
-        super.onMeasure(i, i2);
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.r) {
+        draVar.setGravity(i);
+        this.f = new b7b(this);
+        draVar.setDrawablePadding(gl.M(3.0f));
+        TextView textView = new TextView(context);
+        this.d = textView;
+        textView.setTextSize(1, 13.0f);
+        textView.setLines(1);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setImportantForAccessibility(2);
+        aub.X(textView, ctb.y6, null);
+        textView.setGravity(ve6.a0 ? 5 : 3);
+        if (ve6.a0) {
+            addView(ne0Var, uxe.d(34, 34.0f, 21, 0.0f, 0.0f, 10.0f, 0.0f));
+            addView(draVar, uxe.d(-2, -2.0f, 53, 8.0f, 5.33f, 55.0f, 0.0f));
+            addView(textView, uxe.d(-2, -2.0f, 53, 13.0f, 19.0f, 55.0f, 0.0f));
             return;
         }
-        super.requestLayout();
+        addView(ne0Var, uxe.d(34, 34.0f, 19, 10.0f, 0.0f, 0.0f, 0.0f));
+        addView(draVar, uxe.d(-2, -2.0f, 51, 55.0f, 5.33f, 8.0f, 0.0f));
+        addView(textView, uxe.d(-2, -2.0f, 51, 55.0f, 19.0f, 13.0f, 0.0f));
     }
 
-    @Override
-    public final void updateColors() {
-        try {
-            int w0 = zsb.w0(null, zsb.I5, false);
-            if (getBackground() != null && w0 != this.w) {
-                this.w = w0;
-                zsb.F1(getBackground(), w0, true);
-            }
-            invalidate();
-        } catch (Exception e) {
-            zd4.g(e, true);
+    public final void a(TLObject tLObject, int i, boolean z) {
+        g97 g97Var;
+        this.h = tLObject;
+        tl a = this.f.a(tLObject, ctb.w0(null, ctb.z9, false), false);
+        dra draVar = this.c;
+        draVar.i(a);
+        if (tLObject != null) {
+            bc0 bc0Var = this.e;
+            bc0Var.o(tLObject);
+            this.b.n(jq5.m(this.a, 1, tLObject), "50_50", bc0Var, tLObject);
+            draVar.l(pw2.o(tLObject), false);
         }
+        TextView textView = this.d;
+        if (i <= 0) {
+            textView.setVisibility(8);
+            draVar.setTranslationY(gl.M(9.0f));
+            return;
+        }
+        if (z) {
+            g97Var = r;
+        } else {
+            g97Var = n;
+        }
+        textView.setText(TextUtils.concat(g97Var.a(getContext(), null), ve6.O(i)));
+        textView.setVisibility(0);
+        draVar.setTranslationY(0.0f);
     }
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(ctb.z9));
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        TLRPC.User user;
+        if (i == nr7.p5) {
+            TLRPC.User user2 = (TLRPC.User) objArr[0];
+            TLObject tLObject = this.h;
+            if (tLObject instanceof TLRPC.User) {
+                user = (TLRPC.User) tLObject;
+            } else {
+                user = null;
+            }
+            if (user != null && user2 != null && user.id == user2.id) {
+                this.h = user2;
+                this.c.i(this.f.a(user2, ctb.w0(null, ctb.z9, false), true));
+            }
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.f.a.a();
+        nr7.f(this.a).b(this, nr7.p5);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.f.a.b();
+        nr7.f(this.a).n(this, nr7.p5);
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        String a0 = ve6.a0("AccDescrPersonHasSeen", null, 2131754807, this.c.getText());
+        TextView textView = this.d;
+        if (textView.getVisibility() == 0) {
+            StringBuilder l = m00.l(a0, " ");
+            l.append((Object) textView.getText());
+            a0 = l.toString();
+        }
+        accessibilityNodeInfo.setText(a0);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(48.0f), 1073741824));
+    }
+
+    @Override
+    public final void updateColors() {
+        boolean z;
+        b7b b7bVar = this.f;
+        if (b7bVar != null) {
+            try {
+                tl tlVar = b7bVar.a;
+                if (tlVar != null) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (z) {
+                    int w0 = ctb.w0(null, ctb.z9, false);
+                    Integer num = tlVar.G;
+                    if (num != null && num.intValue() != w0) {
+                        tlVar.k(Integer.valueOf(w0));
+                        dra draVar = this.c;
+                        if (draVar != null) {
+                            draVar.invalidate();
+                        }
+                    }
+                }
+            } catch (Exception e) {
+                ae4.g(e, true);
+            }
+        }
     }
 }

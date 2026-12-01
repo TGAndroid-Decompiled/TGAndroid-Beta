@@ -1,6 +1,6 @@
 package defpackage;
 
-import android.os.Bundle;
-public interface ky9 {
-    Bundle c();
+import java.util.LinkedHashMap;
+public final class ky9 extends qmc {
+    public final LinkedHashMap b = new LinkedHashMap();
 }

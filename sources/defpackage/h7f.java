@@ -1,17 +1,26 @@
 package defpackage;
-public final class h7f implements dv7 {
-    public static final h7f a = new Object();
 
-    static {
-        ksb.z(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, new hqd(1)), 2)), 3)), 4)), 5)), 6)));
+import android.content.Context;
+import java.util.ArrayList;
+public final class h7f implements x7f {
+    public final ArrayList a;
+
+    public h7f(Context context, p6f p6fVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        p6fVar.getClass();
+        arrayList.add(new b9f(context, p6fVar));
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
+    public final void a(px pxVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((x7f) obj).a(pxVar);
         }
-        throw new ClassCastException();
     }
 }

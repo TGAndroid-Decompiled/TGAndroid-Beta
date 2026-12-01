@@ -1,23 +1,45 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class pv5 extends lc9 {
-    public final a86 a;
-    public final cw5 b;
+import android.content.Context;
+import android.view.View;
+public final class pv5 extends tb9 {
+    public int f3;
+    public final dw5 g3;
 
-    public pv5(cw5 cw5Var, a86 a86Var) {
-        this.b = cw5Var;
-        this.a = a86Var;
+    public pv5(dw5 dw5Var, Context context) {
+        super(context, null);
+        this.g3 = dw5Var;
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        cw5 cw5Var = this.b;
-        cw5Var.D0();
-        if (cw5Var.H1 && !cw5Var.G1) {
-            if (cw5Var.I1 - this.a.M0() < 10) {
-                cw5Var.z0();
+    public final void onMeasure(int i, int i2) {
+        dw5 dw5Var = this.g3;
+        pv5 pv5Var = dw5Var.L1;
+        if (this.f3 != View.MeasureSpec.getSize(i2)) {
+            this.f3 = View.MeasureSpec.getSize(i2);
+            dw5Var.Q1 = true;
+            pv5Var.setPadding(0, 0, 0, 0);
+            dw5Var.Q1 = false;
+            measure(i, View.MeasureSpec.makeMeasureSpec(i2, Integer.MIN_VALUE));
+            int measuredHeight = getMeasuredHeight();
+            int i3 = this.f3;
+            int i4 = (int) ((i3 / 5.0f) * 2.0f);
+            if (i4 < gl.M(60.0f) + (i3 - measuredHeight)) {
+                i4 = this.f3 - measuredHeight;
             }
+            dw5Var.Q1 = true;
+            pv5Var.setPadding(0, i4, 0, 0);
+            dw5Var.Q1 = false;
+            measure(i, View.MeasureSpec.makeMeasureSpec(i2, Integer.MIN_VALUE));
         }
+        super.onMeasure(i, i2);
+    }
+
+    @Override
+    public final void requestLayout() {
+        if (this.g3.Q1) {
+            return;
+        }
+        super.requestLayout();
     }
 }

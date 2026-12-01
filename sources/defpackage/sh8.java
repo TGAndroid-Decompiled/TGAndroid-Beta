@@ -3,52 +3,131 @@ package defpackage;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.view.MotionEvent;
 import android.view.View;
-public final class sh8 extends qb9 {
-    public final Drawable f3;
-    public final Paint g3;
-    public final RectF h3;
+import org.telegram.ui.PhotoViewer;
+public final class sh8 extends View {
+    public final Paint a;
+    public final TextPaint b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public final String h;
+    public final String n;
+    public int r;
+    public final PhotoViewer s;
 
-    public sh8(Context context) {
-        super(context, null);
-        Paint paint = new Paint(1);
-        this.g3 = paint;
-        this.h3 = new RectF();
-        setWillNotDraw(false);
-        setClipToPadding(false);
-        setTranslationY(-gl.M(10.0f));
-        rh8 rh8Var = new rh8(this);
-        setItemAnimator(rh8Var);
-        rh8Var.C = false;
-        rh8Var.m = false;
-        setPadding(gl.M(12.0f), gl.M(12.0f), gl.M(12.0f), gl.M(6.0f));
-        paint.setColor(2130706432);
-        this.f3 = context.getResources().getDrawable(2131232548).mutate();
+    public sh8(Context context, PhotoViewer photoViewer) {
+        super(context);
+        this.s = photoViewer;
+        this.a = new Paint(1);
+        TextPaint textPaint = new TextPaint(1);
+        this.b = textPaint;
+        textPaint.setTextSize(gl.M(14.0f));
+        textPaint.setColor(-3289651);
+        this.h = ve6.M0(2131754732, "AccDescrVideoCompressLow");
+        this.n = ve6.M0(2131754733, "AccDescrVideoCompressHigh");
+        setImportantForAccessibility(1);
+        setFocusable(true);
+        setAccessibilityDelegate(new qb6(this, (byte) 1));
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        int childCount = getChildCount();
-        if (childCount > 0) {
-            int measuredWidth = getMeasuredWidth() - gl.M(87.0f);
-            Drawable drawable = this.f3;
-            drawable.setBounds(measuredWidth, 0, drawable.getIntrinsicWidth() + measuredWidth, gl.M(6.0f));
-            drawable.draw(canvas);
-            int i = Integer.MIN_VALUE;
-            int i2 = Integer.MAX_VALUE;
-            for (int i3 = 0; i3 < childCount; i3++) {
-                View childAt = getChildAt(i3);
-                i2 = (int) Math.min(i2, Math.floor(childAt.getX()));
-                i = (int) Math.max(i, Math.ceil(childAt.getX() + childAt.getMeasuredWidth()));
+        int i;
+        float f;
+        if (this.s.f8 != 1) {
+            this.f = (((getMeasuredWidth() - (this.c * this.s.f8)) - (((this.s.f8 << 1) - 2) * this.d)) - (this.e << 1)) / (this.s.f8 - 1);
+        } else {
+            this.f = ((getMeasuredWidth() - (this.c * this.s.f8)) - (this.d << 1)) - (this.e << 1);
+        }
+        int M = gl.M(6.0f) + (getMeasuredHeight() / 2);
+        for (int i2 = 0; i2 < this.s.f8; i2++) {
+            int i3 = this.e;
+            int i4 = this.f + (this.d << 1);
+            int i5 = this.c;
+            int i6 = (i5 / 2) + ((i4 + i5) * i2) + i3;
+            int i7 = this.s.e8;
+            Paint paint = this.a;
+            if (i2 <= i7) {
+                paint.setColor(-11292945);
+            } else {
+                paint.setColor(1728053247);
             }
-            if (i2 != Integer.MAX_VALUE && i != Integer.MIN_VALUE) {
-                RectF rectF = this.h3;
-                rectF.set(i2 - gl.M(6.0f), gl.M(6.0f), gl.M(6.0f) + i, gl.M(103.0f));
-                canvas.drawRoundRect(rectF, gl.M(8.0f), gl.M(8.0f), this.g3);
+            float f2 = i6;
+            float f3 = M;
+            if (i2 == this.s.e8) {
+                i = gl.M(6.0f);
+            } else {
+                i = this.c / 2;
+            }
+            canvas.drawCircle(f2, f3, i, this.a);
+            if (i2 != 0) {
+                int i8 = ((i6 - (this.c / 2)) - this.d) - this.f;
+                float f4 = 0.0f;
+                if (i2 == this.s.e8 + 1) {
+                    f = gl.O(2.0f);
+                } else {
+                    f = 0.0f;
+                }
+                if (i2 == this.s.e8) {
+                    f4 = gl.O(2.0f);
+                }
+                canvas.drawRect(f + i8, M - gl.M(1.0f), (i8 + this.f) - f4, gl.M(2.0f) + M, this.a);
             }
         }
+        canvas.drawText(this.h, this.e, M - gl.M(16.0f), this.b);
+        canvas.drawText(this.n, (getMeasuredWidth() - this.e) - this.b.measureText(this.n), M - gl.M(16.0f), this.b);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.c = gl.M(8.0f);
+        this.d = gl.M(2.0f);
+        this.e = gl.M(18.0f);
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        float x = motionEvent.getX();
+        if (motionEvent.getAction() == 0) {
+            this.r = this.s.e8;
+            getParent().requestDisallowInterceptTouchEvent(true);
+        }
+        int i = 0;
+        if (motionEvent.getAction() == 0 || motionEvent.getAction() == 2) {
+            while (true) {
+                if (i >= this.s.f8) {
+                    break;
+                }
+                int i2 = this.e;
+                int i3 = this.f;
+                int i4 = this.d;
+                int i5 = this.c;
+                int i6 = i5 / 2;
+                int i7 = (((i4 << 1) + i3 + i5) * i) + i2 + i6;
+                int i8 = (i3 / 2) + i6 + i4;
+                if (x > i7 - i8 && x < i7 + i8) {
+                    if (this.s.e8 != i) {
+                        this.s.e8 = i;
+                        this.s.O();
+                        invalidate();
+                        return true;
+                    }
+                } else {
+                    i++;
+                }
+            }
+        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+            if (this.s.e8 != this.r) {
+                this.s.x1(1);
+            }
+            this.s.K6 = false;
+            return true;
+        }
+        return true;
     }
 }

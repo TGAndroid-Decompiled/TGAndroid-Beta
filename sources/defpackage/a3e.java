@@ -1,15 +1,12 @@
 package defpackage;
-public abstract class a3e {
-    public static final t2e a;
-    public static final t2e b;
+public final class a3e {
+    public final q2e a;
+    public final Integer b;
+    public final ldf c;
 
-    static {
-        t2e t2eVar = null;
-        try {
-            t2eVar = (t2e) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
-        }
-        a = t2eVar;
-        b = new Object();
+    public a3e(mxd mxdVar) {
+        this.a = (q2e) mxdVar.b;
+        this.b = (Integer) mxdVar.c;
+        this.c = (ldf) mxdVar.d;
     }
 }

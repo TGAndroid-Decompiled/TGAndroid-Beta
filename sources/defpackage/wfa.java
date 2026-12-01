@@ -1,82 +1,51 @@
 package defpackage;
 
-import java.util.AbstractSet;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.Iterator;
-public final class wfa extends AbstractSet {
-    public final as5 a;
-    public final as5 b;
+import android.app.Activity;
+import android.app.Application;
+import android.os.Bundle;
+public final class wfa implements Application.ActivityLifecycleCallbacks {
+    public final xoa a;
 
-    public wfa(as5 as5Var, as5 as5Var2) {
-        this.a = as5Var;
-        this.b = as5Var2;
+    public wfa(xoa xoaVar) {
+        xoaVar.getClass();
+        this.a = xoaVar;
     }
 
     @Override
-    public final boolean add(Object obj) {
-        throw new UnsupportedOperationException();
+    public final void onActivityCreated(Activity activity, Bundle bundle) {
+        activity.getClass();
     }
 
     @Override
-    public final boolean addAll(Collection collection) {
-        throw new UnsupportedOperationException();
+    public final void onActivityDestroyed(Activity activity) {
+        activity.getClass();
     }
 
     @Override
-    public final void clear() {
-        throw new UnsupportedOperationException();
+    public final void onActivityPaused(Activity activity) {
+        activity.getClass();
+        this.a.a();
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (this.a.contains(obj) && this.b.contains(obj)) {
-            return true;
-        }
-        return false;
+    public final void onActivityResumed(Activity activity) {
+        activity.getClass();
+        this.a.b();
     }
 
     @Override
-    public final boolean containsAll(Collection collection) {
-        if (this.a.containsAll(collection) && this.b.containsAll(collection)) {
-            return true;
-        }
-        return false;
+    public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
+        activity.getClass();
+        bundle.getClass();
     }
 
     @Override
-    public final boolean isEmpty() {
-        return Collections.disjoint(this.b, this.a);
+    public final void onActivityStarted(Activity activity) {
+        activity.getClass();
     }
 
     @Override
-    public final Iterator iterator() {
-        return new ox5(this);
-    }
-
-    @Override
-    public final boolean remove(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean removeAll(Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean retainAll(Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final int size() {
-        int i = 0;
-        for (Object obj : this.a) {
-            if (this.b.contains(obj)) {
-                i++;
-            }
-        }
-        return i;
+    public final void onActivityStopped(Activity activity) {
+        activity.getClass();
     }
 }

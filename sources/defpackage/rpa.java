@@ -1,11 +1,22 @@
 package defpackage;
+public final class rpa {
+    public static final rpa a;
+    public static final rpa b;
+    public static final rpa[] c;
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public interface rpa {
-    float d(RecyclerView recyclerView);
+    static {
+        ?? r0 = new Enum("DEFAULT", 0);
+        a = r0;
+        ?? r1 = new Enum("RECORDING", 1);
+        b = r1;
+        c = new rpa[]{r0, r1};
+    }
 
-    RecyclerView f(View view);
+    public static rpa valueOf(String str) {
+        return (rpa) Enum.valueOf(rpa.class, str);
+    }
 
-    void p(RecyclerView recyclerView);
+    public static rpa[] values() {
+        return (rpa[]) c.clone();
+    }
 }

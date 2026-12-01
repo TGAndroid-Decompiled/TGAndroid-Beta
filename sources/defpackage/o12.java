@@ -61,25 +61,25 @@ public final class o12 extends AnimatorListenerAdapter {
                     p12Var.a(x12Var, valueOf);
                     j22Var.i2.b(0.0f);
                     final float M = gl.M(78.0f);
-                    qua quaVar = new qua(new vm4(M));
-                    rua ruaVar = new rua(0.0f);
-                    quaVar.m = ruaVar;
-                    ruaVar.a(0.75f);
-                    quaVar.m.b(500.0f);
-                    quaVar.b(new yt3() {
+                    tua tuaVar = new tua(new wm4(M));
+                    uua uuaVar = new uua(0.0f);
+                    tuaVar.m = uuaVar;
+                    uuaVar.a(0.75f);
+                    tuaVar.m.b(500.0f);
+                    tuaVar.b(new zt3() {
                         @Override
-                        public final void a(qua quaVar2, float f, float f2) {
+                        public final void a(tua tuaVar2, float f, float f2) {
                             kyVar.o = f / M;
                             ((j22) o12.this.e).d.invalidate();
                         }
                     });
                     final gr0 gr0Var = (gr0) obj2;
                     final x12 x12Var2 = (x12) obj;
-                    quaVar.a(new xt3() {
+                    tuaVar.a(new yt3() {
                         @Override
-                        public final void a(qua quaVar2, boolean z, float f, float f2) {
+                        public final void a(tua tuaVar2, boolean z, float f, float f2) {
                             j22 j22Var2 = (j22) o12.this.e;
-                            if (j22Var2.z2 != quaVar2) {
+                            if (j22Var2.z2 != tuaVar2) {
                                 return;
                             }
                             ky kyVar2 = kyVar;
@@ -93,27 +93,27 @@ public final class o12 extends AnimatorListenerAdapter {
                             j22Var2.u1();
                         }
                     });
-                    j22Var.z2 = quaVar;
-                    quaVar.h();
+                    j22Var.z2 = tuaVar;
+                    tuaVar.h();
                     return;
                 }
                 return;
             case 1:
-                vc9 vc9Var = (vc9) obj3;
+                yc9 yc9Var = (yc9) obj3;
                 cc2 cc2Var = (cc2) obj4;
                 View view = (View) obj2;
                 if (view instanceof yc2) {
                     ((yc2) view).getTransitionParams().i = false;
                 }
                 ((ViewPropertyAnimator) obj).setListener(null);
-                if (cc2Var.y.remove(vc9Var)) {
-                    cc2Var.u(vc9Var);
+                if (cc2Var.y.remove(yc9Var)) {
+                    cc2Var.u(yc9Var);
                     cc2Var.G();
                     return;
                 }
                 return;
             case 2:
-                ((vc9) obj2).a.setAlpha(1.0f);
+                ((yc9) obj2).a.setAlpha(1.0f);
                 ((AnimatorSet) obj).removeAllListeners();
                 xi3 xi3Var = (xi3) obj4;
                 cm3 cm3Var = (cm3) obj3;
@@ -134,9 +134,9 @@ public final class o12 extends AnimatorListenerAdapter {
                 view2.setScaleX(1.0f);
                 view2.setScaleY(1.0f);
                 mj4 mj4Var = (mj4) obj4;
-                vc9 vc9Var2 = (vc9) obj3;
-                mj4Var.d(vc9Var2);
-                mj4Var.A.remove(vc9Var2);
+                yc9 yc9Var2 = (yc9) obj3;
+                mj4Var.d(yc9Var2);
+                mj4Var.A.remove(yc9Var2);
                 mj4Var.G();
                 return;
             case 4:
@@ -173,17 +173,17 @@ public final class o12 extends AnimatorListenerAdapter {
                 profileActivity.fragmentView.invalidate();
                 return;
             case 5:
-                ((coa) obj4).L1 = false;
+                ((eoa) obj4).L1 = false;
                 View view3 = (View) obj3;
                 if (view3.getParent() != null) {
-                    ((wma) obj2).removeView(view3);
+                    ((zma) obj2).removeView(view3);
                     ((Bitmap) obj).recycle();
                     return;
                 }
                 return;
             default:
-                hrc hrcVar = (hrc) obj4;
-                TextView[] textViewArr = hrcVar.a;
+                krc krcVar = (krc) obj4;
+                TextView[] textViewArr = krcVar.a;
                 View view4 = (View) obj3;
                 view4.setVisibility(8);
                 view4.setAlpha(1.0f);
@@ -200,16 +200,16 @@ public final class o12 extends AnimatorListenerAdapter {
                 if (runnable2 != null) {
                     runnable2.run();
                 }
-                hrcVar.f = false;
-                CharSequence charSequence = hrcVar.e;
+                krcVar.f = false;
+                CharSequence charSequence = krcVar.e;
                 if (charSequence != null) {
                     if (charSequence.equals("timer")) {
-                        hrcVar.e(true);
+                        krcVar.e(true);
                     } else {
-                        textViewArr[1].setText(hrcVar.e);
-                        hrcVar.a(textViewArr[0], textViewArr[1], new gpc(this, (byte) 9));
+                        textViewArr[1].setText(krcVar.e);
+                        krcVar.a(textViewArr[0], textViewArr[1], new kpc(this, (byte) 8));
                     }
-                    hrcVar.e = null;
+                    krcVar.e = null;
                     return;
                 }
                 return;

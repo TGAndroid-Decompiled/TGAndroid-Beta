@@ -1,46 +1,98 @@
 package defpackage;
-public final class rgd extends zgd {
-    public final transient int r;
-    public final transient int s;
-    public final zgd w;
 
-    public rgd(zgd zgdVar, int i, int i2) {
-        super((byte) 2);
-        this.w = zgdVar;
-        this.r = i;
-        this.s = i2;
+import android.content.Context;
+import android.net.Uri;
+import android.os.Binder;
+import android.os.Build;
+import android.os.Process;
+public abstract class rgd {
+    public static final Object f = new Object();
+    public static Context g;
+    public static volatile Boolean h;
+    public final gs9 a;
+    public final String b;
+    public final String c;
+    public final Object d;
+    public volatile agd e = null;
+
+    public rgd(gs9 gs9Var, String str, Object obj) {
+        String str2;
+        String str3;
+        if (((Uri) gs9Var.b) != null) {
+            this.a = gs9Var;
+            String valueOf = String.valueOf((String) gs9Var.c);
+            if (str.length() != 0) {
+                str2 = valueOf.concat(str);
+            } else {
+                str2 = new String(valueOf);
+            }
+            this.c = str2;
+            String valueOf2 = String.valueOf((String) gs9Var.d);
+            if (str.length() != 0) {
+                str3 = valueOf2.concat(str);
+            } else {
+                str3 = new String(valueOf2);
+            }
+            this.b = str3;
+            this.d = obj;
+            return;
+        }
+        ue6.j("Must pass a valid SharedPreferences file name or ContentProvider URI");
+        throw null;
     }
 
-    @Override
-    public final Object get(int i) {
-        yef.a(i, this.s);
-        return this.w.get(i + this.r);
+    public static void b(Context context) {
+        Context applicationContext;
+        if (g == null) {
+            synchronized (f) {
+                if ((Build.VERSION.SDK_INT < 24 || !context.isDeviceProtectedStorage()) && (applicationContext = context.getApplicationContext()) != null) {
+                    context = applicationContext;
+                }
+                if (g != context) {
+                    h = null;
+                }
+                g = context;
+            }
+        }
     }
 
-    @Override
-    public final int q() {
-        return this.w.s() + this.r + this.s;
+    public static Object c(rid ridVar) {
+        try {
+            return ridVar.zzp();
+        } catch (SecurityException unused) {
+            long clearCallingIdentity = Binder.clearCallingIdentity();
+            try {
+                return ridVar.zzp();
+            } finally {
+                Binder.restoreCallingIdentity(clearCallingIdentity);
+            }
+        }
     }
 
-    @Override
-    public final int s() {
-        return this.w.s() + this.r;
+    public static boolean e() {
+        String str;
+        if (h == null) {
+            Context context = g;
+            boolean z = false;
+            if (context == null) {
+                return false;
+            }
+            if (Binder.getCallingPid() == Process.myPid()) {
+                str = context.getPackageName();
+            } else {
+                str = null;
+            }
+            if (g1f.a(context, "com.google.android.providers.gsf.permission.READ_GSERVICES", Binder.getCallingPid(), Binder.getCallingUid(), str) == 0) {
+                z = true;
+            }
+            h = Boolean.valueOf(z);
+        }
+        return h.booleanValue();
     }
 
-    @Override
-    public final int size() {
-        return this.s;
+    public final java.lang.Object a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rgd.a():java.lang.Object");
     }
 
-    @Override
-    public final Object[] v() {
-        return this.w.v();
-    }
-
-    @Override
-    public final zgd subList(int i, int i2) {
-        yef.c(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
-    }
+    public abstract Object d(String str);
 }

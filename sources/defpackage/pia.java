@@ -1,76 +1,39 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.widget.FrameLayout;
-public final class pia extends AnimatorListenerAdapter {
-    public final byte a;
-    public final boolean b;
-    public final fja c;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class pia implements wm3 {
+    public final ija a;
 
-    public pia(fja fjaVar, boolean z, byte b) {
-        this.a = b;
-        this.c = fjaVar;
-        this.b = z;
+    public pia(ija ijaVar) {
+        this.a = ijaVar;
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
-        byte b = this.a;
-        fja fjaVar = this.c;
-        switch (b) {
-            case 0:
-                AnimatorSet[] animatorSetArr = fjaVar.K1;
-                AnimatorSet animatorSet = animatorSetArr[0];
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    animatorSetArr[0] = null;
-                    return;
-                }
-                return;
-            default:
-                if (animator.equals(fjaVar.u1)) {
-                    fjaVar.u1 = null;
-                    return;
-                }
-                return;
+    public final void a(gl6 gl6Var, ArrayList arrayList) {
+        int i = 0;
+        while (i < arrayList.size()) {
+            TLObject tLObject = ((xm3) arrayList.get(i)).a;
+            if ((tLObject instanceof TLRPC.Chat) && !ae2.B((TLRPC.Chat) tLObject)) {
+                arrayList.remove(i);
+                i--;
+            }
+            i++;
         }
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        boolean z = this.b;
-        fja fjaVar = this.c;
-        switch (b) {
-            case 0:
-                AnimatorSet[] animatorSetArr = fjaVar.K1;
-                AnimatorSet animatorSet = animatorSetArr[0];
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    if (!z) {
-                        fjaVar.J1[0].setVisibility(4);
-                    }
-                    animatorSetArr[0] = null;
-                    return;
-                }
-                return;
-            default:
-                FrameLayout frameLayout = fjaVar.m1;
-                if (animator.equals(fjaVar.u1)) {
-                    if (!z) {
-                        fjaVar.i1.setVisibility(4);
-                        FrameLayout frameLayout2 = fjaVar.T1;
-                        if (frameLayout2 != null && frameLayout == null) {
-                            frameLayout2.setVisibility(4);
-                        }
-                        fjaVar.l1.setVisibility(4);
-                    } else if (frameLayout != null) {
-                        frameLayout.setVisibility(4);
-                    }
-                    fjaVar.u1 = null;
-                    return;
-                }
-                return;
+        ija ijaVar = this.a;
+        ijaVar.v2 = arrayList;
+        for (int i2 = 0; i2 < ijaVar.v2.size(); i2++) {
+            xm3 xm3Var = (xm3) ijaVar.v2.get(i2);
+            TLObject tLObject2 = xm3Var.a;
+            if (tLObject2 instanceof TLRPC.User) {
+                fg7.s1(ijaVar.a).i4((TLRPC.User) xm3Var.a, true, false);
+            } else if (tLObject2 instanceof TLRPC.Chat) {
+                fg7.s1(ijaVar.a).a4((TLRPC.Chat) xm3Var.a, true);
+            } else if (tLObject2 instanceof TLRPC.EncryptedChat) {
+                fg7.s1(ijaVar.a).f4((TLRPC.EncryptedChat) xm3Var.a, true);
+            }
         }
+        ijaVar.D1.f();
     }
 }

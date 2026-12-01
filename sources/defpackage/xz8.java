@@ -1,72 +1,141 @@
 package defpackage;
 
-import android.graphics.RectF;
+import android.text.SpannableStringBuilder;
+import android.view.View;
 import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.Stories.ProfileStoriesView;
-public final class xz8 {
-    public final int a;
-    public final ImageReceiver b;
-    public int c;
-    public boolean d;
-    public float e;
-    public final lm f;
-    public final lm g;
-    public final lm h;
-    public float i;
-    public float j;
-    public float k;
-    public final boolean l;
-    public final RectF m;
-    public final RectF n;
+import java.util.HashMap;
+public final class xz8 extends pnc {
+    public boolean a;
+    public final fla b;
 
-    public xz8(ProfileStoriesView profileStoriesView, TL_stories.StoryItem storyItem) {
-        TLRPC.Photo photo;
-        ArrayList<TLRPC.PhotoSize> arrayList;
-        bc0 bc0Var = new bc0((vsb) null);
-        ImageReceiver imageReceiver = new ImageReceiver(null);
-        this.b = imageReceiver;
-        this.c = 0;
-        this.d = false;
-        this.e = 1.0f;
-        q53 q53Var = q53.h;
-        this.f = new lm(420L, profileStoriesView, q53Var);
-        this.g = new lm(420L, profileStoriesView, q53Var);
-        this.h = new lm(420L, profileStoriesView, q53Var);
-        this.m = new RectF();
-        this.n = new RectF();
-        this.a = storyItem.id;
-        imageReceiver.q0(gl.M(200.0f));
-        imageReceiver.p0(profileStoriesView);
-        this.l = storyItem.media instanceof TLRPC.TL_messageMediaVideoStream;
-        if (profileStoriesView.y) {
-            imageReceiver.I();
-        }
-        d45[] d45VarArr = rbb.a;
-        TLRPC.MessageMedia messageMedia = storyItem.media;
-        if (messageMedia instanceof TLRPC.TL_messageMediaVideoStream) {
-            TLObject b2 = fg7.s1(imageReceiver.d).b2(storyItem.dialogId);
-            bc0Var.k(b2);
-            imageReceiver.U(b2, bc0Var, null);
-            return;
-        }
-        if (messageMedia != null) {
-            TLRPC.Document document = messageMedia.document;
-            if (document != null) {
-                imageReceiver.Z(iq5.c(ud4.x(document.thumbs, gl.M(25.0f), false, null, true), storyItem.media.document), "25_25", null, null, hq5.i(storyItem.media.document.thumbs), 0L, null, storyItem, 0);
-                return;
+    public xz8(fla flaVar) {
+        this.b = flaVar;
+    }
+
+    @Override
+    public final void a(ArrayList arrayList) {
+        fla flaVar = this.b;
+        dl8 dl8Var = flaVar.w;
+        wnc wncVar = flaVar.b;
+        ArrayList arrayList2 = new ArrayList();
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            Integer num = (Integer) obj;
+            int intValue = num.intValue();
+            if (intValue != -1 && intValue != -2 && intValue != 0) {
+                arrayList2.add(num);
             }
-            photo = messageMedia.photo;
-        } else {
-            photo = null;
         }
-        if (photo != null && (arrayList = photo.sizes) != null) {
-            imageReceiver.Y(null, null, iq5.i(ud4.x(arrayList, gl.M(25.0f), false, null, true), photo), "25_25", null, null, hq5.i(photo.sizes), 0L, null, storyItem, 0);
-        } else {
-            imageReceiver.f();
+        int f = f(wncVar.getCurrentPosition());
+        sab sabVar = flaVar.c;
+        sabVar.getClass();
+        HashMap hashMap = new HashMap();
+        ArrayList arrayList3 = sabVar.h;
+        int size2 = arrayList3.size();
+        int i3 = 0;
+        while (i3 < size2) {
+            Object obj2 = arrayList3.get(i3);
+            i3++;
+            xab xabVar = (xab) obj2;
+            hashMap.put(Integer.valueOf(xabVar.a), xabVar);
         }
+        ArrayList arrayList4 = new ArrayList();
+        int size3 = arrayList2.size();
+        while (i < size3) {
+            Object obj3 = arrayList2.get(i);
+            i++;
+            Integer num2 = (Integer) obj3;
+            num2.getClass();
+            xab xabVar2 = (xab) hashMap.get(num2);
+            if (xabVar2 != null) {
+                arrayList4.add(xabVar2);
+            }
+        }
+        arrayList3.clear();
+        arrayList3.addAll(arrayList4);
+        if (f >= 0) {
+            int i4 = i(f);
+            wncVar.f(0.0f, i4, i4);
+        }
+        gl.r(dl8Var);
+        gl.e3(dl8Var, 1000L);
+    }
+
+    @Override
+    public final boolean c(int i) {
+        if (i == 0) {
+            return false;
+        }
+        if (this.a && i == e() - 1) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final View d(int i) {
+        if (i == -1) {
+            return null;
+        }
+        return new View(this.b.getContext());
+    }
+
+    @Override
+    public final int e() {
+        return this.b.c.h.size() + 1 + (this.a ? 1 : 0);
+    }
+
+    @Override
+    public final int f(int i) {
+        if (i == 0) {
+            return 0;
+        }
+        if (this.a && i == e() - 1) {
+            return -1;
+        }
+        return ((xab) this.b.c.h.get(i - 1)).a;
+    }
+
+    @Override
+    public final CharSequence g(int i) {
+        if (i == 0) {
+            return ve6.M0(2131744435, null);
+        }
+        if (this.a && i == e() - 1) {
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("+ ");
+            spannableStringBuilder.append((CharSequence) ve6.M0(2131744456, null));
+            zn2 zn2Var = new zn2(2131232579, 0);
+            zn2Var.H = 0.8f;
+            spannableStringBuilder.setSpan(zn2Var, 0, 1, 33);
+            return spannableStringBuilder;
+        }
+        return ((xab) this.b.c.h.get(i - 1)).b;
+    }
+
+    @Override
+    public final int h(int i) {
+        if (this.a && i == e() - 1) {
+            return -1;
+        }
+        return i;
+    }
+
+    public final int i(int i) {
+        if (i == 0) {
+            return 0;
+        }
+        int c = this.b.c.c(i);
+        if (c == -1) {
+            return -1;
+        }
+        return c + 1;
+    }
+
+    @Override
+    public final void b(View view, int i, int i2) {
     }
 }

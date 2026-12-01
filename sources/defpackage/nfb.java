@@ -1,30 +1,31 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-public final class nfb extends xm7 {
-    private final Path O;
-    public final rgb P;
+import android.content.DialogInterface;
+public final class nfb implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final ugb b;
 
-    public nfb(rgb rgbVar, Activity activity, d73 d73Var, em0 em0Var) {
-        super(activity, d73Var, em0Var);
-        this.P = rgbVar;
-        this.O = new Path();
+    public nfb(ugb ugbVar, byte b) {
+        this.a = b;
+        this.b = ugbVar;
     }
 
     @Override
-    public final void a(im0 im0Var, Canvas canvas, RectF rectF, float f) {
-        if (!canvas.isHardwareAccelerated()) {
-            return;
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        ugb ugbVar = this.b;
+        switch (b) {
+            case 0:
+                ugbVar.Y0.x(3, false);
+                ugbVar.r0 = null;
+                return;
+            default:
+                jgb jgbVar = ugbVar.Y0;
+                if (jgbVar != null) {
+                    jgbVar.x(4, false);
+                    return;
+                }
+                return;
         }
-        canvas.save();
-        this.O.rewind();
-        this.O.addRoundRect(rectF, f, f, Path.Direction.CW);
-        canvas.clipPath(this.O);
-        canvas.translate(0.0f, 0.0f);
-        im0Var.b(canvas, true);
-        canvas.restore();
     }
 }

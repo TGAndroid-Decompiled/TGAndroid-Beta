@@ -1,28 +1,42 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.ShapeDrawable;
-public final class kvc extends bl3 {
-    public final ShapeDrawable H;
-    public final zvc I;
+import android.widget.TextView;
+public final class kvc extends TextView {
+    public final kpc a;
+    public final f65 b;
 
-    public kvc(zvc zvcVar, Context context) {
+    public kvc(Context context, f65 f65Var) {
         super(context);
-        this.I = zvcVar;
-        this.H = zsb.b0(gl.M(22.0f), zvcVar.getThemedColor(zsb.d6));
+        this.b = f65Var;
+        this.a = new kpc(this, (byte) 12);
+    }
+
+    public final void a() {
+        String M0;
+        kpc kpcVar = this.a;
+        removeCallbacks(kpcVar);
+        int k = this.b.k();
+        if (k > 0) {
+            M0 = ve6.a0(null, null, 2131742583, f65.a(k));
+        } else {
+            M0 = ve6.M0(2131742582, null);
+        }
+        setText(M0);
+        if (k > 0 && isAttachedToWindow()) {
+            postDelayed(kpcVar, 1000L);
+        }
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int ceil = (int) Math.ceil(getMetadata().g.a);
-        if (ceil > 0) {
-            ShapeDrawable shapeDrawable = this.H;
-            shapeDrawable.getPaint().setColor(this.I.getThemedColor(zsb.d6));
-            shapeDrawable.setBounds(0, 0, getWidth(), ceil);
-            shapeDrawable.setAlpha((int) (getMetadata().c.a * 255.0f));
-            shapeDrawable.draw(canvas);
-        }
-        super.dispatchDraw(canvas);
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        removeCallbacks(this.a);
+        super.onDetachedFromWindow();
     }
 }

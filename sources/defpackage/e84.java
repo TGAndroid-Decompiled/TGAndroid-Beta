@@ -1,14 +1,16 @@
 package defpackage;
-public final class e84 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final mpa d;
 
-    public e84(int i, int i2, int i3, mpa mpaVar) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = mpaVar;
+import java.util.ArrayList;
+public final class e84 {
+    public final ArrayList a;
+    public final ppa b;
+    public final int c;
+    public final long d;
+
+    public e84(ArrayList arrayList, ppa ppaVar, int i, long j) {
+        this.a = arrayList;
+        this.b = ppaVar;
+        this.c = i;
+        this.d = j;
     }
 }

@@ -1,78 +1,59 @@
 package defpackage;
-public final class uxc implements Runnable {
-    public final byte a;
-    public final eyc b;
 
-    public uxc(eyc eycVar, byte b) {
-        this.a = b;
-        this.b = eycVar;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class uxc extends edc {
+    public static final int b = 0;
+
+    static {
+        edc.h(new edc());
     }
 
     @Override
-    public final void run() {
-        sxc j;
-        byte b = this.a;
-        eyc eycVar = this.b;
-        switch (b) {
-            case 0:
-                eycVar.t0 = false;
-                eycVar.h0 = null;
-                eycVar.h0();
-                return;
-            case 1:
-                eycVar.R();
-                return;
-            case 2:
-                dyc dycVar = eycVar.h0;
-                if (dycVar != null && !eycVar.n0) {
-                    if (eycVar.v0) {
-                        eycVar.o0 = true;
-                        eycVar.i0 = dycVar;
-                        eycVar.C0 = Float.NaN;
-                        eycVar.F0 = Float.NaN;
-                        eycVar.D0 = 0.0f;
-                        eycVar.M0 = false;
-                        eycVar.E0 = dycVar.i.b;
-                        dycVar.q.a(0.0f);
-                        dyc dycVar2 = eycVar.h0;
-                        cyc cycVar = dycVar2.l;
-                        cycVar.d = 260.0f;
-                        cycVar.e = 0.58f;
-                        cycVar.b = 1.0f;
-                        long j2 = eycVar.O0 + 1;
-                        eycVar.O0 = j2;
-                        dycVar2.I = j2;
-                        ml mlVar = dycVar2.c;
-                        mlVar.v0 = true;
-                        mlVar.w0(false);
-                        eycVar.performHapticFeedback(0);
-                        eycVar.h0();
-                        return;
-                    } else if (eycVar.q0 && (j = eycVar.j(dycVar)) != null) {
-                        eycVar.T(j);
-                        return;
-                    } else {
-                        return;
-                    }
-                }
-                return;
-            default:
-                if (eycVar.r0 && eycVar.h0 != null) {
-                    eycVar.r0 = false;
-                    eycVar.q0 = true;
-                    eycVar.removeCallbacks(eycVar.C1);
-                    ((yf6) eycVar.d.b).X();
-                    eycVar.getParent().requestDisallowInterceptTouchEvent(true);
-                    eycVar.performHapticFeedback(4);
-                    sxc j3 = eycVar.j(eycVar.h0);
-                    if (j3 != null) {
-                        j3.o();
-                        j3.animate().scaleX(0.94f).scaleY(0.94f).setDuration(100L).start();
-                    }
-                    eycVar.h0();
-                    return;
-                }
-                return;
+    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
+        vxc vxcVar = (vxc) view;
+        hyc hycVar = vxcVar.y0;
+        if (hycVar != null) {
+            hycVar.h.remove(vxcVar);
         }
+        ValueAnimator valueAnimator = vxcVar.B0;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        vxcVar.z0 = 1.0f;
+        vxcVar.E.setAlpha(1.0f);
+        vxcVar.x0 = (TL_wallet.nftItem) fdcVar.H;
+        vxcVar.y0 = (hyc) fdcVar.I;
+        TL_stars.SavedStarGift savedStarGift = new TL_stars.SavedStarGift();
+        savedStarGift.gift = vxcVar.x0.gift;
+        vxcVar.k(false, true, 0.0f);
+        vxcVar.i(savedStarGift, true, false);
+        hyc hycVar2 = vxcVar.y0;
+        if (hycVar2 != null) {
+            hycVar2.i(vxcVar);
+        }
+    }
+
+    @Override
+    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
+        ?? h05Var = new h05(i, ysbVar, context);
+        h05Var.z0 = 1.0f;
+        h05Var.setStateListAnimator(null);
+        h05Var.setWillNotDraw(false);
+        return h05Var;
+    }
+
+    @Override
+    public final boolean e(fdc fdcVar, fdc fdcVar2) {
+        return TextUtils.equals(((TL_wallet.nftItem) fdcVar.H).address, ((TL_wallet.nftItem) fdcVar2.H).address);
+    }
+
+    @Override
+    public final boolean f() {
+        return true;
     }
 }

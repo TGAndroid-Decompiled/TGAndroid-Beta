@@ -18,10 +18,10 @@ public final class hw1 implements Runnable {
     public final Object s;
     public final Object w;
 
-    public hw1(fz1 fz1Var, Object obj, rr6 rr6Var, boolean z, int i, int i2, boolean z2, Long l, String str, Object obj2) {
+    public hw1(fz1 fz1Var, Object obj, sr6 sr6Var, boolean z, int i, int i2, boolean z2, Long l, String str, Object obj2) {
         this.r = fz1Var;
         this.b = obj;
-        this.s = rr6Var;
+        this.s = sr6Var;
         this.c = z;
         this.d = i;
         this.e = i2;
@@ -35,25 +35,25 @@ public final class hw1 implements Runnable {
     public final void run() {
         TL_stories.StoryItem storyItem;
         boolean z;
-        z77 threadMessage;
-        z77 threadMessage2;
-        pjc pjcVar;
+        a87 threadMessage;
+        a87 threadMessage2;
+        sjc sjcVar;
         CharSequence charSequence;
-        z77 threadMessage3;
+        a87 threadMessage3;
         String str;
-        z77 threadMessage4;
+        a87 threadMessage4;
         String str2;
         byte b = this.a;
         Object obj = this.s;
         Object obj2 = this.r;
         switch (b) {
             case 0:
-                v77 v77Var = (v77) this.w;
+                w77 w77Var = (w77) this.w;
                 int i = ChatActivityEnterView.X7;
-                ((ChatActivityEnterView) obj2).b1((TLRPC.Document) obj, this.n, v77Var, this.c, this.d, this.e, this.b, this.h, this.f);
+                ((ChatActivityEnterView) obj2).b1((TLRPC.Document) obj, this.n, w77Var, this.c, this.d, this.e, this.b, this.h, this.f);
                 return;
             default:
-                rr6 rr6Var = (rr6) obj;
+                sr6 sr6Var = (sr6) obj;
                 ChatActivityEnterView chatActivityEnterView = ((fz1) obj2).a;
                 boolean z2 = chatActivityEnterView.o4;
                 ov1 ov1Var = chatActivityEnterView.E3;
@@ -65,7 +65,7 @@ public final class hw1 implements Runnable {
                     chatActivityEnterView.a2(false, true, false, true);
                 }
                 mz1 mz1Var = chatActivityEnterView.O3;
-                u9a u9aVar = null;
+                x9a x9aVar = null;
                 if (mz1Var != null) {
                     storyItem = mz1Var.C0();
                 } else {
@@ -82,90 +82,90 @@ public final class hw1 implements Runnable {
                 Object obj4 = this.w;
                 if (z4) {
                     TLRPC.Document document = (TLRPC.Document) obj3;
-                    if (rr6Var != null) {
-                        pjcVar = rr6Var.s;
+                    if (sr6Var != null) {
+                        sjcVar = sr6Var.s;
                     } else {
-                        pjcVar = null;
+                        sjcVar = null;
                     }
-                    if (pjcVar != null && rr6Var != null) {
-                        pjcVar.s = true;
-                        boolean b2 = pjcVar.b();
-                        pjcVar.s = false;
-                        pjcVar.t = true;
+                    if (sjcVar != null && sr6Var != null) {
+                        sjcVar.s = true;
+                        boolean b2 = sjcVar.b();
+                        sjcVar.s = false;
+                        sjcVar.t = true;
                         z3 = b2;
                     }
                     boolean z6 = this.f;
                     if (z3) {
                         ArrayList arrayList = new ArrayList();
                         ?? obj5 = new Object();
-                        if (!rr6Var.b && (str2 = rr6Var.h) != null) {
+                        if (!sr6Var.b && (str2 = sr6Var.h) != null) {
                             obj5.c = str2;
-                            if (rr6Var.c()) {
-                                obj5.y = rr6Var.clone();
+                            if (sr6Var.c()) {
+                                obj5.y = sr6Var.clone();
                             }
                         } else {
-                            String str4 = rr6Var.I;
+                            String str4 = sr6Var.I;
                             if (str4 != null) {
                                 obj5.c = str4;
                             }
                         }
-                        obj5.e = rr6Var.c;
-                        obj5.f = rr6Var.g;
-                        obj5.g = rr6Var.e;
-                        obj5.p = rr6Var.d();
-                        obj5.o = rr6Var.b;
-                        obj5.q = rr6Var.i();
-                        obj5.z = rr6Var.m;
-                        obj5.A = rr6Var.P;
-                        CharSequence charSequence2 = rr6Var.a;
+                        obj5.e = sr6Var.c;
+                        obj5.f = sr6Var.g;
+                        obj5.g = sr6Var.e;
+                        obj5.p = sr6Var.d();
+                        obj5.o = sr6Var.b;
+                        obj5.q = sr6Var.i();
+                        obj5.z = sr6Var.m;
+                        obj5.A = sr6Var.P;
+                        CharSequence charSequence2 = sr6Var.a;
                         if (charSequence2 != null) {
                             str = charSequence2.toString();
                         } else {
                             str = null;
                         }
                         obj5.d = str;
-                        obj5.i = rr6Var.n;
-                        obj5.j = rr6Var.r;
-                        obj5.h = rr6Var.x;
-                        obj5.k = rr6Var.s;
-                        obj5.r = rr6Var.L;
-                        obj5.t = kca.h(rr6Var.a);
-                        obj5.u = rr6Var.M;
-                        obj5.w = rr6Var.N;
-                        obj5.x = rr6Var.c();
+                        obj5.i = sr6Var.n;
+                        obj5.j = sr6Var.r;
+                        obj5.h = sr6Var.x;
+                        obj5.k = sr6Var.s;
+                        obj5.r = sr6Var.L;
+                        obj5.t = nca.h(sr6Var.a);
+                        obj5.u = sr6Var.M;
+                        obj5.w = sr6Var.N;
+                        obj5.x = sr6Var.c();
                         arrayList.add(obj5);
-                        rr6Var.e();
+                        sr6Var.e();
                         k5 a = k5.a(chatActivityEnterView.R);
                         long j = chatActivityEnterView.F3;
-                        z77 z77Var = chatActivityEnterView.I3;
+                        a87 a87Var = chatActivityEnterView.I3;
                         threadMessage4 = chatActivityEnterView.getThreadMessage();
                         dv1 dv1Var = chatActivityEnterView.K3;
-                        z77 z77Var2 = chatActivityEnterView.O2;
+                        a87 a87Var2 = chatActivityEnterView.O2;
                         if (ov1Var != null) {
-                            u9aVar = ov1Var.W6();
+                            x9aVar = ov1Var.W6();
                         }
-                        kca.W(a, arrayList, j, z77Var, threadMessage4, null, dv1Var, false, false, z77Var2, null, z5, i4, i3, false, null, u9aVar, chatActivityEnterView.o7, z6, l.longValue(), chatActivityEnterView.getSendMonoForumPeerId(), chatActivityEnterView.getSendMessageSuggestionParams(), null, false);
+                        nca.W(a, arrayList, j, a87Var, threadMessage4, null, dv1Var, false, false, a87Var2, null, z5, i4, i3, false, null, x9aVar, chatActivityEnterView.o7, z6, l.longValue(), chatActivityEnterView.getSendMonoForumPeerId(), chatActivityEnterView.getSendMessageSuggestionParams(), null, false);
                         z = z5;
                         i4 = i4;
                     } else {
-                        kca B = kca.B(chatActivityEnterView.R);
+                        nca B = nca.B(chatActivityEnterView.R);
                         long j2 = chatActivityEnterView.F3;
-                        if (rr6Var != null) {
-                            charSequence = rr6Var.a;
+                        if (sr6Var != null) {
+                            charSequence = sr6Var.a;
                         } else {
                             charSequence = null;
                         }
                         TL_stories.StoryItem storyItem2 = storyItem;
-                        z77 z77Var3 = chatActivityEnterView.I3;
+                        a87 a87Var3 = chatActivityEnterView.I3;
                         threadMessage3 = chatActivityEnterView.getThreadMessage();
                         dv1 dv1Var2 = chatActivityEnterView.K3;
                         if (ov1Var != null) {
-                            u9aVar = ov1Var.W6();
+                            x9aVar = ov1Var.W6();
                         }
-                        B.u0(document, str3, j2, charSequence, pjcVar, z77Var3, threadMessage3, storyItem2, dv1Var2, null, z5, i4, i3, false, obj4, u9aVar, l.longValue(), chatActivityEnterView.getSendMonoForumPeerId(), chatActivityEnterView.getSendMessageSuggestionParams(), z6);
+                        B.u0(document, str3, j2, charSequence, sjcVar, a87Var3, threadMessage3, storyItem2, dv1Var2, null, z5, i4, i3, false, obj4, x9aVar, l.longValue(), chatActivityEnterView.getSendMonoForumPeerId(), chatActivityEnterView.getSendMessageSuggestionParams(), z6);
                         z = z5;
                         i4 = i4;
-                        nv6.d0(chatActivityEnterView.R).c(document, (int) (System.currentTimeMillis() / 1000), true);
+                        ov6.d0(chatActivityEnterView.R).c(document, (int) (System.currentTimeMillis() / 1000), true);
                         if (bh3.B(chatActivityEnterView.F3)) {
                             fg7.s1(chatActivityEnterView.S.a).E4(obj4, document);
                         }
@@ -176,7 +176,7 @@ public final class hw1 implements Runnable {
                     if (obj3 instanceof TLRPC.BotInlineResult) {
                         TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) obj3;
                         if (botInlineResult.document != null) {
-                            nv6.d0(chatActivityEnterView.R).c(botInlineResult.document, (int) (System.currentTimeMillis() / 1000), false);
+                            ov6.d0(chatActivityEnterView.R).c(botInlineResult.document, (int) (System.currentTimeMillis() / 1000), false);
                             if (bh3.B(chatActivityEnterView.F3)) {
                                 fg7.s1(chatActivityEnterView.S.a).E4(obj4, botInlineResult.document);
                             }
@@ -190,26 +190,26 @@ public final class hw1 implements Runnable {
                             ov1 ov1Var2 = chatActivityEnterView.E3;
                             k5 k5Var = chatActivityEnterView.S;
                             long j3 = chatActivityEnterView.F3;
-                            z77 z77Var4 = chatActivityEnterView.I3;
+                            a87 a87Var4 = chatActivityEnterView.I3;
                             threadMessage2 = chatActivityEnterView.getThreadMessage();
                             dv1 dv1Var3 = chatActivityEnterView.K3;
                             if (ov1Var != null) {
-                                u9aVar = ov1Var.W6();
+                                x9aVar = ov1Var.W6();
                             }
-                            kca.R(i4, j3, l.longValue(), chatActivityEnterView.getSendMonoForumPeerId(), k5Var, dv1Var3, z77Var4, threadMessage2, u9aVar, hashMap, botInlineResult, null, ov1Var2, z);
+                            nca.R(i4, j3, l.longValue(), chatActivityEnterView.getSendMonoForumPeerId(), k5Var, dv1Var3, a87Var4, threadMessage2, x9aVar, hashMap, botInlineResult, null, ov1Var2, z);
                             i4 = i4;
                             z = z;
                         } else {
-                            kca B2 = kca.B(chatActivityEnterView.R);
+                            nca B2 = nca.B(chatActivityEnterView.R);
                             TLRPC.Document document2 = botInlineResult.document;
                             long j4 = chatActivityEnterView.F3;
-                            z77 z77Var5 = chatActivityEnterView.I3;
+                            a87 a87Var5 = chatActivityEnterView.I3;
                             threadMessage = chatActivityEnterView.getThreadMessage();
                             dv1 dv1Var4 = chatActivityEnterView.K3;
                             if (ov1Var != null) {
-                                u9aVar = ov1Var.W6();
+                                x9aVar = ov1Var.W6();
                             }
-                            B2.t0(document2, str3, j4, z77Var5, threadMessage, storyItem3, dv1Var4, null, z, i4, i3, false, obj4, u9aVar, l.longValue(), chatActivityEnterView.getSendMonoForumPeerId(), chatActivityEnterView.getSendMessageSuggestionParams());
+                            B2.t0(document2, str3, j4, a87Var5, threadMessage, storyItem3, dv1Var4, null, z, i4, i3, false, obj4, x9aVar, l.longValue(), chatActivityEnterView.getSendMonoForumPeerId(), chatActivityEnterView.getSendMessageSuggestionParams());
                         }
                         if (chatActivityEnterView.G2 != 0) {
                             chatActivityEnterView.Z1(0, true);
@@ -227,11 +227,11 @@ public final class hw1 implements Runnable {
         }
     }
 
-    public hw1(ChatActivityEnterView chatActivityEnterView, TLRPC.Document document, String str, v77 v77Var, boolean z, int i, int i2, Object obj, Long l, boolean z2) {
+    public hw1(ChatActivityEnterView chatActivityEnterView, TLRPC.Document document, String str, w77 w77Var, boolean z, int i, int i2, Object obj, Long l, boolean z2) {
         this.r = chatActivityEnterView;
         this.s = document;
         this.n = str;
-        this.w = v77Var;
+        this.w = w77Var;
         this.c = z;
         this.d = i;
         this.e = i2;

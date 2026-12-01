@@ -1,36 +1,40 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class cg4 implements DialogInterface.OnShowListener {
+import android.view.KeyEvent;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class cg4 implements TextView.OnEditorActionListener {
     public final byte a;
-    public final EditTextBoldCursor b;
+    public final AlertDialog$Builder b;
 
-    public cg4(EditTextBoldCursor editTextBoldCursor, byte b) {
+    public cg4(AlertDialog$Builder alertDialog$Builder, byte b) {
         this.a = b;
-        this.b = editTextBoldCursor;
+        this.b = alertDialog$Builder;
     }
 
     @Override
-    public final void onShow(DialogInterface dialogInterface) {
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
         byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.b;
+        AlertDialog$Builder alertDialog$Builder = this.b;
         switch (b) {
             case 0:
-                gl.d3(new l(editTextBoldCursor, (byte) 1));
-                return;
+                gl.u1(textView);
+                alertDialog$Builder.a.c(-1).callOnClick();
+                return false;
             case 1:
-                editTextBoldCursor.requestFocus();
-                gl.F3(editTextBoldCursor);
-                editTextBoldCursor.setSelection(0, editTextBoldCursor.length());
-                return;
+                gl.u1(textView);
+                alertDialog$Builder.a.c(-1).callOnClick();
+                return false;
             case 2:
-                editTextBoldCursor.requestFocus();
-                gl.F3(editTextBoldCursor);
-                return;
+                gl.u1(textView);
+                alertDialog$Builder.a.c(-1).callOnClick();
+                return false;
             default:
-                gl.d3(new l(editTextBoldCursor, (byte) 7));
-                return;
+                if (i != 5) {
+                    return false;
+                }
+                alertDialog$Builder.a.c(-1).callOnClick();
+                return true;
         }
     }
 }

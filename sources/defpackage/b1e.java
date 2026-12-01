@@ -1,10 +1,12 @@
 package defpackage;
+
+import java.util.List;
 public abstract class b1e {
-    public static int a(long j) {
-        if (j <= 2147483647L && j >= -2147483648L) {
-            return (int) j;
+    public static String a(String str) {
+        if (str != null) {
+            return whb.s(new whb(str, (List) null));
         }
-        kk4.j(vo8.n(j, "A cast to int has gone wrong. Please contact the mp4parser discussion group (", ")"));
-        return 0;
+        ue6.j("applicationId cannot be null");
+        return null;
     }
 }

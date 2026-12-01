@@ -13,7 +13,7 @@ import android.view.Window;
 import android.view.WindowManager;
 import org.telegram.ui.LaunchActivity;
 public final class wb5 extends Dialog {
-    public final un4 a;
+    public final vn4 a;
     public final sb b;
     public Bitmap c;
     public Paint d;
@@ -28,10 +28,10 @@ public final class wb5 extends Dialog {
         this.f = new Matrix();
         this.b = sbVar;
         sbVar.setVisibility(4);
-        gl.k2(new z55(this, sbVar, (byte) 6), 14.0f);
-        un4 un4Var = new un4(this, launchActivity, sbVar);
-        this.a = un4Var;
-        un4Var.setOnClickListener(new ri3(this, (byte) 27));
+        gl.k2(new a65(this, sbVar, (byte) 6), 14.0f);
+        vn4 vn4Var = new vn4(this, launchActivity, sbVar);
+        this.a = vn4Var;
+        vn4Var.setOnClickListener(new ri3(this, (byte) 27));
     }
 
     public final void a(float f, vb5 vb5Var) {
@@ -42,8 +42,8 @@ public final class wb5 extends Dialog {
         }
         ValueAnimator ofFloat = ValueAnimator.ofFloat(this.h, f);
         this.n = ofFloat;
-        ofFloat.addUpdateListener(new ch4(this, (byte) 9));
-        this.n.addListener(new mm4(this, f, vb5Var, (byte) 1));
+        ofFloat.addUpdateListener(new dh4(this, (byte) 9));
+        this.n.addListener(new nm4(this, f, vb5Var, (byte) 1));
         this.n.setDuration(420L);
         this.n.setInterpolator(q53.h);
         this.n.start();
@@ -65,7 +65,7 @@ public final class wb5 extends Dialog {
             attributes.flags |= 16;
             getWindow().setAttributes(attributes);
         } catch (Exception e) {
-            zd4.g(e, true);
+            ae4.g(e, true);
         }
     }
 

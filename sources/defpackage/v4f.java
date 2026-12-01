@@ -1,17 +1,15 @@
 package defpackage;
-public final class v4f implements dv7 {
-    public static final v4f a = new Object();
 
-    static {
-        ksb.z(ksb.q(nsd.class, new hqd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import java.util.ArrayList;
+public abstract class v4f {
+    public static ArrayList a(bub bubVar, int... iArr) {
+        ArrayList arrayList = new ArrayList(iArr.length);
+        for (int i : iArr) {
+            arrayList.add(new cub((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, bubVar, i));
         }
-        throw new ClassCastException();
+        return arrayList;
     }
 }

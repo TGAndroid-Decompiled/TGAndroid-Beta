@@ -1,48 +1,22 @@
 package defpackage;
-public final class jtd implements rud {
-    public final byte a;
 
-    public jtd(int i) {
-        this.a = i;
+import java.util.AbstractMap;
+public final class jtd extends gsd {
+    public final ptd r;
+
+    public jtd(ptd ptdVar) {
+        super((byte) 4);
+        this.r = ptdVar;
     }
 
     @Override
-    public final Class annotationType() {
-        return rud.class;
+    public final Object get(int i) {
+        xtd xtdVar = this.r.s;
+        return new AbstractMap.SimpleImmutableEntry(xtdVar.c.x.get(i), xtdVar.d.get(i));
     }
 
     @Override
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof rud) {
-                rud rudVar = (rud) obj;
-                if (this.a == rudVar.zza() && lud.a.equals(rudVar.zzb())) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (lud.a.hashCode() ^ 2041407134);
-    }
-
-    @Override
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + lud.a + ')';
-    }
-
-    @Override
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override
-    public final lud zzb() {
-        return lud.a;
+    public final int size() {
+        return this.r.s.d.size();
     }
 }

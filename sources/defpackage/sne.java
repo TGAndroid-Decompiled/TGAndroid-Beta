@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class sne {
-    public static defpackage.vp4 a(android.content.Context r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sne.a(android.content.Context):vp4");
+public final class sne implements gv7 {
+    public static final sne a = new Object();
+
+    static {
+        nsb.z(nsb.r(uud.class, nsb.v(nsb.r(uud.class, new mtd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

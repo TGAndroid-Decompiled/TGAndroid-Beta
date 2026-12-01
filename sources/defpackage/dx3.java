@@ -16,11 +16,11 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.a;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-public class dx3 implements gr7 {
+public class dx3 implements jr7 {
     public static final HashSet M = new HashSet();
     public static final HashSet N;
-    public zw3 E;
-    public vu4 F;
+    public ie3 E;
+    public wu4 F;
     public final FrameLayout H;
     public final jr1 I;
     public final long J;
@@ -93,14 +93,14 @@ public class dx3 implements gr7 {
 
     public final void b() {
         if (!this.d) {
-            TLRPC.TL_messages_stickerSet q0 = nv6.d0(this.b).q0("EmojiAnimations");
+            TLRPC.TL_messages_stickerSet q0 = ov6.d0(this.b).q0("EmojiAnimations");
             this.c = q0;
             if (q0 == null) {
-                q0 = nv6.d0(this.b).o0("EmojiAnimations");
+                q0 = ov6.d0(this.b).o0("EmojiAnimations");
                 this.c = q0;
             }
             if (q0 == null) {
-                nv6.d0(this.b).e1("EmojiAnimations", false, true);
+                ov6.d0(this.b).e1("EmojiAnimations", false, true);
             }
             if (this.c != null) {
                 HashMap hashMap = new HashMap();
@@ -152,7 +152,7 @@ public class dx3 implements gr7 {
         }
     }
 
-    public final boolean d(String str, int i, TLRPC.Document document, z77 z77Var, int i2, boolean z, boolean z2, float f, float f2, boolean z3) {
+    public final boolean d(String str, int i, TLRPC.Document document, a87 a87Var, int i2, boolean z, boolean z2, float f, float f2, boolean z3) {
         boolean z4;
         boolean z5;
         Random random;
@@ -164,17 +164,17 @@ public class dx3 implements gr7 {
         boolean z6;
         String str2;
         int intValue2;
-        zw3 zw3Var;
+        ie3 ie3Var;
         int intValue3;
         String str3;
         TLRPC.TL_messages_stickerSet tL_messages_stickerSet;
         int i3 = i2;
-        if (z77Var != null && z77Var.V3()) {
+        if (a87Var != null && a87Var.V3()) {
             z4 = true;
         } else {
             z4 = false;
         }
-        if (z77Var != null && z77Var.M0() != null) {
+        if (a87Var != null && a87Var.M0() != null) {
             z5 = true;
         } else {
             z5 = false;
@@ -200,32 +200,32 @@ public class dx3 implements gr7 {
                         i4++;
                     } else if (z && z4 && i5 > 0) {
                         h31 h31Var = h31.x;
-                        if (h31Var != null && h31Var.b == z77Var.e1()) {
+                        if (h31Var != null && h31Var.b == a87Var.e1()) {
                             return false;
                         }
-                        TLRPC.InputStickerSet j1 = z77.j1(z77Var.k);
+                        TLRPC.InputStickerSet j1 = a87.j1(a87Var.k);
                         if (j1.short_name != null) {
-                            tL_messages_stickerSet = nv6.d0(this.b).q0(j1.short_name);
+                            tL_messages_stickerSet = ov6.d0(this.b).q0(j1.short_name);
                         } else {
                             tL_messages_stickerSet = null;
                         }
                         if (tL_messages_stickerSet == null) {
-                            tL_messages_stickerSet = nv6.d0(this.b).p0(j1.id);
+                            tL_messages_stickerSet = ov6.d0(this.b).p0(j1.id);
                         }
                         if (tL_messages_stickerSet == null) {
                             TLRPC.TL_messages_getStickerSet tL_messages_getStickerSet = new TLRPC.TL_messages_getStickerSet();
                             tL_messages_getStickerSet.stickerset = j1;
-                            ConnectionsManager.getInstance(this.b).sendRequest(tL_messages_getStickerSet, new pl(this, z77Var, (byte) 29));
+                            ConnectionsManager.getInstance(this.b).sendRequest(tL_messages_getStickerSet, new pl(this, a87Var, (byte) 29));
                             return false;
                         }
-                        o(tL_messages_stickerSet, z77Var);
+                        o(tL_messages_stickerSet, a87Var);
                         return false;
                     } else if (i5 >= 4) {
                         return false;
                     } else {
                         Random random2 = this.h;
                         if (z5) {
-                            TLRPC.TL_availableEffect M0 = z77Var.M0();
+                            TLRPC.TL_availableEffect M0 = a87Var.M0();
                             TLRPC.messages_AvailableEffects E0 = fg7.s1(this.b).E0();
                             if (E0 == null) {
                                 return false;
@@ -255,7 +255,7 @@ public class dx3 implements gr7 {
                                 return false;
                             }
                             if (M0.effect_sticker_id != 0) {
-                                F1 = z77.F1(document2);
+                                F1 = a87.F1(document2);
                                 if (F1 != null) {
                                     z4 = true;
                                 } else {
@@ -267,10 +267,10 @@ public class dx3 implements gr7 {
                             random = random2;
                             j = 0;
                             if (z4) {
-                                document2 = z77Var.F0();
-                                F1 = z77.F1(z77Var.F0());
+                                document2 = a87Var.F0();
+                                F1 = a87.F1(a87Var.F0());
                             } else {
-                                if (z77Var != null && z77Var.F2()) {
+                                if (a87Var != null && a87Var.F2()) {
                                     if (i3 >= 0 && i3 <= arrayList.size() - 1) {
                                         intValue = i3;
                                     } else {
@@ -322,7 +322,7 @@ public class dx3 implements gr7 {
                         ImageReceiver imageReceiver = cx3Var.r;
                         imageReceiver.u0 = true;
                         imageReceiver.t0 = z;
-                        if (sja.o() > 1) {
+                        if (vja.o() > 1) {
                             boolean z7 = r11.a;
                             z6 = false;
                         } else {
@@ -342,11 +342,11 @@ public class dx3 implements gr7 {
                             }
                             int i10 = intValue3 + 1;
                             hashMap2.put(Long.valueOf(document2.id), Integer.valueOf(i10));
-                            iq5 b = iq5.b(document2);
+                            jq5 b = jq5.b(document2);
                             StringBuilder sb = new StringBuilder();
                             sb.append(i10);
                             sb.append("_");
-                            imageReceiver.w1 = jm9.k(sb, cx3Var.p, "_");
+                            imageReceiver.w1 = mm9.k(sb, cx3Var.p, "_");
                             StringBuilder sb2 = new StringBuilder();
                             sb2.append(f3);
                             sb2.append("_");
@@ -358,7 +358,7 @@ public class dx3 implements gr7 {
                             }
                             sb2.append(str3);
                             cx3Var.r.d0(b, sb2.toString(), null, "tgs", this.c, 1);
-                            imageReceiver.h1 = new bx3(this, cx3Var, z, z77Var);
+                            imageReceiver.h1 = new bx3(this, cx3Var, z, a87Var);
                             if (imageReceiver.y() != null) {
                                 imageReceiver.y().I(0, false, true);
                             }
@@ -376,10 +376,10 @@ public class dx3 implements gr7 {
                                 StringBuilder sb3 = new StringBuilder();
                                 sb3.append(intValue2);
                                 sb3.append("_");
-                                imageReceiver.w1 = jm9.k(sb3, cx3Var.p, "_");
+                                imageReceiver.w1 = mm9.k(sb3, cx3Var.p, "_");
                             }
                             cx3Var.q = document2;
-                            iq5 d = iq5.d(F1, document2);
+                            jq5 d = jq5.d(F1, document2);
                             StringBuilder sb4 = new StringBuilder();
                             sb4.append(f4);
                             sb4.append("_");
@@ -405,10 +405,10 @@ public class dx3 implements gr7 {
                         FrameLayout frameLayout = this.H;
                         imageReceiver.p0(frameLayout);
                         frameLayout.invalidate();
-                        if (z && !z8 && yfc.h(this.b).n != this.J) {
+                        if (z && !z8 && bgc.h(this.b).n != this.J) {
                             int i11 = this.r;
-                            if (i11 != 0 && i11 != i && (zw3Var = this.E) != null) {
-                                gl.r(zw3Var);
+                            if (i11 != 0 && i11 != i && (ie3Var = this.E) != null) {
+                                gl.r(ie3Var);
                                 this.E.run();
                             }
                             this.r = i;
@@ -426,14 +426,14 @@ public class dx3 implements gr7 {
                                 arrayList5.add(Long.valueOf(System.currentTimeMillis() - this.s));
                                 arrayList4.add(Integer.valueOf(i9));
                             }
-                            zw3 zw3Var2 = this.E;
-                            if (zw3Var2 != null) {
-                                gl.r(zw3Var2);
+                            ie3 ie3Var2 = this.E;
+                            if (ie3Var2 != null) {
+                                gl.r(ie3Var2);
                                 this.E = null;
                             }
-                            zw3 zw3Var3 = new zw3(this, (byte) 0);
-                            this.E = zw3Var3;
-                            gl.e3(zw3Var3, 500L);
+                            ie3 ie3Var3 = new ie3(this, (byte) 28);
+                            this.E = ie3Var3;
+                            gl.e3(ie3Var3, 500L);
                         }
                         if (z2) {
                             fg7.s1(this.b).P4(11, 0, this.J, this.K, str);
@@ -450,14 +450,14 @@ public class dx3 implements gr7 {
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         Integer D1;
-        if (i == kr7.y0) {
+        if (i == nr7.y0) {
             if ("EmojiAnimations".equals((String) objArr[0])) {
                 b();
                 return;
             }
             return;
         }
-        int i3 = kr7.W4;
+        int i3 = nr7.W4;
         long j = this.J;
         if (i == i3) {
             if (this.a != null) {
@@ -479,9 +479,9 @@ public class dx3 implements gr7 {
                 }
             }
         } else if (i == 2 && (D1 = fg7.s1(this.b).D1(j, this.K)) != null && D1.intValue() == 5) {
-            vu4 vu4Var = this.F;
-            if (vu4Var != null) {
-                gl.r(vu4Var);
+            wu4 wu4Var = this.F;
+            if (wu4Var != null) {
+                gl.r(wu4Var);
             }
             this.F = null;
         }
@@ -497,7 +497,7 @@ public class dx3 implements gr7 {
         boolean z3;
         boolean z4;
         ImageReceiver imageReceiver;
-        z77 z77Var;
+        a87 a87Var;
         float f4;
         if (!this.G.isEmpty()) {
             int i = 0;
@@ -516,17 +516,17 @@ public class dx3 implements gr7 {
                             View childAt = this.I.getChildAt(i2);
                             if (childAt instanceof yc2) {
                                 yc2 yc2Var = (yc2) childAt;
-                                z77Var = yc2Var.getMessageObject();
+                                a87Var = yc2Var.getMessageObject();
                                 imageReceiver = yc2Var.getPhotoImage();
                             } else if (childAt instanceof rl1) {
                                 rl1 rl1Var = (rl1) childAt;
-                                z77Var = rl1Var.getMessageObject();
+                                a87Var = rl1Var.getMessageObject();
                                 imageReceiver = rl1Var.getPhotoImage();
                             } else {
                                 imageReceiver = null;
-                                z77Var = null;
+                                a87Var = null;
                             }
-                            if (z77Var != null && z77Var.e1() == cx3Var.p) {
+                            if (a87Var != null && a87Var.e1() == cx3Var.p) {
                                 cx3Var.c = true;
                                 float x = childAt.getX() + this.I.getX();
                                 float y = childAt.getY() + this.I.getY();
@@ -696,9 +696,9 @@ public class dx3 implements gr7 {
     public final void i() {
         this.n = true;
         b();
-        kr7.f(this.b).b(this, kr7.y0);
-        kr7.f(this.b).b(this, kr7.W4);
-        kr7.f(this.b).b(this, 2);
+        nr7.f(this.b).b(this, nr7.y0);
+        nr7.f(this.b).b(this, nr7.W4);
+        nr7.f(this.b).b(this, 2);
         int i = 0;
         while (true) {
             ArrayList arrayList = this.G;
@@ -717,9 +717,9 @@ public class dx3 implements gr7 {
     public final void j() {
         int i = 0;
         this.n = false;
-        kr7.f(this.b).n(this, kr7.y0);
-        kr7.f(this.b).n(this, kr7.W4);
-        kr7.f(this.b).n(this, 2);
+        nr7.f(this.b).n(this, nr7.y0);
+        nr7.f(this.b).n(this, nr7.W4);
+        nr7.f(this.b).n(this, 2);
         while (true) {
             ArrayList arrayList = this.G;
             if (i < arrayList.size()) {
@@ -742,7 +742,7 @@ public class dx3 implements gr7 {
                 boolean n = n(yc2Var, -1, z, false);
                 if (z && n) {
                     String V1 = yc2Var.getMessageObject().V1();
-                    if (!sy3.a(V1) && !"🍑".equals(V1) && !"⚰".equals(V1) && !yc2Var.getMessageObject().V3() && !yc2Var.getMessageObject().F2()) {
+                    if (!ty3.a(V1) && !"🍑".equals(V1) && !"⚰".equals(V1) && !yc2Var.getMessageObject().V3() && !yc2Var.getMessageObject().F2()) {
                         try {
                             yc2Var.performHapticFeedback(3);
                         } catch (Exception unused) {
@@ -753,23 +753,23 @@ public class dx3 implements gr7 {
                     Integer D1 = fg7.s1(this.b).D1(this.J, this.K);
                     if ((D1 == null || D1.intValue() != 5) && this.F == null && n) {
                         h31 h31Var = h31.x;
-                        if ((h31Var == null || !h31Var.m) && sja.Z0 > 0 && yfc.h(this.b).e() != ov1Var.f.id) {
-                            sja.Z0--;
-                            a.b.getSharedPreferences("mainconfig", 0).edit().putInt("emojiInteractionsHintCount", sja.Z0).apply();
+                        if ((h31Var == null || !h31Var.m) && vja.Z0 > 0 && bgc.h(this.b).e() != ov1Var.f.id) {
+                            vja.Z0--;
+                            a.b.getSharedPreferences("mainconfig", 0).edit().putInt("emojiInteractionsHintCount", vja.Z0).apply();
                             if (yc2Var.getMessageObject().F2()) {
                                 V = yc2Var.getMessageObject().F0();
                             } else {
-                                V = nv6.d0(this.b).V(yc2Var.getMessageObject().V1());
+                                V = ov6.d0(this.b).V(yc2Var.getMessageObject().V1());
                             }
-                            j8b j8bVar = new j8b(ov1Var.getParentActivity(), null, 1, -1, V, ov1Var.getResourceProvider());
-                            j8bVar.c.setVisibility(8);
-                            j8bVar.b.setText(yw3.m(gl.T2(ue6.a0("EmojiInteractionTapHint", null, 2131751134, ov1Var.f.first_name)), j8bVar.b.getPaint().getFontMetricsInt(), false, null, 0));
-                            j8bVar.b.setTypeface(null);
-                            j8bVar.b.setMaxLines(3);
-                            j8bVar.b.setSingleLine(false);
-                            vu4 vu4Var = new vu4(this, h31.g(ov1Var, j8bVar, 2750), false, (byte) 7);
-                            this.F = vu4Var;
-                            gl.e3(vu4Var, 1500L);
+                            m8b m8bVar = new m8b(ov1Var.getParentActivity(), null, 1, -1, V, ov1Var.getResourceProvider());
+                            m8bVar.c.setVisibility(8);
+                            m8bVar.b.setText(zw3.m(gl.T2(ve6.a0("EmojiInteractionTapHint", null, 2131751134, ov1Var.f.first_name)), m8bVar.b.getPaint().getFontMetricsInt(), false, null, 0));
+                            m8bVar.b.setTypeface(null);
+                            m8bVar.b.setMaxLines(3);
+                            m8bVar.b.setSingleLine(false);
+                            wu4 wu4Var = new wu4(this, h31.g(ov1Var, m8bVar, 2750), false, (byte) 7);
+                            this.F = wu4Var;
+                            gl.e3(wu4Var, 1500L);
                             return;
                         }
                         return;
@@ -785,7 +785,7 @@ public class dx3 implements gr7 {
 
     public final void l(yc2 yc2Var) {
         ArrayList arrayList;
-        z77 messageObject = yc2Var.getMessageObject();
+        a87 messageObject = yc2Var.getMessageObject();
         if (!messageObject.V3()) {
             String V1 = messageObject.V1();
             if (V1 == null) {
@@ -813,13 +813,13 @@ public class dx3 implements gr7 {
                 this.L = hashMap2;
             }
             hashMap2.put(Long.valueOf(document.id), Boolean.TRUE);
-            nv6.d0(this.b).n1(iq5.b(document), 2);
+            ov6.d0(this.b).n1(jq5.b(document), 2);
         }
     }
 
     public final boolean n(yc2 yc2Var, int i, boolean z, boolean z2) {
         if (yc2Var != null && this.G.size() <= 12) {
-            z77 messageObject = yc2Var.getMessageObject();
+            a87 messageObject = yc2Var.getMessageObject();
             if (yc2Var.getEffect() != null || yc2Var.getPhotoImage().E()) {
                 String V1 = messageObject.V1();
                 if (V1 == null) {
@@ -840,26 +840,26 @@ public class dx3 implements gr7 {
         return false;
     }
 
-    public final void o(TLRPC.TL_messages_stickerSet tL_messages_stickerSet, z77 z77Var) {
+    public final void o(TLRPC.TL_messages_stickerSet tL_messages_stickerSet, a87 a87Var) {
         ov1 ov1Var = this.a;
         if (ov1Var != null && !fg7.s1(this.b).M3() && ov1Var.getParentActivity() != null) {
-            j8b j8bVar = new j8b(this.H.getContext(), null, 1, -1, z77Var.F0(), ov1Var.getResourceProvider());
-            j8bVar.b.setText(tL_messages_stickerSet.set.title);
-            j8bVar.c.setText(ue6.M0(2131746669, null));
+            m8b m8bVar = new m8b(this.H.getContext(), null, 1, -1, a87Var.F0(), ov1Var.getResourceProvider());
+            m8bVar.b.setText(tL_messages_stickerSet.set.title);
+            m8bVar.c.setText(ve6.M0(2131746669, null));
             f31 f31Var = new f31(ov1Var.getResourceProvider(), ov1Var.getParentActivity(), true);
-            j8bVar.setButton(f31Var);
-            f31Var.b = new bi3(this, z77Var, (byte) 27);
-            f31Var.e(ue6.M0(2131743207, null));
-            h31 g = h31.g(ov1Var, j8bVar, 2750);
-            g.b = z77Var.e1();
+            m8bVar.setButton(f31Var);
+            f31Var.b = new bi3(this, a87Var, (byte) 27);
+            f31Var.e(ve6.M0(2131743207, null));
+            h31 g = h31.g(ov1Var, m8bVar, 2750);
+            g.b = a87Var.e1();
             g.j();
         }
     }
 
-    public void h() {
+    public void g(cx3 cx3Var) {
     }
 
-    public void g(cx3 cx3Var) {
+    public void h() {
     }
 
     public dx3(int i, FrameLayout frameLayout) {

@@ -7,8 +7,8 @@ public final class r72 extends fd3 {
     }
 
     @Override
-    public final void P(vc9 vc9Var) {
-        if (vc9Var.b() == 0) {
+    public final void P(yc9 yc9Var) {
+        if (yc9Var.b() == 0) {
             b82 b82Var = this.F;
             b82Var.d.q1(b82Var, 0);
         }

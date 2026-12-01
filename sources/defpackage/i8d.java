@@ -1,3 +1,7 @@
 package defpackage;
-public interface i8d {
+public abstract class i8d extends h8d {
+    @Override
+    public final void d() {
+        this.a.setSystemBarsBehavior(2);
+    }
 }

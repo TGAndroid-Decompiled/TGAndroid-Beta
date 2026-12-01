@@ -1,706 +1,435 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.os.Bundle;
-import android.text.SpannableStringBuilder;
-import android.text.StaticLayout;
-import android.text.TextPaint;
+import android.app.Activity;
 import android.text.TextUtils;
-import android.view.MotionEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
 import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.Utilities;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadialProgress2;
-public class qja extends FrameLayout implements qr3, gr7, ssb {
+public final class qja extends FrameLayout implements jr7 {
+    public static final int J = 0;
     public int E;
-    public cm F;
-    public float G;
-    public float H;
-    public StaticLayout I;
-    public int J;
-    public cm K;
-    public float L;
-    public float M;
-    public StaticLayout N;
-    public z77 O;
-    public boolean P;
-    public final int Q;
-    public final int R;
-    public byte S;
-    public int T;
-    public final RadialProgress2 U;
-    public final boolean V;
-    public StaticLayout W;
-    public final SpannableStringBuilder a;
-    public int a0;
-    public final qh2 b;
-    public final TextPaint b0;
-    public boolean c;
-    public final TextPaint c0;
-    public boolean d;
-    public final vsb d0;
-    public boolean e;
-    public boolean e0;
-    public byte f;
-    public float f0;
-    public boolean g0;
-    public int h;
-    public float h0;
-    public final TextPaint i0;
-    public qhc j0;
-    public float k0;
-    public rm4 l0;
-    public int n;
-    public final int r;
-    public StaticLayout s;
-    public float w;
-    public float x;
-    public cm y;
+    public boolean F;
+    public String G;
+    public w0a H;
+    public pja I;
+    public final ix3[] a;
+    public byte b;
+    public int c;
+    public long d;
+    public ArrayList e;
+    public final ArrayList f;
+    public boolean h;
+    public boolean n;
+    public String r;
+    public final ArrayList s;
+    public final HashMap w;
+    public TLRPC.WebPage x;
+    public int y;
 
-    public qja(int i, vsb vsbVar, Context context) {
-        super(context);
-        float f;
-        this.r = gl.M(9.0f);
-        this.E = gl.M(29.0f);
-        this.J = gl.M(29.0f);
-        int i2 = yfc.t0;
-        this.Q = i2;
-        this.g0 = true;
-        this.h0 = 0.0f;
-        this.k0 = 1.0f;
-        this.d0 = vsbVar;
-        this.V = i;
-        setFocusable(true);
-        setImportantForAccessibility(1);
-        RadialProgress2 radialProgress2 = new RadialProgress2(this, vsbVar);
-        this.U = radialProgress2;
-        radialProgress2.g(zsb.Ze, zsb.af, zsb.ld, zsb.md);
-        this.R = sr3.q(i2).k();
-        setWillNotDraw(false);
-        qh2 qh2Var = new qh2(22, vsbVar, context);
-        this.b = qh2Var;
-        qh2Var.setVisibility(4);
-        qh2Var.b(-1, zsb.d6, zsb.k7);
-        qh2Var.setDrawUnchecked(false);
-        qh2Var.setDrawBackgroundAsArc(3);
-        boolean z = ue6.a0;
-        int i3 = (z ? 5 : 3) | 48;
-        if (z) {
-            f = 0.0f;
-        } else {
-            f = 38.1f;
-        }
-        addView(qh2Var, rxe.d(24, 24.0f, i3, f, 32.1f, z ? 6.0f : 0.0f, 0.0f));
-        if (i == 1) {
-            TextPaint textPaint = new TextPaint(1);
-            this.b0 = textPaint;
-            textPaint.setTextSize(gl.M(13.0f));
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(".");
-            this.a = spannableStringBuilder;
-            spannableStringBuilder.setSpan(new uq3(), 0, 1, 0);
-        }
-        TextPaint textPaint2 = new TextPaint(1);
-        this.c0 = textPaint2;
-        textPaint2.setTextSize(gl.M(13.0f));
-        if (vsbVar != null) {
-            TextPaint textPaint3 = new TextPaint(1);
-            this.i0 = textPaint3;
-            textPaint3.setTypeface(gl.o());
-            textPaint3.setTextSize(gl.M(15.0f));
-            textPaint3.setColor(zsb.v0(zsb.G6, vsbVar));
-        }
-    }
-
-    private int getIconForCurrentState() {
-        byte b = this.S;
-        if (b == 1) {
-            return 1;
-        }
-        if (b == 2) {
-            return 2;
-        }
-        if (b == 4) {
-            return 3;
-        }
-        return 0;
-    }
-
-    private int getMiniIconForCurrentState() {
-        int i = this.T;
-        if (i < 0) {
-            return 4;
-        }
-        if (i == 0) {
-            return 2;
-        }
-        return 3;
-    }
-
-    @Override
-    public final void B(boolean z) {
-        g(true, z);
-    }
-
-    @Override
-    public final void N(String str) {
-        this.U.o(true, 1.0f);
-        g(false, true);
-    }
-
-    public void a() {
-        byte b = this.S;
-        int i = this.Q;
-        RadialProgress2 radialProgress2 = this.U;
-        if (b == 0) {
-            if (this.T == 0) {
-                this.O.P = true;
-                ud4.H(i).Z(this.O.F0(), this.O, 1, 0);
-            }
-            if (d(this.O)) {
-                if (this.f == 2 && this.T != 1) {
-                    this.T = 1;
-                    radialProgress2.o(false, 0.0f);
-                    radialProgress2.k(getMiniIconForCurrentState(), false, true);
-                }
-                this.S = (byte) 1;
-                radialProgress2.setIcon(getIconForCurrentState(), false, true);
-                invalidate();
-            }
-        } else if (b == 1) {
-            if (MediaController.z().U(this.O, true)) {
-                this.S = (byte) 0;
-                radialProgress2.setIcon(getIconForCurrentState(), false, true);
-                invalidate();
-            }
-        } else if (b == 2) {
-            radialProgress2.o(false, 0.0f);
-            this.O.P = true;
-            ud4.H(i).Z(this.O.F0(), this.O, 1, 0);
-            this.S = (byte) 4;
-            radialProgress2.setIcon(getIconForCurrentState(), false, true);
-            invalidate();
-        } else if (b == 4) {
-            ud4.H(i).g(this.O.F0());
-            this.S = (byte) 2;
-            radialProgress2.setIcon(getIconForCurrentState(), false, true);
-            invalidate();
-        }
-    }
-
-    public final void b(Canvas canvas) {
-        int i;
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        StaticLayout staticLayout;
-        float f5;
-        float f6;
-        int i2;
-        vsb vsbVar = this.d0;
-        if (this.V) {
-            this.b0.setColor(zsb.v0(zsb.A6, vsbVar));
-        }
-        StaticLayout staticLayout2 = this.W;
-        int i3 = this.r;
-        int i4 = 0;
-        float f7 = 24.0f;
-        if (staticLayout2 != null) {
-            canvas.save();
-            if (ue6.a0) {
-                f6 = 24.0f;
+    public qja(Activity activity, ysb ysbVar) {
+        super(activity);
+        this.a = new ix3[2];
+        this.b = (byte) 0;
+        this.f = new ArrayList();
+        this.n = true;
+        this.s = new ArrayList();
+        this.w = new HashMap();
+        int i = 0;
+        while (true) {
+            ix3[] ix3VarArr = this.a;
+            if (i < ix3VarArr.length) {
+                ix3VarArr[i] = new ix3(this, activity, ysbVar);
+                addView(this.a[i], uxe.c(-1.0f, -1));
+                i++;
             } else {
-                f6 = gl.C;
-            }
-            int M = gl.M(f6);
-            if (ue6.a0) {
-                i2 = 0;
-            } else {
-                i2 = this.a0;
-            }
-            canvas.translate(M + i2, i3);
-            this.W.draw(canvas);
-            canvas.restore();
-        }
-        float f8 = 0.0f;
-        if (this.s != null) {
-            int alpha = zsb.f3.getAlpha();
-            float f9 = this.h0;
-            if (f9 != 1.0f) {
-                zsb.f3.setAlpha((int) (alpha * f9));
-            }
-            canvas.save();
-            if (ue6.a0) {
-                f3 = 24.0f;
-            } else {
-                f3 = gl.C;
-            }
-            int M2 = gl.M(f3);
-            if (ue6.a0 && (staticLayout = this.W) != null) {
-                int width = staticLayout.getWidth();
-                if (ue6.a0) {
-                    f5 = 12.0f;
-                } else {
-                    f5 = 4.0f;
-                }
-                i4 = width + gl.M(f5);
-            }
-            float f10 = M2 + i4;
-            if (ue6.a0) {
-                f4 = this.s.getWidth() - this.x;
-            } else {
-                f4 = 0.0f;
-            }
-            canvas.translate((f10 + f4) - this.w, i3);
-            this.s.draw(canvas);
-            gm.drawAnimatedEmojis(canvas, this.s, this.y, 0.0f, null, 0.0f, 0.0f, 0.0f, 1.0f);
-            canvas.restore();
-            if (this.h0 != 1.0f) {
-                zsb.f3.setAlpha(alpha);
-            }
-        }
-        if (this.N != null) {
-            this.c0.setColor(zsb.v0(zsb.G6, vsbVar));
-            canvas.save();
-            if (ue6.a0) {
-                f = 24.0f;
-            } else {
-                f = gl.C;
-            }
-            float M3 = gl.M(f);
-            if (ue6.a0) {
-                f2 = this.N.getWidth() - this.M;
-            } else {
-                f2 = 0.0f;
-            }
-            canvas.translate((M3 + f2) - this.L, this.J);
-            this.N.draw(canvas);
-            canvas.restore();
-        }
-        if (this.I != null) {
-            zsb.g3.setColor(zsb.v0(zsb.z6, vsbVar));
-            int alpha2 = zsb.g3.getAlpha();
-            float f11 = this.h0;
-            if (f11 != 1.0f) {
-                zsb.g3.setAlpha((int) (alpha2 * f11));
-            }
-            canvas.save();
-            if (!ue6.a0) {
-                f7 = gl.C;
-            }
-            float M4 = gl.M(f7);
-            if (ue6.a0) {
-                f8 = this.I.getWidth() - this.H;
-            }
-            canvas.translate((M4 + f8) - this.G, this.E);
-            this.I.draw(canvas);
-            gm.drawAnimatedEmojis(canvas, this.I, this.F, 0.0f, null, 0.0f, 0.0f, 0.0f, 1.0f);
-            canvas.restore();
-            if (this.h0 != 1.0f) {
-                zsb.g3.setAlpha(alpha2);
-            }
-        }
-        if (this.d) {
-            i = zsb.ae;
-        } else {
-            i = zsb.Zd;
-        }
-        int v0 = zsb.v0(i, vsbVar);
-        RadialProgress2 radialProgress2 = this.U;
-        radialProgress2.d = v0;
-        radialProgress2.H = this.h0;
-        radialProgress2.draw(canvas);
-        if (this.c) {
-            if (ue6.a0) {
-                canvas.drawLine(0.0f, getHeight() - 1, (getWidth() - gl.M(72.0f)) - getPaddingRight(), getHeight() - 1, zsb.U0("paintDivider", vsbVar));
-            } else {
-                canvas.drawLine(gl.M(72.0f), getHeight() - 1, getWidth() - getPaddingRight(), getHeight() - 1, zsb.U0("paintDivider", vsbVar));
-            }
-        }
-    }
-
-    public final void c(Canvas canvas) {
-        boolean z = this.e0;
-        float f = this.f0;
-        if (!z) {
-            if (f != 0.0f) {
-                if (f != 0.0f) {
-                    this.f0 = f - 0.10666667f;
-                    invalidate();
-                }
-            } else {
+                ix3VarArr[0].setVisibility(0);
+                this.a[1].setVisibility(8);
                 return;
             }
-        } else if (f != 1.0f) {
-            this.f0 = f + 0.10666667f;
-            invalidate();
         }
-        this.f0 = Utilities.i(this.f0, 1.0f, 0.0f);
-        int measuredWidth = (getMeasuredWidth() - gl.M(12.0f)) - zsb.Y0.getIntrinsicWidth();
-        int measuredHeight = (getMeasuredHeight() - zsb.Y0.getIntrinsicHeight()) >> 1;
-        canvas.save();
-        float f2 = this.f0;
-        canvas.scale(f2, f2, (zsb.Y0.getIntrinsicWidth() / 2.0f) + measuredWidth, (zsb.Y0.getIntrinsicHeight() / 2.0f) + measuredHeight);
-        Drawable drawable = zsb.Y0;
-        drawable.setBounds(measuredWidth, measuredHeight, drawable.getIntrinsicWidth() + measuredWidth, zsb.Y0.getIntrinsicHeight() + measuredHeight);
-        zsb.Y0.draw(canvas);
-        canvas.restore();
     }
 
-    public boolean d(z77 z77Var) {
-        qhc qhcVar = this.j0;
-        if (qhcVar != null && ((Boolean) qhcVar.a(z77Var)).booleanValue()) {
-            return true;
+    public static void a(ix3 ix3Var, TLRPC.WebPage webPage, String str) {
+        ne0 ne0Var = (ne0) ix3Var.r;
+        ((ImageView) ix3Var.c).setImageResource(2131232212);
+        ((ImageView) ix3Var.c).setVisibility(0);
+        ((FrameLayout) ix3Var.h).setVisibility(8);
+        ((ImageView) ix3Var.s).setVisibility(0);
+        String str2 = webPage.site_name;
+        if (str2 == null) {
+            str2 = webPage.title;
         }
-        return false;
+        if (str2 == null) {
+            str2 = str;
+        }
+        ((dra) ix3Var.d).l(str2, false);
+        String str3 = webPage.title;
+        if (str3 == null || webPage.site_name == null) {
+            str3 = webPage.description;
+        }
+        if (str3 == null) {
+            String str4 = webPage.display_url;
+            if (str4 != null) {
+                str = str4;
+            }
+            str3 = str;
+        }
+        ((dra) ix3Var.e).l(str3, false);
+        TLRPC.Photo photo = webPage.photo;
+        if (photo != null) {
+            TLRPC.PhotoSize x = vd4.x(photo.sizes, 320, false, null, false);
+            TLRPC.PhotoSize x2 = vd4.x(webPage.photo.sizes, gl.M(40.0f), false, null, false);
+            if (x != null) {
+                ne0Var.setRoundRadius(gl.M(4.0f));
+                ne0Var.i(1, 0L, jq5.f(x, webPage.photo), jq5.f(x2, webPage.photo), webPage, "50_50", "50_50_b", null);
+                ne0Var.setVisibility(0);
+            } else {
+                ne0Var.setVisibility(8);
+            }
+        } else {
+            ne0Var.setVisibility(8);
+        }
+        ((LinearLayout) ix3Var.b).setClickable(false);
+    }
+
+    public static void b(ne0 ne0Var, sr6 sr6Var) {
+        if (sr6Var == null) {
+            ne0Var.setVisibility(8);
+            return;
+        }
+        int i = sr6Var.C;
+        ne0Var.setVisibility(0);
+        ne0Var.r();
+        String str = sr6Var.c;
+        if (str != null) {
+            ne0Var.p(str, null, null);
+        } else if (sr6Var.I != null) {
+            if (sr6Var.b) {
+                StringBuilder l = mm9.l(i, "vthumb://", ":");
+                l.append(sr6Var.I);
+                ne0Var.p(l.toString(), null, null);
+                return;
+            }
+            ne0Var.s(sr6Var.J, sr6Var.K, true);
+            ne0Var.p("thumb://" + i + ":" + sr6Var.I, null, null);
+        } else {
+            ne0Var.setImageDrawable(null);
+        }
+    }
+
+    public final String c(ix3 ix3Var) {
+        int measuredWidth;
+        String r;
+        ArrayList arrayList = this.f;
+        if (arrayList.isEmpty()) {
+            return "";
+        }
+        StringBuilder sb = new StringBuilder();
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            long longValue = ((Long) obj).longValue();
+            if (sb.length() > 0) {
+                sb.append(", ");
+            }
+            if (longValue == this.d) {
+                sb.append(ve6.M0(2131745621, null));
+            } else {
+                int size2 = arrayList.size();
+                int i2 = this.c;
+                if (size2 == 1) {
+                    r = bh3.k(i2, longValue);
+                } else {
+                    r = bh3.r(i2, longValue);
+                }
+                sb.append(r);
+            }
+        }
+        String a0 = ve6.a0(null, null, 2131745159, sb.toString());
+        dra draVar = (dra) ix3Var.e;
+        if (draVar.getMeasuredWidth() <= 0) {
+            measuredWidth = gl.q.x - gl.M(140.0f);
+        } else {
+            measuredWidth = draVar.getMeasuredWidth();
+        }
+        float f = measuredWidth;
+        if (arrayList.size() <= 2 && draVar.getPaint().measureText(a0) <= f) {
+            return a0;
+        }
+        return ve6.G(arrayList.size(), "ShareSendToMany", new Object[0]);
+    }
+
+    public final void d() {
+        if (this.y != 0) {
+            ConnectionsManager.getInstance(k5.a(this.c).a).cancelRequest(this.y, true);
+            this.y = 0;
+        }
+        this.E++;
     }
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        g(false, true);
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        boolean z = this.g0;
-        if (z) {
-            float f = this.h0;
-            if (f != 1.0f) {
-                this.h0 = f + 0.10666667f;
-                invalidate();
-                this.h0 = Utilities.i(this.h0, 1.0f, 0.0f);
-                if (this.k0 == 1.0f && this.l0 != null) {
-                    canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), (int) ((1.0f - this.k0) * 255.0f), 31);
-                    this.l0.setViewType(4);
-                    this.l0.updateColors();
-                    this.l0.f();
-                    this.l0.draw(canvas);
-                    canvas.restore();
-                    canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), (int) (this.k0 * 255.0f), 31);
-                    b(canvas);
-                    super.dispatchDraw(canvas);
-                    c(canvas);
-                    canvas.restore();
-                    return;
-                }
-                b(canvas);
-                c(canvas);
-                super.dispatchDraw(canvas);
-            }
-        }
-        if (!z) {
-            float f2 = this.h0;
-            if (f2 != 0.0f) {
-                this.h0 = f2 - 0.10666667f;
-                invalidate();
-            }
-        }
-        this.h0 = Utilities.i(this.h0, 1.0f, 0.0f);
-        if (this.k0 == 1.0f) {
-        }
-        b(canvas);
-        c(canvas);
-        super.dispatchDraw(canvas);
-    }
-
-    public final void e(boolean z, boolean z2) {
-        qh2 qh2Var = this.b;
-        if (qh2Var.getVisibility() != 0) {
-            qh2Var.setVisibility(0);
-        }
-        qh2Var.a(z, z2);
-    }
-
-    public final void f(z77 z77Var, boolean z) {
-        TLRPC.PhotoSize photoSize;
-        this.c = z;
-        this.O = z77Var;
-        TLRPC.Document F0 = z77Var.F0();
-        if (F0 != null) {
-            photoSize = ud4.x(F0.thumbs, 360, false, null, false);
-        } else {
-            photoSize = null;
-        }
-        boolean z2 = photoSize instanceof TLRPC.TL_photoSize;
-        RadialProgress2 radialProgress2 = this.U;
-        if (!z2 && !(photoSize instanceof TLRPC.TL_photoSizeProgressive)) {
-            Bitmap bitmap = z77Var.J1;
-            if (bitmap == null) {
-                bitmap = null;
-            }
-            if (bitmap != null) {
-                radialProgress2.w.f0(bitmap);
-            } else {
-                String u0 = z77Var.u0(true);
-                if (!TextUtils.isEmpty(u0)) {
-                    radialProgress2.h(u0);
-                } else {
-                    radialProgress2.i(null, null, null);
+        String str;
+        if (i == nr7.w0 && this.x != null && i2 == this.c) {
+            gl6 gl6Var = (gl6) objArr[0];
+            for (int i3 = 0; i3 < gl6Var.m(); i3++) {
+                TLRPC.WebPage webPage = (TLRPC.WebPage) gl6Var.n(i3);
+                if (webPage != null && webPage.id == this.x.id) {
+                    if (webPage instanceof TLRPC.TL_webPageEmpty) {
+                        this.x = null;
+                        d();
+                        if (this.b != 0) {
+                            this.b = (byte) 0;
+                            pja pjaVar = this.I;
+                            if (pjaVar != null) {
+                                ((di3) pjaVar).f(0);
+                                return;
+                            }
+                            return;
+                        }
+                        return;
+                    } else if (webPage instanceof TLRPC.TL_webPage) {
+                        this.x = webPage;
+                        ArrayList arrayList = this.s;
+                        if (arrayList.isEmpty()) {
+                            str = "";
+                        } else {
+                            str = TextUtils.join(" ", arrayList).toString();
+                        }
+                        HashMap hashMap = this.w;
+                        if (!hashMap.containsKey(str)) {
+                            hashMap.put(str, webPage);
+                        }
+                        a(this.a[0], webPage, str);
+                        return;
+                    } else {
+                        return;
+                    }
                 }
             }
-        } else {
-            radialProgress2.i(photoSize, F0, z77Var);
         }
-        g(false, false);
-        requestLayout();
     }
 
-    public final void g(boolean z, boolean z2) {
-        boolean z3;
-        byte b;
-        int i;
-        String S0 = this.O.S0();
-        if (TextUtils.isEmpty(S0)) {
+    public final void e(java.lang.CharSequence r8, boolean r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qja.e(java.lang.CharSequence, boolean):void");
+    }
+
+    public final ne0 f(int i) {
+        ne0[] ne0VarArr;
+        if (this.b == 1 && (ne0VarArr = (ne0[]) this.a[0].n) != null && i >= 0 && i < ne0VarArr.length && ne0VarArr[i].getVisibility() == 0) {
+            return ne0VarArr[i];
+        }
+        return null;
+    }
+
+    public final void g(int i) {
+        h(i);
+        this.d = bgc.h(k5.a(i).a).e();
+        this.e = null;
+        this.h = true;
+        this.n = true;
+        this.r = null;
+        this.x = null;
+        d();
+        this.s.clear();
+    }
+
+    public TLRPC.WebPage getLoadedWebPage() {
+        return this.x;
+    }
+
+    public int getMode() {
+        return this.b;
+    }
+
+    public final void h(int i) {
+        int i2 = this.c;
+        int i3 = nr7.w0;
+        if (i2 == i) {
+            this.c = i;
+            if (isAttachedToWindow()) {
+                nr7.f(this.c).b(this, i3);
+                return;
+            }
             return;
         }
-        z77 z77Var = this.O;
-        if (!z77Var.y0 && !z77Var.z0) {
-            z3 = false;
-        } else {
-            z3 = true;
+        if (isAttachedToWindow()) {
+            nr7.f(this.c).n(this, i3);
         }
-        if (sja.x0 && z77Var.I3() && ((int) z77.B0(this.O.k)) != 0) {
-            if (z3) {
-                b = 1;
-            } else {
-                b = 2;
-            }
-            this.f = b;
-            z3 = true;
-        } else {
-            this.f = (byte) 0;
-            this.T = -1;
-            b = 0;
+        this.c = i;
+        if (isAttachedToWindow()) {
+            nr7.f(this.c).b(this, i3);
         }
-        int i2 = this.Q;
-        RadialProgress2 radialProgress2 = this.U;
-        if (b != 0) {
-            if (this.O.O3()) {
-                i = zsb.Ec;
-            } else {
-                i = zsb.Ze;
-            }
-            radialProgress2.l(zsb.v0(i, this.d0));
-            boolean H = MediaController.z().H(this.O);
-            if (H && (!H || !MediaController.z().G())) {
-                this.S = (byte) 1;
-            } else {
-                this.S = (byte) 0;
-            }
-            radialProgress2.setIcon(getIconForCurrentState(), z, z2);
-            if (this.f == 1) {
-                sr3.q(i2).v(this);
-                this.T = -1;
-                radialProgress2.k(getMiniIconForCurrentState(), z, z2);
-                return;
-            }
-            sr3.q(i2).a(S0, this.O, this);
-            if (!ud4.H(i2).U(S0)) {
-                this.T = 0;
-                radialProgress2.k(getMiniIconForCurrentState(), z, z2);
-                return;
-            }
-            this.T = 1;
-            radialProgress2.k(getMiniIconForCurrentState(), z, z2);
-            Float s = hq5.z().s(S0);
-            if (s != null) {
-                radialProgress2.o(z2, s.floatValue());
-            } else {
-                radialProgress2.o(z2, 0.0f);
-            }
-        } else if (z3) {
-            sr3.q(i2).v(this);
-            boolean H2 = MediaController.z().H(this.O);
-            if (H2 && (!H2 || !MediaController.z().G())) {
-                this.S = (byte) 1;
-            } else {
-                this.S = (byte) 0;
-            }
-            radialProgress2.o(z2, 1.0f);
-            radialProgress2.setIcon(getIconForCurrentState(), z, z2);
-            invalidate();
+    }
+
+    public final void i(int i, ArrayList arrayList) {
+        boolean z;
+        pja pjaVar;
+        sr6 sr6Var;
+        sr6 sr6Var2;
+        int i2;
+        h(i);
+        this.d = bgc.h(k5.a(i).a).e();
+        this.e = arrayList;
+        this.h = false;
+        sr6 sr6Var3 = null;
+        this.x = null;
+        d();
+        this.s.clear();
+        byte b = this.b;
+        if (b != 1 && b != 0) {
+            z = true;
         } else {
-            sr3.q(i2).a(S0, this.O, this);
-            if (!ud4.H(i2).U(S0)) {
-                this.S = (byte) 2;
-                radialProgress2.o(z2, 0.0f);
-            } else {
-                this.S = (byte) 4;
-                Float s2 = hq5.z().s(S0);
-                if (s2 != null) {
-                    radialProgress2.o(z2, s2.floatValue());
+            z = false;
+        }
+        this.b = (byte) 1;
+        if (z) {
+            k();
+        }
+        ix3[] ix3VarArr = this.a;
+        ix3 ix3Var = ix3VarArr[0];
+        dra draVar = (dra) ix3Var.e;
+        ne0[] ne0VarArr = (ne0[]) ix3Var.n;
+        dra draVar2 = (dra) ix3Var.d;
+        ((ImageView) ix3Var.c).setImageResource(2131231117);
+        ((ImageView) ix3Var.c).setVisibility(0);
+        ((ne0) ix3Var.r).setVisibility(8);
+        ((FrameLayout) ix3Var.h).setVisibility(0);
+        ((ImageView) ix3Var.s).setVisibility(8);
+        ((LinearLayout) ix3Var.b).setClickable(true);
+        ArrayList arrayList2 = this.e;
+        if (arrayList2 != null && !arrayList2.isEmpty()) {
+            int size = arrayList2.size();
+            int i3 = 0;
+            int i4 = 0;
+            int i5 = 0;
+            while (i5 < size) {
+                Object obj = arrayList2.get(i5);
+                i5++;
+                if (((sr6) obj).b) {
+                    i3++;
                 } else {
-                    radialProgress2.o(z2, 0.0f);
+                    i4++;
                 }
             }
-            radialProgress2.setIcon(getIconForCurrentState(), z, z2);
-            invalidate();
-        }
-    }
-
-    public z77 getMessage() {
-        return this.O;
-    }
-
-    @Override
-    public int getObserverTag() {
-        return this.R;
-    }
-
-    @Override
-    public final void h(long j, long j2) {
-        this.U.o(true, Math.min(1.0f, ((float) j) / ((float) j2)));
-        if (this.f != 0) {
-            if (this.T != 1) {
-                g(false, true);
+            int size2 = arrayList2.size();
+            if (size2 == 1) {
+                if (((sr6) arrayList2.get(0)).b) {
+                    i2 = 2131745153;
+                } else {
+                    i2 = 2131745164;
+                }
+                draVar2.l(ve6.M0(i2, null), false);
+            } else if (i3 == 0) {
+                draVar2.l(ve6.G(size2, "ShareSendPhotos", new Object[0]), false);
+            } else if (i4 == 0) {
+                draVar2.l(ve6.G(size2, "ShareSendVideos", new Object[0]), false);
+            } else {
+                draVar2.l(ve6.G(size2, "ShareSendItems", new Object[0]), false);
             }
-        } else if (this.S != 4) {
-            g(false, true);
+            draVar.l(c(ix3Var), false);
+            ne0 ne0Var = ne0VarArr[0];
+            if (arrayList2.size() > 0) {
+                sr6Var = (sr6) arrayList2.get(0);
+            } else {
+                sr6Var = null;
+            }
+            b(ne0Var, sr6Var);
+            ne0 ne0Var2 = ne0VarArr[1];
+            if (arrayList2.size() > 1) {
+                sr6Var2 = (sr6) arrayList2.get(1);
+            } else {
+                sr6Var2 = null;
+            }
+            b(ne0Var2, sr6Var2);
+            ne0 ne0Var3 = ne0VarArr[2];
+            if (arrayList2.size() > 2) {
+                sr6Var3 = (sr6) arrayList2.get(2);
+            }
+            b(ne0Var3, sr6Var3);
+        } else {
+            draVar2.l("", false);
+            draVar.l("", false);
+            for (ne0 ne0Var4 : ne0VarArr) {
+                ne0Var4.setVisibility(8);
+            }
         }
+        ix3 ix3Var2 = ix3VarArr[0];
+        String str = this.G;
+        if (str != null) {
+            ((dra) ix3Var2.f).l(str, false);
+        }
+        byte b2 = this.b;
+        if (b != b2 && (pjaVar = this.I) != null) {
+            ((di3) pjaVar).f(b2);
+        }
+    }
+
+    public final void j() {
+        ix3[] ix3VarArr;
+        w0a w0aVar = this.H;
+        if (w0aVar != null) {
+            gl.r(w0aVar);
+            this.H = null;
+        }
+        this.F = false;
+        for (ix3 ix3Var : this.a) {
+            dra draVar = (dra) ix3Var.e;
+            draVar.setAlpha(1.0f);
+            draVar.setScaleX(1.0f);
+            draVar.setScaleY(1.0f);
+            ((dra) ix3Var.f).setAlpha(0.0f);
+        }
+    }
+
+    public final void k() {
+        ix3[] ix3VarArr = this.a;
+        ix3 ix3Var = ix3VarArr[0];
+        ix3 ix3Var2 = ix3VarArr[1];
+        ix3VarArr[0] = ix3Var2;
+        ix3VarArr[1] = ix3Var;
+        ix3Var2.getClass();
+        ix3VarArr[0].setVisibility(0);
+        ix3VarArr[0].setScaleX(0.8f);
+        ix3VarArr[0].setScaleY(0.8f);
+        ix3VarArr[0].setAlpha(0.0f);
+        ix3VarArr[0].setTranslationY(gl.M(20.0f));
+        ViewPropertyAnimator translationY = ix3VarArr[0].animate().scaleX(1.0f).scaleY(1.0f).alpha(1.0f).translationY(0.0f);
+        q53 q53Var = q53.h;
+        yo8.t(translationY, q53Var, 320L);
+        ix3 ix3Var3 = ix3VarArr[1];
+        ix3Var3.getClass();
+        ix3Var3.animate().scaleX(0.8f).scaleY(0.8f).alpha(0.0f).translationY(-gl.M(20.0f)).setInterpolator(q53Var).setDuration(320L).withEndAction(new w0a(ix3Var3, (byte) 22)).start();
     }
 
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        this.U.e();
-        g(false, false);
-        int i = this.Q;
-        kr7.f(i).b(this, kr7.f2);
-        kr7.f(i).b(this, kr7.g2);
-        kr7.f(i).b(this, kr7.h2);
-        this.y = gm.update(0, this, this.y, this.s);
-        this.F = gm.update(0, this, this.F, this.I);
-        this.K = gm.update(0, this, this.K, this.N);
+        nr7.f(this.c).b(this, nr7.w0);
     }
 
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        int i = this.Q;
-        sr3.q(i).v(this);
-        this.U.f();
-        kr7.f(i).n(this, kr7.f2);
-        kr7.f(i).n(this, kr7.g2);
-        kr7.f(i).n(this, kr7.h2);
-        gm.release(this, this.y);
-        gm.release(this, this.F);
-        gm.release(this, this.K);
+        nr7.f(this.c).n(this, nr7.w0);
+        d();
     }
 
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        String M0;
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setEnabled(true);
-        if (this.O.I3()) {
-            accessibilityNodeInfo.setText(ue6.a0("AccDescrMusicInfo", null, 2131754827, this.O.w1(true), this.O.y1(true)));
-        } else if (this.s != null && this.I != null) {
-            accessibilityNodeInfo.setText(((Object) this.s.getText()) + ", " + ((Object) this.I.getText()));
-        }
-        if (this.b.a.q) {
-            accessibilityNodeInfo.setCheckable(true);
-            accessibilityNodeInfo.setChecked(true);
-        }
-        int iconForCurrentState = getIconForCurrentState();
-        if (iconForCurrentState != 1) {
-            if (iconForCurrentState != 2) {
-                if (iconForCurrentState != 3) {
-                    M0 = ue6.M0(2131754925, "AccActionPlay");
-                } else {
-                    M0 = ue6.M0(2131754937, "AccActionCancelDownload");
-                }
-            } else {
-                M0 = ue6.M0(2131754934, "AccActionDownload");
-            }
-        } else {
-            M0 = ue6.M0(2131754926, "AccActionPause");
-        }
-        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, M0));
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return onTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void onMeasure(int r26, int r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qja.onMeasure(int, int):void");
-    }
-
-    @Override
-    public final boolean onTouchEvent(android.view.MotionEvent r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qja.onTouchEvent(android.view.MotionEvent):boolean");
-    }
-
-    @Override
-    public final boolean performAccessibilityAction(int i, Bundle bundle) {
-        if (i == 16) {
-            a();
-            return true;
-        }
-        return super.performAccessibilityAction(i, bundle);
-    }
-
-    public void setCheckForButtonPress(boolean z) {
-        this.P = z;
-    }
-
-    public void setEnterAnimationAlpha(float f) {
-        if (this.k0 != f) {
-            this.k0 = f;
-            invalidate();
+    public void setLayoutClickListener(View.OnClickListener onClickListener) {
+        for (ix3 ix3Var : this.a) {
+            ((LinearLayout) ix3Var.b).setOnClickListener(onClickListener);
         }
     }
 
-    public void setGlobalGradientView(rm4 rm4Var) {
-        this.l0 = rm4Var;
-    }
-
-    public void setNeedPlayMessageListener(qhc qhcVar) {
-        this.j0 = qhcVar;
-    }
-
-    @Override
-    public final void updateColors() {
-        z77 z77Var;
-        int i;
-        try {
-            TextPaint textPaint = this.i0;
-            vsb vsbVar = this.d0;
-            if (textPaint != null) {
-                textPaint.setColor(zsb.v0(zsb.G6, vsbVar));
-            }
-            RadialProgress2 radialProgress2 = this.U;
-            if (radialProgress2 != null && this.f != 0 && (z77Var = this.O) != null) {
-                if (z77Var.O3()) {
-                    i = zsb.Ec;
-                } else {
-                    i = zsb.Ze;
-                }
-                radialProgress2.l(zsb.v0(i, vsbVar));
-            }
-            invalidate();
-        } catch (Exception e) {
-            zd4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-    }
-
-    @Override
-    public final void l(long j, long j2) {
-    }
-
-    public qja(Context context) {
-        this(0, null, context);
+    public void setOnModeChangeListener(pja pjaVar) {
+        this.I = pjaVar;
     }
 }

@@ -1,26 +1,31 @@
 package defpackage;
-public enum m0c extends s1c {
+public enum m0c extends v1c {
     public m0c() {
-        super("SelfClosingStartTag", 41);
+        super("Rcdata", 2);
     }
 
     @Override
-    public final void c(czb czbVar, wk1 wk1Var) {
-        char d = wk1Var.d();
-        nzb nzbVar = s1c.a;
-        if (d != '>') {
-            if (d != 65535) {
-                czbVar.m(this);
-                wk1Var.q();
-                czbVar.c = s1c.X;
+    public final void c(fzb fzbVar, wk1 wk1Var) {
+        char i = wk1Var.i();
+        if (i != 0) {
+            if (i != '&') {
+                if (i != '<') {
+                    if (i != 65535) {
+                        fzbVar.h(wk1Var.g('&', '<', 0));
+                        return;
+                    } else {
+                        fzbVar.g(new xyb());
+                        return;
+                    }
+                }
+                fzbVar.a(v1c.s);
                 return;
             }
-            czbVar.l(this);
-            czbVar.c = nzbVar;
+            fzbVar.a(v1c.d);
             return;
         }
-        czbVar.i.l = true;
-        czbVar.k();
-        czbVar.c = nzbVar;
+        fzbVar.m(this);
+        wk1Var.a();
+        fzbVar.f((char) 65533);
     }
 }

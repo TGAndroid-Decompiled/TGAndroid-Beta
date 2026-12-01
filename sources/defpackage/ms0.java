@@ -33,8 +33,8 @@ public final class ms0 implements Runnable {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.ms0.run():void");
     }
 
-    public ms0(rp5 rp5Var, int i, String str, TLRPC.InputFile inputFile, TLRPC.InputEncryptedFile inputEncryptedFile, byte[] bArr, byte[] bArr2, long j) {
-        this.b = rp5Var;
+    public ms0(sp5 sp5Var, int i, String str, TLRPC.InputFile inputFile, TLRPC.InputEncryptedFile inputEncryptedFile, byte[] bArr, byte[] bArr2, long j) {
+        this.b = sp5Var;
         this.d = i;
         this.e = str;
         this.f = inputFile;
@@ -44,13 +44,13 @@ public final class ms0 implements Runnable {
         this.c = j;
     }
 
-    public ms0(TLObject tLObject, int i, hd hdVar, Context context, long j, vsb vsbVar, nu0 nu0Var, p pVar) {
+    public ms0(TLObject tLObject, int i, hd hdVar, Context context, long j, ysb ysbVar, nu0 nu0Var, p pVar) {
         this.b = tLObject;
         this.d = i;
         this.e = hdVar;
         this.f = context;
         this.c = j;
-        this.h = vsbVar;
+        this.h = ysbVar;
         this.n = nu0Var;
         this.r = pVar;
     }

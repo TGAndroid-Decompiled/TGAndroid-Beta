@@ -73,7 +73,7 @@ public class EglBase14Impl implements EglBase14 {
 
     private void createSurfaceInternal(Object obj) {
         if (!(obj instanceof Surface) && !(obj instanceof SurfaceTexture)) {
-            nmb.g("Input must be either a Surface or SurfaceTexture");
+            qmb.g("Input must be either a Surface or SurfaceTexture");
             return;
         }
         checkIsNotReleased();
@@ -274,7 +274,7 @@ public class EglBase14Impl implements EglBase14 {
             int b = c.b(iArr);
             Logging.d("EglBase14Impl", "Using OpenGL ES version " + b);
             this.eglContext = EglBase14Impl.createEglContext(eGLContext, c, eglConfig, b);
-            this.refCountDelegate = new RefCountDelegate(new ie3(this, (byte) 25));
+            this.refCountDelegate = new RefCountDelegate(new ie3(this, (byte) 23));
         }
 
         public static void a(EglConnection eglConnection) {
@@ -352,7 +352,7 @@ public class EglBase14Impl implements EglBase14 {
             this.eglContext = EGL14.EGL_NO_CONTEXT;
             this.eglDisplay = EGL14.EGL_NO_DISPLAY;
             this.eglConfig = null;
-            this.refCountDelegate = new RefCountDelegate(new on3((byte) 5));
+            this.refCountDelegate = new RefCountDelegate(new pn3((byte) 5));
         }
 
         public static void lambda$new$1() {

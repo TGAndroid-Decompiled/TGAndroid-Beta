@@ -1,32 +1,32 @@
 package defpackage;
 public final class nx0 implements Runnable {
     public final byte a;
-    public final qqa b;
+    public final tqa b;
 
-    public nx0(qqa qqaVar, byte b) {
+    public nx0(tqa tqaVar, byte b) {
         this.a = b;
-        this.b = qqaVar;
+        this.b = tqaVar;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        qqa qqaVar = this.b;
+        tqa tqaVar = this.b;
         switch (b) {
             case 0:
-                qqaVar.a(true);
+                tqaVar.a(true);
                 return;
             case 1:
-                qqaVar.a(true);
+                tqaVar.a(true);
                 return;
             case 2:
-                if (!qqaVar.I && qqaVar.W) {
-                    qqaVar.c();
+                if (!tqaVar.I && tqaVar.W) {
+                    tqaVar.c();
                     return;
                 }
                 return;
             default:
-                qqaVar.a(true);
+                tqaVar.a(true);
                 return;
         }
     }

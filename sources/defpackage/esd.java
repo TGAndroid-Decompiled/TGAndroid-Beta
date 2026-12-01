@@ -1,17 +1,10 @@
 package defpackage;
-public final class esd implements dv7 {
-    public static final esd a = new Object();
+public final class esd extends m9d {
+    public final phf b;
 
-    static {
-        ksb.z(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, new jhd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public esd(phf phfVar) {
+        super((byte) 3, false);
+        attachInterface(this, "com.google.android.apps.play.billingtestcompanion.aidl.IBillingOverrideServiceCallback");
+        this.b = phfVar;
     }
 }

@@ -1,35 +1,45 @@
 package defpackage;
 
-import org.webrtc.MediaConstraints;
+import org.webrtc.MediaStream;
 import org.webrtc.NativeLifecycleLock;
 import org.webrtc.PeerConnection;
-import org.webrtc.SdpObserver;
-public final class s88 implements NativeLifecycleLock.NativeRunnable {
+public final class s88 implements NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativeCallable {
     public final byte a;
     public final PeerConnection b;
-    public final SdpObserver c;
-    public final MediaConstraints d;
+    public final MediaStream c;
 
-    public s88(PeerConnection peerConnection, SdpObserver sdpObserver, MediaConstraints mediaConstraints, byte b) {
+    public s88(PeerConnection peerConnection, MediaStream mediaStream, byte b) {
         this.a = b;
         this.b = peerConnection;
-        this.c = sdpObserver;
-        this.d = mediaConstraints;
+        this.c = mediaStream;
+    }
+
+    @Override
+    public final Object call() {
+        Boolean lambda$addStream$17;
+        lambda$addStream$17 = this.b.lambda$addStream$17(this.c);
+        return lambda$addStream$17;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        MediaConstraints mediaConstraints = this.d;
-        SdpObserver sdpObserver = this.c;
+        MediaStream mediaStream = this.c;
         PeerConnection peerConnection = this.b;
         switch (b) {
             case 0:
-                peerConnection.lambda$createOffer$4(sdpObserver, mediaConstraints);
+                peerConnection.lambda$removeStream$19(mediaStream);
                 return;
             default:
-                peerConnection.lambda$createAnswer$5(sdpObserver, mediaConstraints);
+                peerConnection.lambda$dispose$47(mediaStream);
                 return;
         }
+    }
+
+    @Override
+    public final Object call(long j) {
+        Boolean lambda$addStream$16;
+        lambda$addStream$16 = this.b.lambda$addStream$16(this.c, j);
+        return lambda$addStream$16;
     }
 }

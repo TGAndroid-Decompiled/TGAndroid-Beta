@@ -1,102 +1,134 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.tl.TL_stories;
-public final class mhb extends lhb {
-    public final yeb a;
-    public final TL_stories.TL_mediaAreaSuggestedReaction b;
-    public final d89 c;
-    public final phb d;
+import android.view.SurfaceView;
+import org.telegram.messenger.video.VideoPlayerHolderBase;
+public final class mhb extends VideoPlayerHolderBase {
+    public boolean a;
+    public final nhb b;
 
-    public mhb(phb phbVar, TL_stories.TL_mediaAreaSuggestedReaction tL_mediaAreaSuggestedReaction) {
-        this.d = phbVar;
-        yeb yebVar = new yeb(null);
-        this.a = yebVar;
-        d89 d89Var = new d89(null);
-        this.c = d89Var;
-        this.b = tL_mediaAreaSuggestedReaction;
-        if (tL_mediaAreaSuggestedReaction.flipped) {
-            yebVar.b(true, false);
-        }
-        if (tL_mediaAreaSuggestedReaction.dark) {
-            yebVar.a();
-        }
-        d89Var.i = true;
-        d89Var.e(k99.d(tL_mediaAreaSuggestedReaction.reaction));
-    }
-
-    @Override
-    public final void a(Canvas canvas, float f) {
-        ImageReceiver imageReceiver;
-        int i;
-        d89 d89Var = this.c;
-        vl vlVar = d89Var.b;
-        if (vlVar != null) {
-            imageReceiver = vlVar.k;
+    public mhb(nhb nhbVar, SurfaceView surfaceView, fhb fhbVar) {
+        this.b = nhbVar;
+        if (nhbVar.a) {
+            with(surfaceView);
         } else {
-            imageReceiver = d89Var.a;
-        }
-        if (imageReceiver != null && imageReceiver.D() && imageReceiver.C()) {
-            o69 y = imageReceiver.y();
-            if (y != null && y.t()) {
-                return;
-            }
-            phb phbVar = this.d;
-            double d = phbVar.d;
-            TL_stories.TL_mediaAreaSuggestedReaction tL_mediaAreaSuggestedReaction = this.b;
-            TL_stories.MediaAreaCoordinates mediaAreaCoordinates = tL_mediaAreaSuggestedReaction.coordinates;
-            float f2 = (float) (((mediaAreaCoordinates.x * d) / 100.0d) + phbVar.b);
-            double d2 = phbVar.c;
-            double d3 = phbVar.e;
-            float f3 = (float) (((mediaAreaCoordinates.y * d3) / 100.0d) + d2);
-            float f4 = ((float) ((d * mediaAreaCoordinates.w) / 100.0d)) / 2.0f;
-            float f5 = ((float) ((d3 * mediaAreaCoordinates.h) / 100.0d)) / 2.0f;
-            yeb yebVar = this.a;
-            yebVar.setBounds((int) (f2 - f4), (int) (f3 - f5), (int) (f4 + f2), (int) (f5 + f3));
-            yebVar.e = (int) (255.0f * f);
-            canvas.save();
-            double d4 = tL_mediaAreaSuggestedReaction.coordinates.rotation;
-            if (d4 != 0.0d) {
-                canvas.rotate((float) d4, f2, f3);
-            }
-            Rect rect = gl.Q;
-            float height = (yebVar.getBounds().height() * 0.61f) / 2.0f;
-            rect.set((int) (yebVar.getBounds().centerX() - height), (int) (yebVar.getBounds().centerY() - height), (int) (yebVar.getBounds().centerX() + height), (int) (yebVar.getBounds().centerY() + height));
-            yebVar.c(1.0f);
-            yebVar.draw(canvas);
-            d89Var.c(rect);
-            d89Var.h = f;
-            if (yebVar.a == 1) {
-                i = -1;
-            } else {
-                i = -16777216;
-            }
-            d89Var.d(i);
-            d89Var.a(canvas);
-            canvas.restore();
+            with(fhbVar);
         }
     }
 
     @Override
-    public final void b(boolean z) {
-        this.c.b(z);
+    public final boolean needRepeat() {
+        return this.b.m1;
     }
 
     @Override
-    public final void c(View view) {
-        d89 d89Var = this.c;
-        if (d89Var.f == view) {
-            return;
+    public final void onRenderedFirstFrame() {
+        nhb nhbVar = this.b;
+        m30 m30Var = nhbVar.G0;
+        if (m30Var != null) {
+            m30Var.a = true;
+            this.firstFrameRendered = true;
+            m30Var.m();
+            if (this.paused && nhbVar.D0 != null) {
+                prepareStub();
+            }
         }
-        if (d89Var.g) {
-            d89Var.b(false);
-            d89Var.f = view;
-            d89Var.b(true);
-            return;
+    }
+
+    @Override
+    public final void onStateChanged(boolean z, int i) {
+        if (i == 3 || i == 2) {
+            if (this.firstFrameRendered && i == 2) {
+                this.a = true;
+                gl.d3(new Runnable(this) {
+                    public final mhb b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override
+                    public final void run() {
+                        byte b = r2;
+                        mhb mhbVar = this.b;
+                        switch (b) {
+                            case 0:
+                                xa8 w = mhbVar.b.w();
+                                if (w != null) {
+                                    wa8 wa8Var = w.E1;
+                                    if (wa8Var.a != null) {
+                                        StringBuilder sb = new StringBuilder("StoryViewer displayed story buffering dialogId=");
+                                        sb.append(w.getCurrentPeer());
+                                        sb.append(" storyId=");
+                                        m00.q(wa8Var.a.id, sb);
+                                        return;
+                                    }
+                                    return;
+                                }
+                                return;
+                            default:
+                                xa8 w2 = mhbVar.b.w();
+                                if (w2 != null) {
+                                    wa8 wa8Var2 = w2.E1;
+                                    if (wa8Var2.a != null) {
+                                        StringBuilder sb2 = new StringBuilder("StoryViewer displayed story playing dialogId=");
+                                        sb2.append(w2.getCurrentPeer());
+                                        sb2.append(" storyId=");
+                                        m00.q(wa8Var2.a.id, sb2);
+                                        return;
+                                    }
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
+            }
+            if (this.a && i == 3) {
+                this.a = false;
+                gl.d3(new Runnable(this) {
+                    public final mhb b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override
+                    public final void run() {
+                        byte b = r2;
+                        mhb mhbVar = this.b;
+                        switch (b) {
+                            case 0:
+                                xa8 w = mhbVar.b.w();
+                                if (w != null) {
+                                    wa8 wa8Var = w.E1;
+                                    if (wa8Var.a != null) {
+                                        StringBuilder sb = new StringBuilder("StoryViewer displayed story buffering dialogId=");
+                                        sb.append(w.getCurrentPeer());
+                                        sb.append(" storyId=");
+                                        m00.q(wa8Var.a.id, sb);
+                                        return;
+                                    }
+                                    return;
+                                }
+                                return;
+                            default:
+                                xa8 w2 = mhbVar.b.w();
+                                if (w2 != null) {
+                                    wa8 wa8Var2 = w2.E1;
+                                    if (wa8Var2.a != null) {
+                                        StringBuilder sb2 = new StringBuilder("StoryViewer displayed story playing dialogId=");
+                                        sb2.append(w2.getCurrentPeer());
+                                        sb2.append(" storyId=");
+                                        m00.q(wa8Var2.a.id, sb2);
+                                        return;
+                                    }
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
+            }
         }
-        d89Var.f = view;
     }
 }

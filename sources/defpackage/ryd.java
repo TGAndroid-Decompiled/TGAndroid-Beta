@@ -1,17 +1,21 @@
 package defpackage;
-public final class ryd implements dv7 {
-    public static final ryd a = new Object();
 
-    static {
-        ksb.z(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, new lgd(1)), 2)), 3)));
-    }
+import java.nio.charset.Charset;
+public final class ryd {
+    public static final ctd b = new ctd((byte) 1);
+    public final fzd a;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
+    public ryd() {
+        x0e x0eVar;
+        try {
+            x0eVar = (x0e) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
+        } catch (Exception unused) {
+            x0eVar = b;
         }
-        throw new ClassCastException();
+        x0e[] x0eVarArr = {ctd.b, x0eVar};
+        ?? obj = new Object();
+        obj.a = x0eVarArr;
+        Charset charset = otd.a;
+        this.a = obj;
     }
 }

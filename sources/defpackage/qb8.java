@@ -1,35 +1,15 @@
 package defpackage;
+public final class qb8 implements ko7, gj {
+    public final ac8 a;
 
-import android.app.Activity;
-import android.graphics.Rect;
-import android.view.View;
-import androidx.core.widget.NestedScrollView;
-import org.telegram.ui.ActionBar.a;
-public final class qb8 extends NestedScrollView {
-    public View W;
-    public final xb8 a0;
-
-    public qb8(xb8 xb8Var, Activity activity) {
-        super(activity);
-        this.a0 = xb8Var;
+    public qb8(ac8 ac8Var) {
+        this.a = ac8Var;
     }
 
     @Override
-    public final int c(Rect rect) {
-        if (this.W != null && this.a0.j1.getTop() == getPaddingTop()) {
-            int c = super.c(rect);
-            int currentActionBarHeight = a.getCurrentActionBarHeight() - (((this.W.getTop() - getScrollY()) + rect.top) + c);
-            if (currentActionBarHeight > 0) {
-                return vo8.B(10.0f, currentActionBarHeight, c);
-            }
-            return c;
-        }
-        return 0;
-    }
-
-    @Override
-    public final void requestChildFocus(View view, View view2) {
-        this.W = view2;
-        super.requestChildFocus(view, view2);
+    public final void y(int i, int i2, boolean z) {
+        ac8 ac8Var = this.a;
+        ac8Var.A1.b(ac8Var.D1, z, i, 0L);
+        ac8Var.dismiss();
     }
 }

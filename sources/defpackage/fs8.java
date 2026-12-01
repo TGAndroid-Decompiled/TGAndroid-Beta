@@ -1,23 +1,39 @@
 package defpackage;
+
+import org.telegram.ui.PrivacySettingsActivity;
 public final class fs8 implements Runnable {
     public final byte a;
-    public final Object b;
-    public final Object c;
+    public final PrivacySettingsActivity b;
 
-    public fs8(fja fjaVar, fl6 fl6Var, int i, byte b) {
+    public fs8(PrivacySettingsActivity privacySettingsActivity, byte b) {
         this.a = b;
-        this.b = fjaVar;
-        this.c = fl6Var;
+        this.b = privacySettingsActivity;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fs8.run():void");
-    }
-
-    public fs8(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+        byte b = this.a;
+        PrivacySettingsActivity privacySettingsActivity = this.b;
+        switch (b) {
+            case 0:
+                privacySettingsActivity.a.f();
+                privacySettingsActivity.S = true;
+                return;
+            case 1:
+                privacySettingsActivity.c.dismiss();
+                return;
+            default:
+                privacySettingsActivity.getClass();
+                o21 o21Var = new o21(privacySettingsActivity.getParentActivity(), null);
+                o21Var.h(2131624009, new String[0]);
+                o21Var.b.setText(ve6.M0(2131742361, null));
+                h31.g(privacySettingsActivity, o21Var, 1500).j();
+                try {
+                    privacySettingsActivity.fragmentView.performHapticFeedback(3, 2);
+                } catch (Exception unused) {
+                }
+                privacySettingsActivity.D0();
+                return;
+        }
     }
 }

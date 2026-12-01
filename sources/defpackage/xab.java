@@ -1,24 +1,19 @@
 package defpackage;
-public final class xab implements Runnable {
-    public final byte a;
-    public final zab b;
 
-    public xab(zab zabVar, byte b) {
-        this.a = b;
-        this.b = zabVar;
-    }
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+public final class xab {
+    public int a;
+    public String b;
+    public TLRPC.Photo c;
+    public TLRPC.Document d;
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        zab zabVar = this.b;
-        switch (b) {
-            case 0:
-                zabVar.e();
-                return;
-            default:
-                zabVar.b();
-                return;
-        }
+    public static xab a(TL_stories.TL_storyAlbum tL_storyAlbum) {
+        ?? obj = new Object();
+        obj.a = tL_storyAlbum.album_id;
+        obj.b = tL_storyAlbum.title;
+        obj.c = tL_storyAlbum.icon_photo;
+        obj.d = tL_storyAlbum.icon_video;
+        return obj;
     }
 }

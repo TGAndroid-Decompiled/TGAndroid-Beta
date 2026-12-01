@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class yte {
-    public static boolean a(defpackage.ic3 r12, boolean r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yte.a(ic3, boolean):boolean");
+public final class yte implements gv7 {
+    public static final yte a = new Object();
+
+    static {
+        nsb.z(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, new kqd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

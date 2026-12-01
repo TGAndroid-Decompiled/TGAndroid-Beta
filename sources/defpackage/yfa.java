@@ -1,54 +1,34 @@
 package defpackage;
+public final class yfa {
+    public final xga a;
+    public final xga b;
 
-import java.util.Comparator;
-import java.util.Iterator;
-import java.util.SortedSet;
-public final class yfa extends xfa implements SortedSet {
-    @Override
-    public final Comparator comparator() {
-        return ((SortedSet) this.a).comparator();
+    public yfa(xga xgaVar, xga xgaVar2) {
+        xgaVar.getClass();
+        xgaVar2.getClass();
+        this.a = xgaVar;
+        this.b = xgaVar2;
     }
 
-    @Override
-    public final Object first() {
-        Iterator it = this.a.iterator();
-        it.getClass();
-        co8 co8Var = this.b;
-        co8Var.getClass();
-        while (it.hasNext()) {
-            Object next = it.next();
-            if (co8Var.apply(next)) {
-                return next;
+    public final double a() {
+        Double d = this.a.d();
+        if (d != null) {
+            double doubleValue = d.doubleValue();
+            if (0.0d <= doubleValue && doubleValue <= 1.0d) {
+                return doubleValue;
             }
         }
-        a95.m();
-        return null;
-    }
-
-    @Override
-    public final SortedSet headSet(Object obj) {
-        return new xfa(((SortedSet) this.a).headSet(obj), this.b);
-    }
-
-    @Override
-    public final Object last() {
-        SortedSet sortedSet = (SortedSet) this.a;
-        while (true) {
-            Object last = sortedSet.last();
-            if (this.b.apply(last)) {
-                return last;
+        Double d2 = this.b.d();
+        if (d2 != null) {
+            double doubleValue2 = d2.doubleValue();
+            if (0.0d <= doubleValue2 && doubleValue2 <= 1.0d) {
+                return doubleValue2;
             }
-            sortedSet = sortedSet.headSet(last);
         }
+        return 1.0d;
     }
 
-    @Override
-    public final SortedSet subSet(Object obj, Object obj2) {
-        return new xfa(((SortedSet) this.a).subSet(obj, obj2), this.b);
-    }
-
-    @Override
-    public final SortedSet tailSet(Object obj) {
-        return new xfa(((SortedSet) this.a).tailSet(obj), this.b);
+    public final java.lang.Object b(defpackage.ey2 r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yfa.b(ey2):java.lang.Object");
     }
 }

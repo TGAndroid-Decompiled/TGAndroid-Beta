@@ -1,45 +1,28 @@
 package defpackage;
 
-import java.util.HashMap;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 public final class faa implements Runnable {
     public final byte a;
-    public final kca b;
-    public final TLObject c;
-    public final z77 d;
-    public final String e;
-    public final vba f;
-    public final boolean h;
-    public final vba n;
-    public final Object r;
-    public final HashMap s;
-    public final boolean w;
+    public final nca b;
+    public final TLRPC.Updates c;
 
-    public faa(kca kcaVar, TLObject tLObject, z77 z77Var, String str, vba vbaVar, boolean z, vba vbaVar2, Object obj, HashMap hashMap, boolean z2, byte b) {
+    public faa(nca ncaVar, TLRPC.Updates updates, byte b) {
         this.a = b;
-        this.b = kcaVar;
-        this.c = tLObject;
-        this.d = z77Var;
-        this.e = str;
-        this.f = vbaVar;
-        this.h = z;
-        this.n = vbaVar2;
-        this.r = obj;
-        this.s = hashMap;
-        this.w = z2;
+        this.b = ncaVar;
+        this.c = updates;
     }
 
     @Override
     public final void run() {
-        switch (this.a) {
+        byte b = this.a;
+        TLRPC.Updates updates = this.c;
+        nca ncaVar = this.b;
+        switch (b) {
             case 0:
-                this.b.N(this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w);
-                return;
-            case 1:
-                this.b.N(this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w);
+                ncaVar.getMessagesController().Y3(updates, false);
                 return;
             default:
-                this.b.N(this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w);
+                ncaVar.getMessagesController().Y3(updates, false);
                 return;
         }
     }

@@ -1,178 +1,30 @@
 package defpackage;
 
-import android.os.Bundle;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
 public final class ci6 implements RequestDelegate {
     public final byte a;
-    public final ki6 b;
-    public final Bundle c;
-    public final TLRPC.TL_auth_resetLoginEmail d;
+    public final li6 b;
+    public final String c;
 
-    public ci6(ki6 ki6Var, Bundle bundle, TLRPC.TL_auth_resetLoginEmail tL_auth_resetLoginEmail, byte b) {
+    public ci6(li6 li6Var, String str, byte b) {
         this.a = b;
-        this.b = ki6Var;
-        this.c = bundle;
-        this.d = tL_auth_resetLoginEmail;
+        this.b = li6Var;
+        this.c = str;
     }
 
     @Override
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-        switch (this.a) {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        String str = this.c;
+        li6 li6Var = this.b;
+        switch (b) {
             case 0:
-                final ki6 ki6Var = this.b;
-                final Bundle bundle = this.c;
-                final TLRPC.TL_auth_resetLoginEmail tL_auth_resetLoginEmail = this.d;
-                gl.d3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        String str;
-                        int i;
-                        String str2;
-                        int i2;
-                        byte b = r6;
-                        TLRPC.TL_auth_resetLoginEmail tL_auth_resetLoginEmail2 = tL_auth_resetLoginEmail;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        Bundle bundle2 = bundle;
-                        TLObject tLObject2 = tLObject;
-                        ki6 ki6Var2 = ki6Var;
-                        switch (b) {
-                            case 0:
-                                xk6 xk6Var = ki6Var2.a0;
-                                if (xk6Var.getParentActivity() != null) {
-                                    ki6Var2.W = false;
-                                    if (tLObject2 instanceof TLRPC.TL_auth_sentCode) {
-                                        xk6Var.p1(bundle2, (TLRPC.TL_auth_sentCode) tLObject2, true);
-                                        return;
-                                    } else if (tL_error2 != null && (str = tL_error2.text) != null) {
-                                        if (str.contains("TASK_ALREADY_EXISTS")) {
-                                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(ki6Var2.getContext());
-                                            String M0 = ue6.M0(2131748475, null);
-                                            hd hdVar = alertDialog$Builder.a;
-                                            hdVar.S = M0;
-                                            lb8 f = lb8.f();
-                                            hdVar.U = gl.T2(ue6.a0(null, null, 2131748476, ue6.a(f.e("+" + ki6Var2.M))));
-                                            m00.u(null, 2131747550, alertDialog$Builder, null);
-                                            return;
-                                        } else if (!tL_error2.text.contains("PHONE_CODE_EXPIRED")) {
-                                            i = ((e) xk6Var).currentAccount;
-                                            ij.c0(i, tL_error2, xk6Var, tL_auth_resetLoginEmail2, new Object[0]);
-                                            return;
-                                        } else {
-                                            xk6Var.I1(0, true, null, true);
-                                            xk6Var.y1(ue6.M0(2131745790, null), ue6.M0(2131751978, "CodeExpired"));
-                                            return;
-                                        }
-                                    } else {
-                                        return;
-                                    }
-                                }
-                                return;
-                            default:
-                                xk6 xk6Var2 = ki6Var2.a0;
-                                if (tLObject2 instanceof TLRPC.TL_auth_sentCode) {
-                                    TLRPC.TL_auth_sentCode tL_auth_sentCode = (TLRPC.TL_auth_sentCode) tLObject2;
-                                    TLRPC.auth_SentCodeType auth_sentcodetype = tL_auth_sentCode.type;
-                                    if (auth_sentcodetype instanceof TLRPC.TL_auth_sentCodeTypeEmailCode) {
-                                        auth_sentcodetype.email_pattern = ki6Var2.E.getString("emailPattern");
-                                        ki6Var2.y = true;
-                                    }
-                                    xk6Var2.p1(bundle2, tL_auth_sentCode, true);
-                                    return;
-                                } else if (tL_error2 != null && (str2 = tL_error2.text) != null) {
-                                    if (!str2.contains("PHONE_CODE_EXPIRED")) {
-                                        i2 = ((e) xk6Var2).currentAccount;
-                                        ij.c0(i2, tL_error2, xk6Var2, tL_auth_resetLoginEmail2, new Object[0]);
-                                        return;
-                                    }
-                                    xk6Var2.I1(0, true, null, true);
-                                    xk6Var2.y1(ue6.M0(2131745790, null), ue6.M0(2131751978, "CodeExpired"));
-                                    return;
-                                } else {
-                                    return;
-                                }
-                        }
-                    }
-                });
+                gl.d3(new ei6(li6Var, tL_error, str, tLObject));
                 return;
             default:
-                final ki6 ki6Var2 = this.b;
-                final Bundle bundle2 = this.c;
-                final TLRPC.TL_auth_resetLoginEmail tL_auth_resetLoginEmail2 = this.d;
-                gl.d3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        String str;
-                        int i;
-                        String str2;
-                        int i2;
-                        byte b = r6;
-                        TLRPC.TL_auth_resetLoginEmail tL_auth_resetLoginEmail22 = tL_auth_resetLoginEmail2;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        Bundle bundle22 = bundle2;
-                        TLObject tLObject2 = tLObject;
-                        ki6 ki6Var22 = ki6Var2;
-                        switch (b) {
-                            case 0:
-                                xk6 xk6Var = ki6Var22.a0;
-                                if (xk6Var.getParentActivity() != null) {
-                                    ki6Var22.W = false;
-                                    if (tLObject2 instanceof TLRPC.TL_auth_sentCode) {
-                                        xk6Var.p1(bundle22, (TLRPC.TL_auth_sentCode) tLObject2, true);
-                                        return;
-                                    } else if (tL_error2 != null && (str = tL_error2.text) != null) {
-                                        if (str.contains("TASK_ALREADY_EXISTS")) {
-                                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(ki6Var22.getContext());
-                                            String M0 = ue6.M0(2131748475, null);
-                                            hd hdVar = alertDialog$Builder.a;
-                                            hdVar.S = M0;
-                                            lb8 f = lb8.f();
-                                            hdVar.U = gl.T2(ue6.a0(null, null, 2131748476, ue6.a(f.e("+" + ki6Var22.M))));
-                                            m00.u(null, 2131747550, alertDialog$Builder, null);
-                                            return;
-                                        } else if (!tL_error2.text.contains("PHONE_CODE_EXPIRED")) {
-                                            i = ((e) xk6Var).currentAccount;
-                                            ij.c0(i, tL_error2, xk6Var, tL_auth_resetLoginEmail22, new Object[0]);
-                                            return;
-                                        } else {
-                                            xk6Var.I1(0, true, null, true);
-                                            xk6Var.y1(ue6.M0(2131745790, null), ue6.M0(2131751978, "CodeExpired"));
-                                            return;
-                                        }
-                                    } else {
-                                        return;
-                                    }
-                                }
-                                return;
-                            default:
-                                xk6 xk6Var2 = ki6Var22.a0;
-                                if (tLObject2 instanceof TLRPC.TL_auth_sentCode) {
-                                    TLRPC.TL_auth_sentCode tL_auth_sentCode = (TLRPC.TL_auth_sentCode) tLObject2;
-                                    TLRPC.auth_SentCodeType auth_sentcodetype = tL_auth_sentCode.type;
-                                    if (auth_sentcodetype instanceof TLRPC.TL_auth_sentCodeTypeEmailCode) {
-                                        auth_sentcodetype.email_pattern = ki6Var22.E.getString("emailPattern");
-                                        ki6Var22.y = true;
-                                    }
-                                    xk6Var2.p1(bundle22, tL_auth_sentCode, true);
-                                    return;
-                                } else if (tL_error2 != null && (str2 = tL_error2.text) != null) {
-                                    if (!str2.contains("PHONE_CODE_EXPIRED")) {
-                                        i2 = ((e) xk6Var2).currentAccount;
-                                        ij.c0(i2, tL_error2, xk6Var2, tL_auth_resetLoginEmail22, new Object[0]);
-                                        return;
-                                    }
-                                    xk6Var2.I1(0, true, null, true);
-                                    xk6Var2.y1(ue6.M0(2131745790, null), ue6.M0(2131751978, "CodeExpired"));
-                                    return;
-                                } else {
-                                    return;
-                                }
-                        }
-                    }
-                });
+                gl.d3(new ei6(li6Var, tL_error, tLObject, str));
                 return;
         }
     }

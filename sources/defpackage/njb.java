@@ -1,8 +1,4 @@
 package defpackage;
-public class njb extends ya3 {
-    public long r;
-
-    public njb() {
-        super(1, 0);
-    }
+public interface njb {
+    public static final ic9 A = new ic9((byte) 16);
 }

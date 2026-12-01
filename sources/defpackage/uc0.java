@@ -14,7 +14,7 @@ public final class uc0 implements da6, bg3 {
         ImageReceiver imageReceiver = new ImageReceiver(view);
         this.a = imageReceiver;
         imageReceiver.q0(vc0Var.e / 2);
-        bc0 bc0Var = new bc0((vsb) null);
+        bc0 bc0Var = new bc0((ysb) null);
         this.b = bc0Var;
         bc0Var.s(gl.M(22.0f));
     }

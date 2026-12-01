@@ -35,7 +35,7 @@ public abstract class dx {
         try {
             a = (Unsafe) field.get(null);
         } catch (IllegalAccessException e2) {
-            nmb.h(e2);
+            qmb.h(e2);
         }
     }
 

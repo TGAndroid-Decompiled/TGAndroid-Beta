@@ -1,26 +1,17 @@
 package defpackage;
-public final class m6f {
-    public final String a;
+public final class m6f implements gv7 {
+    public static final m6f a = new Object();
 
-    public m6f(String str) {
-        this.a = str;
+    static {
+        nsb.z(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, new kqd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
         }
-        if ((obj instanceof m6f) && this.a.equals(((m6f) obj).a)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ 1231) * 1000003) ^ 1;
-    }
-
-    public final String toString() {
-        return rw6.o("MLKitLoggingOptions{libraryName=", this.a, ", enableFirelog=true, firelogEventType=1}");
+        throw new ClassCastException();
     }
 }

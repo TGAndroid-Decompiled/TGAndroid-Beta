@@ -1,17 +1,22 @@
 package defpackage;
-public final class ml7 implements dj7 {
-    public final long a;
-    public final long b;
-    public final long c;
+public final class ml7 implements ej7 {
+    public final float a;
+    public final float b;
 
-    public ml7(long j, long j2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
+    public ml7(float f, float f2) {
+        boolean z;
+        if (f >= -90.0f && f <= 90.0f && f2 >= -180.0f && f2 <= 180.0f) {
+            z = true;
+        } else {
+            z = false;
+        }
+        x1f.e("Invalid latitude or longitude", z);
+        this.a = f;
+        this.b = f2;
     }
 
     @Override
-    public final jq4 a() {
+    public final kq4 a() {
         return null;
     }
 
@@ -24,26 +29,24 @@ public final class ml7 implements dj7 {
         if (this == obj) {
             return true;
         }
-        if (!(obj instanceof ml7)) {
-            return false;
-        }
-        ml7 ml7Var = (ml7) obj;
-        if (this.a == ml7Var.a && this.b == ml7Var.b && this.c == ml7Var.c) {
-            return true;
+        if (obj != null && ml7.class == obj.getClass()) {
+            ml7 ml7Var = (ml7) obj;
+            if (this.a == ml7Var.a && this.b == ml7Var.b) {
+                return true;
+            }
         }
         return false;
     }
 
     public final int hashCode() {
-        int b = pye.b(this.b);
-        return pye.b(this.c) + ((b + ((pye.b(this.a) + 527) * 31)) * 31);
+        return Float.valueOf(this.b).hashCode() + ((Float.valueOf(this.a).hashCode() + 527) * 31);
     }
 
     public final String toString() {
-        return "Mp4Timestamp: creation time=" + this.a + ", modification time=" + this.b + ", timescale=" + this.c;
+        return "xyz: latitude=" + this.a + ", longitude=" + this.b;
     }
 
     @Override
-    public final void b(ow6 ow6Var) {
+    public final void b(pw6 pw6Var) {
     }
 }

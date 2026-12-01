@@ -1,20 +1,17 @@
 package defpackage;
-public interface gle {
-    void a(Object obj, byte[] bArr, int i, int i2, uo6 uo6Var);
+public final class gle implements gv7 {
+    public static final gle a = new Object();
 
-    boolean b(ice iceVar, ice iceVar2);
+    static {
+        nsb.z(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, new ogd(1)), 2)));
+    }
 
-    void c(Object obj, xb9 xb9Var);
-
-    int d(ice iceVar);
-
-    boolean e(Object obj);
-
-    int f(ice iceVar);
-
-    ice zze();
-
-    void zzf(Object obj);
-
-    void zzg(Object obj, Object obj2);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

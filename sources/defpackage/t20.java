@@ -15,7 +15,7 @@ import android.widget.ImageView;
 import java.util.HashSet;
 import org.telegram.messenger.MediaController;
 import org.telegram.ui.Components.RadialProgress2;
-public final class t20 extends FrameLayout implements qr3, ssb {
+public final class t20 extends FrameLayout implements rr3, vsb {
     public final int E;
     public final int F;
     public byte G;
@@ -23,7 +23,7 @@ public final class t20 extends FrameLayout implements qr3, ssb {
     public final RadialProgress2 I;
     public final int J;
     public final SpannableStringBuilder K;
-    public final vsb L;
+    public final ysb L;
     public boolean a;
     public byte b;
     public int c;
@@ -35,45 +35,45 @@ public final class t20 extends FrameLayout implements qr3, ssb {
     public cm r;
     public StaticLayout s;
     public final ImageView w;
-    public z77 x;
+    public a87 x;
     public boolean y;
 
-    public t20(int i, vsb vsbVar, Activity activity) {
+    public t20(int i, ysb ysbVar, Activity activity) {
         super(activity);
         int i2;
         this.e = gl.M(9.0f);
         this.n = gl.M(29.0f);
-        int i3 = yfc.t0;
+        int i3 = bgc.t0;
         this.E = i3;
         setWillNotDraw(false);
-        this.L = vsbVar;
+        this.L = ysbVar;
         this.J = i;
         ImageView imageView = new ImageView(activity);
         this.w = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setImageResource(2131231250);
-        xtb.s(imageView, zsb.m6, vsbVar, PorterDuff.Mode.SRC_IN);
-        int i4 = zsb.i6;
-        rf0 f0 = zsb.f0(zsb.v0(i4, vsbVar), 1, -1);
-        ttb M = xtb.M(i4);
+        aub.s(imageView, ctb.m6, ysbVar, PorterDuff.Mode.SRC_IN);
+        int i4 = ctb.i6;
+        rf0 f0 = ctb.f0(ctb.v0(i4, ysbVar), 1, -1);
+        wtb M = aub.M(i4);
         imageView.setBackground(f0);
-        xtb.j(imageView, f0, null, M, vsbVar);
-        if (ue6.a0) {
+        aub.j(imageView, f0, null, M, ysbVar);
+        if (ve6.a0) {
             i2 = 3;
         } else {
             i2 = 5;
         }
-        addView(imageView, rxe.d(42, 42.0f, i2 | 16, 5.0f, 0.0f, 5.0f, 0.0f));
+        addView(imageView, uxe.d(42, 42.0f, i2 | 16, 5.0f, 0.0f, 5.0f, 0.0f));
         imageView.setOnClickListener(new i10((byte) 1));
-        RadialProgress2 radialProgress2 = new RadialProgress2(this, vsbVar);
+        RadialProgress2 radialProgress2 = new RadialProgress2(this, ysbVar);
         this.I = radialProgress2;
-        radialProgress2.g(zsb.Ze, zsb.af, zsb.ld, zsb.md);
-        this.F = sr3.q(i3).k();
+        radialProgress2.g(ctb.Ze, ctb.af, ctb.ld, ctb.md);
+        this.F = tr3.q(i3).k();
         setFocusable(true);
         if (i == 1) {
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(".");
             this.K = spannableStringBuilder;
-            spannableStringBuilder.setSpan(new uq3(), 0, 1, 0);
+            spannableStringBuilder.setSpan(new vq3(), 0, 1, 0);
         }
     }
 
@@ -120,13 +120,13 @@ public final class t20 extends FrameLayout implements qr3, ssb {
         RadialProgress2 radialProgress2 = this.I;
         if (b == 0) {
             if (this.H == 0) {
-                ud4.H(i).Z(this.x.F0(), this.x, 1, 0);
+                vd4.H(i).Z(this.x.F0(), this.x, 1, 0);
             }
             MediaController z2 = MediaController.z();
-            z77 z77Var = this.x;
-            int indexOf = z2.S0.indexOf(z77Var);
+            a87 a87Var = this.x;
+            int indexOf = z2.S0.indexOf(a87Var);
             if (indexOf == -1) {
-                z = z2.V(z77Var);
+                z = z2.V(a87Var);
             } else {
                 z2.W(indexOf);
                 z = true;
@@ -149,12 +149,12 @@ public final class t20 extends FrameLayout implements qr3, ssb {
             }
         } else if (b == 2) {
             radialProgress2.o(false, 0.0f);
-            ud4.H(i).Z(this.x.F0(), this.x, 1, 0);
+            vd4.H(i).Z(this.x.F0(), this.x, 1, 0);
             this.G = (byte) 4;
             radialProgress2.setIcon(getIconForCurrentState(), false, true);
             invalidate();
         } else if (b == 4) {
-            ud4.H(i).g(this.x.F0());
+            vd4.H(i).g(this.x.F0());
             this.G = (byte) 2;
             radialProgress2.setIcon(getIconForCurrentState(), false, true);
             invalidate();
@@ -165,7 +165,7 @@ public final class t20 extends FrameLayout implements qr3, ssb {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.t20.b(boolean, boolean):void");
     }
 
-    public z77 getMessageObject() {
+    public a87 getMessageObject() {
         return this.x;
     }
 
@@ -198,7 +198,7 @@ public final class t20 extends FrameLayout implements qr3, ssb {
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         this.I.f();
-        sr3.q(this.E).v(this);
+        tr3.q(this.E).v(this);
         gm.release(this, this.f);
         gm.release(this, this.r);
     }
@@ -214,13 +214,13 @@ public final class t20 extends FrameLayout implements qr3, ssb {
         float f2 = 16.0f;
         if (staticLayout != null) {
             canvas.save();
-            if (ue6.a0) {
+            if (ve6.a0) {
                 f = 16.0f;
             } else {
                 f = gl.C;
             }
             int M = gl.M(f);
-            if (ue6.a0 && imageView.getVisibility() == 0) {
+            if (ve6.a0 && imageView.getVisibility() == 0) {
                 i = gl.M(32.0f);
             } else {
                 i = 0;
@@ -231,15 +231,15 @@ public final class t20 extends FrameLayout implements qr3, ssb {
             canvas.restore();
         }
         StaticLayout staticLayout2 = this.s;
-        vsb vsbVar = this.L;
+        ysb ysbVar = this.L;
         if (staticLayout2 != null) {
-            zsb.g3.setColor(zsb.v0(zsb.z6, vsbVar));
+            ctb.g3.setColor(ctb.v0(ctb.z6, ysbVar));
             canvas.save();
-            if (!ue6.a0) {
+            if (!ve6.a0) {
                 f2 = gl.C;
             }
             int M2 = gl.M(f2);
-            if (ue6.a0 && imageView.getVisibility() == 0) {
+            if (ve6.a0 && imageView.getVisibility() == 0) {
                 i2 = gl.M(32.0f);
             }
             canvas.translate(M2 + i2, this.n);
@@ -247,13 +247,13 @@ public final class t20 extends FrameLayout implements qr3, ssb {
             gm.drawAnimatedEmojis(canvas, this.s, this.r, 0.0f, null, 0.0f, 0.0f, 0.0f, 1.0f);
             canvas.restore();
         }
-        int v0 = zsb.v0(zsb.Zd, vsbVar);
+        int v0 = ctb.v0(ctb.Zd, ysbVar);
         RadialProgress2 radialProgress2 = this.I;
         radialProgress2.d = v0;
         radialProgress2.draw(canvas);
         super.onDraw(canvas);
-        if (this.y && (U0 = zsb.U0("paintDivider", vsbVar)) != null) {
-            if (ue6.a0) {
+        if (this.y && (U0 = ctb.U0("paintDivider", ysbVar)) != null) {
+            if (ve6.a0) {
                 canvas.drawRect(0.0f, getHeight() - 1, getWidth() - gl.M(gl.C), getHeight(), U0);
             } else {
                 canvas.drawRect(gl.M(gl.C), getHeight() - 1, getWidth(), getHeight(), U0);
@@ -265,7 +265,7 @@ public final class t20 extends FrameLayout implements qr3, ssb {
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         if (this.x.I3()) {
-            accessibilityNodeInfo.setText(ue6.a0("AccDescrMusicInfo", null, 2131754827, this.x.w1(true), this.x.y1(true)));
+            accessibilityNodeInfo.setText(ve6.a0("AccDescrMusicInfo", null, 2131754827, this.x.w1(true), this.x.y1(true)));
             return;
         }
         accessibilityNodeInfo.setText(((Object) this.h.getText()) + ", " + ((Object) this.s.getText()));
@@ -276,47 +276,47 @@ public final class t20 extends FrameLayout implements qr3, ssb {
         int M;
         CharSequence charSequence;
         CharSequence charSequence2;
-        vsb vsbVar = this.L;
+        ysb ysbVar = this.L;
         this.s = null;
         this.h = null;
         int size = (View.MeasureSpec.getSize(i) - gl.M(gl.C)) - gl.M(48.0f);
         try {
             String y1 = this.x.y1(true);
-            CharSequence ellipsize = TextUtils.ellipsize(y1.replace('\n', ' '), zsb.f3, Math.min((int) Math.ceil(zsb.f3.measureText(y1)), size), TextUtils.TruncateAt.END);
-            CharSequence w1 = gl.w1(ellipsize, this.x.a2, vsbVar);
+            CharSequence ellipsize = TextUtils.ellipsize(y1.replace('\n', ' '), ctb.f3, Math.min((int) Math.ceil(ctb.f3.measureText(y1)), size), TextUtils.TruncateAt.END);
+            CharSequence w1 = gl.w1(ellipsize, this.x.a2, ysbVar);
             if (w1 == null) {
                 charSequence2 = ellipsize;
             } else {
                 charSequence2 = w1;
             }
-            StaticLayout staticLayout = new StaticLayout(charSequence2, zsb.f3, size + gl.M(4.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            StaticLayout staticLayout = new StaticLayout(charSequence2, ctb.f3, size + gl.M(4.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
             this.h = staticLayout;
             this.f = gm.update(0, this, this.f, staticLayout);
         } catch (Exception e) {
-            zd4.g(e, true);
+            ae4.g(e, true);
         }
         try {
             CharSequence replace = this.x.w1(true).replace('\n', ' ');
             if (this.J == 1) {
-                replace = new SpannableStringBuilder(replace).append(' ').append((CharSequence) this.K).append(' ').append(zi4.c(this.x, true, 2, null));
+                replace = new SpannableStringBuilder(replace).append(' ').append((CharSequence) this.K).append(' ').append(aj4.c(this.x, true, 2, null));
             }
-            CharSequence ellipsize2 = TextUtils.ellipsize(replace, zsb.g3, size, TextUtils.TruncateAt.END);
-            CharSequence w12 = gl.w1(ellipsize2, this.x.a2, vsbVar);
+            CharSequence ellipsize2 = TextUtils.ellipsize(replace, ctb.g3, size, TextUtils.TruncateAt.END);
+            CharSequence w12 = gl.w1(ellipsize2, this.x.a2, ysbVar);
             if (w12 == null) {
                 charSequence = ellipsize2;
             } else {
                 charSequence = w12;
             }
-            StaticLayout staticLayout2 = new StaticLayout(charSequence, zsb.g3, size + gl.M(4.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            StaticLayout staticLayout2 = new StaticLayout(charSequence, ctb.g3, size + gl.M(4.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
             this.s = staticLayout2;
             this.r = gm.update(0, this, this.r, staticLayout2);
         } catch (Exception e2) {
-            zd4.g(e2, true);
+            ae4.g(e2, true);
         }
         super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(56.0f), 1073741824));
         int M2 = gl.M(52.0f);
-        if (ue6.a0) {
-            M = rw6.y(8.0f, View.MeasureSpec.getSize(i), M2);
+        if (ve6.a0) {
+            M = sw6.y(8.0f, View.MeasureSpec.getSize(i), M2);
         } else {
             M = gl.M(8.0f);
         }
@@ -334,21 +334,21 @@ public final class t20 extends FrameLayout implements qr3, ssb {
 
     @Override
     public final void updateColors() {
-        z77 z77Var;
+        a87 a87Var;
         int i;
         try {
             RadialProgress2 radialProgress2 = this.I;
-            if (radialProgress2 != null && (z77Var = this.x) != null && this.b != 0) {
-                if (z77Var.O3()) {
-                    i = zsb.Ec;
+            if (radialProgress2 != null && (a87Var = this.x) != null && this.b != 0) {
+                if (a87Var.O3()) {
+                    i = ctb.Ec;
                 } else {
-                    i = zsb.Ze;
+                    i = ctb.Ze;
                 }
-                radialProgress2.l(zsb.v0(i, this.L));
+                radialProgress2.l(ctb.v0(i, this.L));
                 invalidate();
             }
         } catch (Exception e) {
-            zd4.g(e, true);
+            ae4.g(e, true);
         }
     }
 

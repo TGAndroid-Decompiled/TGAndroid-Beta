@@ -35,7 +35,7 @@ public final class fg implements RequestDelegate {
                 return;
             case 2:
                 id2 id2Var = (id2) obj2;
-                z77 z77Var = (z77) obj;
+                a87 a87Var = (a87) obj;
                 if (tLObject != null) {
                     TL_stories.TL_stories_stories tL_stories_stories = (TL_stories.TL_stories_stories) tLObject;
                     if (tL_stories_stories.stories.size() > 0) {
@@ -49,15 +49,15 @@ public final class fg implements RequestDelegate {
                     TL_stories.StoryItem storyItem2 = storyItem;
                     storyItem2.lastUpdateTime = System.currentTimeMillis();
                     storyItem2.id = i;
-                    gl.d3(new md7(id2Var, z77Var, this.c, storyItem2, (byte) 6));
+                    gl.d3(new md7(id2Var, a87Var, this.c, storyItem2, (byte) 6));
                     return;
                 }
                 return;
             case 3:
-                gl.d3(new hz((nv6) obj2, tLObject, this.b, (phc) obj, this.c, (byte) 5));
+                gl.d3(new hz((ov6) obj2, tLObject, this.b, (shc) obj, this.c, (byte) 5));
                 return;
             case 4:
-                gl.d3(new ge((j97) obj2, tL_error, tLObject, this.c, this.b, (TLRPC.Chat) obj));
+                gl.d3(new ge((k97) obj2, tL_error, tLObject, this.c, this.b, (TLRPC.Chat) obj));
                 return;
             case 5:
                 fg7 fg7Var = (fg7) obj2;
@@ -85,14 +85,14 @@ public final class fg implements RequestDelegate {
                 gl.d3(new bb7((o51) obj2, (yx0[]) obj, this.b, this.c, (byte) 18));
                 return;
             default:
-                gl.d3(new hz((abb) obj2, tLObject, this.b, (String) obj, this.c, (byte) 13));
+                gl.d3(new hz((dbb) obj2, tLObject, this.b, (String) obj, this.c, (byte) 13));
                 return;
         }
     }
 
-    public fg(j97 j97Var, long j, int i, TLRPC.Chat chat) {
+    public fg(k97 k97Var, long j, int i, TLRPC.Chat chat) {
         this.a = (byte) 4;
-        this.d = j97Var;
+        this.d = k97Var;
         this.c = j;
         this.b = i;
         this.e = chat;

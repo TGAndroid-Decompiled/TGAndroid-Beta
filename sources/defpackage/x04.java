@@ -1,20 +1,19 @@
 package defpackage;
 
-import android.view.View;
-public final class x04 implements View.OnFocusChangeListener {
-    public final w34 a;
+import android.content.Context;
+public final class x04 extends l34 {
+    public final x34 I;
 
-    public x04(w34 w34Var) {
-        this.a = w34Var;
+    public x04(x34 x34Var, Context context) {
+        super(x34Var, context, 1);
+        this.I = x34Var;
     }
 
     @Override
-    public final void onFocusChange(View view, boolean z) {
-        if (z) {
-            String[] G0 = gl.G0();
-            w34 w34Var = this.a;
-            w34Var.X0 = G0;
-            nv6.d0(w34Var.d1).O(w34Var.X0, false);
+    public final void setTranslationY(float f) {
+        if (f != getTranslationY()) {
+            super.setTranslationY(f);
+            this.I.K.invalidate();
         }
     }
 }

@@ -1,21 +1,39 @@
 package defpackage;
+public final class hg7 implements pg3 {
+    public final kg7 a;
 
-import android.content.Context;
-import android.view.View;
-public final class hg7 extends bdc {
-    public static final int b = 0;
-
-    static {
-        bdc.h(new bdc());
+    public hg7(kg7 kg7Var) {
+        this.a = kg7Var;
     }
 
     @Override
-    public final void b(View view, cdc cdcVar, boolean z, lec lecVar, qec qecVar) {
-        ((ig7) view).a((oab) cdcVar.H);
+    public final void k(tg3 tg3Var) {
+        kg7 kg7Var = this.a;
+        ov1 ov1Var = kg7Var.f;
+        if (fg7.s1(kg7Var.r).O1().J(tg3Var.getDialogId())) {
+            ov1Var.getOrCreateStoryViewer().getClass();
+            ov1Var.getOrCreateStoryViewer().H(kg7Var.c, tg3Var.getDialogId(), lbb.a((tb9) tg3Var.getParent()));
+        }
     }
 
     @Override
-    public final View d(Context context, qb9 qb9Var, int i, vsb vsbVar) {
-        return new ig7(context, vsbVar);
+    public final boolean m() {
+        return false;
+    }
+
+    @Override
+    public final void o(tg3 tg3Var) {
+    }
+
+    @Override
+    public final void r() {
+    }
+
+    @Override
+    public final void u(tg3 tg3Var) {
+    }
+
+    @Override
+    public final void w(tg3 tg3Var) {
     }
 }

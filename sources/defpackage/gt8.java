@@ -1,13 +1,11 @@
 package defpackage;
-public final class gt8 extends ey2 {
-    public xe4 a;
-    public Object b;
-    public int c;
 
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.c |= Integer.MIN_VALUE;
-        return z1f.a(null, null, this);
+import android.app.Activity;
+import android.app.Application;
+public abstract class gt8 {
+    public static final void a(Activity activity, Application.ActivityLifecycleCallbacks activityLifecycleCallbacks) {
+        activity.getClass();
+        activityLifecycleCallbacks.getClass();
+        activity.registerActivityLifecycleCallbacks(activityLifecycleCallbacks);
     }
 }

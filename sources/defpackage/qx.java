@@ -11,19 +11,19 @@ import android.os.Trace;
 import android.view.Surface;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
-public final class qx implements op6 {
+public final class qx implements pp6 {
     public final MediaCodec a;
     public final tx b;
-    public final qp6 c;
-    public final ll6 d;
+    public final rp6 c;
+    public final ml6 d;
     public boolean e;
     public byte f = 0;
 
-    public qx(MediaCodec mediaCodec, HandlerThread handlerThread, qp6 qp6Var, ll6 ll6Var) {
+    public qx(MediaCodec mediaCodec, HandlerThread handlerThread, rp6 rp6Var, ml6 ml6Var) {
         this.a = mediaCodec;
         this.b = new tx(handlerThread);
-        this.c = qp6Var;
-        this.d = ll6Var;
+        this.c = rp6Var;
+        this.d = ml6Var;
     }
 
     public static String o(int i, String str) {
@@ -108,7 +108,7 @@ public final class qx implements op6 {
         synchronized (txVar.a) {
             txVar.l++;
             Handler handler = txVar.c;
-            String str = ghc.a;
+            String str = jhc.a;
             handler.post(new c1(txVar, (byte) 26));
         }
         this.a.start();
@@ -179,12 +179,12 @@ public final class qx implements op6 {
     }
 
     @Override
-    public final void h(iwb iwbVar) {
+    public final void h(lwb lwbVar) {
         tx txVar = this.b;
         synchronized (txVar.a) {
             txVar.b();
             this.c.e();
-            iwbVar.run();
+            lwbVar.run();
         }
     }
 
@@ -194,10 +194,10 @@ public final class qx implements op6 {
     }
 
     @Override
-    public final boolean j(eo3 eo3Var) {
+    public final boolean j(fo3 fo3Var) {
         tx txVar = this.b;
         synchronized (txVar.a) {
-            txVar.o = eo3Var;
+            txVar.o = fo3Var;
         }
         return true;
     }
@@ -213,8 +213,8 @@ public final class qx implements op6 {
     }
 
     @Override
-    public final void m(fq6 fq6Var, Handler handler) {
-        this.a.setOnFrameRenderedListener(new nx(this, fq6Var, (byte) 0), handler);
+    public final void m(gq6 gq6Var, Handler handler) {
+        this.a.setOnFrameRenderedListener(new nx(this, gq6Var, (byte) 0), handler);
     }
 
     @Override
@@ -224,7 +224,7 @@ public final class qx implements op6 {
 
     public final void p(MediaFormat mediaFormat, Surface surface, MediaCrypto mediaCrypto, int i) {
         boolean z;
-        ll6 ll6Var;
+        ml6 ml6Var;
         tx txVar = this.b;
         HandlerThread handlerThread = txVar.b;
         if (txVar.c == null) {
@@ -232,7 +232,7 @@ public final class qx implements op6 {
         } else {
             z = false;
         }
-        u1f.p(z);
+        x1f.p(z);
         handlerThread.start();
         Handler handler = new Handler(handlerThread.getLooper());
         MediaCodec mediaCodec = this.a;
@@ -245,8 +245,8 @@ public final class qx implements op6 {
         Trace.beginSection("startCodec");
         mediaCodec.start();
         Trace.endSection();
-        if (Build.VERSION.SDK_INT >= 35 && (ll6Var = this.d) != null) {
-            ll6Var.a(mediaCodec);
+        if (Build.VERSION.SDK_INT >= 35 && (ml6Var = this.d) != null) {
+            ml6Var.a(mediaCodec);
         }
         this.f = (byte) 1;
     }

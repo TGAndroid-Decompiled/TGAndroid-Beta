@@ -1,45 +1,65 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class z2a extends FrameLayout {
-    private final Path a;
-    public final b3a b;
+import org.telegram.messenger.MediaController;
+public final class z2a implements Runnable {
+    public final byte a;
+    public final e3a b;
 
-    public z2a(b3a b3aVar, Activity activity) {
-        super(activity);
-        this.b = b3aVar;
-        this.a = new Path();
+    public z2a(e3a e3aVar, byte b) {
+        this.a = b;
+        this.b = e3aVar;
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        b3a b3aVar = this.b;
-        RectF rectF = b3aVar.S;
-        if (view != b3aVar.O && view != b3aVar.y) {
-            if (view == b3aVar.Q) {
-                canvas.save();
-                this.a.rewind();
-                this.a.addCircle(rectF.centerX() + b3aVar.O.getX(), rectF.centerY() + b3aVar.O.getY(), rectF.width() / 2.0f, Path.Direction.CW);
-                canvas.clipPath(this.a);
-                canvas.clipRect(0.0f, gl.S1(b3aVar.U, 0.0f, b3aVar.s), getWidth(), gl.S1(b3aVar.V, getHeight(), b3aVar.s));
-                canvas.translate(-b3aVar.Q.getX(), -b3aVar.Q.getY());
-                canvas.translate(b3aVar.O.getX() + rectF.left, b3aVar.O.getY() + rectF.top);
-                canvas.scale(rectF.width() / b3aVar.Q.getMeasuredWidth(), rectF.height() / b3aVar.Q.getMeasuredHeight(), b3aVar.Q.getX(), b3aVar.Q.getY());
-                boolean drawChild = super.drawChild(canvas, view, j);
-                canvas.restore();
-                return drawChild;
-            }
-            return super.drawChild(canvas, view, j);
+    public final void run() {
+        byte b = this.a;
+        e3a e3aVar = this.b;
+        switch (b) {
+            case 0:
+                z2a z2aVar = e3aVar.a0;
+                okc okcVar = e3aVar.x;
+                if (okcVar != null) {
+                    e3aVar.b0 = ((float) okcVar.S()) / ((float) e3aVar.x.U());
+                    d3a d3aVar = e3aVar.O;
+                    if (d3aVar != null) {
+                        d3aVar.Cc = (e3aVar.x.U() - e3aVar.x.S()) / 1000;
+                        e3aVar.O.W3();
+                        r3a seekBarWaveform = e3aVar.O.getSeekBarWaveform();
+                        if (seekBarWaveform != null) {
+                            float f = e3aVar.b0;
+                            seekBarWaveform.J = true;
+                            seekBarWaveform.K = f;
+                            yc2 yc2Var = seekBarWaveform.n;
+                            if (yc2Var != null) {
+                                yc2Var.invalidate();
+                            }
+                        }
+                    }
+                    if (e3aVar.x.c0()) {
+                        gl.r(z2aVar);
+                        gl.e3(z2aVar, 16L);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                e3aVar.c();
+                return;
+            case 2:
+                e3aVar.b();
+                return;
+            default:
+                if (e3aVar.d == null) {
+                    gl.d3(new z2a(e3aVar, (byte) 2));
+                    yc2 yc2Var2 = e3aVar.P;
+                    if (yc2Var2 != null) {
+                        yc2Var2.setVisibility(0);
+                        e3aVar.P.invalidate();
+                    }
+                }
+                MediaController.z().J0();
+                return;
         }
-        canvas.save();
-        canvas.clipRect(0.0f, gl.S1(b3aVar.U, 0.0f, b3aVar.s), getWidth(), gl.S1(b3aVar.V, getHeight(), b3aVar.s));
-        boolean drawChild2 = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild2;
     }
 }

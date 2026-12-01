@@ -1,20 +1,20 @@
 package defpackage;
 public abstract class vi2 extends h2 {
-    public static final li4 e;
+    public static final mi4 e;
 
     static {
-        aa4 aa4Var = new aa4(vi2.class, "ChunkOffsetBox.java");
-        e = aa4Var.e(aa4Var.d("toString", "com.coremedia.iso.boxes.ChunkOffsetBox", "", "", "java.lang.String"));
+        ba4 ba4Var = new ba4(vi2.class, "ChunkOffsetBox.java");
+        e = ba4Var.e(ba4Var.d("toString", "com.coremedia.iso.boxes.ChunkOffsetBox", "", "", "java.lang.String"));
     }
 
     public final String toString() {
-        a4d b = aa4.b(e, this, this);
-        rg9.a().getClass();
-        rg9.b(b);
+        d4d b = ba4.b(e, this, this);
+        ug9.a().getClass();
+        ug9.b(b);
         StringBuilder sb = new StringBuilder(getClass().getSimpleName());
         sb.append("[entryCount=");
-        i5b i5bVar = (i5b) this;
-        pp1.r(aa4.b(i5b.h, i5bVar, i5bVar));
-        return jm9.k(sb, i5bVar.f.length, "]");
+        l5b l5bVar = (l5b) this;
+        pp1.r(ba4.b(l5b.h, l5bVar, l5bVar));
+        return mm9.k(sb, l5bVar.f.length, "]");
     }
 }

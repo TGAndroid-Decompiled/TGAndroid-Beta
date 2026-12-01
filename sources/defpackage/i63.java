@@ -23,9 +23,9 @@ public final class i63 extends AnimatorListenerAdapter {
             default:
                 k63Var.a(false);
                 k63Var.j = 0.0f;
-                w89 w89Var = k63Var.n;
-                w89Var.setCustomEmojiEnterProgress(Utilities.i(0.0f, 1.0f, 0.0f));
-                w89Var.setSkipDraw(false);
+                y89 y89Var = k63Var.n;
+                y89Var.setCustomEmojiEnterProgress(Utilities.i(0.0f, 1.0f, 0.0f));
+                y89Var.setSkipDraw(false);
                 k63Var.c.setVisibility(8);
                 k63Var.f();
                 return;

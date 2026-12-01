@@ -1,10 +1,23 @@
 package defpackage;
+
+import android.content.pm.PackageInfo;
+import java.io.DataOutputStream;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
 public abstract class tmd {
-    public static final byte[] a = {48, 49, 53, 0};
-    public static final byte[] b = {48, 49, 48, 0};
-    public static final byte[] c = {48, 48, 57, 0};
-    public static final byte[] d = {48, 48, 53, 0};
-    public static final byte[] e = {48, 48, 49, 0};
-    public static final byte[] f = {48, 48, 49, 0};
-    public static final byte[] g = {48, 48, 50, 0};
+    public static final jpf a = new jpf((byte) 23);
+
+    public static void a(PackageInfo packageInfo, File file) {
+        try {
+            DataOutputStream dataOutputStream = new DataOutputStream(new FileOutputStream(new File(file, "profileinstaller_profileWrittenFor_lastUpdateTime.dat")));
+            dataOutputStream.writeLong(packageInfo.lastUpdateTime);
+            dataOutputStream.close();
+        } catch (IOException unused) {
+        }
+    }
+
+    public static void b(android.content.Context r18, java.util.concurrent.Executor r19, defpackage.ez8 r20, boolean r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tmd.b(android.content.Context, java.util.concurrent.Executor, ez8, boolean):void");
+    }
 }

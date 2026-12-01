@@ -1,33 +1,63 @@
 package defpackage;
-public final class qea extends xkb implements gu4 {
-    public mt5 a;
-    public sea b;
-    public pea c;
-    public ik4 d;
-    public mea e;
-    public vfa f;
-    public byte h;
-    public final sea n;
-    public final mea r;
 
-    public qea(sea seaVar, mea meaVar, dy2 dy2Var) {
-        super(2, dy2Var);
-        this.n = seaVar;
-        this.r = meaVar;
+import android.os.Bundle;
+import j$.util.Objects;
+public final class qea {
+    public static final String d;
+    public static final String e;
+    public static final String f;
+    public final int a;
+    public final String b;
+    public final Bundle c;
+
+    static {
+        String str = jhc.a;
+        d = "0";
+        e = "1";
+        f = "2";
     }
 
-    @Override
-    public final dy2 create(Object obj, dy2 dy2Var) {
-        return new qea(this.n, this.r, dy2Var);
+    public qea(String str, int i, Bundle bundle) {
+        boolean z = true;
+        if (i >= 0 && i != 1) {
+            z = false;
+        }
+        x1f.f(z);
+        this.a = i;
+        this.b = str;
+        this.c = bundle;
     }
 
-    @Override
-    public final Object invoke(Object obj, Object obj2) {
-        return ((qea) create((yy2) obj, (dy2) obj2)).invokeSuspend(gec.a);
+    public final Bundle a() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(d, this.a);
+        bundle.putString(e, this.b);
+        Bundle bundle2 = this.c;
+        if (!bundle2.isEmpty()) {
+            bundle.putBundle(f, bundle2);
+        }
+        return bundle;
     }
 
-    @Override
-    public final java.lang.Object invokeSuspend(java.lang.Object r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qea.invokeSuspend(java.lang.Object):java.lang.Object");
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof qea)) {
+            return false;
+        }
+        qea qeaVar = (qea) obj;
+        if (this.a == qeaVar.a && Objects.equals(this.b, qeaVar.b)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.a), this.b);
+    }
+
+    public qea(int i) {
+        this("no error message provided", i, Bundle.EMPTY);
     }
 }

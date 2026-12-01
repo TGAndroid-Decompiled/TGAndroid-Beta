@@ -1,52 +1,39 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class sh5 extends AnimatorListenerAdapter {
+import android.animation.ValueAnimator;
+public final class sh5 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final boolean b;
-    public final th5 c;
+    public final uh5 b;
 
-    public sh5(th5 th5Var, boolean z, byte b) {
+    public sh5(uh5 uh5Var, byte b) {
         this.a = b;
-        this.c = th5Var;
-        this.b = z;
+        this.b = uh5Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         vv1 vv1Var;
         eu euVar;
         byte b = this.a;
-        float f = 0.0f;
-        boolean z = this.b;
-        th5 th5Var = this.c;
+        uh5 uh5Var = this.b;
         switch (b) {
             case 0:
-                if (z) {
-                    f = 1.0f;
-                }
-                th5Var.x = f;
-                th5Var.e.setTranslationY(f * gl.M(48.0f));
-                th5Var.e.setPadding(0, 0, 0, (int) (th5Var.x * gl.M(48.0f)));
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                uh5Var.x = floatValue;
+                uh5Var.e.setTranslationY(floatValue * gl.M(48.0f));
+                uh5Var.e.setPadding(0, 0, 0, (int) (uh5Var.x * gl.M(48.0f)));
                 return;
             default:
-                if (z) {
-                    f = 1.0f;
-                }
-                th5Var.F = f;
-                th5Var.n.setScaleX(gl.S1(0.95f, 1.0f, f));
-                th5Var.n.setScaleY(gl.S1(0.95f, 1.0f, th5Var.F));
-                wr1 wr1Var = th5Var.f;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                uh5Var.F = floatValue2;
+                uh5Var.n.setScaleX(gl.S1(0.95f, 1.0f, floatValue2));
+                uh5Var.n.setScaleY(gl.S1(0.95f, 1.0f, uh5Var.F));
+                wr1 wr1Var = uh5Var.f;
                 if (wr1Var != null && (vv1Var = wr1Var.a) != null && (euVar = vv1Var.a4) != null) {
-                    euVar.setScaleX(gl.S1(1.0f, 0.95f, th5Var.F));
-                    th5Var.f.a.a4.setScaleY(gl.S1(1.0f, 0.95f, th5Var.F));
+                    euVar.setScaleX(gl.S1(1.0f, 0.95f, uh5Var.F));
+                    uh5Var.f.a.a4.setScaleY(gl.S1(1.0f, 0.95f, uh5Var.F));
                 }
-                th5Var.h.setAlpha(th5Var.F);
-                if (!z) {
-                    th5Var.h.setVisibility(8);
-                    return;
-                }
+                uh5Var.h.setAlpha(uh5Var.F);
                 return;
         }
     }

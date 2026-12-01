@@ -1,83 +1,104 @@
 package defpackage;
-public abstract class ftd {
-    public static final int a = 0;
 
-    static {
-        int i = ktd.D;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.Map;
+public abstract class ftd extends rjd {
+    private static Map<Object, ftd> zzjr = new ConcurrentHashMap();
+    protected m8e zzjp;
+    private int zzjq;
+
+    public ftd() {
+        this.zzex = 0;
+        this.zzjp = m8e.e;
+        this.zzjq = -1;
     }
 
-    public static String a(Exception exc) {
-        if (exc == null) {
-            return null;
-        }
+    public static Object b(Method method, ftd ftdVar, Object... objArr) {
+        Throwable e;
+        String str;
         try {
-            String simpleName = exc.getClass().getSimpleName();
-            String message = exc.getMessage();
-            if (message == null) {
-                message = "";
-            }
-            String str = simpleName + ":" + message;
-            int i = drd.a;
-            if (str.length() > 40) {
-                return str.substring(0, 40);
-            }
-            return str;
-        } catch (Throwable th) {
-            drd.i("BillingLogger", "Unable to get truncated exception info", th);
+            return method.invoke(ftdVar, objArr);
+        } catch (IllegalAccessException e2) {
+            e = e2;
+            str = "Couldn't use Java reflection to implement protocol message reflection.";
+            kic.g(str, e);
             return null;
-        }
-    }
-
-    public static kre b(int i, int i2, ri0 ri0Var, String str, jue jueVar) {
-        try {
-            rse s = kte.s();
-            int i3 = ri0Var.a;
-            s.b();
-            kte.r((kte) s.b, i3);
-            String str2 = ri0Var.c;
-            s.b();
-            kte.o((kte) s.b, str2);
-            int i4 = ri0Var.b;
-            if (i4 != 0) {
-                s.b();
-                kte.p((kte) s.b, i4);
+        } catch (InvocationTargetException e3) {
+            e = e3.getCause();
+            if (!(e instanceof RuntimeException)) {
+                if (!(e instanceof Error)) {
+                    str = "Unexpected exception thrown by generated accessor method.";
+                    kic.g(str, e);
+                    return null;
+                }
+                throw ((Error) e);
             }
-            if (i != 0) {
-                s.b();
-                kte.q((kte) s.b, i);
-            }
-            if (str != null) {
-                s.b();
-                kte.n((kte) s.b, str);
-            }
-            yqe u = kre.u();
-            u.c(s);
-            u.b();
-            kre.t((kre) u.b, i2);
-            if (!jueVar.equals(jue.BROADCAST_ACTION_UNSPECIFIED)) {
-                u.b();
-                kre.p((kre) u.b, jueVar);
-            }
-            return (kre) u.a();
-        } catch (Throwable th) {
-            drd.i("BillingLogger", "Unable to create logging payload", th);
-            return null;
+            throw ((RuntimeException) e);
         }
     }
 
-    public static kse c(int i, jue jueVar) {
-        try {
-            sre s = kse.s();
-            s.b();
-            kse.r((kse) s.b, i);
-            if (!jueVar.equals(jue.BROADCAST_ACTION_UNSPECIFIED)) {
-                s.b();
-                kse.o((kse) s.b, jueVar);
+    public static void c(Class cls, ftd ftdVar) {
+        zzjr.put(cls, ftdVar);
+    }
+
+    public static ftd d(Class cls) {
+        String str;
+        ftd ftdVar = zzjr.get(cls);
+        if (ftdVar == null) {
+            try {
+                Class.forName(cls.getName(), true, cls.getClassLoader());
+                ftdVar = zzjr.get(cls);
+            } catch (ClassNotFoundException e) {
+                et3.f("Class initialization cannot fail.", e);
+                return null;
             }
-            return (kse) s.a();
-        } catch (Exception e) {
-            drd.i("BillingLogger", "Unable to create logging payload", e);
-            return null;
         }
+        if (ftdVar == null) {
+            String name = cls.getName();
+            if (name.length() != 0) {
+                str = "Unable to get default instance for: ".concat(name);
+            } else {
+                str = new String("Unable to get default instance for: ");
+            }
+            throw new IllegalStateException(str);
+        }
+        return ftdVar;
+    }
+
+    public abstract Object a(int i);
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!((ftd) a(6)).getClass().isInstance(obj)) {
+            return false;
+        }
+        c4e c4eVar = c4e.c;
+        c4eVar.getClass();
+        return c4eVar.a(getClass()).f(this, (ftd) obj);
+    }
+
+    public final int hashCode() {
+        int i = this.zzex;
+        if (i != 0) {
+            return i;
+        }
+        c4e c4eVar = c4e.c;
+        c4eVar.getClass();
+        int e = c4eVar.a(getClass()).e(this);
+        this.zzex = e;
+        return e;
+    }
+
+    public final String toString() {
+        String obj = super.toString();
+        StringBuilder sb = new StringBuilder();
+        sb.append("# ");
+        sb.append(obj);
+        zod.b(this, sb, 0);
+        return sb.toString();
     }
 }

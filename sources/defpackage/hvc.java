@@ -1,42 +1,40 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.TextView;
-public final class hvc extends TextView {
-    public final gpc a;
-    public final e65 b;
+import android.text.Editable;
+import android.text.TextWatcher;
+public final class hvc implements TextWatcher {
+    public final String[] a;
+    public final roc b;
+    public final Runnable[] c;
+    public final h94 d;
 
-    public hvc(Context context, e65 e65Var) {
-        super(context);
-        this.b = e65Var;
-        this.a = new gpc(this, (byte) 13);
-    }
-
-    public final void a() {
-        String M0;
-        gpc gpcVar = this.a;
-        removeCallbacks(gpcVar);
-        int k = this.b.k();
-        if (k > 0) {
-            M0 = ue6.a0(null, null, 2131742583, e65.a(k));
-        } else {
-            M0 = ue6.M0(2131742582, null);
-        }
-        setText(M0);
-        if (k > 0 && isAttachedToWindow()) {
-            postDelayed(gpcVar, 1000L);
-        }
+    public hvc(String[] strArr, roc rocVar, Runnable[] runnableArr, h94 h94Var) {
+        this.a = strArr;
+        this.b = rocVar;
+        this.c = runnableArr;
+        this.d = h94Var;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a();
+    public final void afterTextChanged(Editable editable) {
+        this.a[0] = editable.toString();
+        this.b.run();
+        Runnable[] runnableArr = this.c;
+        Runnable runnable = runnableArr[0];
+        if (runnable != null) {
+            runnable.run();
+            runnableArr[0] = null;
+        }
+        h94 h94Var = this.d;
+        gl.r(h94Var);
+        gl.e3(h94Var, 1000L);
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        removeCallbacks(this.a);
-        super.onDetachedFromWindow();
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

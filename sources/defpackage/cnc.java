@@ -1,8 +1,7 @@
 package defpackage;
-public interface cnc {
-    void a(int i);
 
-    void b(float f, int i, int i2);
-
-    void c(int i);
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+@Retention(RetentionPolicy.RUNTIME)
+public @interface cnc {
 }

@@ -1,168 +1,69 @@
 package defpackage;
-public final class uq4 implements nk8 {
-    public final nk8 a;
 
-    public uq4(al8 al8Var, nk8 nk8Var) {
-        this.a = nk8Var;
+import android.view.View;
+import android.view.ViewConfiguration;
+public abstract class uq4 implements View.OnTouchListener, View.OnAttachStateChangeListener {
+    public final float a;
+    public final int b;
+    public final int c;
+    public final View d;
+    public tq4 e;
+    public tq4 f;
+    public boolean h;
+    public int n;
+    public final int[] r = new int[2];
+
+    public uq4(View view) {
+        this.d = view;
+        view.setLongClickable(true);
+        view.addOnAttachStateChangeListener(this);
+        this.a = ViewConfiguration.get(view.getContext()).getScaledTouchSlop();
+        int tapTimeout = ViewConfiguration.getTapTimeout();
+        this.b = tapTimeout;
+        this.c = (ViewConfiguration.getLongPressTimeout() + tapTimeout) / 2;
+    }
+
+    public final void a() {
+        tq4 tq4Var = this.f;
+        View view = this.d;
+        if (tq4Var != null) {
+            view.removeCallbacks(tq4Var);
+        }
+        tq4 tq4Var2 = this.e;
+        if (tq4Var2 != null) {
+            view.removeCallbacks(tq4Var2);
+        }
+    }
+
+    public abstract opa b();
+
+    public abstract boolean c();
+
+    public boolean d() {
+        opa b = b();
+        if (b != null && b.a()) {
+            b.dismiss();
+            return true;
+        }
+        return true;
     }
 
     @Override
-    public final void A(int i, ok8 ok8Var, ok8 ok8Var2) {
-        this.a.A(i, ok8Var, ok8Var2);
+    public final boolean onTouch(android.view.View r13, android.view.MotionEvent r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.uq4.onTouch(android.view.View, android.view.MotionEvent):boolean");
     }
 
     @Override
-    public final void B(qw6 qw6Var) {
-        this.a.B(qw6Var);
+    public final void onViewDetachedFromWindow(View view) {
+        this.h = false;
+        this.n = -1;
+        tq4 tq4Var = this.e;
+        if (tq4Var != null) {
+            this.d.removeCallbacks(tq4Var);
+        }
     }
 
     @Override
-    public final void C(qw6 qw6Var) {
-        this.a.C(qw6Var);
-    }
-
-    @Override
-    public final void D(zwb zwbVar, int i) {
-        this.a.D(zwbVar, i);
-    }
-
-    @Override
-    public final void E(k74 k74Var) {
-        this.a.E(k74Var);
-    }
-
-    @Override
-    public final void F(k74 k74Var) {
-        this.a.F(k74Var);
-    }
-
-    @Override
-    public final void G(zd9 zd9Var) {
-        this.a.G(zd9Var);
-    }
-
-    @Override
-    public final void H(int i, boolean z) {
-        this.a.H(i, z);
-    }
-
-    @Override
-    public final void J(ak8 ak8Var) {
-        this.a.J(ak8Var);
-    }
-
-    @Override
-    public final void K(lk8 lk8Var) {
-        this.a.K(lk8Var);
-    }
-
-    @Override
-    public final void L(fj7 fj7Var) {
-        this.a.L(fj7Var);
-    }
-
-    @Override
-    public final void M(int i, int i2) {
-        this.a.M(i, i2);
-    }
-
-    @Override
-    public final void P(boolean z) {
-        this.a.P(z);
-    }
-
-    @Override
-    public final void a(hlc hlcVar) {
-        this.a.a(hlcVar);
-    }
-
-    @Override
-    public final void b(int i) {
-        this.a.b(i);
-    }
-
-    @Override
-    public final void c(mk8 mk8Var) {
-        this.a.c(mk8Var);
-    }
-
-    @Override
-    public final void d(boolean z) {
-        this.a.o(z);
-    }
-
-    @Override
-    public final void e(int i) {
-        this.a.e(i);
-    }
-
-    @Override
-    public final void f(int i) {
-        this.a.f(i);
-    }
-
-    @Override
-    public final void g(int i) {
-        this.a.g(i);
-    }
-
-    @Override
-    public final void i(boolean z) {
-        this.a.i(z);
-    }
-
-    @Override
-    public final void l(a00 a00Var) {
-        this.a.l(a00Var);
-    }
-
-    @Override
-    public final void m(c7c c7cVar) {
-        this.a.m(c7cVar);
-    }
-
-    @Override
-    public final void o(boolean z) {
-        this.a.o(z);
-    }
-
-    @Override
-    public final void onRenderedFirstFrame() {
-        this.a.onRenderedFirstFrame();
-    }
-
-    @Override
-    public final void p(int i, boolean z) {
-        this.a.p(i, z);
-    }
-
-    @Override
-    public final void q(float f) {
-        this.a.q(f);
-    }
-
-    @Override
-    public final void r(int i, iw6 iw6Var) {
-        this.a.r(i, iw6Var);
-    }
-
-    @Override
-    public final void t(int i) {
-        this.a.t(i);
-    }
-
-    @Override
-    public final void v(boolean z) {
-        this.a.v(z);
-    }
-
-    @Override
-    public final void x(t53 t53Var) {
-        this.a.x(t53Var);
-    }
-
-    @Override
-    public final void z(f7c f7cVar) {
-        this.a.z(f7cVar);
+    public final void onViewAttachedToWindow(View view) {
     }
 }

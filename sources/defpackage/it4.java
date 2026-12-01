@@ -1,39 +1,99 @@
 package defpackage;
 
-import android.os.Trace;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import java.util.Iterator;
-public final class it4 implements ViewTreeObserver.OnDrawListener {
+import android.graphics.Rect;
+import android.os.SystemClock;
+import android.view.Choreographer;
+import org.telegram.utils.twidget.z;
+import org.webrtc.RenderSynchronizer;
+public final class it4 implements Choreographer.FrameCallback {
     public final byte a;
-    public final View b;
+    public final Object b;
 
-    public it4(View view, byte b) {
+    public it4(Object obj, byte b) {
         this.a = b;
-        this.b = view;
+        this.b = obj;
     }
 
     @Override
-    public final void onDraw() {
+    public final void doFrame(long j) {
+        boolean z;
+        boolean z2;
         byte b = this.a;
-        View view = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                ((kt4) view).e.incrementAndGet();
+                lt4 lt4Var = (lt4) obj;
+                if (lt4Var.G.get()) {
+                    long j2 = lt4Var.b;
+                    if (j2 == 0) {
+                        lt4Var.b = j;
+                    } else {
+                        int i = ((j - j2) > 1000000000L ? 1 : ((j - j2) == 1000000000L ? 0 : -1));
+                        int i2 = lt4Var.a;
+                        if (i >= 0) {
+                            lt4Var.c = i2;
+                            lt4Var.f = lt4Var.e.getAndSet(0);
+                            lt4Var.a = 0;
+                            lt4Var.b = j;
+                        } else {
+                            lt4Var.a = i2 + 1;
+                        }
+                    }
+                    Choreographer.getInstance().postFrameCallback(lt4Var.d);
+                    return;
+                }
+                return;
+            case 1:
+                qn6 qn6Var = (qn6) obj;
+                qn6Var.j = false;
+                qn6Var.e();
+                return;
+            case 2:
+                ((Runnable) obj).run();
+                return;
+            case 3:
+                ((RenderSynchronizer) obj).onDisplayRefreshCycleBegin(j);
+                return;
+            case 4:
+                nua nuaVar = (nua) obj;
+                Rect rect = nuaVar.m;
+                long currentTimeMillis = System.currentTimeMillis();
+                if (currentTimeMillis - nuaVar.h > 32 && !nuaVar.j && !rect.isEmpty()) {
+                    nuaVar.h = currentTimeMillis;
+                    nuaVar.j = true;
+                    nuaVar.o.set(rect);
+                    nuaVar.a.postRunnable(new mua(nuaVar, (nuaVar.d + 1) % 2, (byte) 0));
+                }
+                rect.set(0, 0, 0, 0);
+                nuaVar.l = false;
                 return;
             default:
-                un4 un4Var = (un4) view;
-                Trace.beginSection("OnDraw");
-                try {
-                    Iterator it = ((hd9) un4Var.b).iterator();
-                    while (it.hasNext()) {
-                        ((a15) it.next()).a();
+                z zVar = (z) obj;
+                zVar.J = false;
+                long j3 = zVar.v;
+                if (!zVar.A && j3 != 0 && zVar.o.compareAndSet(false, true)) {
+                    if (zVar.L && (zVar.r.getAndSet(false) | zVar.q.get())) {
+                        z = true;
+                    } else {
+                        z = false;
                     }
+                    if (zVar.L && zVar.p.getAndSet(false)) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    if (z2) {
+                        zVar.c0 = j;
+                    }
+                    zVar.Z = SystemClock.uptimeMillis();
+                    if (!zVar.a0) {
+                        zVar.a0 = true;
+                        zVar.a.postDelayed(zVar.b0, 5000L);
+                    }
+                    zVar.c.j(j3, ((float) (j - zVar.m)) / 1000000.0f, z2, z, zVar.n.getAndSet(false));
                     return;
-                } finally {
-                    Trace.endSection();
-                    un4Var.forceLayout();
                 }
+                return;
         }
     }
 }

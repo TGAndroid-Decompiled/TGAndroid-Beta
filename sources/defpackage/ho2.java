@@ -9,7 +9,7 @@ public abstract class ho2 {
     static {
         Map map;
         try {
-            Field declaredField = dl5.class.getDeclaredField("a");
+            Field declaredField = el5.class.getDeclaredField("a");
             declaredField.setAccessible(true);
             map = (Map) declaredField.get(null);
         } catch (Throwable th) {

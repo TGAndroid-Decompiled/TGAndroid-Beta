@@ -7,7 +7,7 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import org.telegram.tgnet.tl.TL_keyboard;
 public final class xq0 extends FrameLayout {
-    public final oua a;
+    public final rua a;
     public final ImageView b;
     public final TL_keyboard.KeyboardButton c;
     public boolean d;
@@ -20,33 +20,33 @@ public final class xq0 extends FrameLayout {
         super(context);
         this.n = zq0Var;
         this.c = keyboardButton;
-        oua ouaVar = new oua(context);
-        this.a = ouaVar;
-        ouaVar.r = false;
-        ouaVar.setTextSize(1, 14.0f);
-        ouaVar.setTypeface(gl.o());
-        kr7.i(ouaVar);
-        addView(ouaVar, rxe.e(-2, -2, 17));
-        kr7.i(ouaVar);
+        rua ruaVar = new rua(context);
+        this.a = ruaVar;
+        ruaVar.r = false;
+        ruaVar.setTextSize(1, 14.0f);
+        ruaVar.setTypeface(gl.o());
+        nr7.i(ruaVar);
+        addView(ruaVar, uxe.e(-2, -2, 17));
+        nr7.i(ruaVar);
         setTag(keyboardButton);
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
         TL_keyboard.KeyboardButtonStyle keyboardButtonStyle = keyboardButton.style;
         if (keyboardButtonStyle != null && keyboardButtonStyle.icon != 0) {
             spannableStringBuilder.append((CharSequence) "* ");
-            spannableStringBuilder.setSpan(new gm(keyboardButton.style.icon, ouaVar.getPaint().getFontMetricsInt()), 0, 1, 33);
+            spannableStringBuilder.setSpan(new gm(keyboardButton.style.icon, ruaVar.getPaint().getFontMetricsInt()), 0, 1, 33);
         }
-        spannableStringBuilder.append(yw3.m(keyboardButton.text, ouaVar.getPaint().getFontMetricsInt(), false, null, 0));
+        spannableStringBuilder.append(zw3.m(keyboardButton.text, ruaVar.getPaint().getFontMetricsInt(), false, null, 0));
         ImageView imageView = new ImageView(getContext());
         this.b = imageView;
-        xtb.s(imageView, zsb.Pf, zq0Var.a, PorterDuff.Mode.SRC_ATOP);
-        if (dmb.b(keyboardButton)) {
+        aub.s(imageView, ctb.Pf, zq0Var.a, PorterDuff.Mode.SRC_ATOP);
+        if (gmb.b(keyboardButton)) {
             imageView.setImageResource(2131230902);
             imageView.setVisibility(0);
         } else {
             imageView.setVisibility(8);
         }
-        addView(imageView, rxe.d(12, 12.0f, 53, 0.0f, 8.0f, 8.0f, 0.0f));
-        ouaVar.setText(spannableStringBuilder);
+        addView(imageView, uxe.d(12, 12.0f, 53, 0.0f, 8.0f, 8.0f, 0.0f));
+        ruaVar.setText(spannableStringBuilder);
     }
 
     public final void a() {
@@ -62,22 +62,22 @@ public final class xq0 extends FrameLayout {
         int k;
         int M = gl.M(21.0f);
         int M2 = gl.M(11.0f);
-        int i7 = zsb.Qf;
-        vsb vsbVar = this.n.a;
-        int v0 = zsb.v0(i7, vsbVar);
-        int v02 = zsb.v0(zsb.Rf, vsbVar);
-        int v03 = zsb.v0(zsb.Pf, vsbVar);
+        int i7 = ctb.Qf;
+        ysb ysbVar = this.n.a;
+        int v0 = ctb.v0(i7, ysbVar);
+        int v02 = ctb.v0(ctb.Rf, ysbVar);
+        int v03 = ctb.v0(ctb.Pf, ysbVar);
         TL_keyboard.KeyboardButtonStyle keyboardButtonStyle = this.c.style;
         if (keyboardButtonStyle != null) {
             if (keyboardButtonStyle.bg_primary) {
-                p1 = zsb.p1(0.8f, zsb.v0(zsb.Ul, vsbVar));
-                k = yn2.k(zsb.v0(zsb.i6, vsbVar), p1);
+                p1 = ctb.p1(0.8f, ctb.v0(ctb.Ul, ysbVar));
+                k = yn2.k(ctb.v0(ctb.i6, ysbVar), p1);
             } else if (keyboardButtonStyle.bg_danger) {
-                p1 = zsb.p1(0.8f, zsb.v0(zsb.Vl, vsbVar));
-                k = yn2.k(zsb.v0(zsb.i6, vsbVar), p1);
+                p1 = ctb.p1(0.8f, ctb.v0(ctb.Vl, ysbVar));
+                k = yn2.k(ctb.v0(ctb.i6, ysbVar), p1);
             } else if (keyboardButtonStyle.bg_success) {
-                p1 = zsb.p1(0.8f, zsb.v0(zsb.Wl, vsbVar));
-                k = yn2.k(zsb.v0(zsb.i6, vsbVar), p1);
+                p1 = ctb.p1(0.8f, ctb.v0(ctb.Wl, ysbVar));
+                k = yn2.k(ctb.v0(ctb.i6, ysbVar), p1);
             }
             i = p1;
             i2 = k;
@@ -106,7 +106,7 @@ public final class xq0 extends FrameLayout {
             } else {
                 i6 = M2;
             }
-            setBackground(zsb.i0(i3, i4, i5, i6, i, i2, i2));
+            setBackground(ctb.i0(i3, i4, i5, i6, i, i2, i2));
         }
         i = v0;
         i2 = v02;
@@ -126,6 +126,6 @@ public final class xq0 extends FrameLayout {
         if (!z) {
         }
         i6 = M2;
-        setBackground(zsb.i0(i3, i4, i5, i6, i, i2, i2));
+        setBackground(ctb.i0(i3, i4, i5, i6, i, i2, i2));
     }
 }

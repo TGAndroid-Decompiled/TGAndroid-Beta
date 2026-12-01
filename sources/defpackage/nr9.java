@@ -1,186 +1,104 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.text.TextUtils;
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-public final class nr9 {
-    public static volatile long g;
-    public static volatile long h;
-    public static final HashSet i = new HashSet(Arrays.asList("audio/mpeg3", "audio/mpeg", "audio/ogg", "audio/m4a"));
-    public final long a;
-    public final int c;
+import java.util.Iterator;
+import java.util.RandomAccess;
+public final class nr9 extends z2 implements RandomAccess {
+    public final Object[] a;
+    public final int b;
+    public int c;
     public int d;
-    public boolean f;
-    public String b = null;
-    public final ArrayList e = new ArrayList();
 
-    public nr9(int i2) {
-        this.c = i2;
-        this.a = yfc.h(i2).n;
-        SharedPreferences d = d();
-        try {
-            g = d.getLong("hash", 0L);
-            h = d.getLong("lastReload", 0L);
-        } catch (Exception e) {
-            zd4.g(e, true);
-        }
-        gl.d3(new lr9(this, (byte) 0));
-    }
-
-    public final void a(TLRPC.Document document) {
-        if (document == null || c(document.id) != null) {
-            return;
-        }
-        ?? obj = new Object();
-        obj.a = document;
-        int i2 = this.d;
-        this.d = i2 + 1;
-        obj.c = i2;
-        obj.d = false;
-        this.e.add(obj);
-        h();
-    }
-
-    public final void b() {
-        if (!this.f) {
-            f(true);
-            this.f = true;
-        }
-        Utilities.e.c(new fq9(this, new ArrayList(this.e), (byte) 2));
-    }
-
-    public final TLRPC.Document c(long j) {
-        ArrayList arrayList = this.e;
-        if (!this.f) {
-            f(true);
-            this.f = true;
-        }
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            try {
-                if (arrayList.get(i2) != null && ((mr9) arrayList.get(i2)).a != null && ((mr9) arrayList.get(i2)).a.id == j) {
-                    return ((mr9) arrayList.get(i2)).a;
-                }
-            } catch (Exception e) {
-                zd4.g(e, true);
-                return null;
+    public nr9(int i, Object[] objArr) {
+        this.a = objArr;
+        if (i >= 0) {
+            if (i <= objArr.length) {
+                this.b = objArr.length;
+                this.d = i;
+                return;
             }
+            StringBuilder l = mm9.l(i, "ring buffer filled size: ", " cannot be larger than the buffer size: ");
+            l.append(objArr.length);
+            throw new IllegalArgumentException(l.toString().toString());
         }
+        vka.i(mm9.j(i, "ring buffer filled size should not be negative but it is "));
+        throw null;
+    }
+
+    @Override
+    public final Object get(int i) {
+        int i2 = this.d;
+        if (i >= 0 && i < i2) {
+            return this.a[(this.c + i) % this.b];
+        }
+        et3.g(m00.h(i, i2, "index: ", ", size: "));
         return null;
     }
 
-    public final SharedPreferences d() {
-        if (this.b == null) {
-            this.b = "ringtones_pref_" + this.a;
-        }
-        return a.b.getSharedPreferences(this.b, 0);
+    @Override
+    public final int h() {
+        return this.d;
     }
 
-    public final String e(long j) {
-        if (!this.f) {
-            f(true);
-            this.f = true;
-        }
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.e;
-            if (i2 < arrayList.size()) {
-                if (((mr9) arrayList.get(i2)).a != null && ((mr9) arrayList.get(i2)).a.id == j) {
-                    if (!TextUtils.isEmpty(((mr9) arrayList.get(i2)).b)) {
-                        return ((mr9) arrayList.get(i2)).b;
-                    }
-                    ud4.H(this.c);
-                    return ud4.J(((mr9) arrayList.get(i2)).a).toString();
-                }
-                i2++;
+    public final void i() {
+        if (20 <= this.d) {
+            int i = this.c;
+            int i2 = this.b;
+            int i3 = (i + 20) % i2;
+            Object[] objArr = this.a;
+            if (i > i3) {
+                Arrays.fill(objArr, i, i2, (Object) null);
+                Arrays.fill(objArr, 0, i3, (Object) null);
             } else {
-                return "NoSound";
+                Arrays.fill(objArr, i, i3, (Object) null);
             }
-        }
-    }
-
-    public final void f(boolean z) {
-        SharedPreferences d = d();
-        int i2 = d.getInt("count", 0);
-        ArrayList arrayList = this.e;
-        arrayList.clear();
-        for (int i3 = 0; i3 < i2; i3++) {
-            String string = d.getString("tone_document" + i3, "");
-            String string2 = d.getString("tone_local_path" + i3, "");
-            SerializedData serializedData = new SerializedData(Utilities.v(string));
-            try {
-                TLRPC.Document TLdeserialize = TLRPC.Document.TLdeserialize(serializedData, serializedData.readInt32(true), true);
-                ?? obj = new Object();
-                obj.a = TLdeserialize;
-                obj.b = string2;
-                int i4 = this.d;
-                this.d = i4 + 1;
-                obj.c = i4;
-                arrayList.add(obj);
-            } catch (Throwable th) {
-                boolean z2 = r11.a;
-                zd4.g(th, true);
-            }
-        }
-        if (z) {
-            gl.d3(new lr9(this, (byte) 1));
-        }
-    }
-
-    public final void g(boolean z) {
-        boolean z2;
-        if (!z && System.currentTimeMillis() - h <= 86400000) {
-            z2 = false;
-        } else {
-            z2 = true;
-        }
-        TL_account.getSavedRingtones getsavedringtones = new TL_account.getSavedRingtones();
-        getsavedringtones.hash = g;
-        if (z2) {
-            ConnectionsManager.getInstance(this.c).sendRequest(getsavedringtones, new l45(this, (byte) 28));
+            this.c = i3;
+            this.d -= 20;
             return;
         }
-        if (!this.f) {
-            f(true);
-            this.f = true;
-        }
-        b();
+        throw new IllegalArgumentException(("n shouldn't be greater than the buffer size: n = 20, size = " + this.d).toString());
     }
 
-    public final void h() {
-        SharedPreferences d = d();
-        d.edit().clear().apply();
-        SharedPreferences.Editor edit = d.edit();
-        int i2 = 0;
-        int i3 = 0;
-        while (true) {
-            ArrayList arrayList = this.e;
-            if (i2 < arrayList.size()) {
-                if (!((mr9) arrayList.get(i2)).d) {
-                    i3++;
-                    TLRPC.Document document = ((mr9) arrayList.get(i2)).a;
-                    String str = ((mr9) arrayList.get(i2)).b;
-                    SerializedData serializedData = new SerializedData(document.getObjectSize());
-                    document.serializeToStream(serializedData);
-                    edit.putString("tone_document" + i2, Utilities.f(serializedData.toByteArray()));
-                    if (str != null) {
-                        edit.putString("tone_local_path" + i2, str);
-                    }
-                }
-                i2++;
-            } else {
-                edit.putInt("count", i3);
-                edit.apply();
-                kr7.f(this.c).k(kr7.h5, new Object[0]);
-                return;
-            }
+    @Override
+    public final Iterator iterator() {
+        return new mr9(this);
+    }
+
+    @Override
+    public final Object[] toArray(Object[] objArr) {
+        Object[] objArr2;
+        objArr.getClass();
+        int length = objArr.length;
+        int i = this.d;
+        if (length < i) {
+            objArr = Arrays.copyOf(objArr, i);
         }
+        int i2 = this.d;
+        int i3 = this.c;
+        int i4 = 0;
+        int i5 = 0;
+        while (true) {
+            objArr2 = this.a;
+            if (i5 >= i2 || i3 >= this.b) {
+                break;
+            }
+            objArr[i5] = objArr2[i3];
+            i5++;
+            i3++;
+        }
+        while (i5 < i2) {
+            objArr[i5] = objArr2[i4];
+            i5++;
+            i4++;
+        }
+        if (i2 < objArr.length) {
+            objArr[i2] = null;
+        }
+        return objArr;
+    }
+
+    @Override
+    public final Object[] toArray() {
+        return toArray(new Object[h()]);
     }
 }

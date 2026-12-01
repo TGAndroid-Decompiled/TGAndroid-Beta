@@ -1,10 +1,30 @@
 package defpackage;
+public final class s4d extends bo {
+    public final byte e;
 
-import org.chromium.support_lib_boundary.WebViewProviderBoundaryInterface;
-public final class s4d {
-    public final WebViewProviderBoundaryInterface a;
+    public s4d(String str, String str2, byte b) {
+        super(str, str2, (byte) 2);
+        this.e = b;
+    }
 
-    public s4d(WebViewProviderBoundaryInterface webViewProviderBoundaryInterface) {
-        this.a = webViewProviderBoundaryInterface;
+    @Override
+    public final boolean b() {
+        switch (this.e) {
+            case 0:
+                if (!super.b() || !t4d.a("MULTI_PROCESS")) {
+                    return false;
+                }
+                boolean z = q4d.a;
+                if (t4d.b.b()) {
+                    return u4d.a.getStatics().isMultiProcessEnabled();
+                }
+                kic.f("This method is not supported by the current version of the framework and the current WebView APK");
+                return false;
+            default:
+                if (!t4d.a("MULTI_PROFILE")) {
+                    return false;
+                }
+                return super.b();
+        }
     }
 }

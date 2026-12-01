@@ -1,30 +1,40 @@
 package defpackage;
 
-import android.util.SparseArray;
-import org.telegram.tgnet.TLRPC;
-public final class uac extends xo {
-    public final cbc c;
+import android.content.Context;
+import android.text.TextUtils;
+import org.telegram.tgnet.ConnectionsManager;
+public final class uac extends v0a {
+    public final fbc f;
 
-    public uac(cbc cbcVar) {
-        this.c = cbcVar;
+    public uac(fbc fbcVar, Context context, ysb ysbVar) {
+        super(context, 14.0f, ysbVar);
+        this.f = fbcVar;
     }
 
     @Override
-    public final int i(int i) {
-        cbc cbcVar = this.c;
-        yb9 adapter = cbcVar.n.getAdapter();
-        bbc bbcVar = cbcVar.s;
-        if (adapter == bbcVar) {
-            if ((bbcVar.d.get(i) instanceof Integer) || i >= bbcVar.x) {
-                return bbcVar.w;
-            }
-            return 1;
+    public final void a(String str) {
+        aab aabVar = this.f.w;
+        z9b z9bVar = aabVar.T;
+        int i = aabVar.c;
+        if (aabVar.O != 0) {
+            ConnectionsManager.getInstance(i).cancelRequest(aabVar.O, true);
+            aabVar.O = 0;
         }
-        x9b x9bVar = cbcVar.w;
-        SparseArray sparseArray = x9bVar.s;
-        if (i != x9bVar.E && (sparseArray.get(i) == null || (sparseArray.get(i) instanceof TLRPC.Document))) {
-            return 1;
+        if (aabVar.P != 0) {
+            ConnectionsManager.getInstance(i).cancelRequest(aabVar.P, true);
+            aabVar.P = 0;
         }
-        return x9bVar.e.a();
+        if (TextUtils.isEmpty(str)) {
+            aabVar.S = null;
+            aabVar.G.clear();
+            aabVar.J.clear();
+            aabVar.F.clear();
+            aabVar.e.b(false);
+            aabVar.f();
+        } else {
+            aabVar.S = str.toLowerCase();
+        }
+        gl.r(z9bVar);
+        gl.e3(z9bVar, 300L);
     }
 }

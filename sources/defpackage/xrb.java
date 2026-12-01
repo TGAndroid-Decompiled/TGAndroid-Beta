@@ -1,52 +1,110 @@
 package defpackage;
 
+import android.app.Activity;
 import android.content.Context;
-import android.graphics.Canvas;
+import android.content.Intent;
+import android.content.pm.ActivityInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.text.Editable;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.widget.TextView;
-public abstract class xrb extends TextView {
-    public boolean a;
-    public final lm b;
-    public final fj2 c;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.ArrayList;
+public final class xrb implements ActionMode.Callback {
+    public final ActionMode.Callback a;
+    public final TextView b;
+    public Class c;
+    public Method d;
+    public boolean e;
+    public boolean f = false;
 
-    public xrb(Context context) {
-        super(context);
-        this.a = false;
-        this.b = new lm(320L, this, q53.h);
-        this.c = new fj2(-1);
+    public xrb(ActionMode.Callback callback, TextView textView) {
+        this.a = callback;
+        this.b = textView;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float d = this.b.d(this.a);
-        if (d < 1.0f) {
-            if (d <= 0.0f) {
-                canvas.save();
-                canvas2 = canvas;
-            } else {
-                canvas2 = canvas;
-                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - d) * 255.0f), 31);
+    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
+        return this.a.onActionItemClicked(actionMode, menuItem);
+    }
+
+    @Override
+    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
+        return this.a.onCreateActionMode(actionMode, menu);
+    }
+
+    @Override
+    public final void onDestroyActionMode(ActionMode actionMode) {
+        this.a.onDestroyActionMode(actionMode);
+    }
+
+    @Override
+    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
+        Method declaredMethod;
+        boolean z;
+        TextView textView = this.b;
+        Context context = textView.getContext();
+        PackageManager packageManager = context.getPackageManager();
+        boolean z2 = this.f;
+        Class<?> cls = Integer.TYPE;
+        if (!z2) {
+            this.f = true;
+            try {
+                Class<?> cls2 = Class.forName("com.android.internal.view.menu.MenuBuilder");
+                this.c = cls2;
+                this.d = cls2.getDeclaredMethod("removeItemAt", cls);
+                this.e = true;
+            } catch (ClassNotFoundException | NoSuchMethodException unused) {
+                this.c = null;
+                this.d = null;
+                this.e = false;
             }
-            canvas2.translate(0.0f, gl.M(6.0f) * d);
-            super.onDraw(canvas2);
-            canvas2.restore();
-        } else {
-            canvas2 = canvas;
         }
-        if (d > 0.0f) {
-            int height = getHeight() / 2;
-            int width = (getWidth() / 2) - ((int) ((1.0f - d) * gl.M(6.0f)));
-            fj2 fj2Var = this.c;
-            fj2Var.setAlpha((int) (d * 255.0f));
-            fj2Var.setBounds(width - (fj2Var.getIntrinsicWidth() / 2), height - (fj2Var.getIntrinsicWidth() / 2), (fj2Var.getIntrinsicWidth() / 2) + width, (fj2Var.getIntrinsicHeight() / 2) + height);
-            fj2Var.draw(canvas2);
-            invalidate();
+        try {
+            if (this.e && this.c.isInstance(menu)) {
+                declaredMethod = this.d;
+            } else {
+                declaredMethod = menu.getClass().getDeclaredMethod("removeItemAt", cls);
+            }
+            for (int size = menu.size() - 1; size >= 0; size--) {
+                MenuItem item = menu.getItem(size);
+                if (item.getIntent() != null && "android.intent.action.PROCESS_TEXT".equals(item.getIntent().getAction())) {
+                    declaredMethod.invoke(menu, Integer.valueOf(size));
+                }
+            }
+            ArrayList arrayList = new ArrayList();
+            if (context instanceof Activity) {
+                for (ResolveInfo resolveInfo : packageManager.queryIntentActivities(new Intent().setAction("android.intent.action.PROCESS_TEXT").setType("text/plain"), 0)) {
+                    if (!context.getPackageName().equals(resolveInfo.activityInfo.packageName)) {
+                        ActivityInfo activityInfo = resolveInfo.activityInfo;
+                        if (activityInfo.exported) {
+                            String str = activityInfo.permission;
+                            if (str != null && context.checkSelfPermission(str) != 0) {
+                            }
+                        }
+                    }
+                    arrayList.add(resolveInfo);
+                }
+            }
+            for (int i = 0; i < arrayList.size(); i++) {
+                ResolveInfo resolveInfo2 = (ResolveInfo) arrayList.get(i);
+                MenuItem add = menu.add(0, 0, i + 100, resolveInfo2.loadLabel(packageManager));
+                Intent type = new Intent().setAction("android.intent.action.PROCESS_TEXT").setType("text/plain");
+                if ((textView instanceof Editable) && textView.onCheckIsTextEditor() && textView.isEnabled()) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                Intent putExtra = type.putExtra("android.intent.extra.PROCESS_TEXT_READONLY", !z);
+                ActivityInfo activityInfo2 = resolveInfo2.activityInfo;
+                add.setIntent(putExtra.setClassName(activityInfo2.packageName, activityInfo2.name)).setShowAsAction(1);
+            }
+        } catch (IllegalAccessException | NoSuchMethodException | InvocationTargetException unused2) {
         }
-    }
-
-    @Override
-    public void setTextColor(int i) {
-        super.setTextColor(i);
-        this.c.b(i);
+        return this.a.onPrepareActionMode(actionMode, menu);
     }
 }

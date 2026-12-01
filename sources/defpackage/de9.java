@@ -1,23 +1,26 @@
 package defpackage;
 
 import j$.util.Objects;
-public final class de9 extends or5 {
-    public final transient Object[] c;
-    public final transient boolean d;
-    public final transient int e;
+import java.util.AbstractMap;
+public final class de9 extends pr5 {
+    public final ee9 c;
 
-    public de9(int i, int i2, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
-        this.e = i2;
+    public de9(ee9 ee9Var) {
+        this.c = ee9Var;
     }
 
     @Override
     public final Object get(int i) {
-        u1f.j(i, this.e);
-        Object obj = this.c[(i << 1) + (this.d ? 1 : 0)];
+        ee9 ee9Var = this.c;
+        x1f.j(i, ee9Var.h);
+        Object[] objArr = ee9Var.e;
+        int i2 = i << 1;
+        boolean z = ee9Var.f;
+        Object obj = objArr[i2 + (z ? 1 : 0)];
         Objects.requireNonNull(obj);
-        return obj;
+        Object obj2 = objArr[i2 + (!z ? 1 : 0)];
+        Objects.requireNonNull(obj2);
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
     }
 
     @Override
@@ -27,6 +30,6 @@ public final class de9 extends or5 {
 
     @Override
     public final int size() {
-        return this.e;
+        return this.c.h;
     }
 }

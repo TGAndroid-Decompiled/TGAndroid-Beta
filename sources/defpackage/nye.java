@@ -1,12 +1,17 @@
 package defpackage;
-public final class nye {
-    public final ope a;
-    public final rqe b;
-    public final nxe c;
+public final class nye implements gv7 {
+    public static final nye a = new Object();
 
-    public nye(jxd jxdVar) {
-        this.a = (ope) jxdVar.b;
-        this.b = (rqe) jxdVar.c;
-        this.c = (nxe) jxdVar.d;
+    static {
+        nsb.z(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, new kqd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

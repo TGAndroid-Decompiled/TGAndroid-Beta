@@ -1,54 +1,36 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class xpd extends jnd {
-    public final transient nhd h;
-    public final transient Object[] n;
-    public final transient boolean r;
+import java.io.Serializable;
+import java.util.Comparator;
+public final class xpd extends uvd implements Serializable {
+    public final Comparator a;
 
-    public xpd(nhd nhdVar, Object[] objArr) {
-        super((byte) 1);
-        this.h = nhdVar;
-        this.n = objArr;
-        this.r = true;
+    public xpd(Comparator comparator) {
+        comparator.getClass();
+        this.a = comparator;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.h.get(key))) {
-                return true;
-            }
+    public final int compare(Object obj, Object obj2) {
+        return this.a.compare(obj, obj2);
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof xpd) {
+            return this.a.equals(((xpd) obj).a);
         }
         return false;
     }
 
-    @Override
-    public final int h(Object[] objArr) {
-        vmd vmdVar = this.f;
-        if (vmdVar == null) {
-            vmdVar = new tpd(this);
-            this.f = vmdVar;
-        }
-        return vmdVar.h(objArr);
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 
-    @Override
-    public final Iterator iterator() {
-        vmd vmdVar = this.f;
-        if (vmdVar == null) {
-            vmdVar = new tpd(this);
-            this.f = vmdVar;
-        }
-        return vmdVar.listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        return this.r ? 1 : 0;
+    public final String toString() {
+        return this.a.toString();
     }
 }

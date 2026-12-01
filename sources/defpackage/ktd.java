@@ -1,8 +1,17 @@
 package defpackage;
-public interface ktd {
-    public static final int D = 0;
+public final class ktd implements gv7 {
+    public static final ktd a = new Object();
 
     static {
-        xsd.c(3, new Object[]{"com.android.vending.billing.PURCHASES_UPDATED", jue.PURCHASES_UPDATED_ACTION, "com.android.vending.billing.LOCAL_BROADCAST_PURCHASES_UPDATED", jue.LOCAL_PURCHASES_UPDATED_ACTION, "com.android.vending.billing.ALTERNATIVE_BILLING", jue.ALTERNATIVE_BILLING_ACTION}, null);
+        nsb.z(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, new mhd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

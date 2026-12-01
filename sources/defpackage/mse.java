@@ -1,14 +1,17 @@
 package defpackage;
-public final class mse {
-    public final h3f a;
-    public final ore b;
-    public final are c;
-    public final nye d;
+public final class mse implements gv7 {
+    public static final mse a = new Object();
 
-    public mse(oda odaVar) {
-        this.a = (h3f) odaVar.a;
-        this.b = (ore) odaVar.b;
-        this.c = (are) odaVar.c;
-        this.d = (nye) odaVar.d;
+    static {
+        nsb.z(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, new kqd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

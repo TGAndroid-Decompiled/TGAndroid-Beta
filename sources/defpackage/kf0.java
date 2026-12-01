@@ -7,11 +7,11 @@ import android.util.Log;
 import android.util.SparseArray;
 import java.nio.ByteBuffer;
 public final class kf0 extends i33 {
-    public final rld b;
+    public final uld b;
 
-    public kf0(rld rldVar) {
+    public kf0(uld uldVar) {
         super((byte) 2);
-        this.b = rldVar;
+        this.b = uldVar;
     }
 
     @Override
@@ -20,25 +20,25 @@ public final class kf0 extends i33 {
         this.b.l();
     }
 
-    public final SparseArray h(un3 un3Var) {
+    public final SparseArray h(vn3 vn3Var) {
         jf0[] jf0VarArr;
-        if (un3Var != null) {
-            zmf b = zmf.b(un3Var);
-            Bitmap bitmap = (Bitmap) un3Var.d;
-            rld rldVar = this.b;
+        if (vn3Var != null) {
+            cnf b = cnf.b(vn3Var);
+            Bitmap bitmap = (Bitmap) vn3Var.d;
+            uld uldVar = this.b;
             if (bitmap != null) {
-                if (!rldVar.k()) {
+                if (!uldVar.k()) {
                     jf0VarArr = new jf0[0];
                 } else {
                     try {
-                        fv7 fv7Var = new fv7(bitmap);
-                        eff effVar = (eff) rldVar.m();
-                        t1f.h(effVar);
-                        Parcel a = effVar.a();
-                        int i = kxd.a;
-                        a.writeStrongBinder(fv7Var);
-                        kxd.a(a, b);
-                        Parcel S = effVar.S(a, 2);
+                        iv7 iv7Var = new iv7(bitmap);
+                        hff hffVar = (hff) uldVar.m();
+                        w1f.h(hffVar);
+                        Parcel a = hffVar.a();
+                        int i = nxd.a;
+                        a.writeStrongBinder(iv7Var);
+                        nxd.a(a, b);
+                        Parcel S = hffVar.S(a, 2);
                         jf0[] jf0VarArr2 = (jf0[]) S.createTypedArray(jf0.CREATOR);
                         S.recycle();
                         jf0VarArr = jf0VarArr2;
@@ -48,24 +48,24 @@ public final class kf0 extends i33 {
                     }
                 }
                 if (jf0VarArr == null) {
-                    te6.j("Internal barcode detector error; check logcat output.");
+                    ue6.j("Internal barcode detector error; check logcat output.");
                     return null;
                 }
             } else {
-                ByteBuffer w = un3Var.w();
-                t1f.h(w);
-                if (!rldVar.k()) {
+                ByteBuffer w = vn3Var.w();
+                w1f.h(w);
+                if (!uldVar.k()) {
                     jf0VarArr = new jf0[0];
                 } else {
                     try {
-                        fv7 fv7Var2 = new fv7(w);
-                        eff effVar2 = (eff) rldVar.m();
-                        t1f.h(effVar2);
-                        Parcel a2 = effVar2.a();
-                        int i2 = kxd.a;
-                        a2.writeStrongBinder(fv7Var2);
-                        kxd.a(a2, b);
-                        Parcel S2 = effVar2.S(a2, 1);
+                        iv7 iv7Var2 = new iv7(w);
+                        hff hffVar2 = (hff) uldVar.m();
+                        w1f.h(hffVar2);
+                        Parcel a2 = hffVar2.a();
+                        int i2 = nxd.a;
+                        a2.writeStrongBinder(iv7Var2);
+                        nxd.a(a2, b);
+                        Parcel S2 = hffVar2.S(a2, 1);
                         jf0[] jf0VarArr3 = (jf0[]) S2.createTypedArray(jf0.CREATOR);
                         S2.recycle();
                         jf0VarArr = jf0VarArr3;
@@ -81,7 +81,7 @@ public final class kf0 extends i33 {
             }
             return sparseArray;
         }
-        te6.j("No frame supplied.");
+        ue6.j("No frame supplied.");
         return null;
     }
 }

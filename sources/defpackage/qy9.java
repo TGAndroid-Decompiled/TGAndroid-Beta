@@ -1,41 +1,43 @@
 package defpackage;
 
-import android.os.Bundle;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class qy9 extends sy9 {
-    public final TLRPC.User b;
+import android.app.Application;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
+import java.util.Arrays;
+import java.util.List;
+public abstract class qy9 {
+    public static final List a = wm2.b(Application.class, hy9.class);
+    public static final List b = wm2.a(hy9.class);
 
-    public qy9(String str, TLRPC.User user) {
-        super(str);
-        this.b = user;
-    }
-
-    @Override
-    public final String b() {
-        return lgc.r(this.b);
-    }
-
-    @Override
-    public final void c(e eVar) {
-        TLRPC.User user = this.b;
-        if (user.id == yfc.h(yfc.t0).e()) {
-            Bundle bundle = new Bundle();
-            bundle.putLong("user_id", user.id);
-            bundle.putBoolean("my_profile", true);
-            eVar.presentFragment(new ProfileActivity(bundle, null));
-            return;
+    public static final Constructor a(Class cls, List list) {
+        list.getClass();
+        Constructor<?>[] constructors = cls.getConstructors();
+        constructors.getClass();
+        for (Constructor<?> constructor : constructors) {
+            Class<?>[] parameterTypes = constructor.getParameterTypes();
+            parameterTypes.getClass();
+            List h = rs.h(parameterTypes);
+            if (list.equals(h)) {
+                return constructor;
+            }
+            if (list.size() == h.size() && h.containsAll(list)) {
+                throw new UnsupportedOperationException("Class " + cls.getSimpleName() + " must have parameters in the proper order: " + list);
+            }
         }
-        eVar.presentFragment(ProfileActivity.P2(user.id));
+        return null;
     }
 
-    @Override
-    public final void d(ImageReceiver imageReceiver) {
-        bc0 bc0Var = new bc0((vsb) null);
-        TLRPC.User user = this.b;
-        bc0Var.q(user);
-        imageReceiver.U(user, bc0Var, null);
+    public static final qmc b(Class cls, Constructor constructor, Object... objArr) {
+        try {
+            return (qmc) constructor.newInstance(Arrays.copyOf(objArr, objArr.length));
+        } catch (IllegalAccessException e) {
+            dw9.g("Failed to access ", cls, e);
+            return null;
+        } catch (InstantiationException e2) {
+            throw new RuntimeException("A " + cls + " cannot be instantiated.", e2);
+        } catch (InvocationTargetException e3) {
+            kic.g("An exception happened in constructor of " + cls, e3.getCause());
+            return null;
+        }
     }
 }

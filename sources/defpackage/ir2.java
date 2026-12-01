@@ -23,8 +23,8 @@ public final class ir2 {
         this.g = DesugarCollections.unmodifiableSet(set3);
     }
 
-    public static hr2 a(x49 x49Var) {
-        return new hr2(x49Var, new x49[0]);
+    public static hr2 a(a59 a59Var) {
+        return new hr2(a59Var, new a59[0]);
     }
 
     public static hr2 b(Class cls) {
@@ -35,10 +35,10 @@ public final class ir2 {
         HashSet hashSet = new HashSet();
         HashSet hashSet2 = new HashSet();
         HashSet hashSet3 = new HashSet();
-        hashSet.add(x49.a(cls));
+        hashSet.add(a59.a(cls));
         for (Class cls2 : clsArr) {
-            v1f.a(cls2, "Null interface");
-            hashSet.add(x49.a(cls2));
+            y1f.a(cls2, "Null interface");
+            hashSet.add(a59.a(cls2));
         }
         return new ir2(null, new HashSet(hashSet), new HashSet(hashSet2), 0, 0, new gr2(obj, (byte) 0), hashSet3);
     }

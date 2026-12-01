@@ -1,125 +1,164 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RadialGradient;
-import android.graphics.Shader;
-import android.view.View;
-public final class oya extends View {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public final RadialGradient[] d;
-    public final Matrix e;
-    public final lm f;
-    public final RadialGradient h;
-    private final Path n;
-    public int r;
-    public int s;
+import android.animation.ValueAnimator;
+import android.graphics.RectF;
+import android.opengl.Matrix;
+import java.util.ArrayList;
+public final class oya {
+    public final pya a;
+    public gxa d;
+    public int f;
+    public byte g;
+    public float j;
+    public float k;
+    public final ArrayList b = new ArrayList();
+    public int c = 0;
+    public boolean e = false;
+    public final float[] h = new float[16];
+    public float[] i = new float[16];
+    public boolean l = false;
 
-    public oya(Context context) {
-        super(context);
-        this.a = new Paint(1);
-        this.b = new Paint(1);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.d = new RadialGradient[2];
-        this.e = new Matrix();
-        this.f = new lm(1.0f, this, 0L, 420L, q53.h);
-        this.h = new RadialGradient(0.0f, 0.0f, 100.0f, new int[]{0, -1, -1, 0}, new float[]{0.15f, 0.35f, 0.65f, 0.88f}, Shader.TileMode.CLAMP);
-        this.n = new Path();
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
+    public oya(pya pyaVar) {
+        this.a = pyaVar;
     }
 
-    public final void a(int i, int i2) {
-        if (this.r == i && this.s == i2) {
-            return;
-        }
-        RadialGradient[] radialGradientArr = this.d;
-        radialGradientArr[0] = radialGradientArr[1];
-        this.r = i;
-        this.s = i2;
-        radialGradientArr[1] = new RadialGradient(0.0f, 0.0f, 100.0f, new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-        this.f.e(true, 0.0f);
-        invalidate();
+    public final void a(int i) {
+        this.b.add(new nya(3, 0.0f, 0.0f, i, -1, 0.0f, null, null));
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        float f2 = 1.0f;
-        float e = this.f.e(false, 1.0f);
-        float currentTimeMillis = (((float) (System.currentTimeMillis() % 15000)) / 15000.0f) * 360.0f;
-        if (getAlpha() > 0.0f) {
-            invalidate();
-        }
-        Paint.Style style = Paint.Style.STROKE;
-        Paint paint = this.b;
-        paint.setStyle(style);
-        paint.setStrokeWidth(gl.M(2.0f));
-        this.n.rewind();
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        float min = Math.min(getWidth(), getHeight()) / 2.0f;
-        for (int i = 0; i < 6; i++) {
-            float i2 = et2.i(i, 60.0f, 12.5f, currentTimeMillis);
-            this.n.moveTo(width, height);
-            double d = ((i2 - 12.5f) / 180.0f) * 3.141592653589793d;
-            this.n.lineTo((((float) Math.cos(d)) * min) + width, (((float) Math.sin(d)) * min) + height);
-            double d2 = ((i2 + 12.5f) / 180.0f) * 3.141592653589793d;
-            this.n.lineTo((((float) Math.cos(d2)) * min) + width, (((float) Math.sin(d2)) * min) + height);
-            this.n.lineTo(width, height);
-        }
-        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
-        int i3 = 0;
-        while (true) {
-            RadialGradient[] radialGradientArr = this.d;
-            int length = radialGradientArr.length;
-            Matrix matrix = this.e;
-            if (i3 < length) {
-                if (radialGradientArr[i3] == null) {
-                    f = e;
-                } else {
-                    f = e;
-                    float pow = (float) Math.pow(f2 - Math.abs(i3 - e), 0.5d);
-                    if (pow > 0.0f) {
-                        matrix.reset();
-                        float f3 = min / 100.0f;
-                        matrix.postScale(f3, f3);
-                        matrix.postTranslate(width, height);
-                        radialGradientArr[i3].setLocalMatrix(matrix);
-                        RadialGradient radialGradient = radialGradientArr[i3];
-                        Paint paint2 = this.a;
-                        paint2.setShader(radialGradient);
-                        float f4 = pow * 255.0f;
-                        paint2.setAlpha((int) (0.3f * f4));
-                        paint.setShader(radialGradientArr[i3]);
-                        paint.setAlpha((int) f4);
-                        canvas.drawPath(this.n, paint2);
-                        canvas.drawPath(this.n, paint);
+    public final void b() {
+        gxa gxaVar;
+        boolean z = this.e;
+        pya pyaVar = this.a;
+        if (!z) {
+            int i = this.c;
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                nya nyaVar = (nya) arrayList.get(this.c);
+                boolean z2 = true;
+                this.c++;
+                int i2 = nyaVar.a;
+                int i3 = nyaVar.e;
+                float f = nyaVar.b;
+                byte b = nyaVar.d;
+                int F = yo8.F(i2);
+                if (F != 0) {
+                    if (F != 1) {
+                        if (F != 2) {
+                            if (F != 3) {
+                                if (F != 4) {
+                                    if (F == 5) {
+                                        if (f <= 0.0f) {
+                                            z2 = false;
+                                        }
+                                        pyaVar.f = z2;
+                                        b();
+                                        return;
+                                    }
+                                    return;
+                                }
+                                this.l = true;
+                                tya tyaVar = nyaVar.g;
+                                int i4 = pya.K;
+                                ValueAnimator valueAnimator = pyaVar.H;
+                                if (valueAnimator != null) {
+                                    valueAnimator.cancel();
+                                    pyaVar.H = null;
+                                }
+                                RectF rectF = new RectF();
+                                rectF.left = tyaVar.getX() - pyaVar.getX();
+                                rectF.top = tyaVar.getY() - pyaVar.getY();
+                                rectF.right = rectF.left + tyaVar.getWidth();
+                                rectF.bottom = rectF.top + tyaVar.getHeight();
+                                gl.C2(tyaVar);
+                                int childCount = pyaVar.getChildCount();
+                                pyaVar.addView(tyaVar, uxe.e(64, 64, 17));
+                                pyaVar.w.add(Integer.valueOf(i3));
+                                pyaVar.x.put(Integer.valueOf(childCount), Integer.valueOf(i3));
+                                pyaVar.y.put(Integer.valueOf(childCount), rectF);
+                                pyaVar.G = childCount;
+                                pyaVar.F = 0.0f;
+                                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                                pyaVar.H = ofFloat;
+                                ofFloat.addUpdateListener(new mia(pyaVar, (byte) 8));
+                                pyaVar.H.addListener(new ya9(pyaVar, (byte) 20));
+                                pyaVar.H.setDuration(b << 4);
+                                pyaVar.H.setInterpolator(q53.h);
+                                pyaVar.H.start();
+                                return;
+                            }
+                            System.arraycopy(pyaVar.c, 0, this.h, 0, 16);
+                            float f2 = nyaVar.f;
+                            float[] fArr = new float[16];
+                            Matrix.setIdentityM(fArr, 0);
+                            if (f2 != 0.0f) {
+                                Matrix.rotateM(fArr, 0, -f2, 0.0f, 0.0f, 1.0f);
+                            }
+                            if (i3 != 0) {
+                                if (i3 != 1) {
+                                    if (i3 != 2) {
+                                        if (i3 != 3) {
+                                            if (i3 == 4) {
+                                                Matrix.rotateM(fArr, 0, 180.0f, 0.0f, 1.0f, 0.0f);
+                                            }
+                                        } else {
+                                            Matrix.rotateM(fArr, 0, -90.0f, 1.0f, 0.0f, 0.0f);
+                                        }
+                                    } else {
+                                        Matrix.rotateM(fArr, 0, 90.0f, 1.0f, 0.0f, 0.0f);
+                                    }
+                                } else {
+                                    Matrix.rotateM(fArr, 0, -90.0f, 0.0f, 1.0f, 0.0f);
+                                }
+                            } else {
+                                Matrix.rotateM(fArr, 0, 90.0f, 0.0f, 1.0f, 0.0f);
+                            }
+                            this.i = fArr;
+                            this.g = b;
+                            this.f = b;
+                            this.j = pyaVar.d;
+                            this.k = pyaVar.e;
+                            return;
+                        }
+                        this.f = b;
+                        this.g = b;
+                        return;
                     }
+                    pyaVar.d = (nyaVar.c * 0.01f) + pyaVar.d;
+                    pyaVar.e = (f * 0.01f) + pyaVar.e;
+                    this.f = 1;
+                    this.g = (byte) 1;
+                    return;
                 }
-                i3++;
-                e = f;
-                f2 = 1.0f;
-            } else {
-                matrix.reset();
-                float f5 = min / 100.0f;
-                matrix.postScale(f5, f5);
-                matrix.postTranslate(width, height);
-                RadialGradient radialGradient2 = this.h;
-                radialGradient2.setLocalMatrix(matrix);
-                Paint paint3 = this.c;
-                paint3.setShader(radialGradient2);
-                canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint3);
-                canvas.restore();
+                q79 q79Var = nyaVar.h;
+                if (q79Var != null) {
+                    q79Var.run();
+                }
+                b();
                 return;
             }
         }
+        pyaVar.I = null;
+        if (!this.e && (gxaVar = this.d) != null) {
+            gxaVar.run();
+        }
+    }
+
+    public final void c(float f, float f2) {
+        this.b.add(new nya(2, f, f2, 0, -1, 0.0f, null, null));
+    }
+
+    public final void d(boolean z) {
+        float f;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = -1.0f;
+        }
+        this.b.add(new nya(6, f, 0.0f, 0, -1, 0.0f, null, null));
+    }
+
+    public final void e(tya tyaVar, int i, float f) {
+        this.b.add(new nya(5, 0.0f, 0.0f, 32, i, f, tyaVar, null));
     }
 }

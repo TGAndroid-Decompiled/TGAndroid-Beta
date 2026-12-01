@@ -1,8 +1,8 @@
 package defpackage;
 
-import android.os.SystemClock;
+import android.animation.ValueAnimator;
 import org.telegram.ui.Components.r;
-public final class rt5 implements Runnable {
+public final class rt5 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
     public final r b;
 
@@ -12,40 +12,22 @@ public final class rt5 implements Runnable {
     }
 
     @Override
-    public final void run() {
-        yt9 yt9Var;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
         r rVar = this.b;
         switch (b) {
             case 0:
-                yt9 yt9Var2 = rVar.S;
-                if (yt9Var2 != null && yt9Var2.a == 3) {
-                    long elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos();
-                    long j = rVar.I0;
-                    if (j == 0 || elapsedRealtimeNanos - j >= 70000000) {
-                        rVar.B();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 1:
-                int i = r.N0;
-                rVar.k();
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue() * rVar.getMeasuredHeight() * 0.5f;
+                rVar.z0 = floatValue;
+                rVar.w.setTranslationY(floatValue + rVar.y0);
                 return;
             default:
-                int i2 = r.N0;
-                zt9 zt9Var = rVar.Q;
-                if (zt9Var != null && (yt9Var = rVar.S) != null) {
-                    if (yt9Var.a == 3) {
-                        rVar.r();
-                        return;
-                    } else if (yt9Var.e) {
-                        zt9Var.p();
-                        return;
-                    } else {
-                        return;
-                    }
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                rVar.B0 = floatValue2;
+                cu9 cu9Var = rVar.Q;
+                if (cu9Var != null) {
+                    cu9Var.y(floatValue2);
+                    return;
                 }
                 return;
         }

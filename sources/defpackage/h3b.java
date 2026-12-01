@@ -1,43 +1,40 @@
 package defpackage;
 
-import android.widget.LinearLayout;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class h3b extends hh8 {
-    public final ne0 a;
-    public final LinearLayout b;
-    public final long c;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class h3b implements View.OnClickListener {
+    public final byte a;
+    public final a4b b;
 
-    public h3b(ne0 ne0Var, LinearLayout linearLayout, long j) {
-        this.a = ne0Var;
-        this.b = linearLayout;
-        this.c = j;
+    public h3b(a4b a4bVar, byte b) {
+        this.a = b;
+        this.b = a4bVar;
     }
 
     @Override
-    public final boolean K() {
-        return true;
-    }
-
-    @Override
-    public final oh8 M(z77 z77Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        ne0 ne0Var = this.a;
-        ImageReceiver imageReceiver = ne0Var.getImageReceiver();
-        int[] iArr = new int[2];
-        ne0Var.getLocationInWindow(iArr);
-        oh8 oh8Var = new oh8();
-        oh8Var.b = iArr[0];
-        oh8Var.c = iArr[1];
-        oh8Var.d = this.b;
-        oh8Var.m = null;
-        oh8Var.a = imageReceiver;
-        if (z) {
-            oh8Var.e = imageReceiver.p();
+    public final void onClick(View view) {
+        e Q;
+        e Q2;
+        byte b = this.a;
+        a4b a4bVar = this.b;
+        switch (b) {
+            case 0:
+                if (a4bVar.e > 0 && (Q = LaunchActivity.Q()) != 0) {
+                    ?? obj = new Object();
+                    obj.a = true;
+                    Q.showAsSheet(new l4b(), obj);
+                    return;
+                }
+                return;
+            default:
+                if (a4bVar.e > 0 && (Q2 = LaunchActivity.Q()) != 0) {
+                    ?? obj2 = new Object();
+                    obj2.a = true;
+                    Q2.showAsSheet(new l4b(), obj2);
+                    return;
+                }
+                return;
         }
-        oh8Var.h = imageReceiver.z();
-        oh8Var.f = this.c;
-        oh8Var.j = 0;
-        oh8Var.i = 0;
-        return oh8Var;
     }
 }

@@ -1,5 +1,5 @@
 package defpackage;
-public final class a32 implements xt3 {
+public final class a32 implements yt3 {
     public final byte a;
     public final float b;
     public final Object c;
@@ -11,7 +11,7 @@ public final class a32 implements xt3 {
     }
 
     @Override
-    public final void a(qua quaVar, boolean z, float f, float f2) {
+    public final void a(tua tuaVar, boolean z, float f, float f2) {
         byte b = this.a;
         float f3 = this.b;
         Object obj = this.c;
@@ -27,24 +27,24 @@ public final class a32 implements xt3 {
                 d32Var.h = f3;
                 return;
             case 1:
-                tv9 tv9Var = (tv9) obj;
-                uv9 uv9Var = tv9Var.P;
-                if (uv9Var.l0 == quaVar) {
-                    uv9Var.l0 = null;
+                wv9 wv9Var = (wv9) obj;
+                xv9 xv9Var = wv9Var.P;
+                if (xv9Var.l0 == tuaVar) {
+                    xv9Var.l0 = null;
                     if (!z) {
-                        tv9Var.k(f3);
+                        wv9Var.k(f3);
                         return;
                     }
                     return;
                 }
                 return;
             default:
-                rgb rgbVar = (rgb) obj;
+                ugb ugbVar = (ugb) obj;
                 if (!z) {
-                    rgbVar.N0.setTranslationY(f3);
-                    rgbVar.N0.L = false;
-                    rgbVar.p2 = null;
-                    rgbVar.q2 = null;
+                    ugbVar.N0.setTranslationY(f3);
+                    ugbVar.N0.L = false;
+                    ugbVar.p2 = null;
+                    ugbVar.q2 = null;
                     return;
                 }
                 return;

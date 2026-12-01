@@ -26,9 +26,9 @@ public final class zs implements Runnable {
     public final int c;
     public final Object d;
 
-    public zs(t74 t74Var, SurfaceTexture surfaceTexture, int i, int i2) {
+    public zs(u74 u74Var, SurfaceTexture surfaceTexture, int i, int i2) {
         this.a = (byte) 8;
-        this.d = t74Var;
+        this.d = u74Var;
         this.b = i;
         this.c = i2;
     }
@@ -36,7 +36,7 @@ public final class zs implements Runnable {
     @Override
     public final void run() {
         int i;
-        lkc lkcVar;
+        okc okcVar;
         byte b = this.a;
         int i2 = 2;
         int i3 = 0;
@@ -53,7 +53,7 @@ public final class zs implements Runnable {
                 return;
             case 1:
                 Bundle bundle = new Bundle();
-                bundle.putLong("user_id", yfc.h(i5).e());
+                bundle.putLong("user_id", bgc.h(i5).e());
                 bundle.putInt("message_id", i4);
                 ((e) obj).presentFragment(new ov1(bundle));
                 return;
@@ -80,14 +80,14 @@ public final class zs implements Runnable {
                 ((ConnectionsManager) obj).lambda$discardConnection$0(i5, i4);
                 return;
             case 6:
-                vm3 vm3Var = (vm3) obj;
+                wm3 wm3Var = (wm3) obj;
                 try {
-                    SQLiteCursor queryFinalized = ui7.a0(i5).b.queryFinalized("SELECT did, date FROM search_recent WHERE 1", new Object[0]);
+                    SQLiteCursor queryFinalized = vi7.a0(i5).b.queryFinalized("SELECT did, date FROM search_recent WHERE 1", new Object[0]);
                     ArrayList arrayList = new ArrayList();
                     ArrayList arrayList2 = new ArrayList();
                     ArrayList arrayList3 = new ArrayList();
                     ArrayList arrayList4 = new ArrayList();
-                    fl6 fl6Var = new fl6();
+                    gl6 gl6Var = new gl6();
                     while (queryFinalized.next()) {
                         long longValue = queryFinalized.longValue(0);
                         if (bh3.B(longValue)) {
@@ -100,7 +100,7 @@ public final class zs implements Runnable {
                                     obj2.c = longValue;
                                     obj2.b = queryFinalized.intValue(1);
                                     arrayList4.add(obj2);
-                                    fl6Var.k(obj2.c, obj2);
+                                    gl6Var.k(obj2.c, obj2);
                                 }
                             }
                             i = i2;
@@ -112,7 +112,7 @@ public final class zs implements Runnable {
                                 obj22.c = longValue;
                                 obj22.b = queryFinalized.intValue(1);
                                 arrayList4.add(obj22);
-                                fl6Var.k(obj22.c, obj22);
+                                gl6Var.k(obj22.c, obj22);
                             }
                             i = i2;
                         } else {
@@ -124,7 +124,7 @@ public final class zs implements Runnable {
                                 obj222.c = longValue;
                                 obj222.b = queryFinalized.intValue(1);
                                 arrayList4.add(obj222);
-                                fl6Var.k(obj222.c, obj222);
+                                gl6Var.k(obj222.c, obj222);
                             }
                         }
                         i2 = i;
@@ -133,90 +133,90 @@ public final class zs implements Runnable {
                     ArrayList arrayList5 = new ArrayList();
                     if (!arrayList3.isEmpty()) {
                         ArrayList arrayList6 = new ArrayList();
-                        ui7.a0(i5).V(TextUtils.join(",", arrayList3), arrayList6, arrayList);
+                        vi7.a0(i5).V(TextUtils.join(",", arrayList3), arrayList6, arrayList);
                         for (int i7 = 0; i7 < arrayList6.size(); i7++) {
-                            wm3 wm3Var = (wm3) fl6Var.f(bh3.E(((TLRPC.EncryptedChat) arrayList6.get(i7)).id));
-                            if (wm3Var != null) {
-                                wm3Var.a = (TLObject) arrayList6.get(i7);
+                            xm3 xm3Var = (xm3) gl6Var.f(bh3.E(((TLRPC.EncryptedChat) arrayList6.get(i7)).id));
+                            if (xm3Var != null) {
+                                xm3Var.a = (TLObject) arrayList6.get(i7);
                             }
                         }
                     }
                     if (!arrayList2.isEmpty()) {
                         ArrayList arrayList7 = new ArrayList();
-                        ui7.a0(i5).R(TextUtils.join(",", arrayList2), arrayList7);
+                        vi7.a0(i5).R(TextUtils.join(",", arrayList2), arrayList7);
                         for (int i8 = 0; i8 < arrayList7.size(); i8++) {
                             TLRPC.Chat chat = (TLRPC.Chat) arrayList7.get(i8);
                             long j2 = -chat.id;
                             if (chat.migrated_to != null) {
-                                wm3 wm3Var2 = (wm3) fl6Var.f(j2);
-                                fl6Var.l(j2);
-                                if (wm3Var2 != null) {
-                                    arrayList4.remove(wm3Var2);
+                                xm3 xm3Var2 = (xm3) gl6Var.f(j2);
+                                gl6Var.l(j2);
+                                if (xm3Var2 != null) {
+                                    arrayList4.remove(xm3Var2);
                                 }
                             } else {
-                                wm3 wm3Var3 = (wm3) fl6Var.f(j2);
-                                if (wm3Var3 != null) {
-                                    wm3Var3.a = chat;
+                                xm3 xm3Var3 = (xm3) gl6Var.f(j2);
+                                if (xm3Var3 != null) {
+                                    xm3Var3.a = chat;
                                 }
                             }
                         }
                     }
                     if (!arrayList.isEmpty()) {
-                        ui7.a0(i5).m0(arrayList, arrayList5, false);
+                        vi7.a0(i5).m0(arrayList, arrayList5, false);
                         while (i3 < arrayList5.size()) {
                             TLRPC.User user = (TLRPC.User) arrayList5.get(i3);
-                            wm3 wm3Var4 = (wm3) fl6Var.f(user.id);
-                            if (wm3Var4 != null) {
-                                wm3Var4.a = user;
+                            xm3 xm3Var4 = (xm3) gl6Var.f(user.id);
+                            if (xm3Var4 != null) {
+                                xm3Var4.a = user;
                             }
                             i3++;
                         }
                     }
                     Collections.sort(arrayList4, new i13((byte) 13));
-                    gl.d3(new kw2(vm3Var, arrayList4, fl6Var, (byte) 8));
+                    gl.d3(new kw2(wm3Var, arrayList4, gl6Var, (byte) 8));
                     return;
                 } catch (Exception e) {
-                    zd4.g(e, true);
+                    ae4.g(e, true);
                     return;
                 }
             case 7:
-                y74 y74Var = (y74) obj;
-                y74Var.m.e(24, new xl0(i5, i4, (byte) 2));
-                y74Var.m1(2, 14, new nra(i5, i4));
+                z74 z74Var = (z74) obj;
+                z74Var.m.e(24, new xl0(i5, i4, (byte) 2));
+                z74Var.m1(2, 14, new qra(i5, i4));
                 return;
             case 8:
-                ((t74) obj).a.f1(i5, i4);
+                ((u74) obj).a.f1(i5, i4);
                 return;
             case 9:
-                jd6 jd6Var = (jd6) obj;
-                if (jd6Var.d != i5 || jd6Var.e != i4) {
-                    jd6Var.d = i5;
-                    jd6Var.e = i4;
-                    jd6Var.requestLayout();
-                    ((dd6) jd6Var.a.b).n = 0L;
+                kd6 kd6Var = (kd6) obj;
+                if (kd6Var.d != i5 || kd6Var.e != i4) {
+                    kd6Var.d = i5;
+                    kd6Var.e = i4;
+                    kd6Var.requestLayout();
+                    ((ed6) kd6Var.a.b).n = 0L;
                     return;
                 }
                 return;
             case 10:
                 MediaController mediaController = (MediaController) ((dd) obj).c;
-                if (i5 == mediaController.l0 && i4 == 4 && (lkcVar = mediaController.k0) != null) {
+                if (i5 == mediaController.l0 && i4 == 4 && (okcVar = mediaController.k0) != null) {
                     try {
-                        lkcVar.l0();
+                        okcVar.l0();
                         mediaController.k0 = null;
                         return;
                     } catch (Exception e2) {
-                        zd4.g(e2, true);
+                        ae4.g(e2, true);
                         return;
                     }
                 }
                 return;
             case 11:
-                ((nv6) obj).Z[i5] = i4;
+                ((ov6) obj).Z[i5] = i4;
                 return;
             case 12:
-                v87 v87Var = (v87) ((eu) obj).g3;
-                View b2 = v87Var.b();
-                eu euVar = v87Var.f;
+                w87 w87Var = (w87) ((eu) obj).g3;
+                View b2 = w87Var.b();
+                eu euVar = w87Var.f;
                 if (b2 != null) {
                     int top = b2.getTop() + i5;
                     int top2 = b2.getTop() + i4;
@@ -245,12 +245,12 @@ public final class zs implements Runnable {
                 SurfaceViewRenderer.a((SurfaceViewRenderer) obj, i5, i4);
                 return;
             case 16:
-                bsb bsbVar = (bsb) obj;
-                bsbVar.J = null;
-                bsbVar.e = i5;
-                bsbVar.f = i4;
-                bsbVar.g();
-                bsbVar.requestLayout();
+                esb esbVar = (esb) obj;
+                esbVar.J = null;
+                esbVar.e = i5;
+                esbVar.f = i4;
+                esbVar.g();
+                esbVar.requestLayout();
                 return;
             case 17:
                 VoIPGroupNotification.d((Context) obj, i5, i4);

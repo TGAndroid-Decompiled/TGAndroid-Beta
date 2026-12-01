@@ -1,119 +1,96 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.view.View;
-import java.util.HashSet;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stars;
-public final class uya extends View implements ssb {
-    public final hza a;
-    public final ImageReceiver b;
-    private final Path c;
-    public final Paint d;
+import android.graphics.RadialGradient;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+public final class uya extends Drawable {
+    public Drawable g;
+    public int h;
+    public int i;
+    public final Paint b = new Paint(1);
+    public final Shader[] c = new Shader[2];
+    public final Matrix d = new Matrix();
+    public final lm e = new lm(1.0f, new hoa(this, (byte) 12), 0, 420, q53.h);
+    public final RectF f = new RectF();
+    public final boolean a = true;
 
-    public uya(Context context, TL_stars.StarGift starGift, TLObject tLObject) {
-        super(context);
-        Path path = new Path();
-        this.c = path;
-        Paint paint = new Paint(1);
-        this.d = paint;
-        wtb wtbVar = xtb.a;
-        hza hzaVar = new hza(this, starGift, 60, 0.27f);
-        this.a = hzaVar;
-        hzaVar.L = (byte) 3;
-        bc0 bc0Var = new bc0((vsb) null);
-        bc0Var.k(tLObject);
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.b = imageReceiver;
-        imageReceiver.q0(gl.M(30.0f));
-        imageReceiver.U(tLObject, bc0Var, null);
-        paint.setColor(zsb.w0(null, zsb.E6, false));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeWidth(gl.M(2.0f));
-        path.rewind();
-        path.moveTo(0.0f, -gl.M(8.0f));
-        path.lineTo(gl.M(6.166f), 0.0f);
-        path.lineTo(0.0f, gl.M(8.0f));
+    public final void a(int i, int i2) {
+        if (this.h == i && this.i == i2) {
+            return;
+        }
+        Shader[] shaderArr = this.c;
+        shaderArr[0] = shaderArr[1];
+        if (!this.a) {
+            this.h = i;
+            this.i = i2;
+            shaderArr[1] = new LinearGradient(0.0f, 0.0f, 100.0f, 0.0f, new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+        } else {
+            this.h = i;
+            this.i = i2;
+            shaderArr[1] = new RadialGradient(0.0f, 0.0f, gl.M(340.0f), new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+        }
+        this.e.e(true, 0.0f);
+        invalidateSelf();
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.b.I();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.b.K();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        int width = (getWidth() / 2) - (gl.M(156.0f) / 2);
-        int height = (getHeight() / 2) - gl.M(30.0f);
-        hza hzaVar = this.a;
-        hzaVar.setBounds(width, height, gl.M(60.0f) + width, gl.M(60.0f) + height);
-        hzaVar.draw(canvas);
-        canvas.save();
-        canvas.translate((getWidth() / 2.0f) - (gl.M(6.166f) / 2.0f), getHeight() / 2.0f);
-        canvas.drawPath(this.c, this.d);
-        canvas.restore();
-        ImageReceiver imageReceiver = this.b;
-        imageReceiver.i0(gl.M(96.0f) + width, height, gl.M(60.0f), gl.M(60.0f));
-        imageReceiver.h(canvas, null);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(100.0f), 1073741824));
-    }
-
-    @Override
-    public final void updateColors() {
-        Paint paint = this.d;
-        try {
-            int i = zsb.E6;
-            paint.setColor(zsb.w0(null, i, false));
-            paint.setColor(zsb.w0(null, i, false));
-            invalidate();
-        } catch (Exception e) {
-            zd4.g(e, true);
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        RectF rectF = this.f;
+        rectF.set(bounds);
+        rectF.right = rectF.width() + rectF.left;
+        int i = 0;
+        float e = this.e.e(false, 1.0f);
+        while (true) {
+            Shader[] shaderArr = this.c;
+            if (i >= shaderArr.length) {
+                break;
+            }
+            if (shaderArr[i] != null) {
+                float pow = (float) Math.pow(1.0f - Math.abs(i - e), 0.25d);
+                if (pow > 0.0f) {
+                    Matrix matrix = this.d;
+                    matrix.reset();
+                    if (this.a) {
+                        matrix.postTranslate(rectF.centerX(), gl.M(145.0f));
+                    } else {
+                        matrix.postScale(getBounds().width() / 100.0f, 1.0f);
+                    }
+                    shaderArr[i].setLocalMatrix(matrix);
+                    Shader shader = shaderArr[i];
+                    Paint paint = this.b;
+                    paint.setShader(shader);
+                    paint.setAlpha((int) (pow * 255.0f));
+                    canvas.drawRoundRect(rectF, 0.0f, 0.0f, paint);
+                }
+            }
+            i++;
+        }
+        if (this.g != null) {
+            canvas.save();
+            canvas.translate(rectF.centerX(), gl.M(145.0f));
+            vva.a(canvas, 0, this.g, rectF.width(), gl.M(290.0f), 2.0f, 1.0f);
+            canvas.restore();
         }
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final int getOpacity() {
+        return -2;
     }
 
-    public uya(Context context, TL_stars.StarGift starGift) {
-        super(context);
-        Path path = new Path();
-        this.c = path;
-        Paint paint = new Paint(1);
-        this.d = paint;
-        wtb wtbVar = xtb.a;
-        hza hzaVar = new hza(this, starGift, 60, 0.27f);
-        this.a = hzaVar;
-        hzaVar.L = (byte) 3;
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.b = imageReceiver;
-        imageReceiver.q0(gl.M(30.0f));
-        imageReceiver.g0(aea.a(60, "fragment"));
-        paint.setColor(zsb.w0(null, zsb.E6, false));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeWidth(gl.M(2.33f));
-        path.rewind();
-        path.moveTo(0.0f, -gl.M(8.0f));
-        path.lineTo(gl.M(6.166f), 0.0f);
-        path.lineTo(0.0f, gl.M(8.0f));
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

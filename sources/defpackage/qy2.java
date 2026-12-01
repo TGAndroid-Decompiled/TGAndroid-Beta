@@ -1,6 +1,6 @@
 package defpackage;
 public interface qy2 {
-    Object fold(Object obj, gu4 gu4Var);
+    Object fold(Object obj, hu4 hu4Var);
 
     oy2 get(py2 py2Var);
 

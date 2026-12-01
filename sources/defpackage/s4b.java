@@ -1,17 +1,22 @@
 package defpackage;
-public final class s4b {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public long f;
-    public long g;
-    public float h;
-    public float i;
-    public final t4b j;
 
-    public s4b(t4b t4bVar) {
-        this.j = t4bVar;
+import android.os.Bundle;
+import org.telegram.ui.ProfileActivity;
+public final class s4b extends ProfileActivity {
+    public final boolean b7;
+    public final c5b c7;
+
+    public s4b(c5b c5bVar, Bundle bundle, boolean z) {
+        super(bundle, null);
+        this.c7 = c5bVar;
+        this.b7 = z;
+    }
+
+    @Override
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        if (!this.b7) {
+            this.c7.show();
+        }
     }
 }

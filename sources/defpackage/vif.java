@@ -1,23 +1,25 @@
 package defpackage;
-public final class vif extends zof {
+public final class vif extends cpf {
     private static final vif zzb;
     private int zzd;
-    private boolean zze;
-    private boolean zzf;
-    private boolean zzg;
-    private boolean zzh;
-    private int zzi;
-    private int zzj;
-    private boolean zzk;
+    private long zze;
+    private ipf zzf;
+    private ipf zzg;
 
     static {
-        ?? zofVar = new zof();
-        zzb = zofVar;
-        zof.e(vif.class, zofVar);
+        vif vifVar = new vif();
+        zzb = vifVar;
+        cpf.e(vif.class, vifVar);
+    }
+
+    public vif() {
+        gqf gqfVar = gqf.d;
+        this.zzf = gqfVar;
+        this.zzg = gqfVar;
     }
 
     @Override
-    public final Object h(int i, zof zofVar) {
+    public final Object h(int i, cpf cpfVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -28,12 +30,11 @@ public final class vif extends zof {
                         }
                         return zzb;
                     }
-                    return new yof(zzb);
+                    return new bpf(zzb);
                 }
-                return new zof();
+                return new vif();
             }
-            n9f n9fVar = n9f.w;
-            return new wqf(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0000\u0000\u0001ဇ\u0000\u0002ဇ\u0001\u0003ဇ\u0002\u0004ဇ\u0003\u0005᠌\u0004\u0006᠌\u0005\u0007ဇ\u0006", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi", n9fVar, "zzj", n9fVar, "zzk"});
+            return new zqf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0002\u0000\u0001စ\u0000\u0002\u0017\u0003\u0017", new Object[]{"zzd", "zze", "zzf", "zzg"});
         }
         return (byte) 1;
     }

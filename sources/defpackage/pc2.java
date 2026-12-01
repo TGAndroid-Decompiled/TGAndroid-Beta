@@ -15,7 +15,7 @@ public final class pc2 extends OldVideoPlayerRewinder {
 
     @Override
     public final void onRewindCanceled() {
-        wn4 wn4Var;
+        xn4 xn4Var;
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
@@ -30,9 +30,9 @@ public final class pc2 extends OldVideoPlayerRewinder {
                 Drawable[] drawableArr = PhotoViewer.e9;
                 photoViewer.h1(obtain);
                 photoViewer.A1.d(false);
-                yi8 yi8Var = photoViewer.V8;
-                if (yi8Var != null && (wn4Var = yi8Var.e) != null) {
-                    wn4Var.I.d(false);
+                aj8 aj8Var = photoViewer.V8;
+                if (aj8Var != null && (xn4Var = aj8Var.e) != null) {
+                    xn4Var.I.d(false);
                     return;
                 }
                 return;
@@ -41,15 +41,15 @@ public final class pc2 extends OldVideoPlayerRewinder {
 
     @Override
     public final void onRewindStart(boolean z) {
-        wn4 wn4Var;
+        xn4 xn4Var;
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
             case 0:
                 yc2 yc2Var = (yc2) obj;
-                sjc sjcVar = yc2Var.bc;
-                sjcVar.n = new oed(this);
-                sjcVar.c(false);
+                vjc vjcVar = yc2Var.bc;
+                vjcVar.n = new red(this);
+                vjcVar.c(false);
                 yc2Var.bc.b(!z);
                 yc2Var.bc.d(true);
                 yc2Var.invalidate();
@@ -61,19 +61,19 @@ public final class pc2 extends OldVideoPlayerRewinder {
                 photoViewer.A1.b(z2);
                 photoViewer.A1.d(true);
                 photoViewer.f0.invalidate();
-                yi8 yi8Var = photoViewer.V8;
-                if (yi8Var != null && (wn4Var = yi8Var.e) != null) {
-                    sjc sjcVar2 = wn4Var.I;
-                    sjcVar2.c(false);
-                    sjcVar2.b(z2);
-                    sjcVar2.d(true);
-                    un4 un4Var = wn4Var.q;
-                    if (un4Var != null) {
-                        un4Var.invalidate();
+                aj8 aj8Var = photoViewer.V8;
+                if (aj8Var != null && (xn4Var = aj8Var.e) != null) {
+                    vjc vjcVar2 = xn4Var.I;
+                    vjcVar2.c(false);
+                    vjcVar2.b(z2);
+                    vjcVar2.d(true);
+                    vn4 vn4Var = xn4Var.q;
+                    if (vn4Var != null) {
+                        vn4Var.invalidate();
                     }
-                    nn4 nn4Var = wn4Var.o;
-                    if (nn4Var != null) {
-                        nn4Var.invalidate();
+                    on4 on4Var = xn4Var.o;
+                    if (on4Var != null) {
+                        on4Var.invalidate();
                         return;
                     }
                     return;
@@ -84,7 +84,7 @@ public final class pc2 extends OldVideoPlayerRewinder {
 
     @Override
     public final void updateRewindProgressUi(long j, float f, boolean z) {
-        wn4 wn4Var;
+        xn4 xn4Var;
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
@@ -104,18 +104,18 @@ public final class pc2 extends OldVideoPlayerRewinder {
                     photoViewer.q3.h(false, f);
                     photoViewer.r3.invalidate();
                 }
-                yi8 yi8Var = photoViewer.V8;
-                if (yi8Var != null && (wn4Var = yi8Var.e) != null) {
-                    wn4Var.I.e(0L);
+                aj8 aj8Var = photoViewer.V8;
+                if (aj8Var != null && (xn4Var = aj8Var.e) != null) {
+                    xn4Var.I.e(0L);
                     if (z) {
-                        wn4Var.L = f;
-                        un4 un4Var = wn4Var.q;
-                        if (un4Var != null) {
-                            un4Var.invalidate();
+                        xn4Var.L = f;
+                        vn4 vn4Var = xn4Var.q;
+                        if (vn4Var != null) {
+                            vn4Var.invalidate();
                         }
-                        nn4 nn4Var = wn4Var.o;
-                        if (nn4Var != null) {
-                            nn4Var.invalidate();
+                        on4 on4Var = xn4Var.o;
+                        if (on4Var != null) {
+                            on4Var.invalidate();
                             return;
                         }
                         return;

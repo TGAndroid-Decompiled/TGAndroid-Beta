@@ -1,35 +1,29 @@
 package defpackage;
-public enum c1c extends s1c {
+public enum c1c extends v1c {
     public c1c() {
-        super("DoctypePublicIdentifier_doubleQuoted", 56);
+        super("AfterDoctypeName", 53);
     }
 
     @Override
-    public final void c(czb czbVar, wk1 wk1Var) {
-        tyb tybVar = czbVar.m;
-        char d = wk1Var.d();
-        if (d != 0) {
-            if (d != '\"') {
-                nzb nzbVar = s1c.a;
-                if (d != '>') {
-                    if (d != 65535) {
-                        tybVar.f.append(d);
-                        return;
-                    }
-                    czbVar.l(this);
-                    czbVar.j();
-                    czbVar.c = nzbVar;
-                    return;
-                }
-                czbVar.m(this);
-                czbVar.j();
-                czbVar.c = nzbVar;
-                return;
-            }
-            czbVar.c = s1c.w0;
-            return;
+    public final void c(fzb fzbVar, wk1 wk1Var) {
+        boolean j = wk1Var.j();
+        qzb qzbVar = v1c.a;
+        if (j) {
+            fzbVar.l(this);
+            fzbVar.j();
+            fzbVar.c = qzbVar;
+        } else if (wk1Var.n('\t', '\n', '\r', '\f', ' ')) {
+            wk1Var.a();
+        } else if (wk1Var.m('>')) {
+            fzbVar.j();
+            fzbVar.a(qzbVar);
+        } else if (wk1Var.l("PUBLIC")) {
+            fzbVar.c = v1c.s0;
+        } else if (wk1Var.l("SYSTEM")) {
+            fzbVar.c = v1c.y0;
+        } else {
+            fzbVar.m(this);
+            fzbVar.a(v1c.D0);
         }
-        czbVar.m(this);
-        tybVar.f.append((char) 65533);
     }
 }

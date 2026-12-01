@@ -1,3 +1,8 @@
 package defpackage;
-public abstract class ez8 extends dg0 {
+
+import java.io.Serializable;
+public interface ez8 {
+    void D();
+
+    void f(int i, Serializable serializable);
 }

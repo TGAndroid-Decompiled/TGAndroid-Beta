@@ -19,10 +19,10 @@ public final class zf2 implements Runnable {
         long j = this.b;
         switch (b) {
             case 0:
-                p8f.d(p8f.c(j), bitmap);
+                s8f.d(s8f.c(j), bitmap);
                 return;
             default:
-                p8f.d("thumb_" + j, bitmap);
+                s8f.d("thumb_" + j, bitmap);
                 return;
         }
     }

@@ -1,6 +1,4 @@
 package defpackage;
 public interface mf9 {
-    void d();
-
-    void e(nf9 nf9Var);
+    void f(long j, m28 m28Var);
 }

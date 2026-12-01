@@ -1,22 +1,68 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class z76 implements Parcelable {
-    public static final Parcelable.Creator<z76> CREATOR = new s31((byte) 24);
-    public int a;
+import android.view.View;
+import java.util.List;
+public final class z76 {
+    public boolean a;
     public int b;
-    public boolean c;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public int j;
+    public List k;
+    public boolean l;
 
-    @Override
-    public final int describeContents() {
-        return 0;
+    public final void a(View view) {
+        int b;
+        int size = this.k.size();
+        View view2 = null;
+        int i = Integer.MAX_VALUE;
+        for (int i2 = 0; i2 < size; i2++) {
+            View view3 = ((yc9) this.k.get(i2)).a;
+            kc9 kc9Var = (kc9) view3.getLayoutParams();
+            if (view3 != view && !kc9Var.a.j() && (b = (kc9Var.b() - this.d) * this.e) >= 0 && b < i) {
+                view2 = view3;
+                if (b == 0) {
+                    break;
+                }
+                i = b;
+            }
+        }
+        if (view2 == null) {
+            this.d = -1;
+        } else {
+            this.d = ((kc9) view2.getLayoutParams()).b();
+        }
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeInt(this.a);
-        parcel.writeInt(this.b);
-        parcel.writeInt(this.c ? 1 : 0);
+    public final boolean b(vc9 vc9Var) {
+        int i = this.d;
+        if (i >= 0 && i < vc9Var.b()) {
+            return true;
+        }
+        return false;
+    }
+
+    public final View c(qi2 qi2Var) {
+        List list = this.k;
+        if (list != null) {
+            int size = list.size();
+            for (int i = 0; i < size; i++) {
+                View view = ((yc9) this.k.get(i)).a;
+                kc9 kc9Var = (kc9) view.getLayoutParams();
+                if (!kc9Var.a.j() && this.d == kc9Var.b()) {
+                    a(view);
+                    return view;
+                }
+            }
+            return null;
+        }
+        View view2 = qi2Var.k(this.d, Long.MAX_VALUE).a;
+        this.d += this.e;
+        return view2;
     }
 }

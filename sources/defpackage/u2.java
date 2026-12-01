@@ -12,8 +12,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 public abstract class u2 implements bb6 {
     public static final boolean d;
-    public static final l56 e;
-    public static final gvd f;
+    public static final m56 e;
+    public static final jvd f;
     public static final Object h;
     public volatile Object a;
     public volatile l2 b;
@@ -29,7 +29,7 @@ public abstract class u2 implements bb6 {
             z = false;
         }
         d = z;
-        e = new l56(u2.class, (byte) 0);
+        e = new m56(u2.class, (byte) 0);
         Throwable th2 = null;
         try {
             th = null;
@@ -45,11 +45,11 @@ public abstract class u2 implements bb6 {
         }
         f = m2Var;
         if (th2 != null) {
-            l56 l56Var = e;
-            Logger a = l56Var.a();
+            m56 m56Var = e;
+            Logger a = m56Var.a();
             Level level = Level.SEVERE;
             a.log(level, "UnsafeAtomicHelper is broken!", th);
-            l56Var.a().log(level, "SafeAtomicHelper is broken!", th2);
+            m56Var.a().log(level, "SafeAtomicHelper is broken!", th2);
         }
         h = new Object();
     }
@@ -348,7 +348,7 @@ public abstract class u2 implements bb6 {
             n2 n2Var = new n2(this, bb6Var);
             if (f.b(this, null, n2Var)) {
                 try {
-                    bb6Var.b(n2Var, sp3.a);
+                    bb6Var.b(n2Var, tp3.a);
                     return true;
                 } catch (Throwable th) {
                     try {
@@ -388,9 +388,9 @@ public abstract class u2 implements bb6 {
             if (t2Var2 != t2Var) {
                 t2 t2Var3 = new t2();
                 do {
-                    gvd gvdVar = f;
-                    gvdVar.f(t2Var3, t2Var2);
-                    if (gvdVar.c(this, t2Var2, t2Var3)) {
+                    jvd jvdVar = f;
+                    jvdVar.f(t2Var3, t2Var2);
+                    if (jvdVar.c(this, t2Var2, t2Var3)) {
                         do {
                             LockSupport.park(this);
                             if (!Thread.interrupted()) {

@@ -1,43 +1,46 @@
 package defpackage;
-public abstract class zhb {
-    public static final String[] a;
-    public static final byte[] b;
-
-    static {
-        String[] strArr = new String[93];
-        for (int i = 0; i < 32; i++) {
-            strArr[i] = "\\u" + a(i >> 12) + a(i >> 8) + a(i >> 4) + a(i);
+public final class zhb implements vf3 {
+    @Override
+    public final void a(tpb tpbVar, tpb tpbVar2, int i) {
+        fm6 fm6Var = new fm6();
+        for (fm6 fm6Var2 = (fm6) tpbVar.f; fm6Var2 != null && fm6Var2 != tpbVar2; fm6Var2 = (fm6) fm6Var2.f) {
+            fm6Var.b(fm6Var2);
         }
-        strArr[34] = "\\\"";
-        strArr[92] = "\\\\";
-        strArr[9] = "\\t";
-        strArr[8] = "\\b";
-        strArr[10] = "\\n";
-        strArr[13] = "\\r";
-        strArr[12] = "\\f";
-        a = strArr;
-        byte[] bArr = new byte[93];
-        for (int i2 = 0; i2 < 32; i2++) {
-            bArr[i2] = 1;
+        fm6Var.g();
+        fm6 fm6Var3 = (fm6) tpbVar.f;
+        fm6Var.f = fm6Var3;
+        if (fm6Var3 != null) {
+            fm6Var3.e = fm6Var;
         }
-        bArr[34] = 34;
-        bArr[92] = 92;
-        bArr[9] = 116;
-        bArr[8] = 98;
-        bArr[10] = 110;
-        bArr[13] = 114;
-        bArr[12] = 102;
-        b = bArr;
+        fm6Var.e = tpbVar;
+        tpbVar.f = fm6Var;
+        fm6 fm6Var4 = (fm6) tpbVar.b;
+        fm6Var.b = fm6Var4;
+        if (((fm6) fm6Var.f) == null) {
+            fm6Var4.d = fm6Var;
+        }
     }
 
-    public static final char a(int i) {
-        int i2;
-        int i3 = i & 15;
-        if (i3 < 10) {
-            i2 = i3 + 48;
-        } else {
-            i2 = i3 + 87;
+    @Override
+    public final char b() {
+        return '~';
+    }
+
+    @Override
+    public final int c() {
+        return 2;
+    }
+
+    @Override
+    public final int d(uf3 uf3Var, uf3 uf3Var2) {
+        if (uf3Var.g >= 2 && uf3Var2.g >= 2) {
+            return 2;
         }
-        return (char) i2;
+        return 0;
+    }
+
+    @Override
+    public final char e() {
+        return '~';
     }
 }

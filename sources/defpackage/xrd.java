@@ -1,17 +1,56 @@
 package defpackage;
-public final class xrd implements dv7 {
-    public static final xrd a = new Object();
 
-    static {
-        ksb.z(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, new jhd(1)), 2)), 3)));
+import android.os.Bundle;
+import android.os.Parcelable;
+public abstract class xrd {
+    public static final int[] a = new int[0];
+    public static final byte[] b = new byte[0];
+
+    public static Parcelable a(String str, Bundle bundle) {
+        ClassLoader classLoader = xrd.class.getClassLoader();
+        w1f.h(classLoader);
+        bundle.setClassLoader(classLoader);
+        Bundle bundle2 = bundle.getBundle("map_state");
+        if (bundle2 == null) {
+            return null;
+        }
+        bundle2.setClassLoader(classLoader);
+        return bundle2.getParcelable(str);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
+    public static void b(Bundle bundle, Bundle bundle2) {
+        if (bundle != null && bundle2 != null) {
+            Parcelable a2 = a("MapOptions", bundle);
+            if (a2 != null) {
+                c(bundle2, "MapOptions", a2);
+            }
+            Parcelable a3 = a("StreetViewPanoramaOptions", bundle);
+            if (a3 != null) {
+                c(bundle2, "StreetViewPanoramaOptions", a3);
+            }
+            Parcelable a4 = a("camera", bundle);
+            if (a4 != null) {
+                c(bundle2, "camera", a4);
+            }
+            if (bundle.containsKey("position")) {
+                bundle2.putString("position", bundle.getString("position"));
+            }
+            if (bundle.containsKey("com.google.android.wearable.compat.extra.LOWBIT_AMBIENT")) {
+                bundle2.putBoolean("com.google.android.wearable.compat.extra.LOWBIT_AMBIENT", bundle.getBoolean("com.google.android.wearable.compat.extra.LOWBIT_AMBIENT", false));
+            }
         }
-        throw new ClassCastException();
+    }
+
+    public static void c(Bundle bundle, String str, Parcelable parcelable) {
+        ClassLoader classLoader = xrd.class.getClassLoader();
+        w1f.h(classLoader);
+        bundle.setClassLoader(classLoader);
+        Bundle bundle2 = bundle.getBundle("map_state");
+        if (bundle2 == null) {
+            bundle2 = new Bundle();
+        }
+        bundle2.setClassLoader(classLoader);
+        bundle2.putParcelable(str, parcelable);
+        bundle.putBundle("map_state", bundle2);
     }
 }

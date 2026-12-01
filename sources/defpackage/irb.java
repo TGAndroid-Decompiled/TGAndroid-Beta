@@ -1,12 +1,28 @@
 package defpackage;
-public interface irb {
-    int getBottom();
 
-    int getTop();
+import android.graphics.Path;
+public class irb extends Path {
+    public float a;
 
-    float getX();
+    private irb() {
+        this.a = 0.0f;
+    }
 
-    float getY();
+    @Override
+    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
+        super.addRect(f, f2, f3, f4, direction);
+        if (f4 > this.a) {
+            this.a = f4;
+        }
+    }
 
-    void invalidate();
+    @Override
+    public final void reset() {
+        super.reset();
+        this.a = 0.0f;
+    }
+
+    public irb(int i) {
+        this();
+    }
 }

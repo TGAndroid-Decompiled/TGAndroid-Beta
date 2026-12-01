@@ -1,20 +1,21 @@
 package defpackage;
-public interface vy9 {
-    xw4 a();
 
-    void b(Object obj, Object obj2);
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.ActionBar.e;
+public abstract class vy9 {
+    public final String a;
 
-    void c(Object obj);
+    public vy9(String str) {
+        this.a = str;
+    }
 
-    boolean d(Object obj);
+    public String a() {
+        return ve6.M0(2131743190, null);
+    }
 
-    boolean e(xw4 xw4Var, xw4 xw4Var2);
+    public abstract String b();
 
-    int f(xw4 xw4Var);
+    public abstract void c(e eVar);
 
-    int g(xw4 xw4Var);
-
-    void h(Object obj, mf0 mf0Var, b94 b94Var);
-
-    void i(Object obj, l25 l25Var);
+    public abstract void d(ImageReceiver imageReceiver);
 }

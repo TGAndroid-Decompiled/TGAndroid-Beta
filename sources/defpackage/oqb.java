@@ -1,29 +1,17 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
-public final class oqb extends MetricAffectingSpan {
-    public TextPaint a;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class oqb extends c4 {
+    public static final Parcelable.Creator<oqb> CREATOR = new zre((byte) 16);
+    public String a;
+    public String b;
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        TextPaint textPaint2 = this.a;
-        textPaint.setColor(textPaint2.getColor());
-        textPaint.setTypeface(textPaint2.getTypeface());
-        textPaint.setFlags(textPaint2.getFlags());
-        textPaint.setTextSize(textPaint2.getTextSize());
-        textPaint.baselineShift = textPaint2.baselineShift;
-        textPaint.bgColor = textPaint2.bgColor;
-    }
-
-    @Override
-    public final void updateMeasureState(TextPaint textPaint) {
-        TextPaint textPaint2 = this.a;
-        textPaint.setColor(textPaint2.getColor());
-        textPaint.setTypeface(textPaint2.getTypeface());
-        textPaint.setFlags(textPaint2.getFlags());
-        textPaint.setTextSize(textPaint2.getTextSize());
-        textPaint.baselineShift = textPaint2.baselineShift;
-        textPaint.bgColor = textPaint2.bgColor;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.l(parcel, 2, this.a);
+        x3f.l(parcel, 3, this.b);
+        x3f.s(parcel, r);
     }
 }

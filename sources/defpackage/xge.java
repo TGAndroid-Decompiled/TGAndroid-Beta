@@ -1,30 +1,97 @@
 package defpackage;
-public final class xge implements dv7 {
-    public static final xge a = new Object();
-    public static final pc4 b = new pc4("durationMs", m00.n(ksb.r(rud.class, new jtd(1))));
-    public static final pc4 c = new pc4("errorCode", m00.n(ksb.r(rud.class, new jtd(2))));
-    public static final pc4 d = new pc4("isColdCall", m00.n(ksb.r(rud.class, new jtd(3))));
-    public static final pc4 e = new pc4("autoManageModelOnBackground", m00.n(ksb.r(rud.class, new jtd(4))));
-    public static final pc4 f = new pc4("autoManageModelOnLowMemory", m00.n(ksb.r(rud.class, new jtd(5))));
-    public static final pc4 g = new pc4("isNnApiEnabled", m00.n(ksb.r(rud.class, new jtd(6))));
-    public static final pc4 h = new pc4("eventsCount", m00.n(ksb.r(rud.class, new jtd(7))));
-    public static final pc4 i = new pc4("otherErrors", m00.n(ksb.r(rud.class, new jtd(8))));
-    public static final pc4 j = new pc4("remoteConfigValueForAcceleration", m00.n(ksb.r(rud.class, new jtd(9))));
-    public static final pc4 k = new pc4("isAccelerated", m00.n(ksb.r(rud.class, new jtd(10))));
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        r1f r1fVar = (r1f) obj;
-        ev7 ev7Var = (ev7) obj2;
-        ev7Var.a(b, r1fVar.a);
-        ev7Var.a(c, r1fVar.b);
-        ev7Var.a(d, r1fVar.c);
-        ev7Var.a(e, r1fVar.d);
-        ev7Var.a(f, r1fVar.e);
-        ev7Var.a(g, null);
-        ev7Var.a(h, null);
-        ev7Var.a(i, null);
-        ev7Var.a(j, null);
-        ev7Var.a(k, null);
+import java.math.RoundingMode;
+import java.util.Arrays;
+public final class xge {
+    public final String a;
+    public final char[] b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final byte[] g;
+    public final boolean h;
+
+    public xge(String str, char[] cArr, byte[] bArr, boolean z) {
+        int numberOfLeadingZeros;
+        this.a = str;
+        cArr.getClass();
+        this.b = cArr;
+        try {
+            int length = cArr.length;
+            RoundingMode roundingMode = RoundingMode.UNNECESSARY;
+            if (length > 0) {
+                switch (bie.a[roundingMode.ordinal()]) {
+                    case 1:
+                        if (((length - 1) & length) != 0) {
+                            throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
+                        }
+                    case 2:
+                    case 3:
+                        numberOfLeadingZeros = 31 - Integer.numberOfLeadingZeros(length);
+                        break;
+                    case 4:
+                    case 5:
+                        numberOfLeadingZeros = 32 - Integer.numberOfLeadingZeros(length - 1);
+                        break;
+                    case 6:
+                    case 7:
+                    case 8:
+                        int numberOfLeadingZeros2 = Integer.numberOfLeadingZeros(length);
+                        numberOfLeadingZeros = (31 - numberOfLeadingZeros2) + ((((-1257966797) >>> numberOfLeadingZeros2) - length) >>> 31);
+                        break;
+                    default:
+                        throw new AssertionError();
+                }
+                this.d = numberOfLeadingZeros;
+                int numberOfTrailingZeros = Integer.numberOfTrailingZeros(numberOfLeadingZeros);
+                int i = 1 << (3 - numberOfTrailingZeros);
+                this.e = i;
+                this.f = numberOfLeadingZeros >> numberOfTrailingZeros;
+                this.c = length - 1;
+                this.g = bArr;
+                boolean[] zArr = new boolean[i];
+                for (int i2 = 0; i2 < this.f; i2++) {
+                    int i3 = this.d;
+                    RoundingMode roundingMode2 = RoundingMode.CEILING;
+                    zArr[ocf.a(i2 << 3, i3)] = true;
+                }
+                this.h = z;
+                return;
+            }
+            throw new IllegalArgumentException("x (0) must be > 0");
+        } catch (ArithmeticException e) {
+            throw new IllegalArgumentException(mm9.j(cArr.length, "Illegal alphabet length "), e);
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof xge) {
+            xge xgeVar = (xge) obj;
+            if (this.h == xgeVar.h && Arrays.equals(this.b, xgeVar.b)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int i;
+        int hashCode = Arrays.hashCode(this.b);
+        if (true != this.h) {
+            i = 1237;
+        } else {
+            i = 1231;
+        }
+        return hashCode + i;
+    }
+
+    public final String toString() {
+        return this.a;
+    }
+
+    public xge(java.lang.String r10, char[] r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xge.<init>(java.lang.String, char[]):void");
     }
 }

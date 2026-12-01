@@ -15,14 +15,14 @@ public final class tz1 extends HashMap {
         switch (this.a) {
             case 0:
                 byte b = ((wz1) this.b).w;
-                o69 o69Var = (o69) super.get(obj);
-                if (o69Var == null) {
+                r69 r69Var = (r69) super.get(obj);
+                if (r69Var == null) {
                     vz1 vz1Var = (vz1) obj;
-                    o69 o69Var2 = new o69(vz1Var.c, gl.M(b), gl.M(b));
-                    put(vz1Var, o69Var2);
-                    return o69Var2;
+                    r69 r69Var2 = new r69(vz1Var.c, gl.M(b), gl.M(b));
+                    put(vz1Var, r69Var2);
+                    return r69Var2;
                 }
-                return o69Var;
+                return r69Var;
             default:
                 return super.get(obj);
         }
@@ -35,7 +35,7 @@ public final class tz1 extends HashMap {
             case 1:
                 String str = (String) obj;
                 String str2 = (String) obj2;
-                HashMap hashMap = ((xn7) this.b).f;
+                HashMap hashMap = ((yn7) this.b).f;
                 if (str == null) {
                     lowerCase = str;
                 } else {

@@ -5,7 +5,7 @@ import android.text.TextWatcher;
 public final class ti1 implements TextWatcher {
     public final byte a;
 
-    public ti1(pcc pccVar) {
+    public ti1(scc sccVar) {
         this.a = (byte) 2;
     }
 

@@ -3,15 +3,15 @@ package defpackage;
 import java.util.concurrent.ConcurrentLinkedQueue;
 import org.telegram.ui.Dictation.DictationAsr;
 public final class yb6 {
-    public final na5 a;
+    public final oa5 a;
     public boolean c;
     public volatile boolean d;
     public Thread e;
     public final ConcurrentLinkedQueue b = new ConcurrentLinkedQueue();
     public long f = 1;
 
-    public yb6(na5 na5Var) {
-        this.a = na5Var;
+    public yb6(oa5 oa5Var) {
+        this.a = oa5Var;
     }
 
     public static boolean a() {

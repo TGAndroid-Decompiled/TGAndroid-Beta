@@ -1,7 +1,5 @@
 package defpackage;
-public final class kkb extends iy5 {
-    @Override
-    public final boolean m(Throwable th) {
-        return false;
-    }
+
+import android.util.AndroidRuntimeException;
+public final class kkb extends AndroidRuntimeException {
 }

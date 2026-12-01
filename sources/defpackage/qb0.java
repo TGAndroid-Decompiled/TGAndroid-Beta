@@ -21,8 +21,8 @@ public final class qb0 extends FrameLayout {
     @Override
     public final void dispatchDraw(Canvas canvas) {
         Paint paint = this.b;
-        zsb.m(paint);
-        paint.setColor(zsb.v0(zsb.G8, this.c.getResourceProvider()));
+        ctb.m(paint);
+        paint.setColor(ctb.v0(ctb.G8, this.c.getResourceProvider()));
         paint.setAlpha((int) (getAlpha() * 255.0f));
         RectF rectF = gl.P;
         rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());

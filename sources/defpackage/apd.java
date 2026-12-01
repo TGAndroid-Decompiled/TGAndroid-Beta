@@ -1,92 +1,18 @@
 package defpackage;
+public abstract class apd {
+    public static final ha4 a;
+    public static final ha4 b;
+    public static final ha4[] c;
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class apd extends tgd {
-    public final hpd c;
-
-    public apd(hpd hpdVar) {
-        super((byte) 1);
-        this.c = hpdVar;
-    }
-
-    @Override
-    public final void T(vr vrVar, String str, String str2, boolean z) {
-        hpd hpdVar = this.c;
-        hpdVar.u = vrVar;
-        hpdVar.v = str;
-        njf njfVar = new njf(new Status(0, null, null, null), vrVar, str, str2, z);
-        synchronized (hpdVar.s) {
-            TaskCompletionSource taskCompletionSource = hpdVar.p;
-            if (taskCompletionSource != null) {
-                taskCompletionSource.setResult(njfVar);
-            }
-            hpdVar.p = null;
-        }
-    }
-
-    @Override
-    public final void V(int i) {
-        this.c.i(i);
-    }
-
-    @Override
-    public final void W(int i) {
-        hpd hpdVar = this.c;
-        hpd.g(hpdVar, i);
-        if (hpdVar.E != null) {
-            hpd.k(hpdVar).post(new kod(this, i, (byte) 2));
-        }
-    }
-
-    @Override
-    public final void X(int i) {
-        hpd.g(this.c, i);
-    }
-
-    @Override
-    public final void Y(ifd ifdVar) {
-        hpd.k(this.c).post(new vu4(this, ifdVar, (byte) 20));
-    }
-
-    @Override
-    public final void Z(int i) {
-        hpd.g(this.c, i);
-    }
-
-    @Override
-    public final void b0(int i) {
-        hpd.k(this.c).post(new kod(this, i, (byte) 1));
-    }
-
-    @Override
-    public final void c0(ufd ufdVar) {
-        hpd.k(this.c).post(new awd(this, ufdVar, (byte) 17));
-    }
-
-    @Override
-    public final void d0(int i) {
-        hpd.k(this.c).post(new kod(this, i, (byte) 0));
-    }
-
-    @Override
-    public final void e0(long j) {
-        hpd.f(this.c, j, 0);
-    }
-
-    @Override
-    public final void f0(int i, long j) {
-        hpd.f(this.c, j, i);
-    }
-
-    @Override
-    public final void h0(int i) {
-        hpd.k(this.c).post(new kod(this, i, (byte) 3));
-    }
-
-    @Override
-    public final void i0(String str, String str2) {
-        hpd.H.b("Receive (type=text, ns=%s) %s", str, str2);
-        hpd.k(this.c).post(new jz1(this, str, str2, false, (byte) 5));
+    static {
+        ha4 ha4Var = new ha4("GET_CREDENTIAL", 1L);
+        a = ha4Var;
+        ha4 ha4Var2 = new ha4("CREDENTIAL_REGISTRY", 1L);
+        ha4 ha4Var3 = new ha4("CLEAR_REGISTRY", 2L);
+        ha4 ha4Var4 = new ha4("CLEAR_CREATION_OPTIONS", 1L);
+        ha4 ha4Var5 = new ha4("CLEAR_CREDENTIAL_STATE", 1L);
+        ha4 ha4Var6 = new ha4("CREATE_CREDENTIAL", 3L);
+        b = ha4Var6;
+        c = new ha4[]{ha4Var, ha4Var2, ha4Var3, ha4Var4, ha4Var5, ha4Var6, new ha4("REGISTER_CREATION_OPTIONS", 1L), new ha4("REGISTER_EXPORT", 1L), new ha4("IMPORT_CREDENTIALS", 1L), new ha4("SIGNAL_CREDENTIAL_STATE", 1L), new ha4("CLEAR_EXPORT", 1L), new ha4("IMPORT_CREDENTIALS_FOR_DEVICE_SETUP", 3L), new ha4("EXPORT_CREDENTIALS_TO_DEVICE_SETUP", 3L), new ha4("GET_CREDENTIAL_TRANSFER_CAPABILITIES", 3L)};
     }
 }

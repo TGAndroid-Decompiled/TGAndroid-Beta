@@ -1,12 +1,6 @@
 package defpackage;
 public final class wo6 {
-    public long a;
-    public long b;
+    public int a;
+    public int b = 5;
     public long c;
-    public boolean d;
-    public long e;
-    public String f;
-    public String g;
-    public String h;
-    public String i;
 }

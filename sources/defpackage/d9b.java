@@ -1,232 +1,275 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Shader;
-import android.text.TextUtils;
+import android.content.Context;
+import android.view.View;
 import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_toncenter;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.Wallet.WalletEngine2;
-public final class d9b implements ihc {
+import org.telegram.ui.PremiumPreviewFragment;
+public final class d9b implements View.OnClickListener {
     public final byte a;
-    public final Object b;
+    public final t9b b;
 
-    public d9b(Object obj, byte b) {
+    public d9b(t9b t9bVar, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = t9bVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        long duration;
-        float f;
-        float f2;
-        lec lecVar;
+    public final void onClick(View view) {
+        boolean z;
+        TLRPC.StickerSet stickerSet;
+        int i;
+        kqa kqaVar;
         byte b = this.a;
-        Object obj3 = this.b;
+        t9b t9bVar = this.b;
         switch (b) {
             case 0:
-                q9b q9bVar = (q9b) obj3;
-                CharSequence charSequence = (CharSequence) obj;
-                q9bVar.m1.setText(charSequence);
-                TLRPC.TL_stickers_renameStickerSet tL_stickers_renameStickerSet = new TLRPC.TL_stickers_renameStickerSet();
-                tL_stickers_renameStickerSet.stickerset = nv6.b0(q9bVar.I1.set);
-                tL_stickers_renameStickerSet.title = charSequence.toString();
-                ConnectionsManager.getInstance(yfc.t0).sendRequest(tL_stickers_renameStickerSet, new ih1((phc) obj2, (byte) 3));
+                t9bVar.dismiss();
                 return;
             case 1:
-                odb odbVar = (odb) obj3;
-                ArrayList arrayList = (ArrayList) obj;
-                lec lecVar2 = (lec) obj2;
-                if (odbVar.Y1 || odbVar.X1 != null) {
-                    TLRPC.WebPage webPage = odbVar.X1;
-                    jdb jdbVar = new jdb(odbVar, (byte) 0);
-                    int i = mdb.b;
-                    cdc K = cdc.K(mdb.class);
-                    K.H = webPage;
-                    K.E = jdbVar;
-                    arrayList.add(K);
+                ov6 d0 = ov6.d0(t9bVar.a);
+                TLRPC.TL_messages_stickerSet tL_messages_stickerSet = t9bVar.I1;
+                if (tL_messages_stickerSet != null && d0.D0(tL_messages_stickerSet.set.id, true)) {
+                    z = false;
+                } else {
+                    z = true;
                 }
-                arrayList.add(cdc.k(odbVar.P1));
-                arrayList.add(cdc.B(1, null));
-                cdc i2 = cdc.i(2, ue6.M0(2131744283, null));
-                i2.L(odbVar.d2);
-                arrayList.add(i2);
-                if (odbVar.d2) {
-                    arrayList.add(cdc.k(odbVar.Q1));
+                TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = t9bVar.I1;
+                if (tL_messages_stickerSet2 != null && (stickerSet = tL_messages_stickerSet2.set) != null && stickerSet.creator && t9bVar.o1 == null) {
+                    t9bVar.n1.e(3, 2131232800, ve6.M0(2131744500, null));
+                    t9bVar.n1.e(4, 2131232124, ve6.M0(2131751221, null));
+                    if (z) {
+                        t9bVar.o1 = t9bVar.n1.e(5, 2131232116, ve6.M0(2131751555, null));
+                    } else {
+                        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(0, 0, t9bVar.H0, t9bVar.getContext());
+                        actionBarPopupWindow$ActionBarPopupWindowLayout.setFitItems(true);
+                        r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 2131232065, ve6.M0(2131753741, null), false, t9bVar.H0).setOnClickListener(new d9b(t9bVar, (byte) 4));
+                        a8 c = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, ve6.M0(2131744510, null), false, t9bVar.H0);
+                        int i2 = ctb.q7;
+                        t9bVar.Q(i2);
+                        c.c(i2, i2);
+                        c.h(0.1f, i2);
+                        r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, ve6.M0(2131744503, null), false, t9bVar.H0).setOnClickListener(new d9b(t9bVar, (byte) 5));
+                        c.setOnClickListener(new d9b(t9bVar, (byte) 6));
+                        t9bVar.o1 = t9bVar.n1.i(2131232116, null, ve6.M0(2131751555, null), actionBarPopupWindow$ActionBarPopupWindowLayout);
+                    }
+                    t9bVar.n1.a(-1);
+                    v67 v67Var = new v67(t9bVar.a, 4, t9bVar.H0, t9bVar.getContext(), new ArrayList());
+                    v67Var.setOnClickListener(new d9b(t9bVar, (byte) 7));
+                    v67Var.setTag(2131296439, 1);
+                    r7 r7Var = t9bVar.n1;
+                    r7Var.q();
+                    r7Var.b.a(v67Var, new LinearLayout.LayoutParams(-1, -2));
+                    int v0 = ctb.v0(ctb.q7, t9bVar.H0);
+                    t9bVar.o1.d(v0, v0);
+                    t9bVar.o1.setSelectorColor(ctb.p1(0.1f, v0));
+                    if (t9bVar.o1.getRightIcon() != null) {
+                        t9bVar.o1.getRightIcon().setColorFilter(v0);
+                    }
                 }
-                arrayList.add(cdc.B(3, null));
-                arrayList.add(cdc.k(odbVar.R1));
+                if (t9bVar.n1.getPopupLayout() != null) {
+                    t9bVar.n1.getPopupLayout().requestLayout();
+                }
+                t9bVar.n1.U(null, null);
                 return;
             case 2:
-                rgb rgbVar = (rgb) obj3;
-                Boolean bool = (Boolean) obj;
-                Float f3 = (Float) obj2;
-                if (rgbVar.Y0.getDuration() < 100) {
-                    duration = rgbVar.L1.h0;
-                } else {
-                    duration = rgbVar.Y0.getDuration();
-                }
-                float floatValue = ((f3.floatValue() / 0.96f) * 0.04f) + f3.floatValue();
-                zcb zcbVar = rgbVar.L1;
-                float f4 = zcbVar.a0;
-                float f5 = zcbVar.Z;
-                float f6 = (f4 - f5) * floatValue;
-                float f7 = (float) duration;
-                long j = f6 * f7;
-                ggb ggbVar = rgbVar.Y0;
-                long j2 = (f5 * f7) + ((float) j);
-                rgbVar.N1 = j2;
-                ggbVar.m(j2);
-                vfb vfbVar = rgbVar.w1;
-                if (vfbVar != null) {
-                    vfbVar.setCoverTime(rgbVar.N1);
-                }
-                zcb zcbVar2 = rgbVar.L1;
-                if (zcbVar2 != null && zcbVar2.g) {
-                    zcbVar2.j = true;
-                    return;
-                }
+                t9bVar.D0();
                 return;
             case 3:
-                ((akb) obj3).Y((ArrayList) obj, (lec) obj2);
+                if (t9bVar.O1 != null) {
+                    t9bVar.H0(t9bVar.K1);
+                    t9bVar.D0();
+                    t9bVar.K1 = null;
+                    return;
+                }
+                t9bVar.R1.e(t9bVar.J1, null, t9bVar.I1, null, t9bVar.Y1, true, 0, 0);
+                t9bVar.dismiss();
                 return;
             case 4:
-                ((smb) obj3).C0((ArrayList) obj, (lec) obj2);
+                t9bVar.n1.getPopupLayout().getSwipeBack().b(true);
                 return;
             case 5:
-                rmb rmbVar = (rmb) obj3;
-                ArrayList arrayList2 = (ArrayList) obj;
-                lec lecVar3 = (lec) obj2;
-                arrayList2.add(cdc.k(rmbVar.P1));
-                arrayList2.add(cdc.k(rmbVar.Q1));
+                t9bVar.n1.p();
+                t9bVar.dismiss();
+                ov6.d0(t9bVar.a).i2(t9bVar.getContext(), t9bVar.I1, 1, t9bVar.B1, true, true);
                 return;
             case 6:
-                ((dxb) obj3).b((short[]) obj, ((Integer) obj2).intValue());
+                t9bVar.n1.p();
+                y9b.b(t9bVar.I1.set, t9bVar.H0, t9bVar.getContext(), new f9b(t9bVar, (byte) 4));
                 return;
             case 7:
-                ((wxb) obj3).Y((ArrayList) obj, (lec) obj2);
+                t9bVar.n1.p();
+                t9bVar.dismiss();
+                gl.e3(new f9b(t9bVar, (byte) 3), 200L);
                 return;
             case 8:
-                lyb lybVar = (lyb) obj3;
-                c25 c25Var = lybVar.F;
-                Bitmap bitmap = (Bitmap) obj2;
-                lybVar.r = (Bitmap) obj;
-                Paint paint = new Paint(1);
-                lybVar.w = paint;
-                Bitmap bitmap2 = lybVar.r;
-                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-                BitmapShader bitmapShader = new BitmapShader(bitmap2, tileMode, tileMode);
-                lybVar.s = bitmapShader;
-                paint.setShader(bitmapShader);
-                ColorMatrix colorMatrix = new ColorMatrix();
-                if (zsb.I.o()) {
-                    f = 0.05f;
-                } else {
-                    f = 0.25f;
-                }
-                gl.i(colorMatrix, f);
-                if (zsb.I.o()) {
-                    f2 = -0.02f;
-                } else {
-                    f2 = -0.04f;
-                }
-                gl.h(colorMatrix, f2);
-                lybVar.w.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
-                lybVar.x = new Matrix();
-                c25Var.a(bitmap);
-                fl0.d(c25Var, lybVar.b);
-                lybVar.G.d();
-                return;
-            case 9:
-                r8c r8cVar = (r8c) obj3;
-                String str = (String) obj;
-                Boolean bool2 = (Boolean) obj2;
-                b8c b8cVar = r8cVar.u1;
-                q8c q8cVar = r8cVar.D1;
-                if (str != null) {
-                    r8cVar.K1 = false;
-                    r8cVar.v1.setText(r8cVar.H0(str));
-                    q8cVar.D(b8cVar);
+                e eVar = t9bVar.B1;
+                if (eVar != null) {
+                    new np8(eVar, 11, false).show();
                     return;
-                } else if (!r8cVar.I) {
-                    int i3 = 2131743593;
-                    if (r8cVar.K1) {
-                        r8cVar.dismiss();
-                        kr7 e = kr7.e();
-                        if (bool2.booleanValue()) {
-                            i3 = 2131743594;
+                } else if (t9bVar.getContext() instanceof LaunchActivity) {
+                    ((LaunchActivity) t9bVar.getContext()).t0(new PremiumPreviewFragment(0, null));
+                    return;
+                } else {
+                    return;
+                }
+            case 9:
+                ig5 ig5Var = t9bVar.T1;
+                ng5 ng5Var = ig5Var.c;
+                b86 b86Var = ng5Var.h;
+                boolean z2 = ng5Var.O;
+                int K0 = b86Var.K0();
+                db9 db9Var = (db9) ng5Var.d.L(K0);
+                if (db9Var != null) {
+                    i = db9Var.a.getTop();
+                } else {
+                    i = Integer.MAX_VALUE;
+                }
+                int i3 = ng5Var.n;
+                if (ig5Var.a) {
+                    ng5Var.r = null;
+                    ng5Var.s = true;
+                } else {
+                    ng5Var.r = ig5Var.b;
+                    ng5Var.s = false;
+                }
+                if (z2) {
+                    gl.e3(new kc5(ig5Var, (byte) 7), 350L);
+                }
+                ng5Var.l0();
+                ng5Var.j0(ng5Var.r, true);
+                if (i3 != -1) {
+                    if (!ng5Var.N) {
+                        for (int i4 = 0; i4 < ng5Var.d.getChildCount(); i4++) {
+                            View childAt = ng5Var.d.getChildAt(i4);
+                            if (ng5Var.d.U(childAt).b() == ng5Var.F + i3) {
+                                ((q8b) childAt).b(false, true);
+                            }
                         }
-                        e.k(296, 1, ue6.M0(i3, null));
+                    }
+                    ng5Var.e.g(i3);
+                }
+                if (ng5Var.n != -1) {
+                    if (!ng5Var.N) {
+                        for (int i5 = 0; i5 < ng5Var.d.getChildCount(); i5++) {
+                            View childAt2 = ng5Var.d.getChildAt(i5);
+                            if (ng5Var.d.U(childAt2).b() == ng5Var.F + ng5Var.n) {
+                                ((q8b) childAt2).b(true, true);
+                            }
+                        }
+                    }
+                    ng5Var.e.g(ng5Var.n);
+                }
+                if (i != Integer.MAX_VALUE && !z2) {
+                    ng5Var.h.g1(K0 + 1, i);
+                }
+                if (ng5Var.N) {
+                    ng5Var.M.P("", false);
+                    kqaVar = ((e) ng5Var).simpleActionBar;
+                    kqaVar.x(true);
+                }
+                t9bVar.dismiss();
+                return;
+            case 10:
+                t9bVar.dismiss();
+                r9b r9bVar = t9bVar.S1;
+                if (r9bVar != null) {
+                    r9bVar.a();
+                }
+                if (t9bVar.L1 != null) {
+                    Runnable runnable = (Runnable) ov6.d0(t9bVar.a).U.f(t9bVar.L1.id);
+                    if (runnable != null) {
+                        runnable.run();
                         return;
                     }
-                    p31 p31Var = new p31((FrameLayout) r8cVar.b, r8cVar.H0);
-                    if (bool2.booleanValue()) {
-                        i3 = 2131743594;
-                    }
-                    ksb.y(null, i3, p31Var, null);
-                    m8c m8cVar = r8cVar.s1.e;
-                    String str2 = r8cVar.r1;
-                    r8cVar.q1 = str2;
-                    m8cVar.setText(r8c.E0(str2, null, null));
-                    q8cVar.D(b8cVar);
-                    return;
-                } else {
+                    TLRPC.TL_messages_installStickerSet tL_messages_installStickerSet = new TLRPC.TL_messages_installStickerSet();
+                    tL_messages_installStickerSet.stickerset = t9bVar.L1;
+                    ConnectionsManager.getInstance(t9bVar.a).sendRequest(tL_messages_installStickerSet, new ru9(t9bVar, (byte) 7));
                     return;
                 }
-            case 10:
-                ((nec) obj3).Y((ArrayList) obj, (lec) obj2);
                 return;
             case 11:
-                zvc zvcVar = (zvc) obj3;
-                TL_account.Password password = (TL_account.Password) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (password != null) {
-                    zvcVar.a1 = true;
-                    zvcVar.b1 = password.has_password;
-                    va vaVar = zvcVar.a;
-                    if (vaVar != null && (lecVar = vaVar.g3) != null) {
-                        lecVar.O(true);
-                        return;
-                    }
+                if (t9bVar.H1) {
+                    t9bVar.A0();
+                    return;
+                } else {
+                    t9bVar.C0();
                     return;
                 }
-                return;
             case 12:
-                ouc oucVar = (ouc) obj3;
-                TL_toncenter.onrampSession onrampsession = (TL_toncenter.onrampSession) obj;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                if (onrampsession != null && !TextUtils.isEmpty(onrampsession.url)) {
-                    oucVar.a(null);
-                    e S = LaunchActivity.S();
-                    if (S != null) {
-                        y01.u(S.getContext(), onrampsession.url);
-                        return;
-                    }
-                    return;
-                }
-                oucVar.a((tL_error2 == null || (r9 = tL_error2.text) == null) ? "NO_SESSION" : "NO_SESSION");
+                t9bVar.dismiss();
+                ov6.d0(t9bVar.a).i2(t9bVar.getContext(), t9bVar.I1, 1, t9bVar.B1, true, t9bVar.Z1);
                 return;
             case 13:
-                WalletEngine2.HttpTransport.lambda$execute$0((org.telegram.ui.Wallet.e) obj3, (TL_toncenter.apiResponse) obj, (TLRPC.TL_error) obj2);
-                return;
-            case 14:
-                String str3 = (String) obj;
-                Boolean bool3 = (Boolean) obj2;
-                ((szc) obj3).h = false;
+                t9bVar.dismiss();
+                ov6.d0(t9bVar.a).i2(t9bVar.getContext(), t9bVar.I1, 0, t9bVar.B1, true, t9bVar.Z1);
                 return;
             default:
-                ((en3) obj3).a((TLRPC.TL_messages_botWidgetQueryAnswer) obj, (TLRPC.TL_error) obj2);
+                t9b t9bVar2 = this.b;
+                Context context = t9bVar2.getContext();
+                int[] iArr = {0};
+                FrameLayout frameLayout = new FrameLayout(context);
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(context);
+                String M0 = ve6.M0(2131748985, null);
+                hd hdVar = alertDialog$Builder.a;
+                hdVar.S = M0;
+                alertDialog$Builder.j(ve6.M0(2131747973, null), new dw9((byte) 27));
+                LinearLayout linearLayout = new LinearLayout(context);
+                linearLayout.setOrientation(1);
+                alertDialog$Builder.n(linearLayout);
+                linearLayout.addView(frameLayout, uxe.t(-1, 36, 51, 24, 6, 24, 0));
+                TextView textView = new TextView(context);
+                TextView textView2 = new TextView(context);
+                textView2.setTextSize(1, 16.0f);
+                aub.X(textView2, ctb.t5, t9bVar2.H0);
+                textView2.setMaxLines(1);
+                textView2.setLines(1);
+                textView2.setText("t.me/addstickers/");
+                textView2.setInputType(16385);
+                textView2.setGravity(51);
+                textView2.setSingleLine(true);
+                textView2.setVisibility(4);
+                textView2.setImeOptions(6);
+                textView2.setPadding(0, gl.M(4.0f), 0, 0);
+                frameLayout.addView(textView2, uxe.e(-2, 36, 51));
+                EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
+                editTextBoldCursor.setBackground(null);
+                aub.F(editTextBoldCursor, ctb.u5, ctb.v5, ctb.q7, null);
+                editTextBoldCursor.setTextSize(1, 16.0f);
+                aub.X(editTextBoldCursor, ctb.j5, t9bVar2.H0);
+                editTextBoldCursor.setMaxLines(1);
+                editTextBoldCursor.setLines(1);
+                editTextBoldCursor.setInputType(16385);
+                editTextBoldCursor.setGravity(51);
+                editTextBoldCursor.setSingleLine(true);
+                editTextBoldCursor.setImeOptions(5);
+                aub.l(editTextBoldCursor, 30, ctb.G6, t9bVar2.H0);
+                editTextBoldCursor.setCursorSize(gl.M(20.0f));
+                editTextBoldCursor.setCursorWidth(1.5f);
+                editTextBoldCursor.setPadding(0, gl.M(4.0f), 0, 0);
+                editTextBoldCursor.addTextChangedListener(new m48(t9bVar2, iArr, textView, editTextBoldCursor));
+                frameLayout.addView(editTextBoldCursor, uxe.e(-1, 36, 51));
+                editTextBoldCursor.setOnEditorActionListener(new cg4(alertDialog$Builder, (byte) 3));
+                editTextBoldCursor.setSelection(editTextBoldCursor.length());
+                alertDialog$Builder.g(ve6.M0(2131752562, null), new bg4(editTextBoldCursor, (byte) 5));
+                textView.setText(gl.T2(ve6.M0(2131748984, null)));
+                textView.setTextSize(1, 14.0f);
+                textView.setPadding(gl.M(23.0f), gl.M(12.0f), gl.M(23.0f), gl.M(6.0f));
+                aub.X(textView, ctb.q5, t9bVar2.H0);
+                linearLayout.addView(textView, uxe.o(-1, -2));
+                hdVar.setOnShowListener(new dg4(editTextBoldCursor, (byte) 3));
+                hdVar.show();
+                editTextBoldCursor.requestFocus();
+                hdVar.c(-1).setOnClickListener(new wf(t9bVar2, iArr, editTextBoldCursor, textView, textView2, alertDialog$Builder, (byte) 4));
                 return;
         }
     }

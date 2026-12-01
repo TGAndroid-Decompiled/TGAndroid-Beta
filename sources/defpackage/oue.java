@@ -1,17 +1,14 @@
 package defpackage;
-public final class oue implements dv7 {
-    public static final oue a = new Object();
 
-    static {
-        ksb.z(ksb.q(nsd.class, new hqd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class oue {
+    public static void a(Parcel parcel, Parcelable parcelable) {
+        if (parcelable != null) {
+            parcel.writeInt(1);
+            parcelable.writeToParcel(parcel, 0);
+            return;
         }
-        throw new ClassCastException();
+        parcel.writeInt(0);
     }
 }

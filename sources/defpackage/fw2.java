@@ -40,7 +40,7 @@ public final class fw2 implements Runnable {
     public final void run() {
         String concat;
         String str;
-        qb9 qb9Var;
+        tb9 tb9Var;
         float f;
         long j;
         int i = 0;
@@ -77,17 +77,17 @@ public final class fw2 implements Runnable {
                         }
                     }
                     if (r11.a) {
-                        zd4.b("migrated contacts " + hashMap.size() + " of " + sparseArray.size());
+                        ae4.b("migrated contacts " + hashMap.size() + " of " + sparseArray.size());
                     }
                     pw2Var.getMessagesStorage().a1(hashMap, true, false);
                     return;
                 }
                 return;
             case 1:
-                qb9 qb9Var2 = (qb9) this.b;
+                tb9 tb9Var2 = (tb9) this.b;
                 Object obj = this.c;
-                if (qb9Var2 != null) {
-                    qb9Var2.setOnItemClickListener((eb9) obj);
+                if (tb9Var2 != null) {
+                    tb9Var2.setOnItemClickListener((hb9) obj);
                     return;
                 }
                 return;
@@ -147,8 +147,8 @@ public final class fw2 implements Runnable {
                 oz2 oz2Var = (oz2) h42Var2.n;
                 if (oz2Var.f) {
                     h42Var2.e = arrayList3;
-                    if (oz2Var.e && (qb9Var = oz2Var.a) != null) {
-                        yb9 adapter = qb9Var.getAdapter();
+                    if (oz2Var.e && (tb9Var = oz2Var.a) != null) {
+                        bc9 adapter = tb9Var.getAdapter();
                         h42 h42Var3 = oz2Var.d;
                         if (adapter != h42Var3) {
                             oz2Var.a.setAdapter(h42Var3);
@@ -164,7 +164,7 @@ public final class fw2 implements Runnable {
                 return;
             case 5:
                 as2 as2Var = ((b03) ((nd1) this.b).f).d;
-                String b = w06.b(1024, (String) this.c);
+                String b = x06.b(1024, (String) this.c);
                 synchronized (((AtomicMarkableReference) as2Var.h)) {
                     String str7 = (String) ((AtomicMarkableReference) as2Var.h).getReference();
                     if (b == null) {
@@ -176,7 +176,7 @@ public final class fw2 implements Runnable {
                     }
                     if (!equals) {
                         ((AtomicMarkableReference) as2Var.h).set(b, true);
-                        ((l13) ((u07) as2Var.b).c).a(new cxb(as2Var, (byte) 17));
+                        ((l13) ((v07) as2Var.b).c).a(new ixb(as2Var, (byte) 15));
                         return;
                     }
                     return;
@@ -196,13 +196,13 @@ public final class fw2 implements Runnable {
                         Log.w("FirebaseCrashlytics", "Tried to write a non-fatal exception while no session was open.", null);
                         return;
                     }
-                    m64 m64Var = new m64(e, j2, map);
-                    zea zeaVar = b03Var.m;
+                    n64 n64Var = new n64(e, j2, map);
+                    cfa cfaVar = b03Var.m;
                     String concat2 = "Persisting non-fatal event for session ".concat(e);
                     if (Log.isLoggable("FirebaseCrashlytics", 2)) {
                         Log.v("FirebaseCrashlytics", concat2, null);
                     }
-                    zeaVar.g(th, currentThread, "error", m64Var, false);
+                    cfaVar.g(th, currentThread, "error", n64Var, false);
                     return;
                 }
                 return;
@@ -211,20 +211,20 @@ public final class fw2 implements Runnable {
                 y01.u((Context) this.c, "https://t.me/BotFather?start=deletebot");
                 return;
             case 8:
-                hv3 hv3Var = (hv3) this.b;
+                iv3 iv3Var = (iv3) this.b;
                 TreeSet treeSet = (TreeSet) this.c;
-                String charSequence = hv3Var.getText().toString();
+                String charSequence = iv3Var.getText().toString();
                 String str8 = "bot";
                 str8 = (w13.a(charSequence, "bot") || w13.c(charSequence, treeSet) != null) ? "" : "";
-                gv3 gv3Var = hv3Var.d;
-                gv3Var.setRightText(str8);
+                hv3 hv3Var = iv3Var.d;
+                hv3Var.setRightText(str8);
                 int M = gl.M(15.0f);
                 if (TextUtils.isEmpty(str8)) {
                     f = 21.0f;
                 } else {
                     f = 63.0f;
                 }
-                gv3Var.setPadding(0, M, gl.M(f), gl.M(15.0f));
+                hv3Var.setPadding(0, M, gl.M(f), gl.M(15.0f));
                 return;
             case 9:
                 fg7.s1(((n23) this.b).a).Y3((TLRPC.Updates) this.c, false);
@@ -239,7 +239,7 @@ public final class fw2 implements Runnable {
                     l33Var.onResult(h23Var);
                     return;
                 } else {
-                    uu5.e("callback");
+                    vu5.e("callback");
                     throw null;
                 }
             case 12:
@@ -258,19 +258,19 @@ public final class fw2 implements Runnable {
                     obj3.a |= 256;
                     obj3.b = 0;
                     obj3.c = spannableStringBuilder.length();
-                    c33Var.U1.setSpan(new srb(obj3, 0), 0, c33Var.U1.length(), 0);
+                    c33Var.U1.setSpan(new vrb(obj3, 0), 0, c33Var.U1.length(), 0);
                     c33Var.V1.O(false);
                     return;
                 }
                 return;
             case 14:
-                ((t33) this.b).e().a((lx4) this.c);
+                ((t33) this.b).e().a((mx4) this.c);
                 return;
             case 15:
-                ((t33) this.b).e().onResult((px4) this.c);
+                ((t33) this.b).e().onResult((qx4) this.c);
                 return;
             case 16:
-                ((t33) this.b).e().a(((fd9) this.c).a);
+                ((t33) this.b).e().a(((id9) this.c).a);
                 return;
             case 17:
                 ((l33) this.b).a(this.c);
@@ -282,22 +282,22 @@ public final class fw2 implements Runnable {
                     l33Var2.onResult(y23Var);
                     return;
                 } else {
-                    uu5.e("callback");
+                    vu5.e("callback");
                     throw null;
                 }
             case 19:
                 CredentialProviderPlayServicesImpl.m3$r8$lambda$YStfLpvTYNV4aBlhmDnsDCQbtg((l33) this.b, (Exception) this.c);
                 return;
             case 20:
-                CredentialProviderPlayServicesImpl.$r8$lambda$6hgEWG45v25sqOSwyxD9AA8BabI((l33) this.b, (fd9) this.c);
+                CredentialProviderPlayServicesImpl.$r8$lambda$6hgEWG45v25sqOSwyxD9AA8BabI((l33) this.b, (id9) this.c);
                 return;
             case 21:
                 k63 k63Var = (k63) this.b;
-                w89 w89Var = (w89) this.c;
+                y89 y89Var = (y89) this.c;
                 k63Var.l = true;
                 k63Var.a.invalidate();
-                w89Var.d1 = false;
-                w89Var.invalidate();
+                y89Var.d1 = false;
+                y89Var.invalidate();
                 k63Var.c(true);
                 return;
             case 22:
@@ -319,26 +319,26 @@ public final class fw2 implements Runnable {
                 return;
             case 24:
                 pa3 pa3Var = (pa3) this.b;
-                fl6 fl6Var = (fl6) this.c;
+                gl6 gl6Var = (gl6) this.c;
                 qa3 qa3Var = pa3Var.Q2;
                 Activity parentActivity = qa3Var.getParentActivity();
-                h94 h94Var = qa3Var.b;
-                int m = fl6Var.m();
-                if (fl6Var.m() == 1) {
-                    j = ((TLRPC.Dialog) fl6Var.n(0)).id;
+                i94 i94Var = qa3Var.b;
+                int m = gl6Var.m();
+                if (gl6Var.m() == 1) {
+                    j = ((TLRPC.Dialog) gl6Var.n(0)).id;
                 } else {
                     j = 0;
                 }
-                p31.x(parentActivity, h94Var, m, j, zsb.v0(zsb.wj, pa3Var.H0), zsb.v0(zsb.yj, pa3Var.H0)).j();
+                p31.x(parentActivity, i94Var, m, j, ctb.v0(ctb.wj, pa3Var.H0), ctb.v0(ctb.yj, pa3Var.H0)).j();
                 return;
             case 25:
                 bc3 bc3Var = (bc3) this.b;
-                jq4 jq4Var = (jq4) this.c;
+                kq4 kq4Var = (kq4) this.c;
                 cc3 cc3Var = bc3Var.d;
                 if (cc3Var.F != 0 && !bc3Var.c) {
                     Looper looper = cc3Var.J;
                     looper.getClass();
-                    bc3Var.b = cc3Var.b(looper, bc3Var.a, jq4Var, false);
+                    bc3Var.b = cc3Var.b(looper, bc3Var.a, kq4Var, false);
                     cc3Var.y.add(bc3Var);
                     return;
                 }
@@ -357,26 +357,26 @@ public final class fw2 implements Runnable {
                 ge3 ge3Var = (ge3) ((ee3) this.b).c;
                 ge3Var.a();
                 ge3Var.c();
-                int w0 = zsb.w0(null, zsb.q6, false);
-                o69 o69Var = ge3Var.d;
-                o69Var.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.SRC_IN));
-                boolean i1 = zsb.i1();
-                spb spbVar = ge3Var.e;
+                int w0 = ctb.w0(null, ctb.q6, false);
+                r69 r69Var = ge3Var.d;
+                r69Var.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.SRC_IN));
+                boolean i1 = ctb.i1();
+                vpb vpbVar = ge3Var.e;
                 if (i1) {
-                    spbVar.p(ue6.M0(2131745186, null), o69Var, true);
-                    spbVar.x += 2;
+                    vpbVar.p(ve6.M0(2131745186, null), r69Var, true);
+                    vpbVar.x += 2;
                 } else {
-                    spbVar.p(ue6.M0(2131745187, null), o69Var, true);
-                    spbVar.x += 2;
+                    vpbVar.p(ve6.M0(2131745187, null), r69Var, true);
+                    vpbVar.x += 2;
                 }
-                zsb.K1(eVar);
+                ctb.K1(eVar);
                 return;
             case 28:
-                ((we3) ((ni2) this.b).c).i.a((hlc) this.c);
+                ((we3) ((ni2) this.b).c).i.a((klc) this.c);
                 return;
             default:
                 Callable callable = (Callable) this.b;
-                jf3 jf3Var = (jf3) ((l25) this.c).a;
+                jf3 jf3Var = (jf3) ((m25) this.c).a;
                 try {
                     jf3Var.k(callable.call());
                     return;
@@ -387,10 +387,10 @@ public final class fw2 implements Runnable {
         }
     }
 
-    public fw2(pa3 pa3Var, fl6 fl6Var, int i) {
+    public fw2(pa3 pa3Var, gl6 gl6Var, int i) {
         this.a = (byte) 24;
         this.b = pa3Var;
-        this.c = fl6Var;
+        this.c = gl6Var;
     }
 
     public fw2(Object obj, Object obj2, byte b) {

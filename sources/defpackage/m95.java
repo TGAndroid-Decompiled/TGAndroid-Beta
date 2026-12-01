@@ -1,39 +1,41 @@
 package defpackage;
-
-import android.graphics.Rect;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public final class m95 extends ec9 {
-    public final jc5 a;
+public final class m95 extends xo {
+    public final jc5 c;
 
     public m95(jc5 jc5Var) {
-        this.a = jc5Var;
+        this.c = jc5Var;
     }
 
     @Override
-    public final void d(Rect rect, View view, RecyclerView recyclerView, sc9 sc9Var) {
-        int i;
-        int S = RecyclerView.S(view);
-        if (S >= 0) {
-            rect.setEmpty();
-            ec5 ec5Var = this.a.E1;
-            int i2 = ec5Var.H;
-            if (S >= i2 && S < ec5Var.I) {
-                int i3 = S - i2;
-                if (jc5.q5) {
-                    i = 6;
-                } else {
-                    i = 2;
-                }
-                int i4 = i3 % i;
-                if (i4 == 0) {
-                    rect.right = gl.M(2.0f);
-                } else if (i4 == i - 1) {
-                    rect.left = gl.M(2.0f);
-                } else {
-                    rect.left = gl.M(1.0f);
-                }
-            }
+    public final int i(int i) {
+        int i2;
+        ec5 ec5Var;
+        int i3;
+        int i4;
+        int i5;
+        if (jc5.q5) {
+            i2 = 6;
+        } else {
+            i2 = 2;
         }
+        if (!jc5.r5 && i >= (i3 = (ec5Var = this.c.E1).H) && i < (i4 = ec5Var.I)) {
+            int i6 = i4 - i3;
+            if (i == i4 - 1 && (jc5.q5 || i6 % 2 != 0)) {
+                i5 = 2;
+            } else {
+                i5 = 1;
+            }
+            if (jc5.q5) {
+                if (i6 == 1) {
+                    return 6;
+                }
+                if (i6 != 2) {
+                    return 2;
+                }
+                return 3;
+            }
+            return i5;
+        }
+        return i2;
     }
 }

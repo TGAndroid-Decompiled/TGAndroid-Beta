@@ -34,7 +34,7 @@ public final class jh2 implements RequestDelegate {
             case 0:
                 oh2 oh2Var = (oh2) this.d;
                 oh2Var.getClass();
-                gl.d3(new vaa(oh2Var, tL_error, tLObject, (int[]) this.e, (ArrayList) this.b, this.c, (TLRPC.User) this.f));
+                gl.d3(new yaa(oh2Var, tL_error, tLObject, (int[]) this.e, (ArrayList) this.b, this.c, (TLRPC.User) this.f));
                 return;
             case 1:
                 pw2 pw2Var = (pw2) this.d;
@@ -44,7 +44,7 @@ public final class jh2 implements RequestDelegate {
                 String str = (String) this.f;
                 if (tL_error == null) {
                     pw2Var.getMessagesController().Y3((TLRPC.Updates) tLObject, false);
-                    ui7 messagesStorage = pw2Var.getMessagesStorage();
+                    vi7 messagesStorage = pw2Var.getMessagesStorage();
                     messagesStorage.getClass();
                     if (!arrayList.isEmpty()) {
                         messagesStorage.a.c(new c51(messagesStorage, arrayList, (byte) 18));
@@ -65,55 +65,55 @@ public final class jh2 implements RequestDelegate {
                 }
                 return;
             case 2:
-                i47 i47Var = (i47) this.d;
+                j47 j47Var = (j47) this.d;
                 TLRPC.TL_chatInviteImporter tL_chatInviteImporter = (TLRPC.TL_chatInviteImporter) this.e;
                 boolean z2 = this.c;
                 TLRPC.User user2 = (TLRPC.User) this.f;
                 TLRPC.TL_messages_hideChatJoinRequest tL_messages_hideChatJoinRequest = (TLRPC.TL_messages_hideChatJoinRequest) this.b;
                 if (tL_error == null) {
-                    fg7.s1(i47Var.k).Y3((TLRPC.TL_updates) tLObject, false);
+                    fg7.s1(j47Var.k).Y3((TLRPC.TL_updates) tLObject, false);
                 }
-                gl.d3(new vaa(i47Var, tL_error, tLObject, tL_chatInviteImporter, z2, user2, tL_messages_hideChatJoinRequest));
+                gl.d3(new yaa(j47Var, tL_error, tLObject, tL_chatInviteImporter, z2, user2, tL_messages_hideChatJoinRequest));
                 return;
             case 3:
-                gl.d3(new qba((kca) this.d, tLObject, (TLRPC.TL_messages_requestUrlAuth) this.e, (ov1) this.b, (String) this.f, this.c, (byte) 0));
+                gl.d3(new tba((nca) this.d, tLObject, (TLRPC.TL_messages_requestUrlAuth) this.e, (ov1) this.b, (String) this.f, this.c, (byte) 0));
                 return;
             case 4:
-                kca kcaVar = (kca) this.d;
+                nca ncaVar = (nca) this.d;
                 boolean z3 = this.c;
-                z77 z77Var = (z77) this.e;
+                a87 a87Var = (a87) this.e;
                 TLRPC.TL_messages_editMessage tL_messages_editMessage = (TLRPC.TL_messages_editMessage) this.b;
                 e eVar = (e) this.f;
                 if (tL_error == null) {
-                    if (z3 && z77Var != null) {
-                        z77Var.A2 = true;
+                    if (z3 && a87Var != null) {
+                        a87Var.A2 = true;
                     }
-                    kcaVar.getMessagesController().Y3((TLRPC.Updates) tLObject, false);
-                    gl.d3(new qt1(kcaVar, z77Var));
+                    ncaVar.getMessagesController().Y3((TLRPC.Updates) tLObject, false);
+                    gl.d3(new qt1(ncaVar, a87Var));
                     return;
                 }
-                if (ue4.r(tL_error.text)) {
+                if (ve4.r(tL_error.text)) {
                     String str2 = tL_error.text;
-                    ge7 ge7Var = new ge7(kcaVar, tL_messages_editMessage, z77Var, eVar, z3);
-                    if (z77Var != null && (tL_inputRichMessage = tL_messages_editMessage.rich_message) != null) {
+                    ge7 ge7Var = new ge7(ncaVar, tL_messages_editMessage, a87Var, eVar, z3);
+                    if (a87Var != null && (tL_inputRichMessage = tL_messages_editMessage.rich_message) != null) {
                         ArrayList arrayList3 = new ArrayList(tL_inputRichMessage.documents.size() + tL_inputRichMessage.photos.size());
                         arrayList3.addAll(tL_inputRichMessage.photos);
                         arrayList3.addAll(tL_inputRichMessage.documents);
                         if (!arrayList3.isEmpty()) {
-                            int c = ue4.c(str2);
-                            kcaVar.getFileRefController().u(new Object[]{arrayList3.get((c < 0 || c >= arrayList3.size()) ? 0 : 0), ge7Var}, z77Var);
+                            int c = ve4.c(str2);
+                            ncaVar.getFileRefController().u(new Object[]{arrayList3.get((c < 0 || c >= arrayList3.size()) ? 0 : 0), ge7Var}, a87Var);
                             return;
                         }
                     }
                 }
-                gl.d3(new fq9(kcaVar, z77Var, (byte) 29));
+                gl.d3(new iq9(ncaVar, a87Var, (byte) 29));
                 if (eVar != null) {
-                    gl.d3(new rba(kcaVar, tL_error, eVar, tL_messages_editMessage, (byte) 0));
+                    gl.d3(new uba(ncaVar, tL_error, eVar, tL_messages_editMessage, (byte) 0));
                     return;
                 }
                 return;
             default:
-                gl.d3(new vaa((pcc) this.d, tL_error, this.c, tLObject, (byte[]) this.e, (String) this.b, (TL_account.passwordInputSettings) this.f));
+                gl.d3(new yaa((scc) this.d, tL_error, this.c, tLObject, (byte[]) this.e, (String) this.b, (TL_account.passwordInputSettings) this.f));
                 return;
         }
     }
@@ -127,18 +127,18 @@ public final class jh2 implements RequestDelegate {
         this.f = str;
     }
 
-    public jh2(i47 i47Var, TLRPC.TL_chatInviteImporter tL_chatInviteImporter, boolean z, TLRPC.User user, TLRPC.TL_messages_hideChatJoinRequest tL_messages_hideChatJoinRequest) {
+    public jh2(j47 j47Var, TLRPC.TL_chatInviteImporter tL_chatInviteImporter, boolean z, TLRPC.User user, TLRPC.TL_messages_hideChatJoinRequest tL_messages_hideChatJoinRequest) {
         this.a = (byte) 2;
-        this.d = i47Var;
+        this.d = j47Var;
         this.e = tL_chatInviteImporter;
         this.c = z;
         this.f = user;
         this.b = tL_messages_hideChatJoinRequest;
     }
 
-    public jh2(kca kcaVar, TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth, ov1 ov1Var, String str, boolean z) {
+    public jh2(nca ncaVar, TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth, ov1 ov1Var, String str, boolean z) {
         this.a = (byte) 3;
-        this.d = kcaVar;
+        this.d = ncaVar;
         this.e = tL_messages_requestUrlAuth;
         this.b = ov1Var;
         this.f = str;

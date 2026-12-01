@@ -12,18 +12,18 @@ public final class tj0 {
         String str;
         boolean z;
         if (!TextUtils.isEmpty(this.a)) {
-            if (ayd.c(this.d)) {
+            if (dyd.c(this.d)) {
                 byte b = this.d;
                 if (b != 0) {
-                    z = ayd.b(b);
+                    z = dyd.b(b);
                 } else {
                     z = false;
                 }
                 if (TextUtils.isEmpty(this.c) && !z) {
-                    te6.j("Negative text must be set and non-empty.");
+                    ue6.j("Negative text must be set and non-empty.");
                     return null;
                 } else if (!TextUtils.isEmpty(this.c) && z) {
-                    te6.j("Negative text must not be set if device credential authentication is allowed.");
+                    ue6.j("Negative text must not be set if device credential authentication is allowed.");
                     return null;
                 } else {
                     String str2 = this.a;
@@ -66,7 +66,7 @@ public final class tj0 {
             sb.append(str);
             throw new IllegalArgumentException(sb.toString());
         }
-        te6.j("Title must be set and non-empty.");
+        ue6.j("Title must be set and non-empty.");
         return null;
     }
 }

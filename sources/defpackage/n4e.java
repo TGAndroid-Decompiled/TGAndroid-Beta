@@ -1,17 +1,32 @@
 package defpackage;
-public final class n4e implements dv7 {
-    public static final n4e a = new Object();
+public final class n4e extends i5e {
+    public final int d;
 
-    static {
-        ksb.z(ksb.p(qid.class, new jhd(1)));
+    public n4e(int i, byte[] bArr) {
+        super(bArr);
+        i5e.k(0, i, bArr.length);
+        this.d = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
+    public final byte h(int i) {
+        int i2 = this.d;
+        if (((i2 - (i + 1)) | i) < 0) {
+            if (i < 0) {
+                throw new ArrayIndexOutOfBoundsException(mm9.j(i, "Index < 0: "));
+            }
+            throw new ArrayIndexOutOfBoundsException(m00.h(i, i2, "Index > length: ", ", "));
         }
-        throw new ClassCastException();
+        return this.b[i];
+    }
+
+    @Override
+    public final byte i(int i) {
+        return this.b[i];
+    }
+
+    @Override
+    public final int j() {
+        return this.d;
     }
 }

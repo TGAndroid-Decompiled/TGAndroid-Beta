@@ -1,33 +1,25 @@
 package defpackage;
-public final class uu9 {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public boolean g;
-    public boolean h;
 
-    public final void a(int i, int i2) {
-        this.c = i;
-        this.d = i2;
-        this.h = true;
-        if (this.g) {
-            if (i2 != Integer.MIN_VALUE) {
-                this.a = i2;
-            }
-            if (i != Integer.MIN_VALUE) {
-                this.b = i;
-                return;
-            }
+import org.telegram.messenger.voip.Instance;
+public final class uu9 implements Instance.OnStateUpdatedListener {
+    public final wu9 a;
+
+    public uu9(wu9 wu9Var) {
+        this.a = wu9Var;
+    }
+
+    @Override
+    public final void onStateUpdated(int i, boolean z) {
+        ae4.b("[LivePlayer] connectionState = " + i);
+        wu9 wu9Var = this.a;
+        boolean z2 = true;
+        if (i != 3 && i != 1 && i != 2) {
+            z2 = false;
+        }
+        if (wu9Var.G == z2) {
             return;
         }
-        if (i != Integer.MIN_VALUE) {
-            this.a = i;
-        }
-        if (i2 != Integer.MIN_VALUE) {
-            this.b = i2;
-        }
+        wu9Var.G = z2;
+        gl.d3(new bd6(wu9Var, (byte) 3));
     }
 }

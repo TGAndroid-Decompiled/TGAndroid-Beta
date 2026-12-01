@@ -1,48 +1,63 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.RadioButton;
-public final class du7 extends FrameLayout {
-    public TextView a;
-    public RadioButton b;
-    public qh2 c;
-    public boolean d;
-    public cu7 e;
+import android.content.SharedPreferences;
+public final class du7 {
+    public final int a;
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        if (this.d) {
-            float f2 = 60.0f;
-            if (ue6.a0) {
-                f = 0.0f;
-            } else {
-                f = 60.0f;
-            }
-            float M = gl.M(f);
-            float height = getHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (!ue6.a0) {
-                f2 = 0.0f;
-            }
-            canvas.drawLine(M, height, measuredWidth - gl.M(f2), getHeight() - 1, zsb.j0);
+    public du7(int i) {
+        this.a = i;
+    }
+
+    public final void a(org.telegram.tgnet.TLRPC.NotificationSound r17, android.content.SharedPreferences.Editor r18, long r19, long r21, int r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.du7.a(org.telegram.tgnet.TLRPC$NotificationSound, android.content.SharedPreferences$Editor, long, long, int):void");
+    }
+
+    public final SharedPreferences b() {
+        return fg7.s1(this.a).X3;
+    }
+
+    public final int c(int i, long j, long j2, String str) {
+        String p = ot7.p(j, j2, true);
+        SharedPreferences b = b();
+        if (b.contains(str + p)) {
+            return sw6.g(str, p, b(), i);
         }
+        return sw6.g(str, ot7.p(j, 0L, true), b(), i);
     }
 
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.b.f);
+    public final long d(long j, long j2) {
+        String p = ot7.p(j, j2, true);
+        SharedPreferences b = b();
+        if (b.contains("sound_document_id_" + p)) {
+            SharedPreferences b2 = b();
+            return b2.getLong("sound_document_id_" + p, 0L);
+        }
+        String p2 = ot7.p(j, 0L, true);
+        SharedPreferences b3 = b();
+        return b3.getLong("sound_document_id_" + p2, 0L);
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(50.0f), 1073741824));
+    public final boolean e(long j, long j2) {
+        String p = ot7.p(j, j2, false);
+        SharedPreferences b = b();
+        if (b.contains("custom_" + p)) {
+            SharedPreferences b2 = b();
+            return b2.getBoolean("custom_" + p, false);
+        }
+        String p2 = ot7.p(j, 0L, false);
+        SharedPreferences b3 = b();
+        return b3.getBoolean("custom_" + p2, false);
+    }
+
+    public final String f(long j, long j2) {
+        String p = ot7.p(j, j2, false);
+        SharedPreferences b = b();
+        if (b.contains("sound_path_" + p)) {
+            SharedPreferences b2 = b();
+            return b2.getString("sound_path_" + p, null);
+        }
+        String p2 = ot7.p(j, 0L, false);
+        SharedPreferences b3 = b();
+        return b3.getString("sound_path_" + p2, null);
     }
 }

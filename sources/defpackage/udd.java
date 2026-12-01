@@ -1,110 +1,80 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Binder;
+import android.os.IBinder;
+import android.os.IInterface;
 import android.os.Parcel;
-import android.text.TextUtils;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.auth.api.signin.RevocationBoundService;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import org.json.JSONException;
-public final class udd extends j9d {
-    public final byte b = 1;
-    public final Object c;
+import android.os.Parcelable;
+public final class udd extends c4 {
+    public static final Parcelable.Creator<udd> CREATOR = new kbd((byte) 15);
+    public final int a;
+    public final IBinder b;
+    public final zt2 c;
+    public final boolean d;
+    public final boolean e;
 
-    public udd(RevocationBoundService revocationBoundService) {
-        super("com.google.android.gms.auth.api.signin.internal.IRevocationService", (byte) 2);
-        this.c = revocationBoundService;
+    public udd(int i, IBinder iBinder, zt2 zt2Var, boolean z, boolean z2) {
+        this.a = i;
+        this.b = iBinder;
+        this.c = zt2Var;
+        this.d = z;
+        this.e = z2;
     }
 
-    public final void T() {
-        if (r7f.a((RevocationBoundService) this.c, Binder.getCallingUid())) {
-            return;
+    public final boolean equals(Object obj) {
+        Object n9dVar;
+        if (obj != null) {
+            if (this != obj) {
+                if (obj instanceof udd) {
+                    udd uddVar = (udd) obj;
+                    if (this.c.equals(uddVar.c)) {
+                        Object obj2 = null;
+                        IBinder iBinder = this.b;
+                        if (iBinder == null) {
+                            n9dVar = null;
+                        } else {
+                            int i = f5.b;
+                            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.IAccountAccessor");
+                            if (queryLocalInterface instanceof xl5) {
+                                n9dVar = (xl5) queryLocalInterface;
+                            } else {
+                                n9dVar = new n9d(iBinder, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
+                            }
+                        }
+                        IBinder iBinder2 = uddVar.b;
+                        if (iBinder2 != null) {
+                            int i2 = f5.b;
+                            IInterface queryLocalInterface2 = iBinder2.queryLocalInterface("com.google.android.gms.common.internal.IAccountAccessor");
+                            if (queryLocalInterface2 instanceof xl5) {
+                                obj2 = (xl5) queryLocalInterface2;
+                            } else {
+                                obj2 = new n9d(iBinder2, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
+                            }
+                        }
+                        if (r0f.a(n9dVar, obj2)) {
+                            return true;
+                        }
+                        return false;
+                    }
+                    return false;
+                }
+                return false;
+            }
+            return true;
         }
-        throw new SecurityException(nf4.o(Binder.getCallingUid(), "Calling UID ", " is not Google Play services."));
+        return false;
     }
 
     @Override
-    public final boolean c(int i, Parcel parcel, Parcel parcel2) {
-        boolean z;
-        BasePendingResult basePendingResult;
-        String e;
-        byte b = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                if (i != 1) {
-                    return false;
-                }
-                ced.b(parcel);
-                n5f.a((Status) ced.a(parcel, Status.CREATOR), (th0) ced.a(parcel, th0.CREATOR), (TaskCompletionSource) obj);
-                return true;
-            default:
-                RevocationBoundService revocationBoundService = (RevocationBoundService) obj;
-                if (i != 1) {
-                    if (i != 2) {
-                        return false;
-                    }
-                    T();
-                    oed.c1(revocationBoundService).d1();
-                } else {
-                    T();
-                    y9b a = y9b.a(revocationBoundService);
-                    GoogleSignInAccount b2 = a.b();
-                    GoogleSignInOptions googleSignInOptions = GoogleSignInOptions.w;
-                    if (b2 != null) {
-                        String e2 = a.e("defaultGoogleSignInAccount");
-                        if (!TextUtils.isEmpty(e2) && (e = a.e(y9b.f("googleSignInOptions", e2))) != null) {
-                            try {
-                                googleSignInOptions = GoogleSignInOptions.b(e);
-                            } catch (JSONException unused) {
-                            }
-                        }
-                        googleSignInOptions = null;
-                    }
-                    nc4 a2 = pte.a(revocationBoundService, googleSignInOptions);
-                    if (b2 != null) {
-                        dcd dcdVar = a2.i;
-                        Context context = a2.a;
-                        if (a2.l() == 3) {
-                            z = true;
-                        } else {
-                            z = false;
-                        }
-                        ned.a.a("Revoking access", new Object[0]);
-                        String e3 = y9b.a(context).e("refreshToken");
-                        ned.b(context);
-                        if (z) {
-                            if (e3 == null) {
-                                wh0 wh0Var = zdd.c;
-                                Status status = new Status(4, null, null, null);
-                                t1f.a("Status code must not be SUCCESS", !status.b());
-                                basePendingResult = new scd(status);
-                                basePendingResult.a(status);
-                            } else {
-                                zdd zddVar = new zdd(e3);
-                                new Thread(zddVar).start();
-                                basePendingResult = zddVar.b;
-                            }
-                        } else {
-                            led ledVar = new led(dcdVar, (byte) 1);
-                            dcdVar.b.d(1, ledVar);
-                            basePendingResult = ledVar;
-                        }
-                        imd.a(basePendingResult, new iof((byte) 29));
-                    } else {
-                        a2.k();
-                    }
-                }
-                return true;
-        }
-    }
-
-    public udd(TaskCompletionSource taskCompletionSource) {
-        super("com.google.android.gms.auth.api.identity.internal.IBeginSignInCallback", (byte) 2);
-        this.c = taskCompletionSource;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        x3f.f(parcel, 2, this.b);
+        x3f.k(parcel, 3, this.c, i);
+        x3f.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        x3f.q(parcel, 5, 4);
+        parcel.writeInt(this.e ? 1 : 0);
+        x3f.s(parcel, r);
     }
 }

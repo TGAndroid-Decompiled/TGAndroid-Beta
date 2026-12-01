@@ -19,7 +19,7 @@ public final class y13 extends z13 {
         if (str.length() > 0) {
             return;
         }
-        te6.j("type must not be empty");
+        ue6.j("type must not be empty");
         throw null;
     }
 }

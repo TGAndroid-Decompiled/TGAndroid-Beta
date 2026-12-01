@@ -29,7 +29,7 @@ public final class hf1 extends t96 {
     public final int c() {
         switch (this.M) {
             case 3:
-                Integer num = ((iqb) this.N).d;
+                Integer num = ((lqb) this.N).d;
                 if (num != null) {
                     return num.intValue();
                 }
@@ -49,10 +49,10 @@ public final class hf1 extends t96 {
                 ((vh2) obj).f();
                 return;
             case 3:
-                iqb iqbVar = (iqb) obj;
-                iqbVar.b();
+                lqb lqbVar = (lqb) obj;
+                lqbVar.b();
                 super.onDraw(canvas);
-                iqbVar.a();
+                lqbVar.a();
                 return;
             default:
                 super.onDraw(canvas);
@@ -73,12 +73,12 @@ public final class hf1 extends t96 {
                     int indexOf = charSequence.toString().indexOf(10);
                     if (indexOf >= 0) {
                         charSequence.replace(indexOf, indexOf + 1, " ");
-                        charSequence.setSpan(new gq4(zsb.p7, ((if1) obj).e.getResourceProvider()), 0, indexOf, 33);
+                        charSequence.setSpan(new hq4(ctb.p7, ((if1) obj).e.getResourceProvider()), 0, indexOf, 33);
                     }
-                    zcc[] zccVarArr = (zcc[]) charSequence.getSpans(0, charSequence.length(), zcc.class);
-                    while (i < zccVarArr.length) {
-                        charSequence.setSpan(new m31(this, (byte) 1), charSequence.getSpanStart(zccVarArr[i]), charSequence.getSpanEnd(zccVarArr[i]), 33);
-                        charSequence.removeSpan(zccVarArr[i]);
+                    cdc[] cdcVarArr = (cdc[]) charSequence.getSpans(0, charSequence.length(), cdc.class);
+                    while (i < cdcVarArr.length) {
+                        charSequence.setSpan(new m31(this, (byte) 1), charSequence.getSpanStart(cdcVarArr[i]), charSequence.getSpanEnd(cdcVarArr[i]), 33);
+                        charSequence.removeSpan(cdcVarArr[i]);
                         i++;
                     }
                 }
@@ -91,25 +91,25 @@ public final class hf1 extends t96 {
                     int indexOf2 = charSequence.toString().indexOf(10);
                     if (indexOf2 >= 0) {
                         charSequence.replace(indexOf2, indexOf2 + 1, " ");
-                        charSequence.setSpan(new gq4(zsb.p7, ui1Var.getResourceProvider()), 0, indexOf2, 33);
+                        charSequence.setSpan(new hq4(ctb.p7, ui1Var.getResourceProvider()), 0, indexOf2, 33);
                     }
-                    zcc[] zccVarArr2 = (zcc[]) charSequence.getSpans(0, charSequence.length(), zcc.class);
+                    cdc[] cdcVarArr2 = (cdc[]) charSequence.getSpans(0, charSequence.length(), cdc.class);
                     EditTextBoldCursor editTextBoldCursor = ui1Var.y;
                     if (editTextBoldCursor != null && editTextBoldCursor.getText() != null) {
                         str = ui1Var.y.getText().toString();
                     } else {
                         str = "";
                     }
-                    while (i < zccVarArr2.length) {
-                        charSequence.setSpan(new r1((Object) this, str, (byte) 2), charSequence.getSpanStart(zccVarArr2[i]), charSequence.getSpanEnd(zccVarArr2[i]), 33);
-                        charSequence.removeSpan(zccVarArr2[i]);
+                    while (i < cdcVarArr2.length) {
+                        charSequence.setSpan(new r1((Object) this, str, (byte) 2), charSequence.getSpanStart(cdcVarArr2[i]), charSequence.getSpanEnd(cdcVarArr2[i]), 33);
+                        charSequence.removeSpan(cdcVarArr2[i]);
                         i++;
                     }
                 }
                 super.setText(charSequence, bufferType);
                 return;
             case 2:
-                super.setText(yw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                super.setText(zw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
                 return;
             default:
                 super.setText(charSequence, bufferType);
@@ -117,14 +117,14 @@ public final class hf1 extends t96 {
         }
     }
 
-    public hf1(iqb iqbVar, Context context, q96 q96Var, vsb vsbVar) {
-        super(context, q96Var, vsbVar);
+    public hf1(lqb lqbVar, Context context, q96 q96Var, ysb ysbVar) {
+        super(context, q96Var, ysbVar);
         this.M = (byte) 3;
-        this.N = iqbVar;
+        this.N = lqbVar;
     }
 
-    public hf1(UndoView undoView, Context context, vsb vsbVar) {
-        super(context, vsbVar);
+    public hf1(UndoView undoView, Context context, ysb ysbVar) {
+        super(context, ysbVar);
         this.M = (byte) 4;
         this.N = undoView;
     }

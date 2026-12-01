@@ -1,127 +1,128 @@
 package defpackage;
 
 import java.io.EOFException;
+import java.io.InputStream;
 public final class hm5 {
-    public final String a;
-    public final int b;
-    public final int c;
-    public final boolean d;
-    public final boolean e;
-    public final boolean f;
-    public final int g;
+    public static final ca4 e = new ca4((byte) 1);
+    public final c79 a;
+    public final km5 b;
+    public final im5 c;
+    public final mi4 d;
 
-    public hm5(un3 un3Var) {
-        int R;
-        byte b;
-        byte b2;
-        boolean z;
-        boolean z2;
-        z69 z69Var = (z69) un3Var.b;
-        long j = z69Var.b;
-        li4 li4Var = (li4) un3Var.d;
-        u51 u51Var = (u51) li4Var.b;
-        int i = ((jm5) un3Var.c).a;
-        byte b3 = 2;
-        if (i == 2) {
-            byte[] bArr = new byte[3];
+    public hm5(InputStream inputStream, long j, int i, km5 km5Var, im5 im5Var) {
+        c79 c79Var = new c79(inputStream, j, i);
+        this.a = c79Var;
+        this.d = new mi4(c79Var, (byte) 8);
+        this.b = km5Var;
+        this.c = im5Var;
+    }
+
+    public static String a(byte[] bArr, int i, em5 em5Var, boolean z) {
+        if (z) {
             int i2 = 0;
-            while (i2 < 3) {
-                int read = u51Var.read(bArr, i2, 3 - i2);
+            for (int i3 = 0; i3 < i; i3++) {
+                if (bArr[i3] == 0 && (em5Var != em5.UTF_16 || i2 != 0 || i3 % 2 == 0)) {
+                    i2++;
+                    byte b = em5Var.b;
+                    if (i2 == b) {
+                        i = (i3 + 1) - b;
+                        break;
+                    }
+                } else {
+                    i2 = 0;
+                }
+            }
+        }
+        try {
+            String str = new String(bArr, 0, i, em5Var.a.name());
+            if (str.length() > 0 && str.charAt(0) == 65279) {
+                return str.substring(1);
+            }
+            return str;
+        } catch (Exception unused) {
+            return "";
+        }
+    }
+
+    public final em5 b() {
+        byte P = this.d.P();
+        if (P != 0) {
+            if (P != 1) {
+                if (P != 2) {
+                    if (P == 3) {
+                        return em5.UTF_8;
+                    }
+                    throw new Exception(mm9.j(P, "Invalid encoding: "));
+                }
+                return em5.UTF_16BE;
+            }
+            return em5.UTF_16;
+        }
+        return em5.ISO_8859_1;
+    }
+
+    public final String c(int i, em5 em5Var) {
+        if (i <= this.a.e()) {
+            gm5 gm5Var = (gm5) e.get();
+            byte[] bArr = gm5Var.a;
+            if (i > bArr.length) {
+                int length = bArr.length << 1;
+                while (i > length) {
+                    length <<= 1;
+                }
+                bArr = new byte[length];
+                gm5Var.a = bArr;
+            }
+            int i2 = 0;
+            while (i2 < i) {
+                int read = ((u51) this.d.b).read(bArr, i2, i - i2);
                 if (read > 0) {
                     i2 += read;
                 } else {
                     throw new EOFException();
                 }
             }
-            this.a = new String(bArr, "ISO-8859-1");
-        } else {
-            byte[] bArr2 = new byte[4];
-            int i3 = 0;
-            while (i3 < 4) {
-                int read2 = u51Var.read(bArr2, i3, 4 - i3);
-                if (read2 > 0) {
-                    i3 += read2;
-                } else {
-                    throw new EOFException();
-                }
-            }
-            this.a = new String(bArr2, "ISO-8859-1");
+            return a(bArr, i, em5Var, true);
         }
-        byte b4 = 8;
-        if (i == 2) {
-            R = ((li4Var.P() & 255) << 16) | ((li4Var.P() & 255) << 8) | (li4Var.P() & 255);
-            this.c = R;
-        } else if (i == 3) {
-            R = li4Var.Q();
-            this.c = R;
-        } else {
-            R = li4Var.R();
-            this.c = R;
+        throw new Exception(mm9.j(i, "Could not read fixed-length string of length: "));
+    }
+
+    public final String d(int i, em5 em5Var) {
+        int min = Math.min(i, (int) this.a.e());
+        gm5 gm5Var = (gm5) e.get();
+        byte[] bArr = gm5Var.a;
+        if (min > bArr.length) {
+            int length = bArr.length;
+            do {
+                length <<= 1;
+            } while (min > length);
+            bArr = new byte[length];
+            gm5Var.a = bArr;
         }
-        if (i > 2) {
-            li4Var.P();
-            byte P = li4Var.P();
-            byte b5 = 64;
-            if (i == 3) {
-                b4 = 128;
-                b2 = 0;
-                b = 32;
-                b3 = 0;
-            } else {
-                b = 64;
-                b2 = 1;
-                b5 = 4;
-            }
-            if ((b4 & P) != 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            this.e = z;
-            if ((b3 & P) != 0) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            this.d = z2;
-            boolean z3 = (b5 & P) != 0;
-            this.f = z3;
-            if (i == 3) {
-                if (z) {
-                    this.g = li4Var.Q();
-                    R -= 4;
-                    this.c = R;
-                }
-                if (z3) {
-                    li4Var.P();
-                    R--;
-                    this.c = R;
-                }
-                if ((P & b) != 0) {
-                    li4Var.P();
-                    this.c = R - 1;
+        int i2 = 0;
+        for (int i3 = 0; i3 < min; i3++) {
+            byte P = this.d.P();
+            bArr[i3] = P;
+            if (P == 0 && (em5Var != em5.UTF_16 || i2 != 0 || i3 % 2 == 0)) {
+                i2++;
+                byte b = em5Var.b;
+                if (i2 == b) {
+                    return a(bArr, (i3 + 1) - b, em5Var, false);
                 }
             } else {
-                if ((b & P) != 0) {
-                    li4Var.P();
-                    R--;
-                    this.c = R;
-                }
-                if (z3) {
-                    li4Var.P();
-                    R--;
-                    this.c = R;
-                }
-                if ((P & b2) != 0) {
-                    this.g = li4Var.R();
-                    this.c = R - 4;
-                }
+                i2 = 0;
             }
         }
-        this.b = (int) (z69Var.b - j);
+        throw new Exception("Could not read zero-termiated string");
     }
 
     public final String toString() {
-        return String.format("%s[id=%s, bodysize=%d]", hm5.class.getSimpleName(), this.a, Integer.valueOf(this.c));
+        StringBuilder sb = new StringBuilder("id3v2frame[pos=");
+        c79 c79Var = this.a;
+        sb.append(c79Var.b);
+        sb.append(", ");
+        sb.append(c79Var.e());
+        sb.append(" left]");
+        return sb.toString();
     }
 }

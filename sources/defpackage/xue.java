@@ -1,25 +1,20 @@
 package defpackage;
+public enum xue implements hhd {
+    SOURCE_UNKNOWN(0),
+    BITMAP(1),
+    BYTEARRAY(2),
+    BYTEBUFFER(3),
+    FILEPATH(4),
+    ANDROID_MEDIA_IMAGE(5);
+    
+    public final byte a;
 
-import java.util.Collections;
-import java.util.Map;
-public final class xue {
-    public static volatile xue a;
-    public static volatile xue b;
-    public static final xue c;
-
-    static {
-        ?? obj = new Object();
-        Map map = Collections.EMPTY_MAP;
-        c = obj;
+    xue(int i) {
+        this.a = i;
     }
 
-    public static void a() {
-        if (a == null) {
-            synchronized (xue.class) {
-                if (a == null) {
-                    a = c;
-                }
-            }
-        }
+    @Override
+    public final int zza() {
+        return this.a;
     }
 }

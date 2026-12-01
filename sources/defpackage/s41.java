@@ -15,7 +15,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class s41 extends nec implements gr7 {
+public final class s41 extends qec implements jr7 {
     public String E;
     public TLRPC.InputDocument F;
     public boolean G;
@@ -25,10 +25,10 @@ public final class s41 extends nec implements gr7 {
     public boolean K;
     public boolean L;
     public r41 M;
-    public kqa f;
+    public nqa f;
     public o41 h;
     public n41 n;
-    public az9 r;
+    public dz9 r;
     public q41 s;
     public q41 w;
     public TLRPC.Document y;
@@ -36,7 +36,7 @@ public final class s41 extends nec implements gr7 {
     public boolean x = true;
 
     public s41() {
-        nv6 mediaDataController = getMediaDataController();
+        ov6 mediaDataController = getMediaDataController();
         TLRPC.Document document = mediaDataController.z0;
         mediaDataController.p1();
         this.y = document;
@@ -52,66 +52,66 @@ public final class s41 extends nec implements gr7 {
     }
 
     @Override
-    public final void Y(ArrayList arrayList, lec lecVar) {
-        arrayList.add(cdc.k(this.h));
-        arrayList.add(cdc.u(ue6.M0(2131752697, null)));
-        arrayList.add(cdc.k(this.s));
-        arrayList.add(cdc.k(this.w));
+    public final void Y(ArrayList arrayList, oec oecVar) {
+        arrayList.add(fdc.k(this.h));
+        arrayList.add(fdc.v(ve6.M0(2131752697, null)));
+        arrayList.add(fdc.k(this.s));
+        arrayList.add(fdc.k(this.w));
         if (this.x) {
-            arrayList.add(cdc.f(ue6.M0(2131752693, null), ue6.M0(2131752692, null), 1));
+            arrayList.add(fdc.f(ve6.M0(2131752693, null), ve6.M0(2131752692, null), 1));
         } else if (this.E != null) {
-            String M0 = ue6.M0(2131752693, null);
+            String M0 = ve6.M0(2131752693, null);
             String str = this.E;
-            cdc cdcVar = new cdc(3);
-            cdcVar.d = 1;
-            cdcVar.m = M0;
-            cdcVar.H = str;
-            arrayList.add(cdcVar);
+            fdc fdcVar = new fdc(3);
+            fdcVar.d = 1;
+            fdcVar.m = M0;
+            fdcVar.H = str;
+            arrayList.add(fdcVar);
         } else {
-            String M02 = ue6.M0(2131752693, null);
+            String M02 = ve6.M0(2131752693, null);
             TLRPC.Document document = this.y;
-            cdc cdcVar2 = new cdc(3);
-            cdcVar2.d = 1;
-            cdcVar2.m = M02;
-            cdcVar2.H = document;
-            arrayList.add(cdcVar2);
+            fdc fdcVar2 = new fdc(3);
+            fdcVar2.d = 1;
+            fdcVar2.m = M02;
+            fdcVar2.H = document;
+            arrayList.add(fdcVar2);
         }
-        arrayList.add(cdc.C(ue6.M0(2131752696, null)));
+        arrayList.add(fdc.D(ve6.M0(2131752696, null)));
         boolean h0 = h0();
         this.L = !h0;
         if (!h0) {
-            arrayList.add(cdc.C(null));
-            cdc e = cdc.e(2, ue6.M0(2131752694, null));
+            arrayList.add(fdc.D(null));
+            fdc e = fdc.e(2, ve6.M0(2131752694, null));
             e.s = true;
             arrayList.add(e);
         }
-        cdc cdcVar3 = new cdc(8);
-        cdcVar3.m = null;
-        arrayList.add(cdcVar3);
+        fdc fdcVar3 = new fdc(8);
+        fdcVar3.m = null;
+        arrayList.add(fdcVar3);
     }
 
     @Override
     public final CharSequence Z() {
-        return ue6.M0(2131752698, null);
+        return ve6.M0(2131752698, null);
     }
 
     @Override
-    public final void a0(cdc cdcVar, View view) {
+    public final void a0(fdc fdcVar, View view) {
         View[] viewPages;
-        int i = cdcVar.d;
+        int i = fdcVar.d;
         if (i == 1) {
-            iy3 iy3Var = new iy3(getResourceProvider(), getParentActivity(), true, true);
-            iy3Var.u1 = new t01(this, view, (byte) 1);
-            iy3Var.v1 = new l41(this, (byte) 0);
-            for (View view2 : iy3Var.l1.getViewPages()) {
-                if (view2 instanceof xx3) {
-                    wx3 wx3Var = ((xx3) view2).c;
-                    if (wx3Var.I == null) {
-                        wx3Var.D(null);
+            jy3 jy3Var = new jy3(getResourceProvider(), getParentActivity(), true, true);
+            jy3Var.u1 = new t01(this, view, (byte) 1);
+            jy3Var.v1 = new l41(this, (byte) 0);
+            for (View view2 : jy3Var.l1.getViewPages()) {
+                if (view2 instanceof yx3) {
+                    xx3 xx3Var = ((yx3) view2).c;
+                    if (xx3Var.I == null) {
+                        xx3Var.D(null);
                     }
                 }
             }
-            showDialog(iy3Var);
+            showDialog(jy3Var);
         } else if (i == 2) {
             this.s.setText("");
             this.w.setText("");
@@ -120,7 +120,7 @@ public final class s41 extends nec implements gr7 {
             this.x = true;
             this.n.c("", "");
             n41 n41Var = this.n;
-            nv6 d0 = nv6.d0(this.currentAccount);
+            ov6 d0 = ov6.d0(this.currentAccount);
             TLRPC.Document document = d0.z0;
             d0.p1();
             this.y = document;
@@ -145,39 +145,39 @@ public final class s41 extends nec implements gr7 {
         n41 n41Var = this.n;
         o41 o41Var2 = this.h;
         Paint themedPaint = getThemedPaint("paintChatActionBackground");
-        int i = zsb.a;
-        this.r = new az9(n41Var, o41Var2, M, themedPaint);
+        int i = ctb.a;
+        this.r = new dz9(n41Var, o41Var2, M, themedPaint);
         this.n.setBackground(new ColorDrawable(0));
         p41 p41Var = new p41(context, (byte) 0);
         p41Var.setScaleType(ImageView.ScaleType.MATRIX);
-        p41Var.setImageDrawable(ar8.d(null, this.currentAccount, getUserConfig().e(), zsb.I.o()));
-        this.h.addView(p41Var, rxe.e(-1, -1, 119));
-        this.h.addView(this.n, rxe.d(-2, -2.0f, 17, 42.0f, 18.0f, 42.0f, 18.0f));
-        q41 q41Var = new q41(this, context, ue6.M0(2131752691, null), getMessagesController().l4.t2.f(), this.resourceProvider, (byte) 0);
+        p41Var.setImageDrawable(dr8.d(null, this.currentAccount, getUserConfig().e(), ctb.I.o()));
+        this.h.addView(p41Var, uxe.e(-1, -1, 119));
+        this.h.addView(this.n, uxe.d(-2, -2.0f, 17, 42.0f, 18.0f, 42.0f, 18.0f));
+        q41 q41Var = new q41(this, context, ve6.M0(2131752691, null), getMessagesController().l4.t2.f(), this.resourceProvider, (byte) 0);
         this.s = q41Var;
         q41Var.r = true;
         q41Var.setShowLimitOnFocus(true);
         q41 q41Var2 = this.s;
-        int i2 = zsb.d6;
-        xtb.h(i2, getResourceProvider(), q41Var2);
+        int i2 = ctb.d6;
+        aub.h(i2, getResourceProvider(), q41Var2);
         this.s.setDivider(true);
         q41 q41Var3 = this.s;
         q41Var3.getClass();
         k82 k82Var = new k82(q41Var3, (byte) 1);
-        gv3 gv3Var = q41Var3.d;
-        gv3Var.setImeOptions(6);
-        gv3Var.setOnEditorActionListener(new ky1(k82Var, (byte) 2));
-        q41 q41Var4 = new q41(this, context, ue6.M0(2131752695, null), getMessagesController().l4.u2.f(), this.resourceProvider, (byte) 1);
+        hv3 hv3Var = q41Var3.d;
+        hv3Var.setImeOptions(6);
+        hv3Var.setOnEditorActionListener(new ky1(k82Var, (byte) 2));
+        q41 q41Var4 = new q41(this, context, ve6.M0(2131752695, null), getMessagesController().l4.u2.f(), this.resourceProvider, (byte) 1);
         this.w = q41Var4;
         q41Var4.setShowLimitOnFocus(true);
-        xtb.h(i2, getResourceProvider(), this.w);
+        aub.h(i2, getResourceProvider(), this.w);
         this.w.setDivider(true);
         q41 q41Var5 = this.w;
         q41Var5.getClass();
         k82 k82Var2 = new k82(q41Var5, (byte) 1);
-        gv3 gv3Var2 = q41Var5.d;
-        gv3Var2.setImeOptions(6);
-        gv3Var2.setOnEditorActionListener(new ky1(k82Var2, (byte) 2));
+        hv3 hv3Var2 = q41Var5.d;
+        hv3Var2.setImeOptions(6);
+        hv3Var2.setOnEditorActionListener(new ky1(k82Var2, (byte) 2));
         this.n.c("", "");
         super.createView(context);
         this.b.setBackground(null);
@@ -185,7 +185,7 @@ public final class s41 extends nec implements gr7 {
         this.a.setSectionsDrawBackground(true);
         this.a.g3.r = false;
         this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 12));
-        this.f = this.simpleActionBar.C(1, ue6.M0(2131745666, null), null, null);
+        this.f = this.simpleActionBar.C(1, ve6.M0(2131745666, null), null, null);
         f0(false);
         this.a.addOnLayoutChangeListener(new uw0(this, (byte) 1));
         this.a.j(new y(this, (byte) 10));
@@ -197,13 +197,13 @@ public final class s41 extends nec implements gr7 {
             ((ViewGroup) view).setClipChildren(false);
         }
         k0();
-        new s06(this.fragmentView, false, new wf2(this, (byte) 10));
+        new t06(this.fragmentView, false, new wf2(this, (byte) 10));
         return this.fragmentView;
     }
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == kr7.E0) {
+        if (i == nr7.E0) {
             k0();
         }
     }
@@ -283,7 +283,7 @@ public final class s41 extends nec implements gr7 {
     }
 
     @Override
-    public final qb9 getListViewForSimpleGlass() {
+    public final tb9 getListViewForSimpleGlass() {
         return this.a;
     }
 
@@ -308,7 +308,7 @@ public final class s41 extends nec implements gr7 {
             s41Var = this;
             r41 r41Var = new r41(s41Var, getParentActivity(), this, this.resourceProvider, (byte) 0);
             s41Var.M = r41Var;
-            r41Var.d3 = new oed(s41Var);
+            r41Var.d3 = new red(s41Var);
         } else {
             s41Var = this;
         }
@@ -335,11 +335,11 @@ public final class s41 extends nec implements gr7 {
 
     public final void j0() {
         TLRPC.Document document;
-        kqa kqaVar = this.f;
-        if (kqaVar.y.f) {
+        nqa nqaVar = this.f;
+        if (nqaVar.y.f) {
             return;
         }
-        kqaVar.b(true);
+        nqaVar.b(true);
         TLRPC.UserFull Y1 = getMessagesController().Y1(getUserConfig().e());
         TL_account.updateBusinessIntro updatebusinessintro = new TL_account.updateBusinessIntro();
         TLRPC.TL_inputDocument tL_inputDocument = null;
@@ -396,7 +396,7 @@ public final class s41 extends nec implements gr7 {
         TLRPC.Document document;
         long j;
         boolean z;
-        lec lecVar;
+        oec oecVar;
         if (this.K) {
             return;
         }
@@ -445,7 +445,7 @@ public final class s41 extends nec implements gr7 {
             n41 n41Var2 = this.n;
             TLRPC.Document document2 = this.y;
             if (document2 == null || this.x) {
-                nv6 d0 = nv6.d0(this.currentAccount);
+                ov6 d0 = ov6.d0(this.currentAccount);
                 TLRPC.Document document3 = d0.z0;
                 d0.p1();
                 document2 = document3;
@@ -458,8 +458,8 @@ public final class s41 extends nec implements gr7 {
             gl.e3(l41Var, 5000L);
         }
         va vaVar = this.a;
-        if (vaVar != null && (lecVar = vaVar.g3) != null) {
-            lecVar.O(true);
+        if (vaVar != null && (oecVar = vaVar.g3) != null) {
+            oecVar.O(true);
         }
         this.K = true;
     }
@@ -481,7 +481,7 @@ public final class s41 extends nec implements gr7 {
         n41 n41Var = this.n;
         if (n41Var != null && n41Var.isAttachedToWindow() && this.x) {
             n41 n41Var2 = this.n;
-            nv6 d0 = nv6.d0(this.currentAccount);
+            ov6 d0 = ov6.d0(this.currentAccount);
             TLRPC.Document document = d0.z0;
             d0.p1();
             l41 l41Var = new l41(this, (byte) 2);
@@ -494,11 +494,11 @@ public final class s41 extends nec implements gr7 {
                 animatorSet.cancel();
             }
             n41Var2.n.getImageReceiver().h1 = new ya2(n41Var2, l41Var);
-            flb f = rq3.f(document, zsb.cd, 1.0f, null);
+            ilb f = sq3.f(document, ctb.cd, 1.0f, null);
             if (f != null) {
-                n41Var2.n.q(iq5.b(document), ab2.a(document), f, document);
+                n41Var2.n.q(jq5.b(document), ab2.a(document), f, document);
             } else {
-                n41Var2.n.j(iq5.b(document), ab2.a(document), iq5.c(ud4.x(document.thumbs, 90, false, null, false), document), null, 0, document);
+                n41Var2.n.j(jq5.b(document), ab2.a(document), jq5.c(vd4.x(document.thumbs, 90, false, null, false), document), null, 0, document);
             }
             n41Var2.n.setOnClickListener(new fc1(n41Var2, document, (byte) 18));
         }
@@ -509,11 +509,11 @@ public final class s41 extends nec implements gr7 {
         if (g0()) {
             if (z) {
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                String M0 = ue6.M0(2131743482, null);
+                String M0 = ve6.M0(2131743482, null);
                 hd hdVar = alertDialog$Builder.a;
                 hdVar.S = M0;
-                hdVar.U = ue6.M0(2131752690, null);
-                alertDialog$Builder.j(ue6.M0(2131754201, null), new ed(this) {
+                hdVar.U = ve6.M0(2131752690, null);
+                alertDialog$Builder.j(ve6.M0(2131754201, null), new ed(this) {
                     public final s41 b;
 
                     {
@@ -534,7 +534,7 @@ public final class s41 extends nec implements gr7 {
                         }
                     }
                 });
-                alertDialog$Builder.g(ue6.M0(2131747299, null), new ed(this) {
+                alertDialog$Builder.g(ve6.M0(2131747299, null), new ed(this) {
                     public final s41 b;
 
                     {
@@ -564,16 +564,16 @@ public final class s41 extends nec implements gr7 {
 
     @Override
     public final boolean onFragmentCreate() {
-        getNotificationCenter().b(this, kr7.E0);
-        nv6.d0(this.currentAccount).D(0);
-        nv6.d0(this.currentAccount).Y0(false, true, false, 0);
-        nv6.d0(this.currentAccount).Y0(false, true, false, 2);
+        getNotificationCenter().b(this, nr7.E0);
+        ov6.d0(this.currentAccount).D(0);
+        ov6.d0(this.currentAccount).Y0(false, true, false, 0);
+        ov6.d0(this.currentAccount).Y0(false, true, false, 2);
         return super.onFragmentCreate();
     }
 
     @Override
     public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, kr7.E0);
+        getNotificationCenter().n(this, nr7.E0);
         super.onFragmentDestroy();
     }
 

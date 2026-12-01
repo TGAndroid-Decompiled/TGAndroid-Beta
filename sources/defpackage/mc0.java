@@ -38,10 +38,10 @@ public final class mc0 implements su2 {
                 }
                 return;
             case 1:
-                phc phcVar = (phc) obj2;
+                shc shcVar = (shc) obj2;
                 ri0 ri0Var = (ri0) obj;
                 if (((ri0) obj3).a == 0) {
-                    gl.d3(new un0(phcVar, (byte) 0));
+                    gl.d3(new un0(shcVar, (byte) 0));
                     return;
                 }
                 return;
@@ -54,10 +54,10 @@ public final class mc0 implements su2 {
                 }
                 return;
             case 3:
-                ((vfb) obj3).v0((gb8) obj2, (Integer) obj);
+                ((yfb) obj3).v0((jb8) obj2, (Integer) obj);
                 return;
             case 4:
-                wx4 wx4Var = (wx4) obj2;
+                xx4 xx4Var = (xx4) obj2;
                 ri0 ri0Var3 = (ri0) obj;
                 int i = ((ri0) obj3).a;
                 if (i != 0) {
@@ -66,7 +66,7 @@ public final class mc0 implements su2 {
                 if (!z) {
                     str = ni0.i(i);
                 }
-                gl.d3(new yu6(wx4Var, z, str, (byte) 24));
+                gl.d3(new zu6(xx4Var, z, str, (byte) 24));
                 return;
             default:
                 tf2 tf2Var = (tf2) obj2;
@@ -78,7 +78,7 @@ public final class mc0 implements su2 {
                 if (!z) {
                     str = ni0.i(i2);
                 }
-                gl.d3(new yu6(tf2Var, z, str, (byte) 25));
+                gl.d3(new zu6(tf2Var, z, str, (byte) 25));
                 return;
         }
     }

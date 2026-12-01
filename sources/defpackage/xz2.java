@@ -7,40 +7,40 @@ import java.util.Collections;
 import java.util.List;
 public final class xz2 {
     public final v73 a;
-    public final u07 b;
+    public final v07 b;
 
-    public xz2(v73 v73Var, df4 df4Var) {
+    public xz2(v73 v73Var, ef4 ef4Var) {
         this.a = v73Var;
-        this.b = new u07(df4Var);
+        this.b = new v07(ef4Var);
     }
 
     public final String a(String str) {
         String substring;
-        u07 u07Var = this.b;
-        synchronized (u07Var) {
-            if (Objects.equals((String) u07Var.c, str)) {
-                return (String) u07Var.d;
+        v07 v07Var = this.b;
+        synchronized (v07Var) {
+            if (Objects.equals((String) v07Var.c, str)) {
+                return (String) v07Var.d;
             }
-            wz2 wz2Var = u07.n;
-            File file = new File((File) ((df4) u07Var.b).d, str);
+            wz2 wz2Var = v07.n;
+            File file = new File((File) ((ef4) v07Var.b).d, str);
             file.mkdirs();
-            List g = df4.g(file.listFiles(wz2Var));
+            List g = ef4.g(file.listFiles(wz2Var));
             if (g.isEmpty()) {
                 substring = null;
                 Log.w("FirebaseCrashlytics", "Unable to read App Quality Sessions session id.", null);
             } else {
-                substring = ((File) Collections.min(g, u07.r)).getName().substring(4);
+                substring = ((File) Collections.min(g, v07.r)).getName().substring(4);
             }
             return substring;
         }
     }
 
     public final void b(String str) {
-        u07 u07Var = this.b;
-        synchronized (u07Var) {
-            if (!Objects.equals((String) u07Var.c, str)) {
-                u07.e0((df4) u07Var.b, str, (String) u07Var.d);
-                u07Var.c = str;
+        v07 v07Var = this.b;
+        synchronized (v07Var) {
+            if (!Objects.equals((String) v07Var.c, str)) {
+                v07.e0((ef4) v07Var.b, str, (String) v07Var.d);
+                v07Var.c = str;
             }
         }
     }

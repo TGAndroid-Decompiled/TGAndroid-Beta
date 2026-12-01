@@ -23,15 +23,15 @@ public final class qe0 {
         obj.a = 0L;
         obj.b = 0L;
         obj.c = 0;
-        if (dne.a == null) {
-            synchronized (pfe.a) {
-                if (dne.a == null) {
-                    dne.a = new dne[0];
+        if (gne.a == null) {
+            synchronized (sfe.a) {
+                if (gne.a == null) {
+                    gne.a = new gne[0];
                 }
             }
         }
-        obj.d = dne.a;
-        byte[] bArr2 = urd.b;
+        obj.d = gne.a;
+        byte[] bArr2 = xrd.b;
         obj.e = bArr2;
         obj.f = bArr2;
         obj.h = "";
@@ -40,11 +40,11 @@ public final class qe0 {
         obj.s = 180000L;
         obj.w = bArr2;
         obj.x = "";
-        obj.y = urd.a;
+        obj.y = xrd.a;
         obj.E = false;
         this.e = obj;
         this.b = false;
-        obj.E = ofd.a(dk2Var.a);
+        obj.E = rfd.a(dk2Var.a);
         dk2Var.h.getClass();
         obj.a = System.currentTimeMillis();
         dk2Var.h.getClass();

@@ -6,14 +6,14 @@ import java.util.Arrays;
 import java.util.UUID;
 public final class ud1 implements vn {
     public final CastDevice a;
-    public final yrf b;
+    public final bsf b;
     public final Bundle c;
     public final String d = UUID.randomUUID().toString();
 
-    public ud1(u07 u07Var) {
-        this.a = (CastDevice) u07Var.b;
-        this.b = (yrf) u07Var.c;
-        this.c = (Bundle) u07Var.d;
+    public ud1(v07 v07Var) {
+        this.a = (CastDevice) v07Var.b;
+        this.b = (bsf) v07Var.c;
+        this.c = (Bundle) v07Var.d;
     }
 
     public final boolean equals(java.lang.Object r8) {

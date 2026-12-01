@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.messenger.voip.VoIPPendingCall;
-public final class rw2 implements gr7 {
+public final class rw2 implements jr7 {
     public final byte a;
     public final Object b;
 
@@ -24,9 +24,9 @@ public final class rw2 implements gr7 {
                 }
                 return;
             case 1:
-                qrb qrbVar = (qrb) obj;
+                trb trbVar = (trb) obj;
                 if (i == 263) {
-                    qrbVar.getTextView().invalidate();
+                    trbVar.getTextView().invalidate();
                     return;
                 }
                 return;
@@ -34,16 +34,16 @@ public final class rw2 implements gr7 {
                 ((qx0) obj).invalidate();
                 return;
             case 3:
-                u49 u49Var = (u49) obj;
-                if (objArr.length > 1 && objArr[1] == u49Var.k2) {
-                    u49Var.y0();
+                x49 x49Var = (x49) obj;
+                if (objArr.length > 1 && objArr[1] == x49Var.k2) {
+                    x49Var.y0();
                     return;
                 }
                 return;
             case 4:
-                dpb dpbVar = (dpb) obj;
+                gpb gpbVar = (gpb) obj;
                 if (i == 257) {
-                    gl.d3(new lbb(dpbVar, (byte) 19));
+                    gl.d3(new ubb(gpbVar, (byte) 17));
                     return;
                 }
                 return;
@@ -51,8 +51,8 @@ public final class rw2 implements gr7 {
                 VoIPPendingCall.b((VoIPPendingCall) obj, i, i2, objArr);
                 return;
             default:
-                szc szcVar = (szc) obj;
-                if (!szcVar.r && (vaVar = szcVar.a) != null) {
+                vzc vzcVar = (vzc) obj;
+                if (!vzcVar.r && (vaVar = vzcVar.a) != null) {
                     vaVar.g3.O(true);
                     return;
                 }

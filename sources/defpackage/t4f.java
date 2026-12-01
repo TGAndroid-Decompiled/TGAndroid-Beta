@@ -1,14 +1,17 @@
 package defpackage;
+public final class t4f implements gv7 {
+    public static final t4f a = new Object();
 
-import android.text.Spannable;
-public abstract class t4f {
-    public static void a(Spannable spannable, Object obj, int i, int i2) {
-        Object[] spans;
-        for (Object obj2 : spannable.getSpans(i, i2, obj.getClass())) {
-            if (spannable.getSpanStart(obj2) == i && spannable.getSpanEnd(obj2) == i2 && spannable.getSpanFlags(obj2) == 33) {
-                spannable.removeSpan(obj2);
-            }
+    static {
+        nsb.z(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, new kqd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
         }
-        spannable.setSpan(obj, i, i2, 33);
+        throw new ClassCastException();
     }
 }

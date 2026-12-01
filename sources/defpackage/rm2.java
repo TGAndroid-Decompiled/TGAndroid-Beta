@@ -12,32 +12,32 @@ import android.view.View;
 import android.widget.TextView;
 import j$.util.Objects;
 import org.telegram.tgnet.tl.TL_wallet;
-public final class rm2 extends bdc {
+public final class rm2 extends edc {
     public static final int b = 0;
 
     static {
-        bdc.h(new bdc());
+        edc.h(new edc());
     }
 
     @Override
-    public final void b(View view, cdc cdcVar, boolean z, lec lecVar, qec qecVar) {
+    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
         boolean z2;
         float f;
         sm2 sm2Var = (sm2) view;
         boolean z3 = false;
-        if (cdcVar.v == 1) {
+        if (fdcVar.v == 1) {
             z2 = true;
         } else {
             z2 = false;
         }
         sm2Var.setGrid(z2);
-        TL_wallet.nftItem nftitem = (TL_wallet.nftItem) cdcVar.H;
+        TL_wallet.nftItem nftitem = (TL_wallet.nftItem) fdcVar.H;
         TextView textView = sm2Var.d;
         TextView textView2 = sm2Var.c;
         ne0 ne0Var = sm2Var.b;
-        iq5 iq5Var = null;
+        jq5 jq5Var = null;
         if (TextUtils.isEmpty(nftitem.name)) {
-            textView2.setText(ue6.M0(2131742819, null));
+            textView2.setText(ve6.M0(2131742819, null));
         } else {
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(nftitem.name);
             int indexOf = nftitem.name.indexOf(35);
@@ -49,12 +49,12 @@ public final class rm2 extends bdc {
         String b2 = sm2.b(nftitem, "Model");
         String b3 = sm2.b(nftitem, "Backdrop");
         if (!TextUtils.isEmpty(b2) && !TextUtils.isEmpty(b3)) {
-            textView.setText(ue6.V(null, null, 2131742817, b2, b3));
+            textView.setText(ve6.V(null, null, 2131742817, b2, b3));
         } else {
             textView.setText(nftitem.description);
         }
-        iq5 c = sm2.c(nftitem, !sm2Var.f);
-        int v0 = zsb.v0(zsb.y6, sm2Var.a);
+        jq5 c = sm2.c(nftitem, !sm2Var.f);
+        int v0 = ctb.v0(ctb.y6, sm2Var.a);
         Drawable mutate = sm2Var.getContext().getResources().getDrawable(2131232863).mutate();
         mutate.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
         if (sm2Var.f) {
@@ -62,7 +62,7 @@ public final class rm2 extends bdc {
         } else {
             f = 8.0f;
         }
-        ShapeDrawable b0 = zsb.b0(gl.M(f), zsb.p1(0.1f, v0));
+        ShapeDrawable b0 = ctb.b0(gl.M(f), ctb.p1(0.1f, v0));
         co2 co2Var = new co2(b0, mutate);
         sm2Var.h = mutate;
         sm2Var.n = b0;
@@ -70,9 +70,9 @@ public final class rm2 extends bdc {
         if (c != null) {
             if (sm2Var.f) {
                 if (nftitem.image_small != null && nftitem.image != null) {
-                    iq5Var = sm2.c(nftitem, true);
+                    jq5Var = sm2.c(nftitem, true);
                 }
-                ne0Var.a.Z(c, "160_160", iq5Var, "100_100", co2Var, 0L, null, nftitem, 0);
+                ne0Var.a.Z(c, "160_160", jq5Var, "100_100", co2Var, 0L, null, nftitem, 0);
                 ne0Var.f();
             } else {
                 ne0Var.n(c, "46_46", co2Var, nftitem);
@@ -89,10 +89,10 @@ public final class rm2 extends bdc {
     }
 
     @Override
-    public final boolean c(cdc cdcVar, cdc cdcVar2) {
-        if (e(cdcVar, cdcVar2)) {
-            TL_wallet.nftItem nftitem = (TL_wallet.nftItem) cdcVar.H;
-            TL_wallet.nftItem nftitem2 = (TL_wallet.nftItem) cdcVar2.H;
+    public final boolean c(fdc fdcVar, fdc fdcVar2) {
+        if (e(fdcVar, fdcVar2)) {
+            TL_wallet.nftItem nftitem = (TL_wallet.nftItem) fdcVar.H;
+            TL_wallet.nftItem nftitem2 = (TL_wallet.nftItem) fdcVar2.H;
             if (nftitem != nftitem2) {
                 if (nftitem == null || nftitem2 == null || !Objects.equals(nftitem.name, nftitem2.name) || !Objects.equals(nftitem.image, nftitem2.image) || !Objects.equals(nftitem.image_small, nftitem2.image_small) || !Objects.equals(nftitem.description, nftitem2.description) || !Objects.equals(nftitem.attributes, nftitem2.attributes) || !Objects.equals(nftitem.extra, nftitem2.extra)) {
                     return false;
@@ -105,14 +105,14 @@ public final class rm2 extends bdc {
     }
 
     @Override
-    public final View d(Context context, qb9 qb9Var, int i, vsb vsbVar) {
-        return new sm2(context, vsbVar);
+    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
+        return new sm2(context, ysbVar);
     }
 
     @Override
-    public final boolean e(cdc cdcVar, cdc cdcVar2) {
-        TL_wallet.nftItem nftitem = (TL_wallet.nftItem) cdcVar.H;
-        TL_wallet.nftItem nftitem2 = (TL_wallet.nftItem) cdcVar2.H;
+    public final boolean e(fdc fdcVar, fdc fdcVar2) {
+        TL_wallet.nftItem nftitem = (TL_wallet.nftItem) fdcVar.H;
+        TL_wallet.nftItem nftitem2 = (TL_wallet.nftItem) fdcVar2.H;
         if (nftitem != null && nftitem2 != null) {
             return TextUtils.equals(nftitem.address, nftitem2.address);
         }

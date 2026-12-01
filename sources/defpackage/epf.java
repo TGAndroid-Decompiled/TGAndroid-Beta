@@ -1,25 +1,31 @@
 package defpackage;
-public abstract class epf {
-    public static c9f a;
 
-    public static synchronized wof a(kof kofVar) {
-        wof wofVar;
-        synchronized (epf.class) {
-            c9f c9fVar = a;
-            if (c9fVar == null) {
-                c9fVar = new c9f((byte) 4);
-                a = c9fVar;
-            }
-            wofVar = (wof) c9fVar.c(kofVar);
+import android.content.Context;
+public final class epf implements tof {
+    public final l56 a;
+    public final nof b;
+
+    public epf(Context context, nof nofVar) {
+        this.b = nofVar;
+        c61 c61Var = c61.e;
+        kac.b(context);
+        iac c = kac.a().c(c61Var);
+        if (c61.d.contains(new w44("json"))) {
+            new l56(new r8f(c, (byte) 6));
         }
-        return wofVar;
+        this.a = new l56(new r8f(c, (byte) 7));
     }
 
-    public static synchronized wof b() {
-        wof a2;
-        synchronized (epf.class) {
-            a2 = a(new Object());
+    @Override
+    public final void a(px pxVar) {
+        z90 z90Var;
+        this.b.getClass();
+        jac jacVar = (jac) this.a.get();
+        if (pxVar.b) {
+            z90Var = z90.a(pxVar.k());
+        } else {
+            z90Var = new z90(null, pxVar.k(), gr8.b, null);
         }
-        return a2;
+        jacVar.a(z90Var, new qmb((byte) 21));
     }
 }

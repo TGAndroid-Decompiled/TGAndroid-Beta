@@ -1,46 +1,55 @@
 package defpackage;
-public final class pof extends npf {
-    public final transient int h;
-    public final transient int n;
-    public final npf r;
 
-    public pof(npf npfVar, int i, int i2) {
-        super((byte) 3);
-        this.r = npfVar;
-        this.h = i;
-        this.n = i2;
+import java.lang.ref.WeakReference;
+import java.util.concurrent.Executor;
+import java.util.concurrent.TimeUnit;
+public final class pof implements hxd {
+    public final WeakReference a;
+    public final bnf b = new bnf(this);
+
+    public pof(phf phfVar) {
+        this.a = new WeakReference(phfVar);
     }
 
     @Override
-    public final Object get(int i) {
-        kdf.a(i, this.n);
-        return this.r.get(i + this.h);
+    public final void c(Runnable runnable, Executor executor) {
+        this.b.c(runnable, executor);
     }
 
     @Override
-    public final int i() {
-        return this.r.j() + this.h + this.n;
+    public final boolean cancel(boolean z) {
+        phf phfVar = (phf) this.a.get();
+        boolean cancel = this.b.cancel(z);
+        if (cancel && phfVar != null) {
+            phfVar.a = null;
+            phfVar.b = null;
+            phfVar.c.i(null);
+            return true;
+        }
+        return cancel;
     }
 
     @Override
-    public final int j() {
-        return this.r.j() + this.h;
+    public final Object get() {
+        return this.b.get();
     }
 
     @Override
-    public final Object[] k() {
-        return this.r.k();
+    public final boolean isCancelled() {
+        return this.b.a instanceof p3e;
     }
 
     @Override
-    public final npf subList(int i, int i2) {
-        kdf.b(i, i2, this.n);
-        int i3 = this.h;
-        return this.r.subList(i + i3, i2 + i3);
+    public final boolean isDone() {
+        return this.b.isDone();
+    }
+
+    public final String toString() {
+        return this.b.toString();
     }
 
     @Override
-    public final int size() {
-        return this.n;
+    public final Object get(long j, TimeUnit timeUnit) {
+        return this.b.get(j, timeUnit);
     }
 }

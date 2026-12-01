@@ -12,32 +12,32 @@ public final class lc1 extends Drawable {
     public boolean e;
     public boolean f;
     public boolean g;
-    public final o69 h;
-    public final hgb i;
-    public final hgb j;
+    public final r69 h;
+    public final kgb i;
+    public final kgb j;
 
-    public lc1(hgb hgbVar, hgb hgbVar2) {
-        this.j = hgbVar;
+    public lc1(kgb kgbVar, kgb kgbVar2) {
+        this.j = kgbVar;
         Paint paint = new Paint(1);
         this.a = paint;
         this.c = 1.0f;
-        this.i = hgbVar2;
-        o69 o69Var = new o69(2131623976, gl.M(28.0f), gl.M(28.0f), false, null);
-        this.h = o69Var;
-        o69Var.p0 = true;
+        this.i = kgbVar2;
+        r69 r69Var = new r69(2131623976, gl.M(28.0f), gl.M(28.0f), false, null);
+        this.h = r69Var;
+        r69Var.p0 = true;
         paint.setColor(-2406842);
-        o69Var.a0 = true;
-        o69Var.L(-2406842, "Cup Red");
-        o69Var.L(-2406842, "Box");
-        o69Var.j();
+        r69Var.a0 = true;
+        r69Var.L(-2406842, "Cup Red");
+        r69Var.L(-2406842, "Box");
+        r69Var.j();
     }
 
     @Override
     public final void draw(Canvas canvas) {
         boolean z = this.g;
-        o69 o69Var = this.h;
+        r69 r69Var = this.h;
         if (z) {
-            o69Var.setAlpha((int) (this.b * 255.0f * this.c));
+            r69Var.setAlpha((int) (this.b * 255.0f * this.c));
         }
         Paint paint = this.a;
         paint.setAlpha((int) (this.b * 255.0f * this.c));
@@ -58,11 +58,11 @@ public final class lc1 extends Drawable {
             }
         }
         this.d = System.currentTimeMillis();
-        o69Var.setBounds(getBounds());
+        r69Var.setBounds(getBounds());
         if (this.g) {
-            o69Var.draw(canvas);
+            r69Var.draw(canvas);
         }
-        if (!this.g || !o69Var.p()) {
+        if (!this.g || !r69Var.p()) {
             canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), gl.M(5.0f), paint);
         }
         this.j.invalidate();

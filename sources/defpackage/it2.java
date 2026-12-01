@@ -16,14 +16,14 @@ public final class it2 extends ys2 {
         }
         r(z, Long.valueOf(j));
         final long j2 = this.d;
-        ?? gl6Var = new gl6(s(), new LongSupplier() {
+        ?? hl6Var = new hl6(s(), new LongSupplier() {
             @Override
             public final long getAsLong() {
                 return j2;
             }
         }, this.e, this.f, this.a);
-        q(mt2Var, gl6Var);
-        return gl6Var;
+        q(mt2Var, hl6Var);
+        return hl6Var;
     }
 
     public final void v() {

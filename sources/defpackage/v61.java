@@ -15,9 +15,9 @@ public final class v61 implements Runnable {
     public final Object d;
     public final Object e;
 
-    public v61(nv6 nv6Var, ArrayList arrayList, long j, boolean z) {
+    public v61(ov6 ov6Var, ArrayList arrayList, long j, boolean z) {
         this.a = (byte) 3;
-        this.d = nv6Var;
+        this.d = ov6Var;
         this.e = arrayList;
         this.b = j;
         this.c = z;
@@ -32,60 +32,60 @@ public final class v61 implements Runnable {
                 ((l71) this.d).p0(this.c, this.b, (b71) this.e);
                 return;
             case 1:
-                i65 i65Var = (i65) this.d;
+                j65 j65Var = (j65) this.d;
                 long j = this.b;
                 boolean z = this.c;
                 dl3 dl3Var = (dl3) this.e;
-                i65Var.getClass();
+                j65Var.getClass();
                 ArrayList arrayList = new ArrayList();
                 LinkedHashMap linkedHashMap = new LinkedHashMap();
                 try {
                     try {
-                        i65Var.f = null;
+                        j65Var.f = null;
                     } catch (Exception e) {
-                        i65Var.m(e);
-                        if (e instanceof g65) {
+                        j65Var.m(e);
+                        if (e instanceof h65) {
                             str = e.getMessage();
                         } else {
                             str = "STORAGE_BROKEN";
                         }
                         groupCallParticipant = str;
-                        for (r55 r55Var : linkedHashMap.values()) {
-                            r55Var.close();
+                        for (s55 s55Var : linkedHashMap.values()) {
+                            s55Var.close();
                         }
                     }
                     try {
-                        synchronized (i65.g) {
+                        synchronized (j65.g) {
                             try {
-                                i65Var.c(j);
-                                h65 s = i65Var.s();
+                                j65Var.c(j);
+                                i65 s = j65Var.s();
                                 if (s.b != z || ((LinkedHashMap) s.e).isEmpty()) {
-                                    if (z && !i65.i(i65Var.a)) {
+                                    if (z && !j65.i(j65Var.a)) {
                                         throw new Exception("AUTH_UNAVAILABLE");
                                     }
                                     if (!((LinkedHashMap) s.e).isEmpty()) {
-                                        i65Var.b(j, false);
+                                        j65Var.b(j, false);
                                         for (String str2 : ((LinkedHashMap) s.e).keySet()) {
-                                            linkedHashMap.put(str2, i65Var.h(s, str2, j));
+                                            linkedHashMap.put(str2, j65Var.h(s, str2, j));
                                         }
                                     }
                                     s.b = z;
                                     ((LinkedHashMap) s.e).clear();
                                     for (Map.Entry entry : linkedHashMap.entrySet()) {
-                                        ((LinkedHashMap) s.e).put((String) entry.getKey(), i65Var.j(s, (String) entry.getKey(), (r55) entry.getValue(), arrayList, j));
+                                        ((LinkedHashMap) s.e).put((String) entry.getKey(), j65Var.j(s, (String) entry.getKey(), (s55) entry.getValue(), arrayList, j));
                                     }
                                     s.c = false;
-                                    synchronized (i65.g) {
-                                        i65Var.c(j);
-                                        i65Var.w(s, linkedHashMap);
-                                        i65Var.d(s);
+                                    synchronized (j65.g) {
+                                        j65Var.c(j);
+                                        j65Var.w(s, linkedHashMap);
+                                        j65Var.d(s);
                                     }
                                 }
-                                for (r55 r55Var2 : linkedHashMap.values()) {
-                                    r55Var2.close();
+                                for (s55 s55Var2 : linkedHashMap.values()) {
+                                    s55Var2.close();
                                 }
-                                i65Var.e(arrayList);
-                                gl.d3(new md7(i65Var, dl3Var, j, groupCallParticipant, (byte) 9));
+                                j65Var.e(arrayList);
+                                gl.d3(new md7(j65Var, dl3Var, j, groupCallParticipant, (byte) 9));
                                 return;
                             } catch (Throwable th) {
                                 th = th;
@@ -96,10 +96,10 @@ public final class v61 implements Runnable {
                         th = th2;
                     }
                 } catch (Throwable th3) {
-                    for (r55 r55Var3 : linkedHashMap.values()) {
-                        r55Var3.close();
+                    for (s55 s55Var3 : linkedHashMap.values()) {
+                        s55Var3.close();
                     }
-                    i65Var.e(arrayList);
+                    j65Var.e(arrayList);
                     throw th3;
                 }
                 break;
@@ -109,13 +109,13 @@ public final class v61 implements Runnable {
                 String str3 = (String) this.e;
                 boolean z2 = this.c;
                 if (xb6Var.x.d) {
-                    na5 na5Var = xb6Var.x.a;
+                    oa5 oa5Var = xb6Var.x.a;
                     int i = xb6Var.a;
-                    jc5 jc5Var = na5Var.a;
+                    jc5 jc5Var = oa5Var.a;
                     if (i == 0) {
                         TLRPC.Peer peer = jc5Var.q2;
                         if (peer != null) {
-                            jc5Var.g3.a(jc5Var.j1.a, z77.B1(peer), j2, str3, z2);
+                            jc5Var.g3.a(jc5Var.j1.a, a87.B1(peer), j2, str3, z2);
                             return;
                         }
                         return;
@@ -125,39 +125,39 @@ public final class v61 implements Runnable {
                         groupCallParticipant = (TLRPC.GroupCallParticipant) yd2Var.p.get(i);
                     }
                     if (groupCallParticipant != null) {
-                        jc5Var.g3.a(jc5Var.j1.a, z77.B1(groupCallParticipant.peer), j2, str3, z2);
+                        jc5Var.g3.a(jc5Var.j1.a, a87.B1(groupCallParticipant.peer), j2, str3, z2);
                         return;
                     }
                     return;
                 }
                 return;
             case 3:
-                nv6 nv6Var = (nv6) this.d;
+                ov6 ov6Var = (ov6) this.d;
                 ArrayList arrayList2 = (ArrayList) this.e;
                 long j3 = this.b;
                 boolean z3 = this.c;
                 if (arrayList2 != null && j3 != 0) {
-                    nv6Var.q0[z3 ? 1 : 0] = j3;
+                    ov6Var.q0[z3 ? 1 : 0] = j3;
                 }
-                nv6Var.x0[z3 ? 1 : 0] = false;
-                nv6Var.N0(z3, false);
+                ov6Var.x0[z3 ? 1 : 0] = false;
+                ov6Var.N0(z3, false);
                 return;
             case 4:
-                nv6 nv6Var2 = (nv6) this.d;
+                ov6 ov6Var2 = (ov6) this.d;
                 TLObject tLObject = (TLObject) this.e;
                 boolean z4 = this.c;
                 long j4 = this.b;
                 if (tLObject instanceof TLRPC.TL_messages_featuredStickers) {
                     TLRPC.TL_messages_featuredStickers tL_messages_featuredStickers = (TLRPC.TL_messages_featuredStickers) tLObject;
-                    nv6Var2.v1(z4, tL_messages_featuredStickers.sets, tL_messages_featuredStickers.unread, tL_messages_featuredStickers.premium, false, (int) (System.currentTimeMillis() / 1000), tL_messages_featuredStickers.hash);
+                    ov6Var2.v1(z4, tL_messages_featuredStickers.sets, tL_messages_featuredStickers.unread, tL_messages_featuredStickers.premium, false, (int) (System.currentTimeMillis() / 1000), tL_messages_featuredStickers.hash);
                     return;
                 } else if (tLObject instanceof TLRPC.TL_messages_featuredStickersNotModified) {
                     int currentTimeMillis = (int) (System.currentTimeMillis() / 1000);
-                    gl.d3(new ct6(nv6Var2, z4, currentTimeMillis, (byte) 1));
-                    nv6Var2.K1(z4, null, null, currentTimeMillis, j4, false);
+                    gl.d3(new dt6(ov6Var2, z4, currentTimeMillis, (byte) 1));
+                    ov6Var2.K1(z4, null, null, currentTimeMillis, j4, false);
                     return;
                 } else {
-                    nv6Var2.v1(z4, null, null, false, false, (int) (System.currentTimeMillis() / 1000), j4);
+                    ov6Var2.v1(z4, null, null, false, false, (int) (System.currentTimeMillis() / 1000), j4);
                     return;
                 }
             case 5:
@@ -200,7 +200,7 @@ public final class v61 implements Runnable {
                 fg7 fg7Var2 = (fg7) this.d;
                 long j6 = this.b;
                 boolean z8 = this.c;
-                fg7Var2.q1.k(j6, (fl6) this.e);
+                fg7Var2.q1.k(j6, (gl6) this.e);
                 if (z8) {
                     fg7Var2.r1.delete(j6);
                     fg7Var2.b3(j6, false);
@@ -220,7 +220,7 @@ public final class v61 implements Runnable {
                 fg7Var3.getNotificationCenter().k(3, new Object[0]);
                 return;
             case 8:
-                ((ui7) this.d).getMessagesController().L4(null, (usb) this.e, this.c, this.b);
+                ((vi7) this.d).getMessagesController().L4(null, (xsb) this.e, this.c, this.b);
                 return;
             case 9:
                 long j8 = this.b;
@@ -243,9 +243,9 @@ public final class v61 implements Runnable {
         this.b = j;
     }
 
-    public v61(byte b, long j, gr7 gr7Var, Object obj, boolean z) {
+    public v61(byte b, long j, jr7 jr7Var, Object obj, boolean z) {
         this.a = b;
-        this.d = gr7Var;
+        this.d = jr7Var;
         this.c = z;
         this.b = j;
         this.e = obj;

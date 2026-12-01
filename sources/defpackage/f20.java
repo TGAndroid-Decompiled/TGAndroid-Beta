@@ -11,10 +11,10 @@ public final class f20 extends qn {
     public final byte b;
     public final Object c;
 
-    public f20(s0d s0dVar) {
+    public f20(v0d v0dVar) {
         super("progress", (byte) 0);
         this.b = (byte) 5;
-        this.c = s0dVar;
+        this.c = v0dVar;
     }
 
     @Override
@@ -27,7 +27,7 @@ public final class f20 extends qn {
                 a aVar = (a) obj;
                 s20 s20Var = (s20) obj2;
                 s20Var.G2 = f;
-                ara titleTextView = aVar.getTitleTextView();
+                dra titleTextView = aVar.getTitleTextView();
                 ImageView backButton = aVar.getBackButton();
                 float f3 = 1.0f - f;
                 titleTextView.setTranslationX(gl.M(-52.0f) * f3);
@@ -72,39 +72,39 @@ public final class f20 extends qn {
                 zx2Var2.invalidate();
                 return;
             case 3:
-                fi4 fi4Var = (fi4) obj2;
-                fi4Var.y0 = f;
-                int i = fi4Var.W;
-                vsb vsbVar = fi4Var.a;
-                fi4Var.V.setColor(yn2.f(f, zsb.v0(i, vsbVar), zsb.v0(fi4Var.e0, vsbVar)));
-                eu euVar = fi4Var.G;
+                gi4 gi4Var = (gi4) obj2;
+                gi4Var.y0 = f;
+                int i = gi4Var.W;
+                ysb ysbVar = gi4Var.a;
+                gi4Var.V.setColor(yn2.f(f, ctb.v0(i, ysbVar), ctb.v0(gi4Var.e0, ysbVar)));
+                eu euVar = gi4Var.G;
                 euVar.l1();
                 euVar.invalidate();
-                ((fi4) obj).invalidate();
+                ((gi4) obj).invalidate();
                 return;
             case 4:
                 ((View) obj).setAlpha(f);
-                qc8 qc8Var = ((PhotoViewer) obj2).D1;
-                if (qc8Var != null) {
-                    qc8Var.setVideoThumbFlashAlpha(f);
+                tc8 tc8Var = ((PhotoViewer) obj2).D1;
+                if (tc8Var != null) {
+                    tc8Var.setVideoThumbFlashAlpha(f);
                     return;
                 }
                 return;
             case 5:
-                s0d s0dVar = (s0d) obj;
-                s0d s0dVar2 = (s0d) obj2;
-                s0dVar2.y = f;
-                s0dVar2.invalidate();
+                v0d v0dVar = (v0d) obj;
+                v0d v0dVar2 = (v0d) obj2;
+                v0dVar2.y = f;
+                v0dVar2.invalidate();
                 return;
             default:
-                g9d g9dVar = (g9d) obj;
-                g9d g9dVar2 = (g9d) obj2;
-                g9dVar2.F = f;
-                f9d f9dVar = g9dVar2.M;
-                if (f9dVar != null) {
-                    f9dVar.b(f);
+                j9d j9dVar = (j9d) obj;
+                j9d j9dVar2 = (j9d) obj2;
+                j9dVar2.F = f;
+                i9d i9dVar = j9dVar2.M;
+                if (i9dVar != null) {
+                    i9dVar.b(f);
                 }
-                g9dVar2.invalidate();
+                j9dVar2.invalidate();
                 return;
         }
     }
@@ -123,16 +123,16 @@ public final class f20 extends qn {
                 zx2 zx2Var = (zx2) obj;
                 return Float.valueOf(((zx2) obj2).i0);
             case 3:
-                fi4 fi4Var = (fi4) obj;
-                return Float.valueOf(((fi4) obj2).y0);
+                gi4 gi4Var = (gi4) obj;
+                return Float.valueOf(((gi4) obj2).y0);
             case 4:
                 return Float.valueOf(((View) obj).getAlpha());
             case 5:
-                s0d s0dVar = (s0d) obj;
-                return Float.valueOf(((s0d) obj2).y);
+                v0d v0dVar = (v0d) obj;
+                return Float.valueOf(((v0d) obj2).y);
             default:
-                g9d g9dVar = (g9d) obj;
-                return Float.valueOf(((g9d) obj2).F);
+                j9d j9dVar = (j9d) obj;
+                return Float.valueOf(((j9d) obj2).F);
         }
     }
 
@@ -142,10 +142,10 @@ public final class f20 extends qn {
         this.c = frameLayout;
     }
 
-    public f20(g9d g9dVar) {
+    public f20(j9d j9dVar) {
         super("clipProgress", (byte) 0);
         this.b = (byte) 6;
-        this.c = g9dVar;
+        this.c = j9dVar;
     }
 
     public f20(PhotoViewer photoViewer) {

@@ -3,58 +3,58 @@ package org.telegram.messenger;
 import android.app.Service;
 import android.content.Intent;
 import android.os.IBinder;
-public class VideoEncodingService extends Service implements gr7 {
+public class VideoEncodingService extends Service implements jr7 {
     public static VideoEncodingService e;
-    public xr7 a;
-    public wr6 b;
+    public as7 a;
+    public xr6 b;
     public int c;
     public String d;
 
-    public final void a(wr6 wr6Var) {
+    public final void a(xr6 xr6Var) {
         boolean z;
-        wr6 wr6Var2 = this.b;
-        if (wr6Var2 == wr6Var) {
+        xr6 xr6Var2 = this.b;
+        if (xr6Var2 == xr6Var) {
             return;
         }
-        int i = kr7.U1;
-        int i2 = kr7.V1;
-        int i3 = kr7.W1;
-        if (wr6Var2 != null) {
-            kr7.f(this.c).n(this, i3);
-            kr7.f(this.c).n(this, i2);
-            kr7.f(this.c).n(this, i);
+        int i = nr7.U1;
+        int i2 = nr7.V1;
+        int i3 = nr7.W1;
+        if (xr6Var2 != null) {
+            nr7.f(this.c).n(this, i3);
+            nr7.f(this.c).n(this, i2);
+            nr7.f(this.c).n(this, i);
         }
-        if (wr6Var != null) {
-            z77 z77Var = wr6Var.a;
-            if (z77Var != null && z77.t3(z77Var.k)) {
+        if (xr6Var != null) {
+            a87 a87Var = xr6Var.a;
+            if (a87Var != null && a87.t3(a87Var.k)) {
                 z = true;
             } else {
                 z = false;
             }
-            boolean z2 = wr6Var.d;
-            xr7 xr7Var = this.a;
+            boolean z2 = xr6Var.d;
+            as7 as7Var = this.a;
             if (z2) {
-                xr7Var.k(ue6.M0(2131751725, null));
-                this.a.d(ue6.M0(2131751725, null));
+                as7Var.k(ve6.M0(2131751725, null));
+                this.a.d(ve6.M0(2131751725, null));
             } else if (z) {
-                xr7Var.k(ue6.M0(2131745299, null));
-                this.a.d(ue6.M0(2131745299, null));
+                as7Var.k(ve6.M0(2131745299, null));
+                this.a.d(ve6.M0(2131745299, null));
             } else {
-                xr7Var.k(ue6.M0(2131745296, null));
-                this.a.d(ue6.M0(2131745296, null));
+                as7Var.k(ve6.M0(2131745296, null));
+                this.a.d(ve6.M0(2131745296, null));
             }
-            xr7 xr7Var2 = this.a;
-            xr7Var2.n = (byte) 100;
-            xr7Var2.o = 0;
-            xr7Var2.p = true;
+            as7 as7Var2 = this.a;
+            as7Var2.n = (byte) 100;
+            as7Var2.o = 0;
+            as7Var2.p = true;
         }
-        this.b = wr6Var;
-        int i4 = wr6Var.c;
+        this.b = xr6Var;
+        int i4 = xr6Var.c;
         this.c = i4;
-        this.d = wr6Var.a.k.attachPath;
-        kr7.f(i4).a(this, i3);
-        kr7.f(this.c).a(this, i2);
-        kr7.f(this.c).a(this, i);
+        this.d = xr6Var.a.k.attachPath;
+        nr7.f(i4).a(this, i3);
+        nr7.f(this.c).a(this, i2);
+        nr7.f(this.c).a(this, i);
         if (e != null) {
             b();
         }
@@ -65,9 +65,9 @@ public class VideoEncodingService extends Service implements gr7 {
             if (MediaController.z().b0 == null) {
                 return;
             }
-            new ps7(a.b).e(null, 4, this.a.b());
+            new ss7(a.b).e(null, 4, this.a.b());
         } catch (Throwable th) {
-            zd4.g(th, true);
+            ae4.g(th, true);
         }
     }
 
@@ -76,25 +76,25 @@ public class VideoEncodingService extends Service implements gr7 {
         String str;
         String str2;
         boolean z = true;
-        if (i == kr7.W1) {
+        if (i == nr7.W1) {
             String str3 = (String) objArr[0];
             if (i2 == this.c && (str2 = this.d) != null && str2.equals(str3)) {
                 float min = Math.min(1.0f, ((float) ((Long) objArr[1]).longValue()) / ((float) ((Long) objArr[2]).longValue()));
                 Boolean bool = (Boolean) objArr[3];
                 int i3 = (int) (min * 100.0f);
-                xr7 xr7Var = this.a;
+                as7 as7Var = this.a;
                 if (i3 != 0) {
                     z = false;
                 }
-                xr7Var.n = (byte) 100;
-                xr7Var.o = i3;
-                xr7Var.p = z;
+                as7Var.n = (byte) 100;
+                as7Var.o = i3;
+                as7Var.p = z;
                 b();
             }
-        } else if (i == kr7.U1 || i == kr7.V1) {
+        } else if (i == nr7.U1 || i == nr7.V1) {
             String str4 = (String) objArr[0];
             if (i2 == this.c && (str = this.d) != null && str.equals(str4)) {
-                gl.d3(new qjc(this, (byte) 1));
+                gl.d3(new tjc(this, (byte) 1));
             }
         }
     }
@@ -112,45 +112,45 @@ public class VideoEncodingService extends Service implements gr7 {
             stopForeground(true);
         } catch (Throwable unused) {
         }
-        new ps7(a.b).b(4, null);
-        kr7.f(this.c).n(this, kr7.W1);
-        kr7.f(this.c).n(this, kr7.V1);
-        kr7.f(this.c).n(this, kr7.U1);
+        new ss7(a.b).b(4, null);
+        nr7.f(this.c).n(this, nr7.W1);
+        nr7.f(this.c).n(this, nr7.V1);
+        nr7.f(this.c).n(this, nr7.U1);
         this.b = null;
         if (r11.a) {
-            zd4.b("VideoEncodingService: destroy video service");
+            ae4.b("VideoEncodingService: destroy video service");
         }
     }
 
     @Override
     public final int onStartCommand(Intent intent, int i, int i2) {
-        wr6 wr6Var;
-        if (e != null || (wr6Var = MediaController.z().b0) == null) {
+        xr6 xr6Var;
+        if (e != null || (xr6Var = MediaController.z().b0) == null) {
             return 2;
         }
         e = this;
         if (this.a == null) {
-            lt7.c();
-            xr7 xr7Var = new xr7(a.b, lt7.k0);
-            this.a = xr7Var;
-            xr7Var.F.icon = 17301640;
-            xr7Var.F.when = System.currentTimeMillis();
-            xr7 xr7Var2 = this.a;
-            xr7Var2.y = lt7.k0;
-            xr7Var2.e(ue6.M0(2131689472, null));
+            ot7.c();
+            as7 as7Var = new as7(a.b, ot7.k0);
+            this.a = as7Var;
+            as7Var.F.icon = 17301640;
+            as7Var.F.when = System.currentTimeMillis();
+            as7 as7Var2 = this.a;
+            as7Var2.y = ot7.k0;
+            as7Var2.e(ve6.M0(2131689472, null));
         }
-        a(wr6Var);
+        a(xr6Var);
         try {
             startForeground(4, this.a.b());
         } catch (Throwable th) {
-            zd4.g(th, true);
+            ae4.g(th, true);
         }
-        gl.d3(new qjc(this, (byte) 0));
+        gl.d3(new tjc(this, (byte) 0));
         return 2;
     }
 
     public final void onTimeout(int i, int i2) {
-        zd4.b("VideoEncodingService timeout, type = " + i2);
+        ae4.b("VideoEncodingService timeout, type = " + i2);
         try {
             stopForeground(true);
         } catch (Throwable unused) {

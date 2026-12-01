@@ -33,22 +33,22 @@ public abstract class r00 {
             randomAccessFile.close();
             BufferedInputStream bufferedInputStream = new BufferedInputStream(new FileInputStream(file));
             if (bArr[4] == 102 && bArr[5] == 116 && bArr[6] == 121 && bArr[7] == 112) {
-                return new rl6(bufferedInputStream);
+                return new sl6(bufferedInputStream);
             }
             if (bArr[0] == 102 && bArr[1] == 76 && bArr[2] == 97 && bArr[3] == 99) {
-                ly7 ly7Var = new ly7(file);
-                if (!ly7Var.s) {
-                    return ly7Var;
+                oy7 oy7Var = new oy7(file);
+                if (!oy7Var.s) {
+                    return oy7Var;
                 }
                 return null;
             } else if (!file.getAbsolutePath().endsWith("mp3") && (((b = bArr[0]) != 73 || bArr[1] != 68 || bArr[2] != 51) && (b != 84 || bArr[1] != 65 || bArr[2] != 71))) {
-                ly7 ly7Var2 = new ly7(file);
-                if (!ly7Var2.s) {
-                    return ly7Var2;
+                oy7 oy7Var2 = new oy7(file);
+                if (!oy7Var2.s) {
+                    return oy7Var2;
                 }
                 return null;
             } else {
-                return new bm6(bufferedInputStream, file.length());
+                return new cm6(bufferedInputStream, file.length());
             }
         } catch (Exception unused) {
             return null;

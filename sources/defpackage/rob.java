@@ -1,58 +1,34 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-public final class rob extends sra {
-    public final un3 m0;
-    public final vsb n0;
-    public final pob o0;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
+public final class rob extends ReplacementSpan {
+    public float a;
+    public final String b;
+    public final int c;
+    public final Paint d;
 
-    public rob(Context context, vsb vsbVar, pob pobVar) {
-        super(context, null);
-        this.n0 = vsbVar;
-        this.o0 = pobVar;
-        this.m0 = new un3((byte) 8);
+    public rob(int i, Paint paint, String str) {
+        this.b = str;
+        this.c = i;
+        this.d = paint;
     }
 
     @Override
-    public final boolean O() {
-        return false;
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float f2 = (i3 + i5) / 2.0f;
+        paint.setColor(this.c);
+        float M = gl.M(19.0f) / 2.0f;
+        canvas.drawRoundRect(f, f2 - M, f + this.a + gl.M(11.33f), f2 + M, M, M, this.d);
+        canvas.drawText(this.b, gl.O(5.66f) + f, i5 - gl.M(6.0f), paint);
     }
 
     @Override
-    public final boolean P() {
-        return false;
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view == this.o0) {
-            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
-            boolean drawChild = super.drawChild(canvas, view, j);
-            canvas.save();
-            RectF rectF = gl.P;
-            rectF.set(0.0f, 0.0f, gl.M(45.0f), getHeight());
-            this.m0.s(canvas, rectF, 0, 1.0f);
-            canvas.restore();
-            canvas.restore();
-            return drawChild;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override
-    public final vsb getResourceProvider() {
-        return this.n0;
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(gl.q.x, 1073741824);
-        pob pobVar = this.o0;
-        pobVar.measure(makeMeasureSpec, i2);
-        setMeasuredDimension(View.MeasureSpec.getSize(i), pobVar.getMeasuredHeight() + gl.M(24.0f));
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        float O = gl.O(11.33f);
+        float measureText = paint.measureText(this.b);
+        this.a = measureText;
+        return (int) (O + measureText);
     }
 }

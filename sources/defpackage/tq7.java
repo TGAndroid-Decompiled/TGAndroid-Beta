@@ -1,3 +1,3 @@
 package defpackage;
-public interface tq7 {
+public final class tq7 extends j4d {
 }

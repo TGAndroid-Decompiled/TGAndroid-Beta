@@ -6,8 +6,8 @@ import org.telegram.ui.ActionBar.e;
 public final class er1 extends g92 {
     public final ov1 B0;
 
-    public er1(ov1 ov1Var, Context context, ov1 ov1Var2, boolean z, vsb vsbVar) {
-        super(context, ov1Var2, z, vsbVar);
+    public er1(ov1 ov1Var, Context context, ov1 ov1Var2, boolean z, ysb ysbVar) {
+        super(context, ov1Var2, z, ysbVar);
         this.B0 = ov1Var;
     }
 

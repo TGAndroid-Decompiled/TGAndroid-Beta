@@ -1,80 +1,69 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.widget.TextView;
-public final class wdc extends TextView {
-    public boolean a;
-    public final lm b;
-    public fj2 c;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class wdc implements Runnable {
+    public final byte a;
+    public final xdc b;
+    public final TLObject c;
+    public final u61 d;
+    public final TLRPC.TL_error e;
 
-    public wdc(Activity activity) {
-        super(activity);
-        this.b = new lm(this, 0L, 350L, q53.h);
-    }
-
-    public final void a(boolean z, boolean z2) {
-        this.a = z;
-        boolean z3 = true;
-        if (!z2) {
-            this.b.f(z, true);
-        }
-        if (!isPressed() && !z) {
-            z3 = false;
-        }
-        super.setPressed(z3);
-        invalidate();
+    public wdc(xdc xdcVar, TLObject tLObject, u61 u61Var, TLRPC.TL_error tL_error) {
+        this.a = (byte) 1;
+        this.b = xdcVar;
+        this.c = tLObject;
+        this.d = u61Var;
+        this.e = tL_error;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float d = this.b.d(this.a);
-        if (d > 0.0f) {
-            if (d < 1.0f) {
-                canvas2 = canvas;
-                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - d) * 255.0f), 31);
-                float f = 1.0f - (0.2f * d);
-                canvas2.scale(f, f, getWidth() / 2.0f, getHeight() / 2.0f);
-                canvas2.translate(0.0f, gl.M(-12.0f) * d);
-                super.onDraw(canvas2);
-                canvas2.restore();
-            } else {
-                canvas2 = canvas;
-            }
-            if (this.c == null) {
-                fj2 fj2Var = new fj2(gl.M(16.0f), gl.M(2.0f), getCurrentTextColor());
-                this.c = fj2Var;
-                fj2Var.setCallback(this);
-            }
-            this.c.b(getCurrentTextColor());
-            float f2 = 1.0f - d;
-            this.c.setBounds(getWidth() / 2, (getHeight() / 2) + ((int) (gl.M(12.0f) * f2)), getWidth() / 2, (getHeight() / 2) + ((int) (f2 * gl.M(12.0f))));
-            this.c.setAlpha((int) (d * 255.0f));
-            this.c.draw(canvas2);
-            invalidate();
-            return;
+    public final void run() {
+        byte b = this.a;
+        boolean z = true;
+        TLRPC.TL_error tL_error = this.e;
+        TLObject tLObject = this.c;
+        u61 u61Var = this.d;
+        xdc xdcVar = this.b;
+        switch (b) {
+            case 0:
+                ydc ydcVar = xdcVar.i;
+                if (!(tLObject instanceof TLRPC.TL_boolTrue) || tL_error != null) {
+                    ydcVar.getClass();
+                    z = false;
+                }
+                u61Var.a(Boolean.valueOf(z));
+                ydcVar.getClass();
+                return;
+            case 1:
+                ydc ydcVar2 = xdcVar.i;
+                boolean z2 = tLObject instanceof TLRPC.Updates;
+                if (z2) {
+                    fg7.s1(ydcVar2.a).Y3((TLRPC.Updates) tLObject, false);
+                }
+                k41.a(ydcVar2.a).b();
+                if (!z2 || tL_error != null) {
+                    z = false;
+                }
+                u61Var.a(Boolean.valueOf(z));
+                return;
+            default:
+                ydc ydcVar3 = xdcVar.i;
+                if (!(tLObject instanceof TLRPC.TL_boolTrue) || tL_error != null) {
+                    ydcVar3.getClass();
+                    z = false;
+                }
+                u61Var.a(Boolean.valueOf(z));
+                ydcVar3.getClass();
+                return;
         }
-        super.onDraw(canvas);
     }
 
-    @Override
-    public final void setPressed(boolean z) {
-        boolean z2;
-        if (!z && !this.a) {
-            z2 = false;
-        } else {
-            z2 = true;
-        }
-        super.setPressed(z2);
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (this.c != drawable && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
+    public wdc(xdc xdcVar, u61 u61Var, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = xdcVar;
+        this.d = u61Var;
+        this.c = tLObject;
+        this.e = tL_error;
     }
 }

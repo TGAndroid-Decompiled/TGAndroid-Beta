@@ -1,20 +1,11 @@
 package defpackage;
 
-import java.util.UUID;
-public interface qs3 {
-    UUID a();
+import java.io.IOException;
+public final class qs3 extends IOException {
+    public final int a;
 
-    boolean b();
-
-    void c(ts3 ts3Var);
-
-    void d(ts3 ts3Var);
-
-    int e();
-
-    boolean f(String str);
-
-    ps3 g();
-
-    mt4 h();
+    public qs3(int i, Throwable th) {
+        super(th);
+        this.a = i;
+    }
 }

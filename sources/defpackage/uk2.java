@@ -26,7 +26,7 @@ public abstract class uk2 extends Drawable {
     }
 
     public int a() {
-        return zsb.w0(null, zsb.fg, false);
+        return ctb.w0(null, ctb.fg, false);
     }
 
     @Override

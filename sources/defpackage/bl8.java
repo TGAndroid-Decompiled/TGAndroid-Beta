@@ -1,152 +1,61 @@
 package defpackage;
+public final class bl8 extends cxb {
+    public static final Object j = new Object();
+    public final jw6 e;
+    public final boolean f;
+    public final boolean g;
+    public final dw6 h;
+    public final long i;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-public final class bl8 extends z6b {
-    public boolean a = false;
-    public final Paint b = new Paint(1);
-    public final int c = yfc.t0;
-    public long d = 0;
-    public boolean e = false;
-    public final RectF f = new RectF();
-    public float g;
-    public final boolean h;
-    public final vsb i;
-
-    public bl8(vsb vsbVar, boolean z) {
-        this.h = z;
-        this.i = vsbVar;
-    }
-
-    @Override
-    public final void c(boolean z) {
-        this.a = z;
-    }
-
-    @Override
-    public final void d() {
-        this.d = System.currentTimeMillis();
-        this.e = true;
-        invalidateSelf();
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        int i;
-        float f;
-        int i2;
-        int M = gl.M(10.0f);
-        int M2 = ((gl.M(18.0f) - M) / 2) + getBounds().top;
-        if (!this.a) {
-            M2 += gl.M(1.0f);
-        }
-        int i3 = M2;
-        boolean z = this.h;
-        if (z) {
-            i = zsb.p9;
+    public bl8(cl8 cl8Var) {
+        dw6 dw6Var;
+        this.e = cl8Var.u();
+        this.f = cl8Var.c0();
+        this.g = cl8Var.u0();
+        if (cl8Var.P0()) {
+            dw6Var = dw6.f;
         } else {
-            i = zsb.pa;
+            dw6Var = null;
         }
-        int v0 = zsb.v0(i, this.i);
-        Paint paint = this.b;
-        paint.setColor(v0);
-        RectF rectF = this.f;
-        rectF.set(0.0f, i3, M, i3 + M);
-        float f2 = this.g;
-        float f3 = 0.5f;
-        if (f2 < 0.5f) {
-            f = jm9.e(f2, 0.5f, 1.0f, 35.0f);
-        } else {
-            f = ((f2 - 0.5f) * 35.0f) / 0.5f;
+        this.h = dw6Var;
+        this.i = jhc.T(cl8Var.z());
+    }
+
+    @Override
+    public final int b(Object obj) {
+        if (j != obj) {
+            return -1;
         }
-        int i4 = (int) f;
-        int i5 = 0;
-        while (i5 < 3) {
-            int M3 = gl.M(9.2f);
-            float f4 = f3;
-            float f5 = this.g;
-            float M4 = (M3 + (gl.M(5.0f) * i5)) - (gl.M(5.0f) * f5);
-            if (i5 == 2) {
-                paint.setAlpha(Math.min(255, (int) ((f5 * 255.0f) / f4)));
-            } else if (i5 == 0) {
-                if (f5 > f4) {
-                    paint.setAlpha((int) ((1.0f - ((f5 - f4) / f4)) * 255.0f));
-                } else {
-                    paint.setAlpha(255);
-                }
-            } else {
-                paint.setAlpha(255);
-            }
-            canvas.drawCircle(M4, (M / 2) + i3, gl.M(1.2f), paint);
-            i5++;
-            f3 = f4;
-        }
-        paint.setAlpha(255);
-        canvas.drawArc(rectF, i4, 360 - (i4 << 1), true, paint);
-        if (z) {
-            i2 = zsb.d6;
-        } else {
-            i2 = zsb.s8;
-        }
-        paint.setColor(zsb.w0(null, i2, false));
-        canvas.drawCircle(gl.M(4.0f), ((M / 2) + i3) - gl.M(2.0f), gl.M(1.0f), paint);
-        f();
+        return 0;
     }
 
     @Override
-    public final void e() {
-        this.g = 0.0f;
-        this.e = false;
-    }
-
-    public final void f() {
-        if (this.e) {
-            if (!kr7.f(this.c).g()) {
-                long currentTimeMillis = System.currentTimeMillis();
-                long j = currentTimeMillis - this.d;
-                this.d = currentTimeMillis;
-                if (j > 50) {
-                    j = 50;
-                }
-                float f = this.g;
-                if (f >= 1.0f) {
-                    f = 0.0f;
-                    this.g = 0.0f;
-                }
-                float f2 = (((float) j) / 300.0f) + f;
-                this.g = f2;
-                if (f2 > 1.0f) {
-                    this.g = 1.0f;
-                }
-                a();
-                return;
-            }
-            gl.e3(new xi8(this, (byte) 2), 100L);
-        }
+    public final zwb f(int i, zwb zwbVar, boolean z) {
+        da daVar = da.c;
+        Object obj = j;
+        zwbVar.h(obj, obj, 0, this.i, 0L, false);
+        return zwbVar;
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        return gl.M(18.0f);
+    public final int h() {
+        return 1;
     }
 
     @Override
-    public final int getIntrinsicWidth() {
-        return gl.M(20.0f);
+    public final Object l(int i) {
+        return j;
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
+    public final bxb m(int i, bxb bxbVar, long j2) {
+        bxbVar.b(j, this.e, null, -9223372036854775807L, -9223372036854775807L, -9223372036854775807L, this.f, this.g, this.h, 0L, this.i, 0, 0, 0L);
+        bxbVar.j = false;
+        return bxbVar;
     }
 
     @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final int o() {
+        return 1;
     }
 }

@@ -1,19 +1,12 @@
 package defpackage;
-
-import android.graphics.Rect;
-import android.text.Layout;
 public interface lrb {
-    Layout a();
+    int getBottom();
 
-    Rect c();
+    int getTop();
 
-    CharSequence getPrefix();
+    float getX();
 
-    int getRow();
+    float getY();
 
-    CharSequence getText();
-
-    int getX();
-
-    int getY();
+    void invalidate();
 }

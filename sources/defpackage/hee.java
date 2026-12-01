@@ -1,11 +1,17 @@
 package defpackage;
+public final class hee implements gv7 {
+    public static final hee a = new Object();
 
-import java.io.Serializable;
-public final class hee extends mee implements Serializable {
-    public final byte[] b;
+    static {
+        nsb.z(nsb.q(qsd.class, new kqd(1)));
+    }
 
-    public hee(byte[] bArr) {
-        bArr.getClass();
-        this.b = bArr;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,19 +1,19 @@
 package defpackage;
 
-import android.content.Context;
 import android.view.View;
-public final class da9 extends bdc {
-    public static final int b = 0;
+import org.telegram.ui.ActionBar.e;
+public final class da9 extends tec {
+    public final int n3;
 
-    static {
-        bdc.h(new bdc());
+    public da9(e eVar, ca9 ca9Var, int i) {
+        super(eVar, ca9Var, null, null);
+        this.n3 = i;
     }
 
     @Override
-    public final View d(Context context, qb9 qb9Var, int i, vsb vsbVar) {
-        rm4 rm4Var = new rm4(context, null);
-        rm4Var.setViewType(16);
-        rm4Var.setMinimumHeight(gl.M(48.0f));
-        return rm4Var;
+    public final void onMeasure(int i, int i2) {
+        int min = Math.min(gl.M(220.0f), View.MeasureSpec.getSize(i));
+        View.MeasureSpec.getSize(i2);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(min, 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(aze.b(this.n3, 1, 5) * 48), 1073741824));
     }
 }

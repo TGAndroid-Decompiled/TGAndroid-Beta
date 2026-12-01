@@ -1,14 +1,8 @@
 package defpackage;
 
 import android.app.Notification;
-import android.app.Person;
-import android.os.Parcelable;
 public abstract class ds7 {
-    public static Parcelable a(Person person) {
-        return person;
-    }
-
-    public static Notification.MessagingStyle.Message b(CharSequence charSequence, long j, Person person) {
-        return new Notification.MessagingStyle.Message(charSequence, j, person);
+    public static Notification.MessagingStyle a(Notification.MessagingStyle messagingStyle, Notification.MessagingStyle.Message message) {
+        return messagingStyle.addHistoricMessage(message);
     }
 }

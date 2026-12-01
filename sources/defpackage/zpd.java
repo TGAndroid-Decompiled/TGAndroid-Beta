@@ -1,14 +1,17 @@
 package defpackage;
-public abstract class zpd {
-    public static final qpd a = new Object();
-    public static final qpd b;
+public final class zpd implements gv7 {
+    public static final zpd a = new Object();
 
     static {
-        qpd qpdVar = null;
-        try {
-            qpdVar = (qpd) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+        nsb.z(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, new ogd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
         }
-        b = qpdVar;
+        throw new ClassCastException();
     }
 }

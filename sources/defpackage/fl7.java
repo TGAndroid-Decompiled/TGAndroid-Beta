@@ -1,13 +1,19 @@
 package defpackage;
-public final class fl7 implements dj7 {
-    public final int a;
 
-    public fl7(int i) {
-        this.a = i;
+import j$.util.Objects;
+public final class fl7 implements ej7 {
+    public final float a;
+    public final el7 b;
+    public final el7 c;
+
+    public fl7(float f, el7 el7Var, el7 el7Var2) {
+        this.a = f;
+        this.b = el7Var;
+        this.c = el7Var2;
     }
 
     @Override
-    public final jq4 a() {
+    public final kq4 a() {
         return null;
     }
 
@@ -17,24 +23,39 @@ public final class fl7 implements dj7 {
     }
 
     public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+        if (!(obj instanceof fl7)) {
+            return false;
         }
-        if ((obj instanceof fl7) && this.a == ((fl7) obj).a) {
-            return true;
+        fl7 fl7Var = (fl7) obj;
+        if (Float.compare(this.a, fl7Var.a) != 0 || !Objects.equals(this.b, fl7Var.b) || !Objects.equals(this.c, fl7Var.c)) {
+            return false;
         }
-        return false;
+        return true;
     }
 
     public final int hashCode() {
-        return this.a;
+        int i;
+        int floatToIntBits = Float.floatToIntBits(this.a) * 31;
+        int i2 = 0;
+        el7 el7Var = this.b;
+        if (el7Var != null) {
+            i = el7Var.hashCode();
+        } else {
+            i = 0;
+        }
+        int i3 = (floatToIntBits + i) * 31;
+        el7 el7Var2 = this.c;
+        if (el7Var2 != null) {
+            i2 = el7Var2.hashCode();
+        }
+        return i3 + i2;
     }
 
     public final String toString() {
-        return "Mp4AlternateGroup: " + this.a;
+        return "ReplayGain Xing/Info: peak=" + this.a + ", field 1=" + this.b + ", field 2=" + this.c;
     }
 
     @Override
-    public final void b(ow6 ow6Var) {
+    public final void b(pw6 pw6Var) {
     }
 }

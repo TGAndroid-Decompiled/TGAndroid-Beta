@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
-public final class f73 implements gi4 {
+public final class f73 implements hi4 {
     public final long a;
     public final long b;
     public final long c;
@@ -15,13 +15,13 @@ public final class f73 implements gi4 {
     public final long g;
     public final long h;
     public final d23 i;
-    public final bw6 j;
-    public final i09 k;
+    public final cw6 j;
+    public final l09 k;
     public final List l;
-    public final or5 m;
+    public final pr5 m;
 
-    public f73(long j, long j2, long j3, boolean z, long j4, long j5, long j6, long j7, i09 i09Var, d23 d23Var, bw6 bw6Var, ArrayList arrayList, List list) {
-        or5 q;
+    public f73(long j, long j2, long j3, boolean z, long j4, long j5, long j6, long j7, l09 l09Var, d23 d23Var, cw6 cw6Var, ArrayList arrayList, List list) {
+        pr5 q;
         this.a = j;
         this.b = j2;
         this.c = j3;
@@ -30,19 +30,19 @@ public final class f73 implements gi4 {
         this.f = j5;
         this.g = j6;
         this.h = j7;
-        this.k = i09Var;
+        this.k = l09Var;
         this.i = d23Var;
-        this.j = bw6Var;
+        this.j = cw6Var;
         this.l = arrayList;
         if (list == null) {
-            mr5 mr5Var = or5.b;
-            q = zd9.e;
+            nr5 nr5Var = pr5.b;
+            q = ce9.e;
         } else {
-            q = or5.q(list);
+            q = pr5.q(list);
         }
         this.m = q;
         if (list != null && !list.isEmpty()) {
-            Uri uri = ((cf6) wve.b(list)).a;
+            Uri uri = ((df6) zve.b(list)).a;
         }
     }
 
@@ -53,7 +53,7 @@ public final class f73 implements gi4 {
         long j2;
         LinkedList linkedList = new LinkedList(list);
         Collections.sort(linkedList);
-        linkedList.add(new rhb(-1, -1, -1));
+        linkedList.add(new uhb(-1, -1, -1));
         ArrayList arrayList = new ArrayList();
         long j3 = 0;
         int i2 = 0;
@@ -62,32 +62,32 @@ public final class f73 implements gi4 {
             if (i2 >= this.l.size()) {
                 break;
             }
-            rhb rhbVar = (rhb) linkedList.peek();
-            rhbVar.getClass();
-            if (rhbVar.a != i2) {
+            uhb uhbVar = (uhb) linkedList.peek();
+            uhbVar.getClass();
+            if (uhbVar.a != i2) {
                 long c = c(i2);
                 if (c != -9223372036854775807L) {
                     j3 += c;
                 }
             } else {
-                bb8 b = b(i2);
+                eb8 b = b(i2);
                 List list2 = b.c;
-                rhb rhbVar2 = (rhb) linkedList.poll();
-                rhbVar2.getClass();
-                int i3 = rhbVar2.a;
+                uhb uhbVar2 = (uhb) linkedList.poll();
+                uhbVar2.getClass();
+                int i3 = uhbVar2.a;
                 ArrayList arrayList2 = new ArrayList();
                 while (true) {
-                    int i4 = rhbVar2.b;
+                    int i4 = uhbVar2.b;
                     ea eaVar = (ea) list2.get(i4);
                     List list3 = eaVar.c;
                     ArrayList arrayList3 = new ArrayList();
                     while (true) {
-                        arrayList3.add((mg9) list3.get(rhbVar2.c));
-                        rhbVar2 = (rhb) linkedList.poll();
-                        rhbVar2.getClass();
-                        i = rhbVar2.a;
+                        arrayList3.add((pg9) list3.get(uhbVar2.c));
+                        uhbVar2 = (uhb) linkedList.poll();
+                        uhbVar2.getClass();
+                        i = uhbVar2.a;
                         j2 = j3;
-                        if (i != i3 || rhbVar2.b != i4) {
+                        if (i != i3 || uhbVar2.b != i4) {
                             break;
                         }
                         j3 = j2;
@@ -98,8 +98,8 @@ public final class f73 implements gi4 {
                     }
                     j3 = j2;
                 }
-                linkedList.addFirst(rhbVar2);
-                arrayList.add(new bb8(b.a, b.b - j2, arrayList2, b.d));
+                linkedList.addFirst(uhbVar2);
+                arrayList.add(new eb8(b.a, b.b - j2, arrayList2, b.d));
                 j3 = j2;
             }
             i2++;
@@ -112,8 +112,8 @@ public final class f73 implements gi4 {
         return new f73(this.a, j, this.c, this.d, this.e, this.f, this.g, this.h, this.k, this.i, this.j, arrayList, this.m);
     }
 
-    public final bb8 b(int i) {
-        return (bb8) this.l.get(i);
+    public final eb8 b(int i) {
+        return (eb8) this.l.get(i);
     }
 
     public final long c(int i) {
@@ -125,15 +125,15 @@ public final class f73 implements gi4 {
             if (j == -9223372036854775807L) {
                 return -9223372036854775807L;
             }
-            j2 = ((bb8) list.get(i)).b;
+            j2 = ((eb8) list.get(i)).b;
         } else {
-            j = ((bb8) list.get(i + 1)).b;
-            j2 = ((bb8) list.get(i)).b;
+            j = ((eb8) list.get(i + 1)).b;
+            j2 = ((eb8) list.get(i)).b;
         }
         return j - j2;
     }
 
     public final long d(int i) {
-        return ghc.T(c(i));
+        return jhc.T(c(i));
     }
 }

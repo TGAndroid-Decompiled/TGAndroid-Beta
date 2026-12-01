@@ -1,57 +1,87 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.json.JSONArray;
-import org.json.JSONObject;
-public final class kt8 {
-    public final String a;
-    public final fz6 b;
+import java.util.concurrent.CancellationException;
+import sun.misc.Unsafe;
+public final class kt8 extends c2 implements lf1, j9a {
+    public final l11 e;
 
-    public kt8(JSONObject jSONObject) {
-        jSONObject.optString("basePlanId");
-        jSONObject.optString("offerId").getClass();
-        this.a = jSONObject.getString("offerIdToken");
-        JSONArray jSONArray = jSONObject.getJSONArray("pricingPhases");
-        ?? obj = new Object();
-        ArrayList arrayList = new ArrayList();
-        if (jSONArray != null) {
-            for (int i = 0; i < jSONArray.length(); i++) {
-                JSONObject optJSONObject = jSONArray.optJSONObject(i);
-                if (optJSONObject != null) {
-                    arrayList.add(new jt8(optJSONObject));
-                }
+    public kt8(qy2 qy2Var, l11 l11Var) {
+        super(qy2Var, true);
+        this.e = l11Var;
+    }
+
+    @Override
+    public final void P(Throwable th, boolean z) {
+        if (!this.e.c(th, false) && !z) {
+            ake.a(this.d, th);
+        }
+    }
+
+    @Override
+    public final void Q(Object obj) {
+        jec jecVar = (jec) obj;
+        this.e.c(null, false);
+    }
+
+    public final void S(k33 k33Var) {
+        Unsafe unsafe;
+        Unsafe unsafe2;
+        l11 l11Var = this.e;
+        l11Var.getClass();
+        long j = l11.s;
+        do {
+            unsafe = dx.a;
+            if (unsafe.compareAndSwapObject(l11Var, l11.s, (Object) null, k33Var)) {
+                return;
+            }
+        } while (unsafe.getObjectVolatile(l11Var, j) == null);
+        while (true) {
+            Object objectVolatile = dx.a.getObjectVolatile(l11Var, j);
+            yd3 yd3Var = n11.q;
+            if (objectVolatile == yd3Var) {
+                yd3 yd3Var2 = n11.r;
+                do {
+                    unsafe2 = dx.a;
+                    if (unsafe2.compareAndSwapObject(l11Var, l11.s, yd3Var, yd3Var2)) {
+                        k33Var.invoke(l11Var.k());
+                        return;
+                    }
+                } while (unsafe2.getObjectVolatile(l11Var, j) == yd3Var);
+            } else if (objectVolatile == n11.r) {
+                qmb.g("Another handler was already registered and successfully invoked");
+                return;
+            } else {
+                b95.h(objectVolatile, "Another handler is already registered: ");
+                return;
             }
         }
-        obj.a = arrayList;
-        this.b = obj;
-        JSONObject optJSONObject2 = jSONObject.optJSONObject("installmentPlanDetails");
-        if (optJSONObject2 != null) {
-            optJSONObject2.getInt("commitmentPaymentsCount");
-            optJSONObject2.optInt("subsequentCommitmentPaymentsCount");
+    }
+
+    @Override
+    public final Object a(dy2 dy2Var, Object obj) {
+        return this.e.a(dy2Var, obj);
+    }
+
+    @Override
+    public final void cancel(CancellationException cancellationException) {
+        if (isCancelled()) {
+            return;
         }
-        JSONObject optJSONObject3 = jSONObject.optJSONObject("transitionPlanDetails");
-        if (optJSONObject3 != null) {
-            optJSONObject3.getString("productId");
-            optJSONObject3.optString("title");
-            optJSONObject3.optString("name");
-            optJSONObject3.optString("description");
-            optJSONObject3.optString("basePlanId");
-            JSONObject optJSONObject4 = optJSONObject3.optJSONObject("pricingPhase");
-            if (optJSONObject4 != null) {
-                optJSONObject4.optString("billingPeriod");
-                optJSONObject4.optString("priceCurrencyCode");
-                optJSONObject4.optString("formattedPrice");
-                optJSONObject4.optLong("priceAmountMicros");
-                optJSONObject4.optInt("recurrenceMode");
-                optJSONObject4.optInt("billingCycleCount");
-            }
+        if (cancellationException == null) {
+            cancellationException = new iy5(l(), null, this);
         }
-        ArrayList arrayList2 = new ArrayList();
-        JSONArray optJSONArray = jSONObject.optJSONArray("offerTags");
-        if (optJSONArray != null) {
-            for (int i2 = 0; i2 < optJSONArray.length(); i2++) {
-                arrayList2.add(optJSONArray.getString(i2));
-            }
-        }
+        j(cancellationException);
+    }
+
+    @Override
+    public final Object d(Object obj) {
+        return this.e.d(jec.a);
+    }
+
+    @Override
+    public final void j(CancellationException cancellationException) {
+        CancellationException M = vy5.M(this, cancellationException);
+        this.e.c(M, true);
+        i(M);
     }
 }

@@ -1,8 +1,3 @@
 package defpackage;
-
-import android.content.Context;
-public interface bu3 {
-    int a(Context context, String str, boolean z);
-
-    int b(Context context, String str);
+public final class bu3 extends Exception {
 }

@@ -1,55 +1,117 @@
 package defpackage;
 
 import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class ha7 extends LinearLayout {
-    public static final int d = 0;
-    public final TextView[] a;
-    public final TextView[] b;
-    public final ia7 c;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLObject;
+public final class ha7 extends sb9 {
+    public final Context c;
+    public final ja7 d;
 
-    public ha7(ia7 ia7Var, Context context) {
-        super(context);
-        float f;
-        this.c = ia7Var;
-        this.a = new TextView[4];
-        this.b = new TextView[4];
-        setOrientation(1);
-        setPadding(gl.M(16.0f), 0, gl.M(16.0f), gl.M(16.0f));
-        for (int i = 0; i < 2; i++) {
-            LinearLayout i2 = jm9.i(context, 0);
-            for (int i3 = 0; i3 < 2; i3++) {
-                LinearLayout i4 = jm9.i(context, 1);
-                LinearLayout i5 = jm9.i(context, 0);
-                int i6 = (i << 1) + i3;
-                this.a[i6] = new TextView(context);
-                this.b[i6] = new TextView(context);
-                this.a[i6].setTypeface(gl.o());
-                this.a[i6].setTextSize(1, 17.0f);
-                this.b[i6].setTextSize(1, 13.0f);
-                this.b[i6].setGravity(3);
-                i5.addView(this.a[i6]);
-                i4.addView(i5);
-                i4.addView(this.b[i6]);
-                i2.addView(i4, rxe.l(1.0f, -1, -2));
-            }
-            if (i == 0) {
-                f = 16.0f;
-            } else {
-                f = 0.0f;
-            }
-            addView(i2, rxe.d(-1, -2.0f, 0, 0.0f, 0.0f, 0.0f, f));
+    public ha7(ja7 ja7Var, Context context) {
+        this.d = ja7Var;
+        this.c = context;
+    }
+
+    @Override
+    public final void A(yc9 yc9Var) {
+        View view = yc9Var.a;
+        if (view instanceof sm6) {
+            ((sm6) view).a();
         }
     }
 
-    public final void a() {
-        for (int i = 0; i < 4; i++) {
-            TextView textView = this.a[i];
-            int i2 = zsb.G6;
-            ia7 ia7Var = this.c;
-            textView.setTextColor(zsb.v0(i2, ia7Var.getResourceProvider()));
-            this.b[i].setTextColor(zsb.v0(zsb.z6, ia7Var.getResourceProvider()));
+    @Override
+    public final boolean D(yc9 yc9Var) {
+        if (yc9Var.f == 0) {
+            return ((sm6) yc9Var.a).getCurrentObject() instanceof TLObject;
         }
+        return false;
+    }
+
+    @Override
+    public final int b() {
+        return this.d.R;
+    }
+
+    @Override
+    public final int d(int i) {
+        ja7 ja7Var = this.d;
+        if (ja7Var.S.contains(Integer.valueOf(i))) {
+            return 1;
+        }
+        if (i != ja7Var.I && i != ja7Var.P) {
+            if (i == ja7Var.L) {
+                return 3;
+            }
+            if (i == ja7Var.M) {
+                return 4;
+            }
+            if (i == ja7Var.O) {
+                return 5;
+            }
+            if (i == ja7Var.Q) {
+                return 6;
+            }
+            if (i == ja7Var.N) {
+                return 7;
+            }
+            return 0;
+        }
+        return 2;
+    }
+
+    @Override
+    public final void t(defpackage.yc9 r14, int r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ha7.t(yc9, int):void");
+    }
+
+    @Override
+    public final yc9 x(ViewGroup viewGroup, int i) {
+        View view;
+        int i2;
+        ja7 ja7Var = this.d;
+        if (i != 0) {
+            Context context = this.c;
+            if (i != 1) {
+                if (i != 2) {
+                    if (i != 4) {
+                        if (i != 5) {
+                            if (i != 6) {
+                                if (i != 7) {
+                                    view = new ae6(context, gl.M(40.0f), gl.M(120.0f));
+                                }
+                            } else {
+                                view = new c44(context, 16);
+                                view.setLayoutParams(new kc9(-1, 16));
+                            }
+                        } else {
+                            view = new ia7(ja7Var, context);
+                            view.setLayoutParams(new kc9(-1, -2));
+                        }
+                    }
+                    if (i == 4) {
+                        i2 = 1;
+                    } else {
+                        i2 = 2;
+                    }
+                    yf0 yf0Var = new yf0(ja7Var.getResourceProvider());
+                    ja7Var.d0 = yf0Var;
+                    view = new ga7(this, this.c, i2, yf0Var, ja7Var.getResourceProvider());
+                } else {
+                    mi5 mi5Var = new mi5(this.c, ctb.G6, 16, 11, false, ja7Var.getResourceProvider());
+                    mi5Var.setHeight(43);
+                    view = mi5Var;
+                }
+            } else {
+                ja7Var.getResourceProvider();
+                view = new oha(context, (mm9) null);
+            }
+        } else {
+            sm6 sm6Var = new sm6(this.c, 6, 2, false, ja7Var.getResourceProvider());
+            sm6Var.setDividerColor(ctb.d7);
+            view = sm6Var;
+        }
+        return new yc9(view);
     }
 }

@@ -1,14 +1,17 @@
 package defpackage;
-public final class qg9 {
-    public final boolean a;
-    public final CharSequence b;
 
-    public qg9(int i, CharSequence charSequence) {
-        this.b = charSequence;
-        this.a = i;
+import android.os.Process;
+public final class qg9 extends Thread {
+    public final byte a;
+
+    public qg9(Runnable runnable) {
+        super(runnable, "fonts-androidx");
+        this.a = (byte) 10;
     }
 
-    public static qg9 a(CharSequence charSequence) {
-        return new qg9(0, charSequence);
+    @Override
+    public final void run() {
+        Process.setThreadPriority(this.a);
+        super.run();
     }
 }

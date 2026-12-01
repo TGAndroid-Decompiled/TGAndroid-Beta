@@ -1,6 +1,6 @@
 package defpackage;
 
-import android.view.View;
+import org.telegram.tgnet.TLRPC;
 public interface ohc {
-    Boolean e(cdc cdcVar, View view, Integer num, Float f, Float f2);
+    void g(Object obj, TLRPC.Document document, Boolean bool);
 }

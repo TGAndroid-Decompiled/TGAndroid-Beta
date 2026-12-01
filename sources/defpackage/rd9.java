@@ -1,27 +1,36 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Looper;
-public class rd9 extends Handler {
-    public rd9(Looper looper, byte b) {
-        super(looper);
-        switch (b) {
-            case 3:
-                super(looper);
-                Looper.getMainLooper();
-                return;
-            case 4:
-                super(looper);
-                Looper.getMainLooper();
-                return;
-            default:
-                Looper.getMainLooper();
-                return;
-        }
+import android.util.SparseArray;
+public final class rd9 implements Runnable {
+    public final byte a;
+    public final sd9 b;
+
+    public rd9(sd9 sd9Var, byte b) {
+        this.a = b;
+        this.b = sd9Var;
     }
 
-    public rd9(Looper looper, Handler.Callback callback) {
-        super(looper, callback);
-        Looper.getMainLooper();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        sd9 sd9Var = this.b;
+        switch (b) {
+            case 0:
+                SparseArray sparseArray = sd9Var.n;
+                int size = sparseArray.size();
+                for (int i = 0; i < size; i++) {
+                    ((vd9) sparseArray.valueAt(i)).getClass();
+                    vd9.a(null, null);
+                }
+                sparseArray.clear();
+                return;
+            default:
+                yd9 yd9Var = sd9Var.r;
+                if (yd9Var.E == sd9Var) {
+                    yd9Var.p();
+                    return;
+                }
+                return;
+        }
     }
 }

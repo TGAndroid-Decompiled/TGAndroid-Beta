@@ -24,7 +24,7 @@ public final class vo implements Window.Callback {
         if (callback != null) {
             this.a = callback;
         } else {
-            te6.j("Window callback may not be null");
+            ue6.j("Window callback may not be null");
             throw null;
         }
     }
@@ -47,7 +47,7 @@ public final class vo implements Window.Callback {
     }
 
     public final void d(List list, Menu menu, int i) {
-        b7d.a(this.a, list, menu, i);
+        e7d.a(this.a, list, menu, i);
     }
 
     @Override
@@ -112,7 +112,7 @@ public final class vo implements Window.Callback {
 
     @Override
     public final boolean onCreatePanelMenu(int i, Menu menu) {
-        if (i == 0 && !(menu instanceof j57)) {
+        if (i == 0 && !(menu instanceof k57)) {
             return false;
         }
         return this.a.onCreatePanelMenu(i, menu);
@@ -135,7 +135,7 @@ public final class vo implements Window.Callback {
 
     @Override
     public final boolean onMenuOpened(int i, Menu menu) {
-        f7d p;
+        i7d p;
         b(i, menu);
         if (i == 108 && (p = this.e.p()) != null) {
             ArrayList arrayList = p.m;
@@ -143,7 +143,7 @@ public final class vo implements Window.Callback {
                 p.l = true;
                 if (arrayList.size() > 0) {
                     arrayList.get(0).getClass();
-                    hic.d();
+                    kic.d();
                     return false;
                 }
             }
@@ -160,14 +160,14 @@ public final class vo implements Window.Callback {
         c(i, menu);
         ap apVar = this.e;
         if (i == 108) {
-            f7d p = apVar.p();
+            i7d p = apVar.p();
             if (p != null) {
                 ArrayList arrayList = p.m;
                 if (p.l) {
                     p.l = false;
                     if (arrayList.size() > 0) {
                         arrayList.get(0).getClass();
-                        hic.d();
+                        kic.d();
                     }
                 }
             }
@@ -181,35 +181,35 @@ public final class vo implements Window.Callback {
 
     @Override
     public final void onPointerCaptureChanged(boolean z) {
-        c7d.a(this.a, z);
+        f7d.a(this.a, z);
     }
 
     @Override
     public final boolean onPreparePanel(int i, View view, Menu menu) {
-        j57 j57Var;
-        if (menu instanceof j57) {
-            j57Var = (j57) menu;
+        k57 k57Var;
+        if (menu instanceof k57) {
+            k57Var = (k57) menu;
         } else {
-            j57Var = null;
+            k57Var = null;
         }
-        if (i == 0 && j57Var == null) {
+        if (i == 0 && k57Var == null) {
             return false;
         }
-        if (j57Var != null) {
-            j57Var.x = true;
+        if (k57Var != null) {
+            k57Var.x = true;
         }
         boolean onPreparePanel = this.a.onPreparePanel(i, view, menu);
-        if (j57Var != null) {
-            j57Var.x = false;
+        if (k57Var != null) {
+            k57Var.x = false;
         }
         return onPreparePanel;
     }
 
     @Override
     public final void onProvideKeyboardShortcuts(List list, Menu menu, int i) {
-        j57 j57Var = this.e.o(0).h;
-        if (j57Var != null) {
-            d(list, j57Var, i);
+        k57 k57Var = this.e.o(0).h;
+        if (k57Var != null) {
+            d(list, k57Var, i);
         } else {
             d(list, menu, i);
         }
@@ -217,7 +217,7 @@ public final class vo implements Window.Callback {
 
     @Override
     public final boolean onSearchRequested(SearchEvent searchEvent) {
-        return a7d.a(this.a, searchEvent);
+        return d7d.a(this.a, searchEvent);
     }
 
     @Override

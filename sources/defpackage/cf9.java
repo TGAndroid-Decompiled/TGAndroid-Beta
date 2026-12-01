@@ -1,41 +1,34 @@
 package defpackage;
-
-import android.os.Looper;
 public final class cf9 implements Runnable {
     public final byte a;
-    public final df9 b;
+    public final if9 b;
 
-    public cf9(df9 df9Var, byte b) {
+    public cf9(if9 if9Var, byte b) {
         this.a = b;
-        this.b = df9Var;
+        this.b = if9Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        df9 df9Var = this.b;
+        if9 if9Var = this.b;
         switch (b) {
             case 0:
-                f87 f87Var = df9Var.x;
-                cf9 cf9Var = df9Var.s;
-                if (cf9Var != null) {
-                    df9Var.cancelRunnable(cf9Var);
-                    df9Var.s = null;
-                }
-                df9Var.cancelRunnable(f87Var);
-                df9Var.postRunnable(f87Var);
-                return;
-            case 1:
-                df9Var.finish();
-                Looper myLooper = Looper.myLooper();
-                if (myLooper != null) {
-                    myLooper.quit();
+                hf9 hf9Var = if9Var.a;
+                if (hf9Var != null) {
+                    hf9Var.i();
                     return;
                 }
                 return;
+            case 1:
+                if9Var.c.a(if9Var.r);
+                gf9 gf9Var = if9Var.d;
+                gf9Var.getClass();
+                gf9Var.postRunnable(new ff9(gf9Var, (byte) 1));
+                if9Var.d = null;
+                return;
             default:
-                df9Var.s = null;
-                df9Var.x.run();
+                if9Var.c.q(if9Var.y);
                 return;
         }
     }

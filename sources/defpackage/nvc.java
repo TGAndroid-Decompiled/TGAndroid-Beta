@@ -1,31 +1,28 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-public final class nvc extends lwc {
-    public final zvc m0;
+import android.graphics.Canvas;
+import android.graphics.drawable.ShapeDrawable;
+public final class nvc extends bl3 {
+    public final ShapeDrawable H;
+    public final cwc I;
 
-    public nvc(zvc zvcVar, Context context) {
+    public nvc(cwc cwcVar, Context context) {
         super(context);
-        this.m0 = zvcVar;
+        this.I = cwcVar;
+        this.H = ctb.b0(gl.M(22.0f), cwcVar.getThemedColor(ctb.d6));
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, 0);
-        zvc zvcVar = this.m0;
-        if (zvcVar.r > 0 && getMeasuredHeight() > zvcVar.r) {
-            int paddingRight = getPaddingRight() + getPaddingLeft();
-            int paddingBottom = getPaddingBottom() + getPaddingTop();
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(paddingRight + ((int) ((getMeasuredWidth() - paddingRight) * (Math.max(0, zvcVar.r - paddingBottom) / Math.max(1, getMeasuredHeight() - paddingBottom)))), 1073741824), 0);
+    public final void dispatchDraw(Canvas canvas) {
+        int ceil = (int) Math.ceil(getMetadata().g.a);
+        if (ceil > 0) {
+            ShapeDrawable shapeDrawable = this.H;
+            shapeDrawable.getPaint().setColor(this.I.getThemedColor(ctb.d6));
+            shapeDrawable.setBounds(0, 0, getWidth(), ceil);
+            shapeDrawable.setAlpha((int) (getMetadata().c.a * 255.0f));
+            shapeDrawable.draw(canvas);
         }
-    }
-
-    @Override
-    public final void setStickerStyle(float[] fArr) {
-        super.setStickerStyle(fArr);
-        zvc zvcVar = this.m0;
-        zvcVar.b1(zvcVar.F0);
-        zvcVar.c1(fArr);
+        super.dispatchDraw(canvas);
     }
 }

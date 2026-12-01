@@ -24,7 +24,7 @@ public class OpenAttachedMenuBotReceiver extends Activity {
                 startActivity(intent2);
                 finish();
             } catch (Throwable th) {
-                zd4.g(th, true);
+                ae4.g(th, true);
             }
         } else {
             finish();

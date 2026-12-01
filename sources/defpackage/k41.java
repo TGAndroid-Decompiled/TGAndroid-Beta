@@ -46,10 +46,10 @@ public final class k41 {
         c(null);
     }
 
-    public final void c(phc phcVar) {
+    public final void c(shc shcVar) {
         boolean z;
-        if (phcVar != null) {
-            this.d.add(phcVar);
+        if (shcVar != null) {
+            this.d.add(shcVar);
         }
         if (!this.e) {
             if (System.currentTimeMillis() - this.b <= 60000 && (z = this.f)) {
@@ -70,12 +70,12 @@ public final class k41 {
             ArrayList arrayList = this.d;
             if (i < arrayList.size()) {
                 if (arrayList.get(i) != null) {
-                    ((phc) arrayList.get(i)).a(this.c);
+                    ((shc) arrayList.get(i)).a(this.c);
                 }
                 i++;
             } else {
                 arrayList.clear();
-                kr7.f(this.a).k(kr7.b4, new Object[0]);
+                nr7.f(this.a).k(nr7.b4, new Object[0]);
                 return;
             }
         }

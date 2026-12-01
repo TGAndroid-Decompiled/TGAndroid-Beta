@@ -2,18 +2,17 @@ package defpackage;
 
 import android.view.View;
 import org.telegram.tgnet.TLRPC;
-public final class vda implements View.OnLongClickListener {
+public final class vda implements View.OnClickListener {
     public final TLRPC.TL_authorization a;
-    public final zda b;
+    public final cea b;
 
-    public vda(zda zdaVar, TLRPC.TL_authorization tL_authorization) {
-        this.b = zdaVar;
+    public vda(cea ceaVar, TLRPC.TL_authorization tL_authorization) {
+        this.b = ceaVar;
         this.a = tL_authorization;
     }
 
     @Override
-    public final boolean onLongClick(View view) {
+    public final void onClick(View view) {
         this.b.y0(this.a.country);
-        return true;
     }
 }

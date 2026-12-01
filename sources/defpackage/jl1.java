@@ -11,11 +11,11 @@ import android.text.style.LineHeightSpan;
 import android.view.View;
 import android.view.WindowInsets;
 public abstract class jl1 {
-    public static void a(qjb qjbVar, View view) {
+    public static void a(tjb tjbVar, View view) {
         if (Build.VERSION.SDK_INT >= 29) {
-            qjbVar.a(view.getUniqueDrawingId());
+            tjbVar.a(view.getUniqueDrawingId());
         } else {
-            qjbVar.b = true;
+            tjbVar.b = true;
         }
     }
 

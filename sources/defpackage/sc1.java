@@ -8,13 +8,13 @@ public interface sc1 {
 
     void H(long j);
 
-    void K(o54 o54Var);
+    void K(p54 p54Var);
 
     void f(boolean z);
 
     FrameLayout j();
 
-    vsb l();
+    ysb l();
 
     yc1 m();
 

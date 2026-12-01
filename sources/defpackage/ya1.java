@@ -6,7 +6,7 @@ public interface ya1 {
 
     void onDismiss();
 
-    void u0(ql7 ql7Var);
+    void u0(rl7 rl7Var);
 
     void v(String str);
 }

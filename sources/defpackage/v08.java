@@ -1,93 +1,32 @@
 package defpackage;
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.RectF;
-import android.view.View;
-public final class v08 implements v89 {
-    public im0 a;
-    private final Path b = new Path();
-    public final im0 c;
-    public final Paint d;
-    public final i18 e;
+import android.view.ViewGroup;
+public final class v08 extends nz7 {
+    private Path o3;
+    public final yfb p3;
 
-    public v08(i18 i18Var, im0 im0Var, Paint paint) {
-        this.e = i18Var;
-        this.c = im0Var;
-        this.d = paint;
+    public v08(yfb yfbVar, Context context) {
+        super(context);
+        this.p3 = yfbVar;
+        this.o3 = new Path();
     }
 
     @Override
-    public final void j(View view, k99 k99Var, boolean z, boolean z2) {
-        i18 i18Var = this.e;
-        g89 g89Var = i18Var.Q1;
-        if (g89Var == null) {
-            return;
-        }
-        g89Var.s(k99Var, true);
-        i18Var.N0(false);
-    }
-
-    @Override
-    public final boolean k() {
-        return true;
-    }
-
-    @Override
-    public final boolean l() {
-        return false;
-    }
-
-    @Override
-    public final void q(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
-        Paint paint;
-        em0 em0Var;
-        im0 im0Var = this.c;
-        Paint paint2 = this.d;
-        i18 i18Var = this.e;
-        if (!z && (em0Var = i18Var.U1) != null && em0Var.c()) {
-            if (z) {
-                im0Var = this.a;
-            }
-            this.b.rewind();
-            this.b.addRoundRect(rectF, f, f, Path.Direction.CW);
-            canvas.save();
-            canvas.clipPath(this.b);
-            im0Var.b(canvas, true);
-            paint2.setAlpha((int) (i * 0.4f));
-            canvas.drawPaint(paint2);
-            canvas.restore();
-            return;
-        }
-        if (z) {
-            im0 im0Var2 = this.a;
-            if (im0Var2 == null) {
-                im0Var2 = new im0(i18Var.U1, i18Var.P1.getReactionsWindow().c, 0, false);
-                this.a = im0Var2;
-            }
-            float f4 = -f2;
-            float f5 = -f3;
-            im0Var2.e(f4, f5, i18Var.getMeasuredWidth() + f4, i18Var.getMeasuredHeight() + f5);
-            paint = this.a.h;
-        } else {
-            float f6 = -f2;
-            float f7 = -f3;
-            im0Var.e(f6, f7, i18Var.getMeasuredWidth() + f6, i18Var.getMeasuredHeight() + f7);
-            paint = im0Var.h;
-        }
-        paint.setAlpha(i);
-        paint2.setAlpha((int) (i * 0.4f));
-        canvas.drawRoundRect(rectF, f, f, paint);
-        canvas.drawRoundRect(rectF, f, f, paint2);
-    }
-
-    @Override
-    public final boolean t() {
-        return true;
-    }
-
-    @Override
-    public final void r() {
+    public final void draw(Canvas canvas) {
+        ViewGroup barView;
+        yfb yfbVar = this.p3;
+        barView = yfbVar.getBarView();
+        RectF rectF = gl.P;
+        rectF.set(gl.V1(yfbVar.t1, barView.getLeft() - getLeft(), 0), gl.V1(yfbVar.t1, barView.getTop() - getTop(), 0), gl.V1(yfbVar.t1, barView.getRight() - getLeft(), getWidth()), gl.V1(yfbVar.t1, barView.getBottom() - getTop(), getHeight()));
+        this.o3.rewind();
+        this.o3.addRoundRect(rectF, gl.M(32.0f), gl.M(32.0f), Path.Direction.CW);
+        canvas.save();
+        canvas.clipPath(this.o3);
+        super.draw(canvas);
+        canvas.restore();
     }
 }

@@ -16,7 +16,7 @@ public final class qc2 extends wc2 {
     public final void a() {
         float f;
         boolean z;
-        r77 r77Var;
+        s77 s77Var;
         ed2 ed2Var;
         int i;
         int i2;
@@ -31,8 +31,8 @@ public final class qc2 extends wc2 {
         if (i3 != 3 && i3 != 4) {
             float f2 = 0.0f;
             if (i3 == 2) {
-                z77 z77Var = yc2Var.Q5;
-                if (z77Var != null && z77Var.O3()) {
+                a87 a87Var = yc2Var.Q5;
+                if (a87Var != null && a87Var.O3()) {
                     z = true;
                 } else {
                     z = false;
@@ -47,7 +47,7 @@ public final class qc2 extends wc2 {
                         if (i4 == i) {
                             float[] fArr = yc2.Jd;
                             int i5 = i4 << 1;
-                            float M = gl.M(sja.U0);
+                            float M = gl.M(vja.U0);
                             fArr[i5 + 1] = M;
                             fArr[i5] = M;
                         } else if (((yc2Var.C6 && yc2Var.M == null) || yc2Var.G) && (i4 == 2 || i4 == 3)) {
@@ -55,9 +55,9 @@ public final class qc2 extends wc2 {
                             int i6 = i4 << 1;
                             int i7 = i6 + 1;
                             if (yc2Var.G) {
-                                i2 = Math.min(5, sja.U0);
+                                i2 = Math.min(5, vja.U0);
                             } else {
-                                i2 = sja.U0;
+                                i2 = vja.U0;
                             }
                             float M2 = gl.M(i2);
                             fArr2[i7] = M2;
@@ -69,7 +69,7 @@ public final class qc2 extends wc2 {
                     fArr3[i8 + 1] = 0.0f;
                     fArr3[i8] = 0.0f;
                 }
-                if (!z && !yc2Var.K && (r77Var = yc2Var.M) == null && (r77Var == null || ((ed2Var = yc2Var.x2) != null && ed2Var.b))) {
+                if (!z && !yc2Var.K && (s77Var = yc2Var.M) == null && (s77Var == null || ((ed2Var = yc2Var.x2) != null && ed2Var.b))) {
                     this.c.moveTo(rectF.left + gl.M(6.0f), rectF.top);
                     this.c.lineTo(rectF.left + gl.M(6.0f), (rectF.bottom - gl.M(6.0f)) - gl.M(5.0f));
                     RectF rectF2 = gl.P;

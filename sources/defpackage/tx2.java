@@ -17,9 +17,9 @@ public interface tx2 {
 
     boolean H();
 
-    hx5 J(ViewGroup viewGroup);
+    ix5 J(ViewGroup viewGroup);
 
-    void K(dca dcaVar);
+    void K(gca gcaVar);
 
     void L(Object obj, Object obj2);
 
@@ -83,7 +83,7 @@ public interface tx2 {
 
     void w(String str);
 
-    z77 x();
+    a87 x();
 
     boolean y();
 

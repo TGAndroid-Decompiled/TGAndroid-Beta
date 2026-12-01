@@ -1,12 +1,17 @@
 package defpackage;
-public abstract class poe {
-    public boolean a(int i, int i2) {
-        return true;
+public final class poe implements gv7 {
+    public static final poe a = new Object();
+
+    static {
+        nsb.z(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, new kqd(1)), 2)));
     }
 
-    public abstract boolean b(int i, int i2);
-
-    public abstract int c();
-
-    public abstract int d();
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

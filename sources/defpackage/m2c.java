@@ -1,41 +1,28 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import android.widget.TextView;
-public final class m2c extends TextView {
-    public View a;
-    public ViewPropertyAnimator b;
-    public boolean c;
-    public cxb d;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class m2c extends x1 {
+    public static final Parcelable.Creator<m2c> CREATOR = new w1((byte) 3);
+    public int c;
+    public boolean d;
 
-    public final void a() {
-        if (this.a == null) {
-            return;
+    public m2c(Parcel parcel, ClassLoader classLoader) {
+        super(parcel, classLoader);
+        boolean z;
+        this.c = parcel.readInt();
+        if (parcel.readInt() != 0) {
+            z = true;
+        } else {
+            z = false;
         }
-        View view = (View) getParent();
-        int i = 0;
-        int i2 = 0;
-        int i3 = 0;
-        for (View view2 = this.a; view2 != view; view2 = (View) view2.getParent()) {
-            i3 += view2.getTop();
-            i2 += view2.getLeft();
-        }
-        int width = ((this.a.getWidth() / 2) + i2) - (getMeasuredWidth() / 2);
-        if (width >= 0) {
-            if (getMeasuredWidth() + width > view.getMeasuredWidth()) {
-                i = (view.getMeasuredWidth() - getMeasuredWidth()) - gl.M(16.0f);
-            } else {
-                i = width;
-            }
-        }
-        setTranslationX(i);
-        setTranslationY(i3 - getMeasuredHeight());
+        this.d = z;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        a();
+    public final void writeToParcel(Parcel parcel, int i) {
+        super.writeToParcel(parcel, i);
+        parcel.writeInt(this.c);
+        parcel.writeInt(this.d ? 1 : 0);
     }
 }

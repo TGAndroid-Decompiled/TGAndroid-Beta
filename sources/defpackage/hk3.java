@@ -13,8 +13,8 @@ public final class hk3 {
     public final long a() {
         yk3 yk3Var = this.a;
         qj3 qj3Var = yk3Var.H3;
-        if (qj3Var != null && (qj3Var.getFragment() instanceof t4c)) {
-            return -((t4c) yk3Var.H3.getFragment()).a;
+        if (qj3Var != null && (qj3Var.getFragment() instanceof w4c)) {
+            return -((w4c) yk3Var.H3.getFragment()).a;
         }
         return 0L;
     }
@@ -24,24 +24,24 @@ public final class hk3 {
         int i;
         yk3 yk3Var = this.a;
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(yk3Var.getParentActivity());
-        y1a y1aVar = yk3Var.D0.e0;
-        boolean z = y1aVar.O;
+        b2a b2aVar = yk3Var.D0.e0;
+        boolean z = b2aVar.O;
         hd hdVar = alertDialog$Builder.a;
-        if (z && y1aVar.O()) {
-            hdVar.S = ue6.M0(2131752016, null);
-            y1a y1aVar2 = yk3Var.D0.e0;
-            if (y1aVar2.O) {
-                arrayList = y1aVar2.w0;
+        if (z && b2aVar.O()) {
+            hdVar.S = ve6.M0(2131752016, null);
+            b2a b2aVar2 = yk3Var.D0.e0;
+            if (b2aVar2.O) {
+                arrayList = b2aVar2.w0;
             } else {
-                arrayList = y1aVar2.v0;
+                arrayList = b2aVar2.v0;
             }
             if (arrayList != null) {
                 i = arrayList.size();
             } else {
                 i = 0;
             }
-            hdVar.U = ue6.G(i, "ClearSearchAlertPartial", new Object[0]);
-            alertDialog$Builder.j(ue6.M0(2131752058, null), new ed(this) {
+            hdVar.U = ve6.G(i, "ClearSearchAlertPartial", new Object[0]);
+            alertDialog$Builder.j(ve6.M0(2131752058, null), new ed(this) {
                 public final hk3 b;
 
                 {
@@ -64,18 +64,18 @@ public final class hk3 {
                                 fk3Var.e0.E();
                                 return;
                             }
-                            y1a y1aVar3 = fk3Var.e0;
-                            y1aVar3.k0.c();
-                            y1aVar3.K.clear();
-                            y1aVar3.f();
+                            b2a b2aVar3 = fk3Var.e0;
+                            b2aVar3.k0.c();
+                            b2aVar3.K.clear();
+                            b2aVar3.f();
                             return;
                     }
                 }
             });
         } else {
-            hdVar.S = ue6.M0(2131752013, null);
-            hdVar.U = ue6.M0(2131752018, null);
-            alertDialog$Builder.j(ue6.M0(2131752056, null), new ed(this) {
+            hdVar.S = ve6.M0(2131752013, null);
+            hdVar.U = ve6.M0(2131752018, null);
+            alertDialog$Builder.j(ve6.M0(2131752056, null), new ed(this) {
                 public final hk3 b;
 
                 {
@@ -98,20 +98,20 @@ public final class hk3 {
                                 fk3Var.e0.E();
                                 return;
                             }
-                            y1a y1aVar3 = fk3Var.e0;
-                            y1aVar3.k0.c();
-                            y1aVar3.K.clear();
-                            y1aVar3.f();
+                            b2a b2aVar3 = fk3Var.e0;
+                            b2aVar3.k0.c();
+                            b2aVar3.K.clear();
+                            b2aVar3.f();
                             return;
                     }
                 }
             });
         }
-        alertDialog$Builder.g(ue6.M0(2131752562, null), null);
+        alertDialog$Builder.g(ve6.M0(2131752562, null), null);
         yk3Var.showDialog(hdVar);
         TextView textView = (TextView) hdVar.c(-1);
         if (textView != null) {
-            xtb.X(textView, zsb.q7, yk3Var.getResourceProvider());
+            aub.X(textView, ctb.q7, yk3Var.getResourceProvider());
         }
     }
 
@@ -119,14 +119,14 @@ public final class hk3 {
         int i;
         fk3 fk3Var = this.a.D0;
         if (fk3Var != null) {
-            ua9 ua9Var = fk3Var.g0;
+            xa9 xa9Var = fk3Var.g0;
             int i2 = fk3Var.V0;
             if (i2 > 0) {
                 i = i2 + 1;
             } else {
                 i = 0;
             }
-            ua9Var.b(i);
+            xa9Var.b(i);
             fk3Var.V0 = fk3Var.e0.b();
         }
     }

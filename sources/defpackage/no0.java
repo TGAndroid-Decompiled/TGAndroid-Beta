@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.tl.TL_stories;
-public final class no0 implements phc {
+public final class no0 implements shc {
     public final byte a;
     public final wo0 b;
 

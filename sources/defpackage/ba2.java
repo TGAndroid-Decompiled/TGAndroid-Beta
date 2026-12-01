@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class ba2 implements ed, pi7, wf6, mi7 {
+public final class ba2 implements ed, qi7, xf6, ni7 {
     public final byte a;
     public final ha2 b;
 
@@ -26,7 +26,7 @@ public final class ba2 implements ed, pi7, wf6, mi7 {
     @Override
     public final void i(boolean z) {
         boolean P1 = gl.P1();
-        int i = kr7.s;
+        int i = nr7.s;
         ha2 ha2Var = this.b;
         if (P1) {
             ha2Var.getNotificationCenter().k(i, Long.valueOf(-ha2Var.w0));
@@ -34,7 +34,7 @@ public final class ba2 implements ed, pi7, wf6, mi7 {
             ha2Var.getNotificationCenter().k(i, new Object[0]);
         }
         ha2Var.finishFragment();
-        ha2Var.getNotificationCenter().k(kr7.J2, Long.valueOf(-ha2Var.x0.id), null, ha2Var.x0, Boolean.valueOf(z));
+        ha2Var.getNotificationCenter().k(nr7.J2, Long.valueOf(-ha2Var.x0.id), null, ha2Var.x0, Boolean.valueOf(z));
     }
 
     @Override

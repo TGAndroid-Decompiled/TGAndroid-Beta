@@ -17,9 +17,9 @@ public final class xg implements View.OnClickListener {
     public final Object n;
     public final Object r;
 
-    public xg(FrameLayout frameLayout, vsb vsbVar, yx0 yx0Var, FrameLayout frameLayout2, int[] iArr, String[] strArr, int[] iArr2, yc7 yc7Var) {
+    public xg(FrameLayout frameLayout, ysb ysbVar, yx0 yx0Var, FrameLayout frameLayout2, int[] iArr, String[] strArr, int[] iArr2, yc7 yc7Var) {
         this.c = frameLayout;
-        this.d = vsbVar;
+        this.d = ysbVar;
         this.e = yx0Var;
         this.f = frameLayout2;
         this.b = iArr;
@@ -41,47 +41,47 @@ public final class xg implements View.OnClickListener {
         Object obj5 = this.c;
         switch (b) {
             case 0:
-                et3 et3Var = (et3) obj2;
-                oed oedVar = (oed) obj;
+                ft3 ft3Var = (ft3) obj2;
+                red redVar = (red) obj;
                 ((boolean[]) obj5)[0] = false;
                 int i = iArr[0];
-                fv3 fv3Var = (fv3) et3Var.c;
-                int i2 = et3Var.a;
-                int i3 = et3Var.b;
-                Editable text = fv3Var.getText();
+                gv3 gv3Var = (gv3) ft3Var.c;
+                int i2 = ft3Var.a;
+                int i3 = ft3Var.b;
+                Editable text = gv3Var.getText();
                 ?? obj6 = new Object();
                 obj6.a |= 128;
                 obj6.b = i2;
                 obj6.c = i3;
                 TLRPC.TL_messageEntityFormattedDate tL_messageEntityFormattedDate = new TLRPC.TL_messageEntityFormattedDate();
-                tL_messageEntityFormattedDate.date = (int) (ij.c(null, (lu7) obj4, (lu7) callback, (lu7) viewGroup, (lu7) obj3) / 1000);
+                tL_messageEntityFormattedDate.date = (int) (ij.c(null, (ou7) obj4, (ou7) callback, (ou7) viewGroup, (ou7) obj3) / 1000);
                 tL_messageEntityFormattedDate.flags = i;
                 tL_messageEntityFormattedDate.applyFlags();
                 try {
-                    text.setSpan(new mq4(text.subSequence(i2, i3).toString(), obj6, tL_messageEntityFormattedDate), i2, i3, 33);
+                    text.setSpan(new nq4(text.subSequence(i2, i3).toString(), obj6, tL_messageEntityFormattedDate), i2, i3, 33);
                 } catch (Exception unused) {
                 }
-                dv3 dv3Var = fv3Var.U1;
-                if (dv3Var != null) {
-                    dv3Var.e();
+                ev3 ev3Var = gv3Var.U1;
+                if (ev3Var != null) {
+                    ev3Var.e();
                 }
-                ((yx0) oedVar.a).w0.run();
+                ((yx0) redVar.a).w0.run();
                 return;
             default:
                 FrameLayout frameLayout = (FrameLayout) obj5;
-                vsb vsbVar = (vsb) obj4;
+                ysb ysbVar = (ysb) obj4;
                 yx0 yx0Var = (yx0) callback;
                 FrameLayout frameLayout2 = (FrameLayout) viewGroup;
                 String[] strArr = (String[]) obj3;
                 int[] iArr2 = (int[]) obj2;
                 yc7 yc7Var = (yc7) obj;
-                if (!yfc.h(yfc.t0).p()) {
-                    new p31(frameLayout, vsbVar).Q(2131624213, 36, gl.O2(ue6.M0(2131748243, null), -1, 2, new jc((byte) 1), null)).j();
+                if (!bgc.h(bgc.t0).p()) {
+                    new p31(frameLayout, ysbVar).Q(2131624213, 36, gl.O2(ve6.M0(2131748243, null), -1, 2, new jc((byte) 1), null)).j();
                     return;
                 }
-                hx5 I = hx5.I(yx0Var.c, vsbVar, frameLayout2);
+                ix5 I = ix5.I(yx0Var.c, ysbVar, frameLayout2);
                 for (int i4 = 0; i4 < iArr.length; i4++) {
-                    I.b(0, strArr[i4], new li7(iArr2, iArr[i4], yc7Var, (byte) 2), false);
+                    I.b(0, strArr[i4], new mi7(iArr2, iArr[i4], yc7Var, (byte) 2), false);
                 }
                 I.i = (byte) 1;
                 I.c0();
@@ -89,14 +89,14 @@ public final class xg implements View.OnClickListener {
         }
     }
 
-    public xg(boolean[] zArr, lu7 lu7Var, lu7 lu7Var2, lu7 lu7Var3, lu7 lu7Var4, et3 et3Var, int[] iArr, oed oedVar) {
+    public xg(boolean[] zArr, ou7 ou7Var, ou7 ou7Var2, ou7 ou7Var3, ou7 ou7Var4, ft3 ft3Var, int[] iArr, red redVar) {
         this.c = zArr;
-        this.d = lu7Var;
-        this.e = lu7Var2;
-        this.f = lu7Var3;
-        this.h = lu7Var4;
-        this.n = et3Var;
+        this.d = ou7Var;
+        this.e = ou7Var2;
+        this.f = ou7Var3;
+        this.h = ou7Var4;
+        this.n = ft3Var;
         this.b = iArr;
-        this.r = oedVar;
+        this.r = redVar;
     }
 }

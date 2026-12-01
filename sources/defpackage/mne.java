@@ -1,17 +1,24 @@
 package defpackage;
-public final class mne implements dv7 {
-    public static final mne a = new Object();
 
-    static {
-        ksb.z(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, new hqd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class mne extends c4 {
+    public static final Parcelable.Creator<mne> CREATOR = new z8e((byte) 27);
+    public final int a;
+    public final int b;
+
+    public mne(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        x3f.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        x3f.s(parcel, r);
     }
 }

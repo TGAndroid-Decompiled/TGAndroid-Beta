@@ -1,97 +1,153 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
 import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class fn7 extends Drawable {
-    public final Drawable a;
-    public final Paint b;
-    public final Paint c;
-    public final lm d;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+public final class fn7 extends FrameLayout {
+    public final FrameLayout a;
+    public final View b;
+    public final ImageView c;
+    public final qo0 d;
     public boolean e;
+    public ValueAnimator f;
+    public boolean h;
+    public float n;
+    public ValueAnimator r;
 
-    public fn7(Context context) {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        Paint paint2 = new Paint(1);
-        this.c = paint2;
-        this.d = new lm(new ja7(this, (byte) 7), 200L, q53.g, 0);
-        this.a = m00.e(context, 2131231176);
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint.setStrokeWidth(gl.O(1.566f));
-        paint.setColor(-1);
-        Paint.Cap cap = Paint.Cap.ROUND;
-        paint.setStrokeCap(cap);
-        Paint.Join join = Paint.Join.ROUND;
-        paint.setStrokeJoin(join);
-        paint2.setStyle(style);
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        paint2.setStrokeWidth(gl.O(4.5f));
-        paint2.setColor(-65536);
-        paint2.setStrokeCap(cap);
-        paint2.setStrokeJoin(join);
+    public fn7(Context context, nl0 nl0Var) {
+        super(context);
+        f4f.a(this);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.a = frameLayout;
+        vib vibVar = new vib();
+        vibVar.a = nl0Var;
+        vibVar.a();
+        vibVar.g.setColor(-14670806);
+        vibVar.invalidateSelf();
+        vibVar.f = gl.M(1.0f);
+        frameLayout.setBackground(vibVar);
+        addView(frameLayout, uxe.e(40, 40, 17));
+        View view = new View(context);
+        this.b = view;
+        view.setBackground(ctb.K(gl.M(40.0f), -13522392));
+        frameLayout.addView(view, uxe.e(38, 38, 17));
+        view.setAlpha(0.0f);
+        view.setScaleX(0.0f);
+        view.setScaleY(0.0f);
+        qo0 qo0Var = new qo0(context);
+        this.d = qo0Var;
+        addView(qo0Var, uxe.e(42, 42, 17));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setScaleX(0.75f);
+        imageView.setScaleY(0.75f);
+        imageView.setColorFilter(new PorterDuffColorFilter(-2960428, PorterDuff.Mode.SRC_IN));
+        frameLayout.addView(imageView, uxe.e(40, 40, 17));
+        b(false, false);
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        canvas.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, 255, 31);
-        Drawable drawable = this.a;
-        drawable.setBounds(bounds);
-        drawable.draw(canvas);
-        float d = this.d.d(this.e);
-        if (d > 0.0f) {
-            float O = gl.O(0.783f);
-            float centerX = (bounds.centerX() - gl.M(9.0f)) + O;
-            float centerY = (bounds.centerY() - gl.M(9.0f)) + O;
-            float M = (gl.M(9.0f) + bounds.centerX()) - O;
-            float M2 = (gl.M(9.0f) + bounds.centerY()) - O;
-            if (this.e) {
-                centerX = gl.S1(M, centerX, d);
-                centerY = gl.S1(M2, centerY, d);
-            } else {
-                M = gl.S1(centerX, M, d);
-                M2 = gl.S1(centerY, M2, d);
-            }
-            float f = M2;
-            float f2 = centerX;
-            float f3 = centerY;
-            float f4 = M;
-            canvas.drawLine(f2, f3, f4, f, this.c);
-            Paint paint = this.b;
-            paint.setAlpha((int) (Math.min(1.0f, d * 10.0f) * 255.0f));
-            canvas.drawLine(f2, f3, f4, f, paint);
+    public final void a(boolean z, boolean z2) {
+        int i;
+        if (this.e == z && z2) {
+            return;
         }
-        canvas.restore();
+        this.e = z;
+        ValueAnimator valueAnimator = this.f;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.f = null;
+        }
+        boolean z3 = true;
+        float f = 1.0f;
+        qo0 qo0Var = this.d;
+        if (!z2) {
+            if (z) {
+                f = 0.0f;
+            }
+            qo0Var.setAlpha(f);
+            if (z) {
+                i = 8;
+            } else {
+                i = 0;
+            }
+            qo0Var.setVisibility(i);
+        } else {
+            qo0Var.setVisibility(0);
+            float alpha = qo0Var.getAlpha();
+            if (z) {
+                f = 0.0f;
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(alpha, f);
+            this.f = ofFloat;
+            ofFloat.addUpdateListener(new en7(this, (byte) 0));
+            this.f.setDuration(320L);
+            this.f.setInterpolator(q53.h);
+            this.f.start();
+        }
+        if (!this.h && z) {
+            z3 = false;
+        }
+        c(z3, z2);
     }
 
-    @Override
-    public final int getIntrinsicHeight() {
-        return gl.M(24.0f);
+    public final void b(boolean z, boolean z2) {
+        boolean z3;
+        this.h = z;
+        int i = 2131232439;
+        ImageView imageView = this.c;
+        if (!z2) {
+            if (z) {
+                i = 2131232435;
+            }
+            gl.M3(imageView, i);
+        } else {
+            if (z) {
+                i = 2131232435;
+            }
+            imageView.setImageResource(i);
+        }
+        if (!z && this.e) {
+            z3 = false;
+        } else {
+            z3 = true;
+        }
+        c(z3, z2);
     }
 
-    @Override
-    public final int getIntrinsicWidth() {
-        return gl.M(24.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void c(boolean z, boolean z2) {
+        ValueAnimator valueAnimator = this.r;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.r = null;
+        }
+        float f = 0.0f;
+        if (!z2) {
+            if (z) {
+                f = 1.0f;
+            }
+            this.n = f;
+            View view = this.b;
+            view.setAlpha(1.0f - f);
+            view.setScaleX(1.0f - this.n);
+            view.setScaleY(1.0f - this.n);
+            this.c.setColorFilter(new PorterDuffColorFilter(yn2.f(this.n, -1, -2960428), PorterDuff.Mode.SRC_IN));
+            this.a.invalidate();
+            return;
+        }
+        float f2 = this.n;
+        if (z) {
+            f = 1.0f;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+        this.r = ofFloat;
+        ofFloat.addUpdateListener(new en7(this, (byte) 1));
+        this.r.setInterpolator(q53.h);
+        this.r.setDuration(420L);
+        this.r.start();
     }
 }

@@ -58,12 +58,12 @@ public class TextureRenderer {
     private int blurShaderProgram;
     private int[] blurTexture;
     private FloatBuffer blurVerticesBuffer;
-    private ArrayList<ojc> collageParts;
+    private ArrayList<rjc> collageParts;
     private int[] collageTextures;
-    private final jr6 cropState;
+    private final kr6 cropState;
     private FloatBuffer croppedTextureBuffer;
     private ArrayList<vl> emojiDrawables;
-    private uh4 filterShaders;
+    private vh4 filterShaders;
     private int gradientBottomColor;
     private int gradientBottomColorHandle;
     private FloatBuffer gradientTextureBuffer;
@@ -80,7 +80,7 @@ public class TextureRenderer {
     private int[] maTextureHandle;
     private FloatBuffer maskTextureBuffer;
     private int[] maskTextureHandle;
-    private ArrayList<njc> mediaEntities;
+    private ArrayList<qjc> mediaEntities;
     private String messagePath;
     private String messageVideoMaskPath;
     private int[] mmTextureHandle;
@@ -128,17 +128,17 @@ public class TextureRenderer {
     private final RectF roundDst = new RectF();
     private boolean firstFrame = true;
 
-    public TextureRenderer(defpackage.tr6 r30, java.lang.String r31, java.lang.String r32, java.lang.String r33, java.util.ArrayList<defpackage.njc> r34, defpackage.jr6 r35, int r36, int r37, int r38, int r39, int r40, float r41, boolean r42, java.lang.Integer r43, java.lang.Integer r44, defpackage.ycb r45, org.telegram.messenger.video.MediaCodecVideoConvertor.ConvertVideoParams r46) {
-        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.video.TextureRenderer.<init>(tr6, java.lang.String, java.lang.String, java.lang.String, java.util.ArrayList, jr6, int, int, int, int, int, float, boolean, java.lang.Integer, java.lang.Integer, ycb, org.telegram.messenger.video.MediaCodecVideoConvertor$ConvertVideoParams):void");
+    public TextureRenderer(defpackage.ur6 r30, java.lang.String r31, java.lang.String r32, java.lang.String r33, java.util.ArrayList<defpackage.qjc> r34, defpackage.kr6 r35, int r36, int r37, int r38, int r39, int r40, float r41, boolean r42, java.lang.Integer r43, java.lang.Integer r44, defpackage.bdb r45, org.telegram.messenger.video.MediaCodecVideoConvertor.ConvertVideoParams r46) {
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.video.TextureRenderer.<init>(ur6, java.lang.String, java.lang.String, java.lang.String, java.util.ArrayList, kr6, int, int, int, int, int, float, boolean, java.lang.Integer, java.lang.Integer, bdb, org.telegram.messenger.video.MediaCodecVideoConvertor$ConvertVideoParams):void");
     }
 
-    private void applyRoundRadius(njc njcVar, Bitmap bitmap, int i) {
-        if (bitmap != null && njcVar != null) {
-            if (njcVar.s != 0.0f || i != 0) {
-                if (njcVar.M == null) {
-                    njcVar.M = new Canvas(bitmap);
+    private void applyRoundRadius(qjc qjcVar, Bitmap bitmap, int i) {
+        if (bitmap != null && qjcVar != null) {
+            if (qjcVar.s != 0.0f || i != 0) {
+                if (qjcVar.M == null) {
+                    qjcVar.M = new Canvas(bitmap);
                 }
-                if (njcVar.s != 0.0f) {
+                if (qjcVar.s != 0.0f) {
                     if (this.path == null) {
                         this.path = new Path();
                     }
@@ -148,11 +148,11 @@ public class TextureRenderer {
                         paint.setColor(-16777216);
                         this.xRefPaint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
                     }
-                    float min = Math.min(bitmap.getWidth(), bitmap.getHeight()) * njcVar.s;
+                    float min = Math.min(bitmap.getWidth(), bitmap.getHeight()) * qjcVar.s;
                     this.path.rewind();
                     this.path.addRoundRect(new RectF(0.0f, 0.0f, bitmap.getWidth(), bitmap.getHeight()), min, min, Path.Direction.CCW);
                     this.path.toggleInverseFillType();
-                    njcVar.M.drawPath(this.path, this.xRefPaint);
+                    qjcVar.M.drawPath(this.path, this.xRefPaint);
                 }
                 if (i != 0) {
                     if (this.textColorPaint == null) {
@@ -161,7 +161,7 @@ public class TextureRenderer {
                         paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
                     }
                     this.textColorPaint.setColor(i);
-                    njcVar.M.drawRect(0.0f, 0.0f, bitmap.getWidth(), bitmap.getHeight(), this.textColorPaint);
+                    qjcVar.M.drawRect(0.0f, 0.0f, bitmap.getWidth(), bitmap.getHeight(), this.textColorPaint);
                 }
             }
         }
@@ -173,8 +173,8 @@ public class TextureRenderer {
         int h2;
         int glCreateProgram2;
         if (z) {
-            int h3 = uh4.h(35633, str);
-            if (h3 == 0 || (h2 = uh4.h(35632, str2)) == 0 || (glCreateProgram2 = GLES20.glCreateProgram()) == 0) {
+            int h3 = vh4.h(35633, str);
+            if (h3 == 0 || (h2 = vh4.h(35632, str2)) == 0 || (glCreateProgram2 = GLES20.glCreateProgram()) == 0) {
                 return 0;
             }
             GLES20.glAttachShader(glCreateProgram2, h3);
@@ -188,8 +188,8 @@ public class TextureRenderer {
             }
             return glCreateProgram2;
         }
-        int h4 = uh4.h(35633, str);
-        if (h4 == 0 || (h = uh4.h(35632, str2)) == 0 || (glCreateProgram = GLES20.glCreateProgram()) == 0) {
+        int h4 = vh4.h(35633, str);
+        if (h4 == 0 || (h = vh4.h(35632, str2)) == 0 || (glCreateProgram = GLES20.glCreateProgram()) == 0) {
             return 0;
         }
         GLES20.glAttachShader(glCreateProgram, h4);
@@ -204,22 +204,22 @@ public class TextureRenderer {
         return glCreateProgram;
     }
 
-    private void destroyCollagePart(int i, ojc ojcVar) {
-        if (ojcVar != null) {
-            km kmVar = ojcVar.u;
+    private void destroyCollagePart(int i, rjc rjcVar) {
+        if (rjcVar != null) {
+            km kmVar = rjcVar.u;
             if (kmVar != null) {
                 kmVar.u();
-                ojcVar.u = null;
+                rjcVar.u = null;
             }
-            MediaCodecPlayer mediaCodecPlayer = ojcVar.B;
+            MediaCodecPlayer mediaCodecPlayer = rjcVar.B;
             if (mediaCodecPlayer != null) {
                 mediaCodecPlayer.release();
-                ojcVar.B = null;
+                rjcVar.B = null;
             }
-            SurfaceTexture surfaceTexture = ojcVar.z;
+            SurfaceTexture surfaceTexture = rjcVar.z;
             if (surfaceTexture != null) {
                 surfaceTexture.release();
-                ojcVar.z = null;
+                rjcVar.z = null;
             }
         }
     }
@@ -248,31 +248,31 @@ public class TextureRenderer {
         }
     }
 
-    private void drawCollagePart(int i, ojc ojcVar, long j) {
-        if (ojcVar.B != null && ojcVar.b) {
+    private void drawCollagePart(int i, rjc rjcVar, long j) {
+        if (rjcVar.B != null && rjcVar.b) {
             GLES20.glUseProgram(this.simpleShaderProgramOES);
             GLES20.glActiveTexture(33987);
             GLES20.glBindTexture(36197, this.collageTextures[i]);
             GLES20.glUniform1i(this.simpleSourceImageHandleOES, 3);
             GLES20.glEnableVertexAttribArray(this.simpleInputTexCoordHandleOES);
-            GLES20.glVertexAttribPointer(this.simpleInputTexCoordHandleOES, 2, 5126, false, 8, (Buffer) ojcVar.t);
+            GLES20.glVertexAttribPointer(this.simpleInputTexCoordHandleOES, 2, 5126, false, 8, (Buffer) rjcVar.t);
             GLES20.glEnableVertexAttribArray(this.simplePositionHandleOES);
-            GLES20.glVertexAttribPointer(this.simplePositionHandleOES, 2, 5126, false, 8, (Buffer) ojcVar.s);
+            GLES20.glVertexAttribPointer(this.simplePositionHandleOES, 2, 5126, false, 8, (Buffer) rjcVar.s);
         } else {
             GLES20.glUseProgram(this.simpleShaderProgram);
             GLES20.glActiveTexture(33986);
             GLES20.glBindTexture(3553, this.collageTextures[i]);
             GLES20.glUniform1i(this.simpleSourceImageHandle, 2);
             GLES20.glEnableVertexAttribArray(this.simpleInputTexCoordHandle);
-            GLES20.glVertexAttribPointer(this.simpleInputTexCoordHandle, 2, 5126, false, 8, (Buffer) ojcVar.t);
+            GLES20.glVertexAttribPointer(this.simpleInputTexCoordHandle, 2, 5126, false, 8, (Buffer) rjcVar.t);
             GLES20.glEnableVertexAttribArray(this.simplePositionHandle);
-            GLES20.glVertexAttribPointer(this.simplePositionHandle, 2, 5126, false, 8, (Buffer) ojcVar.s);
+            GLES20.glVertexAttribPointer(this.simplePositionHandle, 2, 5126, false, 8, (Buffer) rjcVar.s);
         }
         GLES20.glDrawArrays(5, 0, 4);
     }
 
-    private void drawEntity(njc njcVar, int i, long j) {
-        njc njcVar2;
+    private void drawEntity(qjc qjcVar, int i, long j) {
+        qjc qjcVar2;
         boolean z;
         float f;
         Bitmap bitmap;
@@ -284,80 +284,80 @@ public class TextureRenderer {
         long k;
         int i3;
         boolean z3;
-        if (njcVar.a == 11) {
+        if (qjcVar.a == 11) {
             long j4 = j / 1000000;
-            if (j4 >= njcVar.V && j4 < njcVar.W) {
-                if (njcVar.G == null) {
+            if (j4 >= qjcVar.V && j4 < qjcVar.W) {
+                if (qjcVar.G == null) {
                     try {
-                        initTextEntity(njcVar);
+                        initTextEntity(qjcVar);
                     } catch (Throwable th) {
-                        zd4.g(th, true);
+                        ae4.g(th, true);
                         return;
                     }
                 }
-                if (njcVar.X != null) {
-                    View view = njcVar.I;
-                    if ((view instanceof uv3) && njcVar.J != null && njcVar.G != null) {
-                        uv3 uv3Var = (uv3) view;
-                        if (uv3Var.A(j4)) {
-                            njcVar.G.eraseColor(0);
-                            uv3Var.draw(njcVar.J);
+                if (qjcVar.X != null) {
+                    View view = qjcVar.I;
+                    if ((view instanceof vv3) && qjcVar.J != null && qjcVar.G != null) {
+                        vv3 vv3Var = (vv3) view;
+                        if (vv3Var.A(j4)) {
+                            qjcVar.G.eraseColor(0);
+                            vv3Var.draw(qjcVar.J);
                         }
                     }
                 }
             } else {
-                Bitmap bitmap3 = njcVar.G;
-                if (bitmap3 != null && j4 >= njcVar.W) {
+                Bitmap bitmap3 = qjcVar.G;
+                if (bitmap3 != null && j4 >= qjcVar.W) {
                     bitmap3.recycle();
-                    njcVar.G = null;
+                    qjcVar.G = null;
                     return;
                 }
                 return;
             }
         }
-        RLottieNative rLottieNative = njcVar.D;
+        RLottieNative rLottieNative = qjcVar.D;
         if (rLottieNative != null) {
-            Bitmap bitmap4 = njcVar.G;
-            if (bitmap4 != null && njcVar.Y > 0 && njcVar.Z > 0) {
-                rLottieNative.c((int) njcVar.E, bitmap4, true);
-                Bitmap bitmap5 = njcVar.G;
-                if ((njcVar.b & 8) != 0) {
+            Bitmap bitmap4 = qjcVar.G;
+            if (bitmap4 != null && qjcVar.Y > 0 && qjcVar.Z > 0) {
+                rLottieNative.c((int) qjcVar.E, bitmap4, true);
+                Bitmap bitmap5 = qjcVar.G;
+                if ((qjcVar.b & 8) != 0) {
                     i3 = i;
                 } else {
                     i3 = 0;
                 }
-                applyRoundRadius(njcVar, bitmap5, i3);
+                applyRoundRadius(qjcVar, bitmap5, i3);
                 GLES20.glBindTexture(3553, this.stickerTexture[0]);
-                GLUtils.texImage2D(3553, 0, njcVar.G, 0);
-                float f2 = njcVar.E + njcVar.F;
-                njcVar.E = f2;
-                if (f2 >= njcVar.D.a[0]) {
-                    njcVar.E = 0.0f;
+                GLUtils.texImage2D(3553, 0, qjcVar.G, 0);
+                float f2 = qjcVar.E + qjcVar.F;
+                qjcVar.E = f2;
+                if (f2 >= qjcVar.D.a[0]) {
+                    qjcVar.E = 0.0f;
                 }
                 int i4 = this.stickerTexture[0];
-                float f3 = njcVar.c;
-                float f4 = njcVar.d;
-                float f5 = njcVar.f;
-                float f6 = njcVar.g;
-                float f7 = njcVar.e;
-                if ((njcVar.b & 2) != 0) {
+                float f3 = qjcVar.c;
+                float f4 = qjcVar.d;
+                float f5 = qjcVar.f;
+                float f6 = qjcVar.g;
+                float f7 = qjcVar.e;
+                if ((qjcVar.b & 2) != 0) {
                     z3 = true;
                 } else {
                     z3 = false;
                 }
                 drawTexture(false, i4, f3, f4, f5, f6, f7, z3);
             }
-        } else if (njcVar.K != null) {
-            float f8 = njcVar.E;
+        } else if (qjcVar.K != null) {
+            float f8 = qjcVar.E;
             int i5 = (int) f8;
             float f9 = 1.0f;
-            if (njcVar.a == 5) {
+            if (qjcVar.a == 5) {
                 if (this.isPhoto) {
-                    j3 = njcVar.U;
+                    j3 = qjcVar.U;
                     j2 = 0;
                 } else {
-                    j2 = njcVar.R;
-                    j3 = (njcVar.T - njcVar.S) + j2;
+                    j2 = qjcVar.R;
+                    j3 = (qjcVar.T - qjcVar.S) + j2;
                 }
                 long j5 = j / 1000000;
                 if (j5 < j2) {
@@ -367,22 +367,22 @@ public class TextureRenderer {
                 }
                 if (f9 > 0.0f) {
                     if (this.isPhoto) {
-                        k = Utilities.k(j5, njcVar.U, 0L);
+                        k = Utilities.k(j5, qjcVar.U, 0L);
                     } else {
-                        k = Utilities.k((j5 - njcVar.R) + njcVar.S, njcVar.U, 0L);
+                        k = Utilities.k((j5 - qjcVar.R) + qjcVar.S, qjcVar.U, 0L);
                     }
-                    while (!njcVar.L) {
-                        int[] iArr = njcVar.K.d;
+                    while (!qjcVar.L) {
+                        int[] iArr = qjcVar.K.d;
                         f = 2.0f;
                         if (iArr[3] >= Math.min(k, iArr[4])) {
                             break;
                         }
-                        km kmVar = njcVar.K;
+                        km kmVar = qjcVar.K;
                         int i6 = kmVar.d[3];
                         kmVar.r(false);
-                        int i7 = njcVar.K.d[3];
+                        int i7 = qjcVar.K.d[3];
                         if (i7 <= i6 && (i7 != 0 || i6 != 0)) {
-                            njcVar.L = true;
+                            qjcVar.L = true;
                             break;
                         }
                     }
@@ -390,20 +390,20 @@ public class TextureRenderer {
                 f = 2.0f;
             } else {
                 f = 2.0f;
-                float f10 = f8 + njcVar.F;
-                njcVar.E = f10;
+                float f10 = f8 + qjcVar.F;
+                qjcVar.E = f10;
                 for (int i8 = (int) f10; i5 != i8; i8--) {
-                    njcVar.K.r(true);
+                    qjcVar.K.r(true);
                 }
             }
-            hm hmVar = njcVar.K.w;
+            hm hmVar = qjcVar.K.w;
             if (hmVar != null) {
                 bitmap = hmVar.b;
             } else {
                 bitmap = null;
             }
             if (bitmap != null) {
-                if (njcVar.a == 5) {
+                if (qjcVar.a == 5) {
                     if (this.roundBitmap == null) {
                         int min = Math.min(bitmap.getWidth(), bitmap.getHeight());
                         this.roundBitmap = Bitmap.createBitmap(min, min, Bitmap.Config.ARGB_8888);
@@ -446,12 +446,12 @@ public class TextureRenderer {
                         bitmap7.eraseColor(0);
                         this.stickerCanvas.drawBitmap(bitmap, 0.0f, 0.0f, (Paint) null);
                         Bitmap bitmap8 = this.stickerBitmap;
-                        if ((njcVar.b & 8) != 0) {
+                        if ((qjcVar.b & 8) != 0) {
                             i2 = i;
                         } else {
                             i2 = 0;
                         }
-                        applyRoundRadius(njcVar, bitmap8, i2);
+                        applyRoundRadius(qjcVar, bitmap8, i2);
                     }
                     bitmap2 = this.stickerBitmap;
                 }
@@ -459,12 +459,12 @@ public class TextureRenderer {
                     GLES20.glBindTexture(3553, this.stickerTexture[0]);
                     GLUtils.texImage2D(3553, 0, bitmap2, 0);
                     int i9 = this.stickerTexture[0];
-                    float f11 = njcVar.c;
-                    float f12 = njcVar.d;
-                    float f13 = njcVar.f;
-                    float f14 = njcVar.g;
-                    float f15 = njcVar.e;
-                    if ((njcVar.b & 2) != 0) {
+                    float f11 = qjcVar.c;
+                    float f12 = qjcVar.d;
+                    float f13 = qjcVar.f;
+                    float f14 = qjcVar.g;
+                    float f15 = qjcVar.e;
+                    if ((qjcVar.b & 2) != 0) {
                         z2 = true;
                     } else {
                         z2 = false;
@@ -473,32 +473,32 @@ public class TextureRenderer {
                 }
             }
         } else {
-            if (njcVar.G != null) {
+            if (qjcVar.G != null) {
                 GLES20.glBindTexture(3553, this.stickerTexture[0]);
-                GLUtils.texImage2D(3553, 0, njcVar.G, 0);
+                GLUtils.texImage2D(3553, 0, qjcVar.G, 0);
                 int i10 = this.stickerTexture[0];
-                float f16 = njcVar.c;
-                float f17 = njcVar.h;
+                float f16 = qjcVar.c;
+                float f17 = qjcVar.h;
                 float f18 = f16 - (f17 / 2.0f);
-                float f19 = njcVar.d;
-                float f20 = njcVar.i;
+                float f19 = qjcVar.d;
+                float f20 = qjcVar.i;
                 float f21 = f19 - (f20 / 2.0f);
-                float f22 = njcVar.f + f17;
-                float f23 = f20 + njcVar.g;
-                float f24 = njcVar.e;
-                if (njcVar.a == 2 && (njcVar.b & 2) != 0) {
+                float f22 = qjcVar.f + f17;
+                float f23 = f20 + qjcVar.g;
+                float f24 = qjcVar.e;
+                if (qjcVar.a == 2 && (qjcVar.b & 2) != 0) {
                     z = true;
                 } else {
                     z = false;
                 }
                 drawTexture(false, i10, f18, f21, f22, f23, f24, z);
             }
-            ArrayList arrayList = njcVar.k;
+            ArrayList arrayList = qjcVar.k;
             if (arrayList != null && !arrayList.isEmpty()) {
-                for (int i11 = 0; i11 < njcVar.k.size(); i11++) {
-                    mjc mjcVar = (mjc) njcVar.k.get(i11);
-                    if (mjcVar != null && (njcVar2 = mjcVar.b) != null) {
-                        drawEntity(njcVar2, njcVar.l, j);
+                for (int i11 = 0; i11 < qjcVar.k.size(); i11++) {
+                    pjc pjcVar = (pjc) qjcVar.k.get(i11);
+                    if (pjcVar != null && (qjcVar2 = pjcVar.b) != null) {
+                        drawEntity(qjcVar2, qjcVar.l, j);
                     }
                 }
             }
@@ -560,7 +560,7 @@ public class TextureRenderer {
                 double d2 = f5;
                 double d3 = (fArr2[i7] - f15) / f14;
                 fArr2[i6] = ((float) ((Math.cos(d2) * d) - (Math.sin(d2) * d3))) + f12;
-                this.bitmapData[i7] = (((float) vo8.d(d2, d3, d * Math.sin(d2))) * f14) + f15;
+                this.bitmapData[i7] = (((float) yo8.d(d2, d3, d * Math.sin(d2))) * f14) + f15;
                 i4++;
             }
         }
@@ -592,14 +592,14 @@ public class TextureRenderer {
         return asFloatBuffer;
     }
 
-    private void initCollagePart(int i, ojc ojcVar) {
+    private void initCollagePart(int i, rjc rjcVar) {
         float f;
         dm2 dm2Var;
         MediaCodecPlayer mediaCodecPlayer;
-        AtomicInteger atomicInteger = new AtomicInteger(ojcVar.l);
-        AtomicInteger atomicInteger2 = new AtomicInteger(ojcVar.m);
+        AtomicInteger atomicInteger = new AtomicInteger(rjcVar.l);
+        AtomicInteger atomicInteger2 = new AtomicInteger(rjcVar.m);
         AtomicInteger atomicInteger3 = new AtomicInteger(0);
-        boolean z = ojcVar.b;
+        boolean z = rjcVar.b;
         int[] iArr = this.collageTextures;
         if (z) {
             GLES20.glBindTexture(36197, iArr[i]);
@@ -608,23 +608,23 @@ public class TextureRenderer {
             GLES20.glTexParameteri(36197, 10242, 33071);
             GLES20.glTexParameteri(36197, 10243, 33071);
             SurfaceTexture surfaceTexture = new SurfaceTexture(this.collageTextures[i]);
-            ojcVar.z = surfaceTexture;
-            surfaceTexture.setDefaultBufferSize(ojcVar.l, ojcVar.m);
+            rjcVar.z = surfaceTexture;
+            surfaceTexture.setDefaultBufferSize(rjcVar.l, rjcVar.m);
             try {
-                mediaCodecPlayer = new MediaCodecPlayer(ojcVar.d, new Surface(ojcVar.z));
-                ojcVar.B = mediaCodecPlayer;
+                mediaCodecPlayer = new MediaCodecPlayer(rjcVar.d, new Surface(rjcVar.z));
+                rjcVar.B = mediaCodecPlayer;
             } catch (Exception e) {
-                zd4.g(e, true);
-                ojcVar.B = null;
+                ae4.g(e, true);
+                rjcVar.B = null;
                 mediaCodecPlayer = null;
             }
             if (mediaCodecPlayer != null) {
                 atomicInteger.set(mediaCodecPlayer.getOrientedWidth());
-                atomicInteger2.set(ojcVar.B.getOrientedHeight());
-                atomicInteger3.set(ojcVar.B.getOrientation());
+                atomicInteger2.set(rjcVar.B.getOrientedHeight());
+                atomicInteger3.set(rjcVar.B.getOrientation());
             } else {
-                ojcVar.z.release();
-                ojcVar.z = null;
+                rjcVar.z.release();
+                rjcVar.z = null;
                 GLES20.glDeleteTextures(1, this.collageTextures, i);
                 GLES20.glGenTextures(1, this.collageTextures, i);
                 GLES20.glBindTexture(3553, this.collageTextures[i]);
@@ -632,20 +632,20 @@ public class TextureRenderer {
                 GLES20.glTexParameteri(3553, 10240, 9729);
                 GLES20.glTexParameteri(3553, 10242, 33071);
                 GLES20.glTexParameteri(3553, 10243, 33071);
-                km kmVar = new km(new File(ojcVar.d), true, 0L, 0, null, null, null, 0L, yfc.t0, true, 512, 512, null, 0, true);
-                ojcVar.u = kmVar;
+                km kmVar = new km(new File(rjcVar.d), true, 0L, 0, null, null, null, 0L, bgc.t0, true, 512, 512, null, 0, true);
+                rjcVar.u = kmVar;
                 if (kmVar.y && kmVar.f0) {
                     kk4.j("Failed to decode with ffmpeg software codecs");
                     return;
                 }
-                ojcVar.v = 1000.0f / kmVar.d[5];
+                rjcVar.v = 1000.0f / kmVar.d[5];
                 Bitmap r = kmVar.r(false);
                 if (r != null) {
                     GLUtils.texImage2D(3553, 0, r, 0);
                 }
-                atomicInteger.set(ojcVar.u.getIntrinsicWidth());
-                atomicInteger2.set(ojcVar.u.getIntrinsicHeight());
-                atomicInteger3.set(ojcVar.u.d[2]);
+                atomicInteger.set(rjcVar.u.getIntrinsicWidth());
+                atomicInteger2.set(rjcVar.u.getIntrinsicHeight());
+                atomicInteger3.set(rjcVar.u.d[2]);
             }
         } else {
             GLES20.glBindTexture(3553, iArr[i]);
@@ -655,8 +655,8 @@ public class TextureRenderer {
             GLES20.glTexParameteri(3553, 10243, 33071);
             BitmapFactory.Options options = new BitmapFactory.Options();
             options.inMutable = true;
-            Bitmap decodeFile = BitmapFactory.decodeFile(ojcVar.d, options);
-            Pair O0 = gl.O0(ojcVar.d);
+            Bitmap decodeFile = BitmapFactory.decodeFile(rjcVar.d, options);
+            Pair O0 = gl.O0(rjcVar.d);
             if (((Integer) O0.first).intValue() != 0 || ((Integer) O0.second).intValue() != 0) {
                 Matrix matrix = new Matrix();
                 if (((Integer) O0.second).intValue() != 0) {
@@ -681,11 +681,11 @@ public class TextureRenderer {
             atomicInteger.set(bitmap.getWidth());
             atomicInteger2.set(bitmap.getHeight());
         }
-        float a = ojcVar.r.a(2.0f) - 1.0f;
-        cm2 cm2Var = ojcVar.r;
-        cm2 cm2Var2 = ojcVar.r;
-        cm2 cm2Var3 = ojcVar.r;
-        cm2 cm2Var4 = ojcVar.r;
+        float a = rjcVar.r.a(2.0f) - 1.0f;
+        cm2 cm2Var = rjcVar.r;
+        cm2 cm2Var2 = rjcVar.r;
+        cm2 cm2Var3 = rjcVar.r;
+        cm2 cm2Var4 = rjcVar.r;
         int i2 = cm2Var4.a.c;
         int i3 = cm2Var4.c;
         float[] fArr = {a, -(((2.0f / cm2Var.a.c) * cm2Var.c) - 1.0f), cm2Var.b(2.0f) - 1.0f, -(((2.0f / cm2Var2.a.c) * cm2Var2.c) - 1.0f), cm2Var2.a(2.0f) - 1.0f, -(((2.0f / cm2Var3.a.c) * (cm2Var3.c + 1)) - 1.0f), cm2Var3.b(2.0f) - 1.0f, -(((2.0f / i2) * (i3 + 1)) - 1.0f)};
@@ -734,311 +734,311 @@ public class TextureRenderer {
             fArr2[5] = f16;
             i6 += 90;
         }
-        ojcVar.s = floats(fArr);
-        ojcVar.t = floats(fArr2);
+        rjcVar.s = floats(fArr);
+        rjcVar.t = floats(fArr2);
     }
 
-    private void initLinkEntity(njc njcVar) {
-        l96 l96Var = new l96(org.telegram.messenger.a.b, njcVar.Q);
+    private void initLinkEntity(qjc qjcVar) {
+        l96 l96Var = new l96(org.telegram.messenger.a.b, qjcVar.Q);
         l96Var.V = true;
-        l96Var.b(yfc.t0, njcVar.a0, false);
+        l96Var.b(bgc.t0, qjcVar.a0, false);
         boolean e = l96Var.e();
-        byte b = njcVar.b;
+        byte b = qjcVar.b;
         if (e) {
             l96Var.setPreviewType(b);
         } else {
-            l96Var.c(b, njcVar.l);
+            l96Var.c(b, qjcVar.l);
         }
-        int i = njcVar.q;
+        int i = qjcVar.q;
         int i2 = l96Var.f;
         l96Var.setMaxWidth(i + i2 + i2);
-        l96Var.measure(View.MeasureSpec.makeMeasureSpec(njcVar.q, 1073741824), View.MeasureSpec.makeMeasureSpec(njcVar.r, 1073741824));
-        l96Var.layout(0, 0, njcVar.q, njcVar.r);
-        float f = njcVar.f * this.transformedWidth;
-        int i3 = njcVar.q;
+        l96Var.measure(View.MeasureSpec.makeMeasureSpec(qjcVar.q, 1073741824), View.MeasureSpec.makeMeasureSpec(qjcVar.r, 1073741824));
+        l96Var.layout(0, 0, qjcVar.q, qjcVar.r);
+        float f = qjcVar.f * this.transformedWidth;
+        int i3 = qjcVar.q;
         float f2 = f / i3;
-        njcVar.G = Bitmap.createBitmap(((int) (i3 * f2)) + 16, ((int) (njcVar.r * f2)) + 16, Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(njcVar.G);
+        qjcVar.G = Bitmap.createBitmap(((int) (i3 * f2)) + 16, ((int) (qjcVar.r * f2)) + 16, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(qjcVar.G);
         canvas.translate(8.0f, 8.0f);
         canvas.scale(f2, f2);
         l96Var.draw(canvas);
         float f3 = 16.0f * f2;
-        njcVar.h = f3 / this.transformedWidth;
-        njcVar.i = f3 / this.transformedHeight;
+        qjcVar.h = f3 / this.transformedWidth;
+        qjcVar.i = f3 / this.transformedHeight;
     }
 
-    private void initLocationEntity(njc njcVar) {
+    private void initLocationEntity(qjc qjcVar) {
         float f;
         float f2;
-        byte b = njcVar.a;
-        rg6 rg6Var = new rg6(org.telegram.messenger.a.b, njcVar.Q);
-        rg6Var.setIsVideo(true);
-        rg6Var.setText(njcVar.j);
-        rg6Var.e(njcVar.b, njcVar.l);
-        if (njcVar.P != null && njcVar.k.isEmpty()) {
-            rg6Var.d(yfc.t0, njcVar.P.c);
+        byte b = qjcVar.a;
+        sg6 sg6Var = new sg6(org.telegram.messenger.a.b, qjcVar.Q);
+        sg6Var.setIsVideo(true);
+        sg6Var.setText(qjcVar.j);
+        sg6Var.e(qjcVar.b, qjcVar.l);
+        if (qjcVar.P != null && qjcVar.k.isEmpty()) {
+            sg6Var.d(bgc.t0, qjcVar.P.c);
         }
-        rg6Var.setMaxWidth(njcVar.q);
-        if (njcVar.k.size() == 1) {
-            rg6Var.y = true;
-            rg6Var.c = true;
-            rg6Var.requestLayout();
+        sg6Var.setMaxWidth(qjcVar.q);
+        if (qjcVar.k.size() == 1) {
+            sg6Var.y = true;
+            sg6Var.c = true;
+            sg6Var.requestLayout();
         }
-        rg6Var.measure(View.MeasureSpec.makeMeasureSpec(njcVar.q, 1073741824), View.MeasureSpec.makeMeasureSpec(njcVar.r, 1073741824));
-        rg6Var.layout(0, 0, njcVar.q, njcVar.r);
-        float f3 = njcVar.f * this.transformedWidth;
-        float f4 = njcVar.q;
+        sg6Var.measure(View.MeasureSpec.makeMeasureSpec(qjcVar.q, 1073741824), View.MeasureSpec.makeMeasureSpec(qjcVar.r, 1073741824));
+        sg6Var.layout(0, 0, qjcVar.q, qjcVar.r);
+        float f3 = qjcVar.f * this.transformedWidth;
+        float f4 = qjcVar.q;
         float f5 = f3 / f4;
-        njcVar.G = Bitmap.createBitmap(((int) (f4 * f5)) + 16, ((int) (njcVar.r * f5)) + 16, Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(njcVar.G);
+        qjcVar.G = Bitmap.createBitmap(((int) (f4 * f5)) + 16, ((int) (qjcVar.r * f5)) + 16, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(qjcVar.G);
         canvas.translate(8.0f, 8.0f);
         canvas.scale(f5, f5);
-        rg6Var.draw(canvas);
+        sg6Var.draw(canvas);
         float f6 = 16.0f * f5;
-        njcVar.h = f6 / this.transformedWidth;
-        njcVar.i = f6 / this.transformedHeight;
-        if (njcVar.k.size() == 1) {
-            mjc mjcVar = (mjc) njcVar.k.get(0);
-            njc njcVar2 = new njc();
-            mjcVar.b = njcVar2;
-            njcVar2.j = mjcVar.a;
-            njcVar2.b = mjcVar.c;
+        qjcVar.h = f6 / this.transformedWidth;
+        qjcVar.i = f6 / this.transformedHeight;
+        if (qjcVar.k.size() == 1) {
+            pjc pjcVar = (pjc) qjcVar.k.get(0);
+            qjc qjcVar2 = new qjc();
+            pjcVar.b = qjcVar2;
+            qjcVar2.j = pjcVar.a;
+            qjcVar2.b = pjcVar.c;
             RectF rectF = new RectF();
-            float f7 = rg6Var.J;
-            float f8 = rg6Var.d.left + 2.25f;
-            float f9 = rg6Var.E;
-            float f10 = rg6Var.K;
-            float f11 = rg6Var.O;
+            float f7 = sg6Var.J;
+            float f8 = sg6Var.d.left + 2.25f;
+            float f9 = sg6Var.E;
+            float f10 = sg6Var.K;
+            float f11 = sg6Var.O;
             float f12 = f9 * 21.33f;
-            rectF.set((f8 * f9) + f7, pp1.z(f11, f12, 2.0f, f10), jm9.u(f8, 21.33f, f9, f7), nf4.e(f12, f11, 2.0f, f10));
-            float centerX = ((rectF.centerX() / njcVar.q) * njcVar.f) + njcVar.c;
-            float f13 = njcVar.d;
-            float centerY = rectF.centerY() / njcVar.r;
-            float f14 = njcVar.g;
+            rectF.set((f8 * f9) + f7, pp1.z(f11, f12, 2.0f, f10), mm9.u(f8, 21.33f, f9, f7), of4.e(f12, f11, 2.0f, f10));
+            float centerX = ((rectF.centerX() / qjcVar.q) * qjcVar.f) + qjcVar.c;
+            float f13 = qjcVar.d;
+            float centerY = rectF.centerY() / qjcVar.r;
+            float f14 = qjcVar.g;
             float f15 = (centerY * f14) + f13;
-            if (njcVar.e != 0.0f) {
-                float f16 = (njcVar.f / 2.0f) + njcVar.c;
-                float f17 = (f14 / 2.0f) + njcVar.d;
+            if (qjcVar.e != 0.0f) {
+                float f16 = (qjcVar.f / 2.0f) + qjcVar.c;
+                float f17 = (f14 / 2.0f) + qjcVar.d;
                 float f18 = this.transformedWidth / this.transformedHeight;
                 double d = centerX - f16;
                 double d2 = (f15 - f17) / f18;
                 f2 = 2.0f;
-                float cos = ((float) ((Math.cos(-f) * d) - (Math.sin(-njcVar.e) * d2))) + f16;
-                f15 = (((float) vo8.d(-njcVar.e, d2, Math.sin(-njcVar.e) * d)) * f18) + f17;
+                float cos = ((float) ((Math.cos(-f) * d) - (Math.sin(-qjcVar.e) * d2))) + f16;
+                f15 = (((float) yo8.d(-qjcVar.e, d2, Math.sin(-qjcVar.e) * d)) * f18) + f17;
                 centerX = cos;
             } else {
                 f2 = 2.0f;
             }
-            mjcVar.b.f = (rectF.width() / njcVar.q) * njcVar.f;
-            mjcVar.b.g = (rectF.height() / njcVar.r) * njcVar.g;
-            njc njcVar3 = mjcVar.b;
-            float f19 = njcVar3.f * 1.2f;
-            njcVar3.f = f19;
-            float f20 = njcVar3.g * 1.2f;
-            njcVar3.g = f20;
-            njcVar3.c = centerX - (f19 / f2);
-            njcVar3.d = f15 - (f20 / f2);
-            njcVar3.e = njcVar.e;
-            initStickerEntity(njcVar3);
+            pjcVar.b.f = (rectF.width() / qjcVar.q) * qjcVar.f;
+            pjcVar.b.g = (rectF.height() / qjcVar.r) * qjcVar.g;
+            qjc qjcVar3 = pjcVar.b;
+            float f19 = qjcVar3.f * 1.2f;
+            qjcVar3.f = f19;
+            float f20 = qjcVar3.g * 1.2f;
+            qjcVar3.g = f20;
+            qjcVar3.c = centerX - (f19 / f2);
+            qjcVar3.d = f15 - (f20 / f2);
+            qjcVar3.e = qjcVar.e;
+            initStickerEntity(qjcVar3);
         }
     }
 
-    public void initStickerEntity(njc njcVar) {
-        jr6 jr6Var;
-        jr6 jr6Var2;
-        int i = (int) (njcVar.f * this.transformedWidth);
-        njcVar.Y = i;
-        int i2 = (int) (njcVar.g * this.transformedHeight);
-        njcVar.Z = i2;
+    public void initStickerEntity(qjc qjcVar) {
+        kr6 kr6Var;
+        kr6 kr6Var2;
+        int i = (int) (qjcVar.f * this.transformedWidth);
+        qjcVar.Y = i;
+        int i2 = (int) (qjcVar.g * this.transformedHeight);
+        qjcVar.Z = i2;
         int i3 = 512;
         if (i > 512) {
             i2 = (int) ((i2 / i) * 512.0f);
-            njcVar.Z = i2;
-            njcVar.Y = 512;
+            qjcVar.Z = i2;
+            qjcVar.Y = 512;
             i = 512;
         }
         if (i2 > 512) {
             i = (int) ((i / i2) * 512.0f);
-            njcVar.Y = i;
-            njcVar.Z = 512;
+            qjcVar.Y = i;
+            qjcVar.Z = 512;
         } else {
             i3 = i2;
         }
-        byte b = njcVar.b;
+        byte b = qjcVar.b;
         float f = 0.0f;
         if ((b & 1) != 0) {
             if (i > 0 && i3 > 0) {
-                njcVar.G = Bitmap.createBitmap(i, i3, Bitmap.Config.ARGB_8888);
-                RLottieNative a = RLottieNative.a(njcVar.j, null, null, null, 0, null);
-                njcVar.D = a;
+                qjcVar.G = Bitmap.createBitmap(i, i3, Bitmap.Config.ARGB_8888);
+                RLottieNative a = RLottieNative.a(qjcVar.j, null, null, null, 0, null);
+                qjcVar.D = a;
                 if (a != null) {
                     f = a.a[1] / this.videoFps;
                 }
-                njcVar.F = f;
+                qjcVar.F = f;
             }
         } else if ((b & 4) != 0) {
-            njcVar.L = false;
-            km kmVar = new km(new File(njcVar.j), true, 0L, 0, null, null, null, 0L, yfc.t0, true, 512, 512, null, 0, true);
-            njcVar.K = kmVar;
-            njcVar.F = kmVar.d[5] / this.videoFps;
-            njcVar.E = 1.0f;
+            qjcVar.L = false;
+            km kmVar = new km(new File(qjcVar.j), true, 0L, 0, null, null, null, 0L, bgc.t0, true, 512, 512, null, 0, true);
+            qjcVar.K = kmVar;
+            qjcVar.F = kmVar.d[5] / this.videoFps;
+            qjcVar.E = 1.0f;
             kmVar.r(true);
         } else {
-            String str = njcVar.j;
-            if (!TextUtils.isEmpty(njcVar.t) && (njcVar.b & 16) != 0) {
-                str = njcVar.t;
+            String str = qjcVar.j;
+            if (!TextUtils.isEmpty(qjcVar.t) && (qjcVar.b & 16) != 0) {
+                str = qjcVar.t;
             }
             BitmapFactory.Options options = new BitmapFactory.Options();
-            if (njcVar.a == 2) {
+            if (qjcVar.a == 2) {
                 options.inMutable = true;
             }
             Bitmap decodeFile = BitmapFactory.decodeFile(str, options);
-            njcVar.G = decodeFile;
-            if (decodeFile != null && (jr6Var = njcVar.u) != null) {
-                decodeFile = Bitmap.createBitmap((int) Math.max(1.0f, jr6Var.e * decodeFile.getWidth()), (int) Math.max(1.0f, njcVar.u.f * njcVar.G.getHeight()), Bitmap.Config.ARGB_8888);
+            qjcVar.G = decodeFile;
+            if (decodeFile != null && (kr6Var = qjcVar.u) != null) {
+                decodeFile = Bitmap.createBitmap((int) Math.max(1.0f, kr6Var.e * decodeFile.getWidth()), (int) Math.max(1.0f, qjcVar.u.f * qjcVar.G.getHeight()), Bitmap.Config.ARGB_8888);
                 Canvas canvas = new Canvas(decodeFile);
                 canvas.translate(decodeFile.getWidth() / 2.0f, decodeFile.getHeight() / 2.0f);
-                canvas.rotate(-njcVar.u.z);
-                int width = njcVar.G.getWidth();
-                int height = njcVar.G.getHeight();
-                jr6 jr6Var3 = njcVar.u;
-                if (((jr6Var3.z + jr6Var3.k) / 90) % 2 == 1) {
-                    width = njcVar.G.getHeight();
-                    height = njcVar.G.getWidth();
+                canvas.rotate(-qjcVar.u.z);
+                int width = qjcVar.G.getWidth();
+                int height = qjcVar.G.getHeight();
+                kr6 kr6Var3 = qjcVar.u;
+                if (((kr6Var3.z + kr6Var3.k) / 90) % 2 == 1) {
+                    width = qjcVar.G.getHeight();
+                    height = qjcVar.G.getWidth();
                 }
-                jr6 jr6Var4 = njcVar.u;
-                float f2 = jr6Var4.e;
-                float f3 = jr6Var4.f;
+                kr6 kr6Var4 = qjcVar.u;
+                float f2 = kr6Var4.e;
+                float f3 = kr6Var4.f;
                 float f4 = width;
                 float f5 = height;
                 canvas.clipRect(((-width) * f2) / 2.0f, ((-height) * f3) / 2.0f, (f2 * f4) / 2.0f, (f3 * f5) / 2.0f);
-                float f6 = njcVar.u.c;
+                float f6 = qjcVar.u.c;
                 canvas.scale(f6, f6);
-                jr6 jr6Var5 = njcVar.u;
-                canvas.translate(jr6Var5.a * f4, jr6Var5.b * f5);
-                canvas.rotate(njcVar.u.d + jr6Var2.k);
-                if (njcVar.u.l) {
+                kr6 kr6Var5 = qjcVar.u;
+                canvas.translate(kr6Var5.a * f4, kr6Var5.b * f5);
+                canvas.rotate(qjcVar.u.d + kr6Var2.k);
+                if (qjcVar.u.l) {
                     canvas.scale(-1.0f, 1.0f);
                 }
-                canvas.rotate(njcVar.u.z);
-                canvas.translate((-njcVar.G.getWidth()) / 2.0f, (-njcVar.G.getHeight()) / 2.0f);
-                canvas.drawBitmap(njcVar.G, 0.0f, 0.0f, (Paint) null);
-                njcVar.G.recycle();
-                njcVar.G = decodeFile;
+                canvas.rotate(qjcVar.u.z);
+                canvas.translate((-qjcVar.G.getWidth()) / 2.0f, (-qjcVar.G.getHeight()) / 2.0f);
+                canvas.drawBitmap(qjcVar.G, 0.0f, 0.0f, (Paint) null);
+                qjcVar.G.recycle();
+                qjcVar.G = decodeFile;
             }
-            if (njcVar.a == 2 && decodeFile != null) {
-                njcVar.s = gl.M(12.0f) / Math.min(njcVar.q, njcVar.r);
-                Pair O0 = gl.O0(njcVar.j);
-                njcVar.e = (float) (njcVar.e - Math.toRadians(((Integer) O0.first).intValue()));
+            if (qjcVar.a == 2 && decodeFile != null) {
+                qjcVar.s = gl.M(12.0f) / Math.min(qjcVar.q, qjcVar.r);
+                Pair O0 = gl.O0(qjcVar.j);
+                qjcVar.e = (float) (qjcVar.e - Math.toRadians(((Integer) O0.first).intValue()));
                 if ((((Integer) O0.first).intValue() / 90) % 2 == 1) {
-                    float f7 = njcVar.c;
-                    float f8 = njcVar.f;
+                    float f7 = qjcVar.c;
+                    float f8 = qjcVar.f;
                     float f9 = (f8 / 2.0f) + f7;
-                    float f10 = njcVar.d;
-                    float f11 = njcVar.g;
+                    float f10 = qjcVar.d;
+                    float f11 = qjcVar.g;
                     float f12 = (f11 / 2.0f) + f10;
                     float f13 = this.transformedWidth;
                     float f14 = this.transformedHeight;
                     float f15 = (f8 * f13) / f14;
                     float f16 = (f11 * f14) / f13;
-                    njcVar.f = f16;
-                    njcVar.g = f15;
-                    njcVar.c = f9 - (f16 / 2.0f);
-                    njcVar.d = f12 - (f15 / 2.0f);
+                    qjcVar.f = f16;
+                    qjcVar.g = f15;
+                    qjcVar.c = f9 - (f16 / 2.0f);
+                    qjcVar.d = f12 - (f15 / 2.0f);
                 }
-                applyRoundRadius(njcVar, njcVar.G, 0);
+                applyRoundRadius(qjcVar, qjcVar.G, 0);
             } else if (decodeFile != null) {
-                float width2 = decodeFile.getWidth() / njcVar.G.getHeight();
+                float width2 = decodeFile.getWidth() / qjcVar.G.getHeight();
                 if (width2 > 1.0f) {
-                    float f17 = njcVar.g;
+                    float f17 = qjcVar.g;
                     float f18 = f17 / width2;
-                    njcVar.d = pp1.z(f17, f18, 2.0f, njcVar.d);
-                    njcVar.g = f18;
+                    qjcVar.d = pp1.z(f17, f18, 2.0f, qjcVar.d);
+                    qjcVar.g = f18;
                 } else if (width2 < 1.0f) {
-                    float f19 = njcVar.f;
+                    float f19 = qjcVar.f;
                     float f20 = width2 * f19;
-                    njcVar.c = pp1.z(f19, f20, 2.0f, njcVar.c);
-                    njcVar.f = f20;
+                    qjcVar.c = pp1.z(f19, f20, 2.0f, qjcVar.c);
+                    qjcVar.f = f20;
                 }
             }
         }
     }
 
-    private void initTextEntity(final njc njcVar) {
+    private void initTextEntity(final qjc qjcVar) {
         int i;
         int i2;
         int i3;
         Typeface b;
-        final uv3 uv3Var = new uv3(org.telegram.messenger.a.b);
-        uv3Var.getPaint().setAntiAlias(true);
-        uv3Var.H = false;
-        uv3Var.setBackgroundColor(0);
-        uv3Var.setPadding(gl.M(7.0f), gl.M(7.0f), gl.M(7.0f), gl.M(7.0f));
-        a08 a08Var = njcVar.n;
-        if (a08Var != null && (b = a08Var.b()) != null) {
-            uv3Var.setTypeface(b);
+        final vv3 vv3Var = new vv3(org.telegram.messenger.a.b);
+        vv3Var.getPaint().setAntiAlias(true);
+        vv3Var.H = false;
+        vv3Var.setBackgroundColor(0);
+        vv3Var.setPadding(gl.M(7.0f), gl.M(7.0f), gl.M(7.0f), gl.M(7.0f));
+        d08 d08Var = qjcVar.n;
+        if (d08Var != null && (b = d08Var.b()) != null) {
+            vv3Var.setTypeface(b);
         }
-        uv3Var.setTextSize(0, njcVar.m);
-        SpannableString spannableString = new SpannableString(njcVar.j);
-        ArrayList arrayList = njcVar.k;
+        vv3Var.setTextSize(0, qjcVar.m);
+        SpannableString spannableString = new SpannableString(qjcVar.j);
+        ArrayList arrayList = qjcVar.k;
         int size = arrayList.size();
         int i4 = 0;
         while (i4 < size) {
             int i5 = i4 + 1;
-            final mjc mjcVar = (mjc) arrayList.get(i4);
-            if (mjcVar.a != null) {
-                njc njcVar2 = new njc();
-                mjcVar.b = njcVar2;
-                njcVar2.j = mjcVar.a;
-                njcVar2.b = mjcVar.c;
-                gm gmVar = new gm(0L, 1.0f, uv3Var.getPaint().getFontMetricsInt()) {
+            final pjc pjcVar = (pjc) arrayList.get(i4);
+            if (pjcVar.a != null) {
+                qjc qjcVar2 = new qjc();
+                pjcVar.b = qjcVar2;
+                qjcVar2.j = pjcVar.a;
+                qjcVar2.b = pjcVar.c;
+                gm gmVar = new gm(0L, 1.0f, vv3Var.getPaint().getFontMetricsInt()) {
                     @Override
                     public void draw(Canvas canvas, CharSequence charSequence, int i6, int i7, float f, int i8, int i9, int i10, Paint paint) {
                         super.draw(canvas, charSequence, i6, i7, f, i8, i9, i10, paint);
-                        njc njcVar3 = njcVar;
-                        float paddingLeft = ((((this.measuredSize / 2.0f) + (uv3Var.getPaddingLeft() + f)) / njcVar3.q) * njcVar3.f) + njcVar.c;
-                        float f2 = njcVar3.d;
-                        njc njcVar4 = njcVar;
-                        float f3 = njcVar4.g;
-                        float paddingTop = (((((i10 - i8) / 2.0f) + (uv3Var.getPaddingTop() + i8)) / njcVar4.r) * f3) + f2;
-                        if (njcVar4.e != 0.0f) {
-                            float f4 = (njcVar4.f / 2.0f) + njcVar4.c;
-                            float f5 = (f3 / 2.0f) + njcVar4.d;
+                        qjc qjcVar3 = qjcVar;
+                        float paddingLeft = ((((this.measuredSize / 2.0f) + (vv3Var.getPaddingLeft() + f)) / qjcVar3.q) * qjcVar3.f) + qjcVar.c;
+                        float f2 = qjcVar3.d;
+                        qjc qjcVar4 = qjcVar;
+                        float f3 = qjcVar4.g;
+                        float paddingTop = (((((i10 - i8) / 2.0f) + (vv3Var.getPaddingTop() + i8)) / qjcVar4.r) * f3) + f2;
+                        if (qjcVar4.e != 0.0f) {
+                            float f4 = (qjcVar4.f / 2.0f) + qjcVar4.c;
+                            float f5 = (f3 / 2.0f) + qjcVar4.d;
                             float f6 = TextureRenderer.this.transformedWidth / TextureRenderer.this.transformedHeight;
                             double d = paddingLeft - f4;
                             double d2 = (paddingTop - f5) / f6;
-                            paddingLeft = ((float) ((Math.cos(-njcVar.e) * d) - (Math.sin(-njcVar.e) * d2))) + f4;
-                            paddingTop = (((float) vo8.d(-njcVar.e, d2, Math.sin(-njcVar.e) * d)) * f6) + f5;
+                            paddingLeft = ((float) ((Math.cos(-qjcVar.e) * d) - (Math.sin(-qjcVar.e) * d2))) + f4;
+                            paddingTop = (((float) yo8.d(-qjcVar.e, d2, Math.sin(-qjcVar.e) * d)) * f6) + f5;
                         }
-                        njc njcVar5 = mjcVar.b;
+                        qjc qjcVar5 = pjcVar.b;
                         float f7 = this.measuredSize;
-                        njc njcVar6 = njcVar;
-                        float f8 = (f7 / njcVar6.q) * njcVar6.f;
-                        njcVar5.f = f8;
-                        float f9 = (f7 / njcVar6.r) * njcVar6.g;
-                        njcVar5.g = f9;
-                        njcVar5.c = paddingLeft - (f8 / 2.0f);
-                        njcVar5.d = paddingTop - (f9 / 2.0f);
-                        njcVar5.e = njcVar6.e;
-                        if (njcVar5.G == null) {
-                            TextureRenderer.this.initStickerEntity(njcVar5);
+                        qjc qjcVar6 = qjcVar;
+                        float f8 = (f7 / qjcVar6.q) * qjcVar6.f;
+                        qjcVar5.f = f8;
+                        float f9 = (f7 / qjcVar6.r) * qjcVar6.g;
+                        qjcVar5.g = f9;
+                        qjcVar5.c = paddingLeft - (f8 / 2.0f);
+                        qjcVar5.d = paddingTop - (f9 / 2.0f);
+                        qjcVar5.e = qjcVar6.e;
+                        if (qjcVar5.G == null) {
+                            TextureRenderer.this.initStickerEntity(qjcVar5);
                         }
                     }
                 };
-                int i6 = mjcVar.offset;
-                spannableString.setSpan(gmVar, i6, mjcVar.length + i6, 33);
+                int i6 = pjcVar.offset;
+                spannableString.setSpan(gmVar, i6, pjcVar.length + i6, 33);
             }
             i4 = i5;
         }
-        uv3Var.setText(yw3.m(spannableString, uv3Var.getPaint().getFontMetricsInt(), false, null, 0));
-        uv3Var.setTextColor(njcVar.l);
-        Editable text = uv3Var.getText();
+        vv3Var.setText(zw3.m(spannableString, vv3Var.getPaint().getFontMetricsInt(), false, null, 0));
+        vv3Var.setTextColor(qjcVar.l);
+        Editable text = vv3Var.getText();
         if (text != null) {
-            for (vw3 vw3Var : (vw3[]) text.getSpans(0, text.length(), vw3.class)) {
-                vw3Var.b = 0.85f;
+            for (ww3 ww3Var : (ww3[]) text.getSpans(0, text.length(), ww3.class)) {
+                ww3Var.b = 0.85f;
             }
         }
-        int i7 = njcVar.p;
+        int i7 = qjcVar.p;
         if (i7 != 1) {
             if (i7 != 2) {
                 i = 19;
@@ -1048,10 +1048,10 @@ public class TextureRenderer {
         } else {
             i = 17;
         }
-        uv3Var.setGravity(i);
-        int i8 = njcVar.p;
+        vv3Var.setGravity(i);
+        int i8 = qjcVar.p;
         if (i8 != 1) {
-            boolean z = ue6.a0;
+            boolean z = ve6.a0;
             if (i8 == 2 ? z : !z) {
                 i2 = 2;
             } else {
@@ -1060,54 +1060,54 @@ public class TextureRenderer {
         } else {
             i2 = 4;
         }
-        uv3Var.setTextAlignment(i2);
-        uv3Var.setHorizontallyScrolling(false);
-        uv3Var.setImeOptions(268435456);
-        uv3Var.setFocusableInTouchMode(true);
-        uv3Var.setInputType(uv3Var.getInputType() | 16384);
-        setBreakStrategy(uv3Var);
-        byte b2 = njcVar.b;
+        vv3Var.setTextAlignment(i2);
+        vv3Var.setHorizontallyScrolling(false);
+        vv3Var.setImeOptions(268435456);
+        vv3Var.setFocusableInTouchMode(true);
+        vv3Var.setInputType(vv3Var.getInputType() | 16384);
+        setBreakStrategy(vv3Var);
+        byte b2 = qjcVar.b;
         int i9 = -1;
         if (b2 == 0) {
-            uv3Var.setFrameColor(njcVar.l);
-            if (gl.B(njcVar.l) >= 0.721f) {
+            vv3Var.setFrameColor(qjcVar.l);
+            if (gl.B(qjcVar.l) >= 0.721f) {
                 i9 = -16777216;
             }
-            uv3Var.setTextColor(i9);
+            vv3Var.setTextColor(i9);
         } else if (b2 == 1) {
-            if (gl.B(njcVar.l) >= 0.25f) {
+            if (gl.B(qjcVar.l) >= 0.25f) {
                 i3 = -1728053248;
             } else {
                 i3 = -1711276033;
             }
-            uv3Var.setFrameColor(i3);
-            uv3Var.setTextColor(njcVar.l);
+            vv3Var.setFrameColor(i3);
+            vv3Var.setTextColor(qjcVar.l);
         } else if (b2 == 2) {
-            if (gl.B(njcVar.l) >= 0.25f) {
+            if (gl.B(qjcVar.l) >= 0.25f) {
                 i9 = -16777216;
             }
-            uv3Var.setFrameColor(i9);
-            uv3Var.setTextColor(njcVar.l);
+            vv3Var.setFrameColor(i9);
+            vv3Var.setTextColor(qjcVar.l);
         } else if (b2 == 3) {
-            uv3Var.setFrameColor(0);
-            uv3Var.setTextColor(njcVar.l);
+            vv3Var.setFrameColor(0);
+            vv3Var.setTextColor(qjcVar.l);
         }
-        if (njcVar.a == 11) {
-            uv3Var.setMaxLines(3);
-            yc1.v(uv3Var, njcVar.b);
+        if (qjcVar.a == 11) {
+            vv3Var.setMaxLines(3);
+            yc1.v(vv3Var, qjcVar.b);
         }
-        uv3Var.measure(View.MeasureSpec.makeMeasureSpec(njcVar.q, 1073741824), View.MeasureSpec.makeMeasureSpec(njcVar.r, 1073741824));
-        uv3Var.layout(0, 0, njcVar.q, njcVar.r);
-        njcVar.G = Bitmap.createBitmap(njcVar.q, njcVar.r, Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(njcVar.G);
-        if (njcVar.a == 11 && njcVar.X != null) {
-            uv3Var.setTallFrame(true);
-            uv3Var.setSpokenWords(njcVar.X);
-            uv3Var.A(njcVar.V);
-            njcVar.I = uv3Var;
-            njcVar.J = canvas;
+        vv3Var.measure(View.MeasureSpec.makeMeasureSpec(qjcVar.q, 1073741824), View.MeasureSpec.makeMeasureSpec(qjcVar.r, 1073741824));
+        vv3Var.layout(0, 0, qjcVar.q, qjcVar.r);
+        qjcVar.G = Bitmap.createBitmap(qjcVar.q, qjcVar.r, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(qjcVar.G);
+        if (qjcVar.a == 11 && qjcVar.X != null) {
+            vv3Var.setTallFrame(true);
+            vv3Var.setSpokenWords(qjcVar.X);
+            vv3Var.A(qjcVar.V);
+            qjcVar.I = vv3Var;
+            qjcVar.J = canvas;
         }
-        uv3Var.draw(canvas);
+        vv3Var.draw(canvas);
     }
 
     private boolean isCollage() {
@@ -1117,23 +1117,23 @@ public class TextureRenderer {
         return false;
     }
 
-    private void stepCollagePart(int i, ojc ojcVar, long j) {
+    private void stepCollagePart(int i, rjc rjcVar, long j) {
         boolean z;
         km kmVar;
         float f;
         Bitmap r;
         long j2;
-        long j3 = (j / 1000000) - ojcVar.f;
-        float f2 = ojcVar.k;
-        long j4 = ojcVar.o;
-        long k = Utilities.k(j3, f2 * ((float) j4), ojcVar.j * ((float) j4));
-        MediaCodecPlayer mediaCodecPlayer = ojcVar.B;
+        long j3 = (j / 1000000) - rjcVar.f;
+        float f2 = rjcVar.k;
+        long j4 = rjcVar.o;
+        long k = Utilities.k(j3, f2 * ((float) j4), rjcVar.j * ((float) j4));
+        MediaCodecPlayer mediaCodecPlayer = rjcVar.B;
         if (mediaCodecPlayer != null) {
             mediaCodecPlayer.ensure(k);
-            ojcVar.z.updateTexImage();
+            rjcVar.z.updateTexImage();
             return;
         }
-        km kmVar2 = ojcVar.u;
+        km kmVar2 = rjcVar.u;
         if (kmVar2 != null) {
             int i2 = kmVar2.d[3];
             if (i2 <= 0) {
@@ -1145,19 +1145,19 @@ public class TextureRenderer {
                 kmVar2.e0.g(k, true);
             }
             do {
-                kmVar = ojcVar.u;
+                kmVar = rjcVar.u;
                 int i3 = kmVar.d[3];
                 f = (float) k;
-                if ((ojcVar.v * 2.0f) + i3 >= f) {
+                if ((rjcVar.v * 2.0f) + i3 >= f) {
                     break;
                 }
                 j2 = i3;
                 if (kmVar.e0 != null) {
                     kmVar.e0.c(null, false, kmVar.h0, kmVar.i0, false);
                 }
-                kmVar = ojcVar.u;
+                kmVar = rjcVar.u;
             } while (kmVar.d[3] != j2);
-            if ((z || f > kmVar.d[3] - (ojcVar.v / 2.0f)) && (r = kmVar.r(false)) != null) {
+            if ((z || f > kmVar.d[3] - (rjcVar.v / 2.0f)) && (r = kmVar.r(false)) != null) {
                 GLES20.glBindTexture(3553, this.collageTextures[i]);
                 GLUtils.texImage2D(3553, 0, r, 0);
             }
@@ -1228,7 +1228,7 @@ public class TextureRenderer {
                     sb.append(", ");
                     i11++;
                 }
-                zd4.b("stMatrix = " + ((Object) sb));
+                ae4.b("stMatrix = " + ((Object) sb));
                 this.firstFrame = false;
             } else {
                 i = 33985;
@@ -1237,10 +1237,10 @@ public class TextureRenderer {
                 GLES20.glDisable(3042);
                 this.blendEnabled = false;
             }
-            uh4 uh4Var = this.filterShaders;
-            if (uh4Var != null) {
-                uh4Var.P0 = this.mSTMatrix;
-                uh4Var.W0 = false;
+            vh4 vh4Var = this.filterShaders;
+            if (vh4Var != null) {
+                vh4Var.P0 = this.mSTMatrix;
+                vh4Var.W0 = false;
                 GLES20.glViewport(0, 0, this.originalWidth, this.originalHeight);
                 this.filterShaders.f();
                 this.filterShaders.d();
@@ -1313,12 +1313,12 @@ public class TextureRenderer {
                 i9 = this.imageWidth;
                 i10 = this.imageHeight;
             } else {
-                uh4 uh4Var2 = this.filterShaders;
-                if (uh4Var2 != null) {
-                    i8 = uh4Var2.g(i6 ^ 1);
-                    uh4 uh4Var3 = this.filterShaders;
-                    int i18 = uh4Var3.X0;
-                    i10 = uh4Var3.Y0;
+                vh4 vh4Var2 = this.filterShaders;
+                if (vh4Var2 != null) {
+                    i8 = vh4Var2.g(i6 ^ 1);
+                    vh4 vh4Var3 = this.filterShaders;
+                    int i18 = vh4Var3.X0;
+                    i10 = vh4Var3.Y0;
                     i9 = i18;
                 } else {
                     i8 = -1;
@@ -1389,32 +1389,32 @@ public class TextureRenderer {
     }
 
     public void release() {
-        ArrayList<njc> arrayList = this.mediaEntities;
+        ArrayList<qjc> arrayList = this.mediaEntities;
         if (arrayList != null) {
             int size = arrayList.size();
             for (int i = 0; i < size; i++) {
-                njc njcVar = this.mediaEntities.get(i);
-                RLottieNative rLottieNative = njcVar.D;
+                qjc qjcVar = this.mediaEntities.get(i);
+                RLottieNative rLottieNative = qjcVar.D;
                 if (rLottieNative != null) {
                     rLottieNative.d();
                 }
-                km kmVar = njcVar.K;
+                km kmVar = qjcVar.K;
                 if (kmVar != null) {
                     kmVar.u();
                 }
-                View view = njcVar.I;
-                if (view instanceof jv3) {
-                    jv3 jv3Var = (jv3) view;
-                    gm.release(jv3Var, jv3Var.F);
+                View view = qjcVar.I;
+                if (view instanceof kv3) {
+                    kv3 kv3Var = (kv3) view;
+                    gm.release(kv3Var, kv3Var.F);
                 }
-                Bitmap bitmap = njcVar.G;
+                Bitmap bitmap = qjcVar.G;
                 if (bitmap != null) {
                     bitmap.recycle();
-                    njcVar.G = null;
+                    qjcVar.G = null;
                 }
             }
         }
-        ArrayList<ojc> arrayList2 = this.collageParts;
+        ArrayList<rjc> arrayList2 = this.collageParts;
         if (arrayList2 != null) {
             int size2 = arrayList2.size();
             int i2 = 0;
@@ -1428,8 +1428,8 @@ public class TextureRenderer {
         }
     }
 
-    public void setBreakStrategy(uv3 uv3Var) {
-        uv3Var.setBreakStrategy(0);
+    public void setBreakStrategy(vv3 vv3Var) {
+        vv3Var.setBreakStrategy(0);
     }
 
     public void surfaceCreated() {

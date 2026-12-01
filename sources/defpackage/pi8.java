@@ -1,3 +1,4 @@
 package defpackage;
-public final class pi8 extends i33 {
+public interface pi8 {
+    void a(float[] fArr);
 }

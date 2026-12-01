@@ -1,29 +1,22 @@
 package defpackage;
-public enum r0c extends s1c {
+public enum r0c extends v1c {
     public r0c() {
-        super("Comment", 46);
+        super("MarkupDeclarationOpen", 43);
     }
 
     @Override
-    public final void c(czb czbVar, wk1 wk1Var) {
-        syb sybVar = czbVar.n;
-        char i = wk1Var.i();
-        if (i != 0) {
-            if (i != '-') {
-                if (i != 65535) {
-                    sybVar.e.append(wk1Var.g('-', 0));
-                    return;
-                }
-                czbVar.l(this);
-                czbVar.i();
-                czbVar.c = s1c.a;
-                return;
-            }
-            czbVar.a(s1c.l0);
-            return;
+    public final void c(fzb fzbVar, wk1 wk1Var) {
+        if (wk1Var.k("--")) {
+            fzbVar.n.s();
+            fzbVar.c = v1c.i0;
+        } else if (wk1Var.l("DOCTYPE")) {
+            fzbVar.c = v1c.o0;
+        } else if (wk1Var.k("[CDATA[")) {
+            fzbVar.e();
+            fzbVar.c = v1c.E0;
+        } else {
+            fzbVar.m(this);
+            fzbVar.a(v1c.g0);
         }
-        czbVar.m(this);
-        wk1Var.a();
-        sybVar.e.append((char) 65533);
     }
 }

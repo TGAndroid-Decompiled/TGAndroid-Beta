@@ -1,27 +1,28 @@
 package defpackage;
-public final class ir8 {
-    public final String a;
-    public final String b;
-    public final int c;
+public final class ir8 implements Runnable {
+    public final byte a;
+    public final nr8 b;
 
-    public ir8(String str, String str2) {
-        this.a = str;
-        this.b = str2;
-        this.c = str2.hashCode() + (str.hashCode() * 31);
+    public ir8(nr8 nr8Var, byte b) {
+        this.a = b;
+        this.b = nr8Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof ir8) {
-            ir8 ir8Var = (ir8) obj;
-            if (this.a.equals(ir8Var.a) && this.b.equals(ir8Var.b)) {
-                return true;
-            }
-            return false;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        nr8 nr8Var = this.b;
+        switch (b) {
+            case 0:
+                gl2 gl2Var = nr8Var.h;
+                if (gl2Var != null) {
+                    gl2Var.close();
+                    return;
+                }
+                return;
+            default:
+                nr8Var.a();
+                return;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.c;
     }
 }

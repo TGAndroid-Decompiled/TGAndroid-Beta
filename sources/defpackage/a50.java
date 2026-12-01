@@ -27,7 +27,7 @@ public abstract class a50 {
                     arrayList.add((TLRPC.TL_auth_authorization) TLdeserialize);
                 }
             } catch (Exception e) {
-                zd4.g(e, true);
+                ae4.g(e, true);
             }
         }
         return arrayList;

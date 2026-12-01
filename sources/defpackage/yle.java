@@ -1,17 +1,37 @@
 package defpackage;
-public final class yle implements dv7 {
-    public static final yle a = new Object();
+public abstract class yle {
+    public static final int[] a;
 
     static {
-        ksb.z(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, new hqd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)), 11)), 12)), 13)), 14)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
+        int[] iArr = new int[7];
+        a = iArr;
+        try {
+            iArr[3] = 1;
+        } catch (NoSuchFieldError unused) {
         }
-        throw new ClassCastException();
+        try {
+            a[4] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            a[2] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            a[5] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            a[6] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            a[0] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            a[1] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
     }
 }

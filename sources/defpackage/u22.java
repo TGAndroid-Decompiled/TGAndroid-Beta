@@ -32,7 +32,7 @@ public final class u22 implements Runnable {
                     tL_messages_prolongWebView.query_id = e32Var.N;
                     tL_messages_prolongWebView.silent = false;
                     if (e32Var.O != 0) {
-                        kca.B(e32Var.Q);
+                        nca.B(e32Var.Q);
                         int i = e32Var.O;
                         TLRPC.TL_inputReplyToMessage tL_inputReplyToMessage = new TLRPC.TL_inputReplyToMessage();
                         tL_inputReplyToMessage.reply_to_msg_id = i;

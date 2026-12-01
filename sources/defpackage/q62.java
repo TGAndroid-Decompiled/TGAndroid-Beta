@@ -13,7 +13,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.io.File;
 import org.telegram.messenger.a;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class q62 extends ec9 implements yl5 {
+public final class q62 extends hc9 implements zl5 {
     public Drawable a;
     public final Drawable c;
     public final f62 d;
@@ -28,8 +28,8 @@ public final class q62 extends ec9 implements yl5 {
     }
 
     @Override
-    public final void a(qjb qjbVar, RectF rectF) {
-        h(null, this.d, qjbVar, rectF);
+    public final void a(tjb tjbVar, RectF rectF) {
+        h(null, this.d, tjbVar, rectF);
     }
 
     @Override
@@ -42,7 +42,7 @@ public final class q62 extends ec9 implements yl5 {
         h(canvas, recyclerView, null, null);
     }
 
-    public final void h(Canvas canvas, RecyclerView recyclerView, qjb qjbVar, RectF rectF) {
+    public final void h(Canvas canvas, RecyclerView recyclerView, tjb tjbVar, RectF rectF) {
         boolean z;
         int top;
         p62 p62Var;
@@ -58,15 +58,15 @@ public final class q62 extends ec9 implements yl5 {
             z = false;
         }
         if ((z || (!z5 && !chatAttachAlertPhotoLayout.n0)) && chatAttachAlertPhotoLayout.S.e && !chatAttachAlertPhotoLayout.a1 && !chatAttachAlertPhotoLayout.b1) {
-            vc9 L = recyclerView.L(0);
+            yc9 L = recyclerView.L(0);
             if (L != null) {
                 top = L.a.getTop();
             } else {
                 L = recyclerView.L(chatAttachAlertPhotoLayout.Y0);
                 if (L != null) {
                     top = (L.a.getTop() - gl.M(2.0f)) - chatAttachAlertPhotoLayout.W0;
-                } else if (qjbVar != null) {
-                    qjbVar.b = true;
+                } else if (tjbVar != null) {
+                    tjbVar.b = true;
                     return;
                 } else {
                     return;
@@ -76,33 +76,33 @@ public final class q62 extends ec9 implements yl5 {
             int i = chatAttachAlertPhotoLayout.W0;
             int i2 = left + i;
             int M = gl.M(2.0f) + (i << 1) + top;
-            if (qjbVar != null) {
-                qjbVar.a(left);
-                qjbVar.a(top);
-                qjbVar.a(i2);
-                qjbVar.a(M);
+            if (tjbVar != null) {
+                tjbVar.a(left);
+                tjbVar.a(top);
+                tjbVar.a(i2);
+                tjbVar.a(M);
             }
             if (rectF == null || rectF.intersects(left, top, i2, M)) {
                 Drawable drawable = this.c;
-                if (qjbVar != null) {
+                if (tjbVar != null) {
                     if (this.a != null && ((p62Var2 = chatAttachAlertPhotoLayout.e0) == null || !p62Var2.isInited() || chatAttachAlertPhotoLayout.c0)) {
                         z2 = true;
                     } else {
                         z2 = false;
                     }
-                    qjbVar.b(z2);
+                    tjbVar.b(z2);
                     if (chatAttachAlertPhotoLayout.e0 != null) {
                         z3 = true;
                     } else {
                         z3 = false;
                     }
-                    qjbVar.b(z3);
+                    tjbVar.b(z3);
                     if (drawable != null) {
                         z4 = true;
                     } else {
                         z4 = false;
                     }
-                    qjbVar.b(z4);
+                    tjbVar.b(z4);
                 }
                 if (canvas != null) {
                     float M2 = gl.M(16.0f);
@@ -157,7 +157,7 @@ public final class q62 extends ec9 implements yl5 {
                     }
                     if (drawable != null) {
                         int M3 = gl.M(24.0f);
-                        int y = rw6.y(7.0f, i2, M3);
+                        int y = sw6.y(7.0f, i2, M3);
                         int M4 = gl.M(7.0f) + top;
                         drawable.setBounds(y, M4, y + M3, M3 + M4);
                         drawable.draw(canvas);
@@ -168,8 +168,8 @@ public final class q62 extends ec9 implements yl5 {
                     }
                 }
             }
-        } else if (qjbVar != null) {
-            qjbVar.b = true;
+        } else if (tjbVar != null) {
+            tjbVar.b = true;
         }
     }
 
@@ -177,7 +177,7 @@ public final class q62 extends ec9 implements yl5 {
         ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.f;
         j22 j22Var = chatAttachAlertPhotoLayout.d;
         if (j22Var.H4 != null && chatAttachAlertPhotoLayout.e0 != null && !chatAttachAlertPhotoLayout.c0 && !chatAttachAlertPhotoLayout.n0 && !chatAttachAlertPhotoLayout.p0 && !j22Var.g3 && !j22Var.N) {
-            if ((j22Var.H1 == chatAttachAlertPhotoLayout || j22Var.I1 == chatAttachAlertPhotoLayout) && j15.f().a) {
+            if ((j22Var.H1 == chatAttachAlertPhotoLayout || j22Var.I1 == chatAttachAlertPhotoLayout) && k15.f().a) {
                 return true;
             }
             return false;

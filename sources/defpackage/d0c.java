@@ -1,58 +1,39 @@
 package defpackage;
-public enum d0c extends s1c {
+public enum d0c extends v1c {
     public d0c() {
-        super("BeforeAttributeName", 33);
+        super("ScriptDataDoubleEscapedDashDash", 30);
     }
 
     @Override
-    public final void c(czb czbVar, wk1 wk1Var) {
+    public final void c(fzb fzbVar, wk1 wk1Var) {
         char d = wk1Var.d();
-        e0c e0cVar = s1c.Y;
+        a0c a0cVar = v1c.S;
         if (d != 0) {
-            if (d != ' ') {
-                if (d != '\"' && d != '\'') {
-                    if (d != '/') {
-                        nzb nzbVar = s1c.a;
+            if (d != '-') {
+                if (d != '<') {
+                    if (d != '>') {
                         if (d != 65535) {
-                            if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
-                                switch (d) {
-                                    case '<':
-                                    case '=':
-                                        break;
-                                    case '>':
-                                        czbVar.k();
-                                        czbVar.c = nzbVar;
-                                        return;
-                                    default:
-                                        czbVar.i.A();
-                                        wk1Var.q();
-                                        czbVar.c = e0cVar;
-                                        return;
-                                }
-                            } else {
-                                return;
-                            }
-                        } else {
-                            czbVar.l(this);
-                            czbVar.c = nzbVar;
+                            fzbVar.f(d);
+                            fzbVar.c = a0cVar;
                             return;
                         }
-                    } else {
-                        czbVar.c = s1c.f0;
+                        fzbVar.l(this);
+                        fzbVar.c = v1c.a;
                         return;
                     }
+                    fzbVar.f(d);
+                    fzbVar.c = v1c.f;
+                    return;
                 }
-                czbVar.m(this);
-                czbVar.i.A();
-                czbVar.i.u(d);
-                czbVar.c = e0cVar;
+                fzbVar.f(d);
+                fzbVar.c = v1c.V;
                 return;
             }
+            fzbVar.f(d);
             return;
         }
-        czbVar.m(this);
-        czbVar.i.A();
-        wk1Var.q();
-        czbVar.c = e0cVar;
+        fzbVar.m(this);
+        fzbVar.f((char) 65533);
+        fzbVar.c = a0cVar;
     }
 }

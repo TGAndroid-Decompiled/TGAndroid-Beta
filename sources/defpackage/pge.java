@@ -1,17 +1,33 @@
 package defpackage;
-public final class pge implements dv7 {
-    public static final pge a = new Object();
 
-    static {
-        ksb.z(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, new lgd(1)), 2)), 3)), 4)));
+import android.content.Context;
+import java.util.UUID;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+public final class pge {
+    public static final ph6 i = new ph6("ClientCastAnalytics", null);
+    public static final boolean j = true;
+    public final yea a;
+    public final iod b;
+    public final ahd c;
+    public Long e;
+    public jac g;
+    public byte h = 1;
+    public final String d = UUID.randomUUID().toString();
+    public final ExecutorService f = Executors.unconfigurableExecutorService(Executors.newCachedThreadPool());
+
+    public pge(Context context, oc4 oc4Var, yea yeaVar, iod iodVar, ahd ahdVar) {
+        this.a = yeaVar;
+        this.b = iodVar;
+        this.c = ahdVar;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void a(final gef gefVar, final int i2) {
+        this.f.execute(new Runnable() {
+            @Override
+            public final void run() {
+                throw new UnsupportedOperationException("Method not decompiled: defpackage.g9e.run():void");
+            }
+        });
     }
 }

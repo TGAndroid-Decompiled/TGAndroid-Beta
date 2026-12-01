@@ -3,21 +3,21 @@ package defpackage;
 import android.content.Context;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_payments;
-public final class pg1 implements phc {
+public final class pg1 implements shc {
     public final byte a;
     public final Object b;
     public final Context c;
     public final int d;
     public final long e;
-    public final vsb f;
+    public final ysb f;
 
-    public pg1(Object obj, Context context, int i, long j, vsb vsbVar, byte b) {
+    public pg1(Object obj, Context context, int i, long j, ysb ysbVar, byte b) {
         this.a = b;
         this.b = obj;
         this.c = context;
         this.d = i;
         this.e = j;
-        this.f = vsbVar;
+        this.f = ysbVar;
     }
 
     @Override
@@ -31,7 +31,7 @@ public final class pg1 implements phc {
                 final Context context = this.c;
                 final int i = this.d;
                 final long j = this.e;
-                final vsb vsbVar = this.f;
+                final ysb ysbVar = this.f;
                 gl.d3(new Runnable() {
                     @Override
                     public final void run() {
@@ -42,14 +42,14 @@ public final class pg1 implements phc {
                             case 0:
                                 if (userFull2 != null && userFull2.starref_program != null) {
                                     yx0Var2.dismiss();
-                                    bh1.I0(context, i, userFull2.starref_program, j, vsbVar, true);
+                                    bh1.I0(context, i, userFull2.starref_program, j, ysbVar, true);
                                     return;
                                 }
                                 return;
                             default:
                                 if (userFull2 != null && userFull2.starref_program != null) {
                                     yx0Var2.dismiss();
-                                    bh1.I0(context, i, userFull2.starref_program, j, vsbVar, true);
+                                    bh1.I0(context, i, userFull2.starref_program, j, ysbVar, true);
                                     return;
                                 }
                                 return;
@@ -63,7 +63,7 @@ public final class pg1 implements phc {
                 final Context context2 = this.c;
                 final int i2 = this.d;
                 final long j2 = this.e;
-                final vsb vsbVar2 = this.f;
+                final ysb ysbVar2 = this.f;
                 gl.d3(new Runnable() {
                     @Override
                     public final void run() {
@@ -74,14 +74,14 @@ public final class pg1 implements phc {
                             case 0:
                                 if (userFull22 != null && userFull22.starref_program != null) {
                                     yx0Var22.dismiss();
-                                    bh1.I0(context2, i2, userFull22.starref_program, j2, vsbVar2, true);
+                                    bh1.I0(context2, i2, userFull22.starref_program, j2, ysbVar2, true);
                                     return;
                                 }
                                 return;
                             default:
                                 if (userFull22 != null && userFull22.starref_program != null) {
                                     yx0Var22.dismiss();
-                                    bh1.I0(context2, i2, userFull22.starref_program, j2, vsbVar2, true);
+                                    bh1.I0(context2, i2, userFull22.starref_program, j2, ysbVar2, true);
                                     return;
                                 }
                                 return;

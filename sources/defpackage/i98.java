@@ -1,37 +1,33 @@
 package defpackage;
+public final class i98 implements Runnable {
+    public final byte a;
+    public final Runnable b;
+    public final long c;
 
-import android.graphics.ColorFilter;
-import android.graphics.drawable.Drawable;
-public final class i98 extends co2 {
-    public final byte E;
-
-    public i98(Drawable drawable, Drawable drawable2, int i, int i2) {
-        super(drawable, drawable2, i, i2);
-        this.E = (byte) 3;
+    public i98(Runnable runnable, long j, byte b) {
+        this.a = b;
+        this.b = runnable;
+        this.c = j;
     }
 
     @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.E;
-    }
-
-    public i98(Drawable drawable, Drawable drawable2, byte b) {
-        super(drawable, drawable2);
-        this.E = b;
-    }
-
-    private final void a(ColorFilter colorFilter) {
-    }
-
-    private final void b(ColorFilter colorFilter) {
-    }
-
-    private final void c(ColorFilter colorFilter) {
-    }
-
-    private final void d(ColorFilter colorFilter) {
-    }
-
-    private final void e(ColorFilter colorFilter) {
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                Runnable runnable = this.b;
+                gl.r(runnable);
+                gl.e3(runnable, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
+                return;
+            case 1:
+                Runnable runnable2 = this.b;
+                gl.r(runnable2);
+                gl.e3(runnable2, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
+                return;
+            default:
+                Runnable runnable3 = this.b;
+                gl.r(runnable3);
+                gl.e3(runnable3, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
+                return;
+        }
     }
 }

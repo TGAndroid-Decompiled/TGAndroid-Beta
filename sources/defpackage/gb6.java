@@ -1,4 +1,4 @@
 package defpackage;
 public interface gb6 {
-    void e(Object obj, jm4 jm4Var);
+    void e(Object obj, km4 km4Var);
 }

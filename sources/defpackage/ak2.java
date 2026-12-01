@@ -15,16 +15,16 @@ public final class ak2 extends FrameLayout {
         View view = new View(activity);
         this.a = view;
         int M = gl.M(4.0f);
-        int i = zsb.Fi;
-        int w0 = zsb.w0(null, i, false);
-        int i2 = zsb.Hi;
-        int w02 = zsb.w0(null, i2, false);
-        Drawable i0 = zsb.i0(M, M, M, M, w0, w02, w02);
-        ttb M2 = xtb.M(i);
-        ttb M3 = xtb.M(i2);
+        int i = ctb.Fi;
+        int w0 = ctb.w0(null, i, false);
+        int i2 = ctb.Hi;
+        int w02 = ctb.w0(null, i2, false);
+        Drawable i0 = ctb.i0(M, M, M, M, w0, w02, w02);
+        wtb M2 = aub.M(i);
+        wtb M3 = aub.M(i2);
         view.setBackground(i0);
-        xtb.j(view, i0, M2, M3, null);
-        addView(view, rxe.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
+        aub.j(view, i0, M2, M3, null);
+        addView(view, uxe.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
         TextView textView = new TextView(activity);
         this.b = textView;
         textView.setLines(1);
@@ -32,8 +32,8 @@ public final class ak2 extends FrameLayout {
         textView.setGravity(1);
         textView.setEllipsize(TextUtils.TruncateAt.END);
         textView.setGravity(17);
-        nf4.x(textView, zsb.Ji, null, 1, 14.0f);
-        addView(textView, rxe.e(-2, -2, 17));
+        of4.x(textView, ctb.Ji, null, 1, 14.0f);
+        addView(textView, uxe.e(-2, -2, 17));
     }
 
     @Override

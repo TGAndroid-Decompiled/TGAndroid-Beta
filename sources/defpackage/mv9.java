@@ -1,12 +1,25 @@
 package defpackage;
 
-import android.view.View;
-public final class mv9 extends wl0 {
+import android.view.Surface;
+public final class mv9 implements kw9 {
+    public final xv9 a;
+
+    public mv9(xv9 xv9Var) {
+        this.a = xv9Var;
+    }
+
     @Override
-    public final ul0 c(View view, ml0 ml0Var, boolean z) {
-        ul0 c = super.c(view, ml0Var, z);
-        c.P = new w15(gl.O(1.1f), (Math.round(68.85f) << 24) | 16777215, gl.O(1.05f), (Math.round(58.65f) << 24) | 16777215, gl.O(1.15f), -16777216, 0.02f, 0.03f, 0.33f, 3.8f);
-        c.invalidateSelf();
-        return c;
+    public final void a(int i, int i2) {
+        gl.d3(new gt(this, i / i2, (byte) 4));
+    }
+
+    @Override
+    public final boolean b() {
+        return true;
+    }
+
+    @Override
+    public final Surface getSurface() {
+        return this.a.r0;
     }
 }

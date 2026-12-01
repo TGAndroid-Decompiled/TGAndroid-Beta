@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.LinkedList;
-public final class j21 implements xt3 {
+public final class j21 implements yt3 {
     public final byte a;
     public final Object b;
     public final Object c;
@@ -13,7 +13,7 @@ public final class j21 implements xt3 {
     }
 
     @Override
-    public final void a(qua quaVar, boolean z, float f, float f2) {
+    public final void a(tua tuaVar, boolean z, float f, float f2) {
         byte b = this.a;
         Object obj = this.c;
         Object obj2 = this.b;
@@ -29,7 +29,7 @@ public final class j21 implements xt3 {
             case 1:
                 j22 j22Var = (j22) obj2;
                 gr0 gr0Var = (gr0) obj;
-                if (j22Var.z2 == quaVar) {
+                if (j22Var.z2 == tuaVar) {
                     j22Var.H1.E(1.0f);
                     j22Var.I1.E(1.0f);
                     j22Var.H1.t();
@@ -42,7 +42,7 @@ public final class j21 implements xt3 {
             case 2:
                 d32 d32Var = (d32) obj2;
                 Runnable runnable = (Runnable) obj;
-                if (quaVar == d32Var.H) {
+                if (tuaVar == d32Var.H) {
                     d32Var.H = null;
                     if (runnable != null) {
                         runnable.run();
@@ -64,42 +64,42 @@ public final class j21 implements xt3 {
                 }
                 return;
             case 3:
-                ((ny4) obj2).b(0.0f);
-                ((lj4) obj).run();
+                ((oy4) obj2).b(0.0f);
+                ((ql4) obj).run();
                 return;
             case 4:
-                l38 l38Var = (l38) obj2;
-                sk7 sk7Var = (sk7) obj;
-                LinkedList linkedList = l38Var.V;
-                l38Var.U = null;
-                sk7Var.C = null;
-                sk7Var.x();
+                o38 o38Var = (o38) obj2;
+                tk7 tk7Var = (tk7) obj;
+                LinkedList linkedList = o38Var.V;
+                o38Var.U = null;
+                tk7Var.C = null;
+                tk7Var.x();
                 if (!z) {
-                    sk7Var.h = 1.0f;
-                    sk7Var.x();
+                    tk7Var.h = 1.0f;
+                    tk7Var.x();
                     if (!linkedList.isEmpty()) {
                         ((Runnable) linkedList.poll()).run();
-                        l38Var.W.poll();
+                        o38Var.W.poll();
                         return;
                     }
                     return;
                 }
                 return;
             case 5:
-                uca ucaVar = (uca) obj2;
-                qua quaVar2 = (qua) obj;
+                xca xcaVar = (xca) obj2;
+                tua tuaVar2 = (tua) obj;
                 if (!z) {
-                    ucaVar.z.remove(quaVar2);
-                    quaVar.d();
+                    xcaVar.z.remove(tuaVar2);
+                    tuaVar.d();
                     return;
                 }
                 return;
             default:
                 xx1 xx1Var = (xx1) obj2;
-                qua quaVar3 = (qua) obj;
+                tua tuaVar3 = (tua) obj;
                 if (!z) {
-                    xx1Var.z.remove(quaVar3);
-                    quaVar.d();
+                    xx1Var.z.remove(tuaVar3);
+                    tuaVar.d();
                     return;
                 }
                 xx1Var.getClass();

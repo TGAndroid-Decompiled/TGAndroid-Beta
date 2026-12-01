@@ -44,7 +44,7 @@ public final class ak0 {
                     } catch (Exception e) {
                         exc = e;
                         ak0Var = this;
-                        zd4.g(exc, true);
+                        ae4.g(exc, true);
                         ak0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
                     }
                 } else {
@@ -53,7 +53,7 @@ public final class ak0 {
                     } catch (Exception e2) {
                         ak0Var = this;
                         exc = e2;
-                        zd4.g(exc, true);
+                        ae4.g(exc, true);
                         ak0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
                     }
                 }
@@ -69,11 +69,11 @@ public final class ak0 {
                 }
                 ak0Var = this;
                 try {
-                    ui7.a0(i).a.c(new ks6(ak0Var, i, arrayList, zj0Var, (byte) 6));
+                    vi7.a0(i).a.c(new ls6(ak0Var, i, arrayList, zj0Var, (byte) 6));
                 } catch (Exception e4) {
                     e = e4;
                     exc = e;
-                    zd4.g(exc, true);
+                    ae4.g(exc, true);
                     ak0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
                 }
                 ak0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
@@ -102,7 +102,7 @@ public final class ak0 {
     }
 
     public static boolean d(TLRPC.UserFull userFull) {
-        if (userFull == null || !e(userFull.birthday) || lgc.c(userFull)) {
+        if (userFull == null || !e(userFull.birthday) || ogc.c(userFull)) {
             return false;
         }
         return true;
@@ -135,7 +135,7 @@ public final class ak0 {
             return true;
         }
         TLRPC.UserFull Y1 = fg7.s1(this.a).Y1(j);
-        if (Y1 != null && e(Y1.birthday) && !lgc.c(Y1)) {
+        if (Y1 != null && e(Y1.birthday) && !ogc.c(Y1)) {
             return true;
         }
         return false;

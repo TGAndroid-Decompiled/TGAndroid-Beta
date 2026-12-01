@@ -4,13 +4,13 @@ import java.util.Set;
 public interface tr2 {
     Object a(Class cls);
 
-    Set b(x49 x49Var);
+    Set b(a59 a59Var);
 
-    k19 c(Class cls);
+    n19 c(Class cls);
 
-    ey7 d(x49 x49Var);
+    hy7 d(a59 a59Var);
 
-    k19 e(x49 x49Var);
+    n19 e(a59 a59Var);
 
-    Object f(x49 x49Var);
+    Object f(a59 a59Var);
 }

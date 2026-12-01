@@ -3,7 +3,7 @@ package defpackage;
 import android.view.View;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
-public final class hj2 implements cnc {
+public final class hj2 implements fnc {
     public final byte a;
     public int b;
     public final View c;
@@ -20,22 +20,22 @@ public final class hj2 implements cnc {
             case 0:
                 return;
             default:
-                nw8 nw8Var = (nw8) this.c;
-                ProfileActivity profileActivity = nw8Var.n;
+                qw8 qw8Var = (qw8) this.c;
+                ProfileActivity profileActivity = qw8Var.n;
                 int k = profileActivity.o0.E0.k(i);
                 if (this.b != k) {
                     z = true;
                 } else {
                     z = false;
                 }
-                nw8Var.a(z);
+                qw8Var.a(z);
                 this.b = k;
                 if (profileActivity.r0 != null) {
                     if (profileActivity.T0.y()) {
-                        gl.e3(new xi8(nw8Var, (byte) 15), 500L);
+                        gl.e3(new dl8(qw8Var, (byte) 13), 500L);
                         return;
                     } else {
-                        nw8Var.c();
+                        qw8Var.c();
                         return;
                     }
                 }
@@ -45,19 +45,19 @@ public final class hj2 implements cnc {
 
     @Override
     public final void b(float f, int i, int i2) {
-        j15 j15Var;
+        k15 k15Var;
         byte b = this.a;
         View view = this.c;
         switch (b) {
             case 0:
-                if (i == ((tx8) view).getCurrentItem() && f == 0.0f && this.b == 1) {
+                if (i == ((wx8) view).getCurrentItem() && f == 0.0f && this.b == 1) {
                     d();
                     return;
                 }
                 return;
             default:
-                j15Var = ((e) ((nw8) view).n).glassEngine;
-                j15Var.g();
+                k15Var = ((e) ((qw8) view).n).glassEngine;
+                k15Var.g();
                 return;
         }
     }
@@ -77,12 +77,12 @@ public final class hj2 implements cnc {
     }
 
     public final void d() {
-        tx8 tx8Var = (tx8) this.c;
-        if (tx8Var.x0 != null) {
-            int currentItem = tx8Var.getCurrentItem();
-            int k = tx8Var.x0.k(currentItem) + tx8Var.x0.j();
+        wx8 wx8Var = (wx8) this.c;
+        if (wx8Var.x0 != null) {
+            int currentItem = wx8Var.getCurrentItem();
+            int k = wx8Var.x0.k(currentItem) + wx8Var.x0.j();
             if (currentItem != k) {
-                tx8Var.x(k, false);
+                wx8Var.x(k, false);
             }
         }
     }

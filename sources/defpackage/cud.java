@@ -1,131 +1,71 @@
 package defpackage;
-
-import j$.util.SortedSet;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.NavigableSet;
-public abstract class cud extends tsd implements NavigableSet, Iterable, SortedSet {
-    public final transient Comparator s;
-    public transient cud w;
-
-    public cud(Comparator comparator) {
-        super((byte) 4);
-        this.s = comparator;
-    }
-
-    public static ewd E(Comparator comparator) {
-        if (jvd.b != comparator) {
-            jqd jqdVar = dsd.n;
-            return new ewd(vvd.w, comparator);
-        }
-        return ewd.y;
-    }
-
+public final class cud extends kbf {
     @Override
-    public final cud descendingSet() {
-        ewd ewdVar = this.w;
-        if (ewdVar == null) {
-            ewd ewdVar2 = (ewd) this;
-            Comparator reverseOrder = Collections.reverseOrder(ewdVar2.s);
-            if (ewdVar2.isEmpty()) {
-                ewdVar = E(reverseOrder);
-            } else {
-                ewdVar = new ewd(ewdVar2.x.y(), reverseOrder);
+    public final wtd a(bzd bzdVar) {
+        wtd wtdVar;
+        wtd wtdVar2 = wtd.d;
+        synchronized (bzdVar) {
+            wtdVar = bzdVar.b;
+            if (wtdVar != wtdVar2) {
+                bzdVar.b = wtdVar2;
             }
-            this.w = ewdVar;
-            ewdVar.w = this;
         }
-        return ewdVar;
+        return wtdVar;
     }
 
     @Override
-    public final ewd subSet(Object obj, boolean z, Object obj2, boolean z2) {
-        obj.getClass();
-        obj2.getClass();
-        if (this.s.compare(obj, obj2) <= 0) {
-            ewd ewdVar = (ewd) this;
-            ewd H = ewdVar.H(ewdVar.G(obj, z), ewdVar.x.size());
-            return H.H(0, H.F(obj2, z2));
+    public final eud b(bzd bzdVar) {
+        eud eudVar;
+        eud eudVar2 = eud.c;
+        synchronized (bzdVar) {
+            eudVar = bzdVar.c;
+            if (eudVar != eudVar2) {
+                bzdVar.c = eudVar2;
+            }
         }
-        we8.d();
-        return null;
-    }
-
-    public final void addFirst(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    public final void addLast(Object obj) {
-        throw new UnsupportedOperationException();
+        return eudVar;
     }
 
     @Override
-    public final Comparator comparator() {
-        return this.s;
+    public final void c(eud eudVar, eud eudVar2) {
+        eudVar.b = eudVar2;
     }
 
     @Override
-    public abstract Object first();
-
-    public final Object getFirst() {
-        return first();
-    }
-
-    public final Object getLast() {
-        return last();
+    public final void d(eud eudVar, Thread thread) {
+        eudVar.a = thread;
     }
 
     @Override
-    public final java.util.SortedSet headSet(Object obj) {
-        obj.getClass();
-        ewd ewdVar = (ewd) this;
-        return ewdVar.H(0, ewdVar.F(obj, false));
+    public final boolean e(bzd bzdVar, wtd wtdVar, wtd wtdVar2) {
+        synchronized (bzdVar) {
+            if (bzdVar.b == wtdVar) {
+                bzdVar.b = wtdVar2;
+                return true;
+            }
+            return false;
+        }
     }
 
     @Override
-    public abstract Object last();
-
-    @Override
-    public final Object pollFirst() {
-        throw new UnsupportedOperationException();
+    public final boolean f(kud kudVar, Object obj, Object obj2) {
+        synchronized (kudVar) {
+            if (kudVar.a == obj) {
+                kudVar.a = obj2;
+                return true;
+            }
+            return false;
+        }
     }
 
     @Override
-    public final Object pollLast() {
-        throw new UnsupportedOperationException();
-    }
-
-    public final Object removeFirst() {
-        throw new UnsupportedOperationException();
-    }
-
-    public final Object removeLast() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final java.util.SortedSet subSet(Object obj, Object obj2) {
-        return subSet(obj, true, obj2, false);
-    }
-
-    @Override
-    public final java.util.SortedSet tailSet(Object obj) {
-        obj.getClass();
-        ewd ewdVar = (ewd) this;
-        return ewdVar.H(ewdVar.G(obj, true), ewdVar.x.size());
-    }
-
-    @Override
-    public final NavigableSet headSet(Object obj, boolean z) {
-        obj.getClass();
-        ewd ewdVar = (ewd) this;
-        return ewdVar.H(0, ewdVar.F(obj, z));
-    }
-
-    @Override
-    public final NavigableSet tailSet(Object obj, boolean z) {
-        obj.getClass();
-        ewd ewdVar = (ewd) this;
-        return ewdVar.H(ewdVar.G(obj, z), ewdVar.x.size());
+    public final boolean g(kud kudVar, eud eudVar, eud eudVar2) {
+        synchronized (kudVar) {
+            if (kudVar.c == eudVar) {
+                kudVar.c = eudVar2;
+                return true;
+            }
+            return false;
+        }
     }
 }

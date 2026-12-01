@@ -30,38 +30,38 @@ public final class qz1 extends FrameLayout {
         ImageView imageView = new ImageView(activity);
         this.c = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, rxe.d(32, 32.0f, 0, 12.0f, 4.0f, 0.0f, 0.0f));
+        addView(imageView, uxe.d(32, 32.0f, 0, 12.0f, 4.0f, 0.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(activity);
         linearLayout.setOrientation(1);
-        addView(linearLayout, rxe.d(-1, -2.0f, 0, 64.0f, 4.0f, 0.0f, 4.0f));
+        addView(linearLayout, uxe.d(-1, -2.0f, 0, 64.0f, 4.0f, 0.0f, 4.0f));
         TextView textView = new TextView(activity);
         this.d = textView;
         textView.setTextSize(2, 16.0f);
         textView.setGravity(3);
-        xtb.X(textView, zsb.G6, null);
+        aub.X(textView, ctb.G6, null);
         if (z) {
             i = 64;
         } else {
             i = 0;
         }
-        linearLayout.addView(textView, rxe.t(-1, -2, 0, 0, 0, i, 0));
+        linearLayout.addView(textView, uxe.t(-1, -2, 0, 0, 0, i, 0));
         TextView textView2 = new TextView(activity);
         this.e = textView2;
         textView2.setTextSize(2, 13.0f);
         textView2.setGravity(3);
-        xtb.X(textView2, zsb.y6, null);
+        aub.X(textView2, ctb.y6, null);
         if (z) {
             i2 = 64;
         } else {
             i2 = 0;
         }
-        linearLayout.addView(textView2, rxe.t(-1, -2, 0, 0, 4, i2, 0));
+        linearLayout.addView(textView2, uxe.t(-1, -2, 0, 0, 4, i2, 0));
         setPadding(0, gl.M(4.0f), 0, gl.M(4.0f));
         if (z) {
             Switch r3 = new Switch(activity, null);
             this.f = r3;
             r3.setDrawIconType(1);
-            addView(r3, rxe.d(37, 40.0f, 21, 21.0f, 0.0f, 21.0f, 0.0f));
+            addView(r3, uxe.d(37, 40.0f, 21, 21.0f, 0.0f, 21.0f, 0.0f));
         }
     }
 
@@ -71,7 +71,7 @@ public final class qz1 extends FrameLayout {
             case 1:
                 super.dispatchDraw(canvas);
                 if (this.b) {
-                    canvas.drawRect(gl.M(64.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight(), zsb.j0);
+                    canvas.drawRect(gl.M(64.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight(), ctb.j0);
                     return;
                 }
                 return;
@@ -85,15 +85,15 @@ public final class qz1 extends FrameLayout {
     public final boolean drawChild(Canvas canvas, View view, long j) {
         switch (this.a) {
             case 0:
-                if ((view instanceof ara) && this.b) {
-                    ara araVar = (ara) view;
+                if ((view instanceof dra) && this.b) {
+                    dra draVar = (dra) view;
                     canvas.save();
                     canvas.scale(0.8f, 0.8f);
                     canvas.translate(-gl.M(12.0f), gl.M(6.0f));
-                    int color = araVar.getTextPaint().getColor();
-                    araVar.getTextPaint().setColor(-1);
+                    int color = draVar.getTextPaint().getColor();
+                    draVar.getTextPaint().setColor(-1);
                     boolean drawChild = super.drawChild(canvas, view, j);
-                    araVar.getTextPaint().setColor(color);
+                    draVar.getTextPaint().setColor(color);
                     canvas.restore();
                     return drawChild;
                 }
@@ -150,7 +150,7 @@ public final class qz1 extends FrameLayout {
                     } else {
                         i = 2131747613;
                     }
-                    sb.append(ue6.M0(i, null));
+                    sb.append(ve6.M0(i, null));
                     accessibilityNodeInfo.setText(sb.toString());
                     return;
                 }
@@ -179,15 +179,15 @@ public final class qz1 extends FrameLayout {
         this.d = new RectF();
         this.e = new Paint(1);
         this.b = false;
-        ara araVar = new ara(activity);
-        this.c = araVar;
-        addView(araVar, rxe.c(-1.0f, -1));
+        dra draVar = new dra(activity);
+        this.c = draVar;
+        addView(draVar, uxe.c(-1.0f, -1));
         setWillNotDraw(false);
         Drawable drawable = activity.getDrawable(2131232243);
         this.f = drawable;
         drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
         setClipToPadding(false);
         setClipChildren(false);
-        c4f.a(this);
+        f4f.a(this);
     }
 }

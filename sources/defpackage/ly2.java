@@ -86,7 +86,7 @@ public abstract class ly2 {
                 }
             }
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(fromHtml.toString());
-            nv6.h(arrayList, spannableStringBuilder, spannableStringBuilder, -1);
+            ov6.h(arrayList, spannableStringBuilder, spannableStringBuilder, -1);
             for (Object obj2 : spans) {
                 if (obj2 instanceof URLSpan) {
                     int spanStart2 = fromHtml.getSpanStart(obj2);
@@ -96,11 +96,11 @@ public abstract class ly2 {
                     if (charSequence.equals(url)) {
                         spannableStringBuilder.setSpan(new URLSpan(url), spanStart2, spanEnd2, 33);
                     } else {
-                        spannableStringBuilder.setSpan(new idc(url, null), spanStart2, spanEnd2, 33);
+                        spannableStringBuilder.setSpan(new ldc(url, null), spanStart2, spanEnd2, 33);
                     }
                 }
             }
-            nv6.a(null, spannableStringBuilder, arrayList);
+            ov6.a(null, spannableStringBuilder, arrayList);
             for (int i = 0; i < arrayList2.size(); i++) {
                 ky2 ky2Var2 = (ky2) arrayList2.get(i);
                 int spanStart3 = fromHtml.getSpanStart(ky2Var2);
@@ -116,11 +116,11 @@ public abstract class ly2 {
                 } else {
                     z = false;
                 }
-                e69.e(spannableStringBuilder, spanStart4, spanEnd4, z);
+                h69.e(spannableStringBuilder, spanStart4, spanEnd4, z);
             }
             return spannableStringBuilder;
         } catch (Exception e) {
-            zd4.e("Html.fromHtml", e);
+            ae4.e("Html.fromHtml", e);
             return null;
         }
     }

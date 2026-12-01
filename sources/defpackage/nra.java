@@ -1,48 +1,50 @@
 package defpackage;
-public final class nra {
-    public static final nra c = new nra(-1, -1);
-    public final int a;
-    public final int b;
+public final class nra extends bs5 {
+    public final transient Object d;
 
-    static {
-        new nra(0, 0);
-        String str = ghc.a;
+    public nra(Object obj) {
+        obj.getClass();
+        this.d = obj;
     }
 
-    public nra(int i, int i2) {
-        boolean z;
-        if ((i != -1 && i < 0) || (i2 != -1 && i2 < 0)) {
-            z = false;
-        } else {
-            z = true;
-        }
-        u1f.f(z);
-        this.a = i;
-        this.b = i2;
+    @Override
+    public final boolean contains(Object obj) {
+        return this.d.equals(obj);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == null) {
-            return false;
-        }
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof nra) {
-            nra nraVar = (nra) obj;
-            if (this.a == nraVar.a && this.b == nraVar.b) {
-                return true;
-            }
-        }
+    @Override
+    public final pr5 h() {
+        return pr5.u(this.d);
+    }
+
+    @Override
+    public final int hashCode() {
+        return this.d.hashCode();
+    }
+
+    @Override
+    public final int i(int i, Object[] objArr) {
+        objArr[i] = this.d;
+        return i + 1;
+    }
+
+    @Override
+    public final boolean m() {
         return false;
     }
 
-    public final int hashCode() {
-        int i = this.a;
-        return this.b ^ ((i << 16) | (i >>> 16));
+    @Override
+    public final yec iterator() {
+        return new tx5(this.d);
     }
 
+    @Override
+    public final int size() {
+        return 1;
+    }
+
+    @Override
     public final String toString() {
-        return this.a + "x" + this.b;
+        return "[" + this.d.toString() + ']';
     }
 }

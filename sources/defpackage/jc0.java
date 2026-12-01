@@ -2,7 +2,7 @@ package defpackage;
 
 import android.content.Intent;
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-public final class jc0 implements gr7 {
+public final class jc0 implements jr7 {
     public final byte a;
     public final Object b;
 
@@ -24,35 +24,35 @@ public final class jc0 implements gr7 {
                 }
                 return;
             case 1:
-                ki6 ki6Var = (ki6) obj;
+                li6 li6Var = (li6) obj;
                 int intValue = ((Integer) objArr[0]).intValue();
                 ((Integer) objArr[1]).getClass();
                 Intent intent = (Intent) objArr[2];
-                kr7.e().n(this, 309);
+                nr7.e().n(this, 309);
                 if (intValue == 200) {
                     try {
-                        ki6Var.G = (GoogleSignInAccount) pte.b(intent).getResult(zn.class);
-                        ki6Var.h(null);
+                        li6Var.G = (GoogleSignInAccount) ste.b(intent).getResult(zn.class);
+                        li6Var.h(null);
                         return;
                     } catch (zn e) {
-                        zd4.g(e, true);
+                        ae4.g(e, true);
                         return;
                     }
                 }
                 return;
             default:
-                mj6 mj6Var = (mj6) obj;
+                nj6 nj6Var = (nj6) obj;
                 int intValue2 = ((Integer) objArr[0]).intValue();
                 ((Integer) objArr[1]).getClass();
                 Intent intent2 = (Intent) objArr[2];
-                kr7.e().n(this, 309);
+                nr7.e().n(this, 309);
                 if (intValue2 == 200) {
                     try {
-                        mj6Var.E = (GoogleSignInAccount) pte.b(intent2).getResult(zn.class);
-                        mj6Var.h(null);
+                        nj6Var.E = (GoogleSignInAccount) ste.b(intent2).getResult(zn.class);
+                        nj6Var.h(null);
                         return;
                     } catch (zn e2) {
-                        zd4.g(e2, true);
+                        ae4.g(e2, true);
                         return;
                     }
                 }

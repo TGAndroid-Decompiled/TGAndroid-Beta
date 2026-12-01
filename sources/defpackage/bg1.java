@@ -4,8 +4,8 @@ public final class bg1 extends cc2 {
     public gs0 X;
     public final kg1 Y;
 
-    public bg1(kg1 kg1Var, qb9 qb9Var, vsb vsbVar) {
-        super(null, qb9Var, vsbVar);
+    public bg1(kg1 kg1Var, tb9 tb9Var, ysb ysbVar) {
+        super(null, tb9Var, ysbVar);
         this.Y = kg1Var;
         this.W = -1;
     }
@@ -33,7 +33,7 @@ public final class bg1 extends cc2 {
             this.X = null;
         }
         if (r11.a) {
-            zd4.b("admin logs chatItemAnimator disable notifications");
+            ae4.b("admin logs chatItemAnimator disable notifications");
         }
     }
 }

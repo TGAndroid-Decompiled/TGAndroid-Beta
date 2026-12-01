@@ -1,18 +1,12 @@
 package defpackage;
-
-import android.content.Context;
-import android.os.Handler;
 public final class eq6 {
-    public final Context a;
-    public boolean b;
-    public m33 c;
-    public short d;
-    public Handler e;
-    public t74 f;
-    public byte g;
+    public final pp6 a;
+    public final int b;
+    public final hq6 c;
 
-    public eq6(Context context) {
-        this.a = context;
-        this.c = new m33(context, (byte) 1);
+    public eq6(hq6 hq6Var, pp6 pp6Var, int i, long j) {
+        this.c = hq6Var;
+        this.a = pp6Var;
+        this.b = i;
     }
 }

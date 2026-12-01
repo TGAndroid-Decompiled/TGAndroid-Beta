@@ -1,26 +1,35 @@
 package defpackage;
-public final class twa implements ed {
+public final class twa implements shc {
     public final byte a;
-    public final tza b;
+    public final wza b;
+    public final wy4 c;
 
-    public twa(tza tzaVar, byte b) {
+    public twa(wza wzaVar, wy4 wy4Var, byte b) {
         this.a = b;
-        this.b = tzaVar;
+        this.b = wzaVar;
+        this.c = wy4Var;
     }
 
     @Override
-    public final void r(hd hdVar, int i) {
+    public final void a(Object obj) {
         byte b = this.a;
-        tza tzaVar = this.b;
+        wy4 wy4Var = this.c;
+        wza wzaVar = this.b;
+        Boolean bool = (Boolean) obj;
         switch (b) {
             case 0:
-                tzaVar.S1();
-                return;
-            case 1:
-                zvc.N0(tzaVar.a, tzaVar.H0, tzaVar.getContext());
+                wzaVar.b2.setLoading(bool.booleanValue());
+                if (wy4Var != null) {
+                    wy4Var.A0(bool.booleanValue());
+                    return;
+                }
                 return;
             default:
-                tzaVar.S1();
+                wzaVar.b2.setLoading(bool.booleanValue());
+                if (wy4Var != null) {
+                    wy4Var.A0(bool.booleanValue());
+                    return;
+                }
                 return;
         }
     }

@@ -7,7 +7,7 @@ import android.os.HandlerThread;
 import java.util.ArrayDeque;
 import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicReference;
-public final class sx implements qp6 {
+public final class sx implements rp6 {
     public static final ArrayDeque h = new ArrayDeque();
     public static final Object n = new Object();
     public final MediaCodec a;
@@ -99,7 +99,7 @@ public final class sx implements qp6 {
             cryptoInfo.setPattern(new MediaCodec.CryptoInfo.Pattern(m53Var.g, m53Var.h));
         }
         d1 d1Var = this.c;
-        String str = ghc.a;
+        String str = jhc.a;
         d1Var.obtainMessage(2, c).sendToTarget();
     }
 
@@ -112,7 +112,7 @@ public final class sx implements qp6 {
         c.d = j;
         c.e = i3;
         d1 d1Var = this.c;
-        String str = ghc.a;
+        String str = jhc.a;
         d1Var.obtainMessage(1, c).sendToTarget();
     }
 
@@ -142,7 +142,7 @@ public final class sx implements qp6 {
                 rs2Var.a();
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
-                ska.k(e);
+                vka.k(e);
             }
         }
     }
@@ -151,7 +151,7 @@ public final class sx implements qp6 {
     public final void setParameters(Bundle bundle) {
         e();
         d1 d1Var = this.c;
-        String str = ghc.a;
+        String str = jhc.a;
         d1Var.obtainMessage(4, bundle).sendToTarget();
     }
 

@@ -1,150 +1,187 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.GradientDrawable;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-public final class wp5 implements Runnable {
-    public Thread a;
-    public final Object b = new Object();
-    public final vp5 c;
-    public boolean d;
-    public final hq5 e;
+import android.graphics.drawable.Drawable;
+import j$.util.Objects;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+public final class wp5 {
+    public final iq5 A;
+    public Runnable b;
+    public boolean c;
+    public String d;
+    public String e;
+    public String f;
+    public String g;
+    public i3a h;
+    public jq5 i;
+    public Object j;
+    public long k;
+    public byte l;
+    public int m;
+    public int n;
+    public int o;
+    public File p;
+    public File q;
+    public File r;
+    public vp5 s;
+    public dq5 t;
+    public xp5 u;
+    public boolean a = true;
+    public final ArrayList v = new ArrayList();
+    public final ArrayList w = new ArrayList();
+    public final ArrayList x = new ArrayList();
+    public final ArrayList y = new ArrayList();
+    public final ArrayList z = new ArrayList();
 
-    public wp5(hq5 hq5Var, vp5 vp5Var) {
-        this.e = hq5Var;
-        this.c = vp5Var;
+    public wp5(iq5 iq5Var) {
+        this.A = iq5Var;
     }
 
-    public static Bitmap a(Bitmap bitmap, TLRPC.WallPaper wallPaper) {
-        int o;
-        int g;
-        if (wallPaper.pattern && wallPaper.settings != null) {
-            Bitmap createBitmap = Bitmap.createBitmap(bitmap.getWidth(), bitmap.getHeight(), Bitmap.Config.ARGB_8888);
-            Canvas canvas = new Canvas(createBitmap);
-            TLRPC.WallPaperSettings wallPaperSettings = wallPaper.settings;
-            boolean z = true;
-            if (wallPaperSettings.second_background_color == 0) {
-                g = gl.V0(wallPaperSettings.background_color, false);
-                canvas.drawColor(yn2.o(wallPaper.settings.background_color, 255));
-            } else {
-                int i = wallPaperSettings.third_background_color;
-                int i2 = wallPaperSettings.background_color;
-                if (i == 0) {
-                    int o2 = yn2.o(i2, 255);
-                    int o3 = yn2.o(wallPaper.settings.second_background_color, 255);
-                    int x0 = gl.x0(o2, o3);
-                    GradientDrawable gradientDrawable = new GradientDrawable(ie0.c(wallPaper.settings.rotation), new int[]{o2, o3});
-                    gradientDrawable.setBounds(0, 0, createBitmap.getWidth(), createBitmap.getHeight());
-                    gradientDrawable.draw(canvas);
-                    g = x0;
-                } else {
-                    int o4 = yn2.o(i2, 255);
-                    int o5 = yn2.o(wallPaper.settings.second_background_color, 255);
-                    int o6 = yn2.o(wallPaper.settings.third_background_color, 255);
-                    int i3 = wallPaper.settings.fourth_background_color;
-                    if (i3 == 0) {
-                        o = 0;
-                    } else {
-                        o = yn2.o(i3, 255);
-                    }
-                    g = sk7.g(o4, o5, o6, o);
-                    sk7 sk7Var = new sk7();
-                    sk7Var.n(true, o4, o5, o6, o);
-                    sk7Var.setBounds(0, 0, createBitmap.getWidth(), createBitmap.getHeight());
-                    sk7Var.r(wallPaper.settings.intensity, bitmap);
-                    sk7Var.draw(canvas);
-                    z = false;
+    public final void a(ImageReceiver imageReceiver, String str, String str2, int i, int i2) {
+        ArrayList arrayList = this.v;
+        int indexOf = arrayList.indexOf(imageReceiver);
+        ArrayList arrayList2 = this.w;
+        if (indexOf >= 0 && Objects.equals(((ImageReceiver) arrayList.get(indexOf)).R, str)) {
+            arrayList2.set(indexOf, Integer.valueOf(i2));
+            return;
+        }
+        arrayList.add(imageReceiver);
+        arrayList2.add(Integer.valueOf(i2));
+        this.x.add(str);
+        this.y.add(str2);
+        this.z.add(Integer.valueOf(i));
+        this.A.k.put(imageReceiver.A(i), this);
+    }
+
+    public final void b(ImageReceiver imageReceiver) {
+        ArrayList arrayList;
+        int i = this.m;
+        int i2 = 0;
+        while (true) {
+            int size = this.v.size();
+            arrayList = this.v;
+            if (i2 >= size) {
+                break;
+            }
+            ImageReceiver imageReceiver2 = (ImageReceiver) arrayList.get(i2);
+            if (imageReceiver2 == null || imageReceiver2 == imageReceiver) {
+                this.v.remove(i2);
+                this.w.remove(i2);
+                this.x.remove(i2);
+                this.y.remove(i2);
+                i = ((Integer) this.z.remove(i2)).intValue();
+                if (imageReceiver2 != null) {
+                    this.A.k.remove(imageReceiver2.A(i));
+                }
+                i2--;
+            }
+            i2++;
+        }
+        if (arrayList.isEmpty()) {
+            if (this.i != null && !this.A.w.containsKey(this.d)) {
+                jq5 jq5Var = this.i;
+                if (jq5Var.f != null) {
+                    vd4.H(this.o).e(null, null, null, this.i.f, this.g, null);
+                } else if (jq5Var.i != null) {
+                    vd4.H(this.o).g(this.i.i);
+                } else if (jq5Var.h != null) {
+                    vd4.H(this.o).e(null, this.i.h, null, null, null, null);
+                } else if (jq5Var.v != null) {
+                    vd4.H(this.o).e(null, null, this.i.v, null, null, null);
                 }
             }
-            if (z) {
-                Paint paint = new Paint(2);
-                paint.setColorFilter(new PorterDuffColorFilter(g, PorterDuff.Mode.SRC_IN));
-                paint.setAlpha((int) ((wallPaper.settings.intensity / 100.0f) * 255.0f));
-                canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
+            xp5 xp5Var = this.u;
+            if (xp5Var != null) {
+                iq5 iq5Var = this.A;
+                if (i == 1) {
+                    iq5Var.q.a(xp5Var);
+                } else {
+                    ((dq3) iq5Var.p.b).remove(xp5Var);
+                    wx2 wx2Var = this.A.p;
+                    Runnable runnable = this.b;
+                    if (runnable == null) {
+                        wx2Var.getClass();
+                    } else {
+                        ((dq3) wx2Var.b).remove(runnable);
+                    }
+                }
+                xp5 xp5Var2 = this.u;
+                synchronized (xp5Var2.b) {
+                    try {
+                        xp5Var2.d = true;
+                        Thread thread = xp5Var2.a;
+                        if (thread != null) {
+                            thread.interrupt();
+                        }
+                    } catch (Exception unused) {
+                    }
+                }
+                this.u = null;
             }
-            return createBitmap;
-        }
-        TLRPC.WallPaperSettings wallPaperSettings2 = wallPaper.settings;
-        if (wallPaperSettings2 != null && wallPaperSettings2.blur) {
-            return Utilities.e(bitmap);
-        }
-        return bitmap;
-    }
-
-    public final void b(o69 o69Var, int i, int i2, boolean z, boolean z2) {
-        Bitmap.Config config;
-        Bitmap createBitmap;
-        Canvas canvas;
-        int i3;
-        BitmapDrawable bitmapDrawable;
-        if (z && z2) {
-            float f = i * 1.2f;
-            float f2 = i2 * 1.2f;
-            config = Bitmap.Config.ARGB_8888;
-            createBitmap = Bitmap.createBitmap((int) f, (int) f2, config);
-            canvas = new Canvas(createBitmap);
-            canvas.scale(2.0f, 2.0f, f / 2.0f, f2 / 2.0f);
-        } else {
-            config = Bitmap.Config.ARGB_8888;
-            createBitmap = Bitmap.createBitmap(i, i2, config);
-            canvas = new Canvas(createBitmap);
-        }
-        o69Var.b();
-        Bitmap createBitmap2 = Bitmap.createBitmap(o69Var.b, o69Var.c, config);
-        if (z) {
-            i3 = o69Var.e[0] - 1;
-        } else {
-            i3 = 0;
-        }
-        o69Var.D0 = i3;
-        o69Var.a(createBitmap2);
-        o69Var.c();
-        canvas.save();
-        if (!z || !z2) {
-            canvas.scale(createBitmap2.getWidth() / i, createBitmap2.getHeight() / i2, i / 2.0f, i2 / 2.0f);
-        }
-        Paint paint = new Paint(1);
-        paint.setFilterBitmap(true);
-        if (z && z2) {
-            canvas.drawBitmap(createBitmap2, (createBitmap.getWidth() - createBitmap2.getWidth()) / 2.0f, (createBitmap.getHeight() - createBitmap2.getHeight()) / 2.0f, paint);
-            bitmapDrawable = new BitmapDrawable(createBitmap);
-        } else {
-            canvas.drawBitmap(createBitmap2, 0.0f, 0.0f, paint);
-            bitmapDrawable = new BitmapDrawable(createBitmap);
-        }
-        o69Var.x(false);
-        createBitmap2.recycle();
-        c(bitmapDrawable);
-    }
-
-    public final void c(BitmapDrawable bitmapDrawable) {
-        gl.d3(new tj5(this, bitmapDrawable, (byte) 7));
-    }
-
-    public final void d() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wp5.d():void");
-    }
-
-    @Override
-    public final void run() {
-        try {
-            d();
-            synchronized (this.b) {
-                this.a = null;
+            dq5 dq5Var = this.t;
+            if (dq5Var != null) {
+                this.A.n.remove(dq5Var);
+                this.t.cancel(true);
+                this.t = null;
             }
-            Thread.interrupted();
-        } catch (Throwable th) {
-            synchronized (this.b) {
-                this.a = null;
-                Thread.interrupted();
-                throw th;
+            vp5 vp5Var = this.s;
+            if (vp5Var != null) {
+                this.A.o.remove(vp5Var);
+                this.s.cancel(true);
+                this.s = null;
             }
+            String str = this.e;
+            if (str != null) {
+                this.A.g.remove(str);
+            }
+            String str2 = this.e;
+            if (str2 != null) {
+                this.A.h.remove(str2);
+            }
+            String str3 = this.d;
+            if (str3 != null) {
+                this.A.i.remove(str3);
+                this.A.j.remove(iq5.j(this.d));
+            }
+        }
+    }
+
+    public final void c(Drawable drawable, String str) {
+        wp5 wp5Var;
+        iq5 iq5Var;
+        ArrayList arrayList = this.w;
+        ArrayList arrayList2 = this.v;
+        if (drawable != null) {
+            wp5Var = this;
+            gl.d3(new iz4(wp5Var, drawable, new ArrayList(arrayList2), new ArrayList(arrayList), str, (byte) 8));
+        } else {
+            wp5Var = this;
+        }
+        int i = 0;
+        while (true) {
+            int size = arrayList2.size();
+            iq5Var = wp5Var.A;
+            if (i >= size) {
+                break;
+            }
+            iq5Var.k.remove(((ImageReceiver) arrayList2.get(i)).A(wp5Var.m));
+            i++;
+        }
+        arrayList2.clear();
+        arrayList.clear();
+        String str2 = wp5Var.e;
+        if (str2 != null) {
+            iq5Var.g.remove(str2);
+        }
+        String str3 = wp5Var.e;
+        if (str3 != null) {
+            iq5Var.h.remove(str3);
+        }
+        String str4 = wp5Var.d;
+        if (str4 != null) {
+            iq5Var.i.remove(str4);
+            iq5Var.j.remove(iq5.j(wp5Var.d));
         }
     }
 }

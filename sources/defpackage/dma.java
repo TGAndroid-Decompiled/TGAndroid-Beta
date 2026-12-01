@@ -1,159 +1,171 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.animation.ValueAnimator;
-import android.util.SparseBooleanArray;
 import android.view.View;
-import android.view.ViewTreeObserver;
-import androidx.recyclerview.widget.RecyclerView;
-public final class dma implements ViewTreeObserver.OnPreDrawListener {
-    public final gla a;
-    public final SparseBooleanArray b;
-    public final rm4 c;
-    public final int d;
-    public final coa e;
+import android.widget.ImageView;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class dma implements uz9 {
+    public final eoa a;
 
-    public dma(coa coaVar, gla glaVar, SparseBooleanArray sparseBooleanArray, rm4 rm4Var, int i) {
-        this.e = coaVar;
-        this.a = glaVar;
-        this.b = sparseBooleanArray;
-        this.c = rm4Var;
-        this.d = i;
+    public dma(eoa eoaVar) {
+        this.a = eoaVar;
     }
 
     @Override
-    public final boolean onPreDraw() {
-        View childAt;
-        coa coaVar = this.e;
-        coaVar.getViewTreeObserver().removeOnPreDrawListener(this);
-        final gla glaVar = this.a;
-        yb9 adapter = glaVar.getAdapter();
-        if (adapter != coaVar.K && adapter != coaVar.N && adapter != coaVar.P && adapter != coaVar.O) {
-            int childCount = glaVar.getChildCount();
-            AnimatorSet animatorSet = new AnimatorSet();
-            for (int i = 0; i < childCount; i++) {
-                View childAt2 = glaVar.getChildAt(i);
-                rm4 rm4Var = this.c;
-                if (childAt2 != rm4Var && RecyclerView.S(childAt2) >= this.d - 1) {
-                    childAt2.setAlpha(0.0f);
-                    ObjectAnimator ofFloat = ObjectAnimator.ofFloat(childAt2, View.ALPHA, 0.0f, 1.0f);
-                    ofFloat.setStartDelay((int) ((Math.min(glaVar.getMeasuredHeight(), Math.max(0, childAt2.getTop())) / glaVar.getMeasuredHeight()) * 100.0f));
-                    ofFloat.setDuration(200L);
-                    ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
-                        @Override
-                        public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                            byte b = r2;
-                            gla glaVar2 = glaVar;
-                            switch (b) {
-                                case 0:
-                                    if (glaVar2.g1()) {
-                                        glaVar2.invalidate();
-                                        return;
-                                    }
-                                    return;
-                                case 1:
-                                    if (glaVar2.g1()) {
-                                        glaVar2.invalidate();
-                                        return;
-                                    }
-                                    return;
-                                default:
-                                    if (glaVar2.g1()) {
-                                        glaVar2.invalidate();
-                                        return;
-                                    }
-                                    return;
-                            }
-                        }
-                    });
-                    animatorSet.playTogether(ofFloat);
+    public final void a(float f) {
+        zma zmaVar;
+        int i;
+        int i2;
+        zma zmaVar2;
+        eoa eoaVar = this.a;
+        r7 r7Var = eoaVar.q0;
+        zma[] zmaVarArr = eoaVar.n0;
+        int i3 = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
+        if (i3 != 0 || zmaVarArr[1].getVisibility() == 0) {
+            if (eoaVar.k1) {
+                zmaVarArr[0].setTranslationX((-f) * zmaVar2.getMeasuredWidth());
+                zmaVarArr[1].setTranslationX(zmaVarArr[0].getMeasuredWidth() - (zmaVarArr[0].getMeasuredWidth() * f));
+            } else {
+                zmaVarArr[0].setTranslationX(zmaVar.getMeasuredWidth() * f);
+                zmaVarArr[1].setTranslationX((zmaVarArr[0].getMeasuredWidth() * f) - zmaVarArr[0].getMeasuredWidth());
+            }
+            eoaVar.T0(eoaVar.getTabProgress());
+            float U = eoaVar.U(f);
+            eoaVar.s0 = U;
+            ImageView imageView = eoaVar.u0;
+            int i4 = 4;
+            if (U != 0.0f && eoaVar.q() && !eoaVar.k0()) {
+                i = 0;
+            } else {
+                i = 4;
+            }
+            imageView.setVisibility(i);
+            if (r7Var != null && !eoaVar.q()) {
+                if (eoaVar.s0()) {
+                    i2 = 8;
+                } else {
+                    i2 = 4;
                 }
-                if (rm4Var != null && rm4Var.getParent() == null) {
-                    glaVar.addView(rm4Var);
-                    gc9 layoutManager = glaVar.getLayoutManager();
-                    if (layoutManager != null) {
-                        layoutManager.L(rm4Var);
-                        ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(rm4Var, View.ALPHA, rm4Var.getAlpha(), 0.0f);
-                        ofFloat2.addListener(new va9(this, layoutManager));
-                        ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
-                            @Override
-                            public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                                byte b = r2;
-                                gla glaVar2 = glaVar;
-                                switch (b) {
-                                    case 0:
-                                        if (glaVar2.g1()) {
-                                            glaVar2.invalidate();
-                                            return;
-                                        }
-                                        return;
-                                    case 1:
-                                        if (glaVar2.g1()) {
-                                            glaVar2.invalidate();
-                                            return;
-                                        }
-                                        return;
-                                    default:
-                                        if (glaVar2.g1()) {
-                                            glaVar2.invalidate();
-                                            return;
-                                        }
-                                        return;
-                                }
-                            }
-                        });
-                        ofFloat2.start();
+                eoaVar.setSearchItemVisibility(i2);
+                eoaVar.r0 = 0.0f;
+            } else {
+                eoaVar.r0 = eoaVar.V(f);
+                eoaVar.L1();
+            }
+            eoaVar.G1(false);
+            if (i3 == 0) {
+                zma zmaVar3 = zmaVarArr[0];
+                zmaVarArr[0] = zmaVarArr[1];
+                zmaVarArr[1] = zmaVar3;
+                zmaVar3.setVisibility(8);
+                if (r7Var != null && eoaVar.A0 == 2) {
+                    if (eoaVar.s0()) {
+                        i4 = 8;
                     }
+                    eoaVar.setSearchItemVisibility(i4);
                 }
+                eoaVar.A0 = (byte) 0;
+                eoaVar.q1();
             }
-            animatorSet.start();
-            return true;
         }
-        SparseBooleanArray sparseBooleanArray = this.b;
-        if (sparseBooleanArray != null) {
-            int childCount2 = glaVar.getChildCount();
-            for (int i2 = 0; i2 < childCount2; i2++) {
-                int Q = coa.Q(glaVar.getChildAt(i2));
-                if (Q != 0 && sparseBooleanArray.get(Q, false)) {
-                    coaVar.S1.put(Q, Float.valueOf(0.0f));
-                    ValueAnimator ofFloat3 = ValueAnimator.ofFloat(0.0f, 1.0f);
-                    ofFloat3.addUpdateListener(new m44(this, Q, glaVar));
-                    ofFloat3.addListener(new cn(this, Q, (byte) 11));
-                    ofFloat3.setStartDelay((int) ((Math.min(glaVar.getMeasuredHeight(), Math.max(0, childAt.getTop())) / glaVar.getMeasuredHeight()) * 100.0f));
-                    ofFloat3.setDuration(250L);
-                    ofFloat3.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
-                        @Override
-                        public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                            byte b = r2;
-                            gla glaVar2 = glaVar;
-                            switch (b) {
-                                case 0:
-                                    if (glaVar2.g1()) {
-                                        glaVar2.invalidate();
-                                        return;
-                                    }
-                                    return;
-                                case 1:
-                                    if (glaVar2.g1()) {
-                                        glaVar2.invalidate();
-                                        return;
-                                    }
-                                    return;
-                                default:
-                                    if (glaVar2.g1()) {
-                                        glaVar2.invalidate();
-                                        return;
-                                    }
-                                    return;
-                            }
+    }
+
+    @Override
+    public final void c(int i, boolean z) {
+        eoa eoaVar = this.a;
+        zma[] zmaVarArr = eoaVar.n0;
+        if (zmaVarArr[0].F == i) {
+            return;
+        }
+        fla flaVar = eoaVar.c0;
+        if (flaVar != null && i == 8) {
+            flaVar.b.g(1.0f, 0);
+        }
+        zma zmaVar = zmaVarArr[1];
+        zmaVar.F = i;
+        zmaVar.setVisibility(0);
+        eoaVar.g0();
+        eoaVar.z1(true);
+        eoaVar.k1 = z;
+        eoaVar.S0();
+        eoaVar.j(!eoaVar.p0(i));
+        eoaVar.G1(true);
+    }
+
+    @Override
+    public final void e() {
+        int a;
+        int K0;
+        eoa eoaVar = this.a;
+        zma[] zmaVarArr = eoaVar.n0;
+        int i = zmaVarArr[0].F;
+        if (i != 0) {
+            if (i != 1 && i != 2) {
+                if (i != 3) {
+                    if (i != 4) {
+                        if (i != 5) {
+                            a = gl.M(58.0f);
+                        } else {
+                            a = gl.M(60.0f);
                         }
-                    });
-                    ofFloat3.start();
+                    }
+                } else {
+                    a = gl.M(100.0f);
                 }
-                glaVar.invalidate();
+            }
+            a = gl.M(56.0f);
+        } else {
+            a = joa.a(1);
+        }
+        zma zmaVar = zmaVarArr[0];
+        int i2 = zmaVar.F;
+        hla hlaVar = zmaVar.x;
+        if (i2 == 0) {
+            K0 = (hlaVar.K0() / eoaVar.p1[0]) * a;
+        } else {
+            K0 = hlaVar.K0() * a;
+        }
+        if (K0 >= zmaVarArr[0].h.getMeasuredHeight() * 1.2f) {
+            lz6 lz6Var = zmaVarArr[0].E;
+            lz6Var.b = 1;
+            lz6Var.n(0, 0, false, false);
+            return;
+        }
+        zmaVarArr[0].h.C0(0);
+    }
+
+    @Override
+    public final boolean w0(int i, View view) {
+        TLRPC.UserFull userFull;
+        TLRPC.ProfileTab profileTab;
+        eoa eoaVar = this.a;
+        e eVar = eoaVar.y1;
+        if (eVar != null) {
+            boolean m0 = eoaVar.m0();
+            if (eoa.Y(i, m0) != null) {
+                if (m0) {
+                    if (ae2.w(5, eVar.getMessagesController().M0(Long.valueOf(eoaVar.g1.id)))) {
+                        profileTab = eoaVar.g1.main_tab;
+                        if (profileTab != null || (i != eoa.Z(profileTab) && eoaVar.V1 != i)) {
+                            ix5 K = ix5.K(eVar, view);
+                            K.Z(ctb.b0(gl.M(24.0f), ctb.w0(null, ctb.d6, false)));
+                            K.b(2131232800, ve6.M0(2131746341, null), new a84(this, m0, i, (byte) 4), false);
+                            K.c0();
+                            return true;
+                        }
+                    }
+                } else if (eoaVar.m1 == eVar.getUserConfig().e() && (userFull = eoaVar.h1) != null) {
+                    profileTab = userFull.main_tab;
+                    if (profileTab != null) {
+                    }
+                    ix5 K2 = ix5.K(eVar, view);
+                    K2.Z(ctb.b0(gl.M(24.0f), ctb.w0(null, ctb.d6, false)));
+                    K2.b(2131232800, ve6.M0(2131746341, null), new a84(this, m0, i, (byte) 4), false);
+                    K2.c0();
+                    return true;
+                }
             }
         }
-        return true;
+        return false;
     }
 }

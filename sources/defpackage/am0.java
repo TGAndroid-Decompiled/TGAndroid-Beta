@@ -1,63 +1,63 @@
 package defpackage;
 public final class am0 implements yl0 {
     public final byte a;
-    public final vsb b;
+    public final ysb b;
 
-    public am0(vsb vsbVar, byte b) {
+    public am0(ysb ysbVar, byte b) {
         this.a = b;
-        this.b = vsbVar;
+        this.b = ysbVar;
     }
 
     @Override
-    public final int l(vsb vsbVar, boolean z) {
+    public final int l(ysb ysbVar, boolean z) {
         float f;
         float f2;
         int i;
         float f3;
         int i2;
         byte b = this.a;
-        vsb vsbVar2 = this.b;
+        ysb ysbVar2 = this.b;
         switch (b) {
             case 0:
-                if (!ezd.d(yfc.t0, vsbVar2)) {
-                    return yn2.o(zsb.v0(zsb.Je, vsbVar), 255);
+                if (!hzd.d(bgc.t0, ysbVar2)) {
+                    return yn2.o(ctb.v0(ctb.Je, ysbVar), 255);
                 }
                 if (mb6.e(262144)) {
                     f = 0.85f;
                 } else {
                     f = 0.76f;
                 }
-                return zsb.p1(f, zsb.v0(zsb.Je, vsbVar));
+                return ctb.p1(f, ctb.v0(ctb.Je, ysbVar));
             case 1:
-                if (!ezd.d(yfc.t0, vsbVar2)) {
+                if (!hzd.d(bgc.t0, ysbVar2)) {
                     if (z) {
-                        i = zsb.s8;
+                        i = ctb.s8;
                     } else {
-                        i = zsb.Te;
+                        i = ctb.Te;
                     }
-                    return yn2.o(zsb.v0(i, vsbVar), 255);
+                    return yn2.o(ctb.v0(i, ysbVar), 255);
                 }
                 if (mb6.e(262144)) {
                     f2 = 0.85f;
                 } else {
                     f2 = 0.76f;
                 }
-                return zsb.p1(f2, zsb.v0(zsb.Te, vsbVar));
+                return ctb.p1(f2, ctb.v0(ctb.Te, ysbVar));
             default:
-                if (!ezd.d(yfc.t0, vsbVar2)) {
+                if (!hzd.d(bgc.t0, ysbVar2)) {
                     if (z) {
-                        i2 = zsb.s8;
+                        i2 = ctb.s8;
                     } else {
-                        i2 = zsb.Te;
+                        i2 = ctb.Te;
                     }
-                    return yn2.o(zsb.v0(i2, vsbVar), 255);
+                    return yn2.o(ctb.v0(i2, ysbVar), 255);
                 }
                 if (mb6.e(262144)) {
                     f3 = 0.85f;
                 } else {
                     f3 = 0.76f;
                 }
-                return zsb.p1(f3, zsb.v0(zsb.Te, vsbVar));
+                return ctb.p1(f3, ctb.v0(ctb.Te, ysbVar));
         }
     }
 }

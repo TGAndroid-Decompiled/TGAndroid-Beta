@@ -7,7 +7,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_keyboard;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public final class pu0 implements ihc {
+public final class pu0 implements lhc {
     public final byte a;
     public final cw0 b;
     public final aw0 c;
@@ -23,7 +23,7 @@ public final class pu0 implements ihc {
     @Override
     public final void a(Object obj, Object obj2) {
         int i;
-        am7 am7Var;
+        bm7 bm7Var;
         byte b = this.a;
         String str = this.d;
         aw0 aw0Var = this.c;
@@ -31,7 +31,7 @@ public final class pu0 implements ihc {
         switch (b) {
             case 0:
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                TL_keyboard.TL_buttonTypeRequestPeer tL_buttonTypeRequestPeer = (TL_keyboard.TL_buttonTypeRequestPeer) dmb.a((TL_keyboard.KeyboardButton) obj, TL_keyboard.TL_buttonTypeRequestPeer.class);
+                TL_keyboard.TL_buttonTypeRequestPeer tL_buttonTypeRequestPeer = (TL_keyboard.TL_buttonTypeRequestPeer) gmb.a((TL_keyboard.KeyboardButton) obj, TL_keyboard.TL_buttonTypeRequestPeer.class);
                 cw0 cw0Var2 = this.b;
                 aw0 aw0Var2 = this.c;
                 String str2 = this.d;
@@ -42,8 +42,8 @@ public final class pu0 implements ihc {
                         int i2 = cw0Var2.N;
                         TLRPC.User user = cw0Var2.V;
                         wu0 wu0Var = new wu0(cw0Var2, aw0Var2, str2, tL_buttonTypeRequestPeer, (byte) 0);
-                        vsb vsbVar = cw0Var2.e;
-                        w13.e(context, i2, user, (TLRPC.TL_requestPeerTypeCreateBot) requestPeerType, false, wu0Var, vsbVar, new p31(cw0Var2, vsbVar));
+                        ysb ysbVar = cw0Var2.e;
+                        w13.e(context, i2, user, (TLRPC.TL_requestPeerTypeCreateBot) requestPeerType, false, wu0Var, ysbVar, new p31(cw0Var2, ysbVar));
                         return;
                     } else if ((requestPeerType instanceof TLRPC.TL_requestPeerTypeUser) && (i = tL_buttonTypeRequestPeer.max_quantity) > 1) {
                         TLRPC.TL_requestPeerTypeUser tL_requestPeerTypeUser = (TLRPC.TL_requestPeerTypeUser) requestPeerType;
@@ -51,26 +51,26 @@ public final class pu0 implements ihc {
                         Boolean bool = tL_requestPeerTypeUser.bot;
                         Boolean bool2 = tL_requestPeerTypeUser.premium;
                         xu0 xu0Var = new xu0(cw0Var2, zArr, str2, tL_buttonTypeRequestPeer, aw0Var2);
-                        am7 am7Var2 = am7.l2;
+                        bm7 bm7Var2 = bm7.l2;
                         e Q = LaunchActivity.Q();
                         if (Q == null) {
-                            am7Var = null;
+                            bm7Var = null;
                         } else {
-                            am7Var = am7.l2;
-                            if (am7Var == null) {
-                                am7 am7Var3 = new am7(Q, i, bool, bool2, xu0Var);
-                                am7Var3.show();
-                                am7.l2 = am7Var3;
-                                am7Var = am7Var3;
+                            bm7Var = bm7.l2;
+                            if (bm7Var == null) {
+                                bm7 bm7Var3 = new bm7(Q, i, bool, bool2, xu0Var);
+                                bm7Var3.show();
+                                bm7.l2 = bm7Var3;
+                                bm7Var = bm7Var3;
                             }
                         }
-                        if (am7Var != null) {
-                            am7Var.setOnDismissListener(new yu0(cw0Var2, zArr, aw0Var2, str2));
+                        if (bm7Var != null) {
+                            bm7Var.setOnDismissListener(new yu0(cw0Var2, zArr, aw0Var2, str2));
                             return;
                         }
                         return;
                     } else {
-                        Bundle j = nf4.j(15, "onlySelect", "dialogsType", true);
+                        Bundle j = of4.j(15, "onlySelect", "dialogsType", true);
                         j.putLong("requestPeerBotId", cw0Var2.V.id);
                         try {
                             SerializedData serializedData = new SerializedData(tL_buttonTypeRequestPeer.peer_type.getObjectSize());
@@ -78,7 +78,7 @@ public final class pu0 implements ihc {
                             j.putByteArray("requestPeerType", serializedData.toByteArray());
                             serializedData.cleanup();
                         } catch (Exception e) {
-                            zd4.g(e, true);
+                            ae4.g(e, true);
                         }
                         boolean[] zArr2 = new boolean[1];
                         ev0 ev0Var = new ev0(cw0Var2, j, zArr2, aw0Var2);
@@ -93,13 +93,13 @@ public final class pu0 implements ihc {
                         return;
                     }
                 }
-                vsb vsbVar2 = cw0Var2.e;
+                ysb ysbVar2 = cw0Var2.e;
                 if (tL_error != null) {
-                    new p31(cw0Var2, vsbVar2).g0(tL_error, false);
+                    new p31(cw0Var2, ysbVar2).g0(tL_error, false);
                     cw0Var2.u(aw0Var2, "requested_chat_failed", cw0.x(str2, "req_id"));
                     return;
                 }
-                new p31(cw0Var2, vsbVar2).f0("UNKNOWN_BUTTON", false);
+                new p31(cw0Var2, ysbVar2).f0("UNKNOWN_BUTTON", false);
                 cw0Var2.u(aw0Var2, "requested_chat_failed", cw0.x(str2, "req_id"));
                 return;
             case 1:
@@ -110,13 +110,13 @@ public final class pu0 implements ihc {
                     cw0Var.u(aw0Var, "requested_chat_sent", cw0.x(str, "req_id"));
                     return;
                 }
-                vsb vsbVar3 = cw0Var.e;
+                ysb ysbVar3 = cw0Var.e;
                 if (tL_error2 != null) {
-                    new p31(cw0Var, vsbVar3).g0(tL_error2, false);
+                    new p31(cw0Var, ysbVar3).g0(tL_error2, false);
                     cw0Var.u(aw0Var, "requested_chat_failed", cw0.x(str, "req_id"));
                     return;
                 }
-                new p31(cw0Var, vsbVar3).f0("UNKNOWN_BUTTON", false);
+                new p31(cw0Var, ysbVar3).f0("UNKNOWN_BUTTON", false);
                 cw0Var.u(aw0Var, "requested_chat_failed", cw0.x(str, "req_id"));
                 return;
             default:
@@ -127,13 +127,13 @@ public final class pu0 implements ihc {
                     cw0Var.u(aw0Var, "requested_chat_sent", cw0.x(str, "req_id"));
                     return;
                 }
-                vsb vsbVar4 = cw0Var.e;
+                ysb ysbVar4 = cw0Var.e;
                 if (tL_error3 != null) {
-                    new p31(cw0Var, vsbVar4).g0(tL_error3, false);
+                    new p31(cw0Var, ysbVar4).g0(tL_error3, false);
                     cw0Var.u(aw0Var, "requested_chat_failed", cw0.x(str, "req_id"));
                     return;
                 }
-                new p31(cw0Var, vsbVar4).f0("UNKNOWN_BUTTON", false);
+                new p31(cw0Var, ysbVar4).f0("UNKNOWN_BUTTON", false);
                 cw0Var.u(aw0Var, "requested_chat_failed", cw0.x(str, "req_id"));
                 return;
         }

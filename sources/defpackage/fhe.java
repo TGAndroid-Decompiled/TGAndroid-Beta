@@ -1,24 +1,17 @@
 package defpackage;
-public final class fhe extends nhd {
-    public static final fhe n = new fhe(null, new Object[0], 0);
-    public final transient Object e;
-    public final transient Object[] f;
-    public final transient int h;
+public final class fhe implements gv7 {
+    public static final fhe a = new Object();
 
-    public fhe(Object obj, Object[] objArr, int i) {
-        super((byte) 4);
-        this.e = obj;
-        this.f = objArr;
-        this.h = i;
+    static {
+        nsb.z(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, new ogd(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
     @Override
-    public final java.lang.Object get(java.lang.Object r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fhe.get(java.lang.Object):java.lang.Object");
-    }
-
-    @Override
-    public final int size() {
-        return this.h;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

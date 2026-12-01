@@ -6,12 +6,12 @@ import org.telegram.ui.o;
 public final class bt implements Runnable {
     public final byte a;
     public final float b;
-    public final gr7 c;
+    public final jr7 c;
     public final Object d;
 
-    public bt(gr7 gr7Var, Object obj, float f, byte b) {
+    public bt(jr7 jr7Var, Object obj, float f, byte b) {
         this.a = b;
-        this.c = gr7Var;
+        this.c = jr7Var;
         this.d = obj;
         this.b = f;
     }
@@ -21,21 +21,21 @@ public final class bt implements Runnable {
         byte b = this.a;
         float f = this.b;
         Object obj = this.d;
-        gr7 gr7Var = this.c;
+        jr7 jr7Var = this.c;
         switch (b) {
             case 0:
-                o oVar = (o) gr7Var;
-                hx5 hx5Var = (hx5) obj;
+                o oVar = (o) jr7Var;
+                ix5 ix5Var = (ix5) obj;
                 oVar.i0.N.c(true, 0.0f);
-                hx5Var.p = new gt(oVar, f, (byte) 0);
-                hx5Var.c0();
+                ix5Var.p = new gt(oVar, f, (byte) 0);
+                ix5Var.c0();
                 return;
             default:
-                MediaController mediaController = (MediaController) gr7Var;
-                z77 z77Var = (z77) obj;
+                MediaController mediaController = (MediaController) jr7Var;
+                a87 a87Var = (a87) obj;
                 ConcurrentHashMap concurrentHashMap = MediaController.W1;
                 if (mediaController.j0 != null && mediaController.v0 != null && !mediaController.h0) {
-                    if (mediaController.K(z77Var)) {
+                    if (mediaController.K(a87Var)) {
                         mediaController.k0(mediaController.v0, f);
                     }
                     mediaController.j0.g0();

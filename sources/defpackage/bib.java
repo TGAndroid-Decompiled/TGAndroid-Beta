@@ -1,40 +1,42 @@
 package defpackage;
-
-import java.nio.charset.Charset;
-import java.nio.charset.UnsupportedCharsetException;
-public abstract class bib {
-    public static final Charset a = Charset.defaultCharset();
-    public static final Charset b;
-    public static final Charset c;
-    public static final boolean d;
+public final class bib {
+    public static final bib e;
+    public boolean a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
 
     static {
-        Charset charset;
-        Charset charset2;
-        boolean z;
-        Charset charset3 = null;
-        try {
-            charset = Charset.forName("SJIS");
-        } catch (UnsupportedCharsetException unused) {
-            charset = null;
+        ?? obj = new Object();
+        obj.a = true;
+        obj.b = true;
+        obj.c = false;
+        obj.d = false;
+        e = obj;
+        obj.a = true;
+        obj.b = true;
+        obj.c = false;
+        obj.d = false;
+    }
+
+    public static String a(String str, Class cls, boolean z) {
+        if (cls == null) {
+            return "ANONYMOUS";
         }
-        b = charset;
-        try {
-            charset2 = Charset.forName("GB2312");
-        } catch (UnsupportedCharsetException unused2) {
-            charset2 = null;
-        }
-        c = charset2;
-        try {
-            charset3 = Charset.forName("EUC_JP");
-        } catch (UnsupportedCharsetException unused3) {
-        }
-        Charset charset4 = b;
-        if ((charset4 != null && charset4.equals(a)) || (charset3 != null && charset3.equals(a))) {
-            z = true;
+        if (cls.isArray()) {
+            Class<?> componentType = cls.getComponentType();
+            StringBuffer stringBuffer = new StringBuffer();
+            stringBuffer.append(a(componentType.getName(), componentType, z));
+            stringBuffer.append("[]");
+            return stringBuffer.toString();
+        } else if (z) {
+            int lastIndexOf = str.lastIndexOf(46);
+            if (lastIndexOf != -1) {
+                str = str.substring(lastIndexOf + 1);
+            }
+            return str.replace('$', '.');
         } else {
-            z = false;
+            return str.replace('$', '.');
         }
-        d = z;
     }
 }

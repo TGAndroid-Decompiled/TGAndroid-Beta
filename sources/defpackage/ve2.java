@@ -4,7 +4,7 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 public abstract class ve2 extends LinearLayout {
-    public w89 a;
+    public y89 a;
     public ActionBarPopupWindow$ActionBarPopupWindowLayout b;
     public FrameLayout c;
     public int d;
@@ -62,15 +62,15 @@ public abstract class ve2 extends LinearLayout {
         this.b = actionBarPopupWindow$ActionBarPopupWindowLayout;
         actionBarPopupWindow$ActionBarPopupWindowLayout.setOnSizeChangedListener(new r82(this, actionBarPopupWindow$ActionBarPopupWindowLayout, (byte) 6));
         if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
-            tn8 swipeBack = actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack();
+            wn8 swipeBack = actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack();
             swipeBack.y.add(new ue2(this, (byte) 0));
         }
     }
 
-    public void setReactionsLayout(w89 w89Var) {
-        this.a = w89Var;
-        if (w89Var != null) {
-            w89Var.setChatScrimView(this);
+    public void setReactionsLayout(y89 y89Var) {
+        this.a = y89Var;
+        if (y89Var != null) {
+            y89Var.setChatScrimView(this);
         }
     }
 

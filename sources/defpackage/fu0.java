@@ -14,12 +14,12 @@ public final class fu0 implements ed {
     public final Object e;
     public final Object f;
 
-    public fu0(long j, qwa qwaVar, int i, long j2, x36 x36Var) {
+    public fu0(long j, twa twaVar, int i, long j2, y36 y36Var) {
         this.b = j;
-        this.e = qwaVar;
+        this.e = twaVar;
         this.c = i;
         this.d = j2;
-        this.f = x36Var;
+        this.f = y36Var;
     }
 
     @Override
@@ -44,34 +44,34 @@ public final class fu0 implements ed {
                 }
                 return;
             default:
-                final qwa qwaVar = (qwa) obj2;
-                final x36 x36Var = (x36) obj;
+                final twa twaVar = (twa) obj2;
+                final y36 y36Var = (y36) obj;
                 final e S = LaunchActivity.S();
                 if (S != null) {
                     final TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
                     final long j = this.b;
                     final int i3 = this.c;
                     final long j2 = this.d;
-                    bcc bccVar = new bcc() {
+                    ecc eccVar = new ecc() {
                         @Override
                         public final void g(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
-                            qwa qwaVar2 = qwaVar;
+                            twa twaVar2 = twaVar;
                             int i4 = i3;
                             long j3 = j2;
                             e eVar = e.this;
-                            hz hzVar = new hz(qwaVar2, i4, j3, eVar, x36Var, (byte) 4);
+                            hz hzVar = new hz(twaVar2, i4, j3, eVar, y36Var, (byte) 4);
                             int currentAccount = eVar.getCurrentAccount();
-                            boolean[] zArr2 = o45.a;
+                            boolean[] zArr2 = p45.a;
                             if (zArr2[currentAccount]) {
                                 return;
                             }
                             zArr2[currentAccount] = true;
-                            o45.b(eVar, j, tL_inputCheckPasswordSRP, twoStepVerificationActivity, null, hzVar);
+                            p45.b(eVar, j, tL_inputCheckPasswordSRP, twoStepVerificationActivity, null, hzVar);
                         }
                     };
                     twoStepVerificationActivity.a0 = (byte) 1;
-                    twoStepVerificationActivity.c0 = bccVar;
-                    twoStepVerificationActivity.w0(new e45(S, twoStepVerificationActivity, (byte) 1));
+                    twoStepVerificationActivity.c0 = eccVar;
+                    twoStepVerificationActivity.w0(new f45(S, twoStepVerificationActivity, (byte) 1));
                     return;
                 }
                 return;

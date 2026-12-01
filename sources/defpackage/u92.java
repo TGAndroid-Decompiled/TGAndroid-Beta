@@ -19,9 +19,9 @@ import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
-public final class u92 extends e implements gr7 {
+public final class u92 extends e implements jr7 {
     public final Paint E;
-    public qec F;
+    public tec F;
     public final ArrayList G;
     public final ArrayList H;
     public final LinkedHashMap I;
@@ -48,12 +48,12 @@ public final class u92 extends e implements gr7 {
     public final m92 b0;
     public yc c;
     public td0 d;
-    public wpb e;
-    public iqb f;
+    public zpb e;
+    public lqb f;
     public r92 h;
-    public xra n;
-    public wpb r;
-    public mfc s;
+    public asa n;
+    public zpb r;
+    public pfc s;
     public FrameLayout w;
     public ImageView x;
     public int y;
@@ -103,11 +103,11 @@ public final class u92 extends e implements gr7 {
         }
         if (z && z2) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, getResourceProvider(), getParentActivity());
-            String M0 = ue6.M0(2131743482, "UnsavedChanges");
+            String M0 = ve6.M0(2131743482, "UnsavedChanges");
             hd hdVar = alertDialog$Builder.a;
             hdVar.S = M0;
-            hdVar.U = ue6.M0(2131746126, "ReactionApplyChangesDialog");
-            alertDialog$Builder.j(ue6.M0(2131754201, "ApplyTheme"), new ed(this) {
+            hdVar.U = ve6.M0(2131746126, "ReactionApplyChangesDialog");
+            alertDialog$Builder.j(ve6.M0(2131754201, "ApplyTheme"), new ed(this) {
                 public final u92 b;
 
                 {
@@ -128,7 +128,7 @@ public final class u92 extends e implements gr7 {
                     }
                 }
             });
-            alertDialog$Builder.g(ue6.M0(2131751363, null), new ed(this) {
+            alertDialog$Builder.g(ve6.M0(2131751363, null), new ed(this) {
                 public final u92 b;
 
                 {
@@ -178,7 +178,7 @@ public final class u92 extends e implements gr7 {
         this.Y = size;
         if (this.X.level < size) {
             if (z) {
-                p31.b0(this).Q(2131623982, 36, gl.T2(ue6.G(size, "ReactionReachLvlForReactionShort", Integer.valueOf(size)))).j();
+                p31.b0(this).Q(2131623982, 36, gl.T2(ve6.G(size, "ReactionReachLvlForReactionShort", Integer.valueOf(size)))).j();
             }
             this.s.setLvlRequiredState(this.Y);
             return;
@@ -188,9 +188,9 @@ public final class u92 extends e implements gr7 {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == kr7.y1 && ((Long) objArr[0]).longValue() == (-this.T)) {
-            wn5 wn5Var = this.parentLayout;
-            if (wn5Var != null && wn5Var.getLastFragment() == this) {
+        if (i == nr7.y1 && ((Long) objArr[0]).longValue() == (-this.T)) {
+            xn5 xn5Var = this.parentLayout;
+            if (xn5Var != null && xn5Var.getLastFragment() == this) {
                 finishFragment();
             } else {
                 removeSelfFromStack();
@@ -207,7 +207,7 @@ public final class u92 extends e implements gr7 {
             } else {
                 this.h.clearFocus();
             }
-            kr7.e().k(kr7.j1, 512);
+            nr7.e().k(nr7.j1, 512);
             this.c.setLayerType(2, null);
             this.R.a(false, true);
         }
@@ -273,7 +273,7 @@ public final class u92 extends e implements gr7 {
     }
 
     @Override
-    public final qb9 getListViewForSimpleGlass() {
+    public final tb9 getListViewForSimpleGlass() {
         return this.F;
     }
 
@@ -290,25 +290,25 @@ public final class u92 extends e implements gr7 {
             }
             this.e.setChecked(z3);
             if (z3) {
-                i2 = zsb.f6;
+                i2 = ctb.f6;
             } else {
-                i2 = zsb.e6;
+                i2 = ctb.e6;
             }
-            int w0 = zsb.w0(null, i2, false);
-            wpb wpbVar = this.e;
+            int w0 = ctb.w0(null, i2, false);
+            zpb zpbVar = this.e;
             if (z2) {
                 if (z3) {
-                    wpbVar.b(w0, true);
+                    zpbVar.b(w0, true);
                 } else {
-                    wpbVar.setBackgroundColorAnimatedReverse(w0);
+                    zpbVar.setBackgroundColorAnimatedReverse(w0);
                 }
             } else {
                 if (z3) {
-                    i3 = zsb.f6;
+                    i3 = ctb.f6;
                 } else {
-                    i3 = zsb.e6;
+                    i3 = ctb.e6;
                 }
-                xtb.h(i3, null, wpbVar);
+                aub.h(i3, null, zpbVar);
             }
             this.Z = i;
             if (i != 1 && i != 0 && !z) {
@@ -342,7 +342,7 @@ public final class u92 extends e implements gr7 {
                     int i5 = 0;
                     while (i5 < size) {
                         int i6 = i5 + 1;
-                        n99.a((TLRPC.TL_availableReaction) arrayList.get(i5), linkedHashMap, this.J, spannableStringBuilder, this.b, this.h.getFontMetricsInt());
+                        p99.a((TLRPC.TL_availableReaction) arrayList.get(i5), linkedHashMap, this.J, spannableStringBuilder, this.b, this.h.getFontMetricsInt());
                         i4++;
                         if (i4 >= this.O) {
                             break;
@@ -351,9 +351,9 @@ public final class u92 extends e implements gr7 {
                     }
                     this.h.append(spannableStringBuilder);
                     this.h.J();
-                    d5a d5aVar = this.b.q0;
-                    if (d5aVar != null) {
-                        d5aVar.f();
+                    g5a g5aVar = this.b.q0;
+                    if (g5aVar != null) {
+                        g5aVar.f();
                     }
                     d0(false);
                 }
@@ -362,7 +362,7 @@ public final class u92 extends e implements gr7 {
     }
 
     public final void i0(float f) {
-        float a = xye.a(f, 0.0f, 1.0f);
+        float a = aze.a(f, 0.0f, 1.0f);
         yc ycVar = this.c;
         if (ycVar != null && this.w != null) {
             ycVar.setTranslationY((1.0f - a) * ycVar.getMeasuredHeight());
@@ -378,13 +378,13 @@ public final class u92 extends e implements gr7 {
     }
 
     public final void j0() {
-        wpb wpbVar = this.r;
-        boolean z = wpbVar.e.h;
+        zpb zpbVar = this.r;
+        boolean z = zpbVar.e.h;
         int i = this.O;
         LinkedHashMap linkedHashMap = this.I;
         ArrayList arrayList = this.J;
         if (z) {
-            wpbVar.setChecked(false);
+            zpbVar.setChecked(false);
             arrayList.remove((Object) (-1L));
             gm gmVar = (gm) linkedHashMap.remove(-1L);
             if (gmVar != null) {
@@ -396,7 +396,7 @@ public final class u92 extends e implements gr7 {
             this.h.setMaxLength(i);
             h0(this.Z, this.a, true);
         } else {
-            wpbVar.setChecked(true);
+            zpbVar.setChecked(true);
             try {
                 this.h.setMaxLength(i + 1);
                 SpannableString spannableString = new SpannableString("b");
@@ -411,7 +411,7 @@ public final class u92 extends e implements gr7 {
                 d0(true);
                 b0(t92Var);
             } catch (Exception e) {
-                zd4.g(e, true);
+                ae4.g(e, true);
             }
             h0(this.Z, true, true);
         }
@@ -439,7 +439,7 @@ public final class u92 extends e implements gr7 {
 
     public final void l0() {
         if (this.c != null) {
-            this.E.setColor(zsb.v0(zsb.d6, this.resourceProvider));
+            this.E.setColor(ctb.v0(ctb.d6, this.resourceProvider));
             this.c.setPadding(0, 0, 0, this.y);
             this.c.invalidate();
         }
@@ -457,9 +457,9 @@ public final class u92 extends e implements gr7 {
             f = 0.0f;
         }
         int V1 = gl.V1(f, gl.M(72.0f), gl.M(12.0f) + Math.max(0, this.c.getMeasuredHeight() - this.mSystemInsets.d));
-        qec qecVar = this.F;
-        kt5 kt5Var = this.mSystemInsets;
-        pg0.i(qecVar, kt5Var.b, kt5Var.d, a.getCurrentActionBarHeight(), V1);
+        tec tecVar = this.F;
+        lt5 lt5Var = this.mSystemInsets;
+        pg0.i(tecVar, lt5Var.b, lt5Var.d, a.getCurrentActionBarHeight(), V1);
     }
 
     @Override
@@ -482,7 +482,7 @@ public final class u92 extends e implements gr7 {
         TLRPC.Chat M0 = messagesController.M0(Long.valueOf(j));
         this.W = M0;
         if (M0 == null) {
-            TLRPC.Chat Q = ui7.a0(this.currentAccount).Q(j);
+            TLRPC.Chat Q = vi7.a0(this.currentAccount).Q(j);
             this.W = Q;
             if (Q != null) {
                 getMessagesController().a4(this.W, true);
@@ -491,10 +491,10 @@ public final class u92 extends e implements gr7 {
         }
         if (this.S != null) {
             getMessagesController().G0().a(-j, new n92(this, (byte) 0));
-            getNotificationCenter().b(this, kr7.Y4);
+            getNotificationCenter().b(this, nr7.Y4);
             this.L.addAll(getMediaDataController().n);
-            kr7.e().k(kr7.j1, 512);
-            getNotificationCenter().b(this, kr7.y1);
+            nr7.e().k(nr7.j1, 512);
+            getNotificationCenter().b(this, nr7.y1);
             return super.onFragmentCreate();
         }
         return false;
@@ -507,8 +507,8 @@ public final class u92 extends e implements gr7 {
         if (this.Z == 2 && (this.V != this.U || (this.N != 2 && !this.M && !this.a))) {
             getMessagesController().T4(this.T, this.Z, g0(false), this.V, null, null, null);
         }
-        getNotificationCenter().n(this, kr7.Y4);
-        getNotificationCenter().n(this, kr7.y1);
+        getNotificationCenter().n(this, nr7.Y4);
+        getNotificationCenter().n(this, nr7.y1);
     }
 
     @Override
@@ -545,18 +545,18 @@ public final class u92 extends e implements gr7 {
         int i;
         try {
             super.onThemeColorsChanged();
-            wpb wpbVar = this.e;
-            if (wpbVar != null && (wpbVar.getBackground() instanceof ColorDrawable)) {
-                wpb wpbVar2 = this.e;
-                if (wpbVar2.e.h) {
-                    i = zsb.f6;
+            zpb zpbVar = this.e;
+            if (zpbVar != null && (zpbVar.getBackground() instanceof ColorDrawable)) {
+                zpb zpbVar2 = this.e;
+                if (zpbVar2.e.h) {
+                    i = ctb.f6;
                 } else {
-                    i = zsb.e6;
+                    i = ctb.e6;
                 }
-                wpbVar2.setBackgroundColor(zsb.w0(null, i, false));
+                zpbVar2.setBackgroundColor(ctb.w0(null, i, false));
             }
         } catch (Exception e) {
-            zd4.g(e, true);
+            ae4.g(e, true);
         }
     }
 
@@ -572,16 +572,16 @@ public final class u92 extends e implements gr7 {
             this.Q = true;
             if (!z2) {
                 if (this.b == null) {
-                    s92 s92Var = new s92(this, this, getParentActivity(), getResourceProvider(), zsb.v0(zsb.G6, getResourceProvider()));
+                    s92 s92Var = new s92(this, this, getParentActivity(), getResourceProvider(), ctb.v0(ctb.G6, getResourceProvider()));
                     this.b = s92Var;
                     s92Var.setAnimationsEnabled(false);
                     this.b.setClipChildren(false);
-                    xtb.h(zsb.d6, null, this.b);
-                    this.c.addView(this.b, rxe.e(-1, -2, 80));
+                    aub.h(ctb.d6, null, this.b);
+                    this.c.addView(this.b, uxe.e(-1, -2, 80));
                     td0 td0Var = new td0(getParentActivity(), getResourceProvider());
                     this.d = td0Var;
                     td0Var.setOnBackspace(new n92(this, (byte) 1));
-                    this.c.addView(this.d, rxe.d(-1, -2.0f, 85, 0.0f, 0.0f, 8.0f, 8.0f));
+                    this.c.addView(this.d, uxe.d(-1, -2.0f, 85, 0.0f, 0.0f, 8.0f, 8.0f));
                     ArrayList arrayList = this.J;
                     int size = arrayList.size();
                     int i = 0;

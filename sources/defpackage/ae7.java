@@ -74,7 +74,7 @@ public final class ae7 implements Runnable {
                 fg7Var.g2 = null;
                 return;
             case 14:
-                zd4.b("cleanup: isUpdating = false");
+                ae4.b("cleanup: isUpdating = false");
                 fg7Var.getConnectionsManager().setIsUpdating(false);
                 fg7Var.N0.b();
                 fg7Var.O0.clear();

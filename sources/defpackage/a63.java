@@ -17,9 +17,9 @@ public final class a63 extends DataSetObserver {
         Object obj = this.b;
         switch (b) {
             case 0:
-                fkb fkbVar = (fkb) obj;
-                fkbVar.a = true;
-                fkbVar.notifyDataSetChanged();
+                ikb ikbVar = (ikb) obj;
+                ikbVar.a = true;
+                ikbVar.notifyDataSetChanged();
                 return;
             case 1:
                 wa6 wa6Var = (wa6) obj;
@@ -29,26 +29,26 @@ public final class a63 extends DataSetObserver {
                 }
                 return;
             case 2:
-                nw8 nw8Var = (nw8) obj;
-                ProfileActivity profileActivity = nw8Var.n;
+                qw8 qw8Var = (qw8) obj;
+                ProfileActivity profileActivity = qw8Var.n;
                 int realCount = profileActivity.o0.getRealCount();
                 if (profileActivity.B0 == 0 && realCount > 1 && realCount <= 20 && profileActivity.N.F) {
                     profileActivity.B0 = (byte) 1;
                 }
-                nw8Var.a(false);
-                nw8Var.b(1.0f);
+                qw8Var.a(false);
+                qw8Var.b(1.0f);
                 if (profileActivity.r0 != null) {
                     if (profileActivity.T0.y()) {
-                        gl.e3(new xi8(nw8Var, (byte) 15), 500L);
+                        gl.e3(new dl8(qw8Var, (byte) 13), 500L);
                         return;
                     } else {
-                        nw8Var.c();
+                        qw8Var.c();
                         return;
                     }
                 }
                 return;
             default:
-                ((enc) obj).f();
+                ((hnc) obj).f();
                 return;
         }
     }
@@ -59,9 +59,9 @@ public final class a63 extends DataSetObserver {
         Object obj = this.b;
         switch (b) {
             case 0:
-                fkb fkbVar = (fkb) obj;
-                fkbVar.a = false;
-                fkbVar.notifyDataSetInvalidated();
+                ikb ikbVar = (ikb) obj;
+                ikbVar.a = false;
+                ikbVar.notifyDataSetInvalidated();
                 return;
             case 1:
                 ((wa6) obj).dismiss();
@@ -71,7 +71,7 @@ public final class a63 extends DataSetObserver {
                 super.onInvalidated();
                 return;
             case 3:
-                ((enc) obj).f();
+                ((hnc) obj).f();
                 return;
         }
     }

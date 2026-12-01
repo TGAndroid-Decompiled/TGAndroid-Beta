@@ -1,21 +1,36 @@
 package defpackage;
 
-import java.io.Serializable;
-public enum vze {
-    VOID(Void.class, null),
-    INT(Integer.class, 0),
-    LONG(Long.class, 0L),
-    FLOAT(Float.class, Float.valueOf(0.0f)),
-    DOUBLE(Double.class, Double.valueOf(0.0d)),
-    BOOLEAN(Boolean.class, Boolean.FALSE),
-    STRING(String.class, ""),
-    BYTE_STRING(xse.class, xse.c),
-    ENUM(Integer.class, null),
-    MESSAGE(Object.class, null);
-    
-    public final Class a;
-
-    vze(Class cls, Serializable serializable) {
-        this.a = cls;
+import j$.util.Objects;
+import java.util.ArrayList;
+public abstract class vze {
+    public static String a(ArrayList arrayList) {
+        int size = arrayList.size();
+        boolean z = false;
+        String str = null;
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            String str2 = ((b7c) obj).a.g.t;
+            if (pj7.m(str2)) {
+                return "video/mp4";
+            }
+            if (pj7.i(str2)) {
+                z = true;
+            } else if (pj7.k(str2)) {
+                if (Objects.equals(str2, "image/heic")) {
+                    str = "image/heif";
+                } else if (Objects.equals(str2, "image/avif")) {
+                    str = "image/avif";
+                }
+            }
+        }
+        if (z) {
+            return "audio/mp4";
+        }
+        if (str != null) {
+            return str;
+        }
+        return "application/mp4";
     }
 }

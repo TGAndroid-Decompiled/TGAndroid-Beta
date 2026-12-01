@@ -4,25 +4,25 @@ import android.text.SpannableStringBuilder;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_bots;
-public final class op0 extends pb9 {
+public final class op0 extends sb9 {
     public ArrayList c;
     public ArrayList d;
     public ArrayList e;
 
     @Override
-    public final boolean D(vc9 vc9Var) {
+    public final boolean D(yc9 yc9Var) {
         return true;
     }
 
-    public final void E(fl6 fl6Var) {
+    public final void E(gl6 gl6Var) {
         ArrayList arrayList = this.c;
         arrayList.clear();
         ArrayList arrayList2 = this.d;
         arrayList2.clear();
         ArrayList arrayList3 = this.e;
         arrayList3.clear();
-        for (int i = 0; i < fl6Var.m(); i++) {
-            TL_bots.BotInfo botInfo = (TL_bots.BotInfo) fl6Var.n(i);
+        for (int i = 0; i < gl6Var.m(); i++) {
+            TL_bots.BotInfo botInfo = (TL_bots.BotInfo) gl6Var.n(i);
             for (int i2 = 0; i2 < botInfo.commands.size(); i2++) {
                 TLRPC.BotCommand botCommand = botInfo.commands.get(i2);
                 if (botCommand != null && botCommand.command != null) {
@@ -41,12 +41,12 @@ public final class op0 extends pb9 {
     }
 
     @Override
-    public final void t(vc9 vc9Var, int i) {
-        np0 np0Var = (np0) vc9Var.a;
+    public final void t(yc9 yc9Var, int i) {
+        np0 np0Var = (np0) yc9Var.a;
         String str = (String) this.c.get(i);
         if (((Boolean) this.e.get(i)).booleanValue()) {
             zn2 zn2Var = new zn2(2131231949, 0);
-            zn2Var.a(zsb.A6);
+            zn2Var.a(ctb.A6);
             zn2Var.n = 1;
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str);
             spannableStringBuilder.append((CharSequence) " *");

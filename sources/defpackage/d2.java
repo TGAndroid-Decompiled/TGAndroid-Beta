@@ -7,13 +7,13 @@ public abstract class d2 implements oy2 {
     }
 
     @Override
-    public final Object fold(Object obj, gu4 gu4Var) {
-        return gu4Var.invoke(obj, this);
+    public final Object fold(Object obj, hu4 hu4Var) {
+        return hu4Var.invoke(obj, this);
     }
 
     @Override
     public oy2 get(py2 py2Var) {
-        return hje.a(this, py2Var);
+        return kje.a(this, py2Var);
     }
 
     @Override
@@ -23,11 +23,11 @@ public abstract class d2 implements oy2 {
 
     @Override
     public qy2 minusKey(py2 py2Var) {
-        return hje.b(this, py2Var);
+        return kje.b(this, py2Var);
     }
 
     @Override
     public final qy2 plus(qy2 qy2Var) {
-        return hje.c(this, qy2Var);
+        return kje.c(this, qy2Var);
     }
 }

@@ -1,13 +1,16 @@
 package defpackage;
 
-import android.util.Base64;
-import java.security.SecureRandom;
-public abstract class ydd {
-    public static final SecureRandom a = new SecureRandom();
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class ydd extends ho5 {
+    public final TaskCompletionSource b;
 
-    public static String a() {
-        byte[] bArr = new byte[16];
-        a.nextBytes(bArr);
-        return Base64.encodeToString(bArr, 11);
+    public ydd(TaskCompletionSource taskCompletionSource) {
+        this.b = taskCompletionSource;
+    }
+
+    @Override
+    public final void T(Status status) {
+        q5f.a(status, null, this.b);
     }
 }

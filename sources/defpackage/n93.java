@@ -1,5 +1,5 @@
 package defpackage;
-public final class n93 extends xkb implements st4 {
+public final class n93 extends alb implements tt4 {
     public Throwable a;
     public byte b;
     public final u93 c;
@@ -16,7 +16,7 @@ public final class n93 extends xkb implements st4 {
 
     @Override
     public final Object invoke(Object obj) {
-        return ((n93) create((dy2) obj)).invokeSuspend(gec.a);
+        return ((n93) create((dy2) obj)).invokeSuspend(jec.a);
     }
 
     @Override

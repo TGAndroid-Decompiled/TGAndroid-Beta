@@ -78,7 +78,7 @@ public class WebRtcAudioTrack {
                     Logging.e("WebRtcAudioTrackExternal", "AudioTrack.write played invalid number of bytes: " + write);
                     if (write < 0) {
                         this.keepAlive = false;
-                        WebRtcAudioTrack.this.reportWebRtcAudioTrackError(jm9.j(write, "AudioTrack.write failed: "));
+                        WebRtcAudioTrack.this.reportWebRtcAudioTrackError(mm9.j(write, "AudioTrack.write failed: "));
                     }
                 }
                 if (WebRtcAudioTrack.this.useLowLatency) {
@@ -139,7 +139,7 @@ public class WebRtcAudioTrack {
         if (z) {
             return;
         }
-        h27.c("Expected condition to be true");
+        i27.c("Expected condition to be true");
     }
 
     private int channelCountToConfiguration(int i) {

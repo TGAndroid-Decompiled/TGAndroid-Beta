@@ -1,7 +1,7 @@
 package defpackage;
 public final class dp4 extends ey2 {
-    public fd9 a;
-    public bp4 b;
+    public id9 a;
+    public cp4 b;
     public Object c;
     public int d;
 
@@ -9,6 +9,6 @@ public final class dp4 extends ey2 {
     public final Object invokeSuspend(Object obj) {
         this.c = obj;
         this.d |= Integer.MIN_VALUE;
-        return ose.b(null, this);
+        return rse.a(null, this);
     }
 }

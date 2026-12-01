@@ -1,37 +1,60 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.concurrent.TimeUnit;
-public final class mdd implements xa8 {
-    public final BasePendingResult a;
-    public final TaskCompletionSource b;
-    public final ya8 c;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicInteger;
+public final class mdd implements Handler.Callback {
+    public final wm8 a;
+    public final ud9 n;
+    public final ArrayList b = new ArrayList();
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public volatile boolean e = false;
+    public final AtomicInteger f = new AtomicInteger(0);
+    public boolean h = false;
+    public final Object r = new Object();
 
-    public mdd(BasePendingResult basePendingResult, TaskCompletionSource taskCompletionSource, ya8 ya8Var) {
-        this.a = basePendingResult;
-        this.b = taskCompletionSource;
-        this.c = ya8Var;
+    public mdd(Looper looper, wm8 wm8Var) {
+        this.a = wm8Var;
+        this.n = new ud9(looper, this);
+    }
+
+    public final void a(b35 b35Var) {
+        w1f.h(b35Var);
+        synchronized (this.r) {
+            ArrayList arrayList = this.d;
+            if (arrayList.contains(b35Var)) {
+                String valueOf = String.valueOf(b35Var);
+                StringBuilder sb = new StringBuilder(valueOf.length() + 67);
+                sb.append("registerConnectionFailedListener(): listener ");
+                sb.append(valueOf);
+                sb.append(" is already registered");
+                Log.w("GmsClientEvents", sb.toString());
+            } else {
+                arrayList.add(b35Var);
+            }
+        }
     }
 
     @Override
-    public final void a(Status status) {
-        if (status.b()) {
-            BasePendingResult basePendingResult = this.a;
-            TimeUnit timeUnit = TimeUnit.MILLISECONDS;
-            t1f.j("Result has already been consumed.", !basePendingResult.j);
-            try {
-                if (!basePendingResult.d.await(0L, timeUnit)) {
-                    basePendingResult.e(Status.n);
+    public final boolean handleMessage(Message message) {
+        int i = message.what;
+        if (i == 1) {
+            a35 a35Var = (a35) message.obj;
+            synchronized (this.r) {
+                if (this.e && this.a.t() && this.b.contains(a35Var)) {
+                    a35Var.onConnected(null);
                 }
-            } catch (InterruptedException unused) {
-                basePendingResult.e(Status.f);
             }
-            t1f.j("Result is not ready.", basePendingResult.g());
-            this.b.setResult(this.c.J(basePendingResult.j()));
-            return;
+            return true;
         }
-        this.b.setException(nwd.a(status));
+        StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 34);
+        sb.append("Don't know how to handle message: ");
+        sb.append(i);
+        Log.wtf("GmsClientEvents", sb.toString(), new Exception());
+        return false;
     }
 }

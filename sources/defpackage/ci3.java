@@ -62,7 +62,7 @@ public final class ci3 implements View.OnClickListener {
                     yk3Var5.O2 = false;
                     ArrayList arrayList3 = new ArrayList();
                     while (i < arrayList2.size()) {
-                        arrayList3.add(ti7.a(((Long) arrayList2.get(i)).longValue(), 0L));
+                        arrayList3.add(ui7.a(((Long) arrayList2.get(i)).longValue(), 0L));
                         i++;
                     }
                     yk3Var5.E2.q(yk3Var5, arrayList3, yk3Var5.D1.getFieldText(), false, yk3Var5.L2, yk3Var5.M2, yk3Var5.N2, null);
@@ -82,7 +82,7 @@ public final class ci3 implements View.OnClickListener {
                 return;
             case 8:
                 yk3 yk3Var7 = this.b;
-                yk3Var7.showDialog(new kp8((e) yk3Var7, 2, true));
+                yk3Var7.showDialog(new np8((e) yk3Var7, 2, true));
                 return;
             case 9:
                 yk3 yk3Var8 = this.b;
@@ -95,19 +95,19 @@ public final class ci3 implements View.OnClickListener {
             case 11:
                 yk3 yk3Var9 = this.b;
                 if (yk3Var9.y3() && (arrayList = yk3Var9.F2) != null && !arrayList.isEmpty() && yk3Var9.getParentActivity() != null) {
-                    rr6 rr6Var = (rr6) yk3Var9.F2.get(0);
+                    sr6 sr6Var = (sr6) yk3Var9.F2.get(0);
                     gj3 gj3Var = yk3Var9.D1;
                     if (gj3Var != null) {
                         charSequence = gj3Var.getFieldText();
                     } else {
-                        charSequence = rr6Var.a;
+                        charSequence = sr6Var.a;
                     }
                     ArrayList arrayList4 = yk3Var9.F2;
                     int size = arrayList4.size();
                     while (i < size) {
                         Object obj = arrayList4.get(i);
                         i++;
-                        ((rr6) obj).a = charSequence;
+                        ((sr6) obj).a = charSequence;
                     }
                     PhotoViewer.r0().T1(null, yk3Var9, yk3Var9.getResourceProvider());
                     PhotoViewer.r0().v7 = true;
@@ -141,7 +141,7 @@ public final class ci3 implements View.OnClickListener {
                 return;
             case 15:
                 yk3 yk3Var10 = this.b;
-                yk3Var10.showDialog((yx0) ij.l(yk3Var10.getParentActivity(), ue6.M0(2131751195, null), ue6.M0(2131751200, null), null, new xh3(yk3Var10, (byte) 1), new wh3(yk3Var10, (byte) 6), false, false, yk3Var10.getResourceProvider()).a);
+                yk3Var10.showDialog((yx0) ij.l(yk3Var10.getParentActivity(), ve6.M0(2131751195, null), ve6.M0(2131751200, null), null, new xh3(yk3Var10, (byte) 1), new wh3(yk3Var10, (byte) 6), false, false, yk3Var10.getResourceProvider()).a);
                 return;
             case 16:
                 this.b.q4();

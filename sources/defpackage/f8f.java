@@ -1,8 +1,13 @@
 package defpackage;
 
-import android.view.View;
+import android.opengl.GLES20;
+import android.opengl.GLUtils;
+import android.util.Log;
 public abstract class f8f {
-    public static void a(View view, float f, float f2, float f3, float f4) {
-        view.setPadding(gl.M(f), gl.M(f2), gl.M(f3), gl.M(f4));
+    public static void a() {
+        int glGetError = GLES20.glGetError();
+        if (glGetError != 0) {
+            Log.d("Paint", GLUtils.getEGLErrorString(glGetError));
+        }
     }
 }

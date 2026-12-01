@@ -15,9 +15,9 @@ public final class ob7 implements RequestDelegate {
     public final Object d;
     public final Object e;
 
-    public ob7(lz5 lz5Var, long j, boolean z, TLRPC.TL_messages_importChatInvite tL_messages_importChatInvite) {
+    public ob7(mz5 mz5Var, long j, boolean z, TLRPC.TL_messages_importChatInvite tL_messages_importChatInvite) {
         this.a = (byte) 2;
-        this.d = lz5Var;
+        this.d = mz5Var;
         this.c = j;
         this.b = z;
         this.e = tL_messages_importChatInvite;
@@ -41,12 +41,12 @@ public final class ob7 implements RequestDelegate {
                     if (channelParticipant instanceof TLRPC.TL_channelParticipantSelf) {
                         TLRPC.TL_channelParticipantSelf tL_channelParticipantSelf = (TLRPC.TL_channelParticipantSelf) channelParticipant;
                         if (chat.megagroup) {
-                            ui7 messagesStorage = fg7Var.getMessagesStorage();
+                            vi7 messagesStorage = fg7Var.getMessagesStorage();
                             long j = chat.id;
                             messagesStorage.getClass();
                             CountDownLatch countDownLatch = new CountDownLatch(1);
                             boolean[] zArr = new boolean[1];
-                            messagesStorage.a.c(new vg7(messagesStorage, j, zArr, countDownLatch, (byte) 0));
+                            messagesStorage.a.c(new wg7(messagesStorage, j, zArr, countDownLatch, (byte) 0));
                             try {
                                 countDownLatch.await();
                             } catch (Exception e) {
@@ -56,15 +56,15 @@ public final class ob7 implements RequestDelegate {
                                 return;
                             }
                         }
-                        gl.d3(new sq6(fg7Var, tL_channels_channelParticipant, (byte) 26));
+                        gl.d3(new tq6(fg7Var, tL_channels_channelParticipant, (byte) 26));
                         fg7Var.getMessagesStorage().n1(tL_channels_channelParticipant.users, tL_channels_channelParticipant.chats, true, true);
                         long j2 = this.c;
                         if (z && Math.abs(fg7Var.getConnectionsManager().getCurrentTime() - tL_channels_channelParticipant.participant.date) < 86400) {
-                            ui7 messagesStorage2 = fg7Var.getMessagesStorage();
+                            vi7 messagesStorage2 = fg7Var.getMessagesStorage();
                             messagesStorage2.getClass();
                             CountDownLatch countDownLatch2 = new CountDownLatch(1);
                             boolean[] zArr2 = new boolean[1];
-                            messagesStorage2.a.c(new vg7(messagesStorage2, j2, zArr2, countDownLatch2, (byte) 1));
+                            messagesStorage2.a.c(new wg7(messagesStorage2, j2, zArr2, countDownLatch2, (byte) 1));
                             try {
                                 countDownLatch2.await();
                             } catch (Exception e2) {
@@ -104,22 +104,22 @@ public final class ob7 implements RequestDelegate {
                                     concurrentHashMap.put(Long.valueOf(user.id), user);
                                 }
                                 arrayList2.add(tL_messageService);
-                                arrayList.add(new z77(fg7Var.currentAccount, (TLRPC.Message) tL_messageService, (AbstractMap) concurrentHashMap, (AbstractMap) null, true, false));
+                                arrayList.add(new a87(fg7Var.currentAccount, (TLRPC.Message) tL_messageService, (AbstractMap) concurrentHashMap, (AbstractMap) null, true, false));
                                 if (tL_messageService.from_id.user_id != fg7Var.getUserConfig().e()) {
                                     fg7Var.getMessagesStorage().a.c(new ua7(fg7Var, arrayList, (byte) 1));
                                 }
                                 fg7Var.getMessagesStorage().k1(arrayList2, true, true, false, 0, false, 0, 0L);
                                 ArrayList arrayList3 = arrayList;
-                                ui7 messagesStorage3 = fg7Var.getMessagesStorage();
-                                messagesStorage3.a.c(new jh7(messagesStorage3, tL_channels_channelParticipant.participant.inviter_id, j2, (byte) 1));
+                                vi7 messagesStorage3 = fg7Var.getMessagesStorage();
+                                messagesStorage3.a.c(new kh7(messagesStorage3, tL_channels_channelParticipant.participant.inviter_id, j2, (byte) 1));
                                 gl.d3(new md7(fg7Var, j2, arrayList3, tL_channels_channelParticipant, (byte) 16));
                                 return;
                             }
                         }
                         arrayList = null;
                         ArrayList arrayList32 = arrayList;
-                        ui7 messagesStorage32 = fg7Var.getMessagesStorage();
-                        messagesStorage32.a.c(new jh7(messagesStorage32, tL_channels_channelParticipant.participant.inviter_id, j2, (byte) 1));
+                        vi7 messagesStorage32 = fg7Var.getMessagesStorage();
+                        messagesStorage32.a.c(new kh7(messagesStorage32, tL_channels_channelParticipant.participant.inviter_id, j2, (byte) 1));
                         gl.d3(new md7(fg7Var, j2, arrayList32, tL_channels_channelParticipant, (byte) 16));
                         return;
                     }
@@ -132,14 +132,14 @@ public final class ob7 implements RequestDelegate {
                 gl.d3(new gt0(mt0Var, tL_error, tLObject, (TwoStepVerificationActivity) obj, this.b, this.c));
                 return;
             case 2:
-                lz5 lz5Var = (lz5) obj2;
+                mz5 mz5Var = (mz5) obj2;
                 TLRPC.TL_messages_importChatInvite tL_messages_importChatInvite = (TLRPC.TL_messages_importChatInvite) obj;
                 if (tLObject instanceof TLRPC.TL_chatInviteJoinResultOk) {
-                    fg7.s1(lz5Var.a).Y3(((TLRPC.TL_chatInviteJoinResultOk) tLObject).updates, false);
+                    fg7.s1(mz5Var.a).Y3(((TLRPC.TL_chatInviteJoinResultOk) tLObject).updates, false);
                 } else if (tLObject instanceof TLRPC.TL_chatInviteJoinResultWebView) {
-                    gl.d3(new gz5(lz5Var, (TLRPC.TL_chatInviteJoinResultWebView) tLObject, this.c, (byte) 0));
+                    gl.d3(new hz5(mz5Var, (TLRPC.TL_chatInviteJoinResultWebView) tLObject, this.c, (byte) 0));
                 }
-                gl.d3(new kg(lz5Var, tL_error, this.b, tL_messages_importChatInvite, (byte) 22));
+                gl.d3(new kg(mz5Var, tL_error, this.b, tL_messages_importChatInvite, (byte) 22));
                 return;
             case 3:
                 gl.d3(new gt0((i96) obj2, tLObject, this.c, (String) obj, this.b, tL_error));
@@ -151,7 +151,7 @@ public final class ob7 implements RequestDelegate {
                     if (tLObject instanceof TLRPC.Updates) {
                         fg7Var2.Y3((TLRPC.Updates) tLObject, false);
                     }
-                    if (z && !lgc.D(user2)) {
+                    if (z && !ogc.D(user2)) {
                         gl.e3(new db7(fg7Var2, this.c, (byte) 14), 1000L);
                         return;
                     }
@@ -161,9 +161,9 @@ public final class ob7 implements RequestDelegate {
         }
     }
 
-    public ob7(byte b, long j, gr7 gr7Var, Object obj, boolean z) {
+    public ob7(byte b, long j, jr7 jr7Var, Object obj, boolean z) {
         this.a = b;
-        this.d = gr7Var;
+        this.d = jr7Var;
         this.e = obj;
         this.b = z;
         this.c = j;

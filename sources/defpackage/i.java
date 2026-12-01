@@ -16,7 +16,7 @@ public final class i implements Runnable {
         p31 p31Var = this.b;
         switch (b) {
             case 0:
-                new kp8(42, p31Var.c, p31Var.X()).show();
+                new np8(42, p31Var.c, p31Var.X()).show();
                 return;
             default:
                 if (LaunchActivity.S() != null) {
@@ -24,7 +24,7 @@ public final class i implements Runnable {
                         p31Var = p31.b0(LaunchActivity.S());
                     }
                     if (p31Var != null) {
-                        h31 I = p31Var.I(2131624092, ue6.M0(2131745941, null), ue6.M0(2131745904, null));
+                        h31 I = p31Var.I(2131624092, ve6.M0(2131745941, null), ve6.M0(2131745904, null));
                         I.j = 5000;
                         I.j();
                         return;

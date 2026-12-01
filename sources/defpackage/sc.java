@@ -52,7 +52,7 @@ public final class sc {
         qc qcVar = new qc();
         qcVar.b = new WeakReference(idVar);
         this.z = qcVar;
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(null, j69.e, 2130968614, 0);
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(null, m69.e, 2130968614, 0);
         this.u = obtainStyledAttributes.getResourceId(0, 0);
         obtainStyledAttributes.getResourceId(2, 0);
         this.v = obtainStyledAttributes.getResourceId(4, 0);

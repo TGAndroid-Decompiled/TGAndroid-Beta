@@ -1,6 +1,7 @@
 package defpackage;
-public interface pd8 {
-    void b();
-
-    void u(String str);
+public final class pd8 extends s85 {
+    @Override
+    public final boolean x0() {
+        return false;
+    }
 }

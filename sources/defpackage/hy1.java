@@ -3,7 +3,7 @@ package defpackage;
 import android.text.TextUtils;
 import android.view.View;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class hy1 implements eb9 {
+public final class hy1 implements hb9 {
     public final ChatActivityEnterView a;
 
     public hy1(ChatActivityEnterView chatActivityEnterView) {

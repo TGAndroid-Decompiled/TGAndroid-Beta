@@ -1,43 +1,52 @@
 package defpackage;
 
-import android.app.PendingIntent;
 import android.content.Context;
-import android.content.Intent;
-import android.os.Message;
-import android.util.Log;
-public final class rcd extends rd9 {
-    public final Context a;
-    public final x25 b;
+import android.os.Bundle;
+import java.util.Set;
+public final class rcd extends ibd implements a35, b35 {
+    public static final su5 l = wcd.a;
+    public final Context c;
+    public final ud9 d;
+    public final su5 e;
+    public final Set f;
+    public final ef4 i;
+    public xpa j;
+    public fcd k;
 
-    public rcd(defpackage.x25 r2, android.content.Context r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rcd.<init>(x25, android.content.Context):void");
+    public rcd(Context context, ud9 ud9Var, ef4 ef4Var) {
+        super((byte) 1);
+        this.c = context;
+        this.d = ud9Var;
+        this.i = ef4Var;
+        this.f = (Set) ef4Var.b;
+        this.e = l;
     }
 
     @Override
-    public final void handleMessage(Message message) {
-        PendingIntent activity;
-        int i = message.what;
-        if (i != 1) {
-            StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 39);
-            sb.append("Don't know how to handle this message: ");
-            sb.append(i);
-            Log.w("GoogleApiAvailability", sb.toString());
-            return;
+    public final void U(ldd lddVar) {
+        this.d.post(new dwd((Object) this, (Object) lddVar, false, (byte) 13));
+    }
+
+    @Override
+    public final void onConnected(Bundle bundle) {
+        this.j.B(this);
+    }
+
+    @Override
+    public final void onConnectionFailed(zt2 zt2Var) {
+        this.k.b(zt2Var);
+    }
+
+    @Override
+    public final void onConnectionSuspended(int i) {
+        fcd fcdVar = this.k;
+        dcd dcdVar = (dcd) fcdVar.f.s.get(fcdVar.b);
+        if (dcdVar != null) {
+            if (dcdVar.k) {
+                dcdVar.k(new zt2(17, null, null));
+            } else {
+                dcdVar.onConnectionSuspended(i);
+            }
         }
-        int i2 = y25.a;
-        x25 x25Var = this.b;
-        Context context = this.a;
-        int c = x25Var.c(context, i2);
-        int i3 = r35.e;
-        if (c != 1 && c != 2 && c != 3 && c != 9) {
-            return;
-        }
-        Intent a = x25Var.a(c, context, "n");
-        if (a == null) {
-            activity = null;
-        } else {
-            activity = PendingIntent.getActivity(context, 0, a, 201326592);
-        }
-        x25Var.g(context, c, activity);
     }
 }

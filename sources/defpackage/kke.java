@@ -1,30 +1,17 @@
 package defpackage;
-public abstract class kke {
-    public static uoa a;
+public final class kke implements gv7 {
+    public static final kke a = new Object();
 
-    public static final void a() {
-        try {
-            uoa uoaVar = a;
-            if (uoaVar == null) {
-                uoaVar = (uoa) ((z63) ((il4) ik4.c().b(il4.class))).o.mo14get();
-                uoaVar.getClass();
-                a = uoaVar;
-            }
-            if (uoaVar != null) {
-                if (uoaVar.i) {
-                    if (uoaVar != null) {
-                        uoaVar.a();
-                        return;
-                    } else {
-                        uu5.e("sharedSessionRepository");
-                        throw null;
-                    }
-                }
-                return;
-            }
-            uu5.e("sharedSessionRepository");
+    static {
+        nsb.z(nsb.r(uud.class, nsb.v(nsb.r(uud.class, nsb.v(nsb.r(uud.class, nsb.v(nsb.r(uud.class, new mtd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
             throw null;
-        } catch (Exception unused) {
         }
+        throw new ClassCastException();
     }
 }

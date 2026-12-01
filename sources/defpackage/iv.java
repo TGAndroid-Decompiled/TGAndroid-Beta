@@ -9,18 +9,18 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class iv extends View implements arb, cw {
-    public final xl5 a;
+public final class iv extends View implements drb, cw {
+    public final yl5 a;
     public final cx b;
     public aw c;
     public final int d;
     public int e;
     public TL_iv.pageBlockRelatedArticles f;
 
-    public iv(Activity activity, xl5 xl5Var, cx cxVar) {
+    public iv(Activity activity, yl5 yl5Var, cx cxVar) {
         super(activity);
         this.d = gl.M(18.0f);
-        this.a = xl5Var;
+        this.a = yl5Var;
         this.b = cxVar;
     }
 
@@ -31,7 +31,7 @@ public final class iv extends View implements arb, cw {
             return -1;
         }
         int i = awVar.s;
-        return vo8.h(this.a, 18.0f, awVar.m() + i);
+        return yo8.h(this.a, 18.0f, awVar.m() + i);
     }
 
     @Override
@@ -41,7 +41,7 @@ public final class iv extends View implements arb, cw {
             return -1;
         }
         int i = awVar.s;
-        return vo8.C(this.a, 18.0f, awVar.n() + i);
+        return yo8.C(this.a, 18.0f, awVar.n() + i);
     }
 
     @Override
@@ -51,11 +51,11 @@ public final class iv extends View implements arb, cw {
             return -1;
         }
         int i = awVar.s;
-        return vo8.C(this.a, 18.0f, awVar.o() + i);
+        return yo8.C(this.a, 18.0f, awVar.o() + i);
     }
 
     public int getMinWidth() {
-        return vo8.a(this);
+        return yo8.a(this);
     }
 
     @Override

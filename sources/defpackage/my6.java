@@ -1,24 +1,17 @@
 package defpackage;
+public final class my6 {
+    public final Object a;
+    public final byte b;
 
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.ProgressBar;
-import android.widget.TextView;
-public final class my6 extends vc9 {
-    public final View v;
-    public final ImageView w;
-    public final ProgressBar x;
-    public final TextView y;
-    public final ny6 z;
-
-    public my6(ny6 ny6Var, View view) {
-        super(view);
-        this.z = ny6Var;
-        this.v = view;
-        this.w = (ImageView) view.findViewById(2131296570);
-        ProgressBar progressBar = (ProgressBar) view.findViewById(2131296572);
-        this.x = progressBar;
-        this.y = (TextView) view.findViewById(2131296571);
-        hze.i(ny6Var.r.n, progressBar);
+    public my6(Object obj) {
+        this.a = obj;
+        if (obj instanceof String) {
+            this.b = (byte) 1;
+        } else if (obj instanceof nz6) {
+            this.b = (byte) 2;
+        } else {
+            ze8.d();
+            throw null;
+        }
     }
 }

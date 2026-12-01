@@ -1,170 +1,159 @@
 package defpackage;
 
-import android.text.TextUtils;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
+import android.util.SparseBooleanArray;
 import android.view.View;
-import android.widget.ImageView;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class gma extends n7 {
-    public final coa a;
+import android.view.ViewTreeObserver;
+import androidx.recyclerview.widget.RecyclerView;
+public final class gma implements ViewTreeObserver.OnPreDrawListener {
+    public final jla a;
+    public final SparseBooleanArray b;
+    public final sm4 c;
+    public final int d;
+    public final eoa e;
 
-    public gma(coa coaVar) {
-        this.a = coaVar;
+    public gma(eoa eoaVar, jla jlaVar, SparseBooleanArray sparseBooleanArray, sm4 sm4Var, int i) {
+        this.e = eoaVar;
+        this.a = jlaVar;
+        this.b = sparseBooleanArray;
+        this.c = sm4Var;
+        this.d = i;
     }
 
     @Override
-    public final void g() {
-        r7 r7Var = this.a.q0;
-        r7Var.setTranslationX(((View) r7Var.getParent()).getMeasuredWidth() - r7Var.getRight());
-    }
-
-    @Override
-    public final void h() {
-        coa coaVar = this.a;
-        vla vlaVar = coaVar.M0;
-        ImageView imageView = coaVar.u0;
-        coaVar.Y0 = false;
-        coaVar.Z0 = null;
-        r7 r7Var = coaVar.p0;
-        if (r7Var != null) {
-            r7Var.setVisibility(0);
-        }
-        if (imageView != null && coaVar.U(0.0f) > 0.5f) {
-            imageView.setVisibility(0);
-        }
-        if (vlaVar != null) {
-            vlaVar.d.N(new q52((byte) 2));
-            vlaVar.h = 0L;
-            vlaVar.g(false);
-        }
-        jma jmaVar = coaVar.W;
-        if (jmaVar != null) {
-            vv1 vv1Var = jmaVar.a;
-            fv1 fv1Var = vv1Var.nd;
-            if (fv1Var != null) {
-                fv1Var.h();
-            }
-            vv1Var.H3 = false;
-            vv1Var.r0 = false;
-            vv1Var.Nc(false);
-            vv1Var.od();
-        }
-        coaVar.X0 = false;
-        coaVar.setSearchItemVisibility(0);
-        coaVar.j0.G(null, true);
-        coaVar.l0.G(null, true);
-        coaVar.k0.G(null, true);
-        coaVar.m0.F(null, true);
-        ona onaVar = coaVar.V;
-        if (onaVar != null) {
-            onaVar.E(null, null);
-        }
-        coaVar.R0(false);
-        r69 r69Var = coaVar.v0;
-        if (r69Var != null) {
-            r69Var.animate().scaleX(1.0f).scaleY(1.0f).alpha(1.0f).setDuration(320L).setInterpolator(q53.h).start();
-        }
-        if (coaVar.C0) {
-            coaVar.C0 = false;
-        } else {
-            coaVar.z1(false);
-        }
-    }
-
-    @Override
-    public final void i() {
-        boolean z;
-        coa coaVar = this.a;
-        coaVar.Y0 = true;
-        vla vlaVar = coaVar.M0;
-        if (vlaVar != null) {
-            if ((coaVar.getSelectedTab() == 11 || coaVar.getSelectedTab() == 12) && vlaVar.a()) {
-                z = true;
-            } else {
-                z = false;
-            }
-            vlaVar.g(z);
-        }
-        ImageView imageView = coaVar.u0;
-        if (imageView != null) {
-            imageView.setVisibility(8);
-        }
-        r7 r7Var = coaVar.p0;
-        if (r7Var != null) {
-            r7Var.setVisibility(8);
-        }
-        coaVar.setSearchItemVisibility(8);
-        coaVar.R0(true);
-        r69 r69Var = coaVar.v0;
-        if (r69Var != null) {
-            r69Var.animate().scaleX(0.6f).scaleY(0.6f).alpha(0.0f).setDuration(320L).setInterpolator(q53.h).start();
-        }
-    }
-
-    @Override
-    public final void k(EditTextBoldCursor editTextBoldCursor) {
-        jma jmaVar = this.a.W;
-        if (jmaVar != null) {
-            jmaVar.a.K7();
-        }
-    }
-
-    @Override
-    public final void l(EditTextBoldCursor editTextBoldCursor) {
-        boolean z;
-        ona onaVar;
-        String obj = editTextBoldCursor.getText().toString();
-        coa coaVar = this.a;
-        jma jmaVar = coaVar.W;
-        if (jmaVar != null) {
-            vv1 vv1Var = jmaVar.a;
-            r7 r7Var = vv1Var.k0;
-            if (r7Var != null) {
-                vv1Var.I3 = obj;
-                r7Var.P(obj, false);
-            }
-            if (TextUtils.isEmpty(obj) && coaVar.Z0 == null) {
-                vv1 vv1Var2 = jmaVar.a;
-                fv1 fv1Var = vv1Var2.nd;
-                if (fv1Var != null) {
-                    fv1Var.h();
+    public final boolean onPreDraw() {
+        View childAt;
+        eoa eoaVar = this.e;
+        eoaVar.getViewTreeObserver().removeOnPreDrawListener(this);
+        final jla jlaVar = this.a;
+        bc9 adapter = jlaVar.getAdapter();
+        if (adapter != eoaVar.K && adapter != eoaVar.N && adapter != eoaVar.P && adapter != eoaVar.O) {
+            int childCount = jlaVar.getChildCount();
+            AnimatorSet animatorSet = new AnimatorSet();
+            for (int i = 0; i < childCount; i++) {
+                View childAt2 = jlaVar.getChildAt(i);
+                sm4 sm4Var = this.c;
+                if (childAt2 != sm4Var && RecyclerView.S(childAt2) >= this.d - 1) {
+                    childAt2.setAlpha(0.0f);
+                    ObjectAnimator ofFloat = ObjectAnimator.ofFloat(childAt2, View.ALPHA, 0.0f, 1.0f);
+                    ofFloat.setStartDelay((int) ((Math.min(jlaVar.getMeasuredHeight(), Math.max(0, childAt2.getTop())) / jlaVar.getMeasuredHeight()) * 100.0f));
+                    ofFloat.setDuration(200L);
+                    ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+                        @Override
+                        public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                            byte b = r2;
+                            jla jlaVar2 = jlaVar;
+                            switch (b) {
+                                case 0:
+                                    if (jlaVar2.g1()) {
+                                        jlaVar2.invalidate();
+                                        return;
+                                    }
+                                    return;
+                                case 1:
+                                    if (jlaVar2.g1()) {
+                                        jlaVar2.invalidate();
+                                        return;
+                                    }
+                                    return;
+                                default:
+                                    if (jlaVar2.g1()) {
+                                        jlaVar2.invalidate();
+                                        return;
+                                    }
+                                    return;
+                            }
+                        }
+                    });
+                    animatorSet.playTogether(ofFloat);
                 }
-                vv1Var2.H3 = false;
-                vv1Var2.r0 = false;
-                vv1Var2.Nc(false);
-                vv1Var2.od();
+                if (sm4Var != null && sm4Var.getParent() == null) {
+                    jlaVar.addView(sm4Var);
+                    jc9 layoutManager = jlaVar.getLayoutManager();
+                    if (layoutManager != null) {
+                        layoutManager.L(sm4Var);
+                        ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(sm4Var, View.ALPHA, sm4Var.getAlpha(), 0.0f);
+                        ofFloat2.addListener(new ya9(this, layoutManager));
+                        ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+                            @Override
+                            public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                                byte b = r2;
+                                jla jlaVar2 = jlaVar;
+                                switch (b) {
+                                    case 0:
+                                        if (jlaVar2.g1()) {
+                                            jlaVar2.invalidate();
+                                            return;
+                                        }
+                                        return;
+                                    case 1:
+                                        if (jlaVar2.g1()) {
+                                            jlaVar2.invalidate();
+                                            return;
+                                        }
+                                        return;
+                                    default:
+                                        if (jlaVar2.g1()) {
+                                            jlaVar2.invalidate();
+                                            return;
+                                        }
+                                        return;
+                                }
+                            }
+                        });
+                        ofFloat2.start();
+                    }
+                }
+            }
+            animatorSet.start();
+            return true;
+        }
+        SparseBooleanArray sparseBooleanArray = this.b;
+        if (sparseBooleanArray != null) {
+            int childCount2 = jlaVar.getChildCount();
+            for (int i2 = 0; i2 < childCount2; i2++) {
+                int Q = eoa.Q(jlaVar.getChildAt(i2));
+                if (Q != 0 && sparseBooleanArray.get(Q, false)) {
+                    eoaVar.S1.put(Q, Float.valueOf(0.0f));
+                    ValueAnimator ofFloat3 = ValueAnimator.ofFloat(0.0f, 1.0f);
+                    ofFloat3.addUpdateListener(new n44(this, Q, jlaVar));
+                    ofFloat3.addListener(new cn(this, Q, (byte) 11));
+                    ofFloat3.setStartDelay((int) ((Math.min(jlaVar.getMeasuredHeight(), Math.max(0, childAt.getTop())) / jlaVar.getMeasuredHeight()) * 100.0f));
+                    ofFloat3.setDuration(250L);
+                    ofFloat3.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+                        @Override
+                        public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                            byte b = r2;
+                            jla jlaVar2 = jlaVar;
+                            switch (b) {
+                                case 0:
+                                    if (jlaVar2.g1()) {
+                                        jlaVar2.invalidate();
+                                        return;
+                                    }
+                                    return;
+                                case 1:
+                                    if (jlaVar2.g1()) {
+                                        jlaVar2.invalidate();
+                                        return;
+                                    }
+                                    return;
+                                default:
+                                    if (jlaVar2.g1()) {
+                                        jlaVar2.invalidate();
+                                        return;
+                                    }
+                                    return;
+                            }
+                        }
+                    });
+                    ofFloat3.start();
+                }
+                jlaVar.invalidate();
             }
         }
-        coaVar.setSearchItemVisibility(8);
-        if (obj.length() == 0 && coaVar.Z0 == null) {
-            z = false;
-        } else {
-            z = true;
-        }
-        coaVar.X0 = z;
-        coaVar.post(new j0a(this, (byte) 27));
-        int i = coaVar.n0[0].F;
-        if (i == 1) {
-            yma ymaVar = coaVar.j0;
-            if (ymaVar != null) {
-                ymaVar.G(obj, true);
-            }
-        } else if (i == 3) {
-            yma ymaVar2 = coaVar.l0;
-            if (ymaVar2 != null) {
-                ymaVar2.G(obj, true);
-            }
-        } else if (i == 4) {
-            yma ymaVar3 = coaVar.k0;
-            if (ymaVar3 != null) {
-                ymaVar3.G(obj, true);
-            }
-        } else if (i == 7) {
-            uma umaVar = coaVar.m0;
-            if (umaVar != null) {
-                umaVar.F(obj, true);
-            }
-        } else if (i == 11 && (onaVar = coaVar.V) != null) {
-            onaVar.E(coaVar.Z0, obj);
-        }
+        return true;
     }
 }

@@ -1,132 +1,90 @@
 package defpackage;
 
-import android.text.Editable;
 import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
-public final class ek9 implements sk9 {
-    public final hk9 a;
+import java.util.Arrays;
+import java.util.List;
+public final class ek9 {
+    public static ArrayList d;
+    public final int a;
+    public final String b;
+    public final List c;
 
-    public ek9(hk9 hk9Var) {
-        this.a = hk9Var;
+    public ek9(int i, String str, String... strArr) {
+        this.a = i;
+        this.b = str;
+        this.c = Arrays.asList(strArr);
     }
 
-    @Override
-    public final boolean H(tk9 tk9Var) {
-        hk9 hk9Var = this.a;
-        if (hk9Var.h != null && hk9Var.f != null && tk9Var.length() == 0) {
-            hk9Var.h.a(hk9Var.f);
-            return true;
+    public static ArrayList a(String str) {
+        String trim;
+        if (str == null) {
+            trim = "";
+        } else {
+            trim = str.trim();
         }
-        return false;
-    }
-
-    @Override
-    public final void I() {
-        xk0 xk0Var;
-        hk9 hk9Var = this.a;
-        nm9 nm9Var = hk9Var.h;
-        if (nm9Var != null && (xk0Var = hk9Var.f) != null) {
-            nm9Var.a(xk0Var);
+        if (trim.startsWith("/")) {
+            trim = trim.substring(1);
         }
-    }
-
-    @Override
-    public final void P(CharSequence charSequence) {
-        nm9 nm9Var = this.a.h;
-        if (nm9Var != null && charSequence != null && charSequence.length() > 0) {
-            nm9Var.a.A4(charSequence.toString());
+        String lowerCase = trim.toLowerCase();
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = d;
+        if (arrayList2 == null) {
+            ArrayList arrayList3 = new ArrayList();
+            d = arrayList3;
+            arrayList3.add(new ek9(2131231565, ve6.M0(2131754015, null), "#", "/h1", "/header", "/title", "/heading"));
+            d.add(new ek9(2131231566, ve6.M0(2131754014, null), "##", "/h2"));
+            d.add(new ek9(2131231567, ve6.M0(2131754013, null), "###", "/h3"));
+            d.add(new ek9(2131231568, ve6.M0(2131754012, null), "####", "/h4"));
+            d.add(new ek9(2131231569, ve6.M0(2131754011, null), "#####", "/h5"));
+            d.add(new ek9(2131231570, ve6.M0(2131754010, null), "######", "/h6"));
+            d.add(new ek9(2131231587, ve6.M0(2131753981, null), "|", "/quote"));
+            d.add(new ek9(2131231586, ve6.M0(2131753982, null), "/pullquote"));
+            d.add(new ek9(2131231558, ve6.M0(2131754040, null), "```", "/code", "/pre", "/preformatted"));
+            d.add(new ek9(2131231561, ve6.M0(2131754017, null), "/footer"));
+            d.add(new ek9(2131231571, ve6.M0(2131754036, null), "-", "/list"));
+            d.add(new ek9(2131231583, ve6.M0(2131754033, null), "1."));
+            d.add(new ek9(2131231604, ve6.M0(2131753989, null), "[]", "/todo", "/checklist"));
+            d.add(new ek9(2131231559, ve6.M0(2131754031, null), ">", "/toggle", "/details"));
+            d.add(new ek9(2131231555, ve6.M0(2131745730, null), "/button"));
+            d.add(new ek9(2131231591, ve6.M0(2131754032, null), "/table"));
+            d.add(new ek9(2131231576, ve6.M0(2131754034, null), "/math", "/latex", "/expression"));
+            d.add(new ek9(2131231560, ve6.M0(2131754038, null), "---"));
+            d.add(new ek9(2131231577, ve6.M0(2131754037, null), "/image", "/pic", "/picture", "/photo", "/img", "/media"));
+            d.add(new ek9(2131231577, ve6.M0(2131754030, null), "/video", "/vid", "/media"));
+            d.add(new ek9(2131231553, ve6.M0(2131754039, null), "/audio", "/music", "/media"));
+            d.add(new ek9(2131231575, ve6.M0(2131754035, null), "/map", "/location", "/venue"));
+            arrayList2 = d;
         }
-    }
-
-    @Override
-    public final void T(Editable editable) {
-        hk9 hk9Var = this.a;
-        xk0 xk0Var = hk9Var.f;
-        if (xk0Var != null) {
-            xk0Var.s = true;
-            xk0Var.r = hk9Var.d.r2;
-        }
-        if (xk0Var != null) {
-            TL_iv.PageBlock pageBlock = xk0Var.b;
-            if (pageBlock instanceof TL_iv.pageBlockDetails) {
-                ((TL_iv.pageBlockDetails) pageBlock).title = cr9.f(editable);
+        int size = arrayList2.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList2.get(i);
+            i++;
+            ek9 ek9Var = (ek9) obj;
+            if (!lowerCase.isEmpty()) {
+                String[] split = ek9Var.b.toLowerCase().split(" ");
+                int length = split.length;
+                int i2 = 0;
+                while (true) {
+                    if (i2 < length) {
+                        if (split[i2].startsWith(lowerCase)) {
+                            break;
+                        }
+                        i2++;
+                    } else {
+                        for (String str2 : ek9Var.c) {
+                            String lowerCase2 = str2.toLowerCase();
+                            if (lowerCase2.startsWith("/")) {
+                                lowerCase2 = lowerCase2.substring(1);
+                            }
+                            if (lowerCase2.startsWith(lowerCase)) {
+                            }
+                        }
+                    }
+                }
             }
+            arrayList.add(ek9Var);
         }
-        nm9 nm9Var = hk9Var.h;
-        if (nm9Var != null && hk9Var.f != null) {
-            en9 en9Var = nm9Var.a;
-            rl9 rl9Var = en9Var.R3;
-            if (rl9Var != null) {
-                rl9Var.g();
-            }
-            en9Var.p3.onContentChanged();
-        }
-    }
-
-    @Override
-    public final void W(tk9 tk9Var) {
-        xk0 xk0Var;
-        en9 en9Var;
-        ArrayList arrayList;
-        int indexOf;
-        hk9 hk9Var = this.a;
-        nm9 nm9Var = hk9Var.h;
-        if (nm9Var != null && (xk0Var = hk9Var.f) != null && (indexOf = (arrayList = (en9Var = nm9Var.a).t3).indexOf(xk0Var)) >= 0) {
-            TL_iv.pageBlockDetails pageblockdetails = (TL_iv.pageBlockDetails) xk0Var.b;
-            if (!pageblockdetails.open) {
-                pageblockdetails.open = true;
-                en9Var.g3.O(true);
-            }
-            int i = indexOf + 1;
-            if (i < arrayList.size() && !((xk0) arrayList.get(i)).i && !en9.z3((xk0) arrayList.get(i))) {
-                en9Var.post(new yl9(en9Var, (xk0) arrayList.get(i), (byte) 25));
-            }
-        }
-    }
-
-    @Override
-    public final boolean Y(boolean z) {
-        return false;
-    }
-
-    @Override
-    public final void e(tk9 tk9Var) {
-        nm9 nm9Var = this.a.h;
-        if (nm9Var != null) {
-            en9 en9Var = nm9Var.a;
-            en9Var.o4(tk9Var);
-            en9Var.p3.g(tk9Var, true);
-        }
-    }
-
-    @Override
-    public final boolean h() {
-        hk9 hk9Var = this.a;
-        nm9 nm9Var = hk9Var.h;
-        if (nm9Var != null && hk9Var.f != null) {
-            return nm9Var.a.b5();
-        }
-        return false;
-    }
-
-    @Override
-    public final void u(tk9 tk9Var, int i, int i2) {
-        nm9 nm9Var;
-        brb textSelectionHelper;
-        hk9 hk9Var = this.a;
-        if (!hk9Var.n && i != i2 && (nm9Var = hk9Var.h) != null && (textSelectionHelper = nm9Var.a.getTextSelectionHelper()) != null) {
-            if (!textSelectionHelper.w() || textSelectionHelper.W != hk9Var) {
-                hk9Var.post(new tz0(this, tk9Var, i2, textSelectionHelper, i, (byte) 3));
-            }
-        }
-    }
-
-    @Override
-    public final boolean z(tk9 tk9Var) {
-        return false;
-    }
-
-    @Override
-    public final void m(int i, int i2) {
+        return arrayList;
     }
 }

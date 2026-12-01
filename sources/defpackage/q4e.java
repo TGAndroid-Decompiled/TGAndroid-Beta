@@ -1,12 +1,17 @@
 package defpackage;
+public final class q4e implements gv7 {
+    public static final q4e a = new Object();
 
-import android.content.res.Configuration;
-import android.os.Build;
-public abstract class q4e {
-    public static we6 a(Configuration configuration) {
-        if (Build.VERSION.SDK_INT >= 24) {
-            return new we6(new ze6(vh0.j(configuration)));
+    static {
+        nsb.z(nsb.p(tid.class, new mhd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
         }
-        return we6.a(configuration.locale);
+        throw new ClassCastException();
     }
 }

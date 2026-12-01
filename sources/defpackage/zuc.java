@@ -2,240 +2,149 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.view.Choreographer;
-import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.IdentityHashMap;
-import java.util.TreeSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.b;
-import org.telegram.ui.Wallet.c;
-public final class zuc extends unc {
-    public boolean W;
-    public final yuc a0;
-    public final ArrayList b0;
-    public final b c0;
-    public final int d0;
-    public final Rect e0;
-    public final View[] f0;
+public final class zuc extends FrameLayout {
+    public final byte a;
+    public final cwc b;
 
-    public zuc(Context context, vsb vsbVar, final ArrayList arrayList, final b bVar, int i, Rect rect, View[] viewArr) {
-        super(context, vsbVar);
-        this.b0 = arrayList;
-        this.c0 = bVar;
-        this.d0 = i;
-        this.e0 = rect;
-        this.f0 = viewArr;
-        this.a0 = new gr7() {
-            @Override
-            public final void didReceivedNotification(int i2, int i3, Object[] objArr) {
-                int i4;
-                ArrayList arrayList2 = arrayList;
-                ArrayList arrayList3 = bVar.c;
-                c[] cVarArr = c.T;
-                IdentityHashMap identityHashMap = new IdentityHashMap();
-                HashMap hashMap = new HashMap();
-                for (int i5 = 0; i5 < arrayList2.size(); i5++) {
-                    c.L(identityHashMap, hashMap, i5, (TL_wallet.walletTransaction) arrayList2.get(i5), true);
-                }
-                int size = arrayList3.size();
-                int i6 = 0;
-                while (i6 < size) {
-                    Object obj = arrayList3.get(i6);
-                    i6++;
-                    TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
-                    TreeSet treeSet = (TreeSet) identityHashMap.get(wallettransaction);
-                    if (treeSet != null && !treeSet.isEmpty()) {
-                        i4 = ((Integer) treeSet.first()).intValue();
+    public zuc(cwc cwcVar, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = cwcVar;
+    }
+
+    @Override
+    public final void dispatchSetPressed(boolean z) {
+        switch (this.a) {
+            case 0:
+                return;
+            default:
+                super.dispatchSetPressed(z);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        int i;
+        int i2;
+        int i3;
+        switch (this.a) {
+            case 0:
+                cwc cwcVar = this.b;
+                if (cwcVar.v0) {
+                    va vaVar = cwcVar.a;
+                    if (vaVar != null) {
+                        i3 = vaVar.getPaddingTop();
                     } else {
-                        i4 = -1;
+                        i3 = 0;
                     }
-                    ArrayList y0 = c.y0(wallettransaction);
-                    int size2 = y0.size();
-                    int i7 = 0;
-                    while (i7 < size2) {
-                        Object obj2 = y0.get(i7);
-                        i7++;
-                        TreeSet treeSet2 = (TreeSet) hashMap.get((String) obj2);
-                        if (treeSet2 != null && !treeSet2.isEmpty()) {
-                            int intValue = ((Integer) treeSet2.first()).intValue();
-                            if (i4 < 0) {
-                                i4 = intValue;
-                            } else {
-                                i4 = Math.min(i4, intValue);
-                            }
-                        }
-                    }
-                    if (i4 >= 0) {
-                        TL_wallet.walletTransaction wallettransaction2 = (TL_wallet.walletTransaction) arrayList2.get(i4);
-                        if (wallettransaction2 != wallettransaction) {
-                            c.L(identityHashMap, hashMap, i4, wallettransaction2, false);
-                            arrayList2.set(i4, wallettransaction);
-                            c.L(identityHashMap, hashMap, i4, wallettransaction, true);
-                        }
-                    } else {
-                        arrayList2.add(wallettransaction);
-                        c.L(identityHashMap, hashMap, arrayList2.size() - 1, wallettransaction, true);
-                    }
+                    i = -i3;
+                } else {
+                    i = 0;
                 }
-            }
-        };
-    }
-
-    @Override
-    public final void F(View view, float f) {
-        float measuredWidth;
-        view.setTranslationX(f);
-        if (getMeasuredWidth() > 0) {
-            float i = Utilities.i(f / getMeasuredWidth(), 1.0f, -1.0f);
-            view.setTranslationX(f - ((2.0f * i) * this.e0.left));
-            if (i > 0.0f) {
-                measuredWidth = 0.0f;
-            } else {
-                measuredWidth = view.getMeasuredWidth();
-            }
-            view.setPivotX(measuredWidth);
-            view.setCameraDistance(view.getMeasuredHeight() * 3.4f);
-            view.setScaleX(1.0f - Math.abs(0.25f * i));
-            view.setRotationY(10.0f * i);
-            fxc fxcVar = (fxc) view.findViewWithTag(fxc.class);
-            if (fxcVar != null) {
-                boolean z = this.W;
-                long nanoTime = System.nanoTime();
-                if (!fxcVar.T) {
-                    fxcVar.T = true;
-                    fxcVar.O = i;
-                    fxcVar.S = nanoTime;
-                    return;
+                canvas.save();
+                int width = getWidth();
+                int height = getHeight();
+                va vaVar2 = cwcVar.a;
+                if (vaVar2 != null) {
+                    i2 = vaVar2.getPaddingBottom();
+                } else {
+                    i2 = 0;
                 }
-                float f2 = i - fxcVar.O;
-                fxcVar.O = i;
-                if (!z) {
-                    fxcVar.R = 0.0f;
-                    fxcVar.S = nanoTime;
-                } else if (f2 != 0.0f) {
-                    float x = rw6.x((float) (nanoTime - fxcVar.S), 1.0E9f, 0.033333335f, 0.008333334f);
-                    fxcVar.S = nanoTime;
-                    float f3 = f2 / x;
-                    float M = (-(f3 - fxcVar.R)) * gl.M(140.0f);
-                    fxcVar.R = f3;
-                    if (fxcVar.P == null) {
-                        qua quaVar = new qua(fxcVar, qua.o);
-                        fxcVar.P = quaVar;
-                        rua ruaVar = new rua(0.0f);
-                        ruaVar.a(0.32f);
-                        ruaVar.b(300.0f);
-                        quaVar.m = ruaVar;
-                        fxcVar.P.b(new zwc(fxcVar, (byte) 1));
-                    }
-                    float f4 = ksb.f(fxcVar.Q, M, gl.M(1600.0f), -gl.M(1600.0f));
-                    fxcVar.Q = f4;
-                    qua quaVar2 = fxcVar.P;
-                    quaVar2.a = f4;
-                    quaVar2.c(0.0f);
-                }
-                if (f2 != 0.0f) {
-                    fxcVar.V = Math.max(-720.0f, Math.min(720.0f, fxcVar.V - (f2 * 300.0f)));
-                    if (!fxcVar.a0 && fxcVar.n) {
-                        fxcVar.a0 = true;
-                        fxcVar.W = 0L;
-                        Choreographer.getInstance().postFrameCallback(fxcVar.b0);
-                    }
-                }
-            }
+                canvas.clipRect(0, i, width, i2 + height);
+                boolean drawChild = super.drawChild(canvas, view, j);
+                canvas.restore();
+                return drawChild;
+            default:
+                return super.drawChild(canvas, view, j);
         }
-    }
-
-    public final void L() {
-        if (this.b >= this.b0.size() - 2) {
-            b bVar = this.c0;
-            if (!bVar.l && !bVar.i) {
-                bVar.i();
-            }
-        }
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        Rect rect = this.e0;
-        canvas.clipRect(rect.left, -getHeight(), getWidth() - rect.right, getHeight() << 1);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 0) {
-            this.W = true;
-        } else if (actionMasked == 1 || actionMasked == 3) {
-            this.W = false;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final float getAvailableTranslationX() {
-        int measuredWidth = getMeasuredWidth();
-        Rect rect = this.e0;
-        return Math.max(1, (measuredWidth - rect.left) - rect.right);
     }
 
     @Override
     public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        kr7.f(this.d0).b(this.a0, kr7.d4);
-        L();
+        switch (this.a) {
+            case 0:
+                super.onAttachedToWindow();
+                if (getParent() instanceof ViewGroup) {
+                    ((ViewGroup) getParent()).setClipChildren(false);
+                    return;
+                }
+                return;
+            default:
+                super.onAttachedToWindow();
+                return;
+        }
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        kr7.f(this.d0).n(this.a0, kr7.d4);
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        int i6;
+        switch (this.a) {
+            case 0:
+                cwc cwcVar = this.b;
+                vr1 vr1Var = cwcVar.x0;
+                va vaVar = cwcVar.a;
+                if (vaVar != null) {
+                    i5 = vaVar.getPaddingTop();
+                } else {
+                    i5 = 0;
+                }
+                int i7 = -i5;
+                int i8 = i3 - i;
+                int i9 = i4 - i2;
+                va vaVar2 = cwcVar.a;
+                if (vaVar2 != null) {
+                    i6 = vaVar2.getPaddingBottom();
+                } else {
+                    i6 = 0;
+                }
+                vr1Var.layout(0, i7, i8, i6 + i9);
+                return;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                return;
+        }
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        View view = getViewPages()[0];
-        if (view != null) {
-            view.measure(i, 0);
-            int measuredHeight = view.getMeasuredHeight();
-            View view2 = getViewPages()[1];
-            if (view2 != null && view2.getVisibility() == 0 && getMeasuredWidth() > 0) {
-                view2.measure(i, 0);
-                measuredHeight = gl.V1(Utilities.i(Math.abs(view.getTranslationX()) / getAvailableTranslationX(), 1.0f, 0.0f), measuredHeight, view2.getMeasuredHeight());
-            }
-            i2 = View.MeasureSpec.makeMeasureSpec(measuredHeight, 1073741824);
+        int i3;
+        byte b = this.a;
+        cwc cwcVar = this.b;
+        switch (b) {
+            case 0:
+                int size = View.MeasureSpec.getSize(i);
+                int size2 = View.MeasureSpec.getSize(i2);
+                setMeasuredDimension(size, size2);
+                int i4 = 0;
+                cwcVar.g1(0);
+                cwcVar.g1(1);
+                vr1 vr1Var = cwcVar.x0;
+                int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, 1073741824);
+                va vaVar = cwcVar.a;
+                if (vaVar != null) {
+                    i3 = vaVar.getPaddingTop();
+                } else {
+                    i3 = 0;
+                }
+                int i5 = i3 + size2;
+                va vaVar2 = cwcVar.a;
+                if (vaVar2 != null) {
+                    i4 = vaVar2.getPaddingBottom();
+                }
+                vr1Var.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(i4 + i5, 1073741824));
+                return;
+            default:
+                super.onMeasure(i, i2);
+                setMeasuredDimension(getMeasuredWidth(), (int) Math.ceil(cwcVar.T.c(gl.M(4.0f))));
+                return;
         }
-        super.onMeasure(i, i2);
     }
 
-    @Override
-    public final void r(View view, View view2, int i, int i2) {
-        requestLayout();
-        View childAt = ((FrameLayout) view).getChildAt(0);
-        if (childAt != null && (childAt.getTag() instanceof Runnable)) {
-            ((Runnable) childAt.getTag()).run();
-        }
-        L();
-        h31 h31Var = h31.x;
-        if (h31Var != null) {
-            h31Var.c(0L, false);
-        }
-    }
-
-    @Override
-    public final void v(boolean z) {
-        requestLayout();
-        View view = this.f0[0];
-        if (view != null) {
-            view.invalidate();
-        }
+    private final void a(boolean z) {
     }
 }

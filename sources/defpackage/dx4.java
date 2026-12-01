@@ -1,3 +1,48 @@
 package defpackage;
-public interface dx4 {
+
+import j$.util.Objects;
+import java.util.Arrays;
+public final class dx4 extends xo5 {
+    public final String b;
+    public final String c;
+    public final String d;
+    public final byte[] e;
+
+    public dx4(String str, byte[] bArr, String str2, String str3) {
+        super("GEOB");
+        this.b = str;
+        this.c = str2;
+        this.d = str3;
+        this.e = bArr;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && dx4.class == obj.getClass()) {
+                dx4 dx4Var = (dx4) obj;
+                if (Objects.equals(this.b, dx4Var.b) && this.c.equals(dx4Var.c) && this.d.equals(dx4Var.d) && Arrays.equals(this.e, dx4Var.e)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        int i;
+        String str = this.b;
+        if (str != null) {
+            i = str.hashCode();
+        } else {
+            i = 0;
+        }
+        return Arrays.hashCode(this.e) + et2.j(et2.j((527 + i) * 31, 31, this.c), 31, this.d);
+    }
+
+    @Override
+    public final String toString() {
+        return this.a + ": mimeType=" + this.b + ", filename=" + this.c + ", description=" + this.d;
+    }
 }

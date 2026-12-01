@@ -1,75 +1,38 @@
 package defpackage;
 
-import android.util.Pair;
-public final class yj7 implements v3a {
-    public final long[] a;
-    public final long[] b;
-    public final long c;
+import java.util.Arrays;
+public final class yj7 extends xo5 {
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int[] e;
+    public final int[] f;
 
-    public yj7(long j, long[] jArr, long[] jArr2) {
-        this.a = jArr;
-        this.b = jArr2;
-        this.c = j == -9223372036854775807L ? ghc.T(jArr2[jArr2.length - 1]) : j;
+    public yj7(int i, int i2, int i3, int[] iArr, int[] iArr2) {
+        super("MLLT");
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = iArr;
+        this.f = iArr2;
     }
 
-    public static Pair i(long j, long[] jArr, long[] jArr2) {
-        double d;
-        int f = ghc.f(jArr, j, true);
-        long j2 = jArr[f];
-        long j3 = jArr2[f];
-        int i = f + 1;
-        if (i == jArr.length) {
-            return Pair.create(Long.valueOf(j2), Long.valueOf(j3));
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && yj7.class == obj.getClass()) {
+                yj7 yj7Var = (yj7) obj;
+                if (this.b == yj7Var.b && this.c == yj7Var.c && this.d == yj7Var.d && Arrays.equals(this.e, yj7Var.e) && Arrays.equals(this.f, yj7Var.f)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
-        long j4 = jArr[i];
-        long j5 = jArr2[i];
-        if (j4 == j2) {
-            d = 0.0d;
-        } else {
-            d = (j - j2) / (j4 - j2);
-        }
-        return Pair.create(Long.valueOf(j), Long.valueOf(((long) (d * (j5 - j3))) + j3));
-    }
-
-    @Override
-    public final long a() {
-        return -1L;
-    }
-
-    @Override
-    public final long b() {
-        return 0L;
-    }
-
-    @Override
-    public final boolean c() {
         return true;
     }
 
-    @Override
-    public final boolean d() {
-        return false;
-    }
-
-    @Override
-    public final p3a e(long j) {
-        Pair i = i(ghc.i0(ghc.j(j, 0L, this.c)), this.b, this.a);
-        s3a s3aVar = new s3a(ghc.T(((Long) i.first).longValue()), ((Long) i.second).longValue());
-        return new p3a(s3aVar, s3aVar);
-    }
-
-    @Override
-    public final long f(long j) {
-        return ghc.T(((Long) i(j, this.a, this.b).second).longValue());
-    }
-
-    @Override
-    public final int g() {
-        return -2147483647;
-    }
-
-    @Override
-    public final long h() {
-        return this.c;
+    public final int hashCode() {
+        int hashCode = Arrays.hashCode(this.e);
+        return Arrays.hashCode(this.f) + ((hashCode + ((((((527 + this.b) * 31) + this.c) * 31) + this.d) * 31)) * 31);
     }
 }

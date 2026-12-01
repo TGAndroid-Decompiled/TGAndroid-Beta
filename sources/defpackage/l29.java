@@ -1,188 +1,44 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.os.ResultReceiver;
+import j$.util.DesugarCollections;
 import java.util.ArrayList;
-import java.util.Arrays;
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class l29 extends c4 {
-    public static final Parcelable.Creator<l29> CREATOR = new bfd((byte) 23);
-    public final o29 a;
-    public final r29 b;
-    public final byte[] c;
-    public final ArrayList d;
-    public final Double e;
-    public final ArrayList f;
-    public final o50 h;
-    public final Integer n;
-    public final bzb r;
-    public final py s;
-    public final h50 w;
-    public final String x;
-    public final ResultReceiver y;
+import java.util.Collections;
+import java.util.List;
+import java.util.UUID;
+public final class l29 {
+    public final short a;
+    public final byte[] b;
+    public final Object c;
+    public final Object d;
 
-    public l29(o29 o29Var, r29 r29Var, byte[] bArr, ArrayList arrayList, Double d, ArrayList arrayList2, o50 o50Var, Integer num, bzb bzbVar, String str, h50 h50Var, String str2, ResultReceiver resultReceiver) {
-        this.y = resultReceiver;
-        if (str2 != null) {
-            try {
-                l29 b = b(new JSONObject(str2));
-                this.a = b.a;
-                this.b = b.b;
-                this.c = b.c;
-                this.d = b.d;
-                this.e = b.e;
-                this.f = b.f;
-                this.h = b.h;
-                this.n = b.n;
-                this.r = b.r;
-                this.s = b.s;
-                this.w = b.w;
-                this.x = str2;
-                return;
-            } catch (JSONException e) {
-                throw new IllegalArgumentException(e);
-            }
-        }
-        t1f.h(o29Var);
-        this.a = o29Var;
-        t1f.h(r29Var);
-        this.b = r29Var;
-        t1f.h(bArr);
-        this.c = bArr;
-        t1f.h(arrayList);
-        this.d = arrayList;
-        this.e = d;
-        this.f = arrayList2;
-        this.h = o50Var;
-        this.n = num;
-        this.r = bzbVar;
-        if (str != null) {
-            try {
-                this.s = py.a(str);
-            } catch (oy e2) {
-                throw new IllegalArgumentException(e2);
-            }
+    public l29(int i, String str, int i2, ArrayList arrayList, byte[] bArr) {
+        List unmodifiableList;
+        this.c = str;
+        this.a = i2;
+        if (arrayList == null) {
+            unmodifiableList = Collections.EMPTY_LIST;
         } else {
-            this.s = null;
+            unmodifiableList = DesugarCollections.unmodifiableList(arrayList);
         }
-        this.w = h50Var;
-        this.x = null;
+        this.d = unmodifiableList;
+        this.b = bArr;
     }
 
-    public static defpackage.l29 b(org.json.JSONObject r32) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.l29.b(org.json.JSONObject):l29");
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof l29) {
-            l29 l29Var = (l29) obj;
-            ArrayList arrayList = l29Var.f;
-            ArrayList arrayList2 = l29Var.d;
-            if (o0f.a(this.a, l29Var.a) && o0f.a(this.b, l29Var.b) && Arrays.equals(this.c, l29Var.c) && o0f.a(this.e, l29Var.e)) {
-                ArrayList arrayList3 = this.d;
-                if (arrayList3.containsAll(arrayList2) && arrayList2.containsAll(arrayList3)) {
-                    ArrayList arrayList4 = this.f;
-                    if (arrayList4 == null) {
-                        if (arrayList != null) {
-                            return false;
-                        }
-                    } else if (arrayList == null || !arrayList4.containsAll(arrayList) || !arrayList.containsAll(arrayList4)) {
-                        return false;
-                    }
-                    if (o0f.a(this.h, l29Var.h) && o0f.a(this.n, l29Var.n) && o0f.a(this.r, l29Var.r) && o0f.a(this.s, l29Var.s) && o0f.a(this.w, l29Var.w) && o0f.a(this.x, l29Var.x)) {
-                        return true;
-                    }
-                    return false;
-                }
-                return false;
+    public final int a() {
+        short s = this.a;
+        if (s != 2) {
+            if (s != 3) {
+                return 0;
             }
-            return false;
+            return 512;
         }
-        return false;
+        return 2048;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, Integer.valueOf(Arrays.hashCode(this.c)), this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w, this.x});
-    }
-
-    public final String toString() {
-        String valueOf = String.valueOf(this.a);
-        String valueOf2 = String.valueOf(this.b);
-        String b = hyd.b(this.c);
-        String valueOf3 = String.valueOf(this.d);
-        String valueOf4 = String.valueOf(this.f);
-        String valueOf5 = String.valueOf(this.h);
-        String valueOf6 = String.valueOf(this.r);
-        String valueOf7 = String.valueOf(this.s);
-        String valueOf8 = String.valueOf(this.w);
-        StringBuilder m = ksb.m("PublicKeyCredentialCreationOptions{\n rp=", valueOf, ", \n user=", valueOf2, ", \n challenge=");
-        rw6.v(m, b, ", \n parameters=", valueOf3, ", \n timeoutSeconds=");
-        m.append(this.e);
-        m.append(", \n excludeList=");
-        m.append(valueOf4);
-        m.append(", \n authenticatorSelection=");
-        m.append(valueOf5);
-        m.append(", \n requestId=");
-        m.append(this.n);
-        m.append(", \n tokenBinding=");
-        m.append(valueOf6);
-        m.append(", \n attestationConveyancePreference=");
-        m.append(valueOf7);
-        m.append(", \n authenticationExtensions=");
-        m.append(valueOf8);
-        m.append("}");
-        return m.toString();
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        String str;
-        int r = u3f.r(parcel, 20293);
-        u3f.k(parcel, 2, this.a, i);
-        u3f.k(parcel, 3, this.b, i);
-        u3f.c(parcel, 4, this.c);
-        u3f.p(parcel, 5, this.d);
-        Double d = this.e;
-        if (d != null) {
-            u3f.q(parcel, 6, 8);
-            parcel.writeDouble(d.doubleValue());
-        }
-        u3f.p(parcel, 7, this.f);
-        u3f.k(parcel, 8, this.h, i);
-        u3f.i(parcel, 9, this.n);
-        u3f.k(parcel, 10, this.r, i);
-        py pyVar = this.s;
-        if (pyVar == null) {
-            str = null;
-        } else {
-            str = pyVar.a;
-        }
-        u3f.l(parcel, 11, str);
-        u3f.k(parcel, 12, this.w, i);
-        u3f.l(parcel, 13, this.x);
-        u3f.k(parcel, 14, this.y, i);
-        u3f.s(parcel, r);
-    }
-
-    public l29(String str) {
-        try {
-            l29 b = b(new JSONObject(str));
-            this.a = b.a;
-            this.b = b.b;
-            this.c = b.c;
-            this.d = b.d;
-            this.e = b.e;
-            this.f = b.f;
-            this.h = b.h;
-            this.n = b.n;
-            this.r = b.r;
-            this.s = b.s;
-            this.w = b.w;
-            this.x = str;
-        } catch (JSONException e) {
-            throw new IllegalArgumentException(e);
-        }
+    public l29(UUID uuid, int i, byte[] bArr, UUID[] uuidArr) {
+        this.c = uuid;
+        this.a = i;
+        this.b = bArr;
+        this.d = uuidArr;
     }
 }

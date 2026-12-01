@@ -5,12 +5,12 @@ import org.telegram.tgnet.tl.TL_stars;
 public final class pz extends d6 {
     public final TL_stars.StarGift a;
     public final Context b;
-    public final vsb c;
+    public final ysb c;
 
-    public pz(vsb vsbVar, Context context, TL_stars.StarGift starGift) {
+    public pz(ysb ysbVar, Context context, TL_stars.StarGift starGift) {
         this.a = starGift;
         this.b = context;
-        this.c = vsbVar;
+        this.c = ysbVar;
     }
 
     @Override
@@ -24,11 +24,11 @@ public final class pz extends d6 {
             }
             return;
         }
-        String str = fg7.s1(yfc.t0).N2 + "/auction/" + starGift.auction_slug;
+        String str = fg7.s1(bgc.t0).N2 + "/auction/" + starGift.auction_slug;
         if (i == 3) {
             gl.g(str);
         } else {
-            fja.B0(context, null, str, false, str).show();
+            ija.B0(context, null, str, false, str).show();
         }
     }
 }

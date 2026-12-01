@@ -1,16 +1,19 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class j2f extends cxe {
-    public final byte[] c;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class j2f extends c4 {
+    public static final Parcelable.Creator<j2f> CREATOR = new zre((byte) 20);
+    public final byte[] a;
 
     public j2f(byte[] bArr) {
-        super(Arrays.copyOfRange(bArr, 0, 25));
-        this.c = bArr;
+        this.a = bArr;
     }
 
     @Override
-    public final byte[] T() {
-        return this.c;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.c(parcel, 2, this.a);
+        x3f.s(parcel, r);
     }
 }

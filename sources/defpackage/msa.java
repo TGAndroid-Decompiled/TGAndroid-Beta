@@ -1,65 +1,59 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class msa implements Iterator {
-    public int a = -1;
-    public boolean b;
-    public Iterator c;
-    public final ksa d;
+import java.util.ArrayList;
+public final class msa implements ej7 {
+    public final ArrayList a;
 
-    public msa(ksa ksaVar) {
-        this.d = ksaVar;
-    }
-
-    public final Iterator a() {
-        Iterator it = this.c;
-        if (it == null) {
-            Iterator it2 = this.d.b.entrySet().iterator();
-            this.c = it2;
-            return it2;
+    public msa(ArrayList arrayList) {
+        this.a = arrayList;
+        boolean z = false;
+        if (!arrayList.isEmpty()) {
+            long j = ((lsa) arrayList.get(0)).b;
+            int i = 1;
+            while (true) {
+                if (i >= arrayList.size()) {
+                    break;
+                } else if (((lsa) arrayList.get(i)).a < j) {
+                    z = true;
+                    break;
+                } else {
+                    j = ((lsa) arrayList.get(i)).b;
+                    i++;
+                }
+            }
         }
-        return it;
+        x1f.f(!z);
     }
 
     @Override
-    public final boolean hasNext() {
-        int i = this.a + 1;
-        ksa ksaVar = this.d;
-        if (i < ksaVar.a.size() || (!ksaVar.b.isEmpty() && a().hasNext())) {
+    public final kq4 a() {
+        return null;
+    }
+
+    @Override
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
             return true;
+        }
+        if (obj != null && msa.class == obj.getClass()) {
+            return this.a.equals(((msa) obj).a);
         }
         return false;
     }
 
-    @Override
-    public final Object next() {
-        this.b = true;
-        int i = this.a + 1;
-        this.a = i;
-        ksa ksaVar = this.d;
-        if (i < ksaVar.a.size()) {
-            return (Map.Entry) ksaVar.a.get(this.a);
-        }
-        return (Map.Entry) a().next();
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return "SlowMotion: segments=" + this.a;
     }
 
     @Override
-    public final void remove() {
-        if (this.b) {
-            this.b = false;
-            int i = ksa.f;
-            ksa ksaVar = this.d;
-            ksaVar.c();
-            if (this.a < ksaVar.a.size()) {
-                int i2 = this.a;
-                this.a = i2 - 1;
-                ksaVar.i(i2);
-                return;
-            }
-            a().remove();
-            return;
-        }
-        nmb.g("remove() was called before next()");
+    public final void b(pw6 pw6Var) {
     }
 }

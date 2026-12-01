@@ -1,54 +1,63 @@
 package defpackage;
 public final class rj7 {
-    public final ak7 a;
+    public final bk7 a;
     public final int b;
     public final int c;
-    public final int d;
-    public final un3 e;
+    public final byte d;
+    public final rj7 e;
+    public final int f;
 
-    public rj7(un3 un3Var, ak7 ak7Var, int i, int i2, int i3) {
-        this.e = un3Var;
-        this.a = ak7Var;
+    public rj7(wj4 wj4Var, bk7 bk7Var, int i, int i2, int i3, rj7 rj7Var, bjc bjcVar) {
+        int i4;
+        int i5;
+        this.a = bk7Var;
         this.b = i;
-        this.c = i2;
-        this.d = i3;
-    }
-
-    public final int a() {
-        ak7 ak7Var = this.a;
-        ak7 ak7Var2 = ak7.BYTE;
-        int i = this.d;
-        if (ak7Var == ak7Var2) {
-            wj4 wj4Var = (wj4) this.e.c;
-            int i2 = this.b;
-            return ((String) wj4Var.b).substring(i2, i + i2).getBytes(((fu3) wj4Var.c).a[this.c].charset()).length;
-        }
-        return i;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder();
-        ak7 ak7Var = this.a;
-        sb.append(ak7Var);
-        sb.append('(');
-        wj4 wj4Var = (wj4) this.e.c;
-        if (ak7Var == ak7.ECI) {
-            sb.append(((fu3) wj4Var.c).a[this.c].charset().displayName());
+        bk7 bk7Var2 = bk7.BYTE;
+        if (bk7Var != bk7Var2 && rj7Var != null) {
+            i4 = rj7Var.c;
         } else {
-            int i = this.d;
-            int i2 = this.b;
-            String substring = ((String) wj4Var.b).substring(i2, i + i2);
-            StringBuilder sb2 = new StringBuilder();
-            for (int i3 = 0; i3 < substring.length(); i3++) {
-                if (substring.charAt(i3) >= ' ' && substring.charAt(i3) <= '~') {
-                    sb2.append(substring.charAt(i3));
+            i4 = i2;
+        }
+        this.c = i4;
+        this.d = i3;
+        this.e = rj7Var;
+        boolean z = false;
+        if (rj7Var != null) {
+            i5 = rj7Var.f;
+        } else {
+            i5 = 0;
+        }
+        if ((bk7Var == bk7Var2 && rj7Var == null && i4 != 0) || (rj7Var != null && i4 != rj7Var.c)) {
+            z = true;
+        }
+        int i6 = 4;
+        i5 = (rj7Var == null || bk7Var != rj7Var.a || z) ? i5 + bk7Var.a(bjcVar) + 4 : i5;
+        int ordinal = bk7Var.ordinal();
+        if (ordinal != 1) {
+            if (ordinal != 2) {
+                if (ordinal != 4) {
+                    if (ordinal == 6) {
+                        i5 += 13;
+                    }
                 } else {
-                    sb2.append('.');
+                    i5 += ((String) wj4Var.b).substring(i, i3 + i).getBytes(((gu3) wj4Var.c).a[i2].charset()).length << 3;
+                    if (z) {
+                        i5 += 12;
+                    }
+                }
+            } else {
+                i5 += i3 != 1 ? 11 : 6;
+            }
+        } else {
+            if (i3 != 1) {
+                if (i3 == 2) {
+                    i6 = 7;
+                } else {
+                    i6 = 10;
                 }
             }
-            sb.append(sb2.toString());
+            i5 += i6;
         }
-        sb.append(')');
-        return sb.toString();
+        this.f = i5;
     }
 }

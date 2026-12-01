@@ -1,123 +1,18 @@
 package defpackage;
+public final class y3f {
+    public final lbf a;
+    public final n3f b;
+    public final c3f c;
+    public final j7f d;
+    public final y6f e;
+    public final wzd f;
 
-import android.content.SharedPreferences;
-import android.util.LongSparseArray;
-import org.telegram.messenger.a;
-public abstract class y3f {
-    public static ay9 a;
-    public static ay9 b;
-    public static ay9 c;
-
-    public static ay9 a(int i) {
-        if (i == 1) {
-            return a;
-        }
-        if (i == 2) {
-            return b;
-        }
-        if (i == 4) {
-            return c;
-        }
-        return null;
-    }
-
-    public static void b(SharedPreferences sharedPreferences) {
-        int i;
-        boolean z;
-        boolean z2;
-        boolean z3 = false;
-        if (sharedPreferences.getBoolean("save_gallery", false) && r11.b) {
-            i = 7;
-        } else {
-            i = sharedPreferences.getInt("save_gallery_flags", -1);
-        }
-        if (i != -1) {
-            sharedPreferences.edit().remove("save_gallery").remove("save_gallery_flags").apply();
-            ?? zx9Var = new zx9();
-            a = zx9Var;
-            if ((i & 1) != 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            zx9Var.b = z;
-            zx9Var.a = z;
-            zx9Var.c = 104857600L;
-            zx9Var.e("user", sharedPreferences);
-            ?? zx9Var2 = new zx9();
-            b = zx9Var2;
-            ay9 ay9Var = a;
-            if ((i & 2) != 0) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            ay9Var.b = z2;
-            zx9Var2.a = z2;
-            zx9Var2.c = 104857600L;
-            zx9Var2.e("groups", sharedPreferences);
-            ?? zx9Var3 = new zx9();
-            c = zx9Var3;
-            if ((i & 4) != 0) {
-                z3 = true;
-            }
-            zx9Var3.b = z3;
-            zx9Var3.a = z3;
-            zx9Var3.c = 104857600L;
-            zx9Var3.e("channels", sharedPreferences);
-        } else {
-            a = ay9.d("user", sharedPreferences);
-            b = ay9.d("groups", sharedPreferences);
-            c = ay9.d("channels", sharedPreferences);
-        }
-        a.d = (byte) 1;
-        b.d = (byte) 2;
-        c.d = (byte) 4;
-    }
-
-    public static LongSparseArray c(SharedPreferences sharedPreferences) {
-        LongSparseArray longSparseArray = new LongSparseArray();
-        int i = sharedPreferences.getInt("count", 0);
-        for (int i2 = 0; i2 < i; i2++) {
-            ?? zx9Var = new zx9();
-            zx9Var.d = sharedPreferences.getLong(i2 + "_dialog_id", 0L);
-            zx9Var.a = sharedPreferences.getBoolean(i2 + "_photo", false);
-            zx9Var.b = sharedPreferences.getBoolean(i2 + "_video", false);
-            zx9Var.c = sharedPreferences.getLong(i2 + "_limitVideo", 104857600L);
-            long j = zx9Var.d;
-            if (j != 0) {
-                longSparseArray.put(j, zx9Var);
-            }
-        }
-        return longSparseArray;
-    }
-
-    public static boolean d(int r7, defpackage.ee4 r8, defpackage.z77 r9, int r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.y3f.d(int, ee4, z77, int):boolean");
-    }
-
-    public static void e(SharedPreferences sharedPreferences, LongSparseArray longSparseArray) {
-        sharedPreferences.edit().clear().apply();
-        SharedPreferences.Editor edit = sharedPreferences.edit();
-        edit.putInt("count", longSparseArray.size());
-        for (int i = 0; i < longSparseArray.size(); i++) {
-            yx9 yx9Var = (yx9) longSparseArray.valueAt(i);
-            edit.putLong(pp1.n(i, "_dialog_id"), yx9Var.d);
-            edit.putBoolean(i + "_photo", yx9Var.a);
-            edit.putBoolean(i + "_video", yx9Var.b);
-            edit.putLong(i + "_limitVideo", yx9Var.c);
-        }
-        edit.apply();
-    }
-
-    public static void f(int i) {
-        SharedPreferences sharedPreferences = a.b.getSharedPreferences("mainconfig", 0);
-        if (i == 1) {
-            a.e("user", sharedPreferences);
-        } else if (i == 2) {
-            b.e("groups", sharedPreferences);
-        } else if (i == 4) {
-            c.e("channels", sharedPreferences);
-        }
+    public y3f(dp dpVar) {
+        this.a = (lbf) dpVar.a;
+        this.b = (n3f) dpVar.b;
+        this.c = (c3f) dpVar.c;
+        this.d = (j7f) dpVar.d;
+        this.e = (y6f) dpVar.e;
+        this.f = (wzd) dpVar.f;
     }
 }

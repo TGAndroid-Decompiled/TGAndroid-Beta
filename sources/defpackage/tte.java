@@ -1,24 +1,30 @@
 package defpackage;
-public enum tte implements ehd {
-    UNKNOWN_FORMAT(0),
-    NV16(1),
-    NV21(2),
-    YV12(3),
-    YUV_420_888(7),
-    JPEG(8),
-    BITMAP(4),
-    CM_SAMPLE_BUFFER_REF(5),
-    UI_IMAGE(6),
-    CV_PIXEL_BUFFER_REF(9);
-    
-    public final byte a;
 
-    tte(int i) {
-        this.a = i;
+import com.google.android.recaptcha.internal.zzqv;
+import java.util.ArrayList;
+public abstract class tte {
+    public static int a(int i, int i2, int i3) {
+        return ute.t(i) + i2 + i3;
     }
 
-    @Override
-    public final int zza() {
-        return this.a;
+    public static int b(int i, int i2, int i3, int i4) {
+        return ute.t(i) + i2 + i3 + i4;
+    }
+
+    public static int c(int i, int i2, long j, ArrayList arrayList) {
+        arrayList.add(Long.valueOf(j));
+        return i + i2;
+    }
+
+    public static int d(int i, int i2, int i3) {
+        return (ute.m(i) * i2) + i3;
+    }
+
+    public static int e(int i, int i2, int i3) {
+        return zzqv.zzA(i) + i2 + i3;
+    }
+
+    public static int f(int i, int i2, int i3) {
+        return oof.o(i) + i2 + i3;
     }
 }

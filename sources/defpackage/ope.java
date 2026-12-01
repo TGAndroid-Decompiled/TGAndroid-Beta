@@ -1,12 +1,17 @@
 package defpackage;
-public final class ope {
-    public final Long a;
-    public final gre b;
-    public final Boolean c;
+public final class ope implements gv7 {
+    public static final ope a = new Object();
 
-    public ope(jxd jxdVar) {
-        this.a = (Long) jxdVar.b;
-        this.b = (gre) jxdVar.c;
-        this.c = (Boolean) jxdVar.d;
+    static {
+        nsb.z(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, new kqd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

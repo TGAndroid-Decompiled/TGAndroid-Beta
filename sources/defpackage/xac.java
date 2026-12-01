@@ -1,43 +1,30 @@
 package defpackage;
 
-import java.util.ArrayList;
+import android.util.SparseArray;
 import org.telegram.tgnet.TLRPC;
-public final class xac implements o9b {
-    public final TLRPC.InputStickerSet a;
-    public final cbc b;
+public final class xac extends xo {
+    public final fbc c;
 
-    public xac(cbc cbcVar, TLRPC.InputStickerSet inputStickerSet) {
-        this.b = cbcVar;
-        this.a = inputStickerSet;
+    public xac(fbc fbcVar) {
+        this.c = fbcVar;
     }
 
     @Override
-    public final void a() {
-        cbc cbcVar = this.b;
-        yb9 adapter = cbcVar.n.getAdapter();
-        bbc bbcVar = cbcVar.s;
-        TLRPC.InputStickerSet inputStickerSet = this.a;
-        int i = 0;
-        if (adapter == bbcVar) {
-            while (i < bbcVar.e.size()) {
-                TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) bbcVar.e.get(i);
-                if (stickerSetCovered.set.id == inputStickerSet.id) {
-                    bbcVar.F(stickerSetCovered, null);
-                    return;
-                }
-                i++;
+    public final int i(int i) {
+        fbc fbcVar = this.c;
+        bc9 adapter = fbcVar.n.getAdapter();
+        ebc ebcVar = fbcVar.s;
+        if (adapter == ebcVar) {
+            if ((ebcVar.d.get(i) instanceof Integer) || i >= ebcVar.x) {
+                return ebcVar.w;
             }
-            return;
+            return 1;
         }
-        x9b x9bVar = cbcVar.w;
-        ArrayList arrayList = x9bVar.F;
-        while (i < arrayList.size()) {
-            TLRPC.StickerSetCovered stickerSetCovered2 = (TLRPC.StickerSetCovered) arrayList.get(i);
-            if (stickerSetCovered2.set.id == inputStickerSet.id) {
-                x9bVar.F(stickerSetCovered2, null);
-                return;
-            }
-            i++;
+        aab aabVar = fbcVar.w;
+        SparseArray sparseArray = aabVar.s;
+        if (i != aabVar.E && (sparseArray.get(i) == null || (sparseArray.get(i) instanceof TLRPC.Document))) {
+            return 1;
         }
+        return aabVar.e.a();
     }
 }

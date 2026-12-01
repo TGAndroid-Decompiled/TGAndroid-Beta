@@ -19,11 +19,11 @@ public final class rr {
         if (this != obj) {
             if (obj instanceof rr) {
                 rr rrVar = (rr) obj;
-                if (uu5.a(this.a, rrVar.a)) {
+                if (vu5.a(this.a, rrVar.a)) {
                     String str = Build.MODEL;
-                    if (uu5.a(str, str)) {
+                    if (vu5.a(str, str)) {
                         String str2 = Build.VERSION.RELEASE;
-                        if (!uu5.a(str2, str2) || !this.b.equals(rrVar.b)) {
+                        if (!vu5.a(str2, str2) || !this.b.equals(rrVar.b)) {
                             return false;
                         }
                         return true;
@@ -39,10 +39,10 @@ public final class rr {
 
     public final int hashCode() {
         int j = et2.j((((Build.MODEL.hashCode() + (this.a.hashCode() * 31)) * 31) + 48517567) * 31, 31, Build.VERSION.RELEASE);
-        return this.b.hashCode() + ((gh6.LOG_ENVIRONMENT_PROD.hashCode() + j) * 31);
+        return this.b.hashCode() + ((hh6.LOG_ENVIRONMENT_PROD.hashCode() + j) * 31);
     }
 
     public final String toString() {
-        return "ApplicationInfo(appId=" + this.a + ", deviceModel=" + Build.MODEL + ", sessionSdkVersion=3.0.8, osVersion=" + Build.VERSION.RELEASE + ", logEnvironment=" + gh6.LOG_ENVIRONMENT_PROD + ", androidAppInfo=" + this.b + ')';
+        return "ApplicationInfo(appId=" + this.a + ", deviceModel=" + Build.MODEL + ", sessionSdkVersion=3.0.8, osVersion=" + Build.VERSION.RELEASE + ", logEnvironment=" + hh6.LOG_ENVIRONMENT_PROD + ", androidAppInfo=" + this.b + ')';
     }
 }

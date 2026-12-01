@@ -24,14 +24,14 @@ public final class um1 implements Runnable {
             default:
                 ov1 ov1Var = this.b;
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ov1Var.Da, ov1Var.getParentActivity());
-                String M0 = ue6.M0(2131689472, null);
+                String M0 = ve6.M0(2131689472, null);
                 hd hdVar = alertDialog$Builder.a;
                 hdVar.S = M0;
-                String M02 = ue6.M0(2131747550, null);
+                String M02 = ve6.M0(2131747550, null);
                 fg7 fg7Var = this.c;
                 alertDialog$Builder.j(M02, new zf(ov1Var, fg7Var, this.d, this.e, (byte) 1));
-                alertDialog$Builder.g(ue6.M0(2131752562, null), null);
-                hdVar.U = ue6.M0(2131745405, null);
+                alertDialog$Builder.g(ve6.M0(2131752562, null), null);
+                hdVar.U = ve6.M0(2131745405, null);
                 ov1Var.showDialog(hdVar);
                 fg7Var.z2 = 0;
                 fg7.e1().edit().putInt("secretWebpage2", fg7Var.z2).commit();

@@ -14,7 +14,7 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.util.HashSet;
-public final class sb6 extends FrameLayout implements ssb {
+public final class sb6 extends FrameLayout implements vsb {
     public final ub6 E;
     public final nh0 a;
     public final SpannableStringBuilder b;
@@ -22,7 +22,7 @@ public final class sb6 extends FrameLayout implements ssb {
     public final TextView d;
     public final th2 e;
     public final TextView f;
-    public final l3a h;
+    public final o3a h;
     public final qb6 n;
     public boolean r;
     public float s;
@@ -36,7 +36,7 @@ public final class sb6 extends FrameLayout implements ssb {
         int i2;
         this.E = ub6Var;
         LinearLayout linearLayout = new LinearLayout(context);
-        if (ue6.a0) {
+        if (ve6.a0) {
             i = 5;
         } else {
             i = 3;
@@ -45,49 +45,49 @@ public final class sb6 extends FrameLayout implements ssb {
         linearLayout.setImportantForAccessibility(4);
         TextView textView = new TextView(context);
         et2.s(textView, 1, 15.0f);
-        int i3 = zsb.L6;
-        xtb.X(textView, i3, null);
-        if (ue6.a0) {
+        int i3 = ctb.L6;
+        aub.X(textView, i3, null);
+        if (ve6.a0) {
             i2 = 5;
         } else {
             i2 = 3;
         }
         textView.setGravity(i2);
-        textView.setText(ue6.N0("LiteBatteryTitle"));
-        linearLayout.addView(textView, rxe.r(-2, -2, 16));
+        textView.setText(ve6.N0("LiteBatteryTitle"));
+        linearLayout.addView(textView, uxe.r(-2, -2, 16));
         th2 th2Var = new th2(context, true, false, false);
-        th2Var.w = zsb.b0(gl.M(4.0f), zsb.p1(0.15f, zsb.w0(null, i3, false)));
+        th2Var.w = ctb.b0(gl.M(4.0f), ctb.p1(0.15f, ctb.w0(null, i3, false)));
         this.c = th2Var;
         th2Var.setTypeface(gl.o());
         th2Var.setPadding(gl.M(5.33f), gl.M(2.0f), gl.M(5.33f), gl.M(2.0f));
         th2Var.setTextSize(gl.M(12.0f));
-        xtb.U(th2Var, i3, null);
-        linearLayout.addView(th2Var, rxe.t(-2, 17, 16, 6, 1, 0, 0));
-        addView(linearLayout, rxe.d(-1, -2.0f, 55, 21.0f, 17.0f, 21.0f, 0.0f));
-        l3a l3aVar = new l3a(null, context, true);
-        this.h = l3aVar;
-        l3aVar.setReportChanges(true);
-        l3aVar.setDelegate(new sq3(this));
-        l3aVar.setProgress(mb6.c() / 100.0f);
-        l3aVar.setImportantForAccessibility(2);
-        addView(l3aVar, rxe.d(-1, 44.0f, 48, 6.0f, 68.0f, 6.0f, 0.0f));
+        aub.U(th2Var, i3, null);
+        linearLayout.addView(th2Var, uxe.t(-2, 17, 16, 6, 1, 0, 0));
+        addView(linearLayout, uxe.d(-1, -2.0f, 55, 21.0f, 17.0f, 21.0f, 0.0f));
+        o3a o3aVar = new o3a(null, context, true);
+        this.h = o3aVar;
+        o3aVar.setReportChanges(true);
+        o3aVar.setDelegate(new tq3(this));
+        o3aVar.setProgress(mb6.c() / 100.0f);
+        o3aVar.setImportantForAccessibility(2);
+        addView(o3aVar, uxe.d(-1, 44.0f, 48, 6.0f, 68.0f, 6.0f, 0.0f));
         FrameLayout frameLayout = new FrameLayout(context);
         frameLayout.setImportantForAccessibility(4);
         TextView textView2 = new TextView(context);
         this.d = textView2;
         textView2.setTextSize(1, 13.0f);
-        int i4 = zsb.y6;
-        textView2.setTextColor(zsb.w0(null, i4, false));
+        int i4 = ctb.y6;
+        textView2.setTextColor(ctb.w0(null, i4, false));
         textView2.setGravity(3);
-        textView2.setText(ue6.M0(2131748620, null));
-        frameLayout.addView(textView2, rxe.e(-2, -2, 19));
+        textView2.setText(ve6.M0(2131748620, null));
+        frameLayout.addView(textView2, uxe.e(-2, -2, 19));
         th2 th2Var2 = new th2(this, context);
         this.e = th2Var2;
         th2Var2.b(0.45f, 240L, q53.h);
         th2Var2.setGravity(1);
         th2Var2.setTextSize(gl.M(13.0f));
-        xtb.U(th2Var2, zsb.n6, null);
-        frameLayout.addView(th2Var2, rxe.e(-2, -2, 17));
+        aub.U(th2Var2, ctb.n6, null);
+        frameLayout.addView(th2Var2, uxe.e(-2, -2, 17));
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("b");
         this.b = spannableStringBuilder;
         nh0 nh0Var = new nh0();
@@ -99,11 +99,11 @@ public final class sb6 extends FrameLayout implements ssb {
         TextView textView3 = new TextView(context);
         this.f = textView3;
         textView3.setTextSize(1, 13.0f);
-        textView3.setTextColor(zsb.w0(null, i4, false));
+        textView3.setTextColor(ctb.w0(null, i4, false));
         textView3.setGravity(5);
-        textView3.setText(ue6.M0(2131748619, null));
-        frameLayout.addView(textView3, rxe.e(-2, -2, 21));
-        addView(frameLayout, rxe.d(-1, -2.0f, 55, 21.0f, 52.0f, 21.0f, 0.0f));
+        textView3.setText(ve6.M0(2131748619, null));
+        frameLayout.addView(textView3, uxe.e(-2, -2, 21));
+        addView(frameLayout, uxe.d(-1, -2.0f, 55, 21.0f, 52.0f, 21.0f, 0.0f));
         this.n = new qb6(this, (byte) 0);
         a();
     }
@@ -117,20 +117,20 @@ public final class sb6 extends FrameLayout implements ssb {
         th2 th2Var = this.e;
         th2Var.a();
         if (c <= 0) {
-            th2Var.c(ue6.M0(2131748622, null), !ue6.a0, true);
+            th2Var.c(ve6.M0(2131748622, null), !ve6.a0, true);
         } else if (c >= 100) {
-            th2Var.c(ue6.M0(2131748621, null), !ue6.a0, true);
+            th2Var.c(ve6.M0(2131748621, null), !ve6.a0, true);
         } else {
             float f3 = c;
             this.a.a(true, f3 / 100.0f);
-            th2Var.c(gl.H2(ue6.M0(2131748613, null), TextUtils.concat(String.format("%d%% ", Integer.valueOf(Math.round(f3))), this.b), "%s"), !ue6.a0, true);
+            th2Var.c(gl.H2(ve6.M0(2131748613, null), TextUtils.concat(String.format("%d%% ", Integer.valueOf(Math.round(f3))), this.b), "%s"), !ve6.a0, true);
         }
         if (mb6.f()) {
             i = 2131748619;
         } else {
             i = 2131748620;
         }
-        String upperCase = ue6.M0(i, null).toUpperCase();
+        String upperCase = ve6.M0(i, null).toUpperCase();
         th2 th2Var2 = this.c;
         th2Var2.setText(upperCase);
         if (c > 0 && c < 100) {
@@ -148,7 +148,7 @@ public final class sb6 extends FrameLayout implements ssb {
             } else {
                 f2 = 0.0f;
             }
-            vo8.t(animate.alpha(f2), q53.h, 220L);
+            yo8.t(animate.alpha(f2), q53.h, 220L);
         }
         if (c >= 100) {
             f = 1.0f;
@@ -178,16 +178,16 @@ public final class sb6 extends FrameLayout implements ssb {
                     switch (b) {
                         case 0:
                             TextView textView = sb6Var.f;
-                            int w0 = zsb.w0(null, zsb.y6, false);
-                            int w02 = zsb.w0(null, zsb.n6, false);
+                            int w0 = ctb.w0(null, ctb.y6, false);
+                            int w02 = ctb.w0(null, ctb.n6, false);
                             float floatValue = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
                             sb6Var.s = floatValue;
                             textView.setTextColor(yn2.f(floatValue, w0, w02));
                             return;
                         default:
                             TextView textView2 = sb6Var.d;
-                            int w03 = zsb.w0(null, zsb.y6, false);
-                            int w04 = zsb.w0(null, zsb.n6, false);
+                            int w03 = ctb.w0(null, ctb.y6, false);
+                            int w04 = ctb.w0(null, ctb.n6, false);
                             float floatValue2 = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
                             sb6Var.x = floatValue2;
                             textView2.setTextColor(yn2.f(floatValue2, w03, w04));
@@ -226,16 +226,16 @@ public final class sb6 extends FrameLayout implements ssb {
                     switch (b) {
                         case 0:
                             TextView textView = sb6Var.f;
-                            int w0 = zsb.w0(null, zsb.y6, false);
-                            int w02 = zsb.w0(null, zsb.n6, false);
+                            int w0 = ctb.w0(null, ctb.y6, false);
+                            int w02 = ctb.w0(null, ctb.n6, false);
                             float floatValue = ((Float) valueAnimator22.getAnimatedValue()).floatValue();
                             sb6Var.s = floatValue;
                             textView.setTextColor(yn2.f(floatValue, w0, w02));
                             return;
                         default:
                             TextView textView2 = sb6Var.d;
-                            int w03 = zsb.w0(null, zsb.y6, false);
-                            int w04 = zsb.w0(null, zsb.n6, false);
+                            int w03 = ctb.w0(null, ctb.y6, false);
+                            int w04 = ctb.w0(null, ctb.n6, false);
                             float floatValue2 = ((Float) valueAnimator22.getAnimatedValue()).floatValue();
                             sb6Var.x = floatValue2;
                             textView2.setTextColor(yn2.f(floatValue2, w03, w04));
@@ -252,7 +252,7 @@ public final class sb6 extends FrameLayout implements ssb {
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(zsb.y6));
+        hashSet.add(Integer.valueOf(ctb.y6));
     }
 
     @Override
@@ -285,16 +285,16 @@ public final class sb6 extends FrameLayout implements ssb {
             try {
                 ValueAnimator valueAnimator2 = this.w;
                 if (valueAnimator2 == null || !valueAnimator2.isRunning()) {
-                    textView.setTextColor(yn2.f(this.s, zsb.w0(null, zsb.y6, false), zsb.w0(null, zsb.n6, false)));
+                    textView.setTextColor(yn2.f(this.s, ctb.w0(null, ctb.y6, false), ctb.w0(null, ctb.n6, false)));
                 }
             } catch (Exception e) {
-                zd4.g(e, true);
+                ae4.g(e, true);
                 return;
             }
         }
         TextView textView2 = this.d;
         if (textView2 != null && ((valueAnimator = this.y) == null || !valueAnimator.isRunning())) {
-            textView2.setTextColor(yn2.f(this.x, zsb.w0(null, zsb.y6, false), zsb.w0(null, zsb.n6, false)));
+            textView2.setTextColor(yn2.f(this.x, ctb.w0(null, ctb.y6, false), ctb.w0(null, ctb.n6, false)));
         }
         th2 th2Var = this.c;
         if (th2Var != null) {

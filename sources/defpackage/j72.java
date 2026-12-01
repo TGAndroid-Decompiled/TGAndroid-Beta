@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.EditTextBoldCursor;
-public final class j72 implements x24 {
+public final class j72 implements y24 {
     public final b82 a;
 
     public j72(b82 b82Var) {
@@ -65,8 +65,8 @@ public final class j72 implements x24 {
     @Override
     public final boolean l() {
         EditTextBoldCursor editField;
-        lm8 lm8Var = this.a.s1;
-        if (lm8Var == null || (editField = lm8Var.getEditField()) == null) {
+        om8 om8Var = this.a.s1;
+        if (om8Var == null || (editField = om8Var.getEditField()) == null) {
             return false;
         }
         editField.dispatchKeyEvent(new KeyEvent(0, 67));
@@ -76,8 +76,8 @@ public final class j72 implements x24 {
     @Override
     public final void m(String str) {
         EditTextBoldCursor editField;
-        lm8 lm8Var = this.a.s1;
-        if (lm8Var == null || (editField = lm8Var.getEditField()) == null) {
+        om8 om8Var = this.a.s1;
+        if (om8Var == null || (editField = om8Var.getEditField()) == null) {
             return;
         }
         int selectionEnd = editField.getSelectionEnd();
@@ -85,12 +85,12 @@ public final class j72 implements x24 {
             selectionEnd = 0;
         }
         try {
-            CharSequence m = yw3.m(str, editField.getPaint().getFontMetricsInt(), false, null, 0);
+            CharSequence m = zw3.m(str, editField.getPaint().getFontMetricsInt(), false, null, 0);
             editField.setText(editField.getText().insert(selectionEnd, m));
             int length = selectionEnd + m.length();
             editField.setSelection(length, length);
         } catch (Exception e) {
-            zd4.g(e, true);
+            ae4.g(e, true);
         }
     }
 
@@ -98,12 +98,12 @@ public final class j72 implements x24 {
     public final void n() {
         b82 b82Var = this.a;
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, b82Var.c, b82Var.getContext());
-        String M0 = ue6.M0(2131752025, null);
+        String M0 = ve6.M0(2131752025, null);
         hd hdVar = alertDialog$Builder.a;
         hdVar.S = M0;
-        hdVar.U = ue6.M0(2131752026, null);
-        alertDialog$Builder.j(ue6.M0(2131752056, null), new fe1(this, (byte) 19));
-        alertDialog$Builder.g(ue6.M0(2131752562, null), null);
+        hdVar.U = ve6.M0(2131752026, null);
+        alertDialog$Builder.j(ve6.M0(2131752056, null), new fe1(this, (byte) 19));
+        alertDialog$Builder.g(ve6.M0(2131752562, null), null);
         alertDialog$Builder.o();
     }
 
@@ -116,8 +116,8 @@ public final class j72 implements x24 {
     public final void w(long j, TLRPC.Document document, String str, boolean z) {
         EditTextBoldCursor editField;
         gm gmVar;
-        lm8 lm8Var = this.a.s1;
-        if (lm8Var == null || (editField = lm8Var.getEditField()) == null) {
+        om8 om8Var = this.a.s1;
+        if (om8Var == null || (editField = om8Var.getEditField()) == null) {
             return;
         }
         int selectionEnd = editField.getSelectionEnd();
@@ -137,7 +137,7 @@ public final class j72 implements x24 {
             int length = selectionEnd + spannableString.length();
             editField.setSelection(length, length);
         } catch (Exception e) {
-            zd4.g(e, true);
+            ae4.g(e, true);
         }
     }
 
@@ -147,23 +147,15 @@ public final class j72 implements x24 {
     }
 
     @Override
-    public final void p() {
-    }
-
-    @Override
-    public final void t() {
-    }
-
-    @Override
-    public final void v() {
-    }
-
-    @Override
-    public final void g(cbc cbcVar) {
+    public final void g(fbc fbcVar) {
     }
 
     @Override
     public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
+    }
+
+    @Override
+    public final void p() {
     }
 
     @Override
@@ -176,6 +168,14 @@ public final class j72 implements x24 {
 
     @Override
     public final void s(ArrayList arrayList) {
+    }
+
+    @Override
+    public final void t() {
+    }
+
+    @Override
+    public final void v() {
     }
 
     @Override
@@ -195,6 +195,6 @@ public final class j72 implements x24 {
     }
 
     @Override
-    public final void x(View view, TLRPC.Document document, String str, Object obj, v77 v77Var, boolean z, int i) {
+    public final void x(View view, TLRPC.Document document, String str, Object obj, w77 w77Var, boolean z, int i) {
     }
 }

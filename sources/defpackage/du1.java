@@ -5,22 +5,22 @@ import android.os.Bundle;
 import android.util.SparseArray;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
-public final class du1 extends crb {
+public final class du1 extends frb {
     public ov1 w0;
 
     @Override
-    public final void H(int i, int i2, z77 z77Var) {
+    public final void H(int i, int i2, a87 a87Var) {
         a aVar;
         a aVar2;
-        u77 S6;
+        v77 S6;
         ov1 ov1Var = this.w0;
         if (ov1Var != null) {
             int min = Math.min(i2, ov1Var.getMessagesController().l4.W1.f() + i);
-            if (z77Var.c1() != 0 && (S6 = this.w0.S6(z77Var.c1())) != null && !S6.i) {
-                z77Var = S6.h;
+            if (a87Var.c1() != 0 && (S6 = this.w0.S6(a87Var.c1())) != null && !S6.i) {
+                a87Var = S6.h;
             }
-            if (z77Var != null) {
-                dv1 b = dv1.b(i, min, z77Var);
+            if (a87Var != null) {
+                dv1 b = dv1.b(i, min, a87Var);
                 if (b.i != null) {
                     as1 as1Var = this.w0.a0;
                     boolean z = false;
@@ -32,7 +32,7 @@ public final class du1 extends crb {
                                 this.w0.K5(false);
                             }
                         }
-                        this.w0.cc(z77Var, b);
+                        this.w0.cc(a87Var, b);
                         as1 as1Var2 = this.w0.a0;
                         if (as1Var2 != null) {
                             as1Var2.o1();
@@ -42,14 +42,14 @@ public final class du1 extends crb {
                     }
                     ov1 ov1Var2 = this.w0;
                     ov1Var2.D5 = b;
-                    ov1Var2.F5 = z77Var;
+                    ov1Var2.F5 = a87Var;
                     if (ov1Var2.h != null) {
                         z = true;
                     }
-                    ov1Var2.x5 = new d87(z, ov1Var2.Y7(), ae2.p0(this.w0.e));
+                    ov1Var2.x5 = new e87(z, ov1Var2.Y7(), ae2.p0(this.w0.e));
                     ov1 ov1Var3 = this.w0;
-                    ov1Var3.x5.f(ov1Var3.F5, ov1Var3.S6(z77Var.c1()), this.w0.a(), this.w0.D5);
-                    Bundle j = nf4.j(3, "onlySelect", "dialogsType", true);
+                    ov1Var3.x5.f(ov1Var3.F5, ov1Var3.S6(a87Var.c1()), this.w0.a(), this.w0.D5);
+                    Bundle j = of4.j(3, "onlySelect", "dialogsType", true);
                     j.putBoolean("quote", true);
                     j.putInt("messagesCount", 1);
                     j.putBoolean("canSelectTopics", true);
@@ -68,8 +68,8 @@ public final class du1 extends crb {
         ov1 ov1Var2 = this.w0;
         if ((ov1Var2 == null || ov1Var2.a() != 489000) && (ov1Var = this.w0) != null) {
             if (bh3.B(ov1Var.a()) || !this.w0.Y7()) {
-                irb irbVar = this.W;
-                if (irbVar != null && ((yc2) irbVar).getMessageObject() != null && ((yc2) this.W).getMessageObject().k != null && ((yc2) this.W).getMessageObject().k.noforwards) {
+                lrb lrbVar = this.W;
+                if (lrbVar != null && ((yc2) lrbVar).getMessageObject() != null && ((yc2) this.W).getMessageObject().k != null && ((yc2) this.W).getMessageObject().k.noforwards) {
                     return false;
                 }
                 return true;
@@ -120,7 +120,7 @@ public final class du1 extends crb {
     }
 
     @Override
-    public final vsb p() {
+    public final ysb p() {
         ov1 ov1Var = this.w0;
         if (ov1Var != null) {
             return ov1Var.Da;
@@ -130,6 +130,6 @@ public final class du1 extends crb {
 
     @Override
     public final int s(int i) {
-        return zsb.v0(i, this.w0.Da);
+        return ctb.v0(i, this.w0.Da);
     }
 }

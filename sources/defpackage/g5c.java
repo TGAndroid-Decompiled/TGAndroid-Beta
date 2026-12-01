@@ -1,46 +1,38 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class g5c extends Drawable {
-    public final Paint a = new Paint(1);
-    public final RectF b = new RectF();
-    public final int c;
-    public final n5c d;
+import j$.util.Objects;
+import java.util.ArrayList;
+public final class g5c implements nhc {
+    public final q5c a;
+    public final String b;
+    public final long c;
+    public final Boolean d;
 
-    public g5c(n5c n5cVar, int i) {
-        this.d = n5cVar;
-        this.c = i;
+    public g5c(q5c q5cVar, String str, long j, Boolean bool) {
+        this.a = q5cVar;
+        this.b = str;
+        this.c = j;
+        this.d = bool;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        RectF rectF = this.b;
-        rectF.set(bounds);
-        float f = this.c;
-        rectF.inset(f, f);
-        float height = rectF.height() / 2.0f;
-        int v0 = zsb.v0(zsb.O5, this.d.e);
-        Paint paint = this.a;
-        paint.setColor(v0);
-        canvas.drawRoundRect(rectF, height, height, paint);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void a(Object obj, Object obj2, Object obj3) {
+        ArrayList arrayList = (ArrayList) obj;
+        u3c u3cVar = (u3c) obj2;
+        Integer num = (Integer) obj3;
+        q5c q5cVar = this.a;
+        ArrayList arrayList2 = q5cVar.N;
+        boolean z = false;
+        q5cVar.O = 0;
+        if (this.b.equals(q5cVar.M)) {
+            if (this.c == q5cVar.V) {
+                if (Objects.equals(this.d, q5cVar.W)) {
+                    arrayList2.addAll(arrayList);
+                    q5cVar.Q = u3cVar;
+                    q5cVar.R = (u3cVar == null || arrayList2.size() >= num.intValue()) ? true : true;
+                    q5cVar.n();
+                }
+            }
+        }
     }
 }

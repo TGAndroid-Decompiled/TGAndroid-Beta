@@ -1,42 +1,68 @@
 package defpackage;
-
-import android.os.IBinder;
-import android.os.IInterface;
-public final class gxd extends s25 {
-    @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+public abstract class gxd {
+    public static boolean a(String str, String str2) {
+        char charAt;
+        char charAt2;
+        char c;
+        int length = str.length();
+        if (str != str2) {
+            if (length == str2.length()) {
+                for (int i = 0; i < length; i++) {
+                    if (str.charAt(i) == str2.charAt(i) || ((c = (char) ((charAt | ' ') - 97)) < 26 && c == ((char) ((charAt2 | ' ') - 97)))) {
+                    }
+                }
+                return true;
+            }
+            return false;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cloudmessaging.internal.ICloudMessagingService");
-        if (queryLocalInterface instanceof h3e) {
-            return (h3e) queryLocalInterface;
-        }
-        return new h3e(iBinder);
-    }
-
-    @Override
-    public final ga4[] f() {
-        return mud.b;
-    }
-
-    @Override
-    public final int i() {
-        return 261200000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.cloudmessaging.internal.ICloudMessagingService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.cloudmessaging.service.START";
-    }
-
-    @Override
-    public final boolean x() {
         return true;
+    }
+
+    public static boolean b(char c) {
+        if (c >= 'A' && c <= 'Z') {
+            return true;
+        }
+        return false;
+    }
+
+    public static String c(String str) {
+        int length = str.length();
+        int i = 0;
+        while (i < length) {
+            if (b(str.charAt(i))) {
+                char[] charArray = str.toCharArray();
+                while (i < length) {
+                    char c = charArray[i];
+                    if (b(c)) {
+                        charArray[i] = (char) (c ^ ' ');
+                    }
+                    i++;
+                }
+                return String.valueOf(charArray);
+            }
+            i++;
+        }
+        return str;
+    }
+
+    public static String d(String str) {
+        int length = str.length();
+        int i = 0;
+        while (i < length) {
+            char charAt = str.charAt(i);
+            if (charAt >= 'a' && charAt <= 'z') {
+                char[] charArray = str.toCharArray();
+                while (i < length) {
+                    char c = charArray[i];
+                    if (c >= 'a' && c <= 'z') {
+                        charArray[i] = (char) (c ^ ' ');
+                    }
+                    i++;
+                }
+                return String.valueOf(charArray);
+            }
+            i++;
+        }
+        return str;
     }
 }

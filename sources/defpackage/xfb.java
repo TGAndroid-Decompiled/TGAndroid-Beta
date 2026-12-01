@@ -1,76 +1,26 @@
 package defpackage;
 
-import android.app.Activity;
-import android.app.Dialog;
-import org.telegram.ui.ActionBar.e;
-public final class xfb extends e {
+import android.animation.ValueAnimator;
+public final class xfb implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final rgb b;
+    public final ugb b;
 
-    public xfb(rgb rgbVar, byte b) {
-        super(null);
+    public xfb(ugb ugbVar, byte b) {
         this.a = b;
+        this.b = ugbVar;
+    }
+
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        ugb ugbVar = this.b;
         switch (b) {
-            case 1:
-                this.b = rgbVar;
-                super(null);
-                this.currentAccount = rgbVar.c;
+            case 0:
+                ugbVar.d1.m();
                 return;
             default:
-                this.b = rgbVar;
+                ugbVar.n0();
                 return;
-        }
-    }
-
-    @Override
-    public final Activity getParentActivity() {
-        byte b = this.a;
-        rgb rgbVar = this.b;
-        switch (b) {
-            case 0:
-                return rgbVar.b;
-            default:
-                return rgbVar.b;
-        }
-    }
-
-    @Override
-    public final vsb getResourceProvider() {
-        byte b = this.a;
-        rgb rgbVar = this.b;
-        switch (b) {
-            case 0:
-                return new bv0(rgbVar.a, (byte) 8);
-            default:
-                return new bv0(rgbVar.a, (byte) 9);
-        }
-    }
-
-    @Override
-    public final boolean isLightStatusBar() {
-        byte b = this.a;
-        return false;
-    }
-
-    @Override
-    public final boolean presentFragment(e eVar) {
-        switch (this.a) {
-            case 0:
-                this.b.T();
-                return false;
-            default:
-                return super.presentFragment(eVar);
-        }
-    }
-
-    @Override
-    public final Dialog showDialog(Dialog dialog) {
-        switch (this.a) {
-            case 1:
-                dialog.show();
-                return dialog;
-            default:
-                return super.showDialog(dialog);
         }
     }
 }

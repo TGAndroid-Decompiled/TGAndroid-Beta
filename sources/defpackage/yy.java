@@ -15,8 +15,8 @@ public final class yy implements Runnable {
     @Override
     public final void run() {
         yc2 yc2Var;
-        z77 messageObject;
-        o69[] o69VarArr;
+        a87 messageObject;
+        r69[] r69VarArr;
         byte b = this.a;
         ov1 ov1Var = this.b;
         switch (b) {
@@ -53,7 +53,7 @@ public final class yy implements Runnable {
                 ov1Var.n8 = null;
                 return;
             case 6:
-                FrameLayout.LayoutParams e = rxe.e(-1, -2, 87);
+                FrameLayout.LayoutParams e = uxe.e(-1, -2, 87);
                 e.bottomMargin = ov1Var.a0.getMeasuredHeight();
                 ov1Var.m1.addView(ov1Var.N1, e);
                 ov1Var.N1.setTranslationY(-gl.n);
@@ -71,13 +71,13 @@ public final class yy implements Runnable {
                 return;
             case 10:
                 vm1 vm1Var = new vm1(ov1Var, (byte) 13);
-                if (a6d.A()) {
+                if (d6d.A()) {
                     vm1Var.run();
                     return;
                 }
-                woa woaVar = new woa(vm1Var, (byte) 20);
-                a6d.h.add(woaVar);
-                gl.e3(woaVar, 150L);
+                zoa zoaVar = new zoa(vm1Var, (byte) 20);
+                d6d.h.add(zoaVar);
+                gl.e3(zoaVar, 150L);
                 return;
             case 11:
                 ov1Var.V4();
@@ -122,20 +122,20 @@ public final class yy implements Runnable {
                 return;
             case 19:
                 if (!ov1Var.A3 && ov1Var.A0 != null && ov1Var.getParentActivity() != null && ov1Var.fragmentView != null) {
-                    asc ascVar = ov1Var.K2;
-                    if (ascVar != null) {
-                        if (ascVar.W) {
+                    dsc dscVar = ov1Var.K2;
+                    if (dscVar != null) {
+                        if (dscVar.W) {
                             return;
                         }
                     } else {
                         cu1 cu1Var = ov1Var.m1;
                         int indexOfChild = cu1Var.indexOfChild(ov1Var.U);
                         if (indexOfChild != -1) {
-                            asc ascVar2 = new asc(ov1Var.getParentActivity());
-                            ov1Var.K2 = ascVar2;
-                            ascVar2.setPadding(gl.M(8.0f), 0, gl.M(8.0f), 0);
+                            dsc dscVar2 = new dsc(ov1Var.getParentActivity());
+                            ov1Var.K2 = dscVar2;
+                            dscVar2.setPadding(gl.M(8.0f), 0, gl.M(8.0f), 0);
                             ov1Var.K2.l(ov1Var.L);
-                            cu1Var.addView(ov1Var.K2, indexOfChild + 1, rxe.e(-1, 150, 55));
+                            cu1Var.addView(ov1Var.K2, indexOfChild + 1, uxe.e(-1, 150, 55));
                         } else {
                             return;
                         }
@@ -144,20 +144,20 @@ public final class yy implements Runnable {
                     for (int i2 = 0; i2 < childCount; i2++) {
                         View childAt = ov1Var.A0.getChildAt(i2);
                         if ((childAt instanceof yc2) && (messageObject = (yc2Var = (yc2) childAt).getMessageObject()) != null && messageObject.O3() && messageObject.p4()) {
-                            asc ascVar3 = ov1Var.K2;
-                            int[] iArr = (int[]) ascVar3.Z0;
-                            if (ascVar3.getParent() instanceof View) {
+                            dsc dscVar3 = ov1Var.K2;
+                            int[] iArr = (int[]) dscVar3.Z0;
+                            if (dscVar3.getParent() instanceof View) {
                                 yc2Var.getLocationInWindow(iArr);
                                 int i3 = iArr[0];
                                 int i4 = iArr[1];
-                                ((View) ascVar3.getParent()).getLocationInWindow(iArr);
+                                ((View) dscVar3.getParent()).getLocationInWindow(iArr);
                                 float f = i4 - iArr[1];
                                 if (f > gl.M(80.0f)) {
-                                    for (o69 o69Var : (o69[]) ascVar3.Y0) {
-                                        o69Var.I(0, false, false);
-                                        o69Var.start();
+                                    for (r69 r69Var : (r69[]) dscVar3.Y0) {
+                                        r69Var.I(0, false, false);
+                                        r69Var.start();
                                     }
-                                    ascVar3.x(gl.M(5.0f) + yc2Var.getChecksX() + (i3 - iArr[0]), f + yc2Var.getChecksY() + gl.M(6.0f), true);
+                                    dscVar3.x(gl.M(5.0f) + yc2Var.getChecksX() + (i3 - iArr[0]), f + yc2Var.getChecksY() + gl.M(6.0f), true);
                                     ov1Var.getMessagesController().v4(0L, "NEWCOMER_TICKS");
                                     return;
                                 }
@@ -184,22 +184,22 @@ public final class yy implements Runnable {
                 return;
             case 23:
                 je2 je2Var = ((je2[]) ov1Var.c0.b)[0];
-                ara araVar = je2Var.d;
-                ara araVar2 = je2Var.e;
+                dra draVar = je2Var.d;
+                dra draVar2 = je2Var.e;
                 ov1Var.U1 = !ov1Var.U1;
-                araVar.setPivotX(0.0f);
-                araVar2.setPivotX(0.0f);
+                draVar.setPivotX(0.0f);
+                draVar2.setPivotX(0.0f);
                 if (ov1Var.U1) {
-                    araVar.animate().alpha(0.0f).scaleX(0.98f).scaleY(0.98f).setDuration(150L).start();
-                    araVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(150L).start();
+                    draVar.animate().alpha(0.0f).scaleX(0.98f).scaleY(0.98f).setDuration(150L).start();
+                    draVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(150L).start();
                 } else {
-                    araVar.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(150L).start();
-                    araVar2.animate().alpha(0.0f).scaleX(0.98f).scaleY(0.98f).setDuration(150L).start();
+                    draVar.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(150L).start();
+                    draVar2.animate().alpha(0.0f).scaleX(0.98f).scaleY(0.98f).setDuration(150L).start();
                 }
                 gl.e3(ov1Var.V1, 6000L);
                 return;
             case 24:
-                p31.b0(ov1Var).I(2131623982, ue6.M0(2131753275, null), ue6.M0(2131753276, null)).j();
+                p31.b0(ov1Var).I(2131623982, ve6.M0(2131753275, null), ve6.M0(2131753276, null)).j();
                 return;
             case 25:
                 ov1Var.l5(false);
@@ -211,11 +211,11 @@ public final class yy implements Runnable {
                 if (ov1Var.getUserConfig().p()) {
                     ov1Var.Fc = null;
                     ov1Var.xd(true);
-                    p31.b0(ov1Var).c(ue6.M0(2131754481, null)).j();
+                    p31.b0(ov1Var).c(ve6.M0(2131754481, null)).j();
                     ov1Var.getMessagesController().n0(true);
                     return;
                 }
-                ov1Var.showDialog(new kp8((e) ov1Var, 3, true));
+                ov1Var.showDialog(new np8((e) ov1Var, 3, true));
                 return;
             case 28:
                 gl.C2(ov1Var.Z0);

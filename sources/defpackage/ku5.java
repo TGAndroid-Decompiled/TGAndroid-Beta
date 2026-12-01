@@ -1,17 +1,20 @@
 package defpackage;
-public final class ku5 {
-    public volatile boolean a;
-    public volatile int b;
+public final class ku5 implements j06 {
+    public static final ku5 a = new Object();
+    public static final fr8 b = new fr8("kotlin.Int", er8.d);
 
-    public final int a() {
-        if (!this.a) {
-            synchronized (this) {
-                if (!this.a) {
-                    this.b = tga.a.getInt("round_video_video_bitrate", 1200000);
-                    this.a = true;
-                }
-            }
-        }
-        return this.b;
+    @Override
+    public final void b(m30 m30Var, Object obj) {
+        m30Var.d(((Number) obj).intValue());
+    }
+
+    @Override
+    public final Object c(pqf pqfVar) {
+        return Integer.valueOf(pqfVar.c());
+    }
+
+    @Override
+    public final lda d() {
+        return b;
     }
 }

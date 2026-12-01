@@ -1,19 +1,20 @@
 package defpackage;
+public final class ttd implements Runnable {
+    public final bzd a;
+    public final hxd b;
 
-import java.util.concurrent.Executor;
-public final class ttd {
-    public static final ttd d = new ttd();
-    public final Runnable a;
-    public final Executor b;
-    public ttd c;
-
-    public ttd() {
-        this.a = null;
-        this.b = null;
+    public ttd(bzd bzdVar, hxd hxdVar) {
+        this.a = bzdVar;
+        this.b = hxdVar;
     }
 
-    public ttd(Runnable runnable, Executor executor) {
-        this.a = runnable;
-        this.b = executor;
+    @Override
+    public final void run() {
+        if (this.a.a == this) {
+            hxd hxdVar = this.b;
+            if (kud.h.f(this.a, this, bzd.h(hxdVar))) {
+                bzd.j(this.a);
+            }
+        }
     }
 }

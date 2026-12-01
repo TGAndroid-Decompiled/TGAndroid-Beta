@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class kx3 extends c86 {
+public final class kx3 extends d86 {
     public final byte q;
     public final Object r;
 
@@ -20,14 +20,14 @@ public final class kx3 extends c86 {
                 ((nx3) obj).j3 = true;
                 return;
             case 1:
-                ((w34) obj).g0 = true;
+                ((x34) obj).g0 = true;
                 return;
             case 2:
             case 3:
             default:
                 return;
             case 4:
-                ((e6a) obj).y1 = true;
+                ((h6a) obj).y1 = true;
                 return;
         }
     }
@@ -41,19 +41,19 @@ public final class kx3 extends c86 {
                 ((nx3) obj).j3 = false;
                 return;
             case 1:
-                ((w34) obj).g0 = false;
+                ((x34) obj).g0 = false;
                 return;
             case 2:
-                ((x14) obj).Q.g0 = false;
+                ((y14) obj).Q.g0 = false;
                 return;
             case 3:
-                ((s4a) obj).R.y1 = false;
+                ((v4a) obj).R.y1 = false;
                 return;
             case 4:
-                ((e6a) obj).y1 = false;
+                ((h6a) obj).y1 = false;
                 return;
             default:
-                ((s4a) obj).R.y1 = false;
+                ((v4a) obj).R.y1 = false;
                 return;
         }
     }

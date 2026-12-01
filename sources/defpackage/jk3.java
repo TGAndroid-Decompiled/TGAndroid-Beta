@@ -7,7 +7,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PhotoViewer;
-public final class jk3 implements xq5 {
+public final class jk3 implements yq5 {
     public final yk3 a;
 
     public jk3(yk3 yk3Var) {
@@ -24,8 +24,8 @@ public final class jk3 implements xq5 {
 
     @Override
     public final void O(boolean z, boolean z2) {
-        vsb vsbVar;
-        vsb vsbVar2;
+        ysb ysbVar;
+        ysb ysbVar2;
         int i;
         yk3 yk3Var = this.a;
         h31 h31Var = yk3Var.k4;
@@ -34,33 +34,33 @@ public final class jk3 implements xq5 {
             yk3Var.k4 = null;
         }
         Activity parentActivity = yk3Var.getParentActivity();
-        vsbVar = ((e) yk3Var).resourceProvider;
-        ?? c21Var = new c21(parentActivity, vsbVar);
+        ysbVar = ((e) yk3Var).resourceProvider;
+        ?? c21Var = new c21(parentActivity, ysbVar);
         x21 x21Var = new x21(c21Var, parentActivity);
         c21Var.b = x21Var;
         x21Var.setWillNotDraw(false);
-        c21Var.addView(x21Var, rxe.i(32.0f, 32.0f, 8388627, 12.0f, 8.0f, 12.0f, 8.0f));
+        c21Var.addView(x21Var, uxe.i(32.0f, 32.0f, 8388627, 12.0f, 8.0f, 12.0f, 8.0f));
         ne0 ne0Var = new ne0(parentActivity);
         c21Var.c = ne0Var;
         ne0Var.setRoundRadius(gl.M(14.0f));
-        x21Var.addView(ne0Var, rxe.e(28, 28, 17));
+        x21Var.addView(ne0Var, uxe.e(28, 28, 17));
         hn hnVar = new hn(parentActivity, false, false, false);
         c21Var.d = hnVar;
         hnVar.setTypeface(Typeface.SANS_SERIF);
         hnVar.setTextSize(gl.M(15.0f));
         hnVar.setPadding(0, gl.M(8.0f), 0, gl.M(8.0f));
-        c21Var.addView(hnVar, rxe.i(-2.0f, 18.0f, 8388627, 56.0f, 0.0f, 8.0f, 0.0f));
-        c21Var.setTextColor(c21Var.getThemedColor(zsb.yj));
-        c21Var.setBackground(c21Var.getThemedColor(zsb.wj));
+        c21Var.addView(hnVar, uxe.i(-2.0f, 18.0f, 8388627, 56.0f, 0.0f, 8.0f, 0.0f));
+        c21Var.setTextColor(c21Var.getThemedColor(ctb.yj));
+        c21Var.setBackground(c21Var.getThemedColor(ctb.wj));
         if (z) {
             ne0Var.setImageBitmap(yk3Var.h4.r);
         } else {
             ne0Var.setImageBitmap(PhotoViewer.r0().B4.n());
         }
         Activity parentActivity2 = yk3Var.getParentActivity();
-        vsbVar2 = ((e) yk3Var).resourceProvider;
-        f31 f31Var = new f31(vsbVar2, parentActivity2, true);
-        f31Var.e(ue6.M0(2131743207, null));
+        ysbVar2 = ((e) yk3Var).resourceProvider;
+        f31 f31Var = new f31(ysbVar2, parentActivity2, true);
+        f31Var.e(ve6.M0(2131743207, null));
         f31Var.b = new ie3(this, (byte) 8);
         c21Var.setButton(f31Var);
         c21Var.getButton().setVisibility(8);
@@ -69,7 +69,7 @@ public final class jk3 implements xq5 {
         } else {
             i = 2131742344;
         }
-        hnVar.c(ue6.M0(i, null), true, true);
+        hnVar.c(ve6.M0(i, null), true, true);
         h31 b = p31.b0(yk3Var).b(c21Var, -1);
         yk3Var.k4 = b;
         b.s = false;
@@ -125,26 +125,26 @@ public final class jk3 implements xq5 {
     }
 
     @Override
-    public final oh8 getCloseIntoObject() {
+    public final rh8 getCloseIntoObject() {
         yk3 yk3Var = this.a;
         h31 h31Var = yk3Var.k4;
         if (h31Var != null) {
             y21 y21Var = (y21) h31Var.e;
-            oh8 oh8Var = new oh8();
+            rh8 rh8Var = new rh8();
             int[] iArr = new int[2];
             ne0 ne0Var = y21Var.c;
             ne0 ne0Var2 = y21Var.c;
             ne0Var.getLocationInWindow(iArr);
-            oh8Var.b = iArr[0];
-            oh8Var.c = iArr[1];
-            oh8Var.d = yk3Var.fragmentView;
+            rh8Var.b = iArr[0];
+            rh8Var.c = iArr[1];
+            rh8Var.d = yk3Var.fragmentView;
             ImageReceiver imageReceiver = ne0Var2.getImageReceiver();
-            oh8Var.a = imageReceiver;
-            oh8Var.e = imageReceiver.p();
-            oh8Var.i = 0;
-            oh8Var.h = oh8Var.a.X0;
-            oh8Var.k = ne0Var2.getScaleX();
-            return oh8Var;
+            rh8Var.a = imageReceiver;
+            rh8Var.e = imageReceiver.p();
+            rh8Var.i = 0;
+            rh8Var.h = rh8Var.a.X0;
+            rh8Var.k = ne0Var2.getScaleX();
+            return rh8Var;
         }
         return null;
     }

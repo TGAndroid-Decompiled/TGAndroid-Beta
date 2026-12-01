@@ -1,108 +1,26 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.messenger.Utilities;
-public final class w2c extends FrameLayout {
+import org.telegram.ui.ActionBar.e;
+public final class w2c implements Runnable {
     public final byte a;
-    public float b;
-    public boolean c;
-    public Object d;
+    public final b3c b;
 
-    public w2c(Context context, byte b) {
-        super(context);
+    public w2c(b3c b3cVar, byte b) {
         this.a = b;
+        this.b = b3cVar;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f = 1.0f;
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        b3c b3cVar = this.b;
+        switch (b) {
             case 0:
-                float f2 = ((1.0f - this.b) * 0.2f) + 0.8f;
-                canvas.save();
-                canvas.scale(f2, f2, getMeasuredHeight() / 2.0f, getMeasuredWidth() / 2.0f);
-                super.dispatchDraw(canvas);
-                canvas.restore();
-                if (isPressed()) {
-                    float f3 = this.b;
-                    if (f3 != 1.0f) {
-                        this.b = Utilities.i(f3 + 0.16f, 1.0f, 0.0f);
-                        invalidate();
-                        return;
-                    }
-                    return;
-                }
+                new np8((e) b3cVar, 11, false).show();
                 return;
             default:
-                super.dispatchDraw(canvas);
-                boolean z = this.c;
-                float f4 = this.b;
-                int i = 1;
-                if (z) {
-                    float f5 = f4 + 0.013333334f;
-                    this.b = f5;
-                    if (f5 > 1.0f) {
-                        this.c = false;
-                        this.b = 1.0f;
-                    } else {
-                        f = f5;
-                    }
-                } else {
-                    f = f4 - 0.013333334f;
-                    this.b = f;
-                    if (f < 0.0f) {
-                        this.c = true;
-                        this.b = 0.0f;
-                        f = 0.0f;
-                    }
-                }
-                TextView textView = (TextView) this.d;
-                float interpolation = q53.f.getInterpolation(f) * gl.M(8.0f);
-                if (ue6.a0) {
-                    i = -1;
-                }
-                textView.setTranslationX(interpolation * i);
-                invalidate();
-                return;
-        }
-    }
-
-    @Override
-    public final void setPressed(boolean z) {
-        ValueAnimator valueAnimator;
-        switch (this.a) {
-            case 0:
-                super.setPressed(z);
-                if (this.c != z) {
-                    this.c = z;
-                    invalidate();
-                    if (z && (valueAnimator = (ValueAnimator) this.d) != null) {
-                        valueAnimator.removeAllListeners();
-                        ((ValueAnimator) this.d).cancel();
-                    }
-                    if (!z) {
-                        float f = this.b;
-                        if (f != 0.0f) {
-                            ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
-                            this.d = ofFloat;
-                            ofFloat.addUpdateListener(new v1c(this, (byte) 1));
-                            ((ValueAnimator) this.d).addListener(new neb(this, (byte) 6));
-                            m00.o(5.0f, (ValueAnimator) this.d);
-                            ((ValueAnimator) this.d).setDuration(350L);
-                            ((ValueAnimator) this.d).start();
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                super.setPressed(z);
+                b3cVar.e.requestFocus();
+                gl.F3(b3cVar.e);
                 return;
         }
     }

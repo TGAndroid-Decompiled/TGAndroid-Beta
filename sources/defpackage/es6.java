@@ -1,3 +1,5 @@
 package defpackage;
-public abstract class es6 {
+
+import android.support.v4.media.session.a;
+public final class es6 extends a {
 }

@@ -1,281 +1,215 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-public abstract class k9d implements IInterface {
-    public final byte a;
-    public final IBinder b;
-    public final String c;
+import j$.util.Objects;
+import java.util.Arrays;
+public abstract class k9d {
+    public static final int[] a = {1, 2, 2, 2, 2, 3, 3, 4, 4, 5, 6, 6, 6, 7, 8, 8};
+    public static final int[] b = {-1, 8000, 16000, 32000, -1, -1, 11025, 22050, 44100, -1, -1, 12000, 24000, 48000, -1, -1};
+    public static final int[] c = {64, 112, 128, 192, 224, 256, 384, 448, 512, 640, 768, 896, 1024, 1152, 1280, 1536, 1920, 2048, 2304, 2560, 2688, 2816, 2823, 2944, 3072, 3840, 4096, 6144, 7680};
+    public static final int[] d = {8000, 16000, 32000, 64000, 128000, 22050, 44100, 88200, 176400, 352800, 12000, 24000, 48000, 96000, 192000, 384000};
+    public static final int[] e = {5, 8, 10, 12};
+    public static final int[] f = {6, 9, 12, 15};
+    public static final int[] g = {2, 4, 6, 8};
+    public static final int[] h = {9, 11, 13, 16};
+    public static final int[] i = {5, 8, 10, 12};
 
-    public k9d(IBinder iBinder, String str, byte b) {
-        this.a = b;
-        this.b = iBinder;
-        this.c = str;
+    public static int a(byte[] r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.k9d.a(byte[]):int");
     }
 
-    public final Parcel P(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            try {
-                this.b.transact(i, parcel, obtain, 0);
-                obtain.readException();
-                return obtain;
-            } catch (RuntimeException e) {
-                obtain.recycle();
-                throw e;
-            }
-        } finally {
-            parcel.recycle();
-        }
-    }
-
-    public final Parcel Q(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            try {
-                this.b.transact(i, parcel, obtain, 0);
-                obtain.readException();
-                return obtain;
-            } catch (RuntimeException e) {
-                obtain.recycle();
-                throw e;
-            }
-        } finally {
-            parcel.recycle();
-        }
-    }
-
-    public final Parcel R() {
-        byte b = this.a;
-        String str = this.c;
-        switch (b) {
-            case 3:
-                Parcel obtain = Parcel.obtain();
-                obtain.writeInterfaceToken(str);
-                return obtain;
-            case 4:
-                Parcel obtain2 = Parcel.obtain();
-                obtain2.writeInterfaceToken(str);
-                return obtain2;
-            case 5:
-                Parcel obtain3 = Parcel.obtain();
-                obtain3.writeInterfaceToken(str);
-                return obtain3;
-            case 6:
-                Parcel obtain4 = Parcel.obtain();
-                obtain4.writeInterfaceToken(str);
-                return obtain4;
-            default:
-                Parcel obtain5 = Parcel.obtain();
-                obtain5.writeInterfaceToken(str);
-                return obtain5;
-        }
-    }
-
-    public final Parcel S(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            try {
-                this.b.transact(i, parcel, obtain, 0);
-                obtain.readException();
-                return obtain;
-            } catch (RuntimeException e) {
-                obtain.recycle();
-                throw e;
-            }
-        } finally {
-            parcel.recycle();
-        }
-    }
-
-    public final Parcel T(Parcel parcel, int i) {
-        byte b = this.a;
-        IBinder iBinder = this.b;
-        switch (b) {
-            case 3:
-                Parcel obtain = Parcel.obtain();
-                try {
-                    try {
-                        iBinder.transact(i, parcel, obtain, 0);
-                        obtain.readException();
-                        return obtain;
-                    } catch (RuntimeException e) {
-                        obtain.recycle();
-                        throw e;
+    public static int b(int i2) {
+        if (i2 != 2147385345 && i2 != -25230976 && i2 != 536864768 && i2 != -14745368) {
+            if (i2 != 1683496997 && i2 != 622876772) {
+                if (i2 != 1078008818 && i2 != -233094848) {
+                    if (i2 != 1908687592 && i2 != -398277519) {
+                        return 0;
                     }
-                } finally {
+                    return 4;
                 }
-            case 7:
-                Parcel obtain2 = Parcel.obtain();
-                try {
-                    try {
-                        iBinder.transact(i, parcel, obtain2, 0);
-                        obtain2.readException();
-                        return obtain2;
-                    } catch (RuntimeException e2) {
-                        obtain2.recycle();
-                        throw e2;
-                    }
-                } finally {
-                }
-            default:
-                Parcel obtain3 = Parcel.obtain();
-                try {
-                    try {
-                        iBinder.transact(i, parcel, obtain3, 0);
-                        obtain3.readException();
-                        return obtain3;
-                    } catch (RuntimeException e3) {
-                        obtain3.recycle();
-                        throw e3;
-                    }
-                } finally {
-                }
-        }
-    }
-
-    public final void U(Parcel parcel) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            this.b.transact(3, parcel, obtain, 0);
-            obtain.readException();
-        } finally {
-            parcel.recycle();
-            obtain.recycle();
-        }
-    }
-
-    public final void V(Parcel parcel, int i) {
-        Parcel obtain;
-        byte b = this.a;
-        IBinder iBinder = this.b;
-        switch (b) {
-            case 3:
-                obtain = Parcel.obtain();
-                try {
-                    iBinder.transact(i, parcel, obtain, 0);
-                    obtain.readException();
-                    return;
-                } finally {
-                }
-            case 4:
-            default:
-                obtain = Parcel.obtain();
-                try {
-                    iBinder.transact(i, parcel, obtain, 0);
-                    obtain.readException();
-                    return;
-                } finally {
-                }
-            case 5:
-                obtain = Parcel.obtain();
-                try {
-                    iBinder.transact(i, parcel, obtain, 0);
-                    obtain.readException();
-                    return;
-                } finally {
-                }
-            case 6:
-                obtain = Parcel.obtain();
-                try {
-                    iBinder.transact(i, parcel, obtain, 0);
-                    obtain.readException();
-                    return;
-                } finally {
-                }
-            case 7:
-                obtain = Parcel.obtain();
-                try {
-                    iBinder.transact(i, parcel, obtain, 0);
-                    obtain.readException();
-                    return;
-                } finally {
-                }
-        }
-    }
-
-    public final void W(Parcel parcel, int i) {
-        try {
-            this.b.transact(i, parcel, null, 1);
-        } finally {
-            parcel.recycle();
-        }
-    }
-
-    public final Parcel X() {
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken(this.c);
-        return obtain;
-    }
-
-    public final Parcel Y(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            try {
-                this.b.transact(i, parcel, obtain, 0);
-                obtain.readException();
-                return obtain;
-            } catch (RuntimeException e) {
-                obtain.recycle();
-                throw e;
+                return 3;
             }
-        } finally {
-            parcel.recycle();
+            return 2;
         }
+        return 1;
     }
 
-    public final Parcel a() {
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken(this.c);
-        return obtain;
-    }
-
-    @Override
-    public final IBinder asBinder() {
-        byte b = this.a;
-        return this.b;
-    }
-
-    public final void b(Parcel parcel, int i) {
-        try {
-            this.b.transact(i, parcel, null, 1);
-        } finally {
-            parcel.recycle();
+    public static ne1 c(byte[] bArr) {
+        byte[] bArr2;
+        byte b2 = bArr[0];
+        if (b2 != Byte.MAX_VALUE && b2 != 100 && b2 != 64 && b2 != 113) {
+            byte[] copyOf = Arrays.copyOf(bArr, bArr.length);
+            byte b3 = copyOf[0];
+            if (b3 == -2 || b3 == -1 || b3 == 37 || b3 == -14 || b3 == -24) {
+                for (int i2 = 0; i2 < copyOf.length - 1; i2 += 2) {
+                    byte b4 = copyOf[i2];
+                    int i3 = i2 + 1;
+                    copyOf[i2] = copyOf[i3];
+                    copyOf[i3] = b4;
+                }
+            }
+            ne1 ne1Var = new ne1(copyOf.length, copyOf);
+            if (copyOf[0] == 31) {
+                ne1 ne1Var2 = new ne1(copyOf.length, copyOf);
+                while (ne1Var2.b() >= 16) {
+                    ne1Var2.n(2);
+                    int f2 = ne1Var2.f(14) & 16383;
+                    int min = Math.min(8 - ne1Var.d, 14);
+                    int i4 = ne1Var.d;
+                    int i5 = (8 - i4) - min;
+                    int i6 = (65280 >> i4) | ((1 << i5) - 1);
+                    byte[] bArr3 = ne1Var.b;
+                    int i7 = ne1Var.c;
+                    byte b5 = (byte) (bArr3[i7] & i6);
+                    bArr3[i7] = b5;
+                    int i8 = 14 - min;
+                    bArr3[i7] = (byte) (b5 | ((f2 >>> i8) << i5));
+                    int i9 = i7 + 1;
+                    while (true) {
+                        bArr2 = ne1Var.b;
+                        if (i8 > 8) {
+                            bArr2[i9] = (byte) (f2 >>> (i8 - 8));
+                            i8 -= 8;
+                            i9++;
+                        }
+                    }
+                    int i10 = 8 - i8;
+                    byte b6 = (byte) (bArr2[i9] & ((1 << i10) - 1));
+                    bArr2[i9] = b6;
+                    bArr2[i9] = (byte) (b6 | ((f2 & ((1 << i8) - 1)) << i10));
+                    ne1Var.n(14);
+                    ne1Var.a();
+                }
+            }
+            ne1Var.j(copyOf.length, copyOf);
+            return ne1Var;
         }
+        return new ne1(bArr.length, bArr);
     }
 
-    public final Parcel c() {
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken(this.c);
-        return obtain;
-    }
-
-    public final void d(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            this.b.transact(i, parcel, obtain, 0);
-            obtain.readException();
-        } finally {
-            parcel.recycle();
-            obtain.recycle();
+    public static int d(int i2) {
+        int i3;
+        if ((i2 & 1) != 0) {
+            i3 = 1;
+        } else {
+            i3 = 0;
         }
-    }
-
-    public final Parcel e() {
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken(this.c);
-        return obtain;
-    }
-
-    public final void f(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            this.b.transact(i, parcel, obtain, 0);
-            obtain.readException();
-        } finally {
-            parcel.recycle();
-            obtain.recycle();
+        if ((i2 & 2) != 0) {
+            i3 += 2;
         }
+        if ((i2 & 4) != 0) {
+            i3 += 2;
+        }
+        if ((i2 & 8) != 0) {
+            i3++;
+        }
+        if ((i2 & 16) != 0) {
+            i3++;
+        }
+        if ((i2 & 32) != 0) {
+            i3 += 2;
+        }
+        if ((i2 & 64) != 0) {
+            i3 += 2;
+        }
+        if ((i2 & 128) != 0) {
+            i3++;
+        }
+        if ((i2 & 256) != 0) {
+            i3++;
+        }
+        if ((i2 & 512) != 0) {
+            i3 += 2;
+        }
+        if ((i2 & 1024) != 0) {
+            i3 += 2;
+        }
+        if ((i2 & 2048) != 0) {
+            i3 += 2;
+        }
+        if ((i2 & 4096) != 0) {
+            i3++;
+        }
+        if ((i2 & 8192) != 0) {
+            i3 += 2;
+        }
+        if ((i2 & 16384) != 0) {
+            i3++;
+        }
+        if ((i2 & 32768) != 0) {
+            return i3 + 2;
+        }
+        return i3;
+    }
+
+    public static boolean e(String str) {
+        if (!Objects.equals(str, "audio/vnd.dts") && !Objects.equals(str, "audio/vnd.dts.hd")) {
+            return false;
+        }
+        return true;
+    }
+
+    public static defpackage.ht3 f(byte[] r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.k9d.f(byte[]):ht3");
+    }
+
+    public static int g(ne1 ne1Var, int[] iArr) {
+        int i2 = 0;
+        for (int i3 = 0; i3 < 3 && ne1Var.e(); i3++) {
+            i2++;
+        }
+        int i4 = 0;
+        for (int i5 = 0; i5 < i2; i5++) {
+            i4 += 1 << iArr[i5];
+        }
+        return ne1Var.f(iArr[i2]) + i4;
+    }
+
+    public static kq4 h(m94 m94Var, int i2, kq4 kq4Var) {
+        int i3;
+        m28 m28Var = new m28(i2);
+        if (m94Var.d(m28Var.a, 0, i2, true)) {
+            m94Var.k();
+            int i4 = m28Var.i();
+            if (b(i4) == 1) {
+                if (m28Var.a() >= 10) {
+                    byte[] bArr = new byte[10];
+                    m28Var.k(0, 10, bArr);
+                    int a2 = a(bArr);
+                    if (a2 > 0 && m28Var.c >= a2 + 4) {
+                        m28Var.N(a2);
+                        i4 = m28Var.i();
+                    }
+                }
+            }
+            if (b(i4) == 2 && m28Var.a() >= 7) {
+                int i5 = m28Var.b;
+                byte[] bArr2 = new byte[7];
+                m28Var.k(0, 7, bArr2);
+                m28Var.N(i5);
+                ne1 c2 = c(bArr2);
+                c2.n(42);
+                if (c2.e()) {
+                    i3 = 12;
+                } else {
+                    i3 = 8;
+                }
+                int f2 = c2.f(i3) + 1;
+                if (f2 > 0 && m28Var.a() >= f2) {
+                    byte[] bArr3 = new byte[f2];
+                    m28Var.k(0, f2, bArr3);
+                    String str = f(bArr3).a;
+                    if (str == null) {
+                        str = "audio/vnd.dts.hd";
+                    }
+                    if (Objects.equals(kq4Var.t, str)) {
+                        return kq4Var;
+                    }
+                    jq4 a3 = kq4Var.a();
+                    a3.s = pj7.n(str);
+                    return new kq4(a3);
+                }
+            }
+        }
+        return kq4Var;
     }
 }

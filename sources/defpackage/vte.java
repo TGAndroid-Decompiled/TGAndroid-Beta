@@ -1,17 +1,12 @@
 package defpackage;
-public final class vte implements dv7 {
-    public static final vte a = new Object();
 
-    static {
-        ksb.z(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, new hqd(1)), 2)), 3)));
+import java.io.IOException;
+public final class vte extends IOException {
+    public vte(java.lang.String r3, java.lang.IndexOutOfBoundsException r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vte.<init>(java.lang.String, java.lang.IndexOutOfBoundsException):void");
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public vte(IndexOutOfBoundsException indexOutOfBoundsException) {
+        super("CodedOutputStream was writing to a flat byte array and ran out of space.", indexOutOfBoundsException);
     }
 }

@@ -1,6 +1,6 @@
 package defpackage;
 public class zl0 implements ml0 {
-    public final vsb a;
+    public final ysb a;
     public yl0 b;
     public yl0 c;
     public yl0 d;
@@ -10,8 +10,8 @@ public class zl0 implements ml0 {
     public float n;
     public float r;
 
-    public zl0(vsb vsbVar) {
-        this.a = vsbVar;
+    public zl0(ysb ysbVar) {
+        this.a = ysbVar;
         float O = gl.O(1.0f);
         float O2 = gl.O(0.33333334f);
         this.n = O;
@@ -37,11 +37,11 @@ public class zl0 implements ml0 {
         if (yl0Var == null) {
             return 0;
         }
-        vsb vsbVar = this.a;
-        if ((vsbVar instanceof d73) || (vsbVar == null ? zsb.I.o() : vsbVar.b())) {
+        ysb ysbVar = this.a;
+        if ((ysbVar instanceof d73) || (ysbVar == null ? ctb.I.o() : ysbVar.b())) {
             z = true;
         }
-        return yl0Var.l(vsbVar, z);
+        return yl0Var.l(ysbVar, z);
     }
 
     public float b() {

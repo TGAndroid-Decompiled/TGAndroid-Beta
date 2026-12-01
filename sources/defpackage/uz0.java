@@ -71,7 +71,7 @@ public final class uz0 implements Runnable {
                                         }
                                         return;
                                     }
-                                    StringBuilder o = vo8.o(j, "resync at video ", " ch ");
+                                    StringBuilder o = yo8.o(j, "resync at video ", " ch ");
                                     o.append(h01Var.b);
                                     yz0Var.c(o.toString());
                                     j01Var.z(a01Var.d);
@@ -103,10 +103,10 @@ public final class uz0 implements Runnable {
                 String lowerCase = ((String) obj3).trim().toLowerCase();
                 if (lowerCase.length() == 0) {
                     s32Var.h = -1;
-                    gl.d3(new ks6(s32Var, s32Var.h, new ArrayList(), new ArrayList(), (byte) 14));
+                    gl.d3(new ls6(s32Var, s32Var.h, new ArrayList(), new ArrayList(), (byte) 14));
                     return;
                 }
-                String S0 = ue6.D0().S0(lowerCase, true, false);
+                String S0 = ve6.D0().S0(lowerCase, true, false);
                 S0 = (lowerCase.equals(S0) || S0.length() == 0) ? null : null;
                 if (S0 != null) {
                     i = 1;
@@ -128,12 +128,12 @@ public final class uz0 implements Runnable {
                     s32 s32Var2 = s32Var;
                     String lowerCase2 = pw2.m(r7, mw2Var.i, mw2Var.j).toLowerCase();
                     ArrayList arrayList5 = arrayList;
-                    String S02 = ue6.D0().S0(lowerCase2, true, r7);
+                    String S02 = ve6.D0().S0(lowerCase2, true, r7);
                     TLRPC.User user = mw2Var.m;
                     String[] strArr2 = strArr;
                     if (user != null) {
                         String lowerCase3 = pw2.m(r7, user.first_name, user.last_name).toLowerCase();
-                        str2 = ue6.D0().S0(lowerCase2, true, r7);
+                        str2 = ve6.D0().S0(lowerCase2, true, r7);
                         str = lowerCase3;
                     } else {
                         str = null;
@@ -147,15 +147,15 @@ public final class uz0 implements Runnable {
                     while (i9 < i7) {
                         int i10 = i9;
                         String str5 = strArr2[i10];
-                        if ((str != null && (str.startsWith(str5) || jm9.s(" ", str5, str))) || (str2 != null && (str2.startsWith(str5) || jm9.s(" ", str5, str2)))) {
+                        if ((str != null && (str.startsWith(str5) || mm9.s(" ", str5, str))) || (str2 != null && (str2.startsWith(str5) || mm9.s(" ", str5, str2)))) {
                             str3 = str;
                             c = 1;
                         } else {
                             str3 = str;
                             TLRPC.User user2 = mw2Var.m;
-                            if (user2 != null && (p = lgc.p(user2)) != null && p.startsWith(str5)) {
+                            if (user2 != null && (p = ogc.p(user2)) != null && p.startsWith(str5)) {
                                 c = 2;
-                            } else if (!lowerCase2.startsWith(str5) && !jm9.s(" ", str5, lowerCase2) && (S02 == null || (!S02.startsWith(str5) && !jm9.s(" ", str5, S02)))) {
+                            } else if (!lowerCase2.startsWith(str5) && !mm9.s(" ", str5, lowerCase2) && (S02 == null || (!S02.startsWith(str5) && !mm9.s(" ", str5, S02)))) {
                                 c = c2;
                             } else {
                                 c = 3;
@@ -170,7 +170,7 @@ public final class uz0 implements Runnable {
                                 if (c == 1) {
                                     arrayList4.add(gl.s0(user3.first_name, user3.last_name, str5));
                                 } else {
-                                    arrayList4.add(gl.s0("@" + lgc.p(user3), null, "@" + str5));
+                                    arrayList4.add(gl.s0("@" + ogc.p(user3), null, "@" + str5));
                                 }
                             }
                             TLRPC.User user4 = mw2Var.m;
@@ -204,7 +204,7 @@ public final class uz0 implements Runnable {
                     if (longSparseIntArray.indexOfKey(tL_contact.user_id) < 0) {
                         TLRPC.User X1 = fg7.s1(i4).X1(Long.valueOf(tL_contact.user_id));
                         String lowerCase4 = pw2.m(0, X1.first_name, X1.last_name).toLowerCase();
-                        String S03 = ue6.D0().S0(lowerCase4, true, false);
+                        String S03 = ve6.D0().S0(lowerCase4, true, false);
                         if (lowerCase4.equals(S03)) {
                             S03 = null;
                         }
@@ -212,9 +212,9 @@ public final class uz0 implements Runnable {
                         char c3 = 0;
                         while (i12 < i7) {
                             String str7 = strArr3[i12];
-                            if (!lowerCase4.startsWith(str7) && !jm9.s(" ", str7, lowerCase4) && (S03 == null || (!S03.startsWith(str7) && !jm9.s(" ", str7, S03)))) {
+                            if (!lowerCase4.startsWith(str7) && !mm9.s(" ", str7, lowerCase4) && (S03 == null || (!S03.startsWith(str7) && !mm9.s(" ", str7, S03)))) {
                                 i2 = i11;
-                                String p2 = lgc.p(X1);
+                                String p2 = ogc.p(X1);
                                 if (p2 != null && p2.startsWith(str7)) {
                                     c3 = 2;
                                 }
@@ -226,7 +226,7 @@ public final class uz0 implements Runnable {
                                 if (c3 == 1) {
                                     arrayList4.add(gl.s0(X1.first_name, X1.last_name, str7));
                                 } else {
-                                    arrayList4.add(gl.s0("@" + lgc.p(X1), null, "@" + str7));
+                                    arrayList4.add(gl.s0("@" + ogc.p(X1), null, "@" + str7));
                                 }
                                 arrayList3.add(X1);
                                 i11 = i2 + 1;
@@ -239,21 +239,21 @@ public final class uz0 implements Runnable {
                     i2 = i11;
                     i11 = i2 + 1;
                 }
-                gl.d3(new ks6(s32Var3, this.c, arrayList3, arrayList4, (byte) 14));
+                gl.d3(new ls6(s32Var3, this.c, arrayList3, arrayList4, (byte) 14));
                 return;
             case 2:
-                qw7 qw7Var = (qw7) obj;
-                zw7.e(this.b, this.c, qw7Var.j(), new mw7(qw7Var, (byte) 3), (vsb) obj2, (Context) obj4, (TLRPC.TL_messageActionStarGiftOnchainOffer) obj3);
+                tw7 tw7Var = (tw7) obj;
+                cx7.e(this.b, this.c, tw7Var.j(), new pw7(tw7Var, (byte) 3), (ysb) obj2, (Context) obj4, (TLRPC.TL_messageActionStarGiftOnchainOffer) obj3);
                 return;
             default:
-                tk9 tk9Var = (tk9) obj3;
-                brb brbVar = (brb) obj2;
-                yj9 yj9Var = (yj9) obj;
-                zj9 zj9Var = (zj9) ((zo4) obj4).c;
-                if (tk9Var.length() >= i4 && tk9Var.getSelectionStart() != tk9Var.getSelectionEnd() && brbVar.i0(yj9Var.Y0(), 0, i3, i4)) {
-                    zj9Var.d = true;
-                    tk9Var.setSelection(i4);
-                    zj9Var.d = false;
+                wk9 wk9Var = (wk9) obj3;
+                erb erbVar = (erb) obj2;
+                bk9 bk9Var = (bk9) obj;
+                ck9 ck9Var = (ck9) ((ap4) obj4).c;
+                if (wk9Var.length() >= i4 && wk9Var.getSelectionStart() != wk9Var.getSelectionEnd() && erbVar.i0(bk9Var.Y0(), 0, i3, i4)) {
+                    ck9Var.d = true;
+                    wk9Var.setSelection(i4);
+                    ck9Var.d = false;
                     return;
                 }
                 return;
@@ -269,21 +269,21 @@ public final class uz0 implements Runnable {
         this.c = i2;
     }
 
-    public uz0(zo4 zo4Var, tk9 tk9Var, int i, brb brbVar, yj9 yj9Var, int i2) {
-        this.d = zo4Var;
-        this.e = tk9Var;
+    public uz0(ap4 ap4Var, wk9 wk9Var, int i, erb erbVar, bk9 bk9Var, int i2) {
+        this.d = ap4Var;
+        this.e = wk9Var;
         this.b = i;
-        this.f = brbVar;
-        this.h = yj9Var;
+        this.f = erbVar;
+        this.h = bk9Var;
         this.c = i2;
     }
 
-    public uz0(Context context, int i, int i2, TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer, vsb vsbVar, qw7 qw7Var) {
+    public uz0(Context context, int i, int i2, TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer, ysb ysbVar, tw7 tw7Var) {
         this.d = context;
         this.b = i;
         this.c = i2;
         this.e = tL_messageActionStarGiftOnchainOffer;
-        this.f = vsbVar;
-        this.h = qw7Var;
+        this.f = ysbVar;
+        this.h = tw7Var;
     }
 }

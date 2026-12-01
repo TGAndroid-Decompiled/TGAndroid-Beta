@@ -1,55 +1,27 @@
 package defpackage;
 
-import android.widget.OverScroller;
-import org.telegram.ui.ActionBar.a;
-public final class sv9 implements Runnable {
-    public final byte a;
-    public final tv9 b;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.UndoView;
+public final class sv9 extends ija {
+    public final xv9 Q2;
 
-    public sv9(tv9 tv9Var, byte b) {
-        this.a = b;
-        this.b = tv9Var;
+    public sv9(xv9 xv9Var, Context context, String str, String str2) {
+        super(context, null, str, null, false, str2, null, true);
+        this.Q2 = xv9Var;
     }
 
     @Override
-    public final void run() {
-        float f;
-        byte b = this.a;
-        tv9 tv9Var = this.b;
-        switch (b) {
-            case 0:
-                tv9Var.requestLayout();
-                return;
-            default:
-                uv9 uv9Var = tv9Var.P;
-                OverScroller overScroller = tv9Var.r;
-                float f2 = 0.0f;
-                if (overScroller.computeScrollOffset()) {
-                    int currY = overScroller.getCurrY();
-                    float f3 = -tv9Var.f();
-                    float f4 = currY;
-                    tv9Var.k(f4);
-                    if ((f4 <= f3 || currY >= 0) && !overScroller.isFinished()) {
-                        if (currY >= 0) {
-                            f = Math.min(overScroller.getCurrVelocity(), gl.M(1200.0f));
-                        } else {
-                            f = -Math.min(overScroller.getCurrVelocity(), gl.M(2400.0f));
-                        }
-                        overScroller.abortAnimation();
-                        if (currY < 0) {
-                            f2 = f3;
-                        }
-                        tv9Var.l(f2, f, 380.0f);
-                        return;
-                    }
-                    tv9Var.postOnAnimation(tv9Var.s);
-                    return;
-                }
-                if (uv9Var.e0 + uv9Var.i0 < a.getCurrentActionBarHeight() + uv9Var.R.b && uv9Var.i0 > (-tv9Var.f())) {
-                    tv9Var.l(-tv9Var.f(), 0.0f, 180.0f);
-                    return;
-                }
-                return;
+    public final void G0(gl6 gl6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (!z) {
+            return;
+        }
+        int m = gl6Var.m();
+        UndoView undoView = this.Q2.J;
+        if (m == 1) {
+            undoView.m(((TLRPC.Dialog) gl6Var.n(0)).id, Integer.valueOf(i), 41);
+        } else {
+            undoView.k(0L, 41, Integer.valueOf(i), Integer.valueOf(gl6Var.m()), null, null);
         }
     }
 }

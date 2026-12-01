@@ -5,10 +5,10 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 public final class ib extends zy0 {
-    public lec O1;
+    public oec O1;
     public TLRPC.TL_channelAdminLogEventsFilter P1;
     public ArrayList Q1;
-    public fl6 R1;
+    public gl6 R1;
     public final boolean S1;
     public final or0 T1;
     public boolean U1;
@@ -17,7 +17,7 @@ public final class ib extends zy0 {
     public pf1 X1;
     public int Y1;
 
-    public ib(e eVar, TLRPC.TL_channelAdminLogEventsFilter tL_channelAdminLogEventsFilter, fl6 fl6Var, boolean z) {
+    public ib(e eVar, TLRPC.TL_channelAdminLogEventsFilter tL_channelAdminLogEventsFilter, gl6 gl6Var, boolean z) {
         super(eVar.getContext(), eVar, false, true, 2, eVar.getResourceProvider());
         this.P1 = new TLRPC.TL_channelAdminLogEventsFilter();
         this.U1 = false;
@@ -25,8 +25,8 @@ public final class ib extends zy0 {
         this.W1 = false;
         this.q1 = 0.35f;
         G();
-        int i = zsb.i5;
-        int v0 = zsb.v0(i, this.H0);
+        int i = ctb.i5;
+        int v0 = ctb.v0(i, this.H0);
         this.Y1 = v0;
         o0(v0);
         O0();
@@ -69,8 +69,8 @@ public final class ib extends zy0 {
             tL_channelAdminLogEventsFilter2.group_call = true;
             tL_channelAdminLogEventsFilter2.invites = true;
         }
-        if (fl6Var != null) {
-            this.R1 = fl6Var.clone();
+        if (gl6Var != null) {
+            this.R1 = gl6Var.clone();
         }
         this.S1 = z;
         this.O1.O(false);
@@ -81,23 +81,23 @@ public final class ib extends zy0 {
         fd3Var.n(350L);
         this.j1.setItemAnimator(fd3Var);
         this.j1.setOnItemClickListener(new m0(this, (byte) 5));
-        or0 or0Var = new or0(getContext(), this.H0, (qb9) null);
+        or0 or0Var = new or0(getContext(), this.H0, (tb9) null);
         this.T1 = or0Var;
         or0Var.setClickable(true);
         or0Var.setOrientation(1);
         or0Var.setPadding(gl.M(10.0f), gl.M(10.0f), gl.M(10.0f), gl.M(10.0f));
-        xtb.h(i, this.H0, or0Var);
+        aub.h(i, this.H0, or0Var);
         o51 o51Var = new o51(this.H0, getContext(), true);
         o51Var.f();
-        o51Var.i(ue6.M0(2131750960, null), false, true);
+        o51Var.i(ve6.M0(2131750960, null), false, true);
         o51Var.setOnClickListener(new k1(this, (byte) 6));
-        or0Var.addView(o51Var, rxe.r(-1, 48, 87));
+        or0Var.addView(o51Var, uxe.r(-1, 48, 87));
         ViewGroup viewGroup = this.b;
         int i2 = this.s0;
-        viewGroup.addView(or0Var, rxe.f(-2.0f, -1, 87, i2, 0, i2, 0));
-        qb9 qb9Var = this.j1;
+        viewGroup.addView(or0Var, uxe.f(-2.0f, -1, 87, i2, 0, i2, 0));
+        tb9 tb9Var = this.j1;
         int i3 = this.s0;
-        qb9Var.setPadding(i3, 0, i3, gl.M(68.0f));
+        tb9Var.setPadding(i3, 0, i3, gl.M(68.0f));
         this.j1.x1();
     }
 
@@ -107,15 +107,15 @@ public final class ib extends zy0 {
     }
 
     @Override
-    public final pb9 B0(qb9 qb9Var) {
-        lec lecVar = new lec(qb9Var, getContext(), this.a, 0, true, new c(this, (byte) 6), this.H0);
-        this.O1 = lecVar;
-        return lecVar;
+    public final sb9 B0(tb9 tb9Var) {
+        oec oecVar = new oec(tb9Var, getContext(), this.a, 0, true, new c(this, (byte) 6), this.H0);
+        this.O1 = oecVar;
+        return oecVar;
     }
 
     @Override
     public final CharSequence E0() {
-        return ue6.M0(2131751036, null);
+        return ve6.M0(2131751036, null);
     }
 
     public final String T0(int i) {
@@ -166,7 +166,7 @@ public final class ib extends zy0 {
     public final void U0(ArrayList arrayList) {
         this.Q1 = arrayList;
         if (arrayList != null && this.R1 == null) {
-            this.R1 = new fl6();
+            this.R1 = new gl6();
             ArrayList arrayList2 = this.Q1;
             int size = arrayList2.size();
             int i = 0;
@@ -177,9 +177,9 @@ public final class ib extends zy0 {
                 this.R1.k(n, fg7.s1(this.a).X1(Long.valueOf(n)));
             }
         }
-        lec lecVar = this.O1;
-        if (lecVar != null) {
-            lecVar.O(true);
+        oec oecVar = this.O1;
+        if (oecVar != null) {
+            oecVar.O(true);
         }
     }
 
@@ -193,13 +193,13 @@ public final class ib extends zy0 {
     public final void l0() {
         try {
             super.l0();
-            int v0 = zsb.v0(zsb.i5, this.H0);
+            int v0 = ctb.v0(ctb.i5, this.H0);
             if (v0 != this.Y1) {
                 this.Y1 = v0;
                 o0(v0);
             }
         } catch (Exception e) {
-            zd4.g(e, true);
+            ae4.g(e, true);
         }
     }
 }

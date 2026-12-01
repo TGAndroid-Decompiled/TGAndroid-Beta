@@ -2,7 +2,7 @@ package defpackage;
 
 import org.telegram.messenger.ImageReceiver;
 public interface ly {
-    void a(r69 r69Var);
+    void a(u69 u69Var);
 
     void b(ImageReceiver imageReceiver);
 

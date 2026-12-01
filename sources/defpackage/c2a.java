@@ -1,13 +1,13 @@
 package defpackage;
+public final class c2a extends fd3 {
+    public final fk3 F;
 
-import org.telegram.ui.Components.NumberTextView;
-public final class c2a extends NumberTextView {
-    public static final int x = 0;
-    public int w;
+    public c2a(fk3 fk3Var) {
+        this.F = fk3Var;
+    }
 
     @Override
-    public final void setTextColor(int i) {
-        super.setTextColor(i);
-        this.w = i;
+    public final void P(yc9 yc9Var) {
+        this.F.invalidate();
     }
 }

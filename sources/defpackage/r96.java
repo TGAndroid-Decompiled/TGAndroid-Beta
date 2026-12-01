@@ -2,15 +2,15 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-public final class r96 extends ara {
-    public final vsb N0;
+public final class r96 extends dra {
+    public final ysb N0;
     public final q96 O0;
     public u96 P0;
 
-    public r96(Context context, vsb vsbVar) {
+    public r96(Context context, ysb ysbVar) {
         super(context);
         this.O0 = new q96(this);
-        this.N0 = vsbVar;
+        this.N0 = ysbVar;
     }
 
     @Override

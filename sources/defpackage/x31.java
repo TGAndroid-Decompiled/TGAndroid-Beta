@@ -9,7 +9,7 @@ public final class x31 {
     public w31 d;
 
     static {
-        String str = ghc.a;
+        String str = jhc.a;
         e = "0";
         f = "1";
         g = "2";

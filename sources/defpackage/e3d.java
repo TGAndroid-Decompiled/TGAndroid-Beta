@@ -1,80 +1,88 @@
 package defpackage;
 
+import android.webkit.WebResourceResponse;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-public final class e3d {
-    public final int a;
+import java.util.HashMap;
+public final class e3d extends WebViewClient {
+    public boolean a = true;
     public boolean b;
-    public boolean c;
-    public String d;
-    public float e;
-    public boolean f;
-    public boolean g;
-    public TLRPC.WebPage h;
-    public boolean i;
-    public TLRPC.TL_webPage j;
-    public int k;
-    public cn1 l;
-    public final ArrayList m = new ArrayList();
+    public final InputStream c;
+    public final j3d d;
 
-    public e3d(int i) {
-        this.a = i;
+    public e3d(j3d j3dVar, InputStream inputStream) {
+        this.d = j3dVar;
+        this.c = inputStream;
     }
 
-    public final void a() {
-        cn1 cn1Var;
-        if (!this.c) {
-            this.c = true;
-            if (!this.g) {
-                ConnectionsManager.getInstance(this.a).cancelRequest(this.k, true);
+    @Override
+    public final WebResourceResponse shouldInterceptRequest(WebView webView, String str) {
+        ul6 ul6Var;
+        String str2;
+        InputStream a;
+        String str3;
+        ul6 ul6Var2;
+        if (this.a) {
+            this.a = false;
+            String w2 = gl.w2(null, 2131624069);
+            boolean z = r11.a;
+            return new WebResourceResponse("text/html", "UTF-8", new ByteArrayInputStream(sw6.o("<script>\n", w2.replace("$DEBUG$", "true"), "\n</script>").getBytes(StandardCharsets.UTF_8)));
+        }
+        j3d j3dVar = this.d;
+        if (str != null && str.endsWith("/index.html")) {
+            str3 = "application/octet-stream";
+            if (this.b) {
+                d4d d4dVar = j3dVar.b;
+                if (d4dVar != null) {
+                    ul6Var2 = (ul6) ((ArrayList) d4dVar.c).get(0);
+                } else {
+                    ul6Var2 = null;
+                }
+                if (ul6Var2 == null) {
+                    return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null, null);
+                }
+                try {
+                    a = ul6Var2.a();
+                } catch (IOException e) {
+                    ae4.g(e, true);
+                    return new WebResourceResponse("text/plain", "utf-8", 503, "Server error", null, null);
+                }
+            } else {
+                this.b = true;
+                a = this.c;
             }
-            if (!this.i && (cn1Var = this.l) != null) {
-                cn1Var.run();
+        } else {
+            d4d d4dVar2 = j3dVar.b;
+            if (d4dVar2 != null) {
+                ul6Var = (ul6) ((HashMap) d4dVar2.d).get(str);
+            } else {
+                ul6Var = null;
+            }
+            if (ul6Var == null) {
+                return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null, null);
+            }
+            vl6 vl6Var = (vl6) ul6Var.a.get("content-type");
+            if (vl6Var == null) {
+                str2 = null;
+            } else {
+                str2 = vl6Var.a;
+            }
+            if (!"text/html".equalsIgnoreCase(str2) && !"text/css".equalsIgnoreCase(str2)) {
+                return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null, null);
+            }
+            try {
+                a = ul6Var.a();
+                str3 = str2;
+            } catch (IOException e2) {
+                ae4.g(e2, true);
+                return new WebResourceResponse("text/plain", "utf-8", 503, "Server error", null, null);
             }
         }
-    }
-
-    public final TLRPC.WebPage b() {
-        TLRPC.WebPage webPage;
-        if (!sja.t0 && (webPage = this.h) != null) {
-            return webPage;
-        }
-        TLRPC.TL_webPage tL_webPage = this.j;
-        if (tL_webPage != null) {
-            return tL_webPage;
-        }
-        return null;
-    }
-
-    public final void c() {
-        ArrayList arrayList = this.m;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((Runnable) obj).run();
-        }
-    }
-
-    public final void d(yv0 yv0Var) {
-        if (this.c) {
-            return;
-        }
-        TLRPC.TL_webPage tL_webPage = this.j;
-        if (tL_webPage != null) {
-            g3d.o(tL_webPage);
-            this.j = null;
-        }
-        this.i = false;
-        this.d = yv0Var.getUrl();
-        this.e = yv0Var.getProgress();
-        this.f = yv0Var.b;
-        cn1 cn1Var = this.l;
-        if (cn1Var != null) {
-            cn1Var.run();
-        }
-        this.l = g3d.e(yv0Var, new d3d(this, (byte) 1));
+        return new WebResourceResponse(str3, null, a);
     }
 }

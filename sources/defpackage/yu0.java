@@ -51,7 +51,7 @@ public final class yu0 implements DialogInterface.OnDismissListener {
                     yx0Var.dismiss();
                     yx0VarArr[0] = null;
                 }
-                yu7.a = null;
+                bv7.a = null;
                 yx0 yx0Var2 = yx0VarArr2[0];
                 if (yx0Var2 != null) {
                     yx0Var2.dismiss();
@@ -60,13 +60,13 @@ public final class yu0 implements DialogInterface.OnDismissListener {
                 }
                 return;
             case 2:
-                phc phcVar = (phc) obj3;
+                shc shcVar = (shc) obj3;
                 boolean[] zArr2 = (boolean[]) obj2;
-                ihc ihcVar = (ihc) obj;
-                if (phcVar != null && !zArr[0]) {
-                    phcVar.a(Boolean.FALSE);
+                lhc lhcVar = (lhc) obj;
+                if (shcVar != null && !zArr[0]) {
+                    shcVar.a(Boolean.FALSE);
                     if (!zArr2[0]) {
-                        ihcVar.a("cancelled", 0L);
+                        lhcVar.a("cancelled", 0L);
                         zArr2[0] = true;
                         return;
                     }
@@ -74,13 +74,13 @@ public final class yu0 implements DialogInterface.OnDismissListener {
                 }
                 return;
             default:
-                phc phcVar2 = (phc) obj3;
+                shc shcVar2 = (shc) obj3;
                 boolean[] zArr3 = (boolean[]) obj2;
-                phc phcVar3 = (phc) obj;
-                if (phcVar2 != null && !zArr[0]) {
-                    phcVar2.a(Boolean.FALSE);
-                    if (!zArr3[0] && phcVar3 != null) {
-                        phcVar3.a("cancelled");
+                shc shcVar3 = (shc) obj;
+                if (shcVar2 != null && !zArr[0]) {
+                    shcVar2.a(Boolean.FALSE);
+                    if (!zArr3[0] && shcVar3 != null) {
+                        shcVar3.a("cancelled");
                         zArr3[0] = true;
                         return;
                     }
@@ -90,9 +90,9 @@ public final class yu0 implements DialogInterface.OnDismissListener {
         }
     }
 
-    public yu0(f2b f2bVar, phc phcVar, boolean[] zArr, boolean[] zArr2, Object obj, byte b) {
+    public yu0(i2b i2bVar, shc shcVar, boolean[] zArr, boolean[] zArr2, Object obj, byte b) {
         this.a = b;
-        this.c = phcVar;
+        this.c = shcVar;
         this.b = zArr;
         this.d = zArr2;
         this.e = obj;

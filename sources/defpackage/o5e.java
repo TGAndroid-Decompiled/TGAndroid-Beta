@@ -1,16 +1,24 @@
 package defpackage;
-public final class o5e implements dv7 {
-    public static final o5e a = new Object();
-    public static final pc4 b = new pc4("logEventKey", m00.n(ksb.r(rud.class, new jtd(1))));
-    public static final pc4 c = new pc4("eventCount", m00.n(ksb.r(rud.class, new jtd(2))));
-    public static final pc4 d = new pc4("inferenceDurationStats", m00.n(ksb.r(rud.class, new jtd(3))));
+
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+public final class o5e extends c4 {
+    public static final Parcelable.Creator<o5e> CREATOR = new zzd((byte) 23);
+    public final int a;
+    public final ArrayList b;
+
+    public o5e(int i, ArrayList arrayList) {
+        this.a = i;
+        this.b = arrayList;
+    }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        tzd tzdVar = (tzd) obj;
-        ev7 ev7Var = (ev7) obj2;
-        ev7Var.a(b, tzdVar.a);
-        ev7Var.a(c, tzdVar.b);
-        ev7Var.a(d, tzdVar.c);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        x3f.p(parcel, 3, this.b);
+        x3f.s(parcel, r);
     }
 }

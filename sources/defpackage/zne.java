@@ -1,17 +1,31 @@
 package defpackage;
-public final class zne implements dv7 {
-    public static final zne a = new Object();
-
-    static {
-        ksb.z(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, new hqd(1)), 2)), 3)));
+public abstract class zne {
+    public static final Object a(long j, dy2 dy2Var) {
+        if (j > 0) {
+            jb1 jb1Var = new jb1(1, sve.a(dy2Var));
+            jb1Var.s();
+            if (j < Long.MAX_VALUE) {
+                b(jb1Var.e).b(j, jb1Var);
+            }
+            Object q = jb1Var.q();
+            if (q == zy2.a) {
+                return q;
+            }
+        }
+        return jec.a;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
+    public static final cf3 b(qy2 qy2Var) {
+        cf3 cf3Var;
+        oy2 oy2Var = qy2Var.get(tk2.b);
+        if (oy2Var instanceof cf3) {
+            cf3Var = (cf3) oy2Var;
+        } else {
+            cf3Var = null;
         }
-        throw new ClassCastException();
+        if (cf3Var == null) {
+            return hc3.a;
+        }
+        return cf3Var;
     }
 }

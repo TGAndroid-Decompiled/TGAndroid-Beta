@@ -47,7 +47,7 @@ public final class bo2 implements qy2, Serializable {
                 if (i2 == i) {
                     while (true) {
                         oy2 oy2Var = this.b;
-                        if (!uu5.a(bo2Var.get(oy2Var.getKey()), oy2Var)) {
+                        if (!vu5.a(bo2Var.get(oy2Var.getKey()), oy2Var)) {
                             z = false;
                             break;
                         }
@@ -57,7 +57,7 @@ public final class bo2 implements qy2, Serializable {
                         } else {
                             qy2Var3.getClass();
                             oy2 oy2Var2 = (oy2) qy2Var3;
-                            z = uu5.a(bo2Var.get(oy2Var2.getKey()), oy2Var2);
+                            z = vu5.a(bo2Var.get(oy2Var2.getKey()), oy2Var2);
                             break;
                         }
                     }
@@ -72,8 +72,8 @@ public final class bo2 implements qy2, Serializable {
     }
 
     @Override
-    public final Object fold(Object obj, gu4 gu4Var) {
-        return gu4Var.invoke(this.a.fold(obj, gu4Var), this.b);
+    public final Object fold(Object obj, hu4 hu4Var) {
+        return hu4Var.invoke(this.a.fold(obj, hu4Var), this.b);
     }
 
     @Override
@@ -110,7 +110,7 @@ public final class bo2 implements qy2, Serializable {
         if (minusKey == qy2Var) {
             return this;
         }
-        if (minusKey == c44.a) {
+        if (minusKey == d44.a) {
             return oy2Var;
         }
         return new bo2(oy2Var, minusKey);
@@ -119,7 +119,7 @@ public final class bo2 implements qy2, Serializable {
     @Override
     public final qy2 plus(qy2 qy2Var) {
         qy2Var.getClass();
-        if (qy2Var == c44.a) {
+        if (qy2Var == d44.a) {
             return this;
         }
         return (qy2) qy2Var.fold(this, new ao2((byte) 1));

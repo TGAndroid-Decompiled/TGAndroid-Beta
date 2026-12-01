@@ -1,8 +1,8 @@
 package defpackage;
+public final class jrb {
+    public final String a;
 
-import android.text.Layout;
-public interface jrb extends irb {
-    Layout getStaticTextLayout();
-
-    CharSequence getText();
+    public jrb(String str) {
+        this.a = str;
+    }
 }

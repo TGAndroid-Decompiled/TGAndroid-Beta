@@ -1,60 +1,78 @@
 package defpackage;
+public final class xxc implements Runnable {
+    public final byte a;
+    public final hyc b;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-public final class xxc extends View {
-    public final eyc a;
-
-    public xxc(eyc eycVar, Context context) {
-        super(context);
-        this.a = eycVar;
+    public xxc(hyc hycVar, byte b) {
+        this.a = b;
+        this.b = hycVar;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float pow;
-        float f;
-        Canvas canvas2;
-        float f2;
-        float f3;
-        eyc eycVar = this.a;
-        if (eycVar.Z0 > 0.0f) {
-            boolean z = eycVar.Y0;
-            float f4 = eycVar.V0;
-            if (z) {
-                pow = ksb.B(f4, 2.0f, 3.0f, f4 * f4);
-            } else {
-                pow = 1.0f - ((float) Math.pow(1.0f - f4, 4.0d));
-            }
-            boolean z2 = eycVar.Y0;
-            if (!z2 && pow < 1.0f) {
-                f = eycVar.Z0 * 1.2f * pow;
-            } else {
-                f = -1.0f;
-            }
-            float f5 = f;
-            dyc dycVar = eycVar.T0;
-            if (dycVar != null && pow < 1.0f) {
-                if (z2) {
-                    f3 = 1.0f - pow;
-                } else {
-                    f3 = 1.0f;
+    public final void run() {
+        vxc j;
+        byte b = this.a;
+        hyc hycVar = this.b;
+        switch (b) {
+            case 0:
+                hycVar.t0 = false;
+                hycVar.h0 = null;
+                hycVar.h0();
+                return;
+            case 1:
+                hycVar.R();
+                return;
+            case 2:
+                gyc gycVar = hycVar.h0;
+                if (gycVar != null && !hycVar.n0) {
+                    if (hycVar.v0) {
+                        hycVar.o0 = true;
+                        hycVar.i0 = gycVar;
+                        hycVar.C0 = Float.NaN;
+                        hycVar.F0 = Float.NaN;
+                        hycVar.D0 = 0.0f;
+                        hycVar.M0 = false;
+                        hycVar.E0 = gycVar.i.b;
+                        gycVar.q.a(0.0f);
+                        gyc gycVar2 = hycVar.h0;
+                        fyc fycVar = gycVar2.l;
+                        fycVar.d = 260.0f;
+                        fycVar.e = 0.58f;
+                        fycVar.b = 1.0f;
+                        long j2 = hycVar.O0 + 1;
+                        hycVar.O0 = j2;
+                        gycVar2.I = j2;
+                        ml mlVar = gycVar2.c;
+                        mlVar.v0 = true;
+                        mlVar.w0(false);
+                        hycVar.performHapticFeedback(0);
+                        hycVar.h0();
+                        return;
+                    } else if (hycVar.q0 && (j = hycVar.j(gycVar)) != null) {
+                        hycVar.T(j);
+                        return;
+                    } else {
+                        return;
+                    }
                 }
-                canvas2 = canvas;
-                eycVar.t(canvas2, dycVar, f3, f5, true);
-            } else {
-                canvas2 = canvas;
-            }
-            dyc dycVar2 = eycVar.U0;
-            if (dycVar2 != null) {
-                if (eycVar.Y0) {
-                    f2 = pow;
-                } else {
-                    f2 = 1.0f;
+                return;
+            default:
+                if (hycVar.r0 && hycVar.h0 != null) {
+                    hycVar.r0 = false;
+                    hycVar.q0 = true;
+                    hycVar.removeCallbacks(hycVar.C1);
+                    ((zf6) hycVar.d.b).X();
+                    hycVar.getParent().requestDisallowInterceptTouchEvent(true);
+                    hycVar.performHapticFeedback(4);
+                    vxc j3 = hycVar.j(hycVar.h0);
+                    if (j3 != null) {
+                        j3.o();
+                        j3.animate().scaleX(0.94f).scaleY(0.94f).setDuration(100L).start();
+                    }
+                    hycVar.h0();
+                    return;
                 }
-                eycVar.t(canvas2, dycVar2, f2, f5, false);
-            }
+                return;
         }
     }
 }

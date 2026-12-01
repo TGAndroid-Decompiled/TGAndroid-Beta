@@ -29,18 +29,18 @@ public abstract class xo {
     public abstract int e();
 
     public final MenuItem f(MenuItem menuItem) {
-        if (menuItem instanceof tkb) {
-            tkb tkbVar = (tkb) menuItem;
-            rqa rqaVar = (rqa) this.b;
-            if (rqaVar == null) {
-                rqaVar = new rqa(0);
-                this.b = rqaVar;
+        if (menuItem instanceof wkb) {
+            wkb wkbVar = (wkb) menuItem;
+            uqa uqaVar = (uqa) this.b;
+            if (uqaVar == null) {
+                uqaVar = new uqa(0);
+                this.b = uqaVar;
             }
-            MenuItem menuItem2 = (MenuItem) rqaVar.get(tkbVar);
+            MenuItem menuItem2 = (MenuItem) uqaVar.get(wkbVar);
             if (menuItem2 == null) {
-                r57 r57Var = new r57((Context) this.a, tkbVar);
-                ((rqa) this.b).put(tkbVar, r57Var);
-                return r57Var;
+                s57 s57Var = new s57((Context) this.a, wkbVar);
+                ((uqa) this.b).put(wkbVar, s57Var);
+                return s57Var;
             }
             return menuItem2;
         }

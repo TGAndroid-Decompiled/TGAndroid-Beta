@@ -104,7 +104,7 @@ public final class jx extends cg0 {
                 }
             }
             InputStream inputStream = this.c;
-            String str = ghc.a;
+            String str = jhc.a;
             int read = inputStream.read(bArr, i, i2);
             if (read != -1) {
                 long j2 = this.d;

@@ -1,49 +1,82 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class qsb extends Drawable {
-    public final RectF a = new RectF();
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final float f;
+import android.util.SparseIntArray;
+public final class qsb extends z67 {
+    public final byte U;
+    public final Object V;
 
-    public qsb(int i, int i2, int i3, int i4, float f) {
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
-        this.f = f;
+    public qsb(boolean z, SparseIntArray sparseIntArray, byte b) {
+        super(2, z, false, null);
+        this.U = b;
+        this.V = sparseIntArray;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        RectF rectF = this.a;
-        rectF.set(bounds);
-        rectF.left += this.b;
-        rectF.top += this.c;
-        rectF.right -= this.d;
-        rectF.bottom -= this.e;
-        float f = this.f;
-        canvas.drawRoundRect(rectF, f, f, zsb.z);
+    public final int g(int i) {
+        byte b = this.U;
+        Object obj = this.V;
+        switch (b) {
+            case 0:
+                SparseIntArray sparseIntArray = (SparseIntArray) obj;
+                int indexOfKey = sparseIntArray.indexOfKey(i);
+                if (indexOfKey > 0) {
+                    return sparseIntArray.valueAt(indexOfKey);
+                }
+                return ctb.hm[i];
+            case 1:
+                return ((SparseIntArray) obj).get(i);
+            default:
+                return super.g(i);
+        }
     }
 
     @Override
-    public final int getOpacity() {
-        return 0;
+    public final int i(int i) {
+        byte b = this.U;
+        Object obj = this.V;
+        switch (b) {
+            case 0:
+                return ((SparseIntArray) obj).get(i);
+            case 1:
+                return ((SparseIntArray) obj).get(i);
+            default:
+                return super.i(i);
+        }
     }
 
     @Override
-    public final void setAlpha(int i) {
+    public final void o(int i, int i2, int i3) {
+        switch (this.U) {
+            case 2:
+                if (!((svb) this.V).f2) {
+                    super.o(i, i2, i3);
+                    return;
+                }
+                return;
+            default:
+                super.o(i, i2, i3);
+                return;
+        }
     }
 
     @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void p(int i, int i2, int i3, int i4, int i5, int i6, boolean z, boolean z2) {
+        switch (this.U) {
+            case 2:
+                if (!((svb) this.V).f2) {
+                    super.p(i, i2, i3, i4, i5, i6, z, z2);
+                    return;
+                }
+                return;
+            default:
+                super.p(i, i2, i3, i4, i5, i6, z, z2);
+                return;
+        }
+    }
+
+    public qsb(svb svbVar, int i, boolean z) {
+        super(i, true, z, null);
+        this.U = (byte) 2;
+        this.V = svbVar;
     }
 }

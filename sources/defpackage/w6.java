@@ -47,29 +47,29 @@ public final class w6 implements View.OnKeyListener {
                 }
                 return true;
             case 3:
-                ky3 ky3Var = (ky3) obj;
-                if (i != 82 || keyEvent.getRepeatCount() != 0 || keyEvent.getAction() != 1 || !ky3Var.isShowing()) {
+                ly3 ly3Var = (ly3) obj;
+                if (i != 82 || keyEvent.getRepeatCount() != 0 || keyEvent.getAction() != 1 || !ly3Var.isShowing()) {
                     return false;
                 }
-                ky3Var.dismiss();
+                ly3Var.dismiss();
                 return true;
             case 4:
-                h58 h58Var = (h58) obj;
-                if (i != 67 || h58Var.Z[2].length() != 0) {
+                j58 j58Var = (j58) obj;
+                if (i != 67 || j58Var.Z[2].length() != 0) {
                     return false;
                 }
-                h58Var.Z[1].requestFocus();
-                EditTextBoldCursor editTextBoldCursor3 = h58Var.Z[1];
+                j58Var.Z[1].requestFocus();
+                EditTextBoldCursor editTextBoldCursor3 = j58Var.Z[1];
                 editTextBoldCursor3.setSelection(editTextBoldCursor3.length());
-                h58Var.Z[1].dispatchKeyEvent(keyEvent);
+                j58Var.Z[1].dispatchKeyEvent(keyEvent);
                 return true;
             default:
-                fm8 fm8Var = (fm8) obj;
+                im8 im8Var = (im8) obj;
                 EditTextBoldCursor editTextBoldCursor4 = (EditTextBoldCursor) view;
                 if (i != 67 || keyEvent.getAction() != 0 || editTextBoldCursor4.length() != 0) {
                     return false;
                 }
-                ImageView imageView2 = fm8Var.f;
+                ImageView imageView2 = im8Var.f;
                 if (imageView2 != null) {
                     imageView2.callOnClick();
                 }

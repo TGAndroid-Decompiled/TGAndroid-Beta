@@ -49,9 +49,9 @@ public final class hg implements DialogInterface.OnShowListener {
                 }
                 return;
             case 5:
-                ey8 ey8Var = (ey8) view;
-                ey8Var.requestFocus();
-                gl.F3(ey8Var);
+                hy8 hy8Var = (hy8) view;
+                hy8Var.requestFocus();
+                gl.F3(hy8Var);
                 return;
             default:
                 a52 a52Var2 = (a52) view;

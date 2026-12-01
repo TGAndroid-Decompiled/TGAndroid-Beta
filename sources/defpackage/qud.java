@@ -1,17 +1,30 @@
 package defpackage;
-public final class qud implements dv7 {
-    public static final qud a = new Object();
+public final class qud extends yec {
+    public static final Object c = new Object();
+    public Object b;
 
-    static {
-        ksb.z(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, new lgd(1)), 2)), 3)));
+    public qud(Object obj) {
+        super((byte) 10);
+        this.b = obj;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
+    public final boolean hasNext() {
+        if (this.b != c) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        Object obj = this.b;
+        Object obj2 = c;
+        if (obj != obj2) {
+            this.b = obj2;
+            return obj;
+        }
+        b95.m();
+        return null;
     }
 }

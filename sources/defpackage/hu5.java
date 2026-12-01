@@ -1,49 +1,43 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class hu5 implements Iterator {
-    public final int a;
-    public final int b;
-    public boolean c;
-    public int d;
+import java.math.RoundingMode;
+public abstract class hu5 {
+    public static final int[] a;
 
-    public hu5(int i, int i2, int i3) {
-        this.a = i3;
-        this.b = i2;
-        boolean z = false;
-        if (i3 <= 0 ? i >= i2 : i <= i2) {
-            z = true;
+    static {
+        int[] iArr = new int[RoundingMode.values().length];
+        a = iArr;
+        try {
+            iArr[RoundingMode.UNNECESSARY.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
         }
-        this.c = z;
-        this.d = z ? i : i2;
-    }
-
-    @Override
-    public final boolean hasNext() {
-        return this.c;
-    }
-
-    @Override
-    public final Object next() {
-        return Integer.valueOf(nextInt());
-    }
-
-    public final int nextInt() {
-        int i = this.d;
-        if (i == this.b) {
-            if (this.c) {
-                this.c = false;
-                return i;
-            }
-            a95.m();
-            return 0;
+        try {
+            a[RoundingMode.DOWN.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
         }
-        this.d = this.a + i;
-        return i;
-    }
-
-    @Override
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+        try {
+            a[RoundingMode.FLOOR.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            a[RoundingMode.UP.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            a[RoundingMode.CEILING.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            a[RoundingMode.HALF_DOWN.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            a[RoundingMode.HALF_UP.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
+        try {
+            a[RoundingMode.HALF_EVEN.ordinal()] = 8;
+        } catch (NoSuchFieldError unused8) {
+        }
     }
 }

@@ -1,16 +1,41 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class anf implements IInterface {
-    public final IBinder a;
+import java.util.Set;
+public abstract class anf extends ijd implements Set {
+    public transient nhf f;
 
-    public anf(IBinder iBinder) {
-        this.a = iBinder;
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this || obj == this) {
+            return true;
+        }
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (size() == set.size()) {
+                    if (containsAll(set)) {
+                        return true;
+                    }
+                    return false;
+                }
+            } catch (ClassCastException | NullPointerException unused) {
+            }
+        }
+        return false;
     }
 
     @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public final int hashCode() {
+        int i;
+        int i2 = 0;
+        for (Object obj : this) {
+            if (obj != null) {
+                i = obj.hashCode();
+            } else {
+                i = 0;
+            }
+            i2 += i;
+        }
+        return i2;
     }
 }

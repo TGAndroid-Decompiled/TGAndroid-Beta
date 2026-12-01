@@ -1,15 +1,20 @@
 package defpackage;
 
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class m76 extends LinearLayout {
-    public TextView a;
-    public TextView b;
-    public final xm0 c;
-    public LinearLayout d;
-    public final o76 e;
+import android.content.Context;
+import org.telegram.ui.Components.Premium.LimitPreviewView;
+public final class m76 extends LimitPreviewView {
+    public final n76 q0;
 
-    public m76(defpackage.o76 r44, android.content.Context r45) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.m76.<init>(o76, android.content.Context):void");
+    public m76(n76 n76Var, Context context, int i, int i2, int i3, float f, ysb ysbVar) {
+        super(context, i, i2, i3, f, ysbVar);
+        this.q0 = n76Var;
+    }
+
+    @Override
+    public final void invalidate() {
+        if (this.q0.e.W1) {
+            return;
+        }
+        super.invalidate();
     }
 }

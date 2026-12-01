@@ -1,19 +1,63 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class tad extends z9d {
+import android.os.IBinder;
+import android.os.IInterface;
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
+import java.util.Set;
+public final class tad extends t25 {
     @Override
-    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i == 2) {
-            Parcelable.Creator creator = Bundle.CREATOR;
-            ead.b(parcel);
-            b((Bundle) ead.a(parcel));
-            return true;
+    public final IInterface b(IBinder iBinder) {
+        iBinder.getClass();
+        int i = cbd.b;
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.firebase.pnv.internal.IFpnvService");
+        if (queryLocalInterface instanceof ebd) {
+            return (ebd) queryLocalInterface;
         }
-        return false;
+        return new abd(iBinder);
     }
 
-    public abstract void b(Bundle bundle);
+    @Override
+    public final void e(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
+        if (fileDescriptor != null && strArr != null) {
+            super.e(str, fileDescriptor, printWriter, strArr);
+        }
+    }
+
+    @Override
+    public final ha4[] f() {
+        return god.b;
+    }
+
+    @Override
+    public final int i() {
+        return 17895000;
+    }
+
+    @Override
+    public final void j(xl5 xl5Var, Set set) {
+        if (set != null) {
+            super.j(xl5Var, set);
+        }
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.firebase.pnv.internal.IFpnvService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.firebase.fpnv.service.START";
+    }
+
+    @Override
+    public final boolean p() {
+        return true;
+    }
+
+    @Override
+    public final boolean x() {
+        return true;
+    }
 }

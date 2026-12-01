@@ -16,7 +16,7 @@ import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.telegram.tgnet.TLRPC;
-public final class sj4 extends qb9 implements ssb {
+public final class sj4 extends tb9 implements vsb {
     public static final qj4[] k3 = {new qj4(2131232707, 2131745127, new TLRPC.TL_inputMessagesFilterPhotoVideo(), 0), new qj4(2131232706, 2131745130, new TLRPC.TL_inputMessagesFilterUrl(), 2), new qj4(2131232705, 2131745134, new TLRPC.TL_inputMessagesFilterDocument(), 1), new qj4(2131232708, 2131745125, new TLRPC.TL_inputMessagesFilterMusic(), 3), new qj4(2131232710, 2131745122, new TLRPC.TL_inputMessagesFilterRoundVoice(), 5)};
     public static final Pattern l3 = Pattern.compile("20[0-9]{1,2}");
     public static final Pattern m3 = Pattern.compile("(\\w{3,}) ([0-9]{0,4})");
@@ -30,8 +30,8 @@ public final class sj4 extends qb9 implements ssb {
     public boolean i3;
     public final nj4 j3;
 
-    public sj4(Context context, vsb vsbVar) {
-        super(context, vsbVar);
+    public sj4(Context context, ysb ysbVar) {
+        super(context, ysbVar);
         this.f3 = new ArrayList();
         this.g3 = new ArrayList();
         this.i3 = true;
@@ -46,7 +46,7 @@ public final class sj4 extends qb9 implements ssb {
         setWillNotDraw(false);
         setHideIfEmpty(false);
         setSelectorRadius(gl.M(28.0f));
-        xtb.l(this, 20, zsb.i6, vsbVar);
+        aub.l(this, 20, ctb.i6, ysbVar);
     }
 
     public static void F1(int i, int i2, ArrayList arrayList) {
@@ -65,9 +65,9 @@ public final class sj4 extends qb9 implements ssb {
                         calendar.set(i5, i2, i + 2, 0, 0, 0);
                         long timeInMillis3 = calendar.getTimeInMillis() - 1;
                         if (i5 == i4) {
-                            arrayList.add(new oj4(timeInMillis2, timeInMillis3, ue6.D0().p0().format(timeInMillis2)));
+                            arrayList.add(new oj4(timeInMillis2, timeInMillis3, ve6.D0().p0().format(timeInMillis2)));
                         } else {
-                            arrayList.add(new oj4(timeInMillis2, timeInMillis3, ue6.D0().C0().format(timeInMillis2)));
+                            arrayList.add(new oj4(timeInMillis2, timeInMillis3, ve6.D0().C0().format(timeInMillis2)));
                         }
                     }
                 }
@@ -86,7 +86,7 @@ public final class sj4 extends qb9 implements ssb {
             long timeInMillis2 = calendar.getTimeInMillis();
             if (timeInMillis2 <= timeInMillis) {
                 calendar.add(2, 1);
-                arrayList.add(new oj4(timeInMillis2, calendar.getTimeInMillis() - 1, ue6.D0().u0().format(timeInMillis2)));
+                arrayList.add(new oj4(timeInMillis2, calendar.getTimeInMillis() - 1, ve6.D0().u0().format(timeInMillis2)));
             }
         }
     }
@@ -96,15 +96,15 @@ public final class sj4 extends qb9 implements ssb {
         if (str != null) {
             String trim = str.trim();
             if (trim.length() >= 3) {
-                if (!ue6.M0(2131745428, null).toLowerCase().startsWith(trim) && !"today".startsWith(trim)) {
-                    if (!ue6.M0(2131745427, null).toLowerCase().startsWith(trim) && !"yesterday".startsWith(trim)) {
+                if (!ve6.M0(2131745428, null).toLowerCase().startsWith(trim) && !"today".startsWith(trim)) {
+                    if (!ve6.M0(2131745427, null).toLowerCase().startsWith(trim) && !"yesterday".startsWith(trim)) {
                         Calendar calendar = Calendar.getInstance();
                         int i = -1;
                         if (trim.length() > 3) {
                             SimpleDateFormat simpleDateFormat = new SimpleDateFormat("EEEE", Locale.ENGLISH);
                             for (int i2 = 0; i2 < 7; i2++) {
                                 calendar.set(7, i2);
-                                if (ue6.D0().A0().format(calendar.getTime()).toLowerCase().startsWith(trim) || simpleDateFormat.format(calendar.getTime()).toLowerCase().startsWith(trim)) {
+                                if (ve6.D0().A0().format(calendar.getTime()).toLowerCase().startsWith(trim) || simpleDateFormat.format(calendar.getTime()).toLowerCase().startsWith(trim)) {
                                     i = i2;
                                     break;
                                 }
@@ -123,7 +123,7 @@ public final class sj4 extends qb9 implements ssb {
                             calendar2.set(i3, i4, i5, 0, 0, 0);
                             long timeInMillis2 = calendar2.getTimeInMillis();
                             calendar2.set(i3, i4, i5 + 1, 0, 0, 0);
-                            arrayList.add(new oj4(timeInMillis2, calendar2.getTimeInMillis() - 1, ue6.D0().A0().format(timeInMillis2)));
+                            arrayList.add(new oj4(timeInMillis2, calendar2.getTimeInMillis() - 1, ve6.D0().A0().format(timeInMillis2)));
                             return;
                         }
                         Matcher matcher = o3.matcher(trim);
@@ -169,7 +169,7 @@ public final class sj4 extends qb9 implements ssb {
                                     calendar3.set(i6, parseInt4, parseInt3, 0, 0, 0);
                                     long timeInMillis3 = calendar3.getTimeInMillis();
                                     calendar3.set(i6, parseInt4, parseInt3 + 1, 0, 0, 0);
-                                    arrayList.add(new oj4(timeInMillis3, calendar3.getTimeInMillis() - 1, ue6.D0().C0().format(timeInMillis3)));
+                                    arrayList.add(new oj4(timeInMillis3, calendar3.getTimeInMillis() - 1, ve6.D0().C0().format(timeInMillis3)));
                                     return;
                                 }
                                 return;
@@ -239,7 +239,7 @@ public final class sj4 extends qb9 implements ssb {
                                         long timeInMillis7 = calendar6.getTimeInMillis();
                                         if (timeInMillis7 <= timeInMillis6) {
                                             calendar6.add(2, 1);
-                                            arrayList.add(new oj4(timeInMillis7, calendar6.getTimeInMillis() - 1, ue6.D0().u0().format(timeInMillis7)));
+                                            arrayList.add(new oj4(timeInMillis7, calendar6.getTimeInMillis() - 1, ve6.D0().u0().format(timeInMillis7)));
                                         }
                                     }
                                     return;
@@ -255,7 +255,7 @@ public final class sj4 extends qb9 implements ssb {
                     int i13 = calendar7.get(5);
                     calendar7.set(i11, i12, i13, 0, 0, 0);
                     calendar7.set(i11, i12, i13 + 1, 0, 0, 0);
-                    arrayList.add(new oj4(calendar7.getTimeInMillis() - 86400000, calendar7.getTimeInMillis() - 86400001, ue6.M0(2131745427, null)));
+                    arrayList.add(new oj4(calendar7.getTimeInMillis() - 86400000, calendar7.getTimeInMillis() - 86400001, ve6.M0(2131745427, null)));
                     return;
                 }
                 Calendar calendar8 = Calendar.getInstance();
@@ -265,13 +265,13 @@ public final class sj4 extends qb9 implements ssb {
                 calendar8.set(i14, i15, i16, 0, 0, 0);
                 long timeInMillis8 = calendar8.getTimeInMillis();
                 calendar8.set(i14, i15, i16 + 1, 0, 0, 0);
-                arrayList.add(new oj4(timeInMillis8, calendar8.getTimeInMillis() - 1, ue6.M0(2131745428, null)));
+                arrayList.add(new oj4(timeInMillis8, calendar8.getTimeInMillis() - 1, ve6.M0(2131745428, null)));
             }
         }
     }
 
     public static int I1(String str) {
-        String[] strArr = {ue6.M0(2131748832, null).toLowerCase(), ue6.M0(2131750786, null).toLowerCase(), ue6.M0(2131748429, null).toLowerCase(), ue6.M0(2131754158, null).toLowerCase(), ue6.M0(2131748408, null).toLowerCase(), ue6.M0(2131748810, null).toLowerCase(), ue6.M0(2131748812, null).toLowerCase(), ue6.M0(2131753880, null).toLowerCase(), ue6.M0(2131745285, null).toLowerCase(), ue6.M0(2131747549, null).toLowerCase(), ue6.M0(2131747554, null).toLowerCase(), ue6.M0(2131751562, null).toLowerCase()};
+        String[] strArr = {ve6.M0(2131748832, null).toLowerCase(), ve6.M0(2131750786, null).toLowerCase(), ve6.M0(2131748429, null).toLowerCase(), ve6.M0(2131754158, null).toLowerCase(), ve6.M0(2131748408, null).toLowerCase(), ve6.M0(2131748810, null).toLowerCase(), ve6.M0(2131748812, null).toLowerCase(), ve6.M0(2131753880, null).toLowerCase(), ve6.M0(2131745285, null).toLowerCase(), ve6.M0(2131747549, null).toLowerCase(), ve6.M0(2131747554, null).toLowerCase(), ve6.M0(2131751562, null).toLowerCase()};
         String[] strArr2 = new String[12];
         Calendar calendar = Calendar.getInstance();
         for (int i = 1; i <= 12; i++) {
@@ -299,8 +299,8 @@ public final class sj4 extends qb9 implements ssb {
                 Object obj = arrayList.get(i);
                 if (obj instanceof TLRPC.User) {
                     TLRPC.User user = (TLRPC.User) obj;
-                    if (yfc.h(yfc.t0).f().id == user.id) {
-                        m = ue6.M0(2131745621, null);
+                    if (bgc.h(bgc.t0).f().id == user.id) {
+                        m = ve6.M0(2131745621, null);
                     } else {
                         m = pw2.m(10, user.first_name, user.last_name);
                     }
@@ -332,17 +332,17 @@ public final class sj4 extends qb9 implements ssb {
         }
         if (getAdapter() != null) {
             z31 z31Var = new z31((byte) 4, (Object) getAdapter(), false);
-            h28.a(this.j3, true).b(z31Var);
+            k28.a(this.j3, true).b(z31Var);
             if (!arrayList4.isEmpty() && z31Var.b) {
                 this.h3.g1(0, 0);
             }
         }
     }
 
-    public ArrayList<ztb> getThemeDescriptions() {
-        ArrayList<ztb> arrayList = new ArrayList<>();
-        arrayList.add(new ztb(this, 0, (Class[]) null, (Paint) null, (Drawable[]) null, (ytb) null, zsb.e7));
-        arrayList.add(new ztb(this, 0, (Class[]) null, (Paint) null, (Drawable[]) null, (ytb) null, zsb.f7));
+    public ArrayList<cub> getThemeDescriptions() {
+        ArrayList<cub> arrayList = new ArrayList<>();
+        arrayList.add(new cub(this, 0, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, ctb.e7));
+        arrayList.add(new cub(this, 0, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, ctb.f7));
         return arrayList;
     }
 
@@ -350,7 +350,7 @@ public final class sj4 extends qb9 implements ssb {
     public final void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         if (this.i3) {
-            canvas.drawRect(0.0f, getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight(), zsb.j0);
+            canvas.drawRect(0.0f, getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight(), ctb.j0);
         }
     }
 

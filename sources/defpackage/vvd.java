@@ -1,50 +1,17 @@
 package defpackage;
+public final class vvd implements gv7 {
+    public static final vvd a = new Object();
 
-import j$.util.Objects;
-public final class vvd extends dsd {
-    public static final vvd w = new vvd(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient int s;
-
-    public vvd(int i, Object[] objArr) {
-        super((byte) 4);
-        this.r = objArr;
-        this.s = i;
+    static {
+        nsb.z(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, new mhd(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final Object get(int i) {
-        uaf.a(i, this.s);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        int i = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override
-    public final int q() {
-        return this.s;
-    }
-
-    @Override
-    public final int s() {
-        return 0;
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final Object[] v() {
-        return this.r;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

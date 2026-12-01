@@ -1,142 +1,164 @@
 package defpackage;
 
 import android.content.Context;
-import android.database.Observable;
-import android.os.Trace;
-import android.text.TextUtils;
-import android.view.ViewGroup;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.List;
-public abstract class yb9 {
-    public final zb9 a = new Observable();
-    public boolean b = false;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public class yb9 extends xnc {
+    public final wpa W;
+    public boolean a0;
+    public View b0;
+    public View c0;
 
-    public void B(ac9 ac9Var) {
-        this.a.registerObserver(ac9Var);
+    public yb9(Context context, ysb ysbVar, wpa wpaVar) {
+        super(context, ysbVar);
+        this.W = wpaVar;
+        setClipChildren(false);
+        setClipToPadding(false);
     }
 
-    public final void C(boolean z) {
-        if (!this.a.a()) {
-            this.b = z;
-        } else {
-            nmb.g("Cannot change whether this adapter has stable IDs while the adapter has registered observers.");
-        }
+    @Override
+    public final void A(int i) {
+        wpa wpaVar = this.W;
+        wpaVar.g("PAGER_TAB_END");
+        wpaVar.s();
     }
 
-    public final vc9 a(ViewGroup viewGroup, int i) {
-        try {
-            int i2 = n6c.a;
-            Trace.beginSection("RV CreateView");
-            vc9 x = x(viewGroup, i);
-            if (x.a.getParent() == null) {
-                x.f = i;
-                Trace.endSection();
-                return x;
+    @Override
+    public final boolean B(MotionEvent motionEvent) {
+        boolean z = this.I;
+        boolean B = super.B(motionEvent);
+        if (z && !this.I && motionEvent != null && motionEvent.getActionMasked() == 2) {
+            View[] viewPages = getViewPages();
+            View view = viewPages[0];
+            View view2 = viewPages[1];
+            if (view != null && view2 != null && view.getTranslationX() == 0.0f && view.getMeasuredWidth() > 0 && Math.abs(view2.getTranslationX()) >= view.getMeasuredWidth()) {
+                this.b0 = view;
+                this.c0 = view2;
+                wpa wpaVar = this.W;
+                wpaVar.g("PAGER_DRAG_ABORTED");
+                wpaVar.s();
             }
-            throw new IllegalStateException("ViewHolder views must not be attached when created. Ensure that you are not passing 'true' to the attachToRoot parameter of LayoutInflater.inflate(..., boolean attachToRoot)");
-        } catch (Throwable th) {
-            int i3 = n6c.a;
-            Trace.endSection();
-            throw th;
+        }
+        return B;
+    }
+
+    @Override
+    public final void F(View view, float f) {
+        if (view.getTranslationX() == f) {
+            return;
+        }
+        super.F(view, f);
+        invalidate();
+    }
+
+    public final void L(View view) {
+        this.b0 = null;
+        this.c0 = null;
+        wpa wpaVar = this.W;
+        wpaVar.f("PAGE_BOUND", view, 0, 0, true);
+        if (wpaVar.P == null) {
+            return;
+        }
+        if (wpaVar.e0) {
+            wpaVar.i("page_bound");
+        }
+        RecyclerView f = wpaVar.P.f(view);
+        wpaVar.b(f);
+        wpaVar.P.p(f);
+        wpaVar.s();
+    }
+
+    public final void M(MotionEvent motionEvent) {
+        String str;
+        if (motionEvent != null && motionEvent.getActionMasked() == 0) {
+            float x = motionEvent.getX();
+            float y = motionEvent.getY();
+            wpa wpaVar = this.W;
+            boolean o = wpaVar.o(x, y);
+            this.a0 = o;
+            if (o) {
+                str = "PAGER_DOWN_COMMON";
+            } else {
+                str = "PAGER_DOWN_PAGE";
+            }
+            wpaVar.g(str);
         }
     }
 
-    public int b() {
-        return 14;
+    @Override
+    public final boolean c(MotionEvent motionEvent) {
+        if (!this.a0 && this.W.c()) {
+            return true;
+        }
+        return false;
     }
 
-    public long c(int i) {
-        return -1L;
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        int save = canvas.save();
+        float x = view.getX();
+        wpa wpaVar = this.W;
+        canvas.clipRect(x, -wpaVar.getTopBleed(), view.getX() + view.getWidth(), wpaVar.getBottomBleed() + getHeight());
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restoreToCount(save);
+        return drawChild;
     }
 
-    public int d(int i) {
-        return 0;
+    @Override
+    public float getAvailableTranslationX() {
+        return Math.max(1, getMeasuredWidth());
     }
 
-    public int e() {
-        return b();
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        M(motionEvent);
+        if (!this.a0 && super.onInterceptTouchEvent(motionEvent)) {
+            return true;
+        }
+        return false;
     }
 
-    public void f() {
-        this.a.b();
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        String str;
+        wpa wpaVar = this.W;
+        if (motionEvent == null) {
+            wpaVar.g("PAGER_CANCEL_NULL");
+            this.a0 = false;
+            return B(null);
+        }
+        M(motionEvent);
+        if (motionEvent.getActionMasked() == 1 || motionEvent.getActionMasked() == 3) {
+            if (motionEvent.getActionMasked() == 1) {
+                str = "PAGER_UP";
+            } else {
+                str = "PAGER_CANCEL";
+            }
+            wpaVar.g(str);
+        }
+        if (this.a0 || !B(motionEvent)) {
+            return false;
+        }
+        return true;
     }
 
-    public void g(int i) {
-        this.a.d(i, 1, null);
+    @Override
+    public final void t() {
+        wpa wpaVar = this.W;
+        wpaVar.g("PAGER_SCROLL_END");
+        wpaVar.s();
     }
 
-    public final void h(int i, Object obj) {
-        this.a.d(i, 1, obj);
+    @Override
+    public final void u() {
+        this.b0 = null;
+        this.c0 = null;
     }
 
-    public void i(int i) {
-        this.a.e(i, 1);
-    }
-
-    public void j(int i, int i2) {
-        this.a.c(i, i2);
-    }
-
-    public void l(int i, int i2) {
-        this.a.d(i, i2, null);
-    }
-
-    public void n(int i, int i2, Object obj) {
-        this.a.d(i, i2, obj);
-    }
-
-    public void p(int i, int i2) {
-        this.a.e(i, i2);
-    }
-
-    public void q(int i, int i2) {
-        this.a.f(i, i2);
-    }
-
-    public void s(int i) {
-        this.a.f(i, 1);
-    }
-
-    public void v(vc9 vc9Var, int i, List list) {
-        t(vc9Var, i);
-    }
-
-    public vc9 x(ViewGroup viewGroup, int i) {
-        Context context = viewGroup.getContext();
-        ?? linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(0);
-        linearLayout.setPadding(gl.M(16.0f), gl.M(8.0f), gl.M(16.0f), gl.M(8.0f));
-        wb wbVar = new wb(context, (byte) 13);
-        linearLayout.b = wbVar;
-        kr7.i(wbVar);
-        wbVar.setTextSize(1, 16.0f);
-        int i2 = zsb.G6;
-        xtb.X(wbVar, i2, null);
-        wbVar.setTag(Integer.valueOf(i2));
-        wbVar.setMaxLines(2);
-        wbVar.setEllipsize(TextUtils.TruncateAt.END);
-        linearLayout.addView(wbVar, rxe.q(-1, -2, 1.0f, 16, 0, 0, gl.M(8.0f), 0));
-        TextView textView = new TextView(context);
-        linearLayout.a = textView;
-        textView.setTextSize(1, 14.0f);
-        int i3 = zsb.y6;
-        xtb.X(textView, i3, null);
-        textView.setTag(Integer.valueOf(i3));
-        linearLayout.addView(textView, rxe.p(-2, -2, 0.0f, 16));
-        linearLayout.setLayoutParams(new hc9(-1, -2));
-        return new vc9(linearLayout);
-    }
-
-    public void A(vc9 vc9Var) {
-    }
-
-    public void y(vc9 vc9Var) {
-    }
-
-    public void z(vc9 vc9Var) {
-    }
-
-    public void t(vc9 vc9Var, int i) {
+    @Override
+    public final void v(boolean z) {
+        this.W.s();
     }
 }

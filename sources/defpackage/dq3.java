@@ -1,15 +1,31 @@
 package defpackage;
-public final class dq3 implements Runnable {
-    public final boolean a;
-    public final wp5 b;
 
-    public dq3(int i, wp5 wp5Var) {
-        this.a = i;
-        this.b = wp5Var;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.PriorityBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+public final class dq3 extends ThreadPoolExecutor implements AutoCloseable {
+    public final wx2 a;
+
+    public dq3(wx2 wx2Var, PriorityBlockingQueue priorityBlockingQueue) {
+        super(1, 1, 60L, TimeUnit.SECONDS, priorityBlockingQueue);
+        this.a = wx2Var;
     }
 
     @Override
-    public final void run() {
-        this.b.run();
+    public final void beforeExecute(Thread thread, Runnable runnable) {
+        CountDownLatch countDownLatch = (CountDownLatch) this.a.c;
+        if (countDownLatch != null) {
+            try {
+                countDownLatch.await();
+            } catch (InterruptedException e) {
+                ae4.g(e, true);
+            }
+        }
+    }
+
+    @Override
+    public final void close() {
+        a3.d(this);
     }
 }

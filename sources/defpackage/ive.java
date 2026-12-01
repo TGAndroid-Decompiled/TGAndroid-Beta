@@ -1,9 +1,17 @@
 package defpackage;
+public final class ive implements gv7 {
+    public static final ive a = new Object();
 
-import android.content.Context;
-public abstract class ive {
-    public static wdd a(Context context) {
-        t1f.h(context);
-        return new wdd(context, new Object());
+    static {
+        nsb.z(nsb.q(qsd.class, new kqd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

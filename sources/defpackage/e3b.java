@@ -1,37 +1,29 @@
 package defpackage;
-
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class e3b implements View.OnClickListener {
+public final class e3b implements Runnable {
     public final byte a;
-    public final x3b b;
+    public final Runnable b;
+    public final Runnable c;
 
-    public e3b(x3b x3bVar, byte b) {
+    public e3b(Runnable runnable, Runnable runnable2, byte b) {
         this.a = b;
-        this.b = x3bVar;
+        this.b = runnable;
+        this.c = runnable2;
     }
 
     @Override
-    public final void onClick(View view) {
-        e Q;
-        e Q2;
+    public final void run() {
         byte b = this.a;
-        x3b x3bVar = this.b;
+        Runnable runnable = this.c;
+        Runnable runnable2 = this.b;
         switch (b) {
             case 0:
-                if (x3bVar.e > 0 && (Q = LaunchActivity.Q()) != 0) {
-                    ?? obj = new Object();
-                    obj.a = true;
-                    Q.showAsSheet(new i4b(), obj);
-                    return;
-                }
+                runnable2.run();
+                runnable.run();
                 return;
             default:
-                if (x3bVar.e > 0 && (Q2 = LaunchActivity.Q()) != 0) {
-                    ?? obj2 = new Object();
-                    obj2.a = true;
-                    Q2.showAsSheet(new i4b(), obj2);
+                ksb.b(runnable2);
+                if (runnable != null) {
+                    gl.d3(runnable);
                     return;
                 }
                 return;

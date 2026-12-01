@@ -21,27 +21,27 @@ public final class ok4 {
     public static final Pattern d = Pattern.compile("[0-9]+s");
     public static final Charset e = Charset.forName("UTF-8");
     public final Context a;
-    public final k19 b;
+    public final n19 b;
     public final ge1 c;
 
-    public ok4(Context context, k19 k19Var) {
+    public ok4(Context context, n19 n19Var) {
         this.a = context;
-        this.b = k19Var;
+        this.b = n19Var;
         ?? obj = new Object();
-        jge jgeVar = jge.E;
-        jge jgeVar2 = jgeVar;
-        if (jgeVar == null) {
-            Pattern pattern = thc.b;
+        mge mgeVar = mge.E;
+        mge mgeVar2 = mgeVar;
+        if (mgeVar == null) {
+            Pattern pattern = whc.b;
             ?? obj2 = new Object();
-            jge.E = obj2;
-            jgeVar2 = obj2;
+            mge.E = obj2;
+            mgeVar2 = obj2;
         }
-        thc thcVar = thc.c;
-        if (thcVar == null) {
-            thcVar = new thc(jgeVar2);
-            thc.c = thcVar;
+        whc whcVar = whc.c;
+        if (whcVar == null) {
+            whcVar = new whc(mgeVar2);
+            whc.c = whcVar;
         }
-        obj.c = thcVar;
+        obj.c = whcVar;
         this.c = obj;
     }
 
@@ -95,7 +95,7 @@ public final class ok4 {
     }
 
     public static long d(String str) {
-        t1f.a("Invalid Expiration Timestamp.", d.matcher(str).matches());
+        w1f.a("Invalid Expiration Timestamp.", d.matcher(str).matches());
         if (str != null && str.length() != 0) {
             return Long.parseLong(str.substring(0, str.length() - 1));
         }
@@ -138,7 +138,7 @@ public final class ok4 {
                     cb0Var = new cb0(str, j, 0);
                     jsonReader.endObject();
                 } else {
-                    nmb.g("Missing required properties: tokenExpirationTimestamp");
+                    qmb.g("Missing required properties: tokenExpirationTimestamp");
                     return null;
                 }
             } else {
@@ -175,7 +175,7 @@ public final class ok4 {
         if (b == 1) {
             return new cb0(str, j, 1);
         }
-        nmb.g("Missing required properties: tokenExpirationTimestamp");
+        qmb.g("Missing required properties: tokenExpirationTimestamp");
         return null;
     }
 
@@ -188,7 +188,7 @@ public final class ok4 {
             jSONObject.put("sdkVersion", "a:19.1.2");
             i(httpURLConnection, jSONObject.toString().getBytes("UTF-8"));
         } catch (JSONException e2) {
-            ska.k(e2);
+            vka.k(e2);
         }
     }
 
@@ -200,7 +200,7 @@ public final class ok4 {
             jSONObject2.put("installation", jSONObject);
             i(httpURLConnection, jSONObject2.toString().getBytes("UTF-8"));
         } catch (JSONException e2) {
-            ska.k(e2);
+            vka.k(e2);
         }
     }
 
@@ -223,7 +223,7 @@ public final class ok4 {
                 }
             }
         }
-        dt3.d("Cannot send request to FIS servers. No OutputStream available.");
+        et3.d("Cannot send request to FIS servers. No OutputStream available.");
     }
 
     public final java.net.HttpURLConnection c(java.net.URL r9, java.lang.String r10) {

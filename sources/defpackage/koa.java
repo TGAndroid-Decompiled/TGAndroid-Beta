@@ -1,34 +1,30 @@
 package defpackage;
 
 import android.content.Context;
-import java.util.LinkedHashSet;
-import java.util.Set;
+import java.util.UUID;
 public final class koa {
-    public final c93 a;
-    public final loa b;
-    public final Context c;
-    public final String d;
-    public final slb e;
-    public final LinkedHashSet f;
+    public static final ir2 b;
+    public final Context a;
 
-    public koa(Context context, String str, Set set, c93 c93Var, loa loaVar) {
-        LinkedHashSet linkedHashSet;
-        set.getClass();
-        lo8 lo8Var = new lo8((byte) 1, context, str);
-        this.a = c93Var;
-        this.b = loaVar;
-        this.c = context;
-        this.d = str;
-        this.e = new slb(lo8Var);
-        if (set == noa.a) {
-            linkedHashSet = null;
-        } else {
-            linkedHashSet = new LinkedHashSet(set);
-        }
-        this.f = linkedHashSet;
+    static {
+        hr2 b2 = ir2.b(koa.class);
+        b2.a(wf3.b(vj7.class));
+        b2.a(wf3.b(Context.class));
+        b2.f = new qgd((byte) 4);
+        b = b2.b();
     }
 
-    public final java.lang.Object a(java.lang.Object r5, defpackage.ey2 r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.koa.a(java.lang.Object, ey2):java.lang.Object");
+    public koa(Context context) {
+        this.a = context;
+    }
+
+    public final synchronized String a() {
+        String string = this.a.getSharedPreferences("com.google.mlkit.internal", 0).getString("ml_sdk_instance_id", null);
+        if (string != null) {
+            return string;
+        }
+        String uuid = UUID.randomUUID().toString();
+        this.a.getSharedPreferences("com.google.mlkit.internal", 0).edit().putString("ml_sdk_instance_id", uuid).apply();
+        return uuid;
     }
 }

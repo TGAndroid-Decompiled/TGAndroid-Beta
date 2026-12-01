@@ -4,8 +4,8 @@ import android.content.Context;
 public final class r92 extends s63 {
     public final u92 j2;
 
-    public r92(u92 u92Var, Context context, vsb vsbVar, int i) {
-        super(i, vsbVar, context);
+    public r92(u92 u92Var, Context context, ysb ysbVar, int i) {
+        super(i, ysbVar, context);
         this.j2 = u92Var;
     }
 

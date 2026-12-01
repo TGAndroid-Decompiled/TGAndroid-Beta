@@ -8,8 +8,8 @@ public final class p22 extends FragmentContextView {
     public final FrameLayout X0;
     public final t22 Y0;
 
-    public p22(t22 t22Var, Context context, e eVar, FrameLayout frameLayout, vsb vsbVar, FrameLayout frameLayout2) {
-        super(context, eVar, frameLayout, false, vsbVar);
+    public p22(t22 t22Var, Context context, e eVar, FrameLayout frameLayout, ysb ysbVar, FrameLayout frameLayout2) {
+        super(context, eVar, frameLayout, false, ysbVar);
         this.Y0 = t22Var;
         this.X0 = frameLayout2;
     }

@@ -1,179 +1,82 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
+import android.content.Context;
 import android.view.View;
-import java.util.HashSet;
-public final class mp4 extends View implements ssb {
-    public Matrix E;
-    public gn F;
-    public TextPaint a;
-    public TextPaint b;
-    public Paint c;
-    Path d;
-    public float[] e;
-    public ppb f;
-    public ppb h;
-    public ppb n;
-    public LinearGradient r;
-    public LinearGradient s;
-    public Paint w;
-    public Paint x;
-    public Matrix y;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import java.util.WeakHashMap;
+public final class mp4 extends FrameLayout {
+    public final hn a;
+    public final hn b;
 
-    public static CharSequence a(CharSequence charSequence) {
-        if ("ALL_CHATS".equals(charSequence.toString())) {
-            return ue6.M0(2131750764, null);
-        }
-        return charSequence;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        float f5;
-        float f6;
-        Paint paint = this.c;
-        Matrix matrix = this.E;
-        Matrix matrix2 = this.y;
-        ppb ppbVar = this.n;
-        ppb ppbVar2 = this.f;
-        gn gnVar = this.F;
-        super.onDraw(canvas);
-        canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), 255, 31);
-        float measuredWidth = getMeasuredWidth() / 2.0f;
-        float measuredHeight = getMeasuredHeight() / 2.0f;
-        ppb ppbVar3 = this.h;
-        if (ppbVar3 != null) {
-            canvas.save();
-            float f7 = ppbVar3.c;
-            CharSequence charSequence = gnVar.i;
-            if (charSequence != null && charSequence.length() != 0) {
-                f6 = gnVar.c() + gl.M(15.32f);
-            } else {
-                f6 = 0.0f;
-            }
-            float f8 = f7 + f6;
-            f2 = measuredWidth - (f8 / 2.0f);
-            f = 15.32f;
-            canvas.translate(f2, measuredHeight - (ppbVar3.h() / 2.0f));
-            ppbVar3.d(canvas);
-            canvas.restore();
-            f3 = f8;
+    public mp4(Context context) {
+        super(context);
+        int i;
+        int i2;
+        int i3;
+        hn hnVar = new hn(context, true, true, false);
+        this.a = hnVar;
+        hnVar.setTextSize(gl.M(15.0f));
+        hnVar.setTypeface(gl.o());
+        int i4 = ctb.L6;
+        aub.U(hnVar, i4, null);
+        if (ve6.a0) {
+            i = 5;
         } else {
-            f = 15.32f;
-            f2 = measuredWidth;
-            f3 = 0.0f;
+            i = 3;
         }
-        CharSequence charSequence2 = gnVar.i;
-        if (charSequence2 != null && charSequence2.length() != 0) {
-            Rect rect = gl.Q;
-            f5 = 2.0f;
-            f4 = measuredHeight;
-            rect.set((int) (ppbVar3.c + f2 + gl.M(4.66f)), (int) (measuredHeight - gl.M(9.0f)), (int) (gnVar.c() + ppbVar3.c + f2 + gl.M(f)), (int) (f4 + gl.M(9.0f)));
-            RectF rectF = gl.P;
-            rectF.set(rect);
-            canvas.drawRoundRect(rectF, gl.M(9.0f), gl.M(9.0f), paint);
-            rect.offset(-gl.M(0.33f), -gl.M(0.66f));
-            gnVar.setBounds(rect);
-            gnVar.draw(canvas);
+        hnVar.setGravity(i);
+        if (ve6.a0) {
+            i2 = 5;
         } else {
-            f4 = measuredHeight;
-            f5 = 2.0f;
+            i2 = 3;
         }
-        float M = gl.M(30.0f);
-        float f9 = (f2 - M) - ppbVar2.c;
-        canvas.save();
-        canvas.translate(f9, (f4 - (ppbVar2.h() / f5)) + gl.M(1.0f));
-        ppbVar2.d(canvas);
-        canvas.restore();
-        float f10 = f2 + f3;
-        if (ppbVar != null) {
-            canvas.save();
-            canvas.translate(f10 + M, (f4 - (ppbVar.h() / f5)) + gl.M(1.0f));
-            ppbVar.d(canvas);
-            canvas.restore();
-            f10 += M + ppbVar.c;
+        addView(hnVar, uxe.d(-1, 20.0f, i2 | 80, 21.0f, 15.0f, 21.0f, 2.0f));
+        hn hnVar2 = new hn(context, true, true, true);
+        this.b = hnVar2;
+        hnVar2.b(0.45f, 250L, q53.h);
+        hnVar2.setTextSize(gl.M(15.0f));
+        aub.U(hnVar2, i4, null);
+        if (ve6.a0) {
+            i3 = 3;
+        } else {
+            i3 = 5;
         }
-        float M2 = gl.M(12.0f) + (ppbVar3.h() / f5) + f4;
-        canvas.drawRect(0.0f, M2, getMeasuredWidth(), 1.0f + M2, this.a);
-        this.d.rewind();
-        RectF rectF2 = gl.P;
-        float f11 = f3 / f5;
-        float f12 = measuredWidth + f11;
-        rectF2.set((measuredWidth - f11) - gl.M(4.0f), M2 - gl.M(4.0f), gl.M(4.0f) + f12, M2);
-        this.d.addRoundRect(rectF2, this.e, Path.Direction.CW);
-        canvas.drawPath(this.d, paint);
-        canvas.save();
-        float max = Math.max(gl.M(8.0f), f9);
-        matrix2.reset();
-        matrix2.postTranslate(Math.min(f2, max + gl.M(8.0f)), 0.0f);
-        this.r.setLocalMatrix(matrix2);
-        float min = Math.min(getMeasuredWidth() - gl.M(8.0f), f10);
-        matrix.reset();
-        matrix.postTranslate(Math.max(f12, min - gl.M(88.0f)), 0.0f);
-        this.s.setLocalMatrix(matrix);
-        canvas.drawRect(0.0f, 0.0f, measuredWidth, getMeasuredHeight(), this.w);
-        canvas.drawRect(measuredWidth, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.x);
-        canvas.restore();
-        canvas.restore();
+        hnVar2.setGravity(i3);
+        addView(hnVar2, uxe.d(-2, 20.0f, (ve6.a0 ? 3 : 5) | 80, 21.0f, 15.0f, 21.0f, 2.0f));
+        WeakHashMap weakHashMap = lmc.a;
+        new zlc(2131296686, Boolean.class, 0, 28, (byte) 2).a(this, Boolean.TRUE);
     }
 
-    @Override
-    public final void updateColors() {
-        Paint paint = this.c;
-        TextPaint textPaint = this.b;
-        TextPaint textPaint2 = this.a;
-        if (textPaint2 != null && textPaint != null && paint != null) {
-            int i = zsb.vi;
-            textPaint2.setColor(zsb.p1(0.8f, zsb.w0(null, i, false)));
-            int i2 = zsb.o6;
-            textPaint.setColor(zsb.w0(null, i2, false));
-            paint.setColor(zsb.w0(null, zsb.Ki, false));
-            try {
-                gn gnVar = this.F;
-                if (gnVar != null) {
-                    gnVar.u(zsb.w0(null, zsb.d6, false));
-                }
-                int p1 = zsb.p1(0.8f, zsb.w0(null, i, false));
-                ppb ppbVar = this.f;
-                if (ppbVar != null) {
-                    ppbVar.m(p1);
-                }
-                ppb ppbVar2 = this.h;
-                if (ppbVar2 != null) {
-                    ppbVar2.m(zsb.w0(null, i2, false));
-                }
-                ppb ppbVar3 = this.n;
-                if (ppbVar3 != null) {
-                    ppbVar3.m(p1);
-                }
-            } catch (Exception e) {
-                zd4.g(e, true);
+    public final void a(String str, Runnable runnable) {
+        hn hnVar = this.b;
+        hnVar.c(str, !ve6.a0, true);
+        hnVar.setOnClickListener(new im3(runnable, (byte) 2));
+    }
+
+    public final void b(String str, boolean z) {
+        boolean z2;
+        hn hnVar = this.a;
+        if (z) {
+            hnVar.a();
+            if (!ve6.a0) {
+                z2 = true;
+                hnVar.c(str, z2, true);
             }
-            invalidate();
         }
+        z2 = false;
+        hnVar.c(str, z2, true);
     }
 
     @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.F && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.TextView");
+        accessibilityNodeInfo.setText(this.a.getText());
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
     }
 }

@@ -4,7 +4,7 @@ import android.graphics.Point;
 import android.os.Parcel;
 import android.os.Parcelable;
 public final class jf0 extends c4 {
-    public static final Parcelable.Creator<jf0> CREATOR = new rjd((byte) 14);
+    public static final Parcelable.Creator<jf0> CREATOR = new ujd((byte) 14);
     public bf0 E;
     public byte[] F;
     public boolean G;
@@ -24,29 +24,29 @@ public final class jf0 extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = u3f.r(parcel, 20293);
+        int r = x3f.r(parcel, 20293);
         int i2 = this.a;
-        u3f.q(parcel, 2, 4);
+        x3f.q(parcel, 2, 4);
         parcel.writeInt(i2);
-        u3f.l(parcel, 3, this.b);
-        u3f.l(parcel, 4, this.c);
+        x3f.l(parcel, 3, this.b);
+        x3f.l(parcel, 4, this.c);
         int i3 = this.d;
-        u3f.q(parcel, 5, 4);
+        x3f.q(parcel, 5, 4);
         parcel.writeInt(i3);
-        u3f.o(parcel, 6, this.e, i);
-        u3f.k(parcel, 7, this.f, i);
-        u3f.k(parcel, 8, this.h, i);
-        u3f.k(parcel, 9, this.n, i);
-        u3f.k(parcel, 10, this.r, i);
-        u3f.k(parcel, 11, this.s, i);
-        u3f.k(parcel, 12, this.w, i);
-        u3f.k(parcel, 13, this.x, i);
-        u3f.k(parcel, 14, this.y, i);
-        u3f.k(parcel, 15, this.E, i);
-        u3f.c(parcel, 16, this.F);
+        x3f.o(parcel, 6, this.e, i);
+        x3f.k(parcel, 7, this.f, i);
+        x3f.k(parcel, 8, this.h, i);
+        x3f.k(parcel, 9, this.n, i);
+        x3f.k(parcel, 10, this.r, i);
+        x3f.k(parcel, 11, this.s, i);
+        x3f.k(parcel, 12, this.w, i);
+        x3f.k(parcel, 13, this.x, i);
+        x3f.k(parcel, 14, this.y, i);
+        x3f.k(parcel, 15, this.E, i);
+        x3f.c(parcel, 16, this.F);
         boolean z = this.G;
-        u3f.q(parcel, 17, 4);
+        x3f.q(parcel, 17, 4);
         parcel.writeInt(z ? 1 : 0);
-        u3f.s(parcel, r);
+        x3f.s(parcel, r);
     }
 }

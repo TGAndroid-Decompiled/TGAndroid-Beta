@@ -1,4 +1,3 @@
 package defpackage;
-public abstract class ykd {
-    public static final Object a = new Object();
+public final class ykd extends n9d {
 }

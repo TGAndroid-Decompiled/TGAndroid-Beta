@@ -1,218 +1,133 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.lang.reflect.Array;
-import java.util.AbstractCollection;
-import java.util.Arrays;
-import java.util.Collection;
-public abstract class fjd extends AbstractCollection implements Serializable {
-    public static final Object[] b = new Object[0];
-    public static final Object[] c = new Object[0];
-    public static final Object[] d = new Object[0];
-    public static final Object[] e = new Object[0];
+import java.util.AbstractSet;
+import java.util.Iterator;
+import java.util.Map;
+public final class fjd extends AbstractSet {
     public final byte a;
+    public final oq2 b;
 
-    @Override
-    public final boolean add(Object obj) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    @Override
-    public final boolean addAll(Collection collection) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
+    public fjd(oq2 oq2Var, byte b) {
+        this.a = b;
+        this.b = oq2Var;
     }
 
     @Override
     public final void clear() {
-        switch (this.a) {
+        byte b = this.a;
+        oq2 oq2Var = this.b;
+        switch (b) {
             case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
+                oq2Var.clear();
+                return;
             default:
-                throw new UnsupportedOperationException();
+                oq2Var.clear();
+                return;
         }
     }
 
-    public abstract int h(Object[] objArr);
-
-    public int i() {
-        switch (this.a) {
+    @Override
+    public final boolean contains(Object obj) {
+        byte b = this.a;
+        oq2 oq2Var = this.b;
+        switch (b) {
             case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
+                Map n = oq2Var.n();
+                if (n != null) {
+                    return n.entrySet().contains(obj);
+                }
+                if (obj instanceof Map.Entry) {
+                    Map.Entry entry = (Map.Entry) obj;
+                    int x = oq2Var.x(entry.getKey());
+                    if (x != -1) {
+                        Object[] objArr = oq2Var.e;
+                        objArr.getClass();
+                        if (oef.a(objArr[x], entry.getValue())) {
+                            return true;
+                        }
+                    }
+                }
+                return false;
             default:
-                throw new UnsupportedOperationException();
+                return oq2Var.containsKey(obj);
         }
     }
 
-    public int j() {
-        switch (this.a) {
+    @Override
+    public final Iterator iterator() {
+        byte b = this.a;
+        oq2 oq2Var = this.b;
+        switch (b) {
             case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
+                Map n = oq2Var.n();
+                if (n != null) {
+                    return n.entrySet().iterator();
+                }
+                return new uid(oq2Var, (byte) 1);
             default:
-                throw new UnsupportedOperationException();
+                Map n2 = oq2Var.n();
+                if (n2 != null) {
+                    return n2.keySet().iterator();
+                }
+                return new uid(oq2Var, (byte) 0);
         }
-    }
-
-    public Object[] k() {
-        byte b2 = this.a;
-        return null;
     }
 
     @Override
     public final boolean remove(Object obj) {
-        switch (this.a) {
+        byte b = this.a;
+        oq2 oq2Var = this.b;
+        switch (b) {
             case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    @Override
-    public final boolean removeAll(Collection collection) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    @Override
-    public final boolean retainAll(Collection collection) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    @Override
-    public final Object[] toArray(Object[] objArr) {
-        switch (this.a) {
-            case 0:
-                objArr.getClass();
-                int size = size();
-                int length = objArr.length;
-                if (length < size) {
-                    Object[] k = k();
-                    if (k == null) {
-                        if (length != 0) {
-                            objArr = Arrays.copyOf(objArr, 0);
+                Map n = oq2Var.n();
+                if (n != null) {
+                    return n.entrySet().remove(obj);
+                }
+                if (obj instanceof Map.Entry) {
+                    Map.Entry entry = (Map.Entry) obj;
+                    if (!oq2Var.t()) {
+                        int w = oq2Var.w();
+                        Object key = entry.getKey();
+                        Object value = entry.getValue();
+                        Object obj2 = oq2Var.b;
+                        obj2.getClass();
+                        int[] iArr = oq2Var.c;
+                        iArr.getClass();
+                        Object[] objArr = oq2Var.d;
+                        objArr.getClass();
+                        Object[] objArr2 = oq2Var.e;
+                        objArr2.getClass();
+                        int a = aaf.a(key, value, w, obj2, iArr, objArr, objArr2);
+                        if (a != -1) {
+                            oq2Var.r(a, w);
+                            oq2Var.h--;
+                            oq2Var.f += 32;
+                            return true;
                         }
-                        objArr = Arrays.copyOf(objArr, size);
-                    } else {
-                        return Arrays.copyOfRange(k, j(), i(), objArr.getClass());
                     }
-                } else if (length > size) {
-                    objArr[size] = null;
                 }
-                h(objArr);
-                return objArr;
-            case 1:
-                objArr.getClass();
-                int size2 = size();
-                int length2 = objArr.length;
-                if (length2 < size2) {
-                    Object[] k2 = k();
-                    if (k2 == null) {
-                        objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), size2);
-                    } else {
-                        return Arrays.copyOfRange(k2, j(), i(), objArr.getClass());
-                    }
-                } else if (length2 > size2) {
-                    objArr[size2] = null;
-                }
-                h(objArr);
-                return objArr;
-            case 2:
-                objArr.getClass();
-                int size3 = size();
-                int length3 = objArr.length;
-                if (length3 < size3) {
-                    Object[] k3 = k();
-                    if (k3 == null) {
-                        objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), size3);
-                    } else {
-                        return Arrays.copyOfRange(k3, j(), i(), objArr.getClass());
-                    }
-                } else if (length3 > size3) {
-                    objArr[size3] = null;
-                }
-                h(objArr);
-                return objArr;
+                return false;
             default:
-                objArr.getClass();
-                int size4 = size();
-                int length4 = objArr.length;
-                if (length4 < size4) {
-                    Object[] k4 = k();
-                    if (k4 == null) {
-                        objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), size4);
-                    } else {
-                        return Arrays.copyOfRange(k4, j(), i(), objArr.getClass());
-                    }
-                } else if (length4 > size4) {
-                    objArr[size4] = null;
+                Map n2 = oq2Var.n();
+                if (n2 != null) {
+                    return n2.keySet().remove(obj);
                 }
-                h(objArr);
-                return objArr;
+                if (oq2Var.z(obj) != oq2.y) {
+                    return true;
+                }
+                return false;
         }
     }
 
     @Override
-    public final Object[] toArray() {
-        switch (this.a) {
+    public final int size() {
+        byte b = this.a;
+        oq2 oq2Var = this.b;
+        switch (b) {
             case 0:
-                return toArray(b);
-            case 1:
-                return toArray(c);
-            case 2:
-                return toArray(d);
+                return oq2Var.size();
             default:
-                return toArray(e);
+                return oq2Var.size();
         }
     }
 }

@@ -33,15 +33,15 @@ public final class zz2 implements Callable {
             return Tasks.forResult(null);
         }
         b03Var.c.B();
-        zea zeaVar = b03Var.m;
+        cfa cfaVar = b03Var.m;
         String concat = "Persisting fatal event for session ".concat(e);
         if (Log.isLoggable("FirebaseCrashlytics", 2)) {
             Log.v("FirebaseCrashlytics", concat, null);
         }
-        zeaVar.g(this.b, this.c, "crash", new m64(e, j2, g44.a), true);
+        cfaVar.g(this.b, this.c, "crash", new n64(e, j2, h44.a), true);
         try {
-            df4 df4Var = b03Var.g;
-            if (!new File((File) df4Var.c, ".ae" + j).createNewFile()) {
+            ef4 ef4Var = b03Var.g;
+            if (!new File((File) ef4Var.c, ".ae" + j).createNewFile()) {
                 throw new IOException("Create new file failed.");
             }
         } catch (IOException e2) {

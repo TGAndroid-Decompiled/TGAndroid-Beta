@@ -14,9 +14,9 @@ public final class kh0 extends ya3 {
 
     public final boolean d(ya3 ya3Var) {
         ByteBuffer byteBuffer;
-        u1f.f(!ya3Var.getFlag(1073741824));
-        u1f.f(!ya3Var.hasSupplementalData());
-        u1f.f(!ya3Var.isEndOfStream());
+        x1f.f(!ya3Var.getFlag(1073741824));
+        x1f.f(!ya3Var.hasSupplementalData());
+        x1f.f(!ya3Var.isEndOfStream());
         if (e()) {
             if (this.s < this.w) {
                 ByteBuffer byteBuffer2 = ya3Var.c;

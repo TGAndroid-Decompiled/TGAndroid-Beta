@@ -10,7 +10,7 @@ import android.widget.FrameLayout;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.Switch;
 public final class hb0 extends FrameLayout {
-    public final ara a;
+    public final dra a;
     public final ne0 b;
     public final Switch c;
     public final qh2 d;
@@ -22,38 +22,38 @@ public final class hb0 extends FrameLayout {
     public hb0(Context context, boolean z, boolean z2) {
         super(context);
         this.h = z2;
-        ara araVar = new ara(context);
-        this.a = araVar;
-        kr7.i(araVar);
-        xtb.W(araVar, zsb.G6, null);
-        araVar.setTextSize(16);
-        araVar.setTypeface(gl.o());
-        araVar.setMaxLines(1);
-        araVar.setMaxLines(1);
-        araVar.setGravity(rxe.y() | 16);
-        addView(araVar, rxe.i(-2.0f, -2.0f, 8388627, 81.0f, 0.0f, 61.0f, 0.0f));
+        dra draVar = new dra(context);
+        this.a = draVar;
+        nr7.i(draVar);
+        aub.W(draVar, ctb.G6, null);
+        draVar.setTextSize(16);
+        draVar.setTypeface(gl.o());
+        draVar.setMaxLines(1);
+        draVar.setMaxLines(1);
+        draVar.setGravity(uxe.y() | 16);
+        addView(draVar, uxe.i(-2.0f, -2.0f, 8388627, 81.0f, 0.0f, 61.0f, 0.0f));
         ne0 ne0Var = new ne0(context);
         this.b = ne0Var;
         ne0Var.setAspectFit(true);
         ne0Var.setLayerNum(1);
-        addView(ne0Var, rxe.i(32.0f, 32.0f, 8388627, 23.0f, 0.0f, 0.0f, 0.0f));
+        addView(ne0Var, uxe.i(32.0f, 32.0f, 8388627, 23.0f, 0.0f, 0.0f, 0.0f));
         if (z) {
             qh2 qh2Var = new qh2(26, null, context);
             this.d = qh2Var;
             qh2Var.setDrawUnchecked(false);
-            qh2Var.b(-1, -1, zsb.h7);
+            qh2Var.b(-1, -1, ctb.h7);
             qh2Var.setDrawBackgroundAsArc(-1);
-            addView(qh2Var, rxe.i(26.0f, 26.0f, 8388629, 0.0f, 0.0f, 22.0f, 0.0f));
+            addView(qh2Var, uxe.i(26.0f, 26.0f, 8388629, 0.0f, 0.0f, 22.0f, 0.0f));
         } else {
             Switch r14 = new Switch(context, null);
             this.c = r14;
-            r14.d(zsb.M6, zsb.N6, zsb.Q6, zsb.R6);
-            addView(r14, rxe.i(37.0f, 20.0f, 8388629, 0.0f, 0.0f, 22.0f, 0.0f));
+            r14.d(ctb.M6, ctb.N6, ctb.Q6, ctb.R6);
+            addView(r14, uxe.i(37.0f, 20.0f, 8388629, 0.0f, 0.0f, 22.0f, 0.0f));
         }
         View view = new View(context);
         this.e = view;
-        view.setBackground(zsb.L0(false));
-        addView(view, rxe.c(-1.0f, -1));
+        view.setBackground(ctb.L0(false));
+        addView(view, uxe.c(-1.0f, -1));
         setWillNotDraw(false);
     }
 
@@ -68,19 +68,19 @@ public final class hb0 extends FrameLayout {
         }
         this.f = tL_availableReaction;
         String str = tL_availableReaction.title;
-        ara araVar = this.a;
-        araVar.l(m00.f(araVar, str, false, null, 0), false);
-        this.b.o(iq5.b(tL_availableReaction.activate_animation), "30_30_pcache", "tgs", rq3.f(tL_availableReaction.static_icon, zsb.a7, 1.0f, null), tL_availableReaction);
-        if (!this.h || !tL_availableReaction.premium || yfc.h(i).p()) {
+        dra draVar = this.a;
+        draVar.l(m00.f(draVar, str, false, null, 0), false);
+        this.b.o(jq5.b(tL_availableReaction.activate_animation), "30_30_pcache", "tgs", sq3.f(tL_availableReaction.static_icon, ctb.a7, 1.0f, null), tL_availableReaction);
+        if (!this.h || !tL_availableReaction.premium || bgc.h(i).p()) {
             z3 = false;
         }
         this.n = z3;
         if (z3) {
             Drawable drawable = getContext().getDrawable(2131232493);
-            xtb.x(this, drawable, zsb.Li, null, PorterDuff.Mode.MULTIPLY);
-            araVar.i(drawable);
+            aub.x(this, drawable, ctb.Li, null, PorterDuff.Mode.MULTIPLY);
+            draVar.i(drawable);
         } else {
-            araVar.i(null);
+            draVar.i(null);
         }
         Switch r1 = this.c;
         if (r1 != null) {
@@ -94,14 +94,14 @@ public final class hb0 extends FrameLayout {
 
     @Override
     public final void onDraw(Canvas canvas) {
-        float strokeWidth = zsb.j0.getStrokeWidth();
+        float strokeWidth = ctb.j0.getStrokeWidth();
         int M = gl.M(81.0f);
         int i = 0;
-        if (ue6.a0) {
+        if (ve6.a0) {
             i = M;
             M = 0;
         }
-        canvas.drawLine(getPaddingLeft() + M, getHeight() - strokeWidth, (getWidth() - getPaddingRight()) - i, getHeight() - strokeWidth, zsb.j0);
+        canvas.drawLine(getPaddingLeft() + M, getHeight() - strokeWidth, (getWidth() - getPaddingRight()) - i, getHeight() - strokeWidth, ctb.j0);
     }
 
     @Override
@@ -136,7 +136,7 @@ public final class hb0 extends FrameLayout {
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec((int) (zsb.j0.getStrokeWidth() + gl.M(58.0f)), 1073741824));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec((int) (ctb.j0.getStrokeWidth() + gl.M(58.0f)), 1073741824));
     }
 
     public void setChecked(boolean z) {

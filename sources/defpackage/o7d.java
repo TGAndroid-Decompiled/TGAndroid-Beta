@@ -1,55 +1,36 @@
 package defpackage;
 
-import android.view.WindowInsets;
-public class o7d extends r7d {
-    public final WindowInsets.Builder c;
+import android.view.animation.Interpolator;
+public abstract class o7d {
+    public final int a;
+    public float b;
+    public final Interpolator c;
+    public final short d;
 
-    public o7d(b8d b8dVar) {
-        super(b8dVar);
-        WindowInsets.Builder h;
-        WindowInsets g = b8dVar.g();
-        if (g != null) {
-            h = jl1.i(g);
-        } else {
-            h = jl1.h();
+    public o7d(int i, Interpolator interpolator, long j) {
+        this.a = i;
+        this.c = interpolator;
+        this.d = (int) j;
+    }
+
+    public long a() {
+        return this.d;
+    }
+
+    public float b() {
+        float f = this.b;
+        Interpolator interpolator = this.c;
+        if (interpolator != null) {
+            return interpolator.getInterpolation(f);
         }
-        this.c = h;
+        return f;
     }
 
-    @Override
-    public b8d b() {
-        a();
-        b8d h = b8d.h(null, this.c.build());
-        h.a.q(this.b);
-        return h;
+    public int c() {
+        return this.a;
     }
 
-    @Override
-    public void d(kt5 kt5Var) {
-        this.c.setMandatorySystemGestureInsets(kt5Var.d());
-    }
-
-    @Override
-    public void e(kt5 kt5Var) {
-        this.c.setStableInsets(kt5Var.d());
-    }
-
-    @Override
-    public void f(kt5 kt5Var) {
-        this.c.setSystemGestureInsets(kt5Var.d());
-    }
-
-    @Override
-    public void g(kt5 kt5Var) {
-        this.c.setSystemWindowInsets(kt5Var.d());
-    }
-
-    @Override
-    public void h(kt5 kt5Var) {
-        this.c.setTappableElementInsets(kt5Var.d());
-    }
-
-    public o7d() {
-        this.c = jl1.h();
+    public void d(float f) {
+        this.b = f;
     }
 }

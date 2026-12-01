@@ -1,50 +1,23 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.TextPaint;
-import android.view.View;
-import org.telegram.messenger.Utilities;
-public final class urc extends View {
-    public final TextPaint a;
-    public final Paint b;
-    public final float c;
-    public final String d;
-    public volatile Bitmap e;
+import org.webrtc.RendererCommon;
+public abstract class urc {
+    public static final int[] a;
 
-    public urc(Context context, String str) {
-        super(context);
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        this.b = new Paint(1);
-        textPaint.setTextAlign(Paint.Align.CENTER);
-        textPaint.setTextSize(gl.M(13.0f));
-        textPaint.setColor(-1);
-        textPaint.setTypeface(gl.o());
-        this.c = textPaint.measureText(str);
-        this.d = str;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.e != null) {
-            canvas.drawBitmap(this.e, 0.0f, 0.0f, this.b);
+    static {
+        int[] iArr = new int[RendererCommon.ScalingType.values().length];
+        a = iArr;
+        try {
+            iArr[RendererCommon.ScalingType.SCALE_ASPECT_FIT.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
         }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        if (z) {
-            Utilities.e.c(new gpc(this, (byte) 11));
+        try {
+            a[RendererCommon.ScalingType.SCALE_ASPECT_FILL.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
         }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(getPaddingRight() + getPaddingLeft() + ((int) this.c), 1073741824), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
+        try {
+            a[RendererCommon.ScalingType.SCALE_ASPECT_BALANCED.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
     }
 }

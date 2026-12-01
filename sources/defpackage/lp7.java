@@ -1,31 +1,30 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_feed;
-public final class lp7 implements Runnable {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class lp7 implements RequestDelegate {
     public final byte a;
-    public final dq7 b;
-    public final aq7 c;
+    public final gq7 b;
 
-    public lp7(dq7 dq7Var, aq7 aq7Var, byte b) {
+    public lp7(gq7 gq7Var, byte b) {
         this.a = b;
-        this.b = dq7Var;
-        this.c = aq7Var;
+        this.b = gq7Var;
     }
 
     @Override
-    public final void run() {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        aq7 aq7Var = this.c;
-        dq7 dq7Var = this.b;
+        gq7 gq7Var = this.b;
         switch (b) {
             case 0:
-                dq7Var.J0(aq7Var);
+                gl.d3(new cp7(gq7Var, tLObject, (byte) 2));
                 return;
             default:
-                aq7Var.t = null;
-                TL_feed.TL_feed_readFeed tL_feed_readFeed = new TL_feed.TL_feed_readFeed();
-                tL_feed_readFeed.max_position = aq7Var.s;
-                dq7Var.getConnectionsManager().sendRequest(tL_feed_readFeed, new kp7(dq7Var, (byte) 1));
+                if (tLObject instanceof TLRPC.Updates) {
+                    gq7Var.getMessagesController().Y3((TLRPC.Updates) tLObject, false);
+                    return;
+                }
                 return;
         }
     }

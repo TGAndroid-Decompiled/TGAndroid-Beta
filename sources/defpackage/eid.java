@@ -1,175 +1,98 @@
 package defpackage;
 
+import android.os.Bundle;
 import android.os.Parcel;
 import android.os.Parcelable;
-import android.util.Base64;
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Iterator;
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class eid extends c4 {
-    public static final Parcelable.Creator<eid> CREATOR = new bfd((byte) 21);
-    public static final byte[] b = "WebAuthn PRF\u0000".getBytes(StandardCharsets.UTF_8);
-    public final byte[][] a;
-
-    public eid(byte[][] bArr) {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        boolean z5;
-        if (bArr != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        t1f.b(z);
-        if (1 != ((bArr.length & 1) ^ 1)) {
-            z2 = false;
-        } else {
-            z2 = true;
-        }
-        t1f.b(z2);
-        for (int i = 0; i < bArr.length; i += 2) {
-            if (i != 0 && bArr[i] == null) {
-                z3 = false;
-            } else {
-                z3 = true;
-            }
-            t1f.b(z3);
-            int i2 = i + 1;
-            if (bArr[i2] != null) {
-                z4 = true;
-            } else {
-                z4 = false;
-            }
-            t1f.b(z4);
-            int length = bArr[i2].length;
-            if (length != 32 && length != 64) {
-                z5 = false;
-            } else {
-                z5 = true;
-            }
-            t1f.b(z5);
-        }
-        this.a = bArr;
+public final class eid extends n9d implements pid {
+    public final Bundle Z(String str, String str2, Bundle bundle) {
+        Parcel X = X();
+        X.writeInt(9);
+        X.writeString(str);
+        X.writeString(str2);
+        int i = mjd.a;
+        X.writeInt(1);
+        bundle.writeToParcel(X, 0);
+        Parcel Y = Y(X, 12);
+        Parcelable.Creator creator = Bundle.CREATOR;
+        Bundle bundle2 = (Bundle) mjd.a(Y);
+        Y.recycle();
+        return bundle2;
     }
 
-    public static eid b(JSONObject jSONObject, boolean z) {
-        ArrayList arrayList = new ArrayList();
-        try {
-            if (jSONObject.has("eval")) {
-                arrayList.add(null);
-                if (z) {
-                    arrayList.add(e(jSONObject.getJSONObject("eval")));
-                } else {
-                    arrayList.add(f(jSONObject.getJSONObject("eval")));
-                }
-            }
-            if (jSONObject.has("evalByCredential")) {
-                JSONObject jSONObject2 = jSONObject.getJSONObject("evalByCredential");
-                Iterator<String> keys = jSONObject2.keys();
-                while (keys.hasNext()) {
-                    String next = keys.next();
-                    arrayList.add(hyd.a(next));
-                    if (z) {
-                        arrayList.add(e(jSONObject2.getJSONObject(next)));
-                    } else {
-                        arrayList.add(f(jSONObject2.getJSONObject(next)));
-                    }
-                }
-            }
-            return new eid((byte[][]) arrayList.toArray(new byte[0]));
-        } catch (IllegalArgumentException unused) {
-            throw new JSONException("invalid base64url value");
-        }
+    public final Bundle a0(String str, String str2, String str3) {
+        Parcel X = X();
+        X.writeInt(3);
+        X.writeString(str);
+        X.writeString(str2);
+        X.writeString(str3);
+        X.writeString(null);
+        Parcel Y = Y(X, 3);
+        Parcelable.Creator creator = Bundle.CREATOR;
+        Bundle bundle = (Bundle) mjd.a(Y);
+        Y.recycle();
+        return bundle;
     }
 
-    public static JSONObject c(byte[] bArr) {
-        JSONObject jSONObject = new JSONObject();
-        if (bArr.length == 32) {
-            jSONObject.put("first", Base64.encodeToString(bArr, 11));
-            return jSONObject;
-        }
-        jSONObject.put("first", Base64.encodeToString(bArr, 0, 32, 11));
-        jSONObject.put("second", Base64.encodeToString(bArr, 32, 32, 11));
-        return jSONObject;
+    public final Bundle b0(int i, String str, String str2, String str3, Bundle bundle) {
+        Parcel X = X();
+        X.writeInt(i);
+        X.writeString(str);
+        X.writeString(str2);
+        X.writeString(str3);
+        X.writeString(null);
+        int i2 = mjd.a;
+        X.writeInt(1);
+        bundle.writeToParcel(X, 0);
+        Parcel Y = Y(X, 8);
+        Parcelable.Creator creator = Bundle.CREATOR;
+        Bundle bundle2 = (Bundle) mjd.a(Y);
+        Y.recycle();
+        return bundle2;
     }
 
-    public static byte[] d(byte[] r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.eid.d(byte[]):byte[]");
+    public final Bundle c0(String str, String str2, String str3) {
+        Parcel X = X();
+        X.writeInt(3);
+        X.writeString(str);
+        X.writeString(str2);
+        X.writeString(str3);
+        Parcel Y = Y(X, 4);
+        Parcelable.Creator creator = Bundle.CREATOR;
+        Bundle bundle = (Bundle) mjd.a(Y);
+        Y.recycle();
+        return bundle;
     }
 
-    public static byte[] e(JSONObject jSONObject) {
-        byte[] a = hyd.a(jSONObject.getString("first"));
-        if (a.length == 32) {
-            if (!jSONObject.has("second")) {
-                return a;
-            }
-            byte[] a2 = hyd.a(jSONObject.getString("second"));
-            if (a2.length == 32) {
-                return ocf.a(a, a2);
-            }
-            throw new JSONException("hashed PRF value with wrong length");
-        }
-        throw new JSONException("hashed PRF value with wrong length");
+    public final Bundle d0(int i, String str, String str2, String str3, Bundle bundle) {
+        Parcel X = X();
+        X.writeInt(i);
+        X.writeString(str);
+        X.writeString(str2);
+        X.writeString(str3);
+        int i2 = mjd.a;
+        X.writeInt(1);
+        bundle.writeToParcel(X, 0);
+        Parcel Y = Y(X, 11);
+        Parcelable.Creator creator = Bundle.CREATOR;
+        Bundle bundle2 = (Bundle) mjd.a(Y);
+        Y.recycle();
+        return bundle2;
     }
 
-    public static byte[] f(JSONObject jSONObject) {
-        byte[] d = d(hyd.a(jSONObject.getString("first")));
-        if (!jSONObject.has("second")) {
-            return d;
-        }
-        return ocf.a(d, d(hyd.a(jSONObject.getString("second"))));
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof eid)) {
-            return false;
-        }
-        return Arrays.deepEquals(this.a, ((eid) obj).a);
-    }
-
-    public final int hashCode() {
-        byte[][] bArr;
-        int i = 0;
-        for (byte[] bArr2 : this.a) {
-            if (bArr2 != null) {
-                i ^= Arrays.hashCode(new Object[]{bArr2});
-            }
-        }
-        return i;
-    }
-
-    public final String toString() {
-        byte[][] bArr = this.a;
-        try {
-            JSONObject jSONObject = new JSONObject();
-            JSONObject jSONObject2 = null;
-            for (int i = 0; i < bArr.length; i += 2) {
-                if (bArr[i] == null) {
-                    jSONObject.put("eval", c(bArr[i + 1]));
-                } else {
-                    if (jSONObject2 == null) {
-                        jSONObject2 = new JSONObject();
-                        jSONObject.put("evalByCredential", jSONObject2);
-                    }
-                    jSONObject2.put(hyd.b(bArr[i]), c(bArr[i + 1]));
-                }
-            }
-            String obj = jSONObject.toString();
-            return "PrfExtension{" + obj + "}";
-        } catch (JSONException e) {
-            return rw6.o("PrfExtension{Exception:", e.getMessage(), "}");
-        }
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u3f.r(parcel, 20293);
-        u3f.d(parcel, 1, this.a);
-        u3f.s(parcel, r);
+    public final Bundle e0(int i, String str, String str2, Bundle bundle, Bundle bundle2) {
+        Parcel X = X();
+        X.writeInt(i);
+        X.writeString(str);
+        X.writeString(str2);
+        int i2 = mjd.a;
+        X.writeInt(1);
+        bundle.writeToParcel(X, 0);
+        X.writeInt(1);
+        bundle2.writeToParcel(X, 0);
+        Parcel Y = Y(X, 901);
+        Parcelable.Creator creator = Bundle.CREATOR;
+        Bundle bundle3 = (Bundle) mjd.a(Y);
+        Y.recycle();
+        return bundle3;
     }
 }

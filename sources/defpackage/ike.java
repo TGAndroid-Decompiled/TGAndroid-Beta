@@ -1,17 +1,14 @@
 package defpackage;
-public final class ike implements dv7 {
-    public static final ike a = new Object();
-
-    static {
-        ksb.z(ksb.q(nsd.class, new hqd(1)));
+public abstract class ike {
+    public static final by2 a(qy2 qy2Var) {
+        if (qy2Var.get(qi5.c) == null) {
+            qy2Var = qy2Var.plus(new jy5());
+        }
+        return new by2(qy2Var);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static final Object b(hu4 hu4Var, dy2 dy2Var) {
+        cz9 cz9Var = new cz9(dy2Var, dy2Var.getContext());
+        return v7f.a(cz9Var, cz9Var, hu4Var);
     }
 }

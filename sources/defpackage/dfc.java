@@ -1,193 +1,127 @@
 package defpackage;
 
-import java.lang.reflect.Field;
-import java.nio.Buffer;
-import java.nio.ByteOrder;
-import java.security.AccessController;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import sun.misc.Unsafe;
-public abstract class dfc {
-    public static final Unsafe a;
-    public static final Class b;
-    public static final cfc c;
-    public static final boolean d;
-    public static final boolean e;
-    public static final long f;
-    public static final boolean g;
+public final class dfc extends ffc {
+    public final byte b;
 
-    static {
-        Unsafe unsafe;
-        boolean i;
-        boolean h;
-        boolean z = true;
-        cfc cfcVar = null;
-        try {
-            unsafe = (Unsafe) AccessController.doPrivileged(new r2((byte) 1));
-        } catch (Throwable unused) {
-            unsafe = null;
-        }
-        a = unsafe;
-        b = wj.a;
-        boolean d2 = d(Long.TYPE);
-        boolean d3 = d(Integer.TYPE);
-        if (unsafe != null) {
-            if (wj.a()) {
-                if (d2) {
-                    cfcVar = new afc(unsafe, (byte) 1);
-                } else if (d3) {
-                    cfcVar = new afc(unsafe, (byte) 0);
+    public dfc(Unsafe unsafe, byte b) {
+        super(unsafe);
+        this.b = b;
+    }
+
+    @Override
+    public final boolean a(long j, Object obj) {
+        switch (this.b) {
+            case 0:
+                if (gfc.g) {
+                    return gfc.e(j, obj);
                 }
-            } else {
-                cfcVar = new cfc(unsafe);
-            }
-        }
-        c = cfcVar;
-        if (cfcVar == null) {
-            i = false;
-        } else {
-            i = cfcVar.i();
-        }
-        d = i;
-        if (cfcVar == null) {
-            h = false;
-        } else {
-            h = cfcVar.h();
-        }
-        e = h;
-        f = a(byte[].class);
-        a(boolean[].class);
-        b(boolean[].class);
-        a(int[].class);
-        b(int[].class);
-        a(long[].class);
-        b(long[].class);
-        a(float[].class);
-        b(float[].class);
-        a(double[].class);
-        b(double[].class);
-        a(Object[].class);
-        b(Object[].class);
-        Field c2 = c();
-        if (c2 != null && cfcVar != null) {
-            cfcVar.a.objectFieldOffset(c2);
-        }
-        if (ByteOrder.nativeOrder() != ByteOrder.BIG_ENDIAN) {
-            z = false;
-        }
-        g = z;
-    }
-
-    public static int a(Class cls) {
-        if (e) {
-            return c.a.arrayBaseOffset(cls);
-        }
-        return -1;
-    }
-
-    public static void b(Class cls) {
-        if (e) {
-            c.a.arrayIndexScale(cls);
+                if (((byte) ((gfc.f((-4) & j, obj) >>> ((int) ((j & 3) << 3))) & 255)) != 0) {
+                    return true;
+                }
+                return false;
+            default:
+                if (gfc.g) {
+                    return gfc.e(j, obj);
+                }
+                if (((byte) ((gfc.f((-4) & j, obj) >>> ((int) ((j & 3) << 3))) & 255)) != 0) {
+                    return true;
+                }
+                return false;
         }
     }
 
-    public static Field c() {
-        Field field;
-        Field field2;
-        if (wj.a()) {
-            try {
-                field2 = Buffer.class.getDeclaredField("effectiveDirectAddress");
-            } catch (Throwable unused) {
-                field2 = null;
-            }
-            if (field2 != null) {
-                return field2;
-            }
-        }
-        try {
-            field = Buffer.class.getDeclaredField("address");
-        } catch (Throwable unused2) {
-            field = null;
-        }
-        if (field == null || field.getType() != Long.TYPE) {
-            return null;
-        }
-        return field;
-    }
-
-    public static boolean d(Class cls) {
-        if (!wj.a()) {
-            return false;
-        }
-        try {
-            Class cls2 = b;
-            Class cls3 = Boolean.TYPE;
-            cls2.getMethod("peekLong", cls, cls3);
-            cls2.getMethod("pokeLong", cls, Long.TYPE, cls3);
-            Class cls4 = Integer.TYPE;
-            cls2.getMethod("pokeInt", cls, cls4, cls3);
-            cls2.getMethod("peekInt", cls, cls3);
-            cls2.getMethod("pokeByte", cls, Byte.TYPE);
-            cls2.getMethod("peekByte", cls);
-            cls2.getMethod("pokeByteArray", cls, byte[].class, cls4, cls4);
-            cls2.getMethod("peekByteArray", cls, byte[].class, cls4, cls4);
-            return true;
-        } catch (Throwable unused) {
-            return false;
+    @Override
+    public final double b(long j, Object obj) {
+        switch (this.b) {
+            case 0:
+                return Double.longBitsToDouble(this.a.getLong(obj, j));
+            default:
+                return Double.longBitsToDouble(this.a.getLong(obj, j));
         }
     }
 
-    public static boolean e(long j, Object obj) {
-        if (((byte) ((f((-4) & j, obj) >>> ((int) (((~j) & 3) << 3))) & 255)) != 0) {
-            return true;
+    @Override
+    public final float c(long j, Object obj) {
+        switch (this.b) {
+            case 0:
+                return Float.intBitsToFloat(this.a.getInt(obj, j));
+            default:
+                return Float.intBitsToFloat(this.a.getInt(obj, j));
         }
+    }
+
+    @Override
+    public final void d(Object obj, long j, boolean z) {
+        switch (this.b) {
+            case 0:
+                if (gfc.g) {
+                    gfc.k(j, obj, z ? (byte) 1 : (byte) 0);
+                    return;
+                } else {
+                    gfc.l(j, obj, z ? (byte) 1 : (byte) 0);
+                    return;
+                }
+            default:
+                if (gfc.g) {
+                    gfc.k(j, obj, z ? (byte) 1 : (byte) 0);
+                    return;
+                } else {
+                    gfc.l(j, obj, z ? (byte) 1 : (byte) 0);
+                    return;
+                }
+        }
+    }
+
+    @Override
+    public final void e(long j, Object obj, byte b) {
+        switch (this.b) {
+            case 0:
+                if (gfc.g) {
+                    gfc.k(j, obj, b);
+                    return;
+                } else {
+                    gfc.l(j, obj, b);
+                    return;
+                }
+            default:
+                if (gfc.g) {
+                    gfc.k(j, obj, b);
+                    return;
+                } else {
+                    gfc.l(j, obj, b);
+                    return;
+                }
+        }
+    }
+
+    @Override
+    public final void f(Object obj, long j, double d) {
+        switch (this.b) {
+            case 0:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                return;
+            default:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                return;
+        }
+    }
+
+    @Override
+    public final void g(Object obj, long j, float f) {
+        switch (this.b) {
+            case 0:
+                this.a.putInt(obj, j, Float.floatToIntBits(f));
+                return;
+            default:
+                this.a.putInt(obj, j, Float.floatToIntBits(f));
+                return;
+        }
+    }
+
+    @Override
+    public final boolean i() {
+        byte b = this.b;
         return false;
-    }
-
-    public static int f(long j, Object obj) {
-        return c.a.getInt(obj, j);
-    }
-
-    public static long g(long j, Object obj) {
-        return c.a.getLong(obj, j);
-    }
-
-    public static Object h(long j, Object obj) {
-        return c.a.getObject(obj, j);
-    }
-
-    public static void i(Throwable th) {
-        Logger logger = Logger.getLogger(dfc.class.getName());
-        Level level = Level.WARNING;
-        logger.log(level, "platform method missing - proto runtime falling back to safer methods: " + th);
-    }
-
-    public static void j(byte[] bArr, long j, byte b2) {
-        c.e(f + j, bArr, b2);
-    }
-
-    public static void k(long j, Object obj, byte b2) {
-        long j2 = (-4) & j;
-        int f2 = f(j2, obj);
-        int i = ((~((int) j)) & 3) << 3;
-        m(j2, obj, (f2 & (~(255 << i))) | ((b2 & 255) << i));
-    }
-
-    public static void l(long j, Object obj, byte b2) {
-        long j2 = (-4) & j;
-        int i = (((int) j) & 3) << 3;
-        m(j2, obj, (f(j2, obj) & (~(255 << i))) | ((b2 & 255) << i));
-    }
-
-    public static void m(long j, Object obj, int i) {
-        c.a.putInt(obj, j, i);
-    }
-
-    public static void n(Object obj, long j, long j2) {
-        c.a.putLong(obj, j, j2);
-    }
-
-    public static void o(long j, Object obj, Object obj2) {
-        c.a.putObject(obj, j, obj2);
     }
 }

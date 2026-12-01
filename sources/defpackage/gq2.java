@@ -9,9 +9,9 @@ public final class gq2 implements Runnable {
     public final long c;
     public final Object d;
 
-    public gq2(gr7 gr7Var, boolean z, long j, byte b) {
+    public gq2(jr7 jr7Var, boolean z, long j, byte b) {
         this.a = b;
-        this.d = gr7Var;
+        this.d = jr7Var;
         this.b = z;
         this.c = j;
     }
@@ -44,10 +44,10 @@ public final class gq2 implements Runnable {
                 tL_communities_togglePeerLinkRequestApproval.community = s1.h1(j2);
                 tL_communities_togglePeerLinkRequestApproval.peer = s1.j1(j);
                 tL_communities_togglePeerLinkRequestApproval.reject = !z;
-                s1.getConnectionsManager().sendRequestTyped(tL_communities_togglePeerLinkRequestApproval, new hc((byte) 0), new wx4(s1, j2, fq2Var, (byte) 3));
+                s1.getConnectionsManager().sendRequestTyped(tL_communities_togglePeerLinkRequestApproval, new hc((byte) 0), new xx4(s1, j2, fq2Var, (byte) 3));
                 return;
             case 1:
-                HashSet hashSet = ((lt7) obj).y;
+                HashSet hashSet = ((ot7) obj).y;
                 if (z) {
                     hashSet.add(Long.valueOf(j));
                     return;
@@ -56,45 +56,45 @@ public final class gq2 implements Runnable {
                     return;
                 }
             case 2:
-                z4b z4bVar = (z4b) obj;
-                z4bVar.v1 = j;
-                z4bVar.u1 = j;
+                c5b c5bVar = (c5b) obj;
+                c5bVar.v1 = j;
+                c5bVar.u1 = j;
                 if (z) {
-                    sc6 sc6Var = z4bVar.w1;
-                    sc6Var.c = j;
-                    z4bVar.x1.set(sc6Var);
+                    tc6 tc6Var = c5bVar.w1;
+                    tc6Var.c = j;
+                    c5bVar.x1.set(tc6Var);
                 }
-                z4bVar.C0();
-                z4bVar.z1.a(true, true);
-                y4b y4bVar = z4bVar.t1;
-                if (y4bVar != null) {
-                    y4bVar.setMyPrivacy(z4bVar.u1);
+                c5bVar.C0();
+                c5bVar.z1.a(true, true);
+                b5b b5bVar = c5bVar.t1;
+                if (b5bVar != null) {
+                    b5bVar.setMyPrivacy(c5bVar.u1);
                     return;
                 }
                 return;
             case 3:
-                qeb qebVar = (qeb) obj;
-                veb vebVar = qebVar.a0;
+                teb tebVar = (teb) obj;
+                yeb yebVar = tebVar.a0;
                 if (z) {
-                    int i = veb.T1;
-                    fg7.s1(vebVar.a).c3(Long.valueOf(j), new k04(qebVar, j, (byte) 2), 200);
+                    int i = yeb.T1;
+                    fg7.s1(yebVar.a).c3(Long.valueOf(j), new l04(tebVar, j, (byte) 2), 200);
                     return;
                 }
-                int i2 = veb.T1;
-                fg7.s1(vebVar.a).e3(0, j, true);
+                int i2 = yeb.T1;
+                fg7.s1(yebVar.a).e3(0, j, true);
                 return;
             default:
-                s3c s3cVar = (s3c) obj;
-                s3cVar.getUserConfig().j().edit().remove("topics_end_reached_" + j).apply();
-                s3cVar.a.l(j);
-                s3cVar.b.l(j);
-                s3cVar.d.delete(j);
-                s3cVar.s.l(j);
-                TLRPC.Chat M0 = s3cVar.getMessagesController().M0(Long.valueOf(j));
+                v3c v3cVar = (v3c) obj;
+                v3cVar.getUserConfig().j().edit().remove("topics_end_reached_" + j).apply();
+                v3cVar.a.l(j);
+                v3cVar.b.l(j);
+                v3cVar.d.delete(j);
+                v3cVar.s.l(j);
+                TLRPC.Chat M0 = v3cVar.getMessagesController().M0(Long.valueOf(j));
                 if (M0 != null && (M0.forum || M0.monoforum)) {
-                    s3cVar.n(0, j, z);
+                    v3cVar.n(0, j, z);
                 }
-                s3cVar.y(j, true);
+                v3cVar.y(j, true);
                 return;
         }
     }

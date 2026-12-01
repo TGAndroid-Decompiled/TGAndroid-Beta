@@ -40,20 +40,20 @@ public final class rf3 {
         return true;
     }
 
-    public final void b(shc shcVar) {
+    public final void b(vhc vhcVar) {
         for (int i = 0; i < this.g; i++) {
             boolean[] zArr = this.e;
             if (zArr == null || zArr[i]) {
-                shcVar.b(i, (TLObject) this.c.get(i));
+                vhcVar.b(i, (TLObject) this.c.get(i));
             }
         }
     }
 
-    public final void c(shc shcVar) {
+    public final void c(vhc vhcVar) {
         boolean[] zArr;
         for (int i = 0; i < this.g; i++) {
             if (this.d[i] && ((zArr = this.e) == null || zArr[i])) {
-                shcVar.b(i, (TLObject) this.c.get(i));
+                vhcVar.b(i, (TLObject) this.c.get(i));
             }
         }
     }
@@ -158,41 +158,41 @@ public final class rf3 {
             }
             tLObject = null;
             if (tLObject instanceof TLRPC.User) {
-                o = lgc.l((TLRPC.User) tLObject);
+                o = ogc.l((TLRPC.User) tLObject);
             } else {
                 o = pw2.o(tLObject);
             }
             byte b = this.a;
             if (b == 0) {
-                this.b = ue6.M0(2131751459, null);
+                this.b = ve6.M0(2131751459, null);
             } else if (b == 1) {
                 if (d()) {
-                    a04 = ue6.M0(2131751539, null);
+                    a04 = ve6.M0(2131751539, null);
                 } else {
-                    a04 = ue6.a0(null, null, 2131751544, o);
+                    a04 = ve6.a0(null, null, 2131751544, o);
                 }
                 this.b = a04;
             } else if (b == 3) {
                 if (d()) {
-                    a03 = ue6.M0(2131751534, null);
+                    a03 = ve6.M0(2131751534, null);
                 } else {
-                    a03 = ue6.a0(null, null, 2131751535, o);
+                    a03 = ve6.a0(null, null, 2131751535, o);
                 }
                 this.b = a03;
             } else if (b == 2) {
                 if (this.j.X1) {
                     if (d()) {
-                        a02 = ue6.M0(2131751457, null);
+                        a02 = ve6.M0(2131751457, null);
                     } else {
-                        a02 = ue6.a0(null, null, 2131751458, o);
+                        a02 = ve6.a0(null, null, 2131751458, o);
                     }
                     this.b = a02;
                     return;
                 }
                 if (d()) {
-                    a0 = ue6.M0(2131751524, null);
+                    a0 = ve6.M0(2131751524, null);
                 } else {
-                    a0 = ue6.a0(null, null, 2131751525, o);
+                    a0 = ve6.a0(null, null, 2131751525, o);
                 }
                 this.b = a0;
             }

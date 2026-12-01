@@ -5,20 +5,20 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 public final class sn0 implements RequestDelegate {
     public final byte a;
-    public final phc b;
-    public final phc c;
+    public final shc b;
+    public final shc c;
 
-    public sn0(phc phcVar, phc phcVar2, byte b) {
+    public sn0(shc shcVar, shc shcVar2, byte b) {
         this.a = b;
-        this.b = phcVar;
-        this.c = phcVar2;
+        this.b = shcVar;
+        this.c = shcVar2;
     }
 
     @Override
     public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         switch (this.a) {
             case 0:
-                gl.d3(new gv6(tL_error, this.b, this.c));
+                gl.d3(new hv6(tL_error, this.b, this.c));
                 return;
             default:
                 gl.d3(new yc7(tL_error, this.b, tLObject, this.c, (byte) 9));

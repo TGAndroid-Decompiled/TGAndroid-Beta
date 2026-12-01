@@ -3,13 +3,13 @@ package defpackage;
 import java.util.Collection;
 import java.util.Iterator;
 import java.util.Map;
-public class f3 extends zfa {
+public class f3 extends cga {
     public final Map b;
-    public final qm7 c;
+    public final rm7 c;
 
-    public f3(qm7 qm7Var, Map map) {
+    public f3(rm7 rm7Var, Map map) {
         super((byte) 0);
-        this.c = qm7Var;
+        this.c = rm7Var;
         map.getClass();
         this.b = map;
     }

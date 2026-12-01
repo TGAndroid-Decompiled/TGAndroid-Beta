@@ -1,26 +1,12 @@
 package defpackage;
+public interface fda {
+    long e();
 
-import java.util.Iterator;
-public final class fda implements zca {
-    public final byte a;
-    public final Object b;
+    boolean f();
 
-    public fda(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
+    boolean r(de6 de6Var);
 
-    @Override
-    public final Iterator iterator() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ?? obj2 = new Object();
-                obj2.c = ((qy5) obj).create(obj2, obj2);
-                return obj2;
-            default:
-                return (Iterator) obj;
-        }
-    }
+    long s();
+
+    void t(long j);
 }

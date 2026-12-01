@@ -1,10 +1,10 @@
 package defpackage;
-public final class dk9 {
-    public static long a = 1;
+public interface dk9 {
+    boolean a(int i, int i2);
 
-    public static long a() {
-        long j = a;
-        a = 1 + j;
-        return j;
-    }
+    void b();
+
+    wk9 getCaptionEditText();
+
+    xk0 getRow();
 }

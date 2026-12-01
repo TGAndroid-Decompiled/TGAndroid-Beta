@@ -1,22 +1,16 @@
 package defpackage;
 public abstract class xye {
-    public static float a(float f, float f2, float f3) {
-        if (f < f2) {
-            return f2;
+    public static void a(long j, String str) {
+        if (j >= 0) {
+            return;
         }
-        if (f > f3) {
-            return f3;
-        }
-        return f;
+        throw new IllegalArgumentException(str + " (" + j + ") must be >= 0");
     }
 
-    public static int b(int i, int i2, int i3) {
-        if (i < i2) {
-            return i2;
+    public static void b(boolean z) {
+        if (z) {
+            return;
         }
-        if (i > i3) {
-            return i3;
-        }
-        return i;
+        throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
     }
 }

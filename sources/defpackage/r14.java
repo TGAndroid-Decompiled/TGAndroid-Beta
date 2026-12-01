@@ -1,66 +1,37 @@
 package defpackage;
 
-import android.view.MotionEvent;
+import android.content.Context;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class r14 extends zac {
-    public final w34 b;
+import org.telegram.ui.ActionBar.e;
+public final class r14 extends uz3 {
+    public final TLRPC.StickerSet M1;
+    public final x34 N1;
 
-    public r14(w34 w34Var) {
-        this.b = w34Var;
+    public r14(x34 x34Var, e eVar, Context context, ysb ysbVar, ArrayList arrayList, TLRPC.StickerSet stickerSet) {
+        super(eVar, context, ysbVar, arrayList);
+        this.N1 = x34Var;
+        this.M1 = stickerSet;
     }
 
     @Override
-    public final boolean a() {
-        return this.b.u1.b();
-    }
-
-    @Override
-    public final String[] b() {
-        return this.b.X0;
-    }
-
-    @Override
-    public final boolean c() {
-        return this.b.u1.c();
-    }
-
-    @Override
-    public final boolean d(sac sacVar, MotionEvent motionEvent) {
-        vx2 e = vx2.e();
-        w34 w34Var = this.b;
-        w34Var.getMeasuredHeight();
-        return e.h(motionEvent, sacVar, w34Var.h2, w34Var.a2);
-    }
-
-    @Override
-    public final boolean e(sac sacVar, h89 h89Var, MotionEvent motionEvent) {
-        vx2 e = vx2.e();
-        w34 w34Var = this.b;
-        w34Var.getMeasuredHeight();
-        return e.i(motionEvent, sacVar, h89Var, w34Var.h2, w34Var.a2);
-    }
-
-    @Override
-    public final void f(int i, Object obj, TLRPC.Document document, boolean z) {
-        this.b.u1.x(null, document, null, obj, null, z, i);
-    }
-
-    @Override
-    public final void g(TLRPC.StickerSetCovered stickerSetCovered, boolean z) {
-        w34 w34Var = this.b;
-        w34Var.u1.q(stickerSetCovered);
+    public final void A0(boolean z) {
+        x34 x34Var = this.N1;
+        ArrayList arrayList = x34Var.q1;
+        TLRPC.StickerSet stickerSet = this.M1;
         if (z) {
-            w34Var.Y(true);
+            if (!arrayList.contains(Long.valueOf(stickerSet.id))) {
+                arrayList.add(Long.valueOf(stickerSet.id));
+            }
+        } else {
+            arrayList.remove(Long.valueOf(stickerSet.id));
         }
+        x34Var.U();
     }
 
     @Override
-    public final void h(TLRPC.StickerSetCovered stickerSetCovered) {
-        this.b.u1.i(stickerSetCovered);
-    }
-
-    @Override
-    public final void i(String[] strArr) {
-        this.b.X0 = strArr;
+    public final void dismiss() {
+        this.N1.w2 = false;
+        super.dismiss();
     }
 }

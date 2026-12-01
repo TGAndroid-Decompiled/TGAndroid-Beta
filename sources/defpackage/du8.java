@@ -1,43 +1,57 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.ui.ProfileActivity;
-public final class du8 implements ValueAnimator.AnimatorUpdateListener {
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class du8 implements Runnable {
     public final byte a;
-    public final ProfileActivity b;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public du8(ProfileActivity profileActivity, byte b) {
-        this.a = b;
-        this.b = profileActivity;
+    public du8(hca hcaVar, TLRPC.TL_error tL_error, TLRPC.TL_stickers_createStickerSet tL_stickers_createStickerSet, TLObject tLObject) {
+        this.a = (byte) 19;
+        this.b = hcaVar;
+        this.d = tL_error;
+        this.e = tL_stickers_createStickerSet;
+        this.c = tLObject;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        ProfileActivity profileActivity = this.b;
-        switch (b) {
-            case 0:
-                RectF rectF = ProfileActivity.Z6;
-                View view = profileActivity.fragmentView;
-                if (view != null) {
-                    view.invalidate();
-                }
-                profileActivity.h4(true);
-                return;
-            case 1:
-                RectF rectF2 = ProfileActivity.Z6;
-                profileActivity.h4(true);
-                return;
-            case 2:
-                RectF rectF3 = ProfileActivity.Z6;
-                profileActivity.y0.setAlpha((int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * 255.0f));
-                return;
-            default:
-                RectF rectF4 = ProfileActivity.Z6;
-                profileActivity.n3(valueAnimator.getAnimatedFraction());
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.du8.run():void");
+    }
+
+    public du8(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
+    }
+
+    public du8(Object obj, TLObject tLObject, Object obj2, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = tLObject;
+        this.e = obj2;
+        this.d = tL_error;
+    }
+
+    public du8(TLObject tLObject, boolean[] zArr, ku0 ku0Var, TLRPC.UserFull userFull) {
+        this.a = (byte) 24;
+        this.c = tLObject;
+        this.b = zArr;
+        this.d = ku0Var;
+        this.e = userFull;
+    }
+
+    public du8(e eVar, TLRPC.TL_error tL_error, TLObject tLObject, String str, byte b) {
+        this.a = b;
+        this.b = eVar;
+        this.d = tL_error;
+        this.c = tLObject;
+        this.e = str;
     }
 }

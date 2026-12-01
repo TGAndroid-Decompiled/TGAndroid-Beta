@@ -1,24 +1,21 @@
 package defpackage;
 
-import android.view.CollapsibleActionView;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class p57 extends FrameLayout implements pm2 {
-    public final CollapsibleActionView a;
+import android.view.ActionProvider;
+public final class p57 implements ActionProvider.VisibilityListener {
+    public final ActionProvider a;
+    public mi4 b;
 
-    public p57(View view) {
-        super(view.getContext());
-        this.a = (CollapsibleActionView) view;
-        addView(view);
+    public p57(s57 s57Var, ActionProvider actionProvider) {
+        this.a = actionProvider;
     }
 
     @Override
-    public final void onActionViewCollapsed() {
-        this.a.onActionViewCollapsed();
-    }
-
-    @Override
-    public final void onActionViewExpanded() {
-        this.a.onActionViewExpanded();
+    public final void onActionProviderVisibilityChanged(boolean z) {
+        mi4 mi4Var = this.b;
+        if (mi4Var != null) {
+            k57 k57Var = ((o57) mi4Var.b).n;
+            k57Var.h = true;
+            k57Var.p(true);
+        }
     }
 }

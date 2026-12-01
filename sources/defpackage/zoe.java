@@ -1,55 +1,40 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class zoe extends xpe {
-    public final long a;
+import android.graphics.Bitmap;
+import android.graphics.Color;
+import org.telegram.messenger.Utilities;
+public abstract class zoe {
+    public static float[] a;
 
-    public zoe(long j) {
-        this.a = j;
-    }
-
-    @Override
-    public final int compareTo(Object obj) {
-        xpe xpeVar = (xpe) obj;
-        if (zza() != xpeVar.zza()) {
-            return zza() - xpeVar.zza();
+    public static int a(int i, boolean z) {
+        float f;
+        float[] fArr = a;
+        if (fArr == null) {
+            fArr = new float[3];
+            a = fArr;
         }
-        int i = (Math.abs(this.a) > Math.abs(((zoe) xpeVar).a) ? 1 : (Math.abs(this.a) == Math.abs(((zoe) xpeVar).a) ? 0 : -1));
-        if (i < 0) {
-            return -1;
-        }
-        if (i > 0) {
-            return 1;
-        }
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && zoe.class == obj.getClass() && this.a == ((zoe) obj).a) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(zza()), Long.valueOf(this.a)});
-    }
-
-    public final String toString() {
-        return Long.toString(this.a);
-    }
-
-    @Override
-    public final int zza() {
-        byte b;
-        if (this.a >= 0) {
-            b = 0;
+        Color.colorToHSV(i, fArr);
+        float[] fArr2 = a;
+        float f2 = fArr2[2];
+        if (z) {
+            f = -0.05f;
         } else {
-            b = 32;
+            f = 0.07f;
         }
-        return xpe.c(b);
+        fArr2[2] = Utilities.i(f2 + f, 0.85f, 0.15f);
+        float[] fArr3 = a;
+        float f3 = fArr3[1];
+        if (f3 > 0.1f && f3 <= 0.95f) {
+            if (f3 <= 0.5f) {
+                fArr3[1] = Utilities.i(f3 + 0.2f, 1.0f, 0.0f);
+            } else if (f3 > 0.8f) {
+                fArr3[1] = Utilities.i(f3 - 0.4f, 1.0f, 0.0f);
+            }
+        }
+        return Color.HSVToColor(a);
+    }
+
+    public static int[] b(Bitmap bitmap, boolean z) {
+        return new int[]{a(bitmap.getPixel(bitmap.getWidth() / 2, (int) (bitmap.getHeight() * 0.1f)), z), a(bitmap.getPixel(bitmap.getWidth() / 2, (int) (bitmap.getHeight() * 0.9f)), z)};
     }
 }

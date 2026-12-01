@@ -1,21 +1,5 @@
 package defpackage;
 
-import android.os.Parcel;
-import com.google.android.gms.common.api.Status;
-public abstract class go5 extends j9d {
-    public go5() {
-        super("com.google.android.gms.common.api.internal.IStatusCallback", (byte) 1);
-    }
-
-    public abstract void T(Status status);
-
-    @Override
-    public final boolean b(int i, Parcel parcel, Parcel parcel2) {
-        if (i == 1) {
-            kcd.d(parcel);
-            T((Status) kcd.a(parcel, Status.CREATOR));
-            return true;
-        }
-        return false;
-    }
+import android.os.IInterface;
+public interface go5 extends IInterface {
 }

@@ -5,15 +5,15 @@ import android.util.AttributeSet;
 import android.widget.TextView;
 public final class hp {
     public final TextView a;
-    public final l25 b;
+    public final m25 b;
 
     public hp(TextView textView) {
         this.a = textView;
-        this.b = new l25(textView);
+        this.b = new m25(textView);
     }
 
     public final void a(AttributeSet attributeSet, int i) {
-        TypedArray obtainStyledAttributes = this.a.getContext().obtainStyledAttributes(attributeSet, j69.i, i, 0);
+        TypedArray obtainStyledAttributes = this.a.getContext().obtainStyledAttributes(attributeSet, m69.i, i, 0);
         try {
             boolean z = true;
             if (obtainStyledAttributes.hasValue(14)) {
@@ -28,10 +28,10 @@ public final class hp {
     }
 
     public final void b(boolean z) {
-        ((upe) this.b.a).b(z);
+        ((xpe) this.b.a).b(z);
     }
 
     public final void c(boolean z) {
-        ((upe) this.b.a).c(z);
+        ((xpe) this.b.a).c(z);
     }
 }

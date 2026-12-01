@@ -1,30 +1,17 @@
 package defpackage;
+public final class x1e implements gv7 {
+    public static final x1e a = new Object();
 
-import java.io.IOException;
-public abstract class x1e {
-    protected int zza;
-
-    public final byte[] a() {
-        try {
-            ice iceVar = (ice) this;
-            int e = iceVar.e();
-            byte[] bArr = new byte[e];
-            i6e i6eVar = new i6e(e, bArr);
-            gle a = oke.c.a(iceVar.getClass());
-            xb9 xb9Var = i6eVar.a;
-            if (xb9Var == null) {
-                xb9Var = new xb9(i6eVar);
-            }
-            a.c(iceVar, xb9Var);
-            if (e - i6eVar.d == 0) {
-                return bArr;
-            }
-            throw new IllegalStateException("Did not write as much data as expected.");
-        } catch (IOException e2) {
-            hic.g(rw6.o("Serializing ", getClass().getName(), " to a byte array threw an IOException (should never happen)."), e2);
-            return null;
-        }
+    static {
+        nsb.z(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, new ogd(1)), 2)), 3)));
     }
 
-    public abstract int b(gle gleVar);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

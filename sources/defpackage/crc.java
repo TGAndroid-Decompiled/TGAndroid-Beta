@@ -1,29 +1,32 @@
 package defpackage;
 
-import org.telegram.messenger.voip.Instance;
-import org.telegram.messenger.voip.NativeInstance;
 import org.telegram.messenger.voip.VoIPService;
-public final class crc implements NativeInstance.AudioLevelsCallback, NativeInstance.VideoSourcesCallback, Instance.OnStateUpdatedListener {
-    public final VoIPService a;
-    public final int b;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class crc implements RequestDelegate {
+    public final byte a;
+    public final VoIPService b;
+    public final vi7 c;
 
-    public crc(VoIPService voIPService, int i) {
-        this.a = voIPService;
-        this.b = i;
+    public crc(VoIPService voIPService, vi7 vi7Var, byte b) {
+        this.a = b;
+        this.b = voIPService;
+        this.c = vi7Var;
     }
 
     @Override
-    public final void onStateUpdated(int i, boolean z) {
-        this.a.lambda$createGroupInstance$75(this.b, i, z);
-    }
-
-    @Override
-    public final void run(long j, int[] iArr) {
-        this.a.lambda$createGroupInstance$74(this.b, j, iArr);
-    }
-
-    @Override
-    public final void run(int[] iArr, float[] fArr, boolean[] zArr) {
-        this.a.lambda$createGroupInstance$72(this.b, iArr, fArr, zArr);
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        vi7 vi7Var = this.c;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.lambda$startOutgoingCall$11(vi7Var, tLObject, tL_error);
+                return;
+            default:
+                voIPService.lambda$acceptIncomingCall$100(vi7Var, tLObject, tL_error);
+                return;
+        }
     }
 }

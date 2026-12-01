@@ -34,7 +34,7 @@ public final class n82 implements n52, q22 {
     @Override
     public final void f(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
         if (!arrayList.isEmpty()) {
-            this.a.K.c2((z77) arrayList.get(0));
+            this.a.K.c2((a87) arrayList.get(0));
         }
         this.b.W(true);
     }

@@ -27,14 +27,14 @@ public final class ge implements Runnable {
     public final Object f;
     public final Object h;
 
-    public ge(int i, long j, yx0 yx0Var, vsb vsbVar, Context context, TL_payments.connectedBotStarRef connectedbotstarref) {
+    public ge(int i, long j, yx0 yx0Var, ysb ysbVar, Context context, TL_payments.connectedBotStarRef connectedbotstarref) {
         this.a = (byte) 1;
         this.b = i;
         this.e = context;
         this.c = j;
         this.f = connectedbotstarref;
         this.d = yx0Var;
-        this.h = vsbVar;
+        this.h = ysbVar;
     }
 
     @Override
@@ -68,7 +68,7 @@ public final class ge implements Runnable {
                     Utilities.d.c(new me(i2, updates, (byte) 0));
                     if (groupCall != null && LaunchActivity.H1 != null) {
                         yx0Var.dismiss();
-                        kca.B(i2).q0(ica.a(j3, groupCall.invite_link));
+                        nca.B(i2).q0(lca.a(j3, groupCall.invite_link));
                         e S = LaunchActivity.S();
                         if (S != null) {
                             if (S instanceof ov1) {
@@ -97,11 +97,11 @@ public final class ge implements Runnable {
                     tL_inputGroupCall.id = groupCall2.id;
                     tL_inputGroupCall.access_hash = groupCall2.access_hash;
                     yx0Var.dismiss();
-                    aqc.g(LaunchActivity.H1, i2, tL_inputGroupCall, false, groupcall.call, null);
-                    kca.B(i2).q0(ica.a(j3, groupcall.call.invite_link));
+                    dqc.g(LaunchActivity.H1, i2, tL_inputGroupCall, false, groupcall.call, null);
+                    nca.B(i2).q0(lca.a(j3, groupcall.call.invite_link));
                     return;
                 } else if (tL_error != null) {
-                    vo8.u(yx0Var.E, null, tL_error, false);
+                    yo8.u(yx0Var.E, null, tL_error, false);
                     return;
                 } else {
                     return;
@@ -111,10 +111,10 @@ public final class ge implements Runnable {
                 Context context = (Context) this.e;
                 long j4 = this.c;
                 TL_payments.connectedBotStarRef connectedbotstarref = (TL_payments.connectedBotStarRef) this.f;
-                wt0.g(i4).f(context, j4, connectedbotstarref.bot_id, new rg1(i4, j4, (yx0) this.d, (vsb) this.h, context, connectedbotstarref));
+                wt0.g(i4).f(context, j4, connectedbotstarref.bot_id, new rg1(i4, j4, (yx0) this.d, (ysb) this.h, context, connectedbotstarref));
                 return;
             case 2:
-                final j97 j97Var = (j97) this.f;
+                final k97 k97Var = (k97) this.f;
                 TLRPC.TL_error tL_error2 = (TLRPC.TL_error) this.h;
                 TLObject tLObject2 = (TLObject) this.e;
                 long j5 = this.c;
@@ -183,11 +183,11 @@ public final class ge implements Runnable {
                     if (arrayList.isEmpty()) {
                         for (int i8 = 0; i8 < arrayList3.size(); i8++) {
                             Pair pair = (Pair) arrayList3.get(i8);
-                            j97Var.a.add((Long) pair.first);
-                            j97Var.b.add((Integer) pair.second);
-                            j97Var.c.add((TLObject) hashMap.get(pair.first));
+                            k97Var.a.add((Long) pair.first);
+                            k97Var.b.add((Integer) pair.second);
+                            k97Var.c.add((TLObject) hashMap.get(pair.first));
                         }
-                        j97Var.b();
+                        k97Var.b();
                         return;
                     } else if (ae2.T(chat)) {
                         TLRPC.TL_channels_getParticipants tL_channels_getParticipants = new TLRPC.TL_channels_getParticipants();
@@ -200,7 +200,7 @@ public final class ge implements Runnable {
                             public final void run(final TLObject tLObject3, TLRPC.TL_error tL_error3) {
                                 switch (r5) {
                                     case 0:
-                                        final j97 j97Var2 = j97Var;
+                                        final k97 k97Var2 = k97Var;
                                         final int i9 = i5;
                                         final HashMap hashMap2 = hashMap;
                                         final ArrayList arrayList4 = arrayList3;
@@ -213,7 +213,7 @@ public final class ge implements Runnable {
                                                 HashMap hashMap3 = hashMap2;
                                                 int i11 = i9;
                                                 TLObject tLObject4 = tLObject3;
-                                                j97 j97Var3 = j97Var2;
+                                                k97 k97Var3 = k97Var2;
                                                 switch (b) {
                                                     case 0:
                                                         if (tLObject4 != null) {
@@ -225,13 +225,13 @@ public final class ge implements Runnable {
                                                             }
                                                             while (i10 < arrayList5.size()) {
                                                                 Pair pair2 = (Pair) arrayList5.get(i10);
-                                                                j97Var3.a.add((Long) pair2.first);
-                                                                j97Var3.b.add((Integer) pair2.second);
-                                                                j97Var3.c.add((TLObject) hashMap3.get(pair2.first));
+                                                                k97Var3.a.add((Long) pair2.first);
+                                                                k97Var3.b.add((Integer) pair2.second);
+                                                                k97Var3.c.add((TLObject) hashMap3.get(pair2.first));
                                                                 i10++;
                                                             }
                                                         }
-                                                        j97Var3.b();
+                                                        k97Var3.b();
                                                         return;
                                                     default:
                                                         if (tLObject4 != null) {
@@ -243,20 +243,20 @@ public final class ge implements Runnable {
                                                             }
                                                             while (i10 < arrayList5.size()) {
                                                                 Pair pair3 = (Pair) arrayList5.get(i10);
-                                                                j97Var3.a.add((Long) pair3.first);
-                                                                j97Var3.b.add((Integer) pair3.second);
-                                                                j97Var3.c.add((TLObject) hashMap3.get(pair3.first));
+                                                                k97Var3.a.add((Long) pair3.first);
+                                                                k97Var3.b.add((Integer) pair3.second);
+                                                                k97Var3.c.add((TLObject) hashMap3.get(pair3.first));
                                                                 i10++;
                                                             }
                                                         }
-                                                        j97Var3.b();
+                                                        k97Var3.b();
                                                         return;
                                                 }
                                             }
                                         });
                                         return;
                                     default:
-                                        final j97 j97Var3 = j97Var;
+                                        final k97 k97Var3 = k97Var;
                                         final int i10 = i5;
                                         final HashMap hashMap3 = hashMap;
                                         final ArrayList arrayList5 = arrayList3;
@@ -269,7 +269,7 @@ public final class ge implements Runnable {
                                                 HashMap hashMap32 = hashMap3;
                                                 int i11 = i10;
                                                 TLObject tLObject4 = tLObject3;
-                                                j97 j97Var32 = j97Var3;
+                                                k97 k97Var32 = k97Var3;
                                                 switch (b) {
                                                     case 0:
                                                         if (tLObject4 != null) {
@@ -281,13 +281,13 @@ public final class ge implements Runnable {
                                                             }
                                                             while (i102 < arrayList52.size()) {
                                                                 Pair pair2 = (Pair) arrayList52.get(i102);
-                                                                j97Var32.a.add((Long) pair2.first);
-                                                                j97Var32.b.add((Integer) pair2.second);
-                                                                j97Var32.c.add((TLObject) hashMap32.get(pair2.first));
+                                                                k97Var32.a.add((Long) pair2.first);
+                                                                k97Var32.b.add((Integer) pair2.second);
+                                                                k97Var32.c.add((TLObject) hashMap32.get(pair2.first));
                                                                 i102++;
                                                             }
                                                         }
-                                                        j97Var32.b();
+                                                        k97Var32.b();
                                                         return;
                                                     default:
                                                         if (tLObject4 != null) {
@@ -299,13 +299,13 @@ public final class ge implements Runnable {
                                                             }
                                                             while (i102 < arrayList52.size()) {
                                                                 Pair pair3 = (Pair) arrayList52.get(i102);
-                                                                j97Var32.a.add((Long) pair3.first);
-                                                                j97Var32.b.add((Integer) pair3.second);
-                                                                j97Var32.c.add((TLObject) hashMap32.get(pair3.first));
+                                                                k97Var32.a.add((Long) pair3.first);
+                                                                k97Var32.b.add((Integer) pair3.second);
+                                                                k97Var32.c.add((TLObject) hashMap32.get(pair3.first));
                                                                 i102++;
                                                             }
                                                         }
-                                                        j97Var32.b();
+                                                        k97Var32.b();
                                                         return;
                                                 }
                                             }
@@ -323,7 +323,7 @@ public final class ge implements Runnable {
                             public final void run(final TLObject tLObject3, TLRPC.TL_error tL_error3) {
                                 switch (r5) {
                                     case 0:
-                                        final j97 j97Var2 = j97Var;
+                                        final k97 k97Var2 = k97Var;
                                         final int i9 = i5;
                                         final HashMap hashMap2 = hashMap;
                                         final ArrayList arrayList4 = arrayList3;
@@ -336,7 +336,7 @@ public final class ge implements Runnable {
                                                 HashMap hashMap32 = hashMap2;
                                                 int i11 = i9;
                                                 TLObject tLObject4 = tLObject3;
-                                                j97 j97Var32 = j97Var2;
+                                                k97 k97Var32 = k97Var2;
                                                 switch (b) {
                                                     case 0:
                                                         if (tLObject4 != null) {
@@ -348,13 +348,13 @@ public final class ge implements Runnable {
                                                             }
                                                             while (i102 < arrayList52.size()) {
                                                                 Pair pair2 = (Pair) arrayList52.get(i102);
-                                                                j97Var32.a.add((Long) pair2.first);
-                                                                j97Var32.b.add((Integer) pair2.second);
-                                                                j97Var32.c.add((TLObject) hashMap32.get(pair2.first));
+                                                                k97Var32.a.add((Long) pair2.first);
+                                                                k97Var32.b.add((Integer) pair2.second);
+                                                                k97Var32.c.add((TLObject) hashMap32.get(pair2.first));
                                                                 i102++;
                                                             }
                                                         }
-                                                        j97Var32.b();
+                                                        k97Var32.b();
                                                         return;
                                                     default:
                                                         if (tLObject4 != null) {
@@ -366,20 +366,20 @@ public final class ge implements Runnable {
                                                             }
                                                             while (i102 < arrayList52.size()) {
                                                                 Pair pair3 = (Pair) arrayList52.get(i102);
-                                                                j97Var32.a.add((Long) pair3.first);
-                                                                j97Var32.b.add((Integer) pair3.second);
-                                                                j97Var32.c.add((TLObject) hashMap32.get(pair3.first));
+                                                                k97Var32.a.add((Long) pair3.first);
+                                                                k97Var32.b.add((Integer) pair3.second);
+                                                                k97Var32.c.add((TLObject) hashMap32.get(pair3.first));
                                                                 i102++;
                                                             }
                                                         }
-                                                        j97Var32.b();
+                                                        k97Var32.b();
                                                         return;
                                                 }
                                             }
                                         });
                                         return;
                                     default:
-                                        final j97 j97Var3 = j97Var;
+                                        final k97 k97Var3 = k97Var;
                                         final int i10 = i5;
                                         final HashMap hashMap3 = hashMap;
                                         final ArrayList arrayList5 = arrayList3;
@@ -392,7 +392,7 @@ public final class ge implements Runnable {
                                                 HashMap hashMap32 = hashMap3;
                                                 int i11 = i10;
                                                 TLObject tLObject4 = tLObject3;
-                                                j97 j97Var32 = j97Var3;
+                                                k97 k97Var32 = k97Var3;
                                                 switch (b) {
                                                     case 0:
                                                         if (tLObject4 != null) {
@@ -404,13 +404,13 @@ public final class ge implements Runnable {
                                                             }
                                                             while (i102 < arrayList52.size()) {
                                                                 Pair pair2 = (Pair) arrayList52.get(i102);
-                                                                j97Var32.a.add((Long) pair2.first);
-                                                                j97Var32.b.add((Integer) pair2.second);
-                                                                j97Var32.c.add((TLObject) hashMap32.get(pair2.first));
+                                                                k97Var32.a.add((Long) pair2.first);
+                                                                k97Var32.b.add((Integer) pair2.second);
+                                                                k97Var32.c.add((TLObject) hashMap32.get(pair2.first));
                                                                 i102++;
                                                             }
                                                         }
-                                                        j97Var32.b();
+                                                        k97Var32.b();
                                                         return;
                                                     default:
                                                         if (tLObject4 != null) {
@@ -422,13 +422,13 @@ public final class ge implements Runnable {
                                                             }
                                                             while (i102 < arrayList52.size()) {
                                                                 Pair pair3 = (Pair) arrayList52.get(i102);
-                                                                j97Var32.a.add((Long) pair3.first);
-                                                                j97Var32.b.add((Integer) pair3.second);
-                                                                j97Var32.c.add((TLObject) hashMap32.get(pair3.first));
+                                                                k97Var32.a.add((Long) pair3.first);
+                                                                k97Var32.b.add((Integer) pair3.second);
+                                                                k97Var32.c.add((TLObject) hashMap32.get(pair3.first));
                                                                 i102++;
                                                             }
                                                         }
-                                                        j97Var32.b();
+                                                        k97Var32.b();
                                                         return;
                                                 }
                                             }
@@ -440,42 +440,42 @@ public final class ge implements Runnable {
                         return;
                     }
                 }
-                j97Var.b();
+                k97Var.b();
                 return;
             case 3:
                 TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) this.f;
                 String str = (String) this.h;
                 int i9 = this.b;
                 long j9 = this.c;
-                ((ewa) this.e).run();
+                ((hwa) this.e).run();
                 if (((Boolean) this.d).booleanValue()) {
                     i = 2131749471;
                 } else {
                     i = 2131749472;
                 }
-                mx7.v(tL_starGiftUnique, ue6.a0(null, null, i, str));
+                px7.v(tL_starGiftUnique, ve6.a0(null, null, i, str));
                 String str2 = tL_starGiftUnique.slug;
                 if (!TextUtils.isEmpty(str2)) {
-                    gl.e3(new iw1(i9, 0, j9, str2, true), mx7.b[0]);
+                    gl.e3(new iw1(i9, 0, j9, str2, true), px7.b[0]);
                     return;
                 }
                 return;
             case 4:
-                ((ix8) this.f).c((TLObject) this.e, (ui7) this.d, this.c, this.b, (ArrayList) this.h);
+                ((lx8) this.f).c((TLObject) this.e, (vi7) this.d, this.c, this.b, (ArrayList) this.h);
                 return;
             case 5:
-                ((zka) this.e).k((ArrayList) this.f, Integer.valueOf(this.b), Long.valueOf(this.c), (ArrayList) this.d, (ArrayList) this.h);
+                ((cla) this.e).k((ArrayList) this.f, Integer.valueOf(this.b), Long.valueOf(this.c), (ArrayList) this.d, (ArrayList) this.h);
                 return;
             default:
-                z77 z77Var = (z77) this.e;
+                a87 a87Var = (a87) this.e;
                 TLRPC.Message message = (TLRPC.Message) this.f;
                 String str3 = (String) this.d;
                 int[] iArr = (int[]) this.h;
                 int i10 = this.b;
                 long j10 = this.c;
-                HashMap hashMap2 = u7c.Q;
+                HashMap hashMap2 = x7c.Q;
                 if (hashMap2 != null) {
-                    hashMap2.remove(Integer.valueOf(u7c.v(z77Var)));
+                    hashMap2.remove(Integer.valueOf(x7c.v(a87Var)));
                 }
                 message.voiceTranscription = str3;
                 if (iArr.length <= 0) {
@@ -486,19 +486,19 @@ public final class ge implements Runnable {
                 message.voiceTranscriptionFinal = true;
                 message.voiceTranscriptionOpen = true;
                 message.voiceTranscriptionId = 0L;
-                u7c.u(z77Var);
-                ui7 a0 = ui7.a0(i10);
-                a0.a.c(new hz(a0, z77Var.e1(), j10, message, str3, (byte) 6));
-                kr7 f = kr7.f(i10);
+                x7c.u(a87Var);
+                vi7 a0 = vi7.a0(i10);
+                a0.a.c(new hz(a0, a87Var.e1(), j10, message, str3, (byte) 6));
+                nr7 f = nr7.f(i10);
                 Boolean bool = Boolean.TRUE;
-                f.k(116, z77Var, null, null, bool, bool);
+                f.k(116, a87Var, null, null, bool, bool);
                 return;
         }
     }
 
-    public ge(j97 j97Var, TLRPC.TL_error tL_error, TLObject tLObject, long j, int i, TLRPC.Chat chat) {
+    public ge(k97 k97Var, TLRPC.TL_error tL_error, TLObject tLObject, long j, int i, TLRPC.Chat chat) {
         this.a = (byte) 2;
-        this.f = j97Var;
+        this.f = k97Var;
         this.h = tL_error;
         this.e = tLObject;
         this.c = j;
@@ -506,19 +506,19 @@ public final class ge implements Runnable {
         this.d = chat;
     }
 
-    public ge(ix8 ix8Var, TLObject tLObject, ui7 ui7Var, long j, int i, ArrayList arrayList) {
+    public ge(lx8 lx8Var, TLObject tLObject, vi7 vi7Var, long j, int i, ArrayList arrayList) {
         this.a = (byte) 4;
-        this.f = ix8Var;
+        this.f = lx8Var;
         this.e = tLObject;
-        this.d = ui7Var;
+        this.d = vi7Var;
         this.c = j;
         this.b = i;
         this.h = arrayList;
     }
 
-    public ge(zka zkaVar, ArrayList arrayList, int i, long j, ArrayList arrayList2, ArrayList arrayList3) {
+    public ge(cla claVar, ArrayList arrayList, int i, long j, ArrayList arrayList2, ArrayList arrayList3) {
         this.a = (byte) 5;
-        this.e = zkaVar;
+        this.e = claVar;
         this.f = arrayList;
         this.b = i;
         this.c = j;

@@ -2,7 +2,7 @@ package defpackage;
 
 import java.util.concurrent.CancellationException;
 import sun.misc.Unsafe;
-public class jb1 extends gq3 implements hb1, az2, rtc {
+public class jb1 extends hq3 implements hb1, az2, utc {
     public static final long f;
     public static final long h;
     public static final long n;
@@ -27,7 +27,7 @@ public class jb1 extends gq3 implements hb1, az2, rtc {
         this._state$volatile = h9.a;
     }
 
-    public static Object D(tq7 tq7Var, Object obj, int i, iu4 iu4Var) {
+    public static Object D(wq7 wq7Var, Object obj, int i, ju4 ju4Var) {
         fb1 fb1Var;
         if (obj instanceof br2) {
             return obj;
@@ -35,33 +35,33 @@ public class jb1 extends gq3 implements hb1, az2, rtc {
         if (i != 1 && i != 2) {
             return obj;
         }
-        if (iu4Var == null && !(tq7Var instanceof fb1)) {
+        if (ju4Var == null && !(wq7Var instanceof fb1)) {
             return obj;
         }
-        if (tq7Var instanceof fb1) {
-            fb1Var = (fb1) tq7Var;
+        if (wq7Var instanceof fb1) {
+            fb1Var = (fb1) wq7Var;
         } else {
             fb1Var = null;
         }
-        return new zq2(obj, fb1Var, iu4Var, (CancellationException) null, 16);
+        return new zq2(obj, fb1Var, ju4Var, (CancellationException) null, 16);
     }
 
-    public static void x(tq7 tq7Var, Object obj) {
-        throw new IllegalStateException(("It's prohibited to register multiple handlers, tried to register " + tq7Var + ", already has " + obj).toString());
+    public static void x(wq7 wq7Var, Object obj) {
+        throw new IllegalStateException(("It's prohibited to register multiple handlers, tried to register " + wq7Var + ", already has " + obj).toString());
     }
 
-    public final void A(Object obj, iu4 iu4Var) {
-        B(obj, this.c, iu4Var);
+    public final void A(Object obj, ju4 ju4Var) {
+        B(obj, this.c, ju4Var);
     }
 
-    public final void B(Object obj, int i, iu4 iu4Var) {
+    public final void B(Object obj, int i, ju4 ju4Var) {
         jb1 jb1Var;
         while (true) {
             Unsafe unsafe = dx.a;
             long j = n;
             Object objectVolatile = unsafe.getObjectVolatile(this, j);
-            if (objectVolatile instanceof tq7) {
-                Object D = D((tq7) objectVolatile, obj, i, iu4Var);
+            if (objectVolatile instanceof wq7) {
+                Object D = D((wq7) objectVolatile, obj, i, ju4Var);
                 while (true) {
                     Unsafe unsafe2 = dx.a;
                     jb1Var = this;
@@ -82,14 +82,14 @@ public class jb1 extends gq3 implements hb1, az2, rtc {
                 if (objectVolatile instanceof lb1) {
                     lb1 lb1Var = (lb1) objectVolatile;
                     if (unsafe.compareAndSwapInt(lb1Var, lb1.c, 0, 1)) {
-                        if (iu4Var != null) {
-                            jb1Var2.k(iu4Var, lb1Var.a, obj);
+                        if (ju4Var != null) {
+                            jb1Var2.k(ju4Var, lb1Var.a, obj);
                             return;
                         }
                         return;
                     }
                 }
-                a95.h(obj, "Already resumed, but proposed with update ");
+                b95.h(obj, "Already resumed, but proposed with update ");
                 return;
             }
             this = jb1Var;
@@ -97,17 +97,17 @@ public class jb1 extends gq3 implements hb1, az2, rtc {
     }
 
     public final void C(ty2 ty2Var) {
-        eq3 eq3Var;
+        fq3 fq3Var;
         ty2 ty2Var2;
         int i;
         dy2 dy2Var = this.d;
-        if (dy2Var instanceof eq3) {
-            eq3Var = (eq3) dy2Var;
+        if (dy2Var instanceof fq3) {
+            fq3Var = (fq3) dy2Var;
         } else {
-            eq3Var = null;
+            fq3Var = null;
         }
-        if (eq3Var != null) {
-            ty2Var2 = eq3Var.d;
+        if (fq3Var != null) {
+            ty2Var2 = fq3Var.d;
         } else {
             ty2Var2 = null;
         }
@@ -116,17 +116,17 @@ public class jb1 extends gq3 implements hb1, az2, rtc {
         } else {
             i = this.c;
         }
-        B(gec.a, i, null);
+        B(jec.a, i, null);
     }
 
-    public final yd3 E(Object obj, iu4 iu4Var) {
+    public final yd3 E(Object obj, ju4 ju4Var) {
         jb1 jb1Var;
         while (true) {
             Unsafe unsafe = dx.a;
             long j = n;
             Object objectVolatile = unsafe.getObjectVolatile(this, j);
-            if (objectVolatile instanceof tq7) {
-                Object D = D((tq7) objectVolatile, obj, this.c, iu4Var);
+            if (objectVolatile instanceof wq7) {
+                Object D = D((wq7) objectVolatile, obj, this.c, ju4Var);
                 while (true) {
                     Unsafe unsafe2 = dx.a;
                     jb1Var = this;
@@ -151,7 +151,7 @@ public class jb1 extends gq3 implements hb1, az2, rtc {
     }
 
     @Override
-    public final void a(y3a y3aVar, int i) {
+    public final void a(b4a b4aVar, int i) {
         while (true) {
             Unsafe unsafe = dx.a;
             long j = f;
@@ -159,20 +159,20 @@ public class jb1 extends gq3 implements hb1, az2, rtc {
             if ((intVolatile & 536870911) == 536870911) {
                 jb1 jb1Var = this;
                 if (unsafe.compareAndSwapInt(jb1Var, j, intVolatile, ((intVolatile >> 29) << 29) + i)) {
-                    jb1Var.v(y3aVar);
+                    jb1Var.v(b4aVar);
                     return;
                 }
                 this = jb1Var;
             } else {
-                nmb.g("invokeOnCancellation should be called at most once");
+                qmb.g("invokeOnCancellation should be called at most once");
                 return;
             }
         }
     }
 
     @Override
-    public final yd3 b(Object obj, iu4 iu4Var) {
-        return E(obj, iu4Var);
+    public final yd3 b(Object obj, ju4 ju4Var) {
+        return E(obj, ju4Var);
     }
 
     @Override
@@ -183,7 +183,7 @@ public class jb1 extends gq3 implements hb1, az2, rtc {
             Unsafe unsafe = dx.a;
             long j = n;
             Object objectVolatile = unsafe.getObjectVolatile(this, j);
-            if (!(objectVolatile instanceof tq7)) {
+            if (!(objectVolatile instanceof wq7)) {
                 if (!(objectVolatile instanceof br2)) {
                     if (objectVolatile instanceof zq2) {
                         zq2 zq2Var = (zq2) objectVolatile;
@@ -197,9 +197,9 @@ public class jb1 extends gq3 implements hb1, az2, rtc {
                                     if (fb1Var != null) {
                                         jb1Var2.j(fb1Var, cancellationException);
                                     }
-                                    iu4 iu4Var = zq2Var.c;
-                                    if (iu4Var != null) {
-                                        jb1Var2.k(iu4Var, cancellationException, zq2Var.a);
+                                    ju4 ju4Var = zq2Var.c;
+                                    if (ju4Var != null) {
+                                        jb1Var2.k(ju4Var, cancellationException, zq2Var.a);
                                         return;
                                     }
                                     return;
@@ -212,13 +212,13 @@ public class jb1 extends gq3 implements hb1, az2, rtc {
                                 }
                             }
                         } else {
-                            nmb.g("Must be called at most once");
+                            qmb.g("Must be called at most once");
                             return;
                         }
                     } else {
                         jb1 jb1Var3 = this;
                         CancellationException cancellationException3 = cancellationException;
-                        zq2 zq2Var2 = new zq2(objectVolatile, (fb1) null, (iu4) null, cancellationException3, 14);
+                        zq2 zq2Var2 = new zq2(objectVolatile, (fb1) null, (ju4) null, cancellationException3, 14);
                         cancellationException2 = cancellationException3;
                         while (true) {
                             zq2 zq2Var3 = zq2Var2;
@@ -241,7 +241,7 @@ public class jb1 extends gq3 implements hb1, az2, rtc {
                     return;
                 }
             } else {
-                nmb.g("Not completed");
+                qmb.g("Not completed");
                 return;
             }
         }
@@ -297,32 +297,32 @@ public class jb1 extends gq3 implements hb1, az2, rtc {
         try {
             fb1Var.a(th);
         } catch (Throwable th2) {
-            xje.a(this.e, new RuntimeException("Exception in invokeOnCancellation handler for " + this, th2));
+            ake.a(this.e, new RuntimeException("Exception in invokeOnCancellation handler for " + this, th2));
         }
     }
 
-    public final void k(iu4 iu4Var, Throwable th, Object obj) {
+    public final void k(ju4 ju4Var, Throwable th, Object obj) {
         qy2 qy2Var = this.e;
         try {
-            iu4Var.a(th, obj, qy2Var);
+            ju4Var.a(th, obj, qy2Var);
         } catch (Throwable th2) {
-            xje.a(qy2Var, new RuntimeException("Exception in resume onCancellation handler for " + this, th2));
+            ake.a(qy2Var, new RuntimeException("Exception in resume onCancellation handler for " + this, th2));
         }
     }
 
-    public final void l(y3a y3aVar, Throwable th) {
+    public final void l(b4a b4aVar, Throwable th) {
         qy2 qy2Var = this.e;
         int intVolatile = dx.a.getIntVolatile(this, f) & 536870911;
         if (intVolatile != 536870911) {
             try {
-                y3aVar.h(intVolatile, qy2Var);
+                b4aVar.h(intVolatile, qy2Var);
                 return;
             } catch (Throwable th2) {
-                xje.a(qy2Var, new RuntimeException("Exception in invokeOnCancellation handler for " + this, th2));
+                ake.a(qy2Var, new RuntimeException("Exception in invokeOnCancellation handler for " + this, th2));
                 return;
             }
         }
-        nmb.g("The index for Segment.onCancellation(..) is broken");
+        qmb.g("The index for Segment.onCancellation(..) is broken");
     }
 
     public final boolean m(Throwable th) {
@@ -332,10 +332,10 @@ public class jb1 extends gq3 implements hb1, az2, rtc {
             long j = n;
             Object objectVolatile = unsafe.getObjectVolatile(this, j);
             boolean z = false;
-            if (!(objectVolatile instanceof tq7)) {
+            if (!(objectVolatile instanceof wq7)) {
                 return false;
             }
-            if ((objectVolatile instanceof fb1) || (objectVolatile instanceof y3a)) {
+            if ((objectVolatile instanceof fb1) || (objectVolatile instanceof b4a)) {
                 z = true;
             }
             lb1 lb1Var = new lb1(this, th, z);
@@ -343,11 +343,11 @@ public class jb1 extends gq3 implements hb1, az2, rtc {
                 Unsafe unsafe2 = dx.a;
                 jb1Var = this;
                 if (unsafe2.compareAndSwapObject(jb1Var, n, objectVolatile, lb1Var)) {
-                    tq7 tq7Var = (tq7) objectVolatile;
-                    if (tq7Var instanceof fb1) {
+                    wq7 wq7Var = (wq7) objectVolatile;
+                    if (wq7Var instanceof fb1) {
                         jb1Var.j((fb1) objectVolatile, th);
-                    } else if (tq7Var instanceof y3a) {
-                        jb1Var.l((y3a) objectVolatile, th);
+                    } else if (wq7Var instanceof b4a) {
+                        jb1Var.l((b4a) objectVolatile, th);
                     }
                     if (!jb1Var.w()) {
                         jb1Var.n();
@@ -367,12 +367,12 @@ public class jb1 extends gq3 implements hb1, az2, rtc {
     public final void n() {
         Unsafe unsafe = dx.a;
         long j = h;
-        kq3 kq3Var = (kq3) unsafe.getObjectVolatile(this, j);
-        if (kq3Var == null) {
+        lq3 lq3Var = (lq3) unsafe.getObjectVolatile(this, j);
+        if (lq3Var == null) {
             return;
         }
-        kq3Var.dispose();
-        unsafe.putObjectVolatile(this, j, sq7.a);
+        lq3Var.dispose();
+        unsafe.putObjectVolatile(this, j, vq7.a);
     }
 
     public final void o(int i) {
@@ -392,7 +392,7 @@ public class jb1 extends gq3 implements hb1, az2, rtc {
                         z = false;
                     }
                     dy2 dy2Var = this.d;
-                    if (!z && (dy2Var instanceof eq3)) {
+                    if (!z && (dy2Var instanceof fq3)) {
                         if (i != 1 && i != 2) {
                             z2 = false;
                         } else {
@@ -403,14 +403,14 @@ public class jb1 extends gq3 implements hb1, az2, rtc {
                             z3 = true;
                         }
                         if (z2 == z3) {
-                            eq3 eq3Var = (eq3) dy2Var;
-                            ty2 ty2Var = eq3Var.d;
-                            qy2 context = eq3Var.e.getContext();
+                            fq3 fq3Var = (fq3) dy2Var;
+                            ty2 ty2Var = fq3Var.d;
+                            qy2 context = fq3Var.e.getContext();
                             if (ty2Var.d(context)) {
                                 ty2Var.c(context, this);
                                 return;
                             }
-                            f64 a = cwb.a();
+                            g64 a = fwb.a();
                             if (a.c >= 4294967296L) {
                                 js jsVar = a.e;
                                 if (jsVar == null) {
@@ -422,7 +422,7 @@ public class jb1 extends gq3 implements hb1, az2, rtc {
                             }
                             a.g(true);
                             try {
-                                qoe.a(this, dy2Var, true);
+                                toe.a(this, dy2Var, true);
                                 do {
                                 } while (a.i());
                             } finally {
@@ -434,10 +434,10 @@ public class jb1 extends gq3 implements hb1, az2, rtc {
                             return;
                         }
                     }
-                    qoe.a(this, dy2Var, z);
+                    toe.a(this, dy2Var, z);
                     return;
                 }
-                nmb.g("Already resumed");
+                qmb.g("Already resumed");
                 return;
             }
             jb1 jb1Var = this;
@@ -448,12 +448,12 @@ public class jb1 extends gq3 implements hb1, az2, rtc {
         }
     }
 
-    public Throwable p(uy5 uy5Var) {
-        return uy5Var.getCancellationException();
+    public Throwable p(vy5 vy5Var) {
+        return vy5Var.getCancellationException();
     }
 
     public final Object q() {
-        gy5 gy5Var;
+        hy5 hy5Var;
         boolean w = w();
         while (true) {
             Unsafe unsafe = dx.a;
@@ -468,8 +468,8 @@ public class jb1 extends gq3 implements hb1, az2, rtc {
                     Object r = this.r();
                     if (!(r instanceof br2)) {
                         int i2 = this.c;
-                        if ((i2 == 1 || i2 == 2) && (gy5Var = (gy5) this.e.get(pi5.c)) != null && !gy5Var.isActive()) {
-                            CancellationException cancellationException = gy5Var.getCancellationException();
+                        if ((i2 == 1 || i2 == 2) && (hy5Var = (hy5) this.e.get(qi5.c)) != null && !hy5Var.isActive()) {
+                            CancellationException cancellationException = hy5Var.getCancellationException();
                             this.c(cancellationException);
                             throw cancellationException;
                         }
@@ -477,12 +477,12 @@ public class jb1 extends gq3 implements hb1, az2, rtc {
                     }
                     throw ((br2) r).a;
                 }
-                nmb.g("Already suspended");
+                qmb.g("Already suspended");
                 return null;
             }
             jb1 jb1Var = this;
             if (unsafe.compareAndSwapInt(jb1Var, j, intVolatile, 536870912 + (536870911 & intVolatile))) {
-                if (((kq3) unsafe.getObjectVolatile(jb1Var, h)) == null) {
+                if (((lq3) unsafe.getObjectVolatile(jb1Var, h)) == null) {
                     jb1Var.t();
                 }
                 if (w) {
@@ -500,7 +500,7 @@ public class jb1 extends gq3 implements hb1, az2, rtc {
 
     @Override
     public final void resumeWith(Object obj) {
-        Throwable a = zi9.a(obj);
+        Throwable a = cj9.a(obj);
         if (a != null) {
             obj = new br2(a, false);
         }
@@ -508,19 +508,19 @@ public class jb1 extends gq3 implements hb1, az2, rtc {
     }
 
     public final void s() {
-        kq3 t = t();
-        if (t != null && !(r() instanceof tq7)) {
+        lq3 t = t();
+        if (t != null && !(r() instanceof wq7)) {
             t.dispose();
-            dx.a.putObjectVolatile(this, h, sq7.a);
+            dx.a.putObjectVolatile(this, h, vq7.a);
         }
     }
 
-    public final kq3 t() {
-        gy5 gy5Var = (gy5) this.e.get(pi5.c);
-        if (gy5Var == null) {
+    public final lq3 t() {
+        hy5 hy5Var = (hy5) this.e.get(qi5.c);
+        if (hy5Var == null) {
             return null;
         }
-        kq3 c = bwe.c(gy5Var, true, new yh2(this));
+        lq3 c = ewe.c(hy5Var, true, new yh2(this));
         while (true) {
             Unsafe unsafe = dx.a;
             long j = h;
@@ -540,7 +540,7 @@ public class jb1 extends gq3 implements hb1, az2, rtc {
         sb.append(ra3.d(this.d));
         sb.append("){");
         Object r = r();
-        if (r instanceof tq7) {
+        if (r instanceof wq7) {
             str = "Active";
         } else if (r instanceof lb1) {
             str = "Cancelled";
@@ -553,17 +553,17 @@ public class jb1 extends gq3 implements hb1, az2, rtc {
         return sb.toString();
     }
 
-    public final void u(st4 st4Var) {
-        v(new eb1(st4Var, (byte) 1));
+    public final void u(tt4 tt4Var) {
+        v(new eb1(tt4Var, (byte) 1));
     }
 
-    public final void v(defpackage.tq7 r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jb1.v(tq7):void");
+    public final void v(defpackage.wq7 r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jb1.v(wq7):void");
     }
 
     public final boolean w() {
         if (this.c == 2) {
-            if (dx.a.getObjectVolatile((eq3) this.d, eq3.n) != null) {
+            if (dx.a.getObjectVolatile((fq3) this.d, fq3.n) != null) {
                 return true;
             }
             return false;

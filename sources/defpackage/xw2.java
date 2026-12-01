@@ -194,7 +194,7 @@ public final class xw2 extends cg0 {
                 }
             }
             FileInputStream fileInputStream = this.d;
-            String str = ghc.a;
+            String str = jhc.a;
             int read = fileInputStream.read(bArr, i, i2);
             if (read != -1) {
                 long j2 = this.e;

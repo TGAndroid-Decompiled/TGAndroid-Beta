@@ -1,6 +1,24 @@
 package defpackage;
-public interface j4f {
-    boolean zza(Class cls);
+public abstract class j4f {
+    public final byte a = 1;
 
-    x6f zzb(Class cls);
+    public final int hashCode() {
+        switch (this.a) {
+            case 1:
+                return toString().hashCode();
+            default:
+                return super.hashCode();
+        }
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                String b = ld9.a(getClass()).b();
+                b.getClass();
+                return b;
+            default:
+                return super.toString();
+        }
+    }
 }

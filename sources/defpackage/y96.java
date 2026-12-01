@@ -2,14 +2,14 @@ package defpackage;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
-public final class y96 implements i06 {
-    public final i06 a;
+public final class y96 implements j06 {
+    public final j06 a;
     public final x96 b;
 
-    public y96(i06 i06Var) {
-        aib aibVar = aib.a;
-        this.a = i06Var;
-        this.b = new x96(aib.b, i06Var.d());
+    public y96(j06 j06Var) {
+        dib dibVar = dib.a;
+        this.a = j06Var;
+        this.b = new x96(dib.b, j06Var.d());
     }
 
     @Override
@@ -26,7 +26,7 @@ public final class y96 implements i06 {
             Object key = entry.getKey();
             Object value = entry.getValue();
             int i2 = i + 1;
-            a.i(x96Var, i, aib.a, key);
+            a.i(x96Var, i, dib.a, key);
             i += 2;
             a.i(x96Var, i2, this.a, value);
         }
@@ -34,31 +34,31 @@ public final class y96 implements i06 {
     }
 
     @Override
-    public final Object c(mqf mqfVar) {
+    public final Object c(pqf pqfVar) {
         Object k;
         LinkedHashMap linkedHashMap = new LinkedHashMap();
         int size = linkedHashMap.size() << 1;
-        mqf a = mqfVar.a(d());
+        pqf a = pqfVar.a(d());
         while (true) {
             int b = a.b(d());
             if (b != -1) {
                 int i = b + size;
                 LinkedHashMap linkedHashMap2 = linkedHashMap;
-                aib aibVar = aib.a;
+                dib dibVar = dib.a;
                 x96 x96Var = this.b;
-                Object k2 = a.k(x96Var, i, aibVar, null);
+                Object k2 = a.k(x96Var, i, dibVar, null);
                 int b2 = a.b(x96Var);
                 if (b2 == i + 1) {
                     boolean containsKey = linkedHashMap2.containsKey(k2);
-                    i06 i06Var = this.a;
-                    if (containsKey && !(i06Var.d().e() instanceof br8)) {
-                        k = a.k(x96Var, b2, i06Var, ao6.a(linkedHashMap2, k2));
+                    j06 j06Var = this.a;
+                    if (containsKey && !(j06Var.d().e() instanceof er8)) {
+                        k = a.k(x96Var, b2, j06Var, bo6.a(linkedHashMap2, k2));
                     } else {
-                        k = a.k(x96Var, b2, i06Var, null);
+                        k = a.k(x96Var, b2, j06Var, null);
                     }
                     linkedHashMap2.put(k2, k);
                 } else {
-                    ska.i(m00.h(i, b2, "Value must follow key in a map, index for key: ", ", returned index for value: "));
+                    vka.i(m00.h(i, b2, "Value must follow key in a map, index for key: ", ", returned index for value: "));
                 }
             } else {
                 a.o(d());
@@ -68,7 +68,7 @@ public final class y96 implements i06 {
     }
 
     @Override
-    public final ida d() {
+    public final lda d() {
         return this.b;
     }
 }

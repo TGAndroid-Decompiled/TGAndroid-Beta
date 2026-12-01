@@ -1,8 +1,18 @@
 package defpackage;
-public abstract class c0f {
-    public static long a(long j) {
-        long j2 = (j ^ (j >>> 33)) * (-49064778989728563L);
-        long j3 = (j2 ^ (j2 >>> 33)) * (-4265267296055464877L);
-        return j3 ^ (j3 >>> 33);
+public final class c0f {
+    public final Long a;
+    public final Long b;
+    public final Long c;
+    public final Long d;
+    public final Long e;
+    public final Long f;
+
+    public c0f(qze qzeVar) {
+        this.a = qzeVar.a;
+        this.b = qzeVar.b;
+        this.c = qzeVar.c;
+        this.d = qzeVar.d;
+        this.e = qzeVar.e;
+        this.f = qzeVar.f;
     }
 }

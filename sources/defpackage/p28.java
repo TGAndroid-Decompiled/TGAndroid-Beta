@@ -1,14 +1,45 @@
 package defpackage;
-public final class p28 extends sf0 {
-    public static final int w = 0;
-    public byte s;
 
-    @Override
-    public final boolean b() {
-        return true;
+import java.io.IOException;
+public class p28 extends IOException {
+    public final boolean a;
+    public final byte b;
+
+    public p28(String str, Exception exc, boolean z, int i) {
+        super(str, exc);
+        this.a = z;
+        this.b = i;
     }
 
-    public int getSelectedType() {
-        return this.s;
+    public static p28 a(String str, Exception exc) {
+        return new p28(str, exc, true, 1);
+    }
+
+    public static p28 b(String str, Exception exc) {
+        return new p28(str, exc, true, 4);
+    }
+
+    public static p28 c(String str) {
+        return new p28(str, null, true, 8);
+    }
+
+    public static p28 d(String str) {
+        return new p28(str, null, false, 1);
+    }
+
+    @Override
+    public String getMessage() {
+        String str;
+        String message = super.getMessage();
+        if (message != null) {
+            str = message.concat(" ");
+        } else {
+            str = "";
+        }
+        StringBuilder sb = new StringBuilder(str);
+        sb.append("{contentIsMalformed=");
+        sb.append(this.a);
+        sb.append(", dataType=");
+        return mm9.k(sb, this.b, "}");
     }
 }

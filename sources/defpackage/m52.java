@@ -2,50 +2,50 @@ package defpackage;
 
 import android.content.Context;
 import android.widget.TextView;
-public final class m52 extends cg6 {
+public final class m52 extends dg6 {
     public final byte E = 1;
-    public final gr7 F;
+    public final jr7 F;
 
-    public m52(ag6 ag6Var, Context context, vsb vsbVar, boolean z) {
-        super(vsbVar, context, false, z);
-        this.F = ag6Var;
+    public m52(bg6 bg6Var, Context context, ysb ysbVar, boolean z) {
+        super(ysbVar, context, false, z);
+        this.F = bg6Var;
     }
 
     @Override
     public final void f() {
         byte b = this.E;
-        gr7 gr7Var = this.F;
+        jr7 jr7Var = this.F;
         switch (b) {
             case 0:
-                p52 p52Var = (p52) gr7Var;
+                p52 p52Var = (p52) jr7Var;
                 m52 m52Var = p52Var.i0;
-                oqa oqaVar = p52Var.N;
-                if (oqaVar != null) {
-                    oqaVar.setShowSearchProgress(m52Var.w);
+                rqa rqaVar = p52Var.N;
+                if (rqaVar != null) {
+                    rqaVar.setShowSearchProgress(m52Var.w);
                 }
                 TextView textView = p52Var.M;
                 if (textView != null) {
-                    textView.setText(ue6.a0(null, null, 2131747888, m52Var.h));
+                    textView.setText(ve6.a0(null, null, 2131747888, m52Var.h));
                 }
                 super.f();
                 return;
             default:
-                ag6 ag6Var = (ag6) gr7Var;
-                oqa oqaVar2 = ag6Var.r;
-                if (oqaVar2 != null) {
-                    oqaVar2.setShowSearchProgress(ag6Var.T.w);
+                bg6 bg6Var = (bg6) jr7Var;
+                rqa rqaVar2 = bg6Var.r;
+                if (rqaVar2 != null) {
+                    rqaVar2.setShowSearchProgress(bg6Var.T.w);
                 }
-                TextView textView2 = ag6Var.n;
+                TextView textView2 = bg6Var.n;
                 if (textView2 != null) {
-                    textView2.setText(ue6.a0(null, null, 2131747888, ag6Var.T.h));
+                    textView2.setText(ve6.a0(null, null, 2131747888, bg6Var.T.h));
                 }
                 super.f();
                 return;
         }
     }
 
-    public m52(p52 p52Var, Context context, vsb vsbVar, boolean z) {
-        super(vsbVar, context, z, false);
+    public m52(p52 p52Var, Context context, ysb ysbVar, boolean z) {
+        super(ysbVar, context, z, false);
         this.F = p52Var;
     }
 }

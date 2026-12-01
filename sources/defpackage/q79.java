@@ -1,33 +1,33 @@
 package defpackage;
+public final class q79 implements Runnable {
+    public final byte a;
+    public final int b;
+    public final Object c;
+    public final Object d;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-public final class q79 extends ne0 {
-    public final boolean H;
-    public final r79 I;
-
-    public q79(r79 r79Var, Context context, int i) {
-        super(context);
-        this.I = r79Var;
-        this.H = i;
+    public q79(int i, Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = obj;
+        this.d = obj2;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        r79 r79Var = this.I;
-        b92 b92Var = r79Var.F;
-        f97 f97Var = r79.I;
-        if (this.H) {
-            b92Var.F.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-            rbb.h(r79Var.E, canvas, getImageReceiver(), b92Var);
-            return;
-        }
-        super.onDraw(canvas);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.q79.run():void");
     }
 
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return this.I.F.a(this, motionEvent);
+    public q79(Object obj, int i, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
+        this.d = obj2;
+    }
+
+    public q79(Object obj, Object obj2, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = i;
     }
 }

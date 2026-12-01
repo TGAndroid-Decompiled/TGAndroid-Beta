@@ -5,7 +5,7 @@ import android.view.KeyEvent;
 import android.view.View;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class v82 implements x24 {
+public final class v82 implements y24 {
     public final w82 a;
 
     public v82(w82 w82Var) {
@@ -44,7 +44,7 @@ public final class v82 implements x24 {
 
     @Override
     public final void j(int i) {
-        tk9 focusedEditTextOrNull;
+        wk9 focusedEditTextOrNull;
         boolean z = false;
         w82 w82Var = this.a;
         if (i != 0 && (focusedEditTextOrNull = w82Var.K.getFocusedEditTextOrNull()) != null) {
@@ -65,7 +65,7 @@ public final class v82 implements x24 {
 
     @Override
     public final boolean l() {
-        tk9 m0 = this.a.m0();
+        wk9 m0 = this.a.m0();
         if (m0 == null || m0.length() == 0) {
             return false;
         }
@@ -76,11 +76,11 @@ public final class v82 implements x24 {
     @Override
     public final void m(String str) {
         w82 w82Var = this.a;
-        tk9 m0 = w82Var.m0();
+        wk9 m0 = w82Var.m0();
         if (m0 != null) {
             int n0 = w82Var.n0(m0);
             try {
-                CharSequence m = yw3.m(str, m0.getPaint().getFontMetricsInt(), false, null, 0);
+                CharSequence m = zw3.m(str, m0.getPaint().getFontMetricsInt(), false, null, 0);
                 m0.setText(m0.getText().insert(n0, m));
                 int length = n0 + m.length();
                 m0.setSelection(length, length);
@@ -101,7 +101,7 @@ public final class v82 implements x24 {
     public final void w(long j, TLRPC.Document document, String str, boolean z) {
         gm gmVar;
         w82 w82Var = this.a;
-        tk9 m0 = w82Var.m0();
+        wk9 m0 = w82Var.m0();
         if (m0 != null) {
             int n0 = w82Var.n0(m0);
             try {
@@ -149,7 +149,7 @@ public final class v82 implements x24 {
     }
 
     @Override
-    public final void g(cbc cbcVar) {
+    public final void g(fbc fbcVar) {
     }
 
     @Override
@@ -185,6 +185,6 @@ public final class v82 implements x24 {
     }
 
     @Override
-    public final void x(View view, TLRPC.Document document, String str, Object obj, v77 v77Var, boolean z, int i) {
+    public final void x(View view, TLRPC.Document document, String str, Object obj, w77 w77Var, boolean z, int i) {
     }
 }

@@ -9,15 +9,15 @@ public final class c92 extends ne0 {
     public final b92 H;
     public final e I;
     public final boolean J;
-    public final vsb K;
+    public final ysb K;
     public final g92 L;
 
-    public c92(g92 g92Var, Context context, e eVar, boolean z, vsb vsbVar) {
+    public c92(g92 g92Var, Context context, e eVar, boolean z, ysb ysbVar) {
         super(context);
         this.L = g92Var;
         this.I = eVar;
         this.J = z;
-        this.K = vsbVar;
+        this.K = ysbVar;
         this.H = new b92(this);
     }
 
@@ -40,13 +40,13 @@ public final class c92 extends ne0 {
                 j = ov1Var.a();
             } else {
                 e eVar = this.I;
-                if (eVar instanceof t4c) {
-                    j = -((t4c) eVar).a;
+                if (eVar instanceof w4c) {
+                    j = -((w4c) eVar).a;
                 } else {
                     j = 0;
                 }
             }
-            rbb.h(j, canvas, this.a, b92Var);
+            tbb.h(j, canvas, this.a, b92Var);
             return;
         }
         super.onDraw(canvas);
@@ -56,8 +56,8 @@ public final class c92 extends ne0 {
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         if (this.J && getImageReceiver().E()) {
-            accessibilityNodeInfo.setText(ue6.M0(2131754793, null));
-            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, ue6.M0(2131747536, null)));
+            accessibilityNodeInfo.setText(ve6.M0(2131754793, null));
+            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, ve6.M0(2131747536, null)));
             return;
         }
         accessibilityNodeInfo.setVisibleToUser(false);

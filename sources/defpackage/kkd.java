@@ -1,4 +1,5 @@
 package defpackage;
-public abstract class kkd extends j9d implements okd {
-    public static final int b = 0;
+
+import android.os.IInterface;
+public interface kkd extends IInterface {
 }

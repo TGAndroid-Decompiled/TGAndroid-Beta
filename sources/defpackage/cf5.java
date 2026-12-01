@@ -1,22 +1,25 @@
 package defpackage;
 
-import android.app.Activity;
-public final class cf5 extends o76 {
-    public final df5 O2;
+import android.view.ViewTreeObserver;
+import android.widget.FrameLayout;
+public final class cf5 implements ViewTreeObserver.OnGlobalLayoutListener {
+    public final FrameLayout a;
+    public final ef5 b;
 
-    public cf5(df5 df5Var, df5 df5Var2, Activity activity, int i, int i2, vsb vsbVar) {
-        super(i, i2, vsbVar, activity, df5Var2);
-        this.O2 = df5Var;
+    public cf5(ef5 ef5Var, FrameLayout frameLayout) {
+        this.b = ef5Var;
+        this.a = frameLayout;
     }
 
     @Override
-    public final void dismiss() {
-        super.dismiss();
-        this.O2.C0 = false;
-    }
-
-    @Override
-    public final void i0() {
-        this.O2.C0 = false;
+    public final void onGlobalLayout() {
+        this.a.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+        ef5 ef5Var = this.b;
+        di1 di1Var = ef5Var.A0;
+        if (di1Var == null) {
+            di1Var = (di1) ef5Var.B0(ef5Var.a0);
+            ef5Var.A0 = di1Var;
+        }
+        di1Var.f.setOnClickListener(new td5(this, (byte) 4));
     }
 }

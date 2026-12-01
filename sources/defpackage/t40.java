@@ -8,7 +8,7 @@ public final class t40 {
 
     public t40(u40 u40Var) {
         this.c = u40Var;
-        Handler q = ghc.q(null);
+        Handler q = jhc.q(null);
         this.a = q;
         s40 s40Var = new s40(this);
         this.b = s40Var;

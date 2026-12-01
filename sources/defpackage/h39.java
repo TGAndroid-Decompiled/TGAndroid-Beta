@@ -1,23 +1,32 @@
 package defpackage;
-public final class h39 implements Runnable {
-    public final byte a = 0;
-    public final r39 b;
 
-    public h39(r39 r39Var) {
-        this.b = r39Var;
-    }
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLRPC;
+public final class h39 {
+    public static final h39[] f = new h39[4];
+    public final int a;
+    public TLRPC.TL_shareThemeBackdrops b;
+    public boolean c;
+    public boolean d;
+    public final ArrayList e = new ArrayList();
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        r39 r39Var = this.b;
-        switch (b) {
-            case 0:
-                r39Var.e();
-                return;
-            default:
-                r39Var.e();
-                return;
+    public h39(int i) {
+        this.a = i;
+        String string = fg7.s1(i).Y3.getString("qrBackdrops", null);
+        if (!TextUtils.isEmpty(string)) {
+            try {
+                SerializedData serializedData = new SerializedData(Utilities.v(string));
+                TLRPC.ShareThemeBackdrops TLdeserialize = TLRPC.ShareThemeBackdrops.TLdeserialize(serializedData, serializedData.readInt32(false), false);
+                if (TLdeserialize instanceof TLRPC.TL_shareThemeBackdrops) {
+                    this.b = (TLRPC.TL_shareThemeBackdrops) TLdeserialize;
+                }
+                serializedData.cleanup();
+            } catch (Exception e) {
+                ae4.g(e, true);
+            }
         }
     }
 }

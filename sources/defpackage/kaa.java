@@ -1,36 +1,34 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
 public final class kaa implements Runnable {
     public final byte a;
-    public final kca b;
-    public final TLRPC.Message c;
-    public final boolean d;
+    public final nca b;
+    public final long c;
+    public final ArrayList d;
 
-    public kaa(kca kcaVar, TLRPC.Message message, boolean z, byte b) {
+    public kaa(nca ncaVar, long j, ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = kcaVar;
-        this.c = message;
-        this.d = z;
+        this.b = ncaVar;
+        this.c = j;
+        this.d = arrayList;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        boolean z = this.d;
-        TLRPC.Message message = this.c;
-        kca kcaVar = this.b;
+        ArrayList arrayList = this.d;
+        long j = this.c;
+        nca ncaVar = this.b;
         switch (b) {
             case 0:
-                kcaVar.c0(message.id);
-                kcaVar.h0(message.id, z);
+                ncaVar.getMessagesController().t3(arrayList, j);
                 return;
             case 1:
-                kcaVar.c0(message.id);
-                kcaVar.h0(message.id, z);
+                ncaVar.getMessagesController().t3(arrayList, j);
                 return;
             default:
-                kcaVar.f0(message, z);
+                ncaVar.getMessagesController().t3(arrayList, j);
                 return;
         }
     }

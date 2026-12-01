@@ -1,25 +1,22 @@
 package defpackage;
 
-import java.io.File;
-import java.util.concurrent.atomic.AtomicBoolean;
-public class ie4 implements vk2 {
-    public final File a;
-    public final mda b;
-    public final AtomicBoolean c;
+import java.io.FileInputStream;
+public final class ie4 extends ey2 {
+    public Object a;
+    public FileInputStream b;
+    public Object c;
+    public final je4 d;
+    public int e;
 
-    public ie4(File file, mda mdaVar) {
-        mdaVar.getClass();
-        this.a = file;
-        this.b = mdaVar;
-        this.c = new AtomicBoolean(false);
-    }
-
-    public static java.lang.Object a(defpackage.ie4 r7, defpackage.ey2 r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ie4.a(ie4, ey2):java.lang.Object");
+    public ie4(je4 je4Var, ey2 ey2Var) {
+        super(ey2Var);
+        this.d = je4Var;
     }
 
     @Override
-    public final void close() {
-        this.c.set(true);
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= Integer.MIN_VALUE;
+        return je4.a(this.d, this);
     }
 }

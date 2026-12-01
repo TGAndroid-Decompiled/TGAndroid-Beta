@@ -9,7 +9,7 @@ public final class uk1 implements Iterator {
     public uk1(char c, char c2) {
         boolean z;
         this.a = c2;
-        if (uu5.b(c, c2) <= 0) {
+        if (vu5.b(c, c2) <= 0) {
             z = true;
         } else {
             z = false;
@@ -30,7 +30,7 @@ public final class uk1 implements Iterator {
             if (this.b) {
                 this.b = false;
             } else {
-                a95.m();
+                b95.m();
                 return null;
             }
         } else {

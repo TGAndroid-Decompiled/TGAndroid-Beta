@@ -1,168 +1,98 @@
 package defpackage;
 
-import android.net.Uri;
+import android.os.SystemClock;
 import java.io.File;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import org.telegram.ui.Components.r;
+import java.io.IOException;
 public final class nt9 implements Runnable {
     public final byte a;
-    public final zt9 b;
-    public final long c;
+    public final cu9 b;
 
-    public nt9(zt9 zt9Var, long j, byte b) {
+    public nt9(cu9 cu9Var, byte b) {
         this.a = b;
-        this.b = zt9Var;
-        this.c = j;
+        this.b = cu9Var;
     }
 
     @Override
     public final void run() {
-        boolean z;
-        long j;
-        bw6 bw6Var;
-        ?? r3;
-        char c;
-        dw6 dw6Var;
-        File file;
-        long j2;
-        long j3;
-        as1 as1Var;
-        rlc rlcVar;
-        aw6 aw6Var;
         switch (this.a) {
             case 0:
-                zt9 zt9Var = this.b;
-                long j4 = this.c;
-                if (zt9Var.b0 == 6) {
-                    zt9Var.J = j4;
-                    zt9Var.P = 0L;
-                    zt9Var.L = 0L;
-                    zt9Var.M = j4;
-                    zt9Var.x(2);
-                    zt9Var.l.V(zt9Var.V, zt9Var.J * 1000, zt9Var.s);
+                cu9 cu9Var = this.b;
+                ws9 ws9Var = cu9Var.V;
+                File file = cu9Var.W;
+                if (ws9Var != null) {
+                    try {
+                        synchronized (ws9Var) {
+                            ws9Var.x = true;
+                            try {
+                                ws9Var.g();
+                            } finally {
+                                ws9Var.x = false;
+                            }
+                        }
+                    } catch (IOException unused) {
+                    }
+                    t3f.c(ws9Var.a);
+                }
+                if (file != null) {
+                    t3f.c(file);
+                    return;
+                }
+                return;
+            case 1:
+                cu9 cu9Var2 = this.b;
+                if (cu9Var2.b0 == 3) {
+                    cu9Var2.q();
+                    return;
+                }
+                return;
+            case 2:
+                cu9 cu9Var3 = this.b;
+                int i = cu9Var3.b0;
+                if (i == 2 || i == 6) {
+                    cu9Var3.K = SystemClock.elapsedRealtime();
+                    ms9 ms9Var = cu9Var3.m;
+                    ms9Var.b("recording started: retainedDurationMs=" + cu9Var3.J);
+                    cu9Var3.x(3);
+                    long j = ((long) cu9Var3.r) - cu9Var3.J;
+                    if (j > 0 && !cu9Var3.E) {
+                        cu9Var3.i.postDelayed(cu9Var3.Y, j);
+                        return;
+                    }
+                    cu9Var3.E = false;
+                    cu9Var3.q();
                     return;
                 }
                 return;
             default:
-                zt9 zt9Var2 = this.b;
-                long j5 = this.c;
-                if (zt9Var2.b0 == 4) {
-                    zt9Var2.P = j5;
-                    long min = Math.min(zt9Var2.r, j5);
-                    zt9Var2.J = min;
-                    zt9Var2.L = 0L;
-                    zt9Var2.M = min;
-                    zt9Var2.b.setSurfaceTextureListener(null);
-                    zt9Var2.b.setTransform(zt9Var2.h);
-                    y74 a = new l74(zt9Var2.a).a();
-                    zt9Var2.X = a;
-                    a.s1(zt9Var2.b);
-                    y74 y74Var = zt9Var2.X;
-                    Uri fromFile = Uri.fromFile(zt9Var2.W);
-                    wv6 wv6Var = new wv6();
-                    zv6 zv6Var = new zv6();
-                    List list = Collections.EMPTY_LIST;
-                    mr5 mr5Var = or5.b;
-                    zd9 zd9Var = zd9.e;
-                    bw6 bw6Var2 = new bw6();
-                    ew6 ew6Var = ew6.d;
-                    if (zv6Var.b != null && zv6Var.a == null) {
-                        z = false;
-                    } else {
-                        z = true;
+                cu9 cu9Var4 = this.b;
+                cu9Var4.F = false;
+                ms9 ms9Var2 = cu9Var4.m;
+                ms9Var2.b("recording segment stopped: state=" + mm9.A(cu9Var4.b0) + ", retainedDurationMs=" + cu9Var4.J);
+                if (cu9Var4.D) {
+                    cu9Var4.D = false;
+                    cu9Var4.i();
+                    return;
+                } else if (cu9Var4.B) {
+                    cu9Var4.B = false;
+                    boolean z = cu9Var4.C;
+                    cu9Var4.j.execute(new we7(cu9Var4, cu9Var4.V, z, cu9Var4.U, (byte) 12));
+                    return;
+                } else if (cu9Var4.b0 == 4) {
+                    try {
+                        File d = cu9Var4.d("round_video_preview_");
+                        cu9Var4.W = d;
+                        cu9Var4.O = System.nanoTime();
+                        ms9 ms9Var3 = cu9Var4.m;
+                        ms9Var3.b("preview snapshot started: file=" + d.getName());
+                        cu9Var4.j.execute(new os9(cu9Var4, cu9Var4.V, d, (byte) 2));
+                        return;
+                    } catch (IOException e) {
+                        cu9Var4.h(e);
+                        return;
                     }
-                    u1f.p(z);
-                    if (fromFile != null) {
-                        if (zv6Var.a != null) {
-                            aw6Var = new aw6(zv6Var);
-                        } else {
-                            aw6Var = null;
-                        }
-                        j = 0;
-                        bw6Var = bw6Var2;
-                        r3 = 0;
-                        c = 2;
-                        dw6Var = new dw6(fromFile, null, aw6Var, null, list, null, zd9Var, -9223372036854775807L);
-                    } else {
-                        j = 0;
-                        bw6Var = bw6Var2;
-                        r3 = 0;
-                        c = 2;
-                        dw6Var = null;
-                    }
-                    y74Var.q0(new iw6("", new xv6(wv6Var), dw6Var, new cw6(bw6Var), qw6.M, ew6Var));
-                    zt9Var2.X.n0(r3);
-                    zt9Var2.X.R(1.0f);
-                    zt9Var2.X.y(zt9Var2.a0);
-                    zt9Var2.X.a();
-                    zt9Var2.X.k1(zt9Var2.L);
-                    zt9Var2.m.b("preview player prepared: durationMs=" + zt9Var2.J + ", trim=" + zt9Var2.L + ".." + zt9Var2.M);
-                    zt9Var2.x(5);
-                    th4 th4Var = zt9Var2.d;
-                    long j6 = zt9Var2.J;
-                    long j7 = zt9Var2.L;
-                    long j8 = zt9Var2.M;
-                    ((r) th4Var.b).x.setProgress(((float) j6) / 60000.0f);
-                    r rVar = (r) th4Var.b;
-                    rVar.l0 = r3;
-                    rVar.J.setAlpha(0.0f);
-                    r rVar2 = (r) th4Var.b;
-                    if (rVar2.W == null) {
-                        zt9 zt9Var3 = rVar2.Q;
-                        if (zt9Var3 == null) {
-                            file = null;
-                        } else {
-                            zt9.v();
-                            file = zt9Var3.W;
-                        }
-                        if (file != null) {
-                            r rVar3 = (r) th4Var.b;
-                            rVar3.V = rVar3.i(file, j6, null);
-                            r rVar4 = (r) th4Var.b;
-                            pjc pjcVar = rVar4.V;
-                            char c2 = r3;
-                            File file2 = file;
-                            if (j7 > j) {
-                                j2 = j7;
-                            } else {
-                                j2 = -1;
-                            }
-                            pjcVar.a = j2;
-                            if (j8 < j6) {
-                                j3 = j8;
-                            } else {
-                                j3 = -1;
-                            }
-                            pjcVar.b = j3;
-                            kr7 f = kr7.f(rVar4.h);
-                            Integer valueOf = Integer.valueOf(((r) th4Var.b).n);
-                            pjc pjcVar2 = ((r) th4Var.b).V;
-                            String absolutePath = file2.getAbsolutePath();
-                            ArrayList arrayList = new ArrayList();
-                            Object[] objArr = new Object[4];
-                            objArr[c2] = valueOf;
-                            objArr[1] = pjcVar2;
-                            objArr[c] = absolutePath;
-                            objArr[3] = arrayList;
-                            f.k(162, objArr);
-                            float max = (float) Math.max(1L, j6);
-                            float f2 = ((float) j7) / max;
-                            float f3 = ((float) j8) / max;
-                            bu5 bu5Var = ((r) th4Var.b).b;
-                            if (bu5Var != null && (as1Var = ((sl1) bu5Var).b.a0) != null && (rlcVar = as1Var.g1) != null) {
-                                float max2 = Math.max(0.0f, Math.min(1.0f, f2));
-                                rlcVar.b = max2;
-                                rlcVar.c = Math.max(max2, Math.min(1.0f, f3));
-                                rlcVar.invalidate();
-                            }
-                        }
-                    }
-                    zt9Var2.r();
+                } else {
                     return;
                 }
-                return;
         }
     }
 }

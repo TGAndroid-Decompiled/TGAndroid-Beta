@@ -1,19 +1,26 @@
 package defpackage;
-public final class tod extends nhd {
-    public final transient Object[] e;
+public final class tod extends lkd {
+    public final transient Object[] h;
+    public final transient boolean n;
+    public final transient boolean r;
 
-    public tod(Object[] objArr) {
-        super((byte) 1);
-        this.e = objArr;
+    public tod(int i, Object[] objArr) {
+        super((byte) 0);
+        this.h = objArr;
+        this.n = i;
+        this.r = true;
     }
 
     @Override
-    public final java.lang.Object get(java.lang.Object r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tod.get(java.lang.Object):java.lang.Object");
+    public final Object get(int i) {
+        zcf.a(i, this.r ? 1 : 0);
+        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
+        obj.getClass();
+        return obj;
     }
 
     @Override
     public final int size() {
-        return 1;
+        return this.r ? 1 : 0;
     }
 }

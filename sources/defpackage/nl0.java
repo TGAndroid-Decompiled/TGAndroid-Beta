@@ -2,7 +2,7 @@ package defpackage;
 
 import android.graphics.Color;
 public class nl0 implements ml0 {
-    public final vsb a;
+    public final ysb a;
     public final int b;
     public final float c;
     public int d;
@@ -12,10 +12,10 @@ public class nl0 implements ml0 {
     public int n;
     public int r;
 
-    public nl0(vsb vsbVar, int i, float f) {
+    public nl0(ysb ysbVar, int i, float f) {
         this.n = -1;
-        this.r = xtb.b;
-        this.a = vsbVar;
+        this.r = aub.b;
+        this.a = ysbVar;
         this.b = i;
         this.c = f;
         d();
@@ -30,35 +30,35 @@ public class nl0 implements ml0 {
     @Override
     public int V() {
         a();
-        if (b() && Color.alpha(zsb.v0(this.n, this.a)) != 0) {
+        if (b() && Color.alpha(ctb.v0(this.n, this.a)) != 0) {
             return 0;
         }
         return this.f;
     }
 
     public final void a() {
-        if (this.r != xtb.b) {
+        if (this.r != aub.b) {
             d();
         }
     }
 
     public final boolean b() {
-        if (this.n >= 0 && zsb.g1(this.a)) {
+        if (this.n >= 0 && ctb.g1(this.a)) {
             return true;
         }
         return false;
     }
 
     public boolean c() {
-        if (gl.B(zsb.v0(this.b, this.a)) < 0.721f) {
+        if (gl.B(ctb.v0(this.b, this.a)) < 0.721f) {
             return true;
         }
         return false;
     }
 
     public final void d() {
-        this.r = xtb.b;
-        this.d = zsb.p1(this.c, zsb.v0(this.b, this.a));
+        this.r = aub.b;
+        this.d = ctb.p1(this.c, ctb.v0(this.b, this.a));
         if (c()) {
             this.f = 687865855;
             this.h = 352321535;
@@ -73,7 +73,7 @@ public class nl0 implements ml0 {
     @Override
     public final int g0() {
         if (b()) {
-            return zsb.v0(this.n, this.a);
+            return ctb.v0(this.n, this.a);
         }
         return 0;
     }
@@ -86,7 +86,7 @@ public class nl0 implements ml0 {
     @Override
     public final int h1() {
         if (b()) {
-            return zsb.v0(zsb.ya, this.a);
+            return ctb.v0(ctb.ya, this.a);
         }
         return 0;
     }
@@ -95,7 +95,7 @@ public class nl0 implements ml0 {
     public int r1() {
         a();
         if (b()) {
-            return zsb.v0(zsb.xa, this.a);
+            return ctb.v0(ctb.xa, this.a);
         }
         return this.e;
     }
@@ -103,7 +103,7 @@ public class nl0 implements ml0 {
     @Override
     public int u0() {
         a();
-        if (b() && Color.alpha(zsb.v0(this.n, this.a)) != 0) {
+        if (b() && Color.alpha(ctb.v0(this.n, this.a)) != 0) {
             return 0;
         }
         return this.h;
@@ -125,7 +125,7 @@ public class nl0 implements ml0 {
         return -1.0f;
     }
 
-    public nl0(int i, vsb vsbVar) {
-        this(vsbVar, i, mb6.e(262144) ? 0.85f : 0.76f);
+    public nl0(int i, ysb ysbVar) {
+        this(ysbVar, i, mb6.e(262144) ? 0.85f : 0.76f);
     }
 }

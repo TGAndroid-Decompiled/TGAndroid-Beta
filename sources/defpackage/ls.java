@@ -52,7 +52,7 @@ public final class ls implements Iterator {
             this.c = true;
             return f;
         }
-        a95.m();
+        b95.m();
         return null;
     }
 
@@ -78,7 +78,7 @@ public final class ls implements Iterator {
             this.c = false;
             return;
         }
-        nmb.g("Call next() before removing an element.");
+        qmb.g("Call next() before removing an element.");
     }
 
     public ls(qs qsVar) {

@@ -1,1373 +1,497 @@
 package defpackage;
 
-import java.lang.reflect.Field;
-import java.security.AccessController;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.graphics.Paint;
+import android.os.HandlerThread;
+import android.os.Looper;
+import android.text.SpannableStringBuilder;
+import android.util.Log;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.gms.tasks.Task;
+import j$.util.concurrent.ConcurrentHashMap;
 import java.util.Arrays;
-import java.util.List;
-import sun.misc.Unsafe;
-public final class pqf implements xqf {
-    public static final int[] h = new int[0];
-    public static final Unsafe i;
-    public final int[] a;
-    public final Object[] b;
-    public final nnf c;
-    public final int[] d;
-    public final int e;
-    public final cqf f;
-    public final hrf g;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+public final class pqf implements pf9, OnSuccessListener {
+    public static pqf e;
+    public int a;
+    public final Object b;
+    public Object c;
+    public Object d;
 
-    static {
-        Unsafe unsafe;
-        try {
-            unsafe = (Unsafe) AccessController.doPrivileged(new r2((byte) 7));
-        } catch (Throwable unused) {
-            unsafe = null;
+    public pqf(byte b) {
+        switch (b) {
+            case 3:
+                gn gnVar = new gn(true, true, true);
+                this.d = gnVar;
+                Paint paint = new Paint(1);
+                gnVar.w(gl.M(13.0f));
+                gnVar.u(-1);
+                gnVar.x(gl.o());
+                paint.setColor(yn2.o(-16777216, 58));
+                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+                this.b = spannableStringBuilder;
+                spannableStringBuilder.append((CharSequence) " ").setSpan(new rg3(gl.M(1.0f)), 0, 1, 0);
+                SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
+                this.c = spannableStringBuilder2;
+                spannableStringBuilder2.append((CharSequence) " ").setSpan(new rg3(gl.M(1.0f)), 0, 1, 0);
+                return;
+            default:
+                this.b = new Object();
+                this.c = null;
+                this.d = null;
+                this.a = 0;
+                return;
         }
-        i = unsafe;
     }
 
-    public pqf(int[] iArr, Object[] objArr, nnf nnfVar, int[] iArr2, int i2, cqf cqfVar, hrf hrfVar, sof sofVar) {
-        this.a = iArr;
-        this.b = objArr;
-        this.d = iArr2;
-        this.e = i2;
-        this.f = cqfVar;
-        this.g = hrfVar;
-        this.c = nnfVar;
-    }
-
-    public static boolean h(Object obj) {
-        if (obj == null) {
-            return false;
-        }
-        if (obj instanceof zof) {
-            return ((zof) obj).g();
-        }
-        return true;
-    }
-
-    public static defpackage.pqf j(defpackage.wqf r30, defpackage.cqf r31, defpackage.hrf r32, defpackage.sof r33) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pqf.j(wqf, cqf, hrf, sof):pqf");
-    }
-
-    public static int k(long j, Object obj) {
-        return ((Integer) krf.g(obj, j)).intValue();
-    }
-
-    public static int l(int i2) {
-        return (i2 >>> 20) & 255;
-    }
-
-    public static long n(long j, Object obj) {
-        return ((Long) krf.g(obj, j)).longValue();
-    }
-
-    public static Field p(Class cls, String str) {
-        try {
-            return cls.getDeclaredField(str);
-        } catch (NoSuchFieldException unused) {
-            Field[] declaredFields = cls.getDeclaredFields();
-            for (Field field : declaredFields) {
-                if (str.equals(field.getName())) {
-                    return field;
-                }
+    public static synchronized pqf t(Context context) {
+        pqf pqfVar;
+        synchronized (pqf.class) {
+            pqfVar = e;
+            if (pqfVar == null) {
+                pqfVar = new pqf(context, Executors.unconfigurableScheduledExecutorService(Executors.newScheduledThreadPool(1, new ru7("MessengerIpcClient"))));
+                e = pqfVar;
             }
-            String name = cls.getName();
-            String arrays = Arrays.toString(declaredFields);
-            StringBuilder m = ksb.m("Field ", str, " for ", name, " not found. Known fields are ");
-            m.append(arrays);
-            throw new RuntimeException(m.toString());
         }
+        return pqfVar;
     }
 
-    @Override
-    public final void a(java.lang.Object r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pqf.a(java.lang.Object):void");
-    }
-
-    @Override
-    public final boolean b(zof zofVar, zof zofVar2) {
-        boolean e;
-        int i2 = 0;
+    public final pqf a(lda ldaVar) {
+        byte b;
+        ldaVar.getClass();
+        sz5 sz5Var = (sz5) this.b;
+        d9d b2 = z8f.b(sz5Var, ldaVar);
+        g7c g7cVar = (g7c) this.d;
+        jp jpVar = (jp) g7cVar.c;
+        int i = jpVar.b + 1;
+        jpVar.b = i;
+        Object[] objArr = (Object[]) jpVar.c;
+        if (i == objArr.length) {
+            int i2 = i << 1;
+            jpVar.c = Arrays.copyOf(objArr, i2);
+            jpVar.d = Arrays.copyOf((int[]) jpVar.d, i2);
+        }
+        ((Object[]) jpVar.c)[i] = ldaVar;
+        g7cVar.h(b2.a);
+        String str = (String) g7cVar.f;
+        int i3 = g7cVar.b;
         while (true) {
-            int[] iArr = this.a;
-            if (i2 < iArr.length) {
-                int m = m(i2);
-                long j = m & 1048575;
-                switch (l(m)) {
-                    case 0:
-                        if (!t(zofVar, zofVar2, i2)) {
-                            break;
-                        } else {
-                            cfc cfcVar = krf.c;
-                            if (Double.doubleToLongBits(cfcVar.k(zofVar, j)) != Double.doubleToLongBits(cfcVar.k(zofVar2, j))) {
-                                break;
-                            } else {
-                                continue;
-                                i2 += 3;
-                            }
-                        }
-                    case 1:
-                        if (!t(zofVar, zofVar2, i2)) {
-                            break;
-                        } else {
-                            cfc cfcVar2 = krf.c;
-                            if (Float.floatToIntBits(cfcVar2.p(zofVar, j)) != Float.floatToIntBits(cfcVar2.p(zofVar2, j))) {
-                                break;
-                            } else {
-                                continue;
-                                i2 += 3;
-                            }
-                        }
-                    case 2:
-                        if (t(zofVar, zofVar2, i2) && krf.f(zofVar, j) == krf.f(zofVar2, j)) {
-                            continue;
-                            i2 += 3;
-                        }
-                        break;
-                    case 3:
-                        if (t(zofVar, zofVar2, i2) && krf.f(zofVar, j) == krf.f(zofVar2, j)) {
-                            continue;
-                            i2 += 3;
-                        }
-                        break;
-                    case 4:
-                        if (t(zofVar, zofVar2, i2) && krf.e(zofVar, j) == krf.e(zofVar2, j)) {
-                            continue;
-                            i2 += 3;
-                        }
-                        break;
-                    case 5:
-                        if (t(zofVar, zofVar2, i2) && krf.f(zofVar, j) == krf.f(zofVar2, j)) {
-                            continue;
-                            i2 += 3;
-                        }
-                        break;
-                    case 6:
-                        if (t(zofVar, zofVar2, i2) && krf.e(zofVar, j) == krf.e(zofVar2, j)) {
-                            continue;
-                            i2 += 3;
-                        }
-                        break;
-                    case 7:
-                        if (!t(zofVar, zofVar2, i2)) {
-                            break;
-                        } else {
-                            cfc cfcVar3 = krf.c;
-                            if (cfcVar3.x(zofVar, j) != cfcVar3.x(zofVar2, j)) {
-                                break;
-                            } else {
-                                continue;
-                                i2 += 3;
-                            }
-                        }
-                    case 8:
-                        if (t(zofVar, zofVar2, i2) && yqf.e(krf.g(zofVar, j), krf.g(zofVar2, j))) {
-                            continue;
-                            i2 += 3;
-                        }
-                        break;
-                    case 9:
-                        if (t(zofVar, zofVar2, i2) && yqf.e(krf.g(zofVar, j), krf.g(zofVar2, j))) {
-                            continue;
-                            i2 += 3;
-                        }
-                        break;
-                    case 10:
-                        if (t(zofVar, zofVar2, i2) && yqf.e(krf.g(zofVar, j), krf.g(zofVar2, j))) {
-                            continue;
-                            i2 += 3;
-                        }
-                        break;
-                    case 11:
-                        if (t(zofVar, zofVar2, i2) && krf.e(zofVar, j) == krf.e(zofVar2, j)) {
-                            continue;
-                            i2 += 3;
-                        }
-                        break;
-                    case 12:
-                        if (t(zofVar, zofVar2, i2) && krf.e(zofVar, j) == krf.e(zofVar2, j)) {
-                            continue;
-                            i2 += 3;
-                        }
-                        break;
-                    case 13:
-                        if (t(zofVar, zofVar2, i2) && krf.e(zofVar, j) == krf.e(zofVar2, j)) {
-                            continue;
-                            i2 += 3;
-                        }
-                        break;
-                    case 14:
-                        if (t(zofVar, zofVar2, i2) && krf.f(zofVar, j) == krf.f(zofVar2, j)) {
-                            continue;
-                            i2 += 3;
-                        }
-                        break;
-                    case 15:
-                        if (t(zofVar, zofVar2, i2) && krf.e(zofVar, j) == krf.e(zofVar2, j)) {
-                            continue;
-                            i2 += 3;
-                        }
-                        break;
-                    case 16:
-                        if (t(zofVar, zofVar2, i2) && krf.f(zofVar, j) == krf.f(zofVar2, j)) {
-                            continue;
-                            i2 += 3;
-                        }
-                        break;
-                    case 17:
-                        if (t(zofVar, zofVar2, i2) && yqf.e(krf.g(zofVar, j), krf.g(zofVar2, j))) {
-                            continue;
-                            i2 += 3;
-                        }
-                        break;
-                    case 18:
-                    case 19:
-                    case 20:
-                    case 21:
-                    case 22:
-                    case 23:
-                    case 24:
-                    case 25:
-                    case 26:
-                    case 27:
-                    case 28:
-                    case 29:
-                    case 30:
-                    case 31:
-                    case 32:
-                    case 33:
-                    case 34:
-                    case 35:
-                    case 36:
-                    case 37:
-                    case 38:
-                    case 39:
-                    case 40:
-                    case 41:
-                    case 42:
-                    case 43:
-                    case 44:
-                    case 45:
-                    case 46:
-                    case 47:
-                    case 48:
-                    case 49:
-                        e = yqf.e(krf.g(zofVar, j), krf.g(zofVar2, j));
-                        break;
-                    case 50:
-                        e = yqf.e(krf.g(zofVar, j), krf.g(zofVar2, j));
-                        break;
-                    case 51:
-                    case 52:
-                    case 53:
-                    case 54:
-                    case 55:
-                    case 56:
-                    case 57:
-                    case 58:
-                    case 59:
-                    case 60:
-                    case 61:
-                    case 62:
-                    case 63:
-                    case 64:
-                    case 65:
-                    case 66:
-                    case 67:
-                    case 68:
-                        long j2 = iArr[i2 + 2] & 1048575;
-                        if (krf.e(zofVar, j2) == krf.e(zofVar2, j2) && yqf.e(krf.g(zofVar, j), krf.g(zofVar2, j))) {
-                            continue;
-                            i2 += 3;
-                        }
-                        break;
-                    default:
-                        i2 += 3;
+            int r = g7cVar.r(i3);
+            b = 10;
+            if (r != -1) {
+                char charAt = str.charAt(r);
+                if (charAt != '\t' && charAt != '\n' && charAt != '\r' && charAt != ' ') {
+                    g7cVar.b = r;
+                    b = pvd.a(charAt);
+                    break;
                 }
-                if (e) {
-                    i2 += 3;
+                i3 = r + 1;
+            } else {
+                g7cVar.b = r;
+                break;
+            }
+        }
+        if (b != 4) {
+            int ordinal = b2.ordinal();
+            if (ordinal != 1 && ordinal != 2 && ordinal != 3) {
+                if (((d9d) this.c) == b2) {
+                    return this;
+                }
+                return new pqf(sz5Var, b2, g7cVar, ldaVar);
+            }
+            return new pqf(sz5Var, b2, g7cVar, ldaVar);
+        }
+        g7c.m(g7cVar, "Unexpected leading comma", 0, 6);
+        throw null;
+    }
+
+    public final int b(lda ldaVar) {
+        Object obj;
+        boolean z;
+        sz5 sz5Var = (sz5) this.b;
+        g7c g7cVar = (g7c) this.d;
+        ldaVar.getClass();
+        d9d d9dVar = (d9d) this.c;
+        int ordinal = d9dVar.ordinal();
+        boolean z2 = false;
+        int i = -1;
+        if (ordinal != 0) {
+            if (ordinal != 2) {
+                boolean u = g7cVar.u();
+                if (g7cVar.e()) {
+                    int i2 = this.a;
+                    if (i2 != -1 && !u) {
+                        g7c.m(g7cVar, "Expected end of the array or comma", 0, 6);
+                        throw null;
+                    }
+                    i = i2 + 1;
+                    this.a = i;
+                } else if (u) {
+                    jwe.a(g7cVar, "array");
+                    throw null;
                 }
             } else {
-                this.g.getClass();
-                if (zofVar.zzc.equals(zofVar2.zzc)) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final void c(Object obj, Object obj2) {
-        Object obj3;
-        if (h(obj)) {
-            obj2.getClass();
-            int i2 = 0;
-            while (true) {
-                int[] iArr = this.a;
-                if (i2 < iArr.length) {
-                    int m = m(i2);
-                    int i3 = m & 1048575;
-                    int l = l(m);
-                    int i4 = iArr[i2];
-                    long j = i3;
-                    switch (l) {
-                        case 0:
-                            obj3 = obj;
-                            if (u(i2, obj2)) {
-                                cfc cfcVar = krf.c;
-                                cfcVar.v(obj3, j, cfcVar.k(obj2, j));
-                                s(i2, obj3);
-                                continue;
-                            }
-                            i2 += 3;
-                            obj = obj3;
-                        case 1:
-                            obj3 = obj;
-                            if (u(i2, obj2)) {
-                                cfc cfcVar2 = krf.c;
-                                cfcVar2.w(obj3, j, cfcVar2.p(obj2, j));
-                                s(i2, obj3);
-                            } else {
-                                continue;
-                            }
-                            i2 += 3;
-                            obj = obj3;
-                        case 2:
-                            obj3 = obj;
-                            if (u(i2, obj2)) {
-                                krf.c.a.putLong(obj3, j, krf.f(obj2, j));
-                                s(i2, obj3);
-                            } else {
-                                continue;
-                            }
-                            i2 += 3;
-                            obj = obj3;
-                        case 3:
-                            obj3 = obj;
-                            if (u(i2, obj2)) {
-                                krf.c.a.putLong(obj3, j, krf.f(obj2, j));
-                                s(i2, obj3);
-                            } else {
-                                continue;
-                            }
-                            i2 += 3;
-                            obj = obj3;
-                        case 4:
-                            obj3 = obj;
-                            if (u(i2, obj2)) {
-                                krf.h(obj3, j, krf.e(obj2, j));
-                                s(i2, obj3);
-                            } else {
-                                continue;
-                            }
-                            i2 += 3;
-                            obj = obj3;
-                        case 5:
-                            obj3 = obj;
-                            if (u(i2, obj2)) {
-                                krf.c.a.putLong(obj3, j, krf.f(obj2, j));
-                                s(i2, obj3);
-                            } else {
-                                continue;
-                            }
-                            i2 += 3;
-                            obj = obj3;
-                        case 6:
-                            obj3 = obj;
-                            if (u(i2, obj2)) {
-                                krf.h(obj3, j, krf.e(obj2, j));
-                                s(i2, obj3);
-                            } else {
-                                continue;
-                            }
-                            i2 += 3;
-                            obj = obj3;
-                        case 7:
-                            obj3 = obj;
-                            if (u(i2, obj2)) {
-                                cfc cfcVar3 = krf.c;
-                                cfcVar3.s(obj3, j, cfcVar3.x(obj2, j));
-                                s(i2, obj3);
-                            } else {
-                                continue;
-                            }
-                            i2 += 3;
-                            obj = obj3;
-                        case 8:
-                            obj3 = obj;
-                            if (u(i2, obj2)) {
-                                krf.i(obj3, j, krf.g(obj2, j));
-                                s(i2, obj3);
-                            } else {
-                                continue;
-                            }
-                            i2 += 3;
-                            obj = obj3;
-                        case 9:
-                            obj3 = obj;
-                            q(i2, obj3, obj2);
-                            continue;
-                            i2 += 3;
-                            obj = obj3;
-                        case 10:
-                            obj3 = obj;
-                            if (u(i2, obj2)) {
-                                krf.i(obj3, j, krf.g(obj2, j));
-                                s(i2, obj3);
-                            } else {
-                                continue;
-                            }
-                            i2 += 3;
-                            obj = obj3;
-                        case 11:
-                            obj3 = obj;
-                            if (u(i2, obj2)) {
-                                krf.h(obj3, j, krf.e(obj2, j));
-                                s(i2, obj3);
-                            } else {
-                                continue;
-                            }
-                            i2 += 3;
-                            obj = obj3;
-                        case 12:
-                            obj3 = obj;
-                            if (u(i2, obj2)) {
-                                krf.h(obj3, j, krf.e(obj2, j));
-                                s(i2, obj3);
-                            } else {
-                                continue;
-                            }
-                            i2 += 3;
-                            obj = obj3;
-                        case 13:
-                            obj3 = obj;
-                            if (u(i2, obj2)) {
-                                krf.h(obj3, j, krf.e(obj2, j));
-                                s(i2, obj3);
-                            } else {
-                                continue;
-                            }
-                            i2 += 3;
-                            obj = obj3;
-                        case 14:
-                            obj3 = obj;
-                            if (u(i2, obj2)) {
-                                krf.c.a.putLong(obj3, j, krf.f(obj2, j));
-                                s(i2, obj3);
-                            } else {
-                                continue;
-                            }
-                            i2 += 3;
-                            obj = obj3;
-                        case 15:
-                            obj3 = obj;
-                            if (u(i2, obj2)) {
-                                krf.h(obj3, j, krf.e(obj2, j));
-                                s(i2, obj3);
-                            } else {
-                                continue;
-                            }
-                            i2 += 3;
-                            obj = obj3;
-                        case 16:
-                            if (u(i2, obj2)) {
-                                obj3 = obj;
-                                krf.c.a.putLong(obj3, j, krf.f(obj2, j));
-                                s(i2, obj3);
-                                continue;
-                                i2 += 3;
-                                obj = obj3;
-                            }
-                            break;
-                        case 17:
-                            q(i2, obj, obj2);
-                            break;
-                        case 18:
-                        case 19:
-                        case 20:
-                        case 21:
-                        case 22:
-                        case 23:
-                        case 24:
-                        case 25:
-                        case 26:
-                        case 27:
-                        case 28:
-                        case 29:
-                        case 30:
-                        case 31:
-                        case 32:
-                        case 33:
-                        case 34:
-                        case 35:
-                        case 36:
-                        case 37:
-                        case 38:
-                        case 39:
-                        case 40:
-                        case 41:
-                        case 42:
-                        case 43:
-                        case 44:
-                        case 45:
-                        case 46:
-                        case 47:
-                        case 48:
-                        case 49:
-                            this.f.b(j, obj, obj2);
-                            break;
-                        case 50:
-                            Class cls = yqf.a;
-                            Object g = krf.g(obj, j);
-                            Object g2 = krf.g(obj2, j);
-                            if (g == null) {
-                                g2.getClass();
-                                hic.d();
-                                return;
-                            }
-                            hic.d();
-                            return;
-                        case 51:
-                        case 52:
-                        case 53:
-                        case 54:
-                        case 55:
-                        case 56:
-                        case 57:
-                        case 58:
-                        case 59:
-                            if (i(i4, i2, obj2)) {
-                                krf.i(obj, j, krf.g(obj2, j));
-                                krf.h(obj, iArr[i2 + 2] & 1048575, i4);
-                                break;
-                            }
-                            break;
-                        case 60:
-                            r(i2, obj, obj2);
-                            break;
-                        case 61:
-                        case 62:
-                        case 63:
-                        case 64:
-                        case 65:
-                        case 66:
-                        case 67:
-                            if (i(i4, i2, obj2)) {
-                                krf.i(obj, j, krf.g(obj2, j));
-                                krf.h(obj, iArr[i2 + 2] & 1048575, i4);
-                                break;
-                            }
-                            break;
-                        case 68:
-                            r(i2, obj, obj2);
-                            break;
-                    }
-                    obj3 = obj;
-                    i2 += 3;
-                    obj = obj3;
+                int i3 = this.a;
+                if (i3 % 2 != 0) {
+                    z = true;
                 } else {
-                    yqf.o(this.g, obj, obj2);
-                    return;
+                    z = false;
+                }
+                if (z) {
+                    if (i3 != -1) {
+                        z2 = g7cVar.u();
+                    }
+                } else {
+                    g7cVar.h(':');
+                }
+                if (g7cVar.e()) {
+                    if (z) {
+                        int i4 = this.a;
+                        int i5 = g7cVar.b;
+                        if (i4 == -1) {
+                            if (z2) {
+                                g7c.m(g7cVar, "Unexpected leading comma", i5, 4);
+                                throw null;
+                            }
+                        } else if (!z2) {
+                            g7c.m(g7cVar, "Expected comma after the key-value pair", i5, 4);
+                            throw null;
+                        }
+                    }
+                    i = this.a + 1;
+                    this.a = i;
+                } else if (z2) {
+                    jwe.a(g7cVar, "object");
+                    throw null;
                 }
             }
         } else {
-            te6.j("Mutating immutable message: ".concat(String.valueOf(obj)));
-        }
-    }
-
-    @Override
-    public final int d(defpackage.zof r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pqf.d(zof):int");
-    }
-
-    @Override
-    public final int e(defpackage.zof r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pqf.e(zof):int");
-    }
-
-    @Override
-    public final boolean f(Object obj) {
-        int i2;
-        int i3;
-        int i4;
-        int i5 = 0;
-        int i6 = 0;
-        int i7 = 1048575;
-        while (i6 < this.e) {
-            int i8 = this.d[i6];
-            int[] iArr = this.a;
-            int i9 = iArr[i8];
-            int m = m(i8);
-            int i10 = iArr[i8 + 2];
-            int i11 = i10 & 1048575;
-            int i12 = 1 << (i10 >>> 20);
-            if (i11 != i7) {
-                if (i11 != 1048575) {
-                    i5 = i.getInt(obj, i11);
-                }
-                i3 = i8;
-                i4 = i5;
-                i2 = i11;
-            } else {
-                int i13 = i5;
-                i2 = i7;
-                i3 = i8;
-                i4 = i13;
-            }
-            if ((268435456 & m) == 0 || v(obj, i3, i2, i4, i12)) {
-                int l = l(m);
-                if (l != 9 && l != 17) {
-                    if (l != 27) {
-                        if (l != 60 && l != 68) {
-                            if (l != 49) {
-                                if (l == 50) {
-                                    krf.g(obj, m & 1048575).getClass();
-                                    hic.d();
-                                    return false;
-                                }
-                            }
-                        } else if (i(i9, i3, obj) && !o(i3).f(krf.g(obj, m & 1048575))) {
-                        }
-                        i6++;
-                        i7 = i2;
-                        i5 = i4;
-                    }
-                    List list = (List) krf.g(obj, m & 1048575);
-                    if (list.isEmpty()) {
-                        continue;
+            boolean u2 = g7cVar.u();
+            if (g7cVar.e()) {
+                String g = g7cVar.g();
+                g7cVar.h(':');
+                ldaVar.getClass();
+                g.getClass();
+                wkd.a(sz5Var, ldaVar);
+                int d = ldaVar.d(g);
+                if (d != -3) {
+                    i = d;
+                } else {
+                    yl6 yl6Var = sz5Var.c;
+                    u33 u33Var = new u33(ldaVar, sz5Var, (byte) 2);
+                    ConcurrentHashMap concurrentHashMap = (ConcurrentHashMap) yl6Var.b;
+                    Map map = (Map) concurrentHashMap.get(ldaVar);
+                    qi5 qi5Var = wkd.a;
+                    if (map != null) {
+                        obj = map.get(qi5Var);
                     } else {
-                        xqf o = o(i3);
-                        for (int i14 = 0; i14 < list.size(); i14++) {
-                            if (o.f(list.get(i14))) {
-                            }
+                        obj = null;
+                    }
+                    if (obj == null) {
+                        obj = null;
+                    }
+                    if (obj == null) {
+                        obj = u33Var.invoke();
+                        Object obj2 = concurrentHashMap.get(ldaVar);
+                        if (obj2 == null) {
+                            obj2 = new ConcurrentHashMap(2);
+                            concurrentHashMap.put(ldaVar, obj2);
                         }
-                        continue;
+                        ((Map) obj2).put(qi5Var, obj);
                     }
-                    i6++;
-                    i7 = i2;
-                    i5 = i4;
-                } else {
-                    if (v(obj, i3, i2, i4, i12) && !o(i3).f(krf.g(obj, m & 1048575))) {
+                    Integer num = (Integer) ((Map) obj).get(g);
+                    if (num != null) {
+                        i = num.intValue();
+                    } else {
+                        i = -3;
                     }
-                    i6++;
-                    i7 = i2;
-                    i5 = i4;
                 }
+                if (i == -3) {
+                    String obj3 = ((String) g7cVar.f).subSequence(0, g7cVar.b).toString();
+                    obj3.getClass();
+                    g7cVar.l(obj3.lastIndexOf(g, obj3.length() - 1), "Encountered an unknown key '" + g + '\'', "Use 'ignoreUnknownKeys = true' in 'Json {}' builder to ignore unknown keys.");
+                    throw null;
+                }
+            } else if (u2) {
+                jwe.a(g7cVar, "object");
+                throw null;
             }
-            return false;
         }
-        return true;
+        if (d9dVar != d9d.e) {
+            jp jpVar = (jp) g7cVar.c;
+            ((int[]) jpVar.d)[jpVar.b] = i;
+        }
+        return i;
+    }
+
+    public final int c() {
+        g7c g7cVar = (g7c) this.d;
+        long i = g7cVar.i();
+        int i2 = (int) i;
+        if (i == i2) {
+            return i2;
+        }
+        g7c.m(g7cVar, "Failed to parse int for input '" + i + '\'', 0, 6);
+        throw null;
     }
 
     @Override
-    public final void g(Object obj, gge ggeVar) {
-        int i2;
-        pqf pqfVar = this;
-        int i3 = 1048575;
-        int i4 = 0;
-        int i5 = 0;
-        int i6 = 1048575;
-        while (true) {
-            int[] iArr = pqfVar.a;
-            if (i4 < iArr.length) {
-                int m = pqfVar.m(i4);
-                int l = l(m);
-                int i7 = iArr[i4];
-                Unsafe unsafe = i;
-                if (l <= 17) {
-                    int i8 = iArr[i4 + 2];
-                    int i9 = i8 & i3;
-                    if (i9 != i6) {
-                        if (i9 == i3) {
-                            i5 = 0;
-                        } else {
-                            i5 = unsafe.getInt(obj, i9);
-                        }
-                        i6 = i9;
+    public final void d() {
+        q();
+    }
+
+    @Override
+    public final void e(qf9 qf9Var) {
+        q();
+    }
+
+    public final int f(lda ldaVar, int i) {
+        ldaVar.getClass();
+        return c();
+    }
+
+    public final long g() {
+        return ((g7c) this.d).i();
+    }
+
+    public final long h(lda ldaVar, int i) {
+        ldaVar.getClass();
+        return g();
+    }
+
+    public final boolean i() {
+        boolean z;
+        g7c g7cVar = (g7c) this.d;
+        int r = g7cVar.r(g7cVar.t());
+        String str = (String) g7cVar.f;
+        int length = str.length() - r;
+        if (length >= 4 && r != -1) {
+            int i = 0;
+            while (true) {
+                if (i < 4) {
+                    if ("null".charAt(i) != str.charAt(r + i)) {
+                        break;
                     }
-                    i2 = 1 << (i8 >>> 20);
+                    i++;
+                } else if (length <= 4 || pvd.a(str.charAt(r + 4)) != 0) {
+                    g7cVar.b = r + 4;
+                    z = true;
+                }
+            }
+        }
+        z = false;
+        if (!z) {
+            return true;
+        }
+        return false;
+    }
+
+    public final Object j(lda ldaVar, int i, j06 j06Var, Object obj) {
+        ldaVar.getClass();
+        j06Var.getClass();
+        if (!j06Var.d().c() && !i()) {
+            return null;
+        }
+        return l(j06Var);
+    }
+
+    public final Object k(lda ldaVar, int i, j06 j06Var, Object obj) {
+        boolean z;
+        jp jpVar = (jp) ((g7c) this.d).c;
+        ldaVar.getClass();
+        j06Var.getClass();
+        if (((d9d) this.c) == d9d.e && (i & 1) == 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (z) {
+            int i2 = jpVar.b;
+            if (((int[]) jpVar.d)[i2] == -2) {
+                ((Object[]) jpVar.c)[i2] = dk7.c;
+            }
+        }
+        Object l = l(j06Var);
+        if (z) {
+            int[] iArr = (int[]) jpVar.d;
+            int i3 = jpVar.b;
+            if (iArr[i3] != -2) {
+                int i4 = i3 + 1;
+                jpVar.b = i4;
+                Object[] objArr = (Object[]) jpVar.c;
+                if (i4 == objArr.length) {
+                    int i5 = i4 << 1;
+                    jpVar.c = Arrays.copyOf(objArr, i5);
+                    iArr = Arrays.copyOf((int[]) jpVar.d, i5);
+                    jpVar.d = iArr;
+                }
+            }
+            int i6 = jpVar.b;
+            ((Object[]) jpVar.c)[i6] = l;
+            iArr[i6] = -2;
+        }
+        return l;
+    }
+
+    public final Object l(j06 j06Var) {
+        j06Var.getClass();
+        try {
+            return j06Var.c(this);
+        } catch (uj7 e2) {
+            String message = e2.getMessage();
+            message.getClass();
+            if (gib.f(0, 2, message, "at path") >= 0) {
+                throw e2;
+            }
+            String message2 = e2.getMessage();
+            String m = ((jp) ((g7c) this.d).c).m();
+            throw new uj7(e2.a, message2 + " at path: " + m, e2);
+        }
+    }
+
+    public final String m() {
+        return ((g7c) this.d).j();
+    }
+
+    public final String n(lda ldaVar, int i) {
+        ldaVar.getClass();
+        return m();
+    }
+
+    public final void o(lda ldaVar) {
+        g7c g7cVar = (g7c) this.d;
+        ldaVar.getClass();
+        if (!g7cVar.u()) {
+            g7cVar.h(((d9d) this.c).b);
+            jp jpVar = (jp) g7cVar.c;
+            int i = jpVar.b;
+            int[] iArr = (int[]) jpVar.d;
+            if (iArr[i] == -2) {
+                iArr[i] = -1;
+                i--;
+                jpVar.b = i;
+            }
+            if (i != -1) {
+                jpVar.b = i - 1;
+                return;
+            }
+            return;
+        }
+        jwe.a(g7cVar, "");
+        throw null;
+    }
+
+    @Override
+    public final void onSuccess(java.lang.Object r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pqf.onSuccess(java.lang.Object):void");
+    }
+
+    public final Looper p() {
+        Looper looper;
+        boolean z;
+        synchronized (this.b) {
+            looper = (Looper) this.c;
+            if (looper == null) {
+                if (this.a == 0 && ((HandlerThread) this.d) == null) {
+                    z = true;
                 } else {
-                    i2 = 0;
+                    z = false;
                 }
-                long j = m & i3;
-                switch (l) {
-                    case 0:
-                        if (pqfVar.v(obj, i4, i6, i5, i2)) {
-                            ((lof) ggeVar.a).f(i7, Double.doubleToRawLongBits(krf.c.k(obj, j)));
-                            continue;
-                        }
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 1:
-                        if (pqfVar.v(obj, i4, i6, i5, i2)) {
-                            ((lof) ggeVar.a).d(i7, Float.floatToRawIntBits(krf.c.p(obj, j)));
-                            break;
-                        }
-                        break;
-                    case 2:
-                        if (pqfVar.v(obj, i4, i6, i5, i2)) {
-                            ((lof) ggeVar.a).k(i7, unsafe.getLong(obj, j));
-                            break;
-                        }
-                        break;
-                    case 3:
-                        if (pqfVar.v(obj, i4, i6, i5, i2)) {
-                            ((lof) ggeVar.a).k(i7, unsafe.getLong(obj, j));
-                            break;
-                        }
-                        break;
-                    case 4:
-                        if (pqfVar.v(obj, i4, i6, i5, i2)) {
-                            int i10 = unsafe.getInt(obj, j);
-                            lof lofVar = (lof) ggeVar.a;
-                            lofVar.j(i7 << 3);
-                            if (i10 >= 0) {
-                                lofVar.j(i10);
-                                break;
-                            } else {
-                                lofVar.l(i10);
-                                break;
-                            }
-                        }
-                        break;
-                    case 5:
-                        if (pqfVar.v(obj, i4, i6, i5, i2)) {
-                            ((lof) ggeVar.a).f(i7, unsafe.getLong(obj, j));
-                            break;
-                        }
-                        break;
-                    case 6:
-                        if (pqfVar.v(obj, i4, i6, i5, i2)) {
-                            ((lof) ggeVar.a).d(i7, unsafe.getInt(obj, j));
-                            break;
-                        }
-                        break;
-                    case 7:
-                        if (pqfVar.v(obj, i4, i6, i5, i2)) {
-                            boolean x = krf.c.x(obj, j);
-                            lof lofVar2 = (lof) ggeVar.a;
-                            lofVar2.j(i7 << 3);
-                            lofVar2.a(x ? (byte) 1 : (byte) 0);
-                            break;
-                        }
-                        break;
-                    case 8:
-                        if (pqfVar.v(obj, i4, i6, i5, i2)) {
-                            Object object = unsafe.getObject(obj, j);
-                            if (object instanceof String) {
-                                ((lof) ggeVar.a).h(i7, (String) object);
-                                break;
-                            } else {
-                                ((lof) ggeVar.a).c(i7, (bof) object);
-                                break;
-                            }
-                        }
-                        break;
-                    case 9:
-                        if (pqfVar.v(obj, i4, i6, i5, i2)) {
-                            ggeVar.f(i7, unsafe.getObject(obj, j), pqfVar.o(i4));
-                        } else {
-                            continue;
-                        }
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 10:
-                        if (pqfVar.v(obj, i4, i6, i5, i2)) {
-                            ((lof) ggeVar.a).c(i7, (bof) unsafe.getObject(obj, j));
-                            break;
-                        }
-                        break;
-                    case 11:
-                        if (pqfVar.v(obj, i4, i6, i5, i2)) {
-                            int i11 = unsafe.getInt(obj, j);
-                            lof lofVar3 = (lof) ggeVar.a;
-                            lofVar3.j(i7 << 3);
-                            lofVar3.j(i11);
-                            break;
-                        }
-                        break;
-                    case 12:
-                        if (pqfVar.v(obj, i4, i6, i5, i2)) {
-                            int i12 = unsafe.getInt(obj, j);
-                            lof lofVar4 = (lof) ggeVar.a;
-                            lofVar4.j(i7 << 3);
-                            if (i12 >= 0) {
-                                lofVar4.j(i12);
-                                break;
-                            } else {
-                                lofVar4.l(i12);
-                                break;
-                            }
-                        }
-                        break;
-                    case 13:
-                        if (pqfVar.v(obj, i4, i6, i5, i2)) {
-                            ((lof) ggeVar.a).d(i7, unsafe.getInt(obj, j));
-                            break;
-                        }
-                        break;
-                    case 14:
-                        if (pqfVar.v(obj, i4, i6, i5, i2)) {
-                            ((lof) ggeVar.a).f(i7, unsafe.getLong(obj, j));
-                            break;
-                        }
-                        break;
-                    case 15:
-                        if (pqfVar.v(obj, i4, i6, i5, i2)) {
-                            int i13 = unsafe.getInt(obj, j);
-                            int i14 = (i13 << 1) ^ (i13 >> 31);
-                            lof lofVar5 = (lof) ggeVar.a;
-                            lofVar5.j(i7 << 3);
-                            lofVar5.j(i14);
-                            break;
-                        }
-                        break;
-                    case 16:
-                        if (pqfVar.v(obj, i4, i6, i5, i2)) {
-                            long j2 = unsafe.getLong(obj, j);
-                            ((lof) ggeVar.a).k(i7, (j2 << 1) ^ (j2 >> 63));
-                            break;
-                        }
-                        break;
-                    case 17:
-                        if (pqfVar.v(obj, i4, i6, i5, i2)) {
-                            ggeVar.e(i7, unsafe.getObject(obj, j), pqfVar.o(i4));
-                        } else {
-                            continue;
-                        }
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 18:
-                        yqf.q(iArr[i4], (List) unsafe.getObject(obj, j), ggeVar, false);
-                        continue;
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 19:
-                        yqf.u(iArr[i4], (List) unsafe.getObject(obj, j), ggeVar, false);
-                        continue;
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 20:
-                        yqf.w(iArr[i4], (List) unsafe.getObject(obj, j), ggeVar, false);
-                        continue;
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 21:
-                        yqf.d(iArr[i4], (List) unsafe.getObject(obj, j), ggeVar, false);
-                        continue;
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 22:
-                        yqf.v(iArr[i4], (List) unsafe.getObject(obj, j), ggeVar, false);
-                        continue;
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 23:
-                        yqf.t(iArr[i4], (List) unsafe.getObject(obj, j), ggeVar, false);
-                        continue;
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 24:
-                        yqf.s(iArr[i4], (List) unsafe.getObject(obj, j), ggeVar, false);
-                        continue;
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 25:
-                        yqf.p(iArr[i4], (List) unsafe.getObject(obj, j), ggeVar, false);
-                        continue;
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 26:
-                        int i15 = iArr[i4];
-                        List list = (List) unsafe.getObject(obj, j);
-                        Class cls = yqf.a;
-                        if (list == null) {
-                            continue;
-                        } else if (!list.isEmpty()) {
-                            lof lofVar6 = (lof) ggeVar.a;
-                            if (list instanceof wpf) {
-                                wpf wpfVar = (wpf) list;
-                                for (int i16 = 0; i16 < list.size(); i16++) {
-                                    Object b = wpfVar.b(i16);
-                                    if (b instanceof String) {
-                                        lofVar6.h(i15, (String) b);
-                                    } else {
-                                        lofVar6.c(i15, (bof) b);
-                                    }
-                                }
-                            } else {
-                                for (int i17 = 0; i17 < list.size(); i17++) {
-                                    lofVar6.h(i15, (String) list.get(i17));
-                                }
-                            }
-                        }
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 27:
-                        int i18 = iArr[i4];
-                        List list2 = (List) unsafe.getObject(obj, j);
-                        xqf o = pqfVar.o(i4);
-                        Class cls2 = yqf.a;
-                        if (list2 == null) {
-                            continue;
-                        } else if (!list2.isEmpty()) {
-                            for (int i19 = 0; i19 < list2.size(); i19++) {
-                                ggeVar.f(i18, list2.get(i19), o);
-                            }
-                        }
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 28:
-                        int i20 = iArr[i4];
-                        List list3 = (List) unsafe.getObject(obj, j);
-                        Class cls3 = yqf.a;
-                        if (list3 == null) {
-                            continue;
-                        } else if (!list3.isEmpty()) {
-                            ggeVar.getClass();
-                            for (int i21 = 0; i21 < list3.size(); i21++) {
-                                ((lof) ggeVar.a).c(i20, (bof) list3.get(i21));
-                            }
-                        }
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 29:
-                        yqf.c(iArr[i4], (List) unsafe.getObject(obj, j), ggeVar, false);
-                        continue;
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 30:
-                        yqf.r(iArr[i4], (List) unsafe.getObject(obj, j), ggeVar, false);
-                        continue;
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 31:
-                        yqf.x(iArr[i4], (List) unsafe.getObject(obj, j), ggeVar, false);
-                        continue;
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 32:
-                        yqf.y(iArr[i4], (List) unsafe.getObject(obj, j), ggeVar, false);
-                        continue;
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 33:
-                        yqf.a(iArr[i4], (List) unsafe.getObject(obj, j), ggeVar, false);
-                        continue;
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 34:
-                        yqf.b(iArr[i4], (List) unsafe.getObject(obj, j), ggeVar, false);
-                        continue;
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 35:
-                        yqf.q(iArr[i4], (List) unsafe.getObject(obj, j), ggeVar, true);
-                        continue;
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 36:
-                        yqf.u(iArr[i4], (List) unsafe.getObject(obj, j), ggeVar, true);
-                        continue;
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 37:
-                        yqf.w(iArr[i4], (List) unsafe.getObject(obj, j), ggeVar, true);
-                        continue;
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 38:
-                        yqf.d(iArr[i4], (List) unsafe.getObject(obj, j), ggeVar, true);
-                        continue;
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 39:
-                        yqf.v(iArr[i4], (List) unsafe.getObject(obj, j), ggeVar, true);
-                        continue;
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 40:
-                        yqf.t(iArr[i4], (List) unsafe.getObject(obj, j), ggeVar, true);
-                        continue;
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 41:
-                        yqf.s(iArr[i4], (List) unsafe.getObject(obj, j), ggeVar, true);
-                        continue;
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 42:
-                        yqf.p(iArr[i4], (List) unsafe.getObject(obj, j), ggeVar, true);
-                        continue;
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 43:
-                        yqf.c(iArr[i4], (List) unsafe.getObject(obj, j), ggeVar, true);
-                        continue;
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 44:
-                        yqf.r(iArr[i4], (List) unsafe.getObject(obj, j), ggeVar, true);
-                        continue;
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 45:
-                        yqf.x(iArr[i4], (List) unsafe.getObject(obj, j), ggeVar, true);
-                        continue;
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 46:
-                        yqf.y(iArr[i4], (List) unsafe.getObject(obj, j), ggeVar, true);
-                        continue;
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 47:
-                        yqf.a(iArr[i4], (List) unsafe.getObject(obj, j), ggeVar, true);
-                        continue;
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 48:
-                        yqf.b(iArr[i4], (List) unsafe.getObject(obj, j), ggeVar, true);
-                        continue;
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 49:
-                        int i22 = iArr[i4];
-                        List list4 = (List) unsafe.getObject(obj, j);
-                        xqf o2 = pqfVar.o(i4);
-                        Class cls4 = yqf.a;
-                        if (list4 == null) {
-                            continue;
-                        } else if (!list4.isEmpty()) {
-                            for (int i23 = 0; i23 < list4.size(); i23++) {
-                                ggeVar.e(i22, list4.get(i23), o2);
-                            }
-                        }
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 50:
-                        if (unsafe.getObject(obj, j) != null) {
-                            pqfVar.b[(i4 / 3) << 1].getClass();
-                            hic.d();
-                            return;
-                        }
-                        continue;
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 51:
-                        if (pqfVar.i(i7, i4, obj)) {
-                            ((lof) ggeVar.a).f(i7, Double.doubleToRawLongBits(((Double) krf.g(obj, j)).doubleValue()));
-                        } else {
-                            continue;
-                        }
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 52:
-                        if (pqfVar.i(i7, i4, obj)) {
-                            ((lof) ggeVar.a).d(i7, Float.floatToRawIntBits(((Float) krf.g(obj, j)).floatValue()));
-                        } else {
-                            continue;
-                        }
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 53:
-                        if (pqfVar.i(i7, i4, obj)) {
-                            ((lof) ggeVar.a).k(i7, n(j, obj));
-                        } else {
-                            continue;
-                        }
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 54:
-                        if (pqfVar.i(i7, i4, obj)) {
-                            ((lof) ggeVar.a).k(i7, n(j, obj));
-                        } else {
-                            continue;
-                        }
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 55:
-                        if (pqfVar.i(i7, i4, obj)) {
-                            int k = k(j, obj);
-                            lof lofVar7 = (lof) ggeVar.a;
-                            lofVar7.j(i7 << 3);
-                            if (k >= 0) {
-                                lofVar7.j(k);
-                            } else {
-                                lofVar7.l(k);
-                            }
-                        } else {
-                            continue;
-                        }
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 56:
-                        if (pqfVar.i(i7, i4, obj)) {
-                            ((lof) ggeVar.a).f(i7, n(j, obj));
-                        } else {
-                            continue;
-                        }
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 57:
-                        if (pqfVar.i(i7, i4, obj)) {
-                            ((lof) ggeVar.a).d(i7, k(j, obj));
-                        } else {
-                            continue;
-                        }
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 58:
-                        if (pqfVar.i(i7, i4, obj)) {
-                            boolean booleanValue = ((Boolean) krf.g(obj, j)).booleanValue();
-                            lof lofVar8 = (lof) ggeVar.a;
-                            lofVar8.j(i7 << 3);
-                            lofVar8.a(booleanValue ? (byte) 1 : (byte) 0);
-                        } else {
-                            continue;
-                        }
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 59:
-                        if (pqfVar.i(i7, i4, obj)) {
-                            Object object2 = unsafe.getObject(obj, j);
-                            if (object2 instanceof String) {
-                                ((lof) ggeVar.a).h(i7, (String) object2);
-                            } else {
-                                ((lof) ggeVar.a).c(i7, (bof) object2);
-                            }
-                        } else {
-                            continue;
-                        }
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 60:
-                        if (pqfVar.i(i7, i4, obj)) {
-                            ggeVar.f(i7, unsafe.getObject(obj, j), pqfVar.o(i4));
-                        } else {
-                            continue;
-                        }
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 61:
-                        if (pqfVar.i(i7, i4, obj)) {
-                            ((lof) ggeVar.a).c(i7, (bof) unsafe.getObject(obj, j));
-                        } else {
-                            continue;
-                        }
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 62:
-                        if (pqfVar.i(i7, i4, obj)) {
-                            int k2 = k(j, obj);
-                            lof lofVar9 = (lof) ggeVar.a;
-                            lofVar9.j(i7 << 3);
-                            lofVar9.j(k2);
-                        } else {
-                            continue;
-                        }
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 63:
-                        if (pqfVar.i(i7, i4, obj)) {
-                            int k3 = k(j, obj);
-                            lof lofVar10 = (lof) ggeVar.a;
-                            lofVar10.j(i7 << 3);
-                            if (k3 >= 0) {
-                                lofVar10.j(k3);
-                            } else {
-                                lofVar10.l(k3);
-                            }
-                        } else {
-                            continue;
-                        }
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 64:
-                        if (pqfVar.i(i7, i4, obj)) {
-                            ((lof) ggeVar.a).d(i7, k(j, obj));
-                        } else {
-                            continue;
-                        }
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 65:
-                        if (pqfVar.i(i7, i4, obj)) {
-                            ((lof) ggeVar.a).f(i7, n(j, obj));
-                        } else {
-                            continue;
-                        }
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 66:
-                        if (pqfVar.i(i7, i4, obj)) {
-                            int k4 = k(j, obj);
-                            int i24 = (k4 << 1) ^ (k4 >> 31);
-                            lof lofVar11 = (lof) ggeVar.a;
-                            lofVar11.j(i7 << 3);
-                            lofVar11.j(i24);
-                        } else {
-                            continue;
-                        }
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 67:
-                        if (pqfVar.i(i7, i4, obj)) {
-                            long n = n(j, obj);
-                            ((lof) ggeVar.a).k(i7, (n << 1) ^ (n >> 63));
-                        } else {
-                            continue;
-                        }
-                        i4 += 3;
-                        i3 = 1048575;
-                    case 68:
-                        if (pqfVar.i(i7, i4, obj)) {
-                            ggeVar.e(i7, unsafe.getObject(obj, j), pqfVar.o(i4));
-                        } else {
-                            continue;
-                        }
-                        i4 += 3;
-                        i3 = 1048575;
-                    default:
-                        i4 += 3;
-                        i3 = 1048575;
-                }
-                pqfVar = this;
-                i4 += 3;
-                i3 = 1048575;
+                x1f.p(z);
+                HandlerThread handlerThread = new HandlerThread("ExoPlayer:Playback", -16);
+                this.d = handlerThread;
+                handlerThread.start();
+                looper = ((HandlerThread) this.d).getLooper();
+                this.c = looper;
+            }
+            this.a++;
+        }
+        return looper;
+    }
+
+    public final void q() {
+        float[] fArr = (float[]) this.b;
+        Arrays.fill(fArr, 0.0f);
+        Iterator it = ((qf9) this.d).iterator();
+        while (it.hasNext()) {
+            ca6 ca6Var = (ca6) it.next();
+            fArr[((Integer) ca6Var.a).intValue()] = ca6Var.c();
+        }
+        ((vm1) this.c).run();
+    }
+
+    public final void r() {
+        boolean z;
+        HandlerThread handlerThread;
+        synchronized (this.b) {
+            if (this.a > 0) {
+                z = true;
             } else {
-                pqfVar.g.getClass();
-                grf grfVar = ((zof) obj).zzc;
-                return;
+                z = false;
+            }
+            x1f.p(z);
+            int i = this.a - 1;
+            this.a = i;
+            if (i == 0 && (handlerThread = (HandlerThread) this.d) != null) {
+                handlerThread.quit();
+                this.d = null;
+                this.c = null;
             }
         }
     }
 
-    public final boolean i(int i2, int i3, Object obj) {
-        if (krf.e(obj, this.a[i3 + 2] & 1048575) == i2) {
-            return true;
+    public final void s(int i, boolean z, boolean z2) {
+        int numberOfLeadingZeros = 31 - Integer.numberOfLeadingZeros(this.a);
+        int b = azd.b(this.a, 1 << i, z);
+        this.a = b;
+        int numberOfLeadingZeros2 = 31 - Integer.numberOfLeadingZeros(b);
+        if (numberOfLeadingZeros != numberOfLeadingZeros2) {
+            ((qf9) this.d).h(Integer.valueOf(numberOfLeadingZeros2), z2);
         }
-        return false;
     }
 
-    public final int m(int i2) {
-        return this.a[i2 + 1];
+    public final synchronized Task u(llf llfVar) {
+        if (Log.isLoggable("MessengerIpcClient", 3)) {
+            Log.d("MessengerIpcClient", "Queueing ".concat(llfVar.toString()));
+        }
+        if (!((thf) this.d).a(llfVar)) {
+            thf thfVar = new thf(this);
+            this.d = thfVar;
+            thfVar.a(llfVar);
+        }
+        return llfVar.b.getTask();
     }
 
-    public final xqf o(int i2) {
-        int i3 = (i2 / 3) << 1;
-        Object[] objArr = this.b;
-        xqf xqfVar = (xqf) objArr[i3];
-        if (xqfVar != null) {
-            return xqfVar;
-        }
-        xqf a = uqf.c.a((Class) objArr[i3 + 1]);
-        objArr[i3] = a;
-        return a;
+    public pqf(Context context, ScheduledExecutorService scheduledExecutorService) {
+        this.d = new thf(this);
+        this.a = 1;
+        this.c = scheduledExecutorService;
+        this.b = context.getApplicationContext();
     }
 
-    public final void q(int i2, Object obj, Object obj2) {
-        if (!u(i2, obj2)) {
-            return;
-        }
-        long m = m(i2) & 1048575;
-        Unsafe unsafe = i;
-        Object object = unsafe.getObject(obj2, m);
-        if (object != null) {
-            xqf o = o(i2);
-            if (!u(i2, obj)) {
-                if (!h(object)) {
-                    unsafe.putObject(obj, m, object);
-                } else {
-                    zof zzc = o.zzc();
-                    o.c(zzc, object);
-                    unsafe.putObject(obj, m, zzc);
-                }
-                s(i2, obj);
-                return;
-            }
-            Object object2 = unsafe.getObject(obj, m);
-            if (!h(object2)) {
-                zof zzc2 = o.zzc();
-                o.c(zzc2, object2);
-                unsafe.putObject(obj, m, zzc2);
-                object2 = zzc2;
-            }
-            o.c(object2, object);
-            return;
-        }
-        p5d.f(this.a[i2], obj2);
+    public pqf(vm1 vm1Var) {
+        this.b = new float[32];
+        this.a = 1;
+        this.d = new qf9(this, tn.a, 240L);
+        this.c = vm1Var;
     }
 
-    public final void r(int i2, Object obj, Object obj2) {
-        int[] iArr = this.a;
-        int i3 = iArr[i2];
-        if (!i(i3, i2, obj2)) {
-            return;
-        }
-        long m = m(i2) & 1048575;
-        Unsafe unsafe = i;
-        Object object = unsafe.getObject(obj2, m);
-        if (object != null) {
-            xqf o = o(i2);
-            if (!i(i3, i2, obj)) {
-                if (!h(object)) {
-                    unsafe.putObject(obj, m, object);
-                } else {
-                    zof zzc = o.zzc();
-                    o.c(zzc, object);
-                    unsafe.putObject(obj, m, zzc);
-                }
-                krf.h(obj, iArr[i2 + 2] & 1048575, i3);
-                return;
-            }
-            Object object2 = unsafe.getObject(obj, m);
-            if (!h(object2)) {
-                zof zzc2 = o.zzc();
-                o.c(zzc2, object2);
-                unsafe.putObject(obj, m, zzc2);
-                object2 = zzc2;
-            }
-            o.c(object2, object);
-            return;
-        }
-        p5d.f(iArr[i2], obj2);
+    public pqf(sz5 sz5Var, d9d d9dVar, g7c g7cVar, lda ldaVar) {
+        ldaVar.getClass();
+        this.b = sz5Var;
+        this.c = d9dVar;
+        this.d = g7cVar;
+        this.a = -1;
     }
 
-    public final void s(int i2, Object obj) {
-        int i3 = this.a[i2 + 2];
-        long j = 1048575 & i3;
-        if (j == 1048575) {
-            return;
-        }
-        krf.h(obj, j, krf.e(obj, j) | (1 << (i3 >>> 20)));
-    }
-
-    public final boolean t(zof zofVar, zof zofVar2, int i2) {
-        if (u(i2, zofVar) == u(i2, zofVar2)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final boolean u(int r8, java.lang.Object r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pqf.u(int, java.lang.Object):boolean");
-    }
-
-    public final boolean v(Object obj, int i2, int i3, int i4, int i5) {
-        if (i3 == 1048575) {
-            return u(i2, obj);
-        }
-        if ((i4 & i5) != 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final zof zzc() {
-        return (zof) ((zof) this.c).h(4, null);
+    public pqf(pge pgeVar, String str, int i, SharedPreferences sharedPreferences) {
+        this.b = pgeVar;
+        this.c = str;
+        this.a = i;
+        this.d = sharedPreferences;
     }
 }

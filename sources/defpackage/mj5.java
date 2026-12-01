@@ -1,85 +1,268 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import org.telegram.messenger.Utilities;
-public final class mj5 {
-    public static final mj5 d;
-    public static final mj5 e;
-    public static final mj5 f;
-    public static final mj5 h;
-    public static final mj5 n;
-    public static final mj5 r;
-    public static final mj5 s;
-    public static final mj5 w;
-    public static final mj5 x;
-    public static final mj5[] y;
-    public final String a;
-    public final byte b;
-    public final float c;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.ShapeDrawable;
+import android.util.Property;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+public class mj5 extends FrameLayout {
+    public final wb a;
+    public final ImageView b;
+    public View c;
+    public AnimatorSet d;
+    public Runnable e;
+    public final byte f;
+    public final boolean h;
+    public float n;
+    public float r;
+    public int s;
+    public long w;
+    public boolean x;
+    Path y;
 
-    static {
-        mj5 mj5Var = new mj5("RoundHint2", 0, "needShowRoundHint2", 3, 0.2f);
-        d = mj5Var;
-        mj5 mj5Var2 = new mj5("RoundHintChannel2", 1, "needShowRoundHintChannel2", 3, 0.2f);
-        e = mj5Var2;
-        mj5 mj5Var3 = new mj5("ChannelSuggestHint", 2, "channelsuggesthint", 3, 0.2f);
-        f = mj5Var3;
-        mj5 mj5Var4 = new mj5("ChannelGiftHint", 3, "channelgifthint", 3, 0.2f);
-        h = mj5Var4;
-        mj5 mj5Var5 = new mj5("GroupEmojiPackHintShown", 4, "groupEmojiPackShownHint", 1, 1.0f);
-        n = mj5Var5;
-        mj5 mj5Var6 = new mj5("AccountSwitchHint", 5, "accountswitchhint", 3, 1.0f);
-        r = mj5Var6;
-        mj5 mj5Var7 = new mj5("GiftMessageHint", 6, "giftMessaheHint", 3, 1.0f);
-        s = mj5Var7;
-        mj5 mj5Var8 = new mj5("PlaybackSpeedHint", 7, "playbackspeedhint", 3, 0.2f);
-        w = mj5Var8;
-        mj5 mj5Var9 = new mj5();
-        x = mj5Var9;
-        y = new mj5[]{mj5Var, mj5Var2, mj5Var3, mj5Var4, mj5Var5, mj5Var6, mj5Var7, mj5Var8, mj5Var9};
-    }
-
-    public mj5() {
-        this.a = "hints_controller_" + this;
-        this.b = (byte) 3;
-        this.c = 1.0f;
-    }
-
-    public static mj5 valueOf(String str) {
-        return (mj5) Enum.valueOf(mj5.class, str);
-    }
-
-    public static mj5[] values() {
-        return (mj5[]) y.clone();
+    public mj5(int i, ysb ysbVar, Context context, boolean z) {
+        super(context);
+        int i2;
+        float f;
+        float f2;
+        float f3;
+        int i3;
+        int i4;
+        float f4;
+        float f5;
+        this.w = 2000L;
+        this.f = i;
+        this.h = z;
+        wb wbVar = new wb(context, (byte) 18);
+        this.a = wbVar;
+        int i5 = ctb.gg;
+        aub.X(wbVar, i5, ysbVar);
+        wbVar.setTextSize(1, 14.0f);
+        wbVar.setMaxLines(2);
+        if (i != 7 && i != 8 && i != 9) {
+            if (i == 4) {
+                wbVar.setMaxWidth(gl.M(280.0f));
+            } else {
+                wbVar.setMaxWidth(gl.M(250.0f));
+            }
+        } else {
+            wbVar.setMaxWidth(gl.M(310.0f));
+        }
+        if (i == 3) {
+            wbVar.setGravity(19);
+            int M = gl.M(5.0f);
+            i2 = ctb.hg;
+            ShapeDrawable b0 = ctb.b0(M, ctb.v0(i2, ysbVar));
+            wtb M2 = aub.M(i2);
+            wbVar.setBackground(b0);
+            aub.j(wbVar, b0, M2, null, ysbVar);
+            wbVar.setPadding(gl.M(10.0f), 0, gl.M(10.0f), 0);
+            if (z) {
+                f4 = 6.0f;
+            } else {
+                f4 = 0.0f;
+            }
+            if (z) {
+                f5 = 0.0f;
+            } else {
+                f5 = 6.0f;
+            }
+            addView(wbVar, uxe.d(-2, 30.0f, 51, 0.0f, f4, 0.0f, f5));
+        } else {
+            wbVar.setGravity(51);
+            int M3 = gl.M(10.0f);
+            i2 = ctb.hg;
+            ShapeDrawable b02 = ctb.b0(M3, ctb.v0(i2, ysbVar));
+            wtb M4 = aub.M(i2);
+            wbVar.setBackground(b02);
+            aub.j(wbVar, b02, M4, null, ysbVar);
+            if (i == 0) {
+                f = 54.0f;
+            } else {
+                f = 12.0f;
+            }
+            wbVar.setPadding(gl.M(f), gl.M(9.0f), gl.M(12.0f), gl.M(10.0f));
+            if (z) {
+                f2 = 6.0f;
+            } else {
+                f2 = 0.0f;
+            }
+            if (z) {
+                f3 = 0.0f;
+            } else {
+                f3 = 6.0f;
+            }
+            addView(wbVar, uxe.d(-2, -2.0f, 51, 0.0f, f2, 0.0f, f3));
+        }
+        if (i == 0) {
+            wbVar.setText(ve6.M0(2131753747, null));
+            ImageView imageView = new ImageView(context);
+            imageView.setImageResource(2131232814);
+            imageView.setScaleType(ImageView.ScaleType.CENTER);
+            aub.s(imageView, i5, ysbVar, PorterDuff.Mode.MULTIPLY);
+            addView(imageView, uxe.d(38, 34.0f, 51, 7.0f, 7.0f, 0.0f, 0.0f));
+        }
+        ImageView imageView2 = new ImageView(context);
+        this.b = imageView2;
+        if (z) {
+            i3 = 2131232811;
+        } else {
+            i3 = 2131232810;
+        }
+        imageView2.setImageResource(i3);
+        aub.s(imageView2, i2, ysbVar, PorterDuff.Mode.MULTIPLY);
+        if (z) {
+            i4 = 48;
+        } else {
+            i4 = 80;
+        }
+        addView(imageView2, uxe.d(14, 6.0f, i4 | 3, 0.0f, 0.0f, 0.0f, 0.0f));
     }
 
     public final void a() {
-        fg7.e1().edit().putInt(this.a, this.b).apply();
+        if (getTag() == null) {
+            return;
+        }
+        setTag(null);
+        Runnable runnable = this.e;
+        if (runnable != null) {
+            gl.r(runnable);
+            this.e = null;
+        }
+        AnimatorSet animatorSet = this.d;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+            this.d = null;
+        }
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        this.d = animatorSet2;
+        boolean z = this.x;
+        Property property = View.ALPHA;
+        if (z) {
+            animatorSet2.playTogether(ObjectAnimator.ofFloat(this, property, 1.0f, 0.0f), ObjectAnimator.ofFloat(this, View.SCALE_Y, 1.0f, 0.5f), ObjectAnimator.ofFloat(this, View.SCALE_X, 1.0f, 0.5f));
+            this.d.setDuration(150L);
+            this.d.setInterpolator(q53.f);
+        } else {
+            animatorSet2.playTogether(ObjectAnimator.ofFloat(this, property, 0.0f));
+            this.d.setDuration(300L);
+        }
+        this.d.addListener(new ij5(this, (byte) 1));
+        this.d.start();
     }
 
     public final void b() {
-        SharedPreferences e1 = fg7.e1();
-        String str = this.a;
-        fg7.e1().edit().putInt(str, e1.getInt(str, 0) + 1).apply();
-    }
-
-    public final boolean c() {
-        if (fg7.e1().getInt(this.a, 0) < this.b) {
-            float f2 = this.c;
-            if (f2 < 1.0f) {
-                if (f2 > 0.0f && Utilities.c.nextFloat() < f2) {
-                    return true;
-                }
-            } else {
-                return true;
-            }
+        float f;
+        wb wbVar = this.a;
+        aub.q(wbVar);
+        ImageView imageView = this.b;
+        aub.q(imageView);
+        wbVar.setTextColor(-1);
+        imageView.setColorFilter(new PorterDuffColorFilter(-366530760, PorterDuff.Mode.MULTIPLY));
+        byte b = this.f;
+        if (b != 7 && b != 8) {
+            f = 3.0f;
+        } else {
+            f = 6.0f;
         }
-        return false;
+        wbVar.setBackground(ctb.b0(gl.M(f), -366530760));
     }
 
-    public mj5(String str, int i, String str2, int i2, float f2) {
-        this.a = str2;
-        this.b = i2;
-        this.c = f2;
+    public final void c(View view) {
+        if (this.c != view && getTag() == null) {
+            Runnable runnable = this.e;
+            if (runnable != null) {
+                gl.r(runnable);
+                this.e = null;
+            }
+            d(view);
+            this.c = view;
+            AnimatorSet animatorSet = this.d;
+            if (animatorSet != null) {
+                animatorSet.cancel();
+                this.d = null;
+            }
+            setTag(1);
+            setVisibility(0);
+            AnimatorSet animatorSet2 = new AnimatorSet();
+            this.d = animatorSet2;
+            boolean z = this.x;
+            Property property = View.ALPHA;
+            if (z) {
+                ImageView imageView = this.b;
+                setPivotX((imageView.getMeasuredWidth() / 2.0f) + imageView.getX());
+                setPivotY((imageView.getMeasuredHeight() / 2.0f) + imageView.getY());
+                this.d.playTogether(ObjectAnimator.ofFloat(this, property, 0.0f, 1.0f), ObjectAnimator.ofFloat(this, View.SCALE_Y, 0.5f, 1.0f), ObjectAnimator.ofFloat(this, View.SCALE_X, 0.5f, 1.0f));
+                this.d.setDuration(350L);
+                this.d.setInterpolator(q53.h);
+            } else {
+                animatorSet2.playTogether(ObjectAnimator.ofFloat(this, property, 0.0f, 1.0f));
+                this.d.setDuration(300L);
+            }
+            this.d.addListener(new ij5(this, (byte) 0));
+            this.d.start();
+        } else if (getTag() != null) {
+            d(view);
+        }
+    }
+
+    public final void d(android.view.View r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mj5.d(android.view.View):void");
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+    }
+
+    public float getBaseTranslationY() {
+        return this.n;
+    }
+
+    public yc2 getMessageCell() {
+        return null;
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+    }
+
+    public void setBottomOffset(int i) {
+        this.s = i;
+    }
+
+    public void setExtraTranslationY(float f) {
+        this.r = f;
+        setTranslationY(f + this.n);
+    }
+
+    public void setOverrideText(String str) {
+        this.a.setText(str);
+    }
+
+    public void setShowingDuration(long j) {
+        this.w = j;
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.a.setText(charSequence);
+    }
+
+    public void setUseScale(boolean z) {
+        this.x = z;
+    }
+
+    public void setVisibleListener(jj5 jj5Var) {
+    }
+
+    public mj5(Context context, int i) {
+        this(i, null, context, false);
     }
 }

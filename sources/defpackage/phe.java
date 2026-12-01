@@ -1,17 +1,14 @@
 package defpackage;
-public final class phe implements dv7 {
-    public static final phe a = new Object();
+public enum phe {
+    DEFAULT(0),
+    UNMETERED_ONLY(1),
+    UNMETERED_OR_DAILY(2),
+    FAST_IF_RADIO_AWAKE(3),
+    NEVER(4);
+    
+    public final byte a;
 
-    static {
-        ksb.z(ksb.r(rud.class, ksb.v(ksb.r(rud.class, ksb.v(ksb.r(rud.class, new jtd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    phe(int i) {
+        this.a = i;
     }
 }

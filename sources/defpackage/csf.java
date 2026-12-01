@@ -1,4 +1,6 @@
 package defpackage;
-public abstract class csf extends j9d implements qfd {
-    public static final int b = 0;
+
+import java.io.Serializable;
+public final class csf extends vrf implements Serializable, rnd {
+    public transient oq2 c;
 }

@@ -1,34 +1,56 @@
 package defpackage;
 
+import android.net.Uri;
 import android.text.TextPaint;
-public final class jdc extends gdc {
-    public final int e;
-    public final rrb f;
+import android.text.style.URLSpan;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
+public class jdc extends URLSpan {
+    public final boolean a;
+    public final urb b;
+    public TLObject c;
+    public String d;
 
-    public jdc(String str, int i, rrb rrbVar) {
-        super(str, (rrb) null);
-        this.e = i;
-        this.f = rrbVar;
+    public jdc(String str, urb urbVar) {
+        super(str != null ? str.replace((char) 8238, ' ') : str);
+        this.a = false;
+        this.b = urbVar;
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
+    public void onClick(View view) {
+        String url = getURL();
+        if (url.startsWith("@")) {
+            y01.r(view.getContext(), Uri.parse("https://t.me/".concat(url.substring(1))), true, true);
+            return;
+        }
+        y01.u(view.getContext(), url);
+    }
+
+    @Override
+    public void updateDrawState(TextPaint textPaint) {
+        boolean z;
+        int i = textPaint.linkColor;
+        int color = textPaint.getColor();
         super.updateDrawState(textPaint);
-        int i = this.e;
-        if (i == 3) {
-            textPaint.setColor(zsb.w0(null, zsb.J6, false));
-        } else if (i == 2) {
-            textPaint.setColor(-1);
-        } else if (i == 1) {
-            textPaint.setColor(zsb.w0(null, zsb.Yc, false));
-        } else {
-            textPaint.setColor(zsb.w0(null, zsb.Xc, false));
+        urb urbVar = this.b;
+        if (urbVar != null) {
+            urbVar.a(textPaint);
         }
-        rrb rrbVar = this.f;
-        if (rrbVar != null) {
-            rrbVar.a(textPaint);
+        if (i == color && !this.a) {
+            z = true;
         } else {
-            textPaint.setUnderlineText(false);
+            z = false;
         }
+        textPaint.setUnderlineText(z);
+    }
+
+    public jdc(String str, int i) {
+        this(str, (urb) null);
+        this.a = true;
+    }
+
+    public jdc(String str) {
+        this(str, (urb) null);
     }
 }

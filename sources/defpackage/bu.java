@@ -13,18 +13,18 @@ import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class bu extends View implements arb, cw {
-    public final xl5 a;
+public final class bu extends View implements drb, cw {
+    public final yl5 a;
     public final cx b;
     public aw c;
     public int d;
     public final int e;
     public TL_iv.pageBlockAuthorDate f;
 
-    public bu(Activity activity, xl5 xl5Var, cx cxVar) {
+    public bu(Activity activity, yl5 yl5Var, cx cxVar) {
         super(activity);
         this.e = gl.M(8.0f);
-        this.a = xl5Var;
+        this.a = yl5Var;
         this.b = cxVar;
     }
 
@@ -35,7 +35,7 @@ public final class bu extends View implements arb, cw {
             return -1;
         }
         int i = awVar.s;
-        return vo8.h(this.a, 18.0f, awVar.m() + i);
+        return yo8.h(this.a, 18.0f, awVar.m() + i);
     }
 
     @Override
@@ -45,7 +45,7 @@ public final class bu extends View implements arb, cw {
             return -1;
         }
         int i = awVar.s;
-        return vo8.C(this.a, 18.0f, awVar.n() + i);
+        return yo8.C(this.a, 18.0f, awVar.n() + i);
     }
 
     @Override
@@ -55,11 +55,11 @@ public final class bu extends View implements arb, cw {
             return -1;
         }
         int i = awVar.s;
-        return vo8.C(this.a, 18.0f, awVar.o() + i);
+        return yo8.C(this.a, 18.0f, awVar.o() + i);
     }
 
     public int getMinWidth() {
-        return vo8.a(this);
+        return yo8.a(this);
     }
 
     @Override
@@ -142,11 +142,11 @@ public final class bu extends View implements arb, cw {
                 metricAffectingSpanArr = null;
             }
             if (this.f.published_date != 0 && !TextUtils.isEmpty(z)) {
-                r4 = ue6.a0(null, null, 2131754025, ue6.D0().h0().format(this.f.published_date * 1000), z);
+                r4 = ve6.a0(null, null, 2131754025, ve6.D0().h0().format(this.f.published_date * 1000), z);
             } else if (!TextUtils.isEmpty(z)) {
-                r4 = ue6.a0(null, null, 2131754041, z);
+                r4 = ve6.a0(null, null, 2131754041, z);
             } else {
-                r4 = ue6.D0().h0().format(this.f.published_date * 1000);
+                r4 = ve6.D0().h0().format(this.f.published_date * 1000);
             }
             if (metricAffectingSpanArr != null) {
                 try {
@@ -158,7 +158,7 @@ public final class bu extends View implements arb, cw {
                         }
                     }
                 } catch (Exception e) {
-                    zd4.g(e, true);
+                    ae4.g(e, true);
                 }
             }
             aw m = o.m(this.a, this, r4, null, i3 - gl.M(36.0f), this.e, this.f, this.b);

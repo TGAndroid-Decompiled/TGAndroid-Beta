@@ -1,40 +1,48 @@
 package defpackage;
 
-import android.util.Log;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Parcelable;
 import com.google.android.gms.common.api.Status;
-import java.io.IOException;
-import java.net.HttpURLConnection;
-import java.net.URL;
-public final class zdd implements Runnable {
-    public static final wh0 c = new wh0("RevokeAccessOperation", new String[0]);
-    public final String a;
-    public final a7b b;
+public final class zdd extends x25 {
+    public static final yn m = new yn("Auth.Api.Identity.SignIn.API", new su5((byte) 8), new Object());
+    public final String l;
 
-    public zdd(String str) {
-        t1f.f(str);
-        this.a = str;
-        this.b = new a7b(null, (byte) 0);
+    public zdd(Context context, ted tedVar) {
+        super(context, m, tedVar, w25.c);
+        this.l = bed.a();
     }
 
-    @Override
-    public final void run() {
-        wh0 wh0Var = c;
+    public static ypa f(Intent intent) {
+        jx9 a;
         Status status = Status.h;
-        try {
-            HttpURLConnection httpURLConnection = (HttpURLConnection) new URL("https://accounts.google.com/o/oauth2/revoke?token=".concat(this.a)).openConnection();
-            httpURLConnection.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
-            int responseCode = httpURLConnection.getResponseCode();
-            if (responseCode == 200) {
-                status = Status.e;
+        if (intent != null) {
+            Parcelable.Creator<Status> creator = Status.CREATOR;
+            byte[] byteArrayExtra = intent.getByteArrayExtra("status");
+            jx9 jx9Var = null;
+            if (byteArrayExtra == null) {
+                a = null;
             } else {
-                Log.e(wh0Var.b, wh0Var.b("Unable to revoke access!", new Object[0]));
+                a = a4f.a(byteArrayExtra, creator);
             }
-            wh0Var.a("Response Code: " + responseCode, new Object[0]);
-        } catch (IOException e) {
-            Log.e(wh0Var.b, wh0Var.b("IOException when revoking access: ".concat(String.valueOf(e.toString())), new Object[0]));
-        } catch (Exception e2) {
-            Log.e(wh0Var.b, wh0Var.b("Exception when revoking access: ".concat(String.valueOf(e2.toString())), new Object[0]));
+            Status status2 = (Status) a;
+            if (status2 != null) {
+                if (status2.b()) {
+                    Parcelable.Creator<ypa> creator2 = ypa.CREATOR;
+                    byte[] byteArrayExtra2 = intent.getByteArrayExtra("sign_in_credential");
+                    if (byteArrayExtra2 != null) {
+                        jx9Var = a4f.a(byteArrayExtra2, creator2);
+                    }
+                    ypa ypaVar = (ypa) jx9Var;
+                    if (ypaVar != null) {
+                        return ypaVar;
+                    }
+                    throw new zn(status);
+                }
+                throw new zn(status2);
+            }
+            throw new zn(Status.r);
         }
-        this.b.a(status);
+        throw new zn(status);
     }
 }

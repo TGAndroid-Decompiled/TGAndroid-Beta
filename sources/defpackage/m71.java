@@ -2,7 +2,7 @@ package defpackage;
 
 import android.util.Pair;
 import java.util.HashMap;
-public final class m71 implements mhc {
+public final class m71 implements phc {
     public final n71 a;
     public final Pair b;
     public final Object c;

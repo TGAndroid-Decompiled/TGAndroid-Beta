@@ -1,7 +1,19 @@
 package defpackage;
-
-import java.io.Closeable;
-public abstract class o9f implements Closeable {
-    public static final int a = 0;
-    public static final int b = 0;
+public abstract class o9f {
+    public static String a(int i) {
+        if (i != 100) {
+            if (i != 102) {
+                if (i != 104) {
+                    if (i == 105) {
+                        return "PASSIVE";
+                    }
+                    ze8.d();
+                    return null;
+                }
+                return "LOW_POWER";
+            }
+            return "BALANCED_POWER_ACCURACY";
+        }
+        return "HIGH_ACCURACY";
+    }
 }

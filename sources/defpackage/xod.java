@@ -1,18 +1,140 @@
 package defpackage;
-public abstract class xod {
-    public static final ga4 a;
-    public static final ga4 b;
-    public static final ga4[] c;
 
-    static {
-        ga4 ga4Var = new ga4("GET_CREDENTIAL", 1L);
-        a = ga4Var;
-        ga4 ga4Var2 = new ga4("CREDENTIAL_REGISTRY", 1L);
-        ga4 ga4Var3 = new ga4("CLEAR_REGISTRY", 2L);
-        ga4 ga4Var4 = new ga4("CLEAR_CREATION_OPTIONS", 1L);
-        ga4 ga4Var5 = new ga4("CLEAR_CREDENTIAL_STATE", 1L);
-        ga4 ga4Var6 = new ga4("CREATE_CREDENTIAL", 3L);
-        b = ga4Var6;
-        c = new ga4[]{ga4Var, ga4Var2, ga4Var3, ga4Var4, ga4Var5, ga4Var6, new ga4("REGISTER_CREATION_OPTIONS", 1L), new ga4("REGISTER_EXPORT", 1L), new ga4("IMPORT_CREDENTIALS", 1L), new ga4("SIGNAL_CREDENTIAL_STATE", 1L), new ga4("CLEAR_EXPORT", 1L), new ga4("IMPORT_CREDENTIALS_FOR_DEVICE_SETUP", 3L), new ga4("EXPORT_CREDENTIALS_TO_DEVICE_SETUP", 3L), new ga4("GET_CREDENTIAL_TRANSFER_CAPABILITIES", 3L)};
+import j$.lang.Iterable$CC;
+import j$.util.Collection;
+import j$.util.Spliterator;
+import j$.util.Spliterators;
+import j$.util.stream.Stream;
+import java.io.Serializable;
+import java.util.AbstractCollection;
+import java.util.Arrays;
+import java.util.Spliterator;
+import java.util.function.Consumer;
+import java.util.function.IntFunction;
+import java.util.function.Predicate;
+import java.util.stream.Stream;
+public abstract class xod extends AbstractCollection implements Serializable, Collection {
+    public static final Object[] a = new Object[0];
+
+    @Override
+    public final boolean add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean addAll(java.util.Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void clear() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void forEach(Consumer consumer) {
+        Iterable$CC.$default$forEach(this, consumer);
+    }
+
+    public abstract int h(Object[] objArr);
+
+    public int i() {
+        throw new UnsupportedOperationException();
+    }
+
+    public int j() {
+        throw new UnsupportedOperationException();
+    }
+
+    public abstract opd k();
+
+    public abstract boolean l();
+
+    public Object[] m() {
+        return null;
+    }
+
+    @Override
+    public final Stream parallelStream() {
+        return Stream.Wrapper.convert(parallelStream());
+    }
+
+    @Override
+    public final boolean remove(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean removeAll(java.util.Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean removeIf(Predicate predicate) {
+        return Collection.CC.$default$removeIf(this, predicate);
+    }
+
+    @Override
+    public final boolean retainAll(java.util.Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final Spliterator spliterator() {
+        return Spliterator.Wrapper.convert(spliterator());
+    }
+
+    @Override
+    public final java.util.stream.Stream stream() {
+        return Stream.Wrapper.convert(stream());
+    }
+
+    @Override
+    public final Object[] toArray(Object[] objArr) {
+        objArr.getClass();
+        int size = size();
+        int length = objArr.length;
+        if (length < size) {
+            Object[] m = m();
+            if (m == null) {
+                if (length != 0) {
+                    objArr = Arrays.copyOf(objArr, 0);
+                }
+                objArr = Arrays.copyOf(objArr, size);
+            } else {
+                return Arrays.copyOfRange(m, j(), i(), objArr.getClass());
+            }
+        } else if (length > size) {
+            objArr[size] = null;
+        }
+        h(objArr);
+        return objArr;
+    }
+
+    @Override
+    public final j$.util.stream.Stream parallelStream() {
+        return Collection.CC.$default$parallelStream(this);
+    }
+
+    @Override
+    public final j$.util.Spliterator spliterator() {
+        return Spliterators.spliterator(this, 1296);
+    }
+
+    @Override
+    public final j$.util.stream.Stream stream() {
+        return Collection.CC.$default$stream(this);
+    }
+
+    @Override
+    public final Object[] toArray() {
+        return toArray(a);
+    }
+
+    @Override
+    public final Object[] toArray(IntFunction intFunction) {
+        Object[] array;
+        array = toArray((Object[]) intFunction.apply(0));
+        return array;
     }
 }

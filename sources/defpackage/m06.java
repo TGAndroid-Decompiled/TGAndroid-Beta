@@ -1,4 +1,19 @@
 package defpackage;
-public interface m06 {
-    void a(int i);
+
+import android.os.Bundle;
+public final class m06 extends p61 {
+    public final yk3 f;
+
+    public m06(Bundle bundle, yk3 yk3Var) {
+        super(bundle);
+        this.f = yk3Var;
+    }
+
+    @Override
+    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
+        super.onTransitionAnimationEnd(z, z2);
+        if (z && !z2) {
+            this.f.removeSelfFromStack();
+        }
+    }
 }

@@ -1,17 +1,20 @@
 package defpackage;
-public final class gye implements dv7 {
-    public static final gye a = new Object();
 
-    static {
-        ksb.z(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, new hqd(1)), 2)));
+import android.content.Context;
+public abstract class gye {
+    public static ir2 a(String str, String str2) {
+        ka0 ka0Var = new ka0(str, str2);
+        hr2 b = ir2.b(ka0.class);
+        b.e = true;
+        b.f = new gr2(ka0Var, (byte) 1);
+        return b.b();
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static ir2 b(String str, et3 et3Var) {
+        hr2 b = ir2.b(ka0.class);
+        b.e = true;
+        b.a(wf3.b(Context.class));
+        b.f = new d54(str, et3Var, (byte) 16);
+        return b.b();
     }
 }

@@ -1,15 +1,10 @@
 package defpackage;
-
-import java.lang.ref.Reference;
-import java.util.ArrayList;
 public abstract class x2f {
-    public static void a(ArrayList arrayList, Object obj) {
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            Object obj2 = ((Reference) arrayList.get(size)).get();
-            if (obj2 == null || obj2 == obj) {
-                arrayList.remove(size);
-                return;
-            }
+    public static ju5 a(int i, int i2) {
+        if (i2 <= Integer.MIN_VALUE) {
+            ju5 ju5Var = ju5.d;
+            return ju5.d;
         }
+        return new ju5(i, i2 - 1, 1);
     }
 }

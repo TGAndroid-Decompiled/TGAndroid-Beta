@@ -1,40 +1,61 @@
 package defpackage;
-public final class wb4 implements Runnable {
-    public final byte a;
-    public final int[] b;
-    public final int c;
 
-    public wb4(int[] iArr, int i) {
-        this.a = (byte) 0;
-        this.c = i;
-        this.b = iArr;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.text.TextUtils;
+import android.util.Pair;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import java.util.concurrent.ExecutionException;
+import org.webrtc.MediaStream;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnectionFactory;
+public final class wb4 implements Continuation, NativeLifecycleLock.NativePointerCallable, adb {
+    public final byte a;
+    public final String b;
+
+    public wb4(dn2 dn2Var, String str) {
+        this.a = (byte) 2;
+        this.b = str;
     }
 
     @Override
-    public final void run() {
+    public final Object call(long j) {
+        MediaStream lambda$createLocalMediaStream$1;
+        lambda$createLocalMediaStream$1 = PeerConnectionFactory.lambda$createLocalMediaStream$1(this.b, j);
+        return lambda$createLocalMediaStream$1;
+    }
+
+    @Override
+    public final Bitmap h(BitmapFactory.Options options) {
+        return BitmapFactory.decodeFile(this.b, options);
+    }
+
+    @Override
+    public final Object then(Task task) {
         byte b = this.a;
-        int i = this.c;
-        int[] iArr = this.b;
+        String str = this.b;
         switch (b) {
-            case 0:
-                bc4.j.c(i, iArr[0], 0, false);
-                return;
             case 1:
-                gl.d3(new wb4((byte) 2, i, iArr));
-                return;
-            default:
-                int i2 = iArr[0];
-                if (i2 != 0) {
-                    bc4.a(bc4.j.c(i, i2, 0, false));
-                    return;
+                if (task.isSuccessful()) {
+                    String str2 = (String) task.getResult();
+                    if (!TextUtils.isEmpty(str2) && str2.endsWith(str)) {
+                        return str;
+                    }
+                    throw new ExecutionException(new IllegalArgumentException("Unexpected Error: FID NOT matching!"));
                 }
-                return;
+                throw new ExecutionException(task.getException());
+            default:
+                if (!task.isSuccessful()) {
+                    return Tasks.forException(dn2.m(task));
+                }
+                return Tasks.forResult(new Pair((String) task.getResult(), str));
         }
     }
 
-    public wb4(byte b, int i, int[] iArr) {
+    public wb4(String str, byte b) {
         this.a = b;
-        this.b = iArr;
-        this.c = i;
+        this.b = str;
     }
 }

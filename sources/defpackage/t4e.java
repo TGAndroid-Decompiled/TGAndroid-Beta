@@ -1,17 +1,12 @@
 package defpackage;
-public final class t4e implements dv7 {
-    public static final t4e a = new Object();
 
-    static {
-        ksb.z(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, new lgd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
+import android.content.res.Configuration;
+import android.os.Build;
+public abstract class t4e {
+    public static xe6 a(Configuration configuration) {
+        if (Build.VERSION.SDK_INT >= 24) {
+            return new xe6(new af6(vh0.j(configuration)));
         }
-        throw new ClassCastException();
+        return xe6.a(configuration.locale);
     }
 }

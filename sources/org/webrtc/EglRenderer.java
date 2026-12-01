@@ -132,7 +132,7 @@ public class EglRenderer implements VideoSink {
         if (i <= 0) {
             return "NA";
         }
-        return rw6.q(new StringBuilder(), (j / i) / 1000, " us");
+        return sw6.q(new StringBuilder(), (j / i) / 1000, " us");
     }
 
     public static void b(EglRenderer eglRenderer, CountDownLatch countDownLatch, RenderListener renderListener) {
@@ -551,7 +551,7 @@ public class EglRenderer implements VideoSink {
                 }
                 this.pendingFrame = videoFrame;
                 videoFrame.retain();
-                this.eglThread.getHandler().post(new ie3(this, (byte) 26));
+                this.eglThread.getHandler().post(new ie3(this, (byte) 24));
             }
             if (z) {
                 synchronized (this.statisticsLock) {

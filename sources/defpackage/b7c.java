@@ -1,129 +1,115 @@
 package defpackage;
+public final class b7c {
+    public final s6c a;
+    public final int b;
+    public final long[] c;
+    public final int[] d;
+    public final int e;
+    public final long[] f;
+    public final int[] g;
+    public final int[] h;
+    public final long i;
+    public final boolean j;
 
-import java.util.HashMap;
-import java.util.HashSet;
-public class b7c {
-    public boolean A;
-    public zd9 B;
-    public int C;
-    public boolean D;
-    public boolean E;
-    public boolean F;
-    public boolean G;
-    public HashMap H;
-    public HashSet I;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public zd9 m;
-    public zd9 n;
-    public zd9 o;
-    public int p;
-    public zd9 q;
-    public zd9 r;
-    public int s;
-    public int t;
-    public int u;
-    public zd9 v;
-    public a7c w;
-    public boolean x;
-    public zd9 y;
-    public int z;
-    public int a = Integer.MAX_VALUE;
-    public int b = Integer.MAX_VALUE;
-    public int c = Integer.MAX_VALUE;
-    public int d = Integer.MAX_VALUE;
-    public int i = Integer.MAX_VALUE;
-    public int j = Integer.MAX_VALUE;
-    public boolean k = true;
-    public boolean l = true;
-
-    public b7c() {
-        mr5 mr5Var = or5.b;
-        zd9 zd9Var = zd9.e;
-        this.m = zd9Var;
-        this.n = zd9Var;
-        this.o = zd9Var;
-        this.p = 0;
-        this.q = zd9Var;
-        this.r = zd9Var;
-        this.s = 0;
-        this.t = Integer.MAX_VALUE;
-        this.u = Integer.MAX_VALUE;
-        this.v = zd9Var;
-        this.w = a7c.d;
-        this.x = false;
-        this.y = zd9Var;
-        this.z = 0;
-        this.A = true;
-        this.B = zd9Var;
-        this.C = 0;
-        this.D = false;
-        this.E = false;
-        this.F = false;
-        this.G = false;
-        this.H = new HashMap();
-        this.I = new HashSet();
-    }
-
-    public static zd9 e(String[] strArr) {
-        lr5 p = or5.p();
-        for (String str : strArr) {
-            str.getClass();
-            p.c(ghc.U(str));
+    public b7c(s6c s6cVar, long[] jArr, int[] iArr, int i, long[] jArr2, int[] iArr2, int[] iArr3, boolean z, long j, int i2) {
+        boolean z2;
+        boolean z3;
+        if (iArr.length == jArr2.length) {
+            z2 = true;
+        } else {
+            z2 = false;
         }
-        return p.f();
+        x1f.f(z2);
+        if (jArr.length == jArr2.length) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        x1f.f(z3);
+        x1f.f(iArr2.length == jArr2.length);
+        this.a = s6cVar;
+        this.c = jArr;
+        this.d = iArr;
+        this.e = i;
+        this.f = jArr2;
+        this.g = iArr2;
+        this.h = iArr3;
+        this.j = z;
+        this.i = j;
+        this.b = i2;
+        if (iArr2.length > 0) {
+            int length = iArr2.length - 1;
+            iArr2[length] = iArr2[length] | 536870912;
+        }
     }
 
-    public void a(z6c z6cVar) {
-        this.H.put(z6cVar.a, z6cVar);
+    public final int a(long j) {
+        long[] jArr = this.f;
+        if (jArr.length <= 0) {
+            return -1;
+        }
+        int i = 0;
+        if (this.j) {
+            return jhc.f(jArr, j, false);
+        }
+        int[] iArr = this.h;
+        int length = iArr.length - 1;
+        int i2 = -1;
+        while (i <= length) {
+            int g = yo8.g(length, i, 2, i);
+            if (jArr[iArr[g]] <= j) {
+                i = g + 1;
+                i2 = g;
+            } else {
+                length = g - 1;
+            }
+        }
+        if (i2 == -1) {
+            return -1;
+        }
+        long j2 = jArr[iArr[i2]];
+        if (j2 == j) {
+            while (i2 > 0 && jArr[iArr[i2 - 1]] == j2) {
+                i2--;
+            }
+        }
+        return iArr[i2];
     }
 
-    public c7c b() {
-        return new c7c(this);
-    }
-
-    public b7c c() {
-        this.H.clear();
-        return this;
-    }
-
-    public final void d(c7c c7cVar) {
-        this.a = c7cVar.a;
-        this.b = c7cVar.b;
-        this.c = c7cVar.c;
-        this.d = c7cVar.d;
-        this.e = c7cVar.e;
-        this.f = c7cVar.f;
-        this.g = c7cVar.g;
-        this.h = c7cVar.h;
-        this.i = c7cVar.i;
-        this.j = c7cVar.j;
-        this.k = c7cVar.k;
-        this.l = c7cVar.l;
-        this.n = c7cVar.n;
-        this.m = c7cVar.m;
-        this.o = c7cVar.o;
-        this.p = c7cVar.p;
-        this.q = c7cVar.q;
-        this.s = c7cVar.s;
-        this.r = c7cVar.r;
-        this.t = c7cVar.t;
-        this.u = c7cVar.u;
-        this.v = c7cVar.v;
-        this.w = c7cVar.w;
-        this.x = c7cVar.x;
-        this.y = c7cVar.y;
-        this.z = c7cVar.A;
-        this.A = c7cVar.B;
-        this.B = c7cVar.z;
-        this.C = c7cVar.C;
-        this.D = c7cVar.D;
-        this.E = c7cVar.E;
-        this.F = c7cVar.F;
-        this.G = c7cVar.G;
-        this.I = new HashSet(c7cVar.I);
-        this.H = new HashMap(c7cVar.H);
+    public final int b(long j) {
+        long[] jArr = this.f;
+        if (jArr.length <= 0) {
+            return -1;
+        }
+        if (this.j) {
+            return jhc.b(jArr, j, true);
+        }
+        int[] iArr = this.h;
+        int length = iArr.length - 1;
+        int i = 0;
+        int i2 = -1;
+        while (i <= length) {
+            int g = yo8.g(length, i, 2, i);
+            if (jArr[iArr[g]] >= j) {
+                length = g - 1;
+                i2 = g;
+            } else {
+                i = g + 1;
+            }
+        }
+        if (i2 == -1) {
+            return -1;
+        }
+        long j2 = jArr[iArr[i2]];
+        if (j2 == j) {
+            while (i2 < iArr.length - 1) {
+                int i3 = i2 + 1;
+                if (jArr[iArr[i3]] != j2) {
+                    break;
+                }
+                i2 = i3;
+            }
+        }
+        return iArr[i2];
     }
 }

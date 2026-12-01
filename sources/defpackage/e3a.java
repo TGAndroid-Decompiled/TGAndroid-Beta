@@ -1,588 +1,386 @@
 package defpackage;
 
-import android.content.Context;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.app.Dialog;
 import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Color;
+import android.graphics.BitmapShader;
 import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
 import android.graphics.RectF;
-import android.os.SystemClock;
-import android.view.View;
+import android.hardware.Sensor;
+import android.hardware.SensorManager;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.PowerManager;
+import android.view.Choreographer;
+import android.view.TextureView;
 import android.view.ViewGroup;
-import android.view.ViewParent;
-import android.widget.LinearLayout;
-import android.widget.ScrollView;
-import j$.util.Objects;
-import java.util.ArrayList;
-public class e3a extends ScrollView implements yl5 {
-    public boolean E;
-    public float[] F;
-    public int G;
-    public float[] H;
-    public int I;
-    public boolean J;
-    public ArrayList K;
-    public final j0a L;
-    public final ArrayList M;
-    public final ArrayList N;
-    public final vsb a;
-    public final u1 b;
-    public final float c;
-    public final Paint d;
-    public final Paint e;
-    public final Paint f;
-    public final Rect h;
-    public final RectF n;
-    public final RectF r;
-    public final Matrix s;
-    public Bitmap w;
-    public int x;
-    public int y;
+import android.view.Window;
+import android.view.WindowManager;
+import android.widget.TextView;
+import java.util.WeakHashMap;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class e3a extends Dialog {
+    public TextView E;
+    public final lu3 F;
+    public float G;
+    public float H;
+    public boolean I;
+    public float J;
+    public boolean K;
+    public float L;
+    public ysb M;
+    public a87 N;
+    public d3a O;
+    public yc2 P;
+    public TextureView Q;
+    public boolean R;
+    public final RectF S;
+    public boolean T;
+    public float U;
+    public float V;
+    public y40 W;
+    public boolean X;
+    public tm1 Y;
+    public xf2 Z;
+    public final Activity a;
+    public final z2a a0;
+    public final g56 b;
+    public float b0;
+    public final c3a c;
+    public boolean c0;
+    public ksb d;
+    public hd d0;
+    public lt5 e;
+    public ValueAnimator e0;
+    public Bitmap f;
+    public ValueAnimator f0;
+    public BitmapShader h;
+    public Paint n;
+    public Matrix r;
+    public float s;
+    public float w;
+    public okc x;
+    public lj5 y;
 
-    public e3a(Context context, u1 u1Var, vsb vsbVar, boolean z) {
-        super(context);
+    public e3a(Activity activity) {
+        super(activity, 2131755352);
+        this.e = lt5.e;
+        this.S = new RectF();
+        this.U = 0.0f;
+        this.V = 0.0f;
+        this.a0 = new z2a(this, (byte) 0);
+        this.b0 = 0.0f;
+        this.c0 = false;
+        this.a = activity;
+        gl.T(getWindow());
+        g56 g56Var = new g56((byte) 20, activity, this);
+        this.b = g56Var;
+        g56Var.setOnClickListener(new a3a(this, (byte) 0));
+        c3a c3aVar = new c3a(this, activity);
+        this.c = c3aVar;
+        c3aVar.setClipToPadding(false);
+        g56Var.addView(c3aVar, uxe.e(-1, -1, 119));
+        b3a b3aVar = new b3a(this, (byte) 0);
+        WeakHashMap weakHashMap = lmc.a;
+        dmc.i(g56Var, b3aVar);
+        if (vja.p0) {
+            this.F = new lu3();
+        }
+    }
+
+    public final void a(boolean z, z2a z2aVar) {
         float f;
-        this.c = gl.M(16.0f);
-        this.d = new Paint();
-        this.e = new Paint();
-        this.f = new Paint(3);
-        this.h = new Rect();
-        this.n = new RectF();
-        this.r = new RectF();
-        this.s = new Matrix();
-        this.F = new float[80];
-        this.H = new float[32];
-        this.L = new j0a(this, (byte) 8);
-        this.M = new ArrayList();
-        this.N = new ArrayList();
-        this.a = vsbVar;
-        this.b = u1Var;
-        setWillNotDraw(false);
-        int M = gl.M(12.0f);
+        long j;
+        ValueAnimator valueAnimator = this.e0;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        ValueAnimator valueAnimator2 = this.f0;
+        if (valueAnimator2 != null) {
+            valueAnimator2.cancel();
+        }
+        d();
+        float f2 = this.s;
+        float f3 = 0.0f;
         if (z) {
-            f = 12.0f;
+            f = 1.0f;
         } else {
-            f = 4.0f;
+            f = 0.0f;
         }
-        u1Var.setPadding(M, gl.M(f), gl.M(12.0f), gl.M(12.0f));
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+        this.e0 = ofFloat;
+        ofFloat.addUpdateListener(new n20((byte) 8, this, z));
+        this.e0.addListener(new pw(this, z, z2aVar, (byte) 12));
+        if (!z && this.Z == null) {
+            j = 330;
+        } else {
+            j = 520;
+        }
+        ValueAnimator valueAnimator3 = this.e0;
+        q53 q53Var = q53.h;
+        valueAnimator3.setInterpolator(q53Var);
+        this.e0.setDuration(j);
+        this.e0.start();
+        float f4 = this.w;
+        if (z) {
+            f3 = 1.0f;
+        }
+        ValueAnimator ofFloat2 = ValueAnimator.ofFloat(f4, f3);
+        this.f0 = ofFloat2;
+        ofFloat2.addUpdateListener(new w79(this, (byte) 20));
+        this.f0.addListener(new fh4((byte) 29, this, z));
+        this.f0.setDuration(((float) j) * 1.5f);
+        this.f0.setInterpolator(q53Var);
+        this.f0.start();
     }
 
-    private void setOverscrolling(boolean z) {
-        int i;
-        if (this.J != z) {
-            this.J = z;
-            invalidate();
-            ArrayList arrayList = this.K;
-            if (arrayList != null) {
-                for (int size = arrayList.size() - 1; size >= 0; size--) {
-                    e15 e15Var = (e15) this.K.get(size);
-                    if (e15Var.a != z) {
-                        e15Var.a = z;
-                        j15 j15Var = e15Var.b;
-                        j15Var.h++;
-                        int i2 = j15Var.j;
-                        if (z) {
-                            i = 1;
-                        } else {
-                            i = -1;
-                        }
-                        j15Var.j = i2 + i;
-                    }
-                }
-            }
-        }
-    }
-
-    @Override
-    public final void a(qjb qjbVar, RectF rectF) {
-        qjbVar.b = true;
-    }
-
-    public final void b(View view, View view2) {
-        float f;
-        float f2;
-        if (view != null && view2 != null) {
-            ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
-            ViewGroup.LayoutParams layoutParams2 = view2.getLayoutParams();
-            ViewParent parent = view.getParent();
-            float f3 = 0.0f;
-            u1 u1Var = this.b;
-            if (parent != u1Var && (layoutParams instanceof ViewGroup.MarginLayoutParams)) {
-                f = ((ViewGroup.MarginLayoutParams) layoutParams).topMargin;
-            } else {
-                f = 0.0f;
-            }
-            if (view2.getParent() != u1Var && (layoutParams2 instanceof ViewGroup.MarginLayoutParams)) {
-                f2 = ((ViewGroup.MarginLayoutParams) layoutParams2).bottomMargin;
-            } else {
-                f2 = 0.0f;
-            }
-            ViewGroup viewGroup = view2;
-            while ((viewGroup.getParent() instanceof ViewGroup) && viewGroup.getParent() != u1Var) {
-                ViewGroup viewGroup2 = (ViewGroup) viewGroup.getParent();
-                int childCount = viewGroup2.getChildCount() - 1;
-                while (true) {
-                    if (childCount >= 0) {
-                        View childAt = viewGroup2.getChildAt(childCount);
-                        if (childAt.getVisibility() == 8) {
-                            childCount--;
-                        } else if (childAt != viewGroup) {
-                            break;
-                        }
-                    }
-                }
-                f3 += viewGroup2.getPaddingBottom();
-                viewGroup = viewGroup2;
-            }
-            float f4 = f2 + f3;
-            float i = i(view) + u1Var.getX();
-            float j = (j(view) + u1Var.getY()) - f;
-            float width = view.getWidth() + i;
-            float j2 = j(view2) + u1Var.getY() + view2.getHeight() + f4;
-            if (width > i && j2 > j) {
-                int i2 = this.G;
-                int i3 = i2 + 5;
-                float[] fArr = this.F;
-                if (i3 > fArr.length) {
-                    float[] fArr2 = new float[fArr.length << 1];
-                    System.arraycopy(fArr, 0, fArr2, 0, i2);
-                    this.F = fArr2;
-                    fArr = fArr2;
-                }
-                int i4 = this.G;
-                int i5 = i4 + 1;
-                this.G = i5;
-                fArr[i4] = i;
-                int i6 = i4 + 2;
-                this.G = i6;
-                fArr[i5] = j;
-                int i7 = i4 + 3;
-                this.G = i7;
-                fArr[i6] = width;
-                int i8 = i4 + 4;
-                this.G = i8;
-                fArr[i7] = j2;
-                this.G = i4 + 5;
-                fArr[i8] = view.getAlpha();
-            }
-        }
+    public final void b() {
+        super.dismiss();
     }
 
     public final void c() {
-        int i = 0;
-        this.G = 0;
-        ArrayList arrayList = this.N;
-        arrayList.clear();
-        h(this.b, 0.0f, 0.0f);
-        int size = arrayList.size();
-        while (true) {
-            View view = null;
-            View view2 = null;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                View view3 = (View) obj;
-                if (!Objects.equals(view3.getTag(), -33024) && !(view3 instanceof iqb) && !(view3 instanceof lha) && !(view3 instanceof fj4)) {
-                    if (view != null && Math.abs(view2.getAlpha() - view3.getAlpha()) > 0.1f) {
-                        b(view, view2);
-                        view = null;
-                    }
-                    if (view == null) {
-                        view = view3;
-                    }
-                    view2 = view3;
-                } else {
-                    b(view, view2);
-                }
-            }
-            b(view, view2);
-            return;
-        }
+        super.dismiss();
     }
 
-    public final void d(Canvas canvas, int i, float f, float f2, float f3, float f4, RectF rectF) {
-        int i2;
-        if (!rectF.intersects(f, f2, f3, f4)) {
-            return;
-        }
-        int i3 = 0;
-        if ((i & 1) == 0) {
-            i2 = 0;
-        } else {
-            i2 = this.x;
-        }
-        if (i >= 2) {
-            i3 = this.x;
-        }
-        int i4 = this.x;
-        Rect rect = this.h;
-        rect.set(i2, i3, i2 + i4, i4 + i3);
-        RectF rectF2 = this.n;
-        rectF2.set(f, f2, f3, f4);
-        canvas.drawBitmap(this.w, rect, rectF2, this.f);
-    }
-
-    @Override
-    public void dispatchDraw(Canvas canvas) {
-        float f;
-        float f2;
-        float f3;
-        char c;
-        int o = yn2.o(zsb.v0(zsb.a7, this.a), 255);
-        Paint paint = this.d;
-        paint.setColor(o);
-        if (this.y != o) {
-            this.y = o;
-            this.w = null;
-        }
-        c();
-        if (this.E) {
-            float scrollX = getScrollX();
-            float scrollY = getScrollY();
-            float width = scrollX + getWidth();
-            float height = getHeight() + scrollY;
-            u1 u1Var = this.b;
-            float f4 = ksb.f(u1Var.getX(), u1Var.getPaddingLeft(), width, scrollX);
-            float max = Math.max(f4, Math.min(width, (u1Var.getX() + u1Var.getWidth()) - u1Var.getPaddingRight()));
-            char c2 = 0;
-            this.I = 0;
-            for (int i = 0; i < this.G; i += 5) {
-                float max2 = Math.max(scrollY, this.F[i + 1]);
-                float min = Math.min(height, this.F[i + 3]);
-                if (min > max2) {
-                    int i2 = this.I;
-                    int i3 = i2 + 2;
-                    float[] fArr = this.H;
-                    if (i3 > fArr.length) {
-                        float[] fArr2 = new float[fArr.length << 1];
-                        System.arraycopy(fArr, 0, fArr2, 0, i2);
-                        this.H = fArr2;
-                        fArr = fArr2;
-                    }
-                    int i4 = this.I;
-                    int i5 = i4 + 1;
-                    this.I = i5;
-                    fArr[i4] = max2;
-                    this.I = i4 + 2;
-                    fArr[i5] = min;
-                }
-            }
-            for (int i6 = 2; i6 < this.I; i6 += 2) {
-                float[] fArr3 = this.H;
-                float f5 = fArr3[i6];
-                float f6 = fArr3[i6 + 1];
-                int i7 = i6 - 2;
-                while (i7 >= 0) {
-                    float[] fArr4 = this.H;
-                    float f7 = fArr4[i7];
-                    if (f7 > f5) {
-                        fArr4[i7 + 2] = f7;
-                        fArr4[i7 + 3] = fArr4[i7 + 1];
-                        i7 -= 2;
-                    }
-                }
-                float[] fArr5 = this.H;
-                fArr5[i7 + 2] = f5;
-                fArr5[i7 + 3] = f6;
-            }
-            int i8 = 0;
-            int i9 = 0;
-            while (i8 < this.I) {
-                float[] fArr6 = this.H;
-                float f8 = fArr6[i8];
-                float f9 = fArr6[i8 + 1];
-                if (i9 > 0) {
-                    int i10 = i9 - 1;
-                    c = c2;
-                    float f10 = fArr6[i10];
-                    if (f8 <= 1.0f + f10) {
-                        fArr6[i10] = Math.max(f10, f9);
-                        i8 += 2;
-                        c2 = c;
-                    }
-                } else {
-                    c = c2;
-                }
-                int i11 = i9 + 1;
-                fArr6[i9] = f8;
-                i9 += 2;
-                fArr6[i11] = f9;
-                i8 += 2;
-                c2 = c;
-            }
-            char c3 = c2;
-            this.I = i9;
-            if (i9 != 0 && f4 < max) {
-                float[] fArr7 = this.H;
-                float f11 = fArr7[c3];
-                float f12 = fArr7[i9 - 1];
-                if (f11 > scrollY) {
-                    canvas.drawRect(scrollX, scrollY, width, Math.min(height, f11 + 1.0f), paint);
-                }
-                if (f12 < height) {
-                    canvas.drawRect(scrollX, Math.max(scrollY, f12 - 1.0f), width, height, paint);
-                    f = height;
-                } else {
-                    f = height;
-                }
-                float max3 = Math.max(scrollY, f11);
-                float min2 = Math.min(f, f12);
-                if (min2 > max3) {
-                    canvas.drawRect(scrollX, max3, Math.min(width, f4 + 1.0f), min2, paint);
-                    canvas.drawRect(Math.max(scrollX, max - 1.0f), max3, width, min2, paint);
-                }
-                int i12 = 2;
-                while (i12 < this.I) {
-                    float[] fArr8 = this.H;
-                    float f13 = fArr8[i12 - 1];
-                    float f14 = fArr8[i12];
-                    if (f14 > f13) {
-                        f2 = f4;
-                        f3 = max;
-                        canvas.drawRect(f2, Math.max(scrollY, f13 - 1.0f), f3, Math.min(f, f14 + 1.0f), paint);
-                    } else {
-                        f2 = f4;
-                        f3 = max;
-                    }
-                    i12 += 2;
-                    f4 = f2;
-                    max = f3;
-                }
-            } else {
-                canvas.drawRect(scrollX, scrollY, width, height, paint);
-            }
-            g(canvas);
-        } else {
-            g(canvas);
-        }
-        super.dispatchDraw(canvas);
-        float width2 = getWidth() + getScrollX();
-        float height2 = getHeight() + getScrollY();
-        RectF rectF = this.r;
-        rectF.set(getScrollX(), getScrollY(), width2, height2);
-        f(canvas, rectF);
-    }
-
-    @Override
-    public final void e(Canvas canvas, RectF rectF) {
-        RectF rectF2 = this.n;
-        Paint paint = this.e;
-        Matrix matrix = this.s;
-        u1 u1Var = this.b;
-        long uptimeMillis = SystemClock.uptimeMillis();
-        if (this.J && getOverScrollMode() != 2) {
-            canvas.save();
-            try {
-                canvas.clipRect(rectF);
-                if (getMatrix().invert(matrix)) {
-                    canvas.concat(matrix);
-                }
-                canvas.translate(-getX(), -getY());
-                super.drawChild(canvas, this, uptimeMillis);
-                return;
-            } finally {
-            }
-        }
-        int i = zsb.a7;
-        vsb vsbVar = this.a;
-        int o = yn2.o(zsb.v0(i, vsbVar), 255);
-        this.d.setColor(o);
-        if (this.y != o) {
-            this.y = o;
-            this.w = null;
-        }
-        float scrollX = getScrollX();
-        float scrollY = getScrollY();
-        RectF rectF3 = this.r;
-        rectF3.set(rectF);
-        rectF3.offset(scrollX, scrollY);
-        c();
-        int v0 = zsb.v0(zsb.d6, vsbVar);
-        canvas.save();
-        try {
-            canvas.clipRect(rectF);
-            canvas.translate(-scrollX, -scrollY);
-            for (int i2 = 0; i2 < this.G; i2 += 5) {
-                float[] fArr = this.F;
-                int i3 = i2 + 1;
-                int i4 = i2 + 2;
-                int i5 = i2 + 3;
-                if (rectF3.intersects(fArr[i2], fArr[i3], fArr[i4], fArr[i5])) {
-                    paint.setColor(yn2.o(v0, Math.round(Color.alpha(v0) * Math.max(0.0f, Math.min(1.0f, this.F[i2 + 4])))));
-                    float[] fArr2 = this.F;
-                    rectF2.set(fArr2[i2], fArr2[i3], fArr2[i4], fArr2[i5]);
-                    float f = this.c;
-                    canvas.drawRoundRect(rectF2, f, f, paint);
-                }
-            }
-            canvas.save();
-            canvas.translate(u1Var.getX(), u1Var.getY());
-            float x = u1Var.getX();
-            float y = u1Var.getY();
-            for (int i6 = 0; i6 < u1Var.getChildCount(); i6++) {
-                View childAt = u1Var.getChildAt(i6);
-                if (childAt.getVisibility() == 0) {
-                    float x2 = childAt.getX() + x;
-                    float y2 = childAt.getY() + y;
-                    if (rectF3.intersects(x2, y2, childAt.getWidth() + x2, childAt.getHeight() + y2)) {
-                        u1Var.drawChild(canvas, childAt, uptimeMillis);
-                    }
-                }
-            }
-            canvas.restore();
-            f(canvas, rectF3);
-        } finally {
-        }
-    }
-
-    public final void f(Canvas canvas, RectF rectF) {
-        if (this.G != 0) {
-            float f = this.c;
-            if (f > 0.0f) {
-                int max = Math.max(1, (int) Math.ceil(f));
-                if (this.w == null || this.x != max) {
-                    this.x = max;
-                    int i = max << 1;
-                    this.w = Bitmap.createBitmap(i, i, Bitmap.Config.ARGB_8888);
-                    Canvas canvas2 = new Canvas(this.w);
-                    canvas2.drawColor(this.d.getColor());
-                    Paint paint = new Paint(1);
-                    paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-                    float f2 = max;
-                    canvas2.drawCircle(f2, f2, f, paint);
-                }
-                for (int i2 = 0; i2 < this.G; i2 += 5) {
-                    float[] fArr = this.F;
-                    float f3 = fArr[i2];
-                    float f4 = fArr[i2 + 1];
-                    float f5 = fArr[i2 + 2];
-                    float f6 = fArr[i2 + 3];
-                    float f7 = this.x;
-                    d(canvas, 0, f3, f4, f3 + f7, f4 + f7, rectF);
-                    float f8 = this.x;
-                    d(canvas, 1, f5 - f8, f4, f5, f4 + f8, rectF);
-                    float f9 = this.x;
-                    d(canvas, 2, f3, f6 - f9, f3 + f9, f6, rectF);
-                    float f10 = this.x;
-                    d(canvas, 3, f5 - f10, f6 - f10, f5, f6, rectF);
-                }
-            }
-        }
-    }
-
-    public final void g(Canvas canvas) {
-        int k;
-        float width = getWidth() + getScrollX();
-        float height = getHeight() + getScrollY();
-        RectF rectF = this.r;
-        rectF.set(getScrollX(), getScrollY(), width, height);
-        for (int i = 0; i < this.G; i += 5) {
-            float[] fArr = this.F;
-            int i2 = i + 1;
-            int i3 = i + 2;
-            int i4 = i + 3;
-            if (rectF.intersects(fArr[i], fArr[i2], fArr[i3], fArr[i4])) {
-                float f = this.F[i + 4];
-                int v0 = zsb.v0(zsb.d6, this.a);
-                int round = Math.round(Math.max(0.0f, Math.min(1.0f, f)) * Color.alpha(v0));
-                if (!this.E) {
-                    k = yn2.o(v0, round);
-                } else {
-                    k = yn2.k(yn2.o(v0, round), this.d.getColor());
-                }
-                Paint paint = this.e;
-                paint.setColor(k);
-                float[] fArr2 = this.F;
-                canvas.drawRect(fArr2[i], fArr2[i2], fArr2[i3], fArr2[i4], paint);
-            }
-        }
-    }
-
-    public final void h(LinearLayout linearLayout, float f, float f2) {
-        for (int i = 0; i < linearLayout.getChildCount(); i++) {
-            View childAt = linearLayout.getChildAt(i);
-            if (childAt.getVisibility() == 0) {
-                if (childAt instanceof LinearLayout) {
-                    LinearLayout linearLayout2 = (LinearLayout) childAt;
-                    if (linearLayout2.getOrientation() == 1) {
-                        u1 u1Var = this.b;
-                        if (childAt.getX() + f <= u1Var.getPaddingLeft() && childAt.getX() + f + childAt.getWidth() >= u1Var.getWidth() - u1Var.getPaddingRight()) {
-                            h(linearLayout2, childAt.getX() + f, childAt.getY() + f2);
+    public final void d() {
+        if (!this.I) {
+            g56 g56Var = this.b;
+            if (g56Var.getWidth() > 0) {
+                yc2 yc2Var = this.P;
+                if (yc2Var != null) {
+                    int[] iArr = new int[2];
+                    yc2Var.getLocationOnScreen(iArr);
+                    int width = g56Var.getWidth();
+                    lt5 lt5Var = this.e;
+                    this.G = (iArr[0] - this.e.a) - ((((width - lt5Var.a) - lt5Var.c) - this.P.getWidth()) / 2.0f);
+                    int height = g56Var.getHeight();
+                    lt5 lt5Var2 = this.e;
+                    this.H = of4.y(((height - lt5Var2.b) - lt5Var2.d) - this.P.getHeight(), this.L, 2.0f, iArr[1] - this.e.b);
+                    if (!this.K) {
+                        this.K = true;
+                        float i = (Utilities.i((this.P.getHeight() / 2.0f) + iArr[1], g56Var.getHeight() * 0.7f, g56Var.getHeight() * 0.3f) - (this.P.getHeight() / 2.0f)) - ((g56Var.getHeight() - this.P.getHeight()) / 2.0f);
+                        this.J = i;
+                        if (this.T) {
+                            this.J = 0.0f;
+                        } else {
+                            this.J = gl.S1(0.0f, i, 0.78f);
                         }
                     }
+                    e();
+                } else {
+                    this.H = 0.0f;
+                    this.G = 0.0f;
                 }
-                this.N.add(childAt);
+                this.I = true;
             }
         }
     }
 
-    public final float i(View view) {
-        if (view == this.b) {
-            return 0.0f;
+    @Override
+    public final void dismiss() {
+        d3a d3aVar;
+        if (!this.c0) {
+            hd hdVar = this.d0;
+            if (hdVar != null) {
+                hdVar.dismiss();
+                this.d0 = null;
+            }
+            this.c0 = true;
+            lj5 lj5Var = this.y;
+            if (lj5Var != null) {
+                lj5Var.f(true);
+            }
+            okc okcVar = this.x;
+            if (okcVar != null) {
+                okcVar.f0();
+                this.x.l0();
+                this.x = null;
+            }
+            if (!this.T && (d3aVar = this.O) != null && d3aVar.getSeekBarWaveform() != null) {
+                r3a seekBarWaveform = this.O.getSeekBarWaveform();
+                seekBarWaveform.L = this.s;
+                yc2 yc2Var = seekBarWaveform.n;
+                if (yc2Var != null) {
+                    yc2Var.invalidate();
+                }
+            }
+            this.I = false;
+            d();
+            a(false, new z2a(this, (byte) 3));
+            g56 g56Var = this.b;
+            g56Var.invalidate();
+            xf2 xf2Var = this.Z;
+            if (xf2Var != null) {
+                yc2 yc2Var2 = this.P;
+                if (yc2Var2 != null) {
+                    yc2Var2.Bb = true;
+                }
+                gl.d3(xf2Var);
+                this.Z = null;
+                ksb ksbVar = new ksb(this.a, null);
+                this.d = ksbVar;
+                g56Var.addView(ksbVar, uxe.e(-1, -1, 119));
+                ksb ksbVar2 = this.d;
+                d3a d3aVar2 = this.O;
+                z2a z2aVar = new z2a(this, (byte) 1);
+                isb isbVar = ksbVar2.a;
+                if (isbVar != null) {
+                    isbVar.b(1.5f, d3aVar2, z2aVar);
+                    Choreographer.getInstance().postFrameCallback(ksbVar2.b);
+                } else {
+                    jsb jsbVar = new jsb(d3aVar2, z2aVar);
+                    jsbVar.g = 1.5f;
+                    ksbVar2.c.add(jsbVar);
+                }
+                WindowManager.LayoutParams attributes = getWindow().getAttributes();
+                attributes.flags |= 16;
+                getWindow().setAttributes(attributes);
+            }
+            lu3 lu3Var = this.F;
+            if (lu3Var != null) {
+                PowerManager.WakeLock wakeLock = lu3Var.h;
+                SensorManager sensorManager = lu3Var.a;
+                if (lu3Var.n) {
+                    Sensor sensor = lu3Var.f;
+                    if (sensor != null) {
+                        sensorManager.unregisterListener(lu3Var, sensor);
+                    }
+                    Sensor sensor2 = lu3Var.e;
+                    if (sensor2 != null) {
+                        sensorManager.unregisterListener(lu3Var, sensor2);
+                    }
+                    Sensor sensor3 = lu3Var.d;
+                    if (sensor3 != null) {
+                        sensorManager.unregisterListener(lu3Var, sensor3);
+                    }
+                    sensorManager.unregisterListener(lu3Var, lu3Var.c);
+                    if (wakeLock != null && wakeLock.isHeld()) {
+                        wakeLock.release();
+                    }
+                    lu3Var.n = false;
+                }
+            }
         }
-        if (!(view.getParent() instanceof View)) {
-            return view.getX();
-        }
-        return view.getX() + i((View) view.getParent());
     }
 
-    public final float j(View view) {
-        if (view == this.b) {
-            return 0.0f;
+    public final void e() {
+        if (this.d == null) {
+            this.O.setTranslationX(gl.S1(this.G, 0.0f, this.s));
+            this.O.setTranslationY(gl.S1(this.H, this.J, this.s));
+            lj5 lj5Var = this.y;
+            if (lj5Var != null) {
+                lj5Var.setTranslationX(gl.S1(this.G, 0.0f, this.s));
+                this.y.setTranslationY(gl.S1(this.H, this.J, this.s));
+            }
         }
-        if (!(view.getParent() instanceof View)) {
-            return view.getY();
-        }
-        return view.getY() + j((View) view.getParent());
-    }
-
-    public final void k() {
-        setOverscrolling(false);
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        removeCallbacks(this.L);
-        setOverscrolling(false);
-        super.onDetachedFromWindow();
+    public final void onBackPressed() {
+        a87 a87Var;
+        int i;
+        int i2;
+        hd hdVar = this.d0;
+        if (hdVar != null) {
+            hdVar.dismiss();
+            this.d0 = null;
+        } else if (!this.c0 && (a87Var = this.N) != null && !a87Var.O3()) {
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.M, getContext());
+            if (this.T) {
+                i = 2131743239;
+            } else {
+                i = 2131743161;
+            }
+            String M0 = ve6.M0(i, null);
+            hd hdVar2 = alertDialog$Builder.a;
+            hdVar2.S = M0;
+            if (this.T) {
+                i2 = 2131743240;
+            } else {
+                i2 = 2131743162;
+            }
+            hdVar2.U = ve6.M0(i2, null);
+            alertDialog$Builder.j(ve6.M0(2131751728, null), new b3a(this, (byte) 1));
+            alertDialog$Builder.g(ve6.M0(2131751555, null), new b3a(this, (byte) 2));
+            this.d0 = hdVar2;
+            hdVar2.show();
+            TextView textView = (TextView) this.d0.c(-2);
+            if (textView != null) {
+                aub.X(textView, ctb.q7, null);
+            }
+        } else {
+            super.onBackPressed();
+        }
     }
 
     @Override
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        super.onScrollChanged(i, i2, i3, i4);
-        ArrayList arrayList = this.M;
-        int size = arrayList.size();
-        int i5 = 0;
-        while (i5 < size) {
-            Object obj = arrayList.get(i5);
-            i5++;
-            ((Runnable) obj).run();
-        }
-        invalidate();
-        this.b.invalidate();
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        Window window = getWindow();
+        window.setWindowAnimations(2131755178);
+        ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -1);
+        g56 g56Var = this.b;
+        setContentView(g56Var, layoutParams);
+        WindowManager.LayoutParams attributes = window.getAttributes();
+        attributes.width = -1;
+        attributes.height = -1;
+        attributes.gravity = 119;
+        attributes.dimAmount = 0.0f;
+        int i = attributes.flags & (-3);
+        attributes.softInputMode = 48;
+        attributes.flags = (-2013069056) | i;
+        boolean z = r11.a;
+        attributes.flags = i | (-2013060864);
+        gl.g2();
+        attributes.flags |= 1152;
+        window.setAttributes(attributes);
+        g56Var.setSystemUiVisibility(1284);
+        gl.k3(g56Var, !ctb.I.o());
     }
 
     @Override
-    public final boolean overScrollBy(int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, boolean z) {
-        long j = i4 + i2;
-        if (getOverScrollMode() != 2 && (j < 0 || j > i6)) {
-            setOverscrolling(true);
-            j0a j0aVar = this.L;
-            removeCallbacks(j0aVar);
-            postDelayed(j0aVar, 500L);
+    public final void show() {
+        if (gl.L1(getContext())) {
+            super.show();
+            yc2 yc2Var = this.P;
+            if (yc2Var != null) {
+                yc2Var.setVisibility(4);
+            }
+            gl.k2(new yv9(this, yc2Var, (byte) 2), 14.0f);
+            this.X = true;
+            a(true, null);
+            tm1 tm1Var = this.Y;
+            if (tm1Var != null) {
+                gl.d3(tm1Var);
+                this.Y = null;
+            }
+            lu3 lu3Var = this.F;
+            if (lu3Var != null) {
+                PowerManager.WakeLock wakeLock = lu3Var.h;
+                SensorManager sensorManager = lu3Var.a;
+                if (!lu3Var.n) {
+                    Sensor sensor = lu3Var.f;
+                    if (sensor != null) {
+                        sensorManager.registerListener(lu3Var, sensor, 30000);
+                    }
+                    Sensor sensor2 = lu3Var.e;
+                    if (sensor2 != null) {
+                        sensorManager.registerListener(lu3Var, sensor2, 30000);
+                    }
+                    Sensor sensor3 = lu3Var.d;
+                    if (sensor3 != null) {
+                        sensorManager.registerListener(lu3Var, sensor3, 30000);
+                    }
+                    sensorManager.registerListener(lu3Var, lu3Var.c, 3);
+                    if (wakeLock != null && Build.MANUFACTURER.equalsIgnoreCase("samsung")) {
+                        wakeLock.acquire();
+                    }
+                    lu3Var.n = true;
+                }
+            }
         }
-        return super.overScrollBy(i, i2, i3, i4, i5, i6, i7, i8, z);
-    }
-
-    public void setDrawBackground(boolean z) {
-        if (this.E == z) {
-            return;
-        }
-        this.E = z;
-        invalidate();
     }
 }

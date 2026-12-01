@@ -31,7 +31,7 @@ public final class hw0 implements Runnable {
                     tL_messages_prolongWebView.query_id = ix0Var.L;
                     tL_messages_prolongWebView.silent = false;
                     if (ix0Var.M != 0) {
-                        kca.B(ix0Var.I);
+                        nca.B(ix0Var.I);
                         int i2 = ix0Var.M;
                         TLRPC.TL_inputReplyToMessage tL_inputReplyToMessage = new TLRPC.TL_inputReplyToMessage();
                         tL_inputReplyToMessage.reply_to_msg_id = i2;
@@ -75,7 +75,7 @@ public final class hw0 implements Runnable {
                 int i3 = (zw0Var.getSwipeOffsetY() > 0.0f ? 1 : (zw0Var.getSwipeOffsetY() == 0.0f ? 0 : -1));
                 Paint paint = ix0Var.Q;
                 if (i3 > 0) {
-                    paint.setAlpha((int) ((1.0f - xye.a(zw0Var.getSwipeOffsetY() / zw0Var.getHeight(), 0.0f, 1.0f)) * 64.0f));
+                    paint.setAlpha((int) ((1.0f - aze.a(zw0Var.getSwipeOffsetY() / zw0Var.getHeight(), 0.0f, 1.0f)) * 64.0f));
                 } else {
                     paint.setAlpha(64);
                 }
@@ -86,11 +86,11 @@ public final class hw0 implements Runnable {
                         i = 1;
                     }
                     float f = i * 100.0f;
-                    qua quaVar = ix0Var.d;
-                    rua ruaVar = quaVar.m;
-                    if (((float) ruaVar.i) != f) {
-                        ruaVar.i = f;
-                        quaVar.h();
+                    tua tuaVar = ix0Var.d;
+                    uua uuaVar = tuaVar.m;
+                    if (((float) uuaVar.i) != f) {
+                        uuaVar.i = f;
+                        tuaVar.h();
                     }
                 }
                 if (ix0Var.f0) {
@@ -117,13 +117,13 @@ public final class hw0 implements Runnable {
                 ax0Var.v("settings_button_pressed", null);
                 return;
             case 11:
-                nv6.d0(ix0Var.I).z0(ix0Var.J, nv6.f2 ? 1 : 0, null);
+                ov6.d0(ix0Var.I).z0(ix0Var.J, ov6.f2 ? 1 : 0, null);
                 return;
             case 12:
-                y01.u(ix0Var.getContext(), ue6.M0(2131752866, null));
+                y01.u(ix0Var.getContext(), ve6.M0(2131752866, null));
                 return;
             case 13:
-                fg9.z0(ix0Var.I, ix0Var.getContext(), new p31(a21.a(ix0Var.getContext()), ix0Var.G), ix0Var.J);
+                ig9.z0(ix0Var.I, ix0Var.getContext(), new p31(a21.a(ix0Var.getContext()), ix0Var.G), ix0Var.J);
                 return;
             case 14:
                 ix0.l(ix0Var.I, ix0Var.J, new hw0(ix0Var, (byte) 15));

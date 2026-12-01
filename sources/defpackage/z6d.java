@@ -1,100 +1,200 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.os.Build;
-import android.view.View;
-import android.view.animation.PathInterpolator;
-import android.widget.FrameLayout;
-import java.util.Iterator;
-import java.util.List;
-import java.util.WeakHashMap;
-public class z6d {
-    public static final RectF e = new RectF();
-    public static final Rect f = new Rect();
-    public b8d a;
-    public final FrameLayout b;
-    public int c;
-    public final hd9 d = new hd9(0, false);
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.text.Layout;
+public final class z6d extends Layout {
+    public final y6d a;
 
-    public z6d(FrameLayout frameLayout) {
-        this.b = frameLayout;
-        WeakHashMap weakHashMap = imc.a;
-        if (Build.VERSION.SDK_INT >= 30) {
-            k7d.g(frameLayout, this);
-            return;
-        }
-        PathInterpolator pathInterpolator = i7d.e;
-        View.OnApplyWindowInsetsListener h7dVar = new h7d(frameLayout, this);
-        frameLayout.setTag(2131296700, h7dVar);
-        if (frameLayout.getTag(2131296688) == null && frameLayout.getTag(2131296689) == null) {
-            frameLayout.setOnApplyWindowInsetsListener(h7dVar);
-        }
+    public z6d(y6d y6dVar) {
+        super(y6dVar.a, a7d.b, Math.max(1, y6dVar.d), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f);
+        this.a = y6dVar;
     }
 
-    public static b8d a(b8d b8dVar, View view, View view2) {
-        if (view != null && view2 != null && b8dVar != null) {
-            RectF rectF = e;
-            if (xnc.c(view, view2, rectF)) {
-                Rect rect = f;
-                rectF.round(rect);
-                int i = rect.left;
-                int i2 = rect.top;
-                int width = view2.getWidth() - rect.right;
-                int height = view2.getHeight() - rect.bottom;
-                if (i == 0 && i2 == 0 && width == 0 && height == 0) {
-                    return b8dVar;
-                }
-                return b8dVar.a.m(Math.max(0, i), Math.max(0, i2), Math.max(0, width), Math.max(0, height));
-            }
-            return null;
-        }
+    @Override
+    public final int getBottomPadding() {
+        return 0;
+    }
+
+    @Override
+    public final int getEllipsisCount(int i) {
+        return 0;
+    }
+
+    @Override
+    public final int getEllipsisStart(int i) {
+        return 0;
+    }
+
+    @Override
+    public final boolean getLineContainsTab(int i) {
+        return false;
+    }
+
+    @Override
+    public final int getLineCount() {
+        return this.a.g.length;
+    }
+
+    @Override
+    public final int getLineDescent(int i) {
+        return 0;
+    }
+
+    @Override
+    public final Layout.Directions getLineDirections(int i) {
         return null;
     }
 
-    public void b(m7d m7dVar) {
-        int i = this.c;
-        if (i != 0) {
-            int i2 = i - 1;
-            this.c = i2;
-            if (i2 == 0) {
-                Iterator it = this.d.iterator();
-                while (it.hasNext()) {
-                    ((y6d) it.next()).P();
+    @Override
+    public final int getLineForOffset(int i) {
+        int i2 = 0;
+        while (true) {
+            y6d y6dVar = this.a;
+            float[][] fArr = y6dVar.g;
+            if (i2 < fArr.length) {
+                int i3 = i2 + 1;
+                if (i < y6dVar.e[i3]) {
+                    return i2;
+                }
+                i2 = i3;
+            } else {
+                return fArr.length - 1;
+            }
+        }
+    }
+
+    @Override
+    public final float getLineLeft(int i) {
+        float[][] fArr = this.a.g;
+        return fArr[Math.max(0, Math.min(i, fArr.length - 1))][0];
+    }
+
+    @Override
+    public final float getLineMax(int i) {
+        return getLineRight(i);
+    }
+
+    @Override
+    public final float getLineRight(int i) {
+        float[][] fArr = this.a.g;
+        float[] fArr2 = fArr[Math.max(0, Math.min(i, fArr.length - 1))];
+        return fArr2[fArr2.length - 1];
+    }
+
+    @Override
+    public final int getLineStart(int i) {
+        y6d y6dVar = this.a;
+        return y6dVar.e[Math.max(0, Math.min(i, y6dVar.g.length))];
+    }
+
+    @Override
+    public final int getLineTop(int i) {
+        y6d y6dVar = this.a;
+        return y6dVar.f[Math.max(0, Math.min(i, y6dVar.g.length))];
+    }
+
+    @Override
+    public final float getLineWidth(int i) {
+        return getLineRight(i) - getLineLeft(i);
+    }
+
+    @Override
+    public final int getOffsetForHorizontal(int i, float f) {
+        float[][] fArr;
+        y6d y6dVar = this.a;
+        int max = Math.max(0, Math.min(i, y6dVar.g.length - 1));
+        float[] fArr2 = y6dVar.g[max];
+        int[] iArr = y6dVar.e;
+        int i2 = iArr[max + 1] - iArr[max];
+        int i3 = 0;
+        for (int i4 = 0; i4 <= i2 && i4 < fArr2.length; i4++) {
+            if (i4 < i2) {
+                int i5 = i4 + 1;
+                if (f >= (fArr2[i4] + fArr2[i5]) / 2.0f) {
+                    i3 = i5;
                 }
             }
         }
+        if (i3 == i2 && i2 > 0 && max < fArr.length - 1 && Character.isWhitespace(y6dVar.a.charAt((iArr[max] + i2) - 1))) {
+            i3--;
+        }
+        return iArr[max] + i3;
     }
 
-    public final void d(b8d b8dVar, List list) {
-        Iterator it = list.iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            i |= ((m7d) it.next()).a.c();
-        }
-        if (xyd.a(i, 8)) {
-            Iterator it2 = this.d.iterator();
-            while (it2.hasNext()) {
-                y6d y6dVar = (y6d) it2.next();
-                b8d a = a(b8dVar, y6dVar.R(), this.b);
-                if (a != null) {
-                    y6dVar.o(a);
+    @Override
+    public final int getParagraphDirection(int i) {
+        return 1;
+    }
+
+    @Override
+    public final float getPrimaryHorizontal(int i) {
+        int lineForOffset = getLineForOffset(i);
+        y6d y6dVar = this.a;
+        float[] fArr = y6dVar.g[lineForOffset];
+        return fArr[Math.max(0, Math.min(i - y6dVar.e[lineForOffset], fArr.length - 1))];
+    }
+
+    @Override
+    public final float getSecondaryHorizontal(int i) {
+        return getPrimaryHorizontal(i);
+    }
+
+    @Override
+    public final void getSelectionPath(int i, int i2, Path path) {
+        float lineLeft;
+        float lineRight;
+        Path path2;
+        path.reset();
+        if (i != i2) {
+            if (i2 < i) {
+                i2 = i;
+                i = i2;
+            }
+            int lineForOffset = getLineForOffset(i);
+            int lineForOffset2 = getLineForOffset(i2);
+            int i3 = lineForOffset;
+            while (i3 <= lineForOffset2) {
+                if (i3 == lineForOffset) {
+                    lineLeft = getPrimaryHorizontal(i);
+                } else {
+                    lineLeft = getLineLeft(i3);
                 }
+                float f = lineLeft;
+                if (i3 == lineForOffset2) {
+                    lineRight = getPrimaryHorizontal(i2);
+                } else {
+                    lineRight = getLineRight(i3);
+                }
+                float f2 = lineRight;
+                if (f2 > f) {
+                    path2 = path;
+                    path2.addRect(f, getLineTop(i3), f2, getLineTop(i3 + 1), Path.Direction.CW);
+                } else {
+                    path2 = path;
+                }
+                i3++;
+                path = path2;
             }
         }
     }
 
-    public thb e(m7d m7dVar, thb thbVar) {
-        if (this.c == 0) {
-            Iterator it = this.d.iterator();
-            while (it.hasNext()) {
-                ((y6d) it.next()).w();
-            }
-        }
-        this.c++;
-        return thbVar;
+    @Override
+    public final int getTopPadding() {
+        return 0;
     }
 
-    public void c(m7d m7dVar) {
+    @Override
+    public final boolean isRtlCharAt(int i) {
+        return false;
+    }
+
+    @Override
+    public final void draw(Canvas canvas, Path path, Paint paint, int i) {
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
     }
 }

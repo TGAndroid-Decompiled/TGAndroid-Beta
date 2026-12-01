@@ -1,10 +1,17 @@
 package defpackage;
-public abstract class h0e {
-    public static final i06 a(i06 i06Var) {
-        i06Var.getClass();
-        if (i06Var.d().c()) {
-            return i06Var;
+public final class h0e implements gv7 {
+    public static final h0e a = new Object();
+
+    static {
+        nsb.z(nsb.p(tid.class, nsb.t(nsb.p(tid.class, new mhd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
         }
-        return new fu7(i06Var);
+        throw new ClassCastException();
     }
 }

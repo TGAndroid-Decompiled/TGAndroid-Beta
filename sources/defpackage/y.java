@@ -11,7 +11,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ArticleViewer$WindowView;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
-public final class y extends lc9 {
+public final class y extends oc9 {
     public final byte a;
     public final Object b;
 
@@ -23,12 +23,12 @@ public final class y extends lc9 {
 
     @Override
     public final void a(RecyclerView recyclerView, int i) {
-        ab9 ab9Var;
-        ab9 ab9Var2;
-        ab9 ab9Var3;
+        db9 db9Var;
+        db9 db9Var2;
+        db9 db9Var3;
         int top;
-        ab9 ab9Var4;
-        ab9 ab9Var5;
+        db9 db9Var4;
+        db9 db9Var5;
         int top2;
         byte b = this.a;
         boolean z = false;
@@ -47,8 +47,8 @@ public final class y extends lc9 {
                     int M = gl.M(13.0f);
                     int i2 = s20Var.p2;
                     int i3 = s20Var.r0;
-                    if (((i2 - i3) - M) + i3 < a.getCurrentActionBarHeight() && a20Var.canScrollVertically(1) && (ab9Var = (ab9) a20Var.L(s20Var.k2 ? 1 : 0)) != null) {
-                        View view = ab9Var.a;
+                    if (((i2 - i3) - M) + i3 < a.getCurrentActionBarHeight() && a20Var.canScrollVertically(1) && (db9Var = (db9) a20Var.L(s20Var.k2 ? 1 : 0)) != null) {
+                        View view = db9Var.a;
                         if (view.getTop() > gl.M(7.0f)) {
                             a20Var.A0(0, view.getTop() - gl.M(7.0f), null);
                             return;
@@ -89,8 +89,8 @@ public final class y extends lc9 {
                 if (i == 0) {
                     int q0 = j22Var.q0();
                     int i4 = j22Var.s;
-                    if (((j22Var.f3.b[0] - i4) - q0) + i4 < j22Var.N0() && (ab9Var2 = (ab9) euVar.L(0)) != null) {
-                        View view2 = ab9Var2.a;
+                    if (((j22Var.f3.b[0] - i4) - q0) + i4 < j22Var.N0() && (db9Var2 = (db9) euVar.L(0)) != null) {
+                        View view2 = db9Var2.a;
                         if (view2.getTop() > gl.M(7.0f)) {
                             euVar.A0(0, view2.getTop() - gl.M(7.0f), null);
                             return;
@@ -107,7 +107,7 @@ public final class y extends lc9 {
                 if (i == 0) {
                     int q02 = j22Var2.q0();
                     int i5 = j22Var2.s;
-                    if (((j22Var2.f3.b[0] - i5) - q02) + i5 < j22Var2.N0() && (ab9Var3 = (ab9) d42Var.L(0)) != null && (top = (ab9Var3.a.getTop() - j22Var2.T.c) - j22Var2.N0()) > 0) {
+                    if (((j22Var2.f3.b[0] - i5) - q02) + i5 < j22Var2.N0() && (db9Var3 = (db9) d42Var.L(0)) != null && (top = (db9Var3.a.getTop() - j22Var2.T.c) - j22Var2.N0()) > 0) {
                         d42Var.A0(0, top, null);
                     }
                 }
@@ -121,15 +121,15 @@ public final class y extends lc9 {
                 return;
             case 21:
                 q42 q42Var = (q42) obj;
-                qb9 qb9Var = q42Var.K;
+                tb9 tb9Var = q42Var.K;
                 j22 j22Var3 = q42Var.d;
                 if (i == 0) {
                     int q03 = j22Var3.q0();
                     int i6 = j22Var3.s;
-                    if (((j22Var3.f3.b[0] - i6) - q03) + i6 < j22Var3.N0() && (ab9Var4 = (ab9) qb9Var.L(0)) != null) {
-                        View view3 = ab9Var4.a;
+                    if (((j22Var3.f3.b[0] - i6) - q03) + i6 < j22Var3.N0() && (db9Var4 = (db9) tb9Var.L(0)) != null) {
+                        View view3 = db9Var4.a;
                         if (view3.getTop() > gl.M(7.0f)) {
-                            qb9Var.A0(0, view3.getTop() - gl.M(7.0f), null);
+                            tb9Var.A0(0, view3.getTop() - gl.M(7.0f), null);
                             return;
                         }
                         return;
@@ -139,13 +139,13 @@ public final class y extends lc9 {
                 return;
             case 22:
                 b82 b82Var = (b82) obj;
-                ptb ptbVar = b82Var.L;
+                stb stbVar = b82Var.L;
                 j22 j22Var4 = b82Var.d;
                 if (i == 0) {
                     int q04 = j22Var4.q0();
                     int i7 = j22Var4.s;
-                    if (((j22Var4.f3.b[0] - i7) - q04) + i7 < j22Var4.N0() && (ab9Var5 = (ab9) ptbVar.L(1)) != null && (top2 = (ab9Var5.a.getTop() - j22Var4.T.c) - gl.M(65.0f)) > 0) {
-                        ptbVar.A0(0, top2, null);
+                    if (((j22Var4.f3.b[0] - i7) - q04) + i7 < j22Var4.N0() && (db9Var5 = (db9) stbVar.L(1)) != null && (top2 = (db9Var5.a.getTop() - j22Var4.T.c) - gl.M(65.0f)) > 0) {
+                        stbVar.A0(0, top2, null);
                     }
                     int i8 = b82Var.i1;
                     if (i8 >= 0) {
@@ -177,8 +177,8 @@ public final class y extends lc9 {
     public final void b(RecyclerView recyclerView, int i, int i2) {
         float f;
         qj4 qj4Var;
-        lj5 lj5Var;
-        vc9 U;
+        mj5 mj5Var;
+        yc9 U;
         byte b = this.a;
         int i3 = 0;
         int i4 = 0;
@@ -230,20 +230,20 @@ public final class y extends lc9 {
                 return;
             case 5:
                 s20 s20Var = (s20) obj;
-                a86 a86Var = s20Var.o1;
+                b86 b86Var = s20Var.o1;
                 s20Var.P0();
                 s20Var.O0();
                 if (!s20Var.l1) {
-                    int K0 = a86Var.K0();
+                    int K0 = b86Var.K0();
                     if (s20Var.k2) {
                         K0 = Math.max(0, K0 - 1);
                     }
                     if (K0 != -1) {
-                        i3 = Math.abs(a86Var.M0() - K0) + 1;
+                        i3 = Math.abs(b86Var.M0() - K0) + 1;
                     }
                     int b2 = recyclerView.getAdapter().b();
                     MediaController.z();
-                    if (sja.K0) {
+                    if (vja.K0) {
                         if (K0 < 10) {
                             MediaController.z().S();
                             return;
@@ -299,7 +299,7 @@ public final class y extends lc9 {
                 }
                 return;
             case 9:
-                ((sra) obj).invalidate();
+                ((vra) obj).invalidate();
                 return;
             case 10:
                 ((s41) obj).l0();
@@ -342,7 +342,7 @@ public final class y extends lc9 {
                 long j = bh1Var.S;
                 while (true) {
                     if (i4 < bh1Var.c.getChildCount()) {
-                        if (!(bh1Var.c.getChildAt(i4) instanceof rm4)) {
+                        if (!(bh1Var.c.getChildAt(i4) instanceof sm4)) {
                             i4++;
                         }
                     } else if (recyclerView.canScrollVertically(1)) {
@@ -391,7 +391,7 @@ public final class y extends lc9 {
                 l32 l32Var = p42Var.Q;
                 p42Var.d.q1(p42Var, i2);
                 p42Var.m0();
-                yb9 adapter = p42Var.K.getAdapter();
+                bc9 adapter = p42Var.K.getAdapter();
                 o42 o42Var = p42Var.P;
                 if (adapter == o42Var) {
                     int K02 = l32Var.K0();
@@ -420,14 +420,14 @@ public final class y extends lc9 {
                 b82Var.d.q1(b82Var, i2);
                 t72 t72Var = b82Var.O;
                 if (t72Var != null && t72Var.s) {
-                    xjb delegate = t72Var.getDelegate();
-                    if (delegate instanceof lm8) {
-                        ptb ptbVar = b82Var.L;
-                        View G = ptbVar.G((lm8) delegate);
+                    akb delegate = t72Var.getDelegate();
+                    if (delegate instanceof om8) {
+                        stb stbVar = b82Var.L;
+                        View G = stbVar.G((om8) delegate);
                         if (G == null) {
                             U = null;
                         } else {
-                            U = ptbVar.U(G);
+                            U = stbVar.U(G);
                         }
                         if (U != null) {
                             View view = U.a;
@@ -447,8 +447,8 @@ public final class y extends lc9 {
                         t72Var.f();
                     }
                 }
-                if (i2 != 0 && (lj5Var = b82Var.P) != null) {
-                    lj5Var.a();
+                if (i2 != 0 && (mj5Var = b82Var.P) != null) {
+                    mj5Var.a();
                     return;
                 }
                 return;

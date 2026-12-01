@@ -6,7 +6,7 @@ import android.util.Log;
 import java.io.File;
 import org.json.JSONException;
 import org.json.JSONObject;
-public final class w20 implements uof {
+public final class w20 implements xof {
     public long a;
     public Object b;
     public Object c;
@@ -55,13 +55,13 @@ public final class w20 implements uof {
     public final x20 a() {
         Object obj;
         boolean z;
-        if (!((zwb) this.b).p() && (obj = this.c) != null) {
-            if (((zwb) this.b).b(obj) != -1) {
+        if (!((cxb) this.b).p() && (obj = this.c) != null) {
+            if (((cxb) this.b).b(obj) != -1) {
                 z = true;
             } else {
                 z = false;
             }
-            u1f.f(z);
+            x1f.f(z);
         }
         return new x20(this);
     }
@@ -70,18 +70,18 @@ public final class w20 implements uof {
     public final px zza() {
         long j = this.a;
         ?? obj = new Object();
-        obj.c = aff.TYPE_THIN;
-        jxd jxdVar = new jxd((byte) 11);
-        jxdVar.d = ((bxe) this.b).e.a();
-        jxdVar.b = (rff) this.c;
-        jxdVar.c = Long.valueOf((SystemClock.elapsedRealtime() - j) & Long.MAX_VALUE);
-        obj.e = new qlf(jxdVar);
-        return new px((df4) obj, 0);
+        obj.c = dff.TYPE_THIN;
+        mxd mxdVar = new mxd((byte) 11);
+        mxdVar.d = ((exe) this.b).e.a();
+        mxdVar.b = (uff) this.c;
+        mxdVar.c = Long.valueOf((SystemClock.elapsedRealtime() - j) & Long.MAX_VALUE);
+        obj.e = new tlf(mxdVar);
+        return new px((ef4) obj, 0);
     }
 
     public w20() {
         this.a = 0L;
-        this.b = zwb.a;
+        this.b = cxb.a;
         this.c = null;
     }
 

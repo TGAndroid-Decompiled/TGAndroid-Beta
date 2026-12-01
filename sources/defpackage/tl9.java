@@ -1,33 +1,10 @@
 package defpackage;
-public final class tl9 implements Runnable {
-    public final byte a;
-    public final en9 b;
-    public final int c;
+public final class tl9 {
+    public final sl9[] a;
+    public final rl9 b;
 
-    public tl9(en9 en9Var, int i, byte b) {
-        this.a = b;
-        this.b = en9Var;
-        this.c = i;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        en9 en9Var = this.b;
-        switch (b) {
-            case 0:
-                en9Var.k4(i);
-                return;
-            case 1:
-                en9Var.j4(i);
-                return;
-            case 2:
-                en9Var.l4(i);
-                return;
-            default:
-                en9Var.scrollBy(0, i);
-                return;
-        }
+    public tl9(sl9[] sl9VarArr, rl9 rl9Var) {
+        this.a = sl9VarArr;
+        this.b = rl9Var;
     }
 }

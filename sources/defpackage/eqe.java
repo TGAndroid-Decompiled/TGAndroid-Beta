@@ -1,21 +1,17 @@
 package defpackage;
+public final class eqe implements gv7 {
+    public static final eqe a = new Object();
 
-import java.lang.reflect.Method;
-public abstract class eqe {
-    public static void a(Throwable th, Throwable th2) {
-        th.getClass();
-        th2.getClass();
-        if (th != th2) {
-            Integer num = tx5.a;
-            if (num != null && num.intValue() < 19) {
-                Method method = rj8.a;
-                if (method != null) {
-                    method.invoke(th, th2);
-                    return;
-                }
-                return;
-            }
-            th.addSuppressed(th2);
+    static {
+        nsb.z(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, new kqd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

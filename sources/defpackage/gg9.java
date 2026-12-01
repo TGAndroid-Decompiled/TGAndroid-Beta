@@ -1,30 +1,28 @@
 package defpackage;
 
-import android.app.Activity;
-import android.app.Fragment;
-import android.app.FragmentManager;
-import android.os.Build;
-import defpackage.ig9;
-public abstract class gg9 {
-    public static void a(Activity activity, a66 a66Var) {
-        a66Var.getClass();
-        if (activity instanceof k66) {
-            m66 m = ((k66) activity).m();
-            if (vo8.A(m)) {
-                m.e(a66Var);
-            }
-        }
+import android.content.Context;
+import android.text.Editable;
+import android.text.TextUtils;
+public final class gg9 extends iv3 {
+    public final hg9 F;
+
+    public gg9(hg9 hg9Var, Context context, ysb ysbVar) {
+        super(context, "", true, false, 1024, ysbVar);
+        this.F = hg9Var;
     }
 
-    public static void b(Activity activity) {
-        if (Build.VERSION.SDK_INT >= 29) {
-            ig9.a.Companion.getClass();
-            hg9.a(activity);
-        }
-        FragmentManager fragmentManager = activity.getFragmentManager();
-        if (fragmentManager.findFragmentByTag("androidx.lifecycle.LifecycleDispatcher.report_fragment_tag") == null) {
-            fragmentManager.beginTransaction().add(new Fragment(), "androidx.lifecycle.LifecycleDispatcher.report_fragment_tag").commit();
-            fragmentManager.executePendingTransactions();
+    @Override
+    public final void b(Editable editable) {
+        boolean z;
+        hg9 hg9Var = this.F;
+        o51 o51Var = hg9Var.s;
+        if (o51Var != null) {
+            if (!hg9Var.d.optional && TextUtils.isEmpty(hg9Var.n.getText())) {
+                z = false;
+            } else {
+                z = true;
+            }
+            o51Var.setEnabled(z);
         }
     }
 }

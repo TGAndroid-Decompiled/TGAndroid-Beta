@@ -60,7 +60,7 @@ public final class nu0 implements Runnable {
                         }
                     }
                 } catch (Exception e) {
-                    zd4.g(e, true);
+                    ae4.g(e, true);
                 }
                 cw0Var.u(aw0Var, "location_checked", jSONObject);
                 return;

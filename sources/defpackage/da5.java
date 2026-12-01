@@ -1,16 +1,17 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
-public final class da5 extends ec9 {
+public final class da5 extends oc9 {
+    public final jc5 a;
+
+    public da5(jc5 jc5Var) {
+        this.a = jc5Var;
+    }
+
     @Override
-    public final void d(Rect rect, View view, RecyclerView recyclerView, sc9 sc9Var) {
-        RecyclerView.S(view);
-        if (!jc5.q5) {
-            rect.set(gl.M(4.0f), 0, gl.M(4.0f), 0);
-        } else {
-            rect.set(0, gl.M(4.0f), 0, gl.M(4.0f));
-        }
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        jc5 jc5Var = this.a;
+        jc5Var.b.invalidate();
+        jc5Var.P3.invalidate();
     }
 }

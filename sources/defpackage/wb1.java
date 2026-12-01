@@ -2,8 +2,8 @@ package defpackage;
 public final class wb1 extends nl0 {
     public final byte s;
 
-    public wb1(int i, vsb vsbVar) {
-        super(i, vsbVar);
+    public wb1(int i, ysb ysbVar) {
+        super(i, ysbVar);
         this.s = (byte) 2;
     }
 
@@ -57,8 +57,8 @@ public final class wb1 extends nl0 {
         }
     }
 
-    public wb1(vsb vsbVar, int i, float f, byte b) {
-        super(vsbVar, i, f);
+    public wb1(ysb ysbVar, int i, float f, byte b) {
+        super(ysbVar, i, f);
         this.s = b;
     }
 }

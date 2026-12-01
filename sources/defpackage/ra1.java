@@ -44,19 +44,19 @@ public final class ra1 implements Runnable {
                     za1Var.Z.setDuration(Math.abs(za1Var.a0 - za1Var.b0) * 300.0f);
                     za1Var.Z.setInterpolator(q53.f);
                     za1Var.Z.start();
-                    qua quaVar = za1Var.c0;
-                    if (quaVar != null) {
-                        quaVar.d();
+                    tua tuaVar = za1Var.c0;
+                    if (tuaVar != null) {
+                        tuaVar.d();
                     }
                     boolean z = za1Var.P;
                     float f3 = za1Var.d0;
                     if (!z) {
                         f3 = 1.0f - f3;
                     }
-                    qua quaVar2 = new qua(new vm4(f3 * 500.0f));
-                    za1Var.c0 = quaVar2;
-                    quaVar2.b(new ta1(za1Var, (byte) 0));
-                    za1Var.c0.m = new rua(500.0f);
+                    tua tuaVar2 = new tua(new wm4(f3 * 500.0f));
+                    za1Var.c0 = tuaVar2;
+                    tuaVar2.b(new ta1(za1Var, (byte) 0));
+                    za1Var.c0.m = new uua(500.0f);
                     za1Var.c0.m.a(1.0f);
                     za1Var.c0.m.b(500.0f);
                     za1Var.c0.h();
@@ -96,11 +96,11 @@ public final class ra1 implements Runnable {
                 za1Var.c0();
                 return;
             case 7:
-                za1Var.W = new eo3((byte) 28);
+                za1Var.W = new fo3((byte) 28);
                 Context context = a.b;
                 ?? obj = new Object();
                 obj.a = 256;
-                za1Var.X = new kf0(new rld(context, (f2f) obj));
+                za1Var.X = new kf0(new uld(context, (i2f) obj));
                 return;
             default:
                 if (za1Var.h.getTag() != null) {

@@ -1,47 +1,57 @@
 package defpackage;
 public abstract class acf {
-    public static void a(int i, int i2) {
-        String a;
-        if (i >= 0 && i < i2) {
-            return;
-        }
-        if (i >= 0) {
-            if (i2 < 0) {
-                te6.j(jm9.j(i2, "negative size: "));
-                return;
-            }
-            a = icf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-        } else {
-            a = icf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-        }
-        throw new IndexOutOfBoundsException(a);
-    }
-
-    public static void b(int i, int i2, int i3) {
-        String c;
-        if (i >= 0 && i2 >= i && i2 <= i3) {
-            return;
-        }
-        if (i >= 0 && i <= i3) {
-            if (i2 >= 0 && i2 <= i3) {
-                c = icf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
+    public static String a(ond ondVar) {
+        String str;
+        StringBuilder sb = new StringBuilder(ondVar.size());
+        for (int i = 0; i < ondVar.size(); i++) {
+            int j = ondVar.j(i);
+            if (j != 34) {
+                if (j != 39) {
+                    if (j != 92) {
+                        switch (j) {
+                            case 7:
+                                str = "\\a";
+                                break;
+                            case 8:
+                                str = "\\b";
+                                break;
+                            case 9:
+                                str = "\\t";
+                                break;
+                            case 10:
+                                str = "\\n";
+                                break;
+                            case 11:
+                                str = "\\v";
+                                break;
+                            case 12:
+                                str = "\\f";
+                                break;
+                            case 13:
+                                str = "\\r";
+                                break;
+                            default:
+                                if (j < 32 || j > 126) {
+                                    sb.append('\\');
+                                    sb.append((char) (((j >>> 6) & 3) + 48));
+                                    sb.append((char) (((j >>> 3) & 7) + 48));
+                                    j = (j & 7) + 48;
+                                }
+                                sb.append((char) j);
+                                continue;
+                                break;
+                        }
+                    } else {
+                        str = "\\\\";
+                    }
+                } else {
+                    str = "\\'";
+                }
             } else {
-                c = c(i2, i3, "end index");
+                str = "\\\"";
             }
-        } else {
-            c = c(i, i3, "start index");
+            sb.append(str);
         }
-        throw new IndexOutOfBoundsException(c);
-    }
-
-    public static String c(int i, int i2, String str) {
-        if (i < 0) {
-            return icf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return icf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        te6.j(jm9.j(i2, "negative size: "));
-        return null;
+        return sb.toString();
     }
 }

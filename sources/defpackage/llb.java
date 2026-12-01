@@ -1,28 +1,24 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.Components.Switch;
-public final class llb extends AnimatorListenerAdapter {
-    public final byte a;
-    public final Switch b;
+import org.telegram.messenger.a;
+public final class llb implements ku7, mu7 {
+    public final nlb a;
 
-    public llb(Switch r1, byte b) {
-        this.a = b;
-        this.b = r1;
+    @Override
+    public final String c(int i) {
+        return this.a.n[i];
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        Switch r1 = this.b;
-        switch (b) {
-            case 0:
-                r1.d = null;
-                return;
-            default:
-                r1.e = null;
-                return;
+    public final void e(ou7 ou7Var, int i) {
+        nlb nlbVar = this.a;
+        nlbVar.b();
+        vja.n1 = i;
+        a.b.getSharedPreferences("mainconfig", 0).edit().putInt("ChatSwipeAction", vja.n1).apply();
+        nlbVar.invalidate();
+        try {
+            ou7Var.performHapticFeedback(3, 2);
+        } catch (Exception unused) {
         }
     }
 }

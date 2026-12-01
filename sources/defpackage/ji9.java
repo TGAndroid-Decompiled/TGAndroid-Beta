@@ -1,3 +1,3 @@
 package defpackage;
-public final class ji9 extends zn {
+public final class ji9 extends Exception {
 }

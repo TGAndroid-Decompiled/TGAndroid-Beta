@@ -4,7 +4,7 @@ import android.os.Bundle;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class vj3 implements wf5 {
+public final class vj3 implements xf5 {
     public final hd a;
     public final yk3 b;
 
@@ -14,9 +14,9 @@ public final class vj3 implements wf5 {
     }
 
     @Override
-    public final void a(xf5 xf5Var, final long j) {
-        final e[] eVarArr = {xf5Var, null};
-        phc phcVar = new phc(this) {
+    public final void a(yf5 yf5Var, final long j) {
+        final e[] eVarArr = {yf5Var, null};
+        shc shcVar = new shc(this) {
             public final vj3 b;
 
             {
@@ -54,7 +54,7 @@ public final class vj3 implements wf5 {
                 }
             }
         };
-        phc phcVar2 = new phc(this) {
+        shc shcVar2 = new shc(this) {
             public final vj3 b;
 
             {
@@ -93,7 +93,7 @@ public final class vj3 implements wf5 {
             }
         };
         hd hdVar = this.a;
-        Utilities.u(0, phcVar, phcVar2, new p9c(this, hdVar, j, (byte) 2), new phc(this) {
+        Utilities.u(0, shcVar, shcVar2, new s9c(this, hdVar, j, (byte) 2), new shc(this) {
             public final vj3 b;
 
             {
@@ -132,14 +132,14 @@ public final class vj3 implements wf5 {
                         if (yk3Var2.H.user_admin_rights != null) {
                             fg7 messagesController2 = yk3Var2.getMessagesController();
                             long j2 = j;
-                            yk3Var2.getMessagesController().d5(j2, yfc.h(yk3Var2.getAccountInstance().a).f(), te2.o0(messagesController2.M0(Long.valueOf(j2)).admin_rights, yk3Var2.H.user_admin_rights), null, false, yk3Var2, false, true, null, runnable2, new sd(runnable2, (byte) 13));
+                            yk3Var2.getMessagesController().d5(j2, bgc.h(yk3Var2.getAccountInstance().a).f(), te2.o0(messagesController2.M0(Long.valueOf(j2)).admin_rights, yk3Var2.H.user_admin_rights), null, false, yk3Var2, false, true, null, runnable2, new sd(runnable2, (byte) 13));
                             return;
                         }
                         runnable2.run();
                         return;
                 }
             }
-        }, new phc(this) {
+        }, new shc(this) {
             public final vj3 b;
 
             {
@@ -178,13 +178,13 @@ public final class vj3 implements wf5 {
                         if (yk3Var2.H.user_admin_rights != null) {
                             fg7 messagesController2 = yk3Var2.getMessagesController();
                             long j2 = j;
-                            yk3Var2.getMessagesController().d5(j2, yfc.h(yk3Var2.getAccountInstance().a).f(), te2.o0(messagesController2.M0(Long.valueOf(j2)).admin_rights, yk3Var2.H.user_admin_rights), null, false, yk3Var2, false, true, null, runnable2, new sd(runnable2, (byte) 13));
+                            yk3Var2.getMessagesController().d5(j2, bgc.h(yk3Var2.getAccountInstance().a).f(), te2.o0(messagesController2.M0(Long.valueOf(j2)).admin_rights, yk3Var2.H.user_admin_rights), null, false, yk3Var2, false, true, null, runnable2, new sd(runnable2, (byte) 13));
                             return;
                         }
                         runnable2.run();
                         return;
                 }
             }
-        }, new r9c(this, hdVar, j, eVarArr, (byte) 3));
+        }, new u9c(this, hdVar, j, eVarArr, (byte) 3));
     }
 }

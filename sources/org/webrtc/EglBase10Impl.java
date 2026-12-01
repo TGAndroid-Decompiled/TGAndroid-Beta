@@ -103,7 +103,7 @@ public class EglBase10Impl implements EglBase10 {
 
     private void createSurfaceInternal(Object obj) {
         if (!(obj instanceof SurfaceHolder) && !(obj instanceof SurfaceTexture)) {
-            nmb.g("Input must be either a SurfaceHolder or SurfaceTexture");
+            qmb.g("Input must be either a SurfaceHolder or SurfaceTexture");
             return;
         }
         checkIsNotReleased();
@@ -372,11 +372,7 @@ public class EglBase10Impl implements EglBase10 {
             int b = c.b(iArr);
             Logging.d("EglBase10Impl", "Using OpenGL ES version " + b);
             this.eglContext = EglBase10Impl.createEglContext(egl10, eGLContext, eglDisplay, eglConfig, b);
-            this.refCountDelegate = new RefCountDelegate(new ie3(this, (byte) 24));
-        }
-
-        public static void a() {
-            lambda$new$1();
+            this.refCountDelegate = new RefCountDelegate(new ie3(this, (byte) 22));
         }
 
         public static void b(EglConnection eglConnection) {
@@ -463,7 +459,7 @@ public class EglBase10Impl implements EglBase10 {
             this.eglContext = EGL10.EGL_NO_CONTEXT;
             this.eglDisplay = EGL10.EGL_NO_DISPLAY;
             this.eglConfig = null;
-            this.refCountDelegate = new RefCountDelegate(new on3((byte) 4));
+            this.refCountDelegate = new RefCountDelegate(new pn3((byte) 4));
         }
 
         public static void lambda$new$1() {

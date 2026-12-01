@@ -14,7 +14,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public class UserInfoActivity extends nec implements gr7 {
+public class UserInfoActivity extends qec implements jr7 {
     public String F;
     public String G;
     public String H;
@@ -29,22 +29,22 @@ public class UserInfoActivity extends nec implements gr7 {
     public int bioRow;
     public int birthdayRow;
     public int channelRow;
-    public bgc e;
-    public bgc f;
+    public egc e;
+    public egc f;
     public int firstNameRow;
-    public bgc h;
+    public egc h;
     public int lastNameRow;
     public int logoutRow;
     public int numberRow;
     public CharSequence r;
     public SpannableStringBuilder s;
     public int usernameRow;
-    public kqa x;
+    public nqa x;
     public va y;
     public int n = Integer.MIN_VALUE;
     public ArrayList w = new ArrayList();
     public final ArrayList E = new ArrayList();
-    public final cgc O = new cgc(this.currentAccount);
+    public final fgc O = new fgc(this.currentAccount);
     public boolean Q = false;
     public int R = -4;
 
@@ -57,12 +57,12 @@ public class UserInfoActivity extends nec implements gr7 {
             calendar.set(1, tL_birthday.year);
             calendar.set(2, tL_birthday.month - 1);
             calendar.set(5, tL_birthday.day);
-            return ue6.D0().n0().format(calendar.getTimeInMillis());
+            return ve6.D0().n0().format(calendar.getTimeInMillis());
         }
         Calendar calendar2 = Calendar.getInstance();
         calendar2.set(2, tL_birthday.month - 1);
         calendar2.set(5, tL_birthday.day);
-        return ue6.D0().p0().format(calendar2.getTimeInMillis());
+        return ve6.D0().p0().format(calendar2.getTimeInMillis());
     }
 
     public static boolean d0(TL_account.TL_birthday tL_birthday, TL_account.TL_birthday tL_birthday2) {
@@ -85,7 +85,7 @@ public class UserInfoActivity extends nec implements gr7 {
     }
 
     @Override
-    public final void Y(ArrayList arrayList, lec lecVar) {
+    public final void Y(ArrayList arrayList, oec oecVar) {
         ArrayList arrayList2;
         boolean z;
         int i;
@@ -96,71 +96,71 @@ public class UserInfoActivity extends nec implements gr7 {
         ArrayList arrayList3 = this.E;
         arrayList3.clear();
         for (int i2 = 0; i2 < 4; i2++) {
-            if (yfc.h(i2).o() && this.currentAccount != i2) {
+            if (bgc.h(i2).o() && this.currentAccount != i2) {
                 arrayList3.add(Integer.valueOf(i2));
             }
         }
-        Collections.sort(arrayList3, new bsa((byte) 13));
-        arrayList.add(cdc.u(ue6.M0(2131751181, null)));
+        Collections.sort(arrayList3, new esa((byte) 13));
+        arrayList.add(fdc.v(ve6.M0(2131751181, null)));
         this.firstNameRow = arrayList.size();
-        arrayList.add(cdc.k(this.e));
+        arrayList.add(fdc.k(this.e));
         this.lastNameRow = arrayList.size();
-        arrayList.add(cdc.k(this.f));
-        arrayList.add(cdc.B(-1, null));
+        arrayList.add(fdc.k(this.f));
+        arrayList.add(fdc.C(-1, null));
         this.bioRow = arrayList.size();
-        arrayList.add(cdc.k(this.h));
-        arrayList.add(cdc.C(this.r));
+        arrayList.add(fdc.k(this.h));
+        arrayList.add(fdc.D(this.r));
         TLRPC.User f = getUserConfig().f();
         pp1.o(2131751290, null, arrayList);
         if (f != null) {
             this.numberRow = arrayList.size();
-            arrayList.add(jga.i(7, -11154873, -14175180, 2131232719, ksb.l(new StringBuilder("+"), f.phone, lb8.f()), ue6.M0(2131743905, null), null));
+            arrayList.add(mga.i(7, -11154873, -14175180, 2131232719, nsb.l(new StringBuilder("+"), f.phone, ob8.f()), ve6.M0(2131743905, null), null));
         }
         this.usernameRow = arrayList.size();
-        if (lgc.p(f) != null) {
-            arrayList.add(jga.i(8, -1007845, -1996271, 2131231103, "@" + lgc.p(f), ue6.M0(2131743321, null), null));
+        if (ogc.p(f) != null) {
+            arrayList.add(mga.i(8, -1007845, -1996271, 2131231103, "@" + ogc.p(f), ve6.M0(2131743321, null), null));
         } else {
-            arrayList.add(jga.i(8, -1007845, -1996271, 2131231103, ue6.M0(2131754356, null), null, null));
+            arrayList.add(mga.i(8, -1007845, -1996271, 2131231103, ve6.M0(2131754356, null), null, null));
         }
         this.birthdayRow = arrayList.size();
         TL_account.TL_birthday tL_birthday = this.K;
         if (tL_birthday != null) {
-            arrayList.add(jga.i(9, -14899731, -15431455, 2131231087, c0(tL_birthday), ue6.M0(2131751760, null), null));
+            arrayList.add(mga.i(9, -14899731, -15431455, 2131231087, c0(tL_birthday), ve6.M0(2131751760, null), null));
         } else {
-            arrayList.add(jga.i(9, -14899731, -15431455, 2131231087, ue6.M0(2131754457, null), null, null));
+            arrayList.add(mga.i(9, -14899731, -15431455, 2131231087, ve6.M0(2131754457, null), null, null));
         }
         if (!getContactsController().t(11) && (v = getContactsController().v(11)) != null && this.s == null) {
-            String M0 = ue6.M0(2131751198, null);
+            String M0 = ve6.M0(2131751198, null);
             if (!v.isEmpty()) {
                 int i3 = 0;
                 while (true) {
                     if (i3 >= v.size()) {
                         break;
                     } else if (v.get(i3) instanceof TLRPC.TL_privacyValueAllowContacts) {
-                        M0 = ue6.M0(2131751198, null);
+                        M0 = ve6.M0(2131751198, null);
                         break;
                     } else {
                         if ((v.get(i3) instanceof TLRPC.TL_privacyValueAllowAll) || (v.get(i3) instanceof TLRPC.TL_privacyValueDisallowAll)) {
-                            M0 = ue6.M0(2131751199, null);
+                            M0 = ve6.M0(2131751199, null);
                         }
                         i3++;
                     }
                 }
             }
-            this.s = gl.E2(gl.O2(M0, -1, 0, new zfc(this, (byte) 2), null), true);
+            this.s = gl.E2(gl.O2(M0, -1, 0, new cgc(this, (byte) 2), null), true);
         }
-        arrayList.add(cdc.C(this.s));
+        arrayList.add(fdc.D(this.s));
         this.channelRow = arrayList.size();
         if (this.L == null) {
-            arrayList.add(jga.i(3, -1007845, -1996271, 2131232155, ue6.M0(2131751188, null), null, ue6.M0(2131751193, null)));
+            arrayList.add(mga.i(3, -1007845, -1996271, 2131232155, ve6.M0(2131751188, null), null, ve6.M0(2131751193, null)));
         } else {
-            arrayList.add(jga.i(3, -1007845, -1996271, 2131232155, ue6.M0(2131751188, null), this.L.title, null));
+            arrayList.add(mga.i(3, -1007845, -1996271, 2131232155, ve6.M0(2131751188, null), this.L.title, null));
         }
         if (this.M) {
-            arrayList.add(jga.i(4, -881871, -1940716, 2131231153, ue6.M0(2131751184, null), null, null));
+            arrayList.add(mga.i(4, -881871, -1940716, 2131231153, ve6.M0(2131751184, null), null, null));
         }
         if (this.N) {
-            arrayList.add(jga.i(5, -765355, -2148011, 2131231134, ue6.M0(2131751182, null), null, null));
+            arrayList.add(mga.i(5, -765355, -2148011, 2131231134, ve6.M0(2131751182, null), null, null));
         }
         ArrayList arrayList4 = this.w;
         if (arrayList4 != null && !arrayList4.isEmpty()) {
@@ -177,34 +177,34 @@ public class UserInfoActivity extends nec implements gr7 {
                     if (sb.length() > 0) {
                         sb.append(", ");
                     }
-                    sb.append(lgc.r(X1));
+                    sb.append(ogc.r(X1));
                 }
                 arrayList3 = arrayList6;
             }
             arrayList2 = arrayList3;
-            arrayList.add(jga.i(6, -3903756, -6335009, 2131232587, ue6.M0(2131751187, null), sb, null));
+            arrayList.add(mga.i(6, -3903756, -6335009, 2131232587, ve6.M0(2131751187, null), sb, null));
         } else {
             arrayList2 = arrayList3;
-            arrayList.add(jga.i(6, -3903756, -6335009, 2131232587, spb.b(ue6.M0(2131751187, null)), null, null));
+            arrayList.add(mga.i(6, -3903756, -6335009, 2131232587, vpb.b(ve6.M0(2131751187, null)), null, null));
         }
-        arrayList.add(cdc.B(-3, ue6.M0(2131751186, null)));
-        if (yfc.c() < 4) {
+        arrayList.add(fdc.C(-3, ve6.M0(2131751186, null)));
+        if (bgc.c() < 4) {
             z = true;
         } else {
             z = false;
         }
         if (z) {
             this.addAccountRow = arrayList.size();
-            String M02 = ue6.M0(2131754477, null);
-            int i5 = dgc.b;
-            cdc K = cdc.K(dgc.class);
-            K.d = 10;
-            K.k = 2131232494;
-            K.m = M02;
-            K.n = null;
-            K.A = 0;
-            K.r = true;
-            arrayList.add(K);
+            String M02 = ve6.M0(2131754477, null);
+            int i5 = ggc.b;
+            fdc L = fdc.L(ggc.class);
+            L.d = 10;
+            L.k = 2131232494;
+            L.m = M02;
+            L.n = null;
+            L.A = 0;
+            L.r = true;
+            arrayList.add(L);
         }
         if (!arrayList2.isEmpty()) {
             if (!z) {
@@ -212,83 +212,83 @@ public class UserInfoActivity extends nec implements gr7 {
             }
             for (int i6 = 0; i6 < arrayList2.size(); i6++) {
                 int intValue = ((Integer) arrayList2.get(i6)).intValue();
-                int i7 = hga.b;
-                cdc K2 = cdc.K(hga.class);
-                K2.d = i6;
-                K2.A = intValue;
-                arrayList.add(K2);
+                int i7 = kga.b;
+                fdc L2 = fdc.L(kga.class);
+                L2.d = i6;
+                L2.A = intValue;
+                arrayList.add(L2);
             }
-            if (!yfc.n()) {
+            if (!bgc.n()) {
                 int i8 = 5;
-                if (yfc.n()) {
+                if (bgc.n()) {
                     i = 5;
                 } else {
                     i = 3;
                 }
-                int max = Math.max(0, i - yfc.c());
+                int max = Math.max(0, i - bgc.c());
                 if (max > 0) {
-                    str = ue6.H(',', "AddAccountInfo1", max).concat(" ");
+                    str = ve6.H(',', "AddAccountInfo1", max).concat(" ");
                 } else {
                     str = "";
                 }
-                if (!yfc.n()) {
+                if (!bgc.n()) {
                     i8 = 3;
                 }
-                arrayList.add(cdc.C(TextUtils.concat(str, gl.O2(ue6.H(',', "AddAccountInfo2", i8), -1, 0, new zfc(this, (byte) 3), null))));
+                arrayList.add(fdc.D(TextUtils.concat(str, gl.O2(ve6.H(',', "AddAccountInfo2", i8), -1, 0, new cgc(this, (byte) 3), null))));
             } else {
-                arrayList.add(cdc.C(null));
+                arrayList.add(fdc.D(null));
             }
         }
         this.logoutRow = arrayList.size();
-        String M03 = ue6.M0(2131748489, null);
-        int i9 = dgc.b;
-        cdc K3 = cdc.K(dgc.class);
-        K3.d = 11;
-        K3.k = 2131232203;
-        K3.m = M03;
-        K3.n = null;
-        K3.A = 0;
-        K3.s = true;
-        arrayList.add(K3);
-        arrayList.add(cdc.B(-4, null));
+        String M03 = ve6.M0(2131748489, null);
+        int i9 = ggc.b;
+        fdc L3 = fdc.L(ggc.class);
+        L3.d = 11;
+        L3.k = 2131232203;
+        L3.m = M03;
+        L3.n = null;
+        L3.A = 0;
+        L3.s = true;
+        arrayList.add(L3);
+        arrayList.add(fdc.C(-4, null));
     }
 
     @Override
     public final CharSequence Z() {
-        return ue6.M0(2131751291, null);
+        return ve6.M0(2131751291, null);
     }
 
     @Override
-    public final void a0(cdc cdcVar, View view) {
+    public final void a0(fdc fdcVar, View view) {
         boolean z;
         long j;
         int i = 0;
         Integer num = null;
-        if (cdcVar.d == 10) {
+        if (fdcVar.d == 10) {
             for (int i2 = 3; i2 >= 0; i2--) {
-                if (!yfc.h(i2).o()) {
+                if (!bgc.h(i2).o()) {
                     i++;
                     if (num == null) {
                         num = Integer.valueOf(i2);
                     }
                 }
             }
-            if (!yfc.n()) {
+            if (!bgc.n()) {
                 i--;
             }
             if (i > 0 && num != null) {
-                presentFragment(new xk6(num.intValue()));
-            } else if (!yfc.n()) {
-                showDialog(new o76(7, this.currentAccount, null, getParentActivity(), this));
+                presentFragment(new yk6(num.intValue()));
+            } else if (!bgc.n()) {
+                showDialog(new p76(7, this.currentAccount, null, getParentActivity(), this));
             }
-        } else if (cdcVar.H(hga.class)) {
-            int i3 = cdcVar.A;
+        } else if (fdcVar.I(kga.class)) {
+            int i3 = fdcVar.A;
             LaunchActivity launchActivity = LaunchActivity.H1;
             if (launchActivity != null) {
                 launchActivity.N0(i3);
             }
         } else {
-            int i4 = cdcVar.d;
+            int i4 = fdcVar.d;
             if (i4 != 1 && i4 != 9) {
                 if (i4 == 2) {
                     this.K = null;
@@ -305,13 +305,13 @@ public class UserInfoActivity extends nec implements gr7 {
                     } else {
                         j = chat.id;
                     }
-                    presentFragment(new ei2(this.O, j, new agc(this, (byte) 1)));
+                    presentFragment(new ei2(this.O, j, new dgc(this, (byte) 1)));
                     return;
                 } else if (i4 == 5) {
-                    presentFragment(new zf6());
+                    presentFragment(new ag6());
                     return;
                 } else if (i4 == 4) {
-                    presentFragment(new zx7());
+                    presentFragment(new cy7());
                     return;
                 } else if (i4 == 6) {
                     presentFragment(new oh2());
@@ -330,21 +330,21 @@ public class UserInfoActivity extends nec implements gr7 {
                 }
             }
             Activity parentActivity = getParentActivity();
-            String M0 = ue6.M0(2131751195, null);
-            String M02 = ue6.M0(2131751200, null);
+            String M0 = ve6.M0(2131751195, null);
+            String M02 = ve6.M0(2131751200, null);
             TL_account.TL_birthday tL_birthday = this.K;
-            agc agcVar = new agc(this, (byte) 0);
+            dgc dgcVar = new dgc(this, (byte) 0);
             if (tL_birthday != null) {
                 z = true;
             } else {
                 z = false;
             }
-            showDialog((yx0) ij.l(parentActivity, M0, M02, tL_birthday, agcVar, null, false, z, getResourceProvider()).a);
+            showDialog((yx0) ij.l(parentActivity, M0, M02, tL_birthday, dgcVar, null, false, z, getResourceProvider()).a);
         }
     }
 
     @Override
-    public final boolean b0(cdc cdcVar, View view) {
+    public final boolean b0(fdc fdcVar, View view) {
         return false;
     }
 
@@ -352,22 +352,22 @@ public class UserInfoActivity extends nec implements gr7 {
     public final View createView(Context context) {
         gt2 gt2Var;
         setHasOwnBackground(true);
-        bgc bgcVar = new bgc(this, context, ue6.M0(2131751185, null), this.resourceProvider, (byte) 0);
-        this.e = bgcVar;
-        bgcVar.setDivider(true);
-        bgc bgcVar2 = this.e;
-        bgcVar2.getClass();
-        k82 k82Var = new k82(bgcVar2, (byte) 1);
-        gv3 gv3Var = bgcVar2.d;
-        gv3Var.setImeOptions(6);
-        gv3Var.setOnEditorActionListener(new ky1(k82Var, (byte) 2));
-        bgc bgcVar3 = new bgc(this, context, ue6.M0(2131751183, null), this.resourceProvider, (byte) 1);
-        this.f = bgcVar3;
-        k82 k82Var2 = new k82(bgcVar3, (byte) 1);
-        gv3 gv3Var2 = bgcVar3.d;
-        gv3Var2.setImeOptions(6);
-        gv3Var2.setOnEditorActionListener(new ky1(k82Var2, (byte) 2));
-        String M0 = ue6.M0(2131751211, null);
+        egc egcVar = new egc(this, context, ve6.M0(2131751185, null), this.resourceProvider, (byte) 0);
+        this.e = egcVar;
+        egcVar.setDivider(true);
+        egc egcVar2 = this.e;
+        egcVar2.getClass();
+        k82 k82Var = new k82(egcVar2, (byte) 1);
+        hv3 hv3Var = egcVar2.d;
+        hv3Var.setImeOptions(6);
+        hv3Var.setOnEditorActionListener(new ky1(k82Var, (byte) 2));
+        egc egcVar3 = new egc(this, context, ve6.M0(2131751183, null), this.resourceProvider, (byte) 1);
+        this.f = egcVar3;
+        k82 k82Var2 = new k82(egcVar3, (byte) 1);
+        hv3 hv3Var2 = egcVar3.d;
+        hv3Var2.setImeOptions(6);
+        hv3Var2.setOnEditorActionListener(new ky1(k82Var2, (byte) 2));
+        String M0 = ve6.M0(2131751211, null);
         fg7 messagesController = getMessagesController();
         boolean p = messagesController.getUserConfig().p();
         fr frVar = messagesController.l4;
@@ -376,23 +376,23 @@ public class UserInfoActivity extends nec implements gr7 {
         } else {
             gt2Var = frVar.t1;
         }
-        bgc bgcVar4 = new bgc(this, context, M0, gt2Var.f(), this.resourceProvider);
-        this.h = bgcVar4;
-        bgcVar4.setShowLimitWhenEmpty(true);
+        egc egcVar4 = new egc(this, context, M0, gt2Var.f(), this.resourceProvider);
+        this.h = egcVar4;
+        egcVar4.setShowLimitWhenEmpty(true);
         i0();
-        this.r = gl.O2(ue6.M0(2131751210, null), -1, 0, new zfc(this, (byte) 0), null);
+        this.r = gl.O2(ve6.M0(2131751210, null), -1, 0, new cgc(this, (byte) 0), null);
         super.createView(context);
         va vaVar = this.a;
         this.y = vaVar;
         vaVar.x1();
         this.y.setSectionsDrawBackground(true);
         this.y.setClipToPadding(false);
-        wn5 wn5Var = this.parentLayout;
-        if (wn5Var != null && ((ActionBarLayout) wn5Var).U0) {
+        xn5 xn5Var = this.parentLayout;
+        if (xn5Var != null && ((ActionBarLayout) xn5Var).U0) {
             this.simpleActionBar.setBackButtonImage(2131231247);
         }
-        this.simpleActionBar.setActionBarMenuOnItemClick(new is8(this, (byte) 25));
-        this.x = this.simpleActionBar.C(1, ue6.M0(2131745666, null), null, null);
+        this.simpleActionBar.setActionBarMenuOnItemClick(new ls8(this, (byte) 25));
+        this.x = this.simpleActionBar.C(1, ve6.M0(2131745666, null), null, null);
         e0(false);
         h0();
         return this.fragmentView;
@@ -401,20 +401,20 @@ public class UserInfoActivity extends nec implements gr7 {
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         ArrayList<TL_account.TL_connectedBot> arrayList;
-        if (i == kr7.E0) {
+        if (i == nr7.E0) {
             h0();
         } else if (i == 2) {
             va vaVar = this.y;
             if (vaVar != null) {
                 vaVar.g3.O(true);
             }
-        } else if (i == kr7.k0) {
+        } else if (i == nr7.k0) {
             i0();
             va vaVar2 = this.y;
             if (vaVar2 != null) {
                 vaVar2.g3.O(true);
             }
-        } else if (i == kr7.b4) {
+        } else if (i == nr7.b4) {
             TL_account.connectedBots connectedbots = k41.a(this.currentAccount).c;
             if (connectedbots == null || (arrayList = connectedbots.connected_bots) == null) {
                 arrayList = new ArrayList<>();
@@ -475,11 +475,11 @@ public class UserInfoActivity extends nec implements gr7 {
             if (z && (str = tL_error.text) != null && str.startsWith("FLOOD_WAIT_")) {
                 if (getParentActivity() != null) {
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.resourceProvider, getParentActivity());
-                    String M0 = ue6.M0(2131746573, null);
+                    String M0 = ve6.M0(2131746573, null);
                     hd hdVar = alertDialog$Builder.a;
                     hdVar.S = M0;
-                    hdVar.U = ue6.M0(2131746574, null);
-                    alertDialog$Builder.j(ue6.M0(2131747550, null), null);
+                    hdVar.U = ve6.M0(2131746574, null);
+                    alertDialog$Builder.j(ve6.M0(2131747550, null), null);
                     showDialog(hdVar);
                 }
             } else {
@@ -497,7 +497,7 @@ public class UserInfoActivity extends nec implements gr7 {
             }
         } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
             this.x.b(false);
-            ksb.y(null, 2131743526, p31.b0(this), null);
+            nsb.y(null, 2131743526, p31.b0(this), null);
         } else {
             this.Q = true;
             int i2 = iArr[0] + 1;
@@ -514,10 +514,10 @@ public class UserInfoActivity extends nec implements gr7 {
         if (!this.x.y.f) {
             if (z && TextUtils.isEmpty(this.e.getText())) {
                 jx0.APP_ERROR.a();
-                bgc bgcVar = this.e;
+                egc egcVar = this.e;
                 int i2 = -this.R;
                 this.R = i2;
-                gl.B3(i2, bgcVar, null);
+                gl.B3(i2, egcVar, null);
                 return;
             }
             this.x.b(true);
@@ -565,7 +565,7 @@ public class UserInfoActivity extends nec implements gr7 {
                     }
                     arrayList.add(updatebirthday);
                     getMessagesController().j2();
-                    kr7.f(this.currentAccount).k(kr7.j5, new Object[0]);
+                    nr7.f(this.currentAccount).k(nr7.j5, new Object[0]);
                 }
                 long j2 = this.J;
                 TLRPC.Chat chat = this.L;
@@ -610,8 +610,8 @@ public class UserInfoActivity extends nec implements gr7 {
                 UserInfoActivity userInfoActivity2 = this;
                 userInfoActivity2.getMessagesStorage().l2(Y1, false);
                 userInfoActivity2.getUserConfig().u(true);
-                kr7.f(userInfoActivity2.currentAccount).k(kr7.j0, new Object[0]);
-                kr7 f2 = kr7.f(userInfoActivity2.currentAccount);
+                nr7.f(userInfoActivity2.currentAccount).k(nr7.j0, new Object[0]);
+                nr7 f2 = nr7.f(userInfoActivity2.currentAccount);
                 int i7 = fg7.s5;
                 f2.k(2, 1);
             }
@@ -619,13 +619,13 @@ public class UserInfoActivity extends nec implements gr7 {
     }
 
     @Override
-    public final qb9 getListViewForSimpleGlass() {
+    public final tb9 getListViewForSimpleGlass() {
         return this.y;
     }
 
     public final void h0() {
         boolean z;
-        lec lecVar;
+        oec oecVar;
         if (!this.P) {
             TLRPC.UserFull Y1 = getMessagesController().Y1(getUserConfig().e());
             if (Y1 == null) {
@@ -639,18 +639,18 @@ public class UserInfoActivity extends nec implements gr7 {
             if (user == null) {
                 return;
             }
-            bgc bgcVar = this.e;
+            egc egcVar = this.e;
             String str = user.first_name;
             this.F = str;
-            bgcVar.setText(str);
-            bgc bgcVar2 = this.f;
+            egcVar.setText(str);
+            egc egcVar2 = this.f;
             String str2 = user.last_name;
             this.G = str2;
-            bgcVar2.setText(str2);
-            bgc bgcVar3 = this.h;
+            egcVar2.setText(str2);
+            egc egcVar3 = this.h;
             String str3 = Y1.about;
             this.H = str3;
-            bgcVar3.setText(str3);
+            egcVar3.setText(str3);
             TL_account.TL_birthday tL_birthday = Y1.birthday;
             this.I = tL_birthday;
             this.K = tL_birthday;
@@ -674,8 +674,8 @@ public class UserInfoActivity extends nec implements gr7 {
             this.N = z2;
             e0(true);
             va vaVar = this.y;
-            if (vaVar != null && (lecVar = vaVar.g3) != null) {
-                lecVar.O(true);
+            if (vaVar != null && (oecVar = vaVar.g3) != null) {
+                oecVar.O(true);
             }
             this.P = true;
         }
@@ -692,10 +692,10 @@ public class UserInfoActivity extends nec implements gr7 {
 
     @Override
     public final boolean onFragmentCreate() {
-        getNotificationCenter().b(this, kr7.E0);
-        getNotificationCenter().b(this, kr7.k0);
+        getNotificationCenter().b(this, nr7.E0);
+        getNotificationCenter().b(this, nr7.k0);
         getNotificationCenter().b(this, 2);
-        getNotificationCenter().b(this, kr7.b4);
+        getNotificationCenter().b(this, nr7.b4);
         getContactsController().D(false);
         k41.a(this.currentAccount).c(null);
         return super.onFragmentCreate();
@@ -703,10 +703,10 @@ public class UserInfoActivity extends nec implements gr7 {
 
     @Override
     public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, kr7.E0);
-        getNotificationCenter().n(this, kr7.k0);
+        getNotificationCenter().n(this, nr7.E0);
+        getNotificationCenter().n(this, nr7.k0);
         getNotificationCenter().n(this, 2);
-        getNotificationCenter().n(this, kr7.b4);
+        getNotificationCenter().n(this, nr7.b4);
         super.onFragmentDestroy();
         if (!this.Q) {
             g0(false);
@@ -716,14 +716,14 @@ public class UserInfoActivity extends nec implements gr7 {
     @Override
     public final void onResume() {
         super.onResume();
-        cgc cgcVar = this.O;
-        cgcVar.b = false;
-        cgcVar.e.add(new zfc(this, (byte) 1));
-        if (!cgcVar.b && !cgcVar.c) {
-            cgcVar.c = true;
+        fgc fgcVar = this.O;
+        fgcVar.b = false;
+        fgcVar.e.add(new cgc(this, (byte) 1));
+        if (!fgcVar.b && !fgcVar.c) {
+            fgcVar.c = true;
             TLRPC.TL_channels_getAdminedPublicChannels tL_channels_getAdminedPublicChannels = new TLRPC.TL_channels_getAdminedPublicChannels();
             tL_channels_getAdminedPublicChannels.for_personal = true;
-            ConnectionsManager.getInstance(cgcVar.a).sendRequest(tL_channels_getAdminedPublicChannels, new ou9(cgcVar, (byte) 21));
+            ConnectionsManager.getInstance(fgcVar.a).sendRequest(tL_channels_getAdminedPublicChannels, new ru9(fgcVar, (byte) 21));
         }
         this.s = null;
         va vaVar = this.y;

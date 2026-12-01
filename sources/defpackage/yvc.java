@@ -1,49 +1,215 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-public final class yvc extends Drawable {
-    public final Paint a = new Paint(1);
-    private final Path b = new Path();
-    public final RectF c = new RectF();
-    public final float[] d = {gl.M(24.0f), gl.M(24.0f), gl.M(24.0f), gl.M(24.0f), 0.0f, 0.0f, 0.0f, 0.0f};
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewConfiguration;
+import android.view.animation.DecelerateInterpolator;
+import android.widget.Scroller;
+public final class yvc extends mc9 {
+    public va a;
+    public va c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public float g;
+    public float h;
+    public final cwc j;
+    public final l62 b = new l62(this);
+    public final kpc i = new kpc(this, (byte) 13);
 
-    @Override
-    public final void draw(Canvas canvas) {
-        canvas.drawPath(this.b, this.a);
+    public yvc(cwc cwcVar) {
+        this.j = cwcVar;
+    }
+
+    public static int d(b86 b86Var, int i) {
+        View m = b86Var.m(i);
+        if (m != null) {
+            return new int[]{0, jc9.y(m) - b86Var.E()}[1];
+        }
+        if (i < b86Var.K0()) {
+            return -1073741824;
+        }
+        return 1073741823;
     }
 
     @Override
-    public final int getOpacity() {
-        return -3;
+    public final boolean a(int i, int i2) {
+        int minFlingVelocity;
+        int i3;
+        int i4;
+        boolean z = this.f;
+        if (z) {
+            if (z) {
+                this.d = true;
+            }
+            jc9 layoutManager = this.a.getLayoutManager();
+            if (layoutManager != null && this.a.getAdapter() != null && ((Math.abs(i2) > (minFlingVelocity = this.a.getMinFlingVelocity()) || Math.abs(i) > minFlingVelocity) && (layoutManager instanceof b86))) {
+                ssa ssaVar = new ssa(this, this.a.getContext());
+                if (this.c != null && this.f && Math.abs(i2) >= gl.M(600.0f)) {
+                    cwc cwcVar = this.j;
+                    if (cwcVar.s0()) {
+                        if (i2 > 0) {
+                            i4 = 1;
+                        } else {
+                            i4 = -1;
+                        }
+                        tec q0 = cwcVar.q0();
+                        if (this.c.canScrollVertically(i4) && (i4 >= 0 || q0 == null || !q0.canScrollVertically(-1))) {
+                            int[] h = h(layoutManager);
+                            if (i4 > 0) {
+                                int length = h.length;
+                                for (int i5 = 0; i5 < length; i5++) {
+                                    i3 = h[i5];
+                                    if (d((b86) layoutManager, i3) > gl.M(2.0f)) {
+                                        break;
+                                    }
+                                }
+                            } else {
+                                for (int length2 = h.length - 1; length2 >= 0; length2--) {
+                                    if (d((b86) layoutManager, h[length2]) < (-gl.M(2.0f))) {
+                                        i3 = h[length2];
+                                        break;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                i3 = -1;
+                if (i3 != -1) {
+                    ssaVar.a = i3;
+                    layoutManager.v0(ssaVar);
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        RectF rectF = this.c;
-        rectF.set(rect);
-        this.b.reset();
-        this.b.addRoundRect(rectF, this.d, Path.Direction.CW);
-        this.a.setShader(new LinearGradient(0.0f, rect.top, 0.0f, rect.bottom, new int[]{-16216082, -12207881}, new float[]{0.15f, 0.53f}, Shader.TileMode.CLAMP));
+    public final void b(va vaVar) {
+        va vaVar2 = this.c;
+        if (vaVar2 != null) {
+            vaVar2.removeCallbacks(this.i);
+        }
+        this.c = vaVar;
+        va vaVar3 = this.a;
+        if (vaVar3 != vaVar) {
+            l62 l62Var = this.b;
+            if (vaVar3 != null) {
+                vaVar3.u0(l62Var);
+                this.a.setOnFlingListener(null);
+            }
+            this.a = vaVar;
+            if (vaVar != null) {
+                if (vaVar.getOnFlingListener() == null) {
+                    this.a.j(l62Var);
+                    this.a.setOnFlingListener(this);
+                    new Scroller(this.a.getContext(), new DecelerateInterpolator());
+                    g();
+                    return;
+                }
+                qmb.g("An instance of OnFlingListener already set.");
+            }
+        }
     }
 
-    @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-        invalidateSelf();
+    public final void c() {
+        this.e = false;
+        this.f = false;
+        this.d = false;
+        va vaVar = this.c;
+        if (vaVar != null) {
+            vaVar.removeCallbacks(this.i);
+        }
     }
 
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
-        invalidateSelf();
+    public final View e(jc9 jc9Var) {
+        va vaVar;
+        cwc cwcVar;
+        tec q0;
+        int abs;
+        View view = null;
+        if (!this.e && (vaVar = this.c) != null && vaVar.getScrollState() == 0 && (((q0 = (cwcVar = this.j).q0()) == null || q0.getScrollState() == 0) && this.d)) {
+            this.d = false;
+            if (cwcVar.s0()) {
+                int i = Integer.MAX_VALUE;
+                for (int i2 : h(jc9Var)) {
+                    View m = jc9Var.m(i2);
+                    if (m != null && (abs = Math.abs(new int[]{0, jc9.y(m) - jc9Var.E()}[1])) < i) {
+                        view = m;
+                        i = abs;
+                    }
+                }
+            }
+        }
+        return view;
+    }
+
+    public final void f(MotionEvent motionEvent) {
+        boolean z;
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked == 0) {
+            c();
+            this.e = true;
+            this.g = motionEvent.getX();
+            this.h = motionEvent.getY();
+        } else if (actionMasked == 3) {
+            c();
+        } else if (actionMasked == 2 || actionMasked == 1) {
+            float abs = Math.abs(motionEvent.getX() - this.g);
+            float abs2 = Math.abs(motionEvent.getY() - this.h);
+            if (abs2 > ViewConfiguration.get(this.c.getContext()).getScaledTouchSlop() && abs2 > abs * 1.5f) {
+                z = true;
+            } else {
+                z = false;
+            }
+            this.f = z;
+            if (!z) {
+                this.d = false;
+            }
+            if (actionMasked == 1) {
+                this.e = false;
+            }
+        }
+    }
+
+    public final void g() {
+        jc9 layoutManager;
+        View e;
+        va vaVar = this.a;
+        if (vaVar != null && (layoutManager = vaVar.getLayoutManager()) != null && (e = e(layoutManager)) != null) {
+            int[] iArr = {0, jc9.y(e) - layoutManager.E()};
+            int i = iArr[0];
+            if (i == 0 && iArr[1] == 0) {
+                return;
+            }
+            this.a.A0(i, iArr[1], null);
+        }
+    }
+
+    public final int[] h(jc9 jc9Var) {
+        va vaVar;
+        int A = jc9Var.A() - 1;
+        cwc cwcVar = this.j;
+        int i = -1;
+        if (cwcVar.d0 && cwcVar.c0 != null && (vaVar = this.c) != null && vaVar.g3 != null) {
+            int i2 = 0;
+            while (true) {
+                if (i2 < this.c.g3.E.size()) {
+                    fdc G = this.c.g3.G(i2);
+                    if (G != null && G.c == cwcVar.c0) {
+                        i = i2;
+                        break;
+                    }
+                    i2++;
+                } else {
+                    break;
+                }
+            }
+        }
+        if (i > 0 && i < A) {
+            return new int[]{0, i, A};
+        }
+        return new int[]{0, A};
     }
 }

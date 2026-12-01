@@ -52,7 +52,7 @@ public final class dt2 extends bt2 {
         try {
             this.f = Math.max(-3.4028235E38f, Math.min(Float.MAX_VALUE, sharedPreferences.getFloat(e(), this.d)));
         } catch (ClassCastException e) {
-            zd4.g(e, true);
+            ae4.g(e, true);
             this.f = this.d;
         }
     }

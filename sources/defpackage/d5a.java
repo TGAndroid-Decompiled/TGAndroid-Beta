@@ -1,182 +1,102 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.drawable.ShapeDrawable;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.messenger.ImageReceiver;
-public final class d5a extends pb9 {
-    public final e6a c;
+import android.graphics.ColorFilter;
+import android.util.SparseIntArray;
+public final class d5a extends g04 {
+    public final int g0;
+    public final h6a h0;
 
-    public d5a(e6a e6aVar) {
-        this.c = e6aVar;
+    public d5a(h6a h6aVar, Context context, ysb ysbVar, boolean z, boolean z2, int i, iq9 iq9Var, int i2, int i3) {
+        super(context, ysbVar, z, z2, false, true, i, iq9Var, i2, false);
+        this.h0 = h6aVar;
+        this.g0 = i3;
     }
 
     @Override
-    public final boolean D(vc9 vc9Var) {
-        int i = vc9Var.f;
-        if (i == 2 || i == 1 || i == 3 || i == 8) {
+    public final ColorFilter getEmojiColorFilter() {
+        return this.h0.l1;
+    }
+
+    @Override
+    public final boolean h(int i) {
+        int i2;
+        int i3;
+        v5a v5aVar;
+        int i4;
+        int i5;
+        h6a h6aVar = this.h0;
+        SparseIntArray sparseIntArray = h6aVar.y0;
+        int i6 = 0;
+        if (h6aVar.y1) {
+            return false;
+        }
+        int i7 = this.g0;
+        if (i7 == 4 && i == 0) {
+            h6aVar.R = !h6aVar.R;
+            h6aVar.e0.setVisibility(8);
+            g04 g04Var = h6aVar.d0[h6aVar.R ? 1 : 0];
+            h6aVar.e0 = g04Var;
+            g04Var.setVisibility(0);
+            d04 d04Var = h6aVar.e0.x;
+            Context context = getContext();
+            if (h6aVar.R) {
+                i4 = 2131232135;
+            } else {
+                i4 = 2131232134;
+            }
+            d04Var.setDrawable(context.getDrawable(i4));
+            d04 d04Var2 = h6aVar.e0.x;
+            if (h6aVar.R) {
+                i5 = 2131754751;
+            } else {
+                i5 = 2131751153;
+            }
+            d04Var2.setContentDescription(ve6.M0(i5, null));
+            h6aVar.B(true, false, false);
+            h6aVar.s0.g1(0, 0);
             return true;
         }
-        return false;
-    }
-
-    @Override
-    public final int b() {
-        return this.c.v0;
-    }
-
-    @Override
-    public final long c(int i) {
-        return Math.abs(((Long) this.c.w0.get(i)).longValue());
-    }
-
-    @Override
-    public final int d(int i) {
-        e6a e6aVar = this.c;
-        if (i == e6aVar.a) {
-            return 7;
-        }
-        if (i < e6aVar.b || i >= e6aVar.c) {
-            if (i < e6aVar.d || i >= e6aVar.e) {
-                if (i >= e6aVar.F && i < e6aVar.G) {
-                    return 1;
-                }
-                if (i < e6aVar.r || i >= e6aVar.s) {
-                    if (e6aVar.z0.indexOfKey(i) >= 0) {
-                        return 4;
-                    }
-                    if (e6aVar.A0.indexOfKey(i) >= 0) {
-                        return 5;
-                    }
-                    if (i == e6aVar.w) {
-                        return 6;
-                    }
-                    if (e6aVar.x0.indexOfKey(i) < 0 && i != e6aVar.f && i != e6aVar.E && i != e6aVar.n && i != e6aVar.h && i != e6aVar.y) {
-                        if (i == e6aVar.x) {
-                            return 8;
-                        }
-                        return 3;
-                    }
-                    return 0;
-                }
-                return 3;
-            }
-            return 1;
-        }
-        return 1;
-    }
-
-    @Override
-    public final void t(defpackage.vc9 r36, int r37) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.d5a.t(vc9, int):void");
-    }
-
-    @Override
-    public final vc9 x(ViewGroup viewGroup, int i) {
-        p59 p59Var;
-        int o;
-        e6a e6aVar = this.c;
-        int i2 = e6aVar.a0;
-        vsb vsbVar = e6aVar.a1;
-        boolean z = false;
-        if (i == 0) {
-            Context context = e6aVar.getContext();
-            if (i2 == 6) {
-                z = true;
-            }
-            p59Var = new j5a(e6aVar, context, z);
-        } else if (i == 2) {
-            p59Var = new ImageView(e6aVar.getContext());
-        } else if (i != 3 && i != 1 && i != 8) {
-            if (i == 4) {
-                Context context2 = e6aVar.getContext();
-                ?? frameLayout = new FrameLayout(context2);
-                TextView textView = new TextView(context2);
-                frameLayout.a = textView;
-                textView.setTextSize(1, 12.0f);
-                textView.setTextColor(-1);
-                if (e6aVar.h1) {
-                    o = zsb.v(e6aVar.g1, zsb.p1(0.4f, zsb.w0(null, zsb.d6, false)));
-                } else {
-                    o = yn2.o(zsb.w0(null, zsb.Lf, false), 99);
-                }
-                if (e6aVar.h1) {
-                    textView.setBackground(zsb.b0(gl.M(11.0f), o));
-                } else {
-                    ShapeDrawable b0 = zsb.b0(gl.M(11.0f), o);
-                    ttb g = xtb.g(zsb.Lf, 99);
-                    textView.setBackground(b0);
-                    xtb.j(textView, b0, g, null, null);
-                }
-                textView.setTypeface(gl.o());
-                textView.setPadding(gl.M(4.0f), gl.M(1.66f), gl.M(4.0f), gl.M(2.0f));
-                frameLayout.addView(textView, rxe.e(-2, -2, 17));
-                p59Var = frameLayout;
-            } else if (i == 5) {
-                ?? frameLayout2 = new FrameLayout(e6aVar.getContext());
-                ri riVar = new ri(frameLayout2.getContext(), false, false, false, (byte) 3);
-                frameLayout2.b = riVar;
-                riVar.b(0.3f, 250L, q53.h);
-                riVar.setTextSize(gl.M(14.0f));
-                riVar.setTypeface(gl.o());
-                xtb.U(riVar, zsb.Ji, vsbVar);
-                riVar.setGravity(17);
-                FrameLayout frameLayout3 = new FrameLayout(frameLayout2.getContext());
-                frameLayout2.a = frameLayout3;
-                int i3 = zsb.Fi;
-                rf0 e = rsb.e(zsb.v0(i3, vsbVar), 8.0f);
-                ttb M = xtb.M(i3);
-                ttb e2 = xtb.e(i3);
-                frameLayout3.setBackground(e);
-                xtb.j(frameLayout3, e, M, e2, vsbVar);
-                frameLayout3.addView(riVar, rxe.e(-1, -2, 17));
-                frameLayout2.addView(frameLayout3, rxe.c(-1.0f, -1));
-                bp8 bp8Var = new bp8(vsbVar, frameLayout2.getContext(), false);
-                frameLayout2.c = bp8Var;
-                bp8Var.setIcon(2131624312);
-                frameLayout2.addView(bp8Var, rxe.c(-1.0f, -1));
-                p59Var = frameLayout2;
-            } else if (i == 6) {
-                p59 p59Var2 = new p59(e6aVar.getContext(), (byte) 1);
-                p59Var2.setTextSize(1, 13.0f);
-                if (i2 == 3) {
-                    p59Var2.setText(ue6.M0(2131745368, null));
-                } else if (i2 != 0 && i2 != 12 && i2 != 9 && i2 != 10) {
-                    p59Var2.setText(ue6.M0(2131746099, null));
-                } else {
-                    p59Var2.setText(ue6.M0(2131751133, null));
-                }
-                p59Var2.setGravity(17);
-                xtb.X(p59Var2, zsb.y6, vsbVar);
-                p59Var = p59Var2;
-            } else if (i == 7) {
-                View yl4Var = new yl4(e6aVar.getContext(), 52, (byte) 0);
-                yl4Var.setTag("searchbox");
-                p59Var = yl4Var;
-            } else {
-                p59Var = new n5a(e6aVar, e6aVar.getContext());
-            }
+        d04 d04Var3 = this.E;
+        if (d04Var3 != null && this.b0) {
+            i2 = 1;
         } else {
-            n5a n5aVar = new n5a(e6aVar, e6aVar.getContext());
-            if (i == 8) {
-                n5aVar.R = true;
-                ImageReceiver imageReceiver = new ImageReceiver(n5aVar);
-                n5aVar.h = imageReceiver;
-                n5aVar.r = imageReceiver;
-                imageReceiver.g0(e6aVar.O);
-                e6aVar.P = n5aVar;
-                n5aVar.setPadding(gl.M(8.0f), gl.M(8.0f), gl.M(8.0f), gl.M(8.0f));
+            i2 = 0;
+        }
+        int i8 = i2 + 1;
+        if (d04Var3 != null && this.b0 && i == 1) {
+            i3 = h6aVar.n;
+        } else {
+            if ((i7 != 4 || i != 0) && i > 0) {
+                int i9 = i - i8;
+                if (sparseIntArray.indexOfKey(i9) >= 0) {
+                    i3 = sparseIntArray.get(i9);
+                }
             }
-            p59Var = n5aVar;
+            i3 = 0;
         }
-        if (e6aVar.g()) {
-            p59Var.setScaleX(0.0f);
-            p59Var.setScaleY(0.0f);
+        if (i7 == 6) {
+            i6 = 7;
         }
-        return new vc9(p59Var);
+        h6aVar.u(i3, gl.M(i6 - 2));
+        h6aVar.e0.j(i, true);
+        h6aVar.i0.K1 = true;
+        h6aVar.v(null, true, true);
+        y4a y4aVar = h6aVar.g0;
+        if (y4aVar != null && (v5aVar = y4aVar.n) != null) {
+            v5aVar.O1(null);
+        }
+        return true;
+    }
+
+    @Override
+    public final void i(d04 d04Var) {
+        ValueAnimator valueAnimator = this.h0.W1;
+        if (valueAnimator != null && !valueAnimator.isRunning()) {
+            return;
+        }
+        d04Var.setScaleX(0.0f);
+        d04Var.setScaleY(0.0f);
     }
 }

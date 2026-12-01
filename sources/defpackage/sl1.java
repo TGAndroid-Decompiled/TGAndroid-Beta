@@ -6,7 +6,7 @@ import org.telegram.tgnet.ResultCallback;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.UndoView;
-public final class sl1 implements za2, ed, mi7, xt5, bu5, z79, f15, c02, i51, j51, ResultCallback, gb9, lf5, ev2, tv1, im4 {
+public final class sl1 implements za2, ed, ni7, yt5, cu5, c89, g15, c02, i51, j51, ResultCallback, jb9, mf5, ev2, tv1, jm4 {
     public final byte a;
     public final ov1 b;
 
@@ -43,19 +43,19 @@ public final class sl1 implements za2, ed, mi7, xt5, bu5, z79, f15, c02, i51, j5
         ov1 ov1Var = this.b;
         boolean z = false;
         if (ov1Var.getParentActivity() != null) {
-            v47 adapter = ov1Var.X1.getAdapter();
+            w47 adapter = ov1Var.X1.getAdapter();
             if ((adapter.J != null || adapter.K != null) && i != 0) {
-                v47 adapter2 = ov1Var.X1.getAdapter();
+                w47 adapter2 = ov1Var.X1.getAdapter();
                 if (adapter2.x0 != null && !adapter2.i0) {
                     return false;
                 }
                 Object J = ov1Var.X1.getAdapter().J(i - 1);
-                if (J instanceof s47) {
-                    s47 s47Var = (s47) J;
-                    if (ov1Var.X1.getAdapter().K != null && ddc.h) {
+                if (J instanceof t47) {
+                    t47 t47Var = (t47) J;
+                    if (ov1Var.X1.getAdapter().K != null && gdc.h) {
                         ov1Var.a0.setFieldText("");
                         as1 as1Var = ov1Var.a0;
-                        String str = s47Var.a;
+                        String str = t47Var.a;
                         TLRPC.Chat chat = ov1Var.e;
                         if (chat != null && chat.megagroup) {
                             z = true;
@@ -65,7 +65,7 @@ public final class sl1 implements za2, ed, mi7, xt5, bu5, z79, f15, c02, i51, j5
                     }
                 } else if (J instanceof String) {
                     if (ov1Var.X1.getAdapter().K != null) {
-                        if (ddc.h) {
+                        if (gdc.h) {
                             ov1Var.a0.setFieldText("");
                             as1 as1Var2 = ov1Var.a0;
                             String str2 = (String) J;
@@ -78,12 +78,12 @@ public final class sl1 implements za2, ed, mi7, xt5, bu5, z79, f15, c02, i51, j5
                         }
                     } else {
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ov1Var.Da, ov1Var.getParentActivity());
-                        String M0 = ue6.M0(2131689472, null);
+                        String M0 = ve6.M0(2131689472, null);
                         hd hdVar = alertDialog$Builder.a;
                         hdVar.S = M0;
-                        hdVar.U = ue6.M0(2131752019, null);
-                        alertDialog$Builder.j(ue6.M0(2131752056, null), new sl1(ov1Var, (byte) 22));
-                        alertDialog$Builder.g(ue6.M0(2131752562, null), null);
+                        hdVar.U = ve6.M0(2131752019, null);
+                        alertDialog$Builder.j(ve6.M0(2131752056, null), new sl1(ov1Var, (byte) 22));
+                        alertDialog$Builder.g(ve6.M0(2131752562, null), null);
                         ov1Var.showDialog(hdVar);
                         return true;
                     }
@@ -169,12 +169,12 @@ public final class sl1 implements za2, ed, mi7, xt5, bu5, z79, f15, c02, i51, j5
     @Override
     public final void i(boolean z) {
         ov1 ov1Var = this.b;
-        kr7 notificationCenter = ov1Var.getNotificationCenter();
-        int i = kr7.s;
+        nr7 notificationCenter = ov1Var.getNotificationCenter();
+        int i = nr7.s;
         notificationCenter.n(ov1Var, i);
         ov1Var.getNotificationCenter().k(i, new Object[0]);
         ov1Var.finishFragment();
-        ov1Var.getNotificationCenter().k(kr7.J2, Long.valueOf(ov1Var.l6), ov1Var.f, ov1Var.e, Boolean.valueOf(z));
+        ov1Var.getNotificationCenter().k(nr7.J2, Long.valueOf(ov1Var.l6), ov1Var.f, ov1Var.e, Boolean.valueOf(z));
     }
 
     @Override
@@ -185,7 +185,7 @@ public final class sl1 implements za2, ed, mi7, xt5, bu5, z79, f15, c02, i51, j5
     @Override
     public final void onComplete(Object obj) {
         boolean z;
-        m04 m04Var = (m04) obj;
+        n04 n04Var = (n04) obj;
         ov1 ov1Var = this.b;
         mv1 mv1Var = ov1Var.Da;
         TLRPC.WallPaper wallPaper = mv1Var.g;
@@ -194,7 +194,7 @@ public final class sl1 implements za2, ed, mi7, xt5, bu5, z79, f15, c02, i51, j5
         } else {
             z = false;
         }
-        mv1Var.q(m04Var, wallPaper, z, null, false);
+        mv1Var.q(n04Var, wallPaper, z, null, false);
     }
 
     @Override
@@ -203,9 +203,9 @@ public final class sl1 implements za2, ed, mi7, xt5, bu5, z79, f15, c02, i51, j5
         ov1 ov1Var = this.b;
         switch (b) {
             case 2:
-                d87 d87Var = ov1Var.x5;
-                if (d87Var != null) {
-                    d87Var.d(null, ov1Var.l6);
+                e87 e87Var = ov1Var.x5;
+                if (e87Var != null) {
+                    e87Var.d(null, ov1Var.l6);
                 }
                 ov1Var.C6();
                 return;
@@ -224,13 +224,13 @@ public final class sl1 implements za2, ed, mi7, xt5, bu5, z79, f15, c02, i51, j5
             case 17:
             case 18:
             default:
-                v47 adapter = ov1Var.X1.getAdapter();
+                w47 adapter = ov1Var.X1.getAdapter();
                 adapter.x.c();
                 adapter.J.clear();
                 adapter.f();
-                a57 a57Var = adapter.W;
-                if (a57Var != null) {
-                    a57Var.a(false);
+                b57 b57Var = adapter.W;
+                if (b57Var != null) {
+                    b57Var.a(false);
                     return;
                 }
                 return;
@@ -253,8 +253,8 @@ public final class sl1 implements za2, ed, mi7, xt5, bu5, z79, f15, c02, i51, j5
                 ov1Var.getLocationController().k(ov1Var.l6);
                 return;
             case 15:
-                d87 d87Var2 = ov1Var.x5;
-                if (d87Var2 != null && d87Var2.d != null) {
+                e87 e87Var2 = ov1Var.x5;
+                if (e87Var2 != null && e87Var2.d != null) {
                     ov1Var.qa(0);
                     return;
                 }
@@ -263,11 +263,11 @@ public final class sl1 implements za2, ed, mi7, xt5, bu5, z79, f15, c02, i51, j5
                 ov1Var.C7(true);
                 return;
             case 19:
-                z77 z77Var = (z77) ov1Var.X4.get(Integer.valueOf(ov1Var.Z4));
-                if (z77Var == null) {
-                    z77Var = (z77) ov1Var.G6[0].get(ov1Var.Z4);
+                a87 a87Var = (a87) ov1Var.X4.get(Integer.valueOf(ov1Var.Z4));
+                if (a87Var == null) {
+                    a87Var = (a87) ov1Var.G6[0].get(ov1Var.Z4);
                 }
-                ov1Var.Hc(z77Var);
+                ov1Var.Hc(a87Var);
                 return;
         }
     }

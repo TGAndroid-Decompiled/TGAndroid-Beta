@@ -1,46 +1,57 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewTreeObserver;
-public final class ux7 implements ViewTreeObserver.OnPreDrawListener, View.OnAttachStateChangeListener {
-    public final View a;
-    public ViewTreeObserver b;
-    public final Runnable c;
+import android.text.Editable;
+import android.text.TextWatcher;
+public final class ux7 implements TextWatcher {
+    public final vx7 a;
 
-    public ux7(View view, Runnable runnable) {
-        this.a = view;
-        this.b = view.getViewTreeObserver();
-        this.c = runnable;
+    public ux7(vx7 vx7Var) {
+        this.a = vx7Var;
     }
 
     @Override
-    public final boolean onPreDraw() {
-        boolean isAlive = this.b.isAlive();
-        View view = this.a;
-        if (isAlive) {
-            this.b.removeOnPreDrawListener(this);
+    public final void afterTextChanged(Editable editable) {
+        String obj;
+        boolean z;
+        nj i;
+        long j;
+        if (editable == null) {
+            obj = "";
         } else {
-            view.getViewTreeObserver().removeOnPreDrawListener(this);
+            obj = editable.toString();
         }
-        view.removeOnAttachStateChangeListener(this);
-        this.c.run();
-        return true;
-    }
-
-    @Override
-    public final void onViewAttachedToWindow(View view) {
-        this.b = view.getViewTreeObserver();
-    }
-
-    @Override
-    public final void onViewDetachedFromWindow(View view) {
-        boolean isAlive = this.b.isAlive();
-        View view2 = this.a;
-        if (isAlive) {
-            this.b.removeOnPreDrawListener(this);
+        int indexOf = obj.indexOf(46);
+        if (indexOf >= 0 && (obj.length() - indexOf) - 1 > 2) {
+            editable.delete(indexOf + 3, obj.length());
+            return;
+        }
+        if (!obj.isEmpty() && !".".equals(obj)) {
+            z = false;
         } else {
-            view2.getViewTreeObserver().removeOnPreDrawListener(this);
+            z = true;
         }
-        view2.removeOnAttachStateChangeListener(this);
+        if (z) {
+            i = null;
+        } else {
+            i = nj.i(obj, oj.b);
+        }
+        if (!z && i == null) {
+            editable.delete(obj.length() - 1, obj.length());
+            return;
+        }
+        if (z) {
+            j = 0;
+        } else {
+            j = i.b;
+        }
+        this.a.z0(j);
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

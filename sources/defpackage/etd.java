@@ -1,17 +1,15 @@
 package defpackage;
-public final class etd implements dv7 {
-    public static final etd a = new Object();
-
+public final class etd {
     static {
-        ksb.z(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, new lgd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
+        int i = lpd.a;
+        Class cls = epd.a;
+        if (cls != null) {
+            try {
+                lpd lpdVar = (lpd) cls.getDeclaredMethod("getEmptyRegistry", null).invoke(null, null);
+                return;
+            } catch (Exception unused) {
+            }
         }
-        throw new ClassCastException();
+        int i2 = lpd.a;
     }
 }

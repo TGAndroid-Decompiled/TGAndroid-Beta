@@ -1,55 +1,127 @@
 package defpackage;
 
-import java.util.ArrayList;
-public abstract class l4d extends Thread {
-    public final f4d a;
+import java.net.URI;
+import java.security.SecureRandom;
+import java.util.TreeMap;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import javax.net.SocketFactory;
+import javax.net.ssl.SSLSocketFactory;
+public final class l4d {
+    public final mge a;
+    public short b;
 
-    public l4d(String str, f4d f4dVar, int i) {
-        super(str);
-        this.a = f4dVar;
+    public l4d() {
+        ?? obj = new Object();
+        new TreeMap(String.CASE_INSENSITIVE_ORDER).clear();
+        this.a = obj;
     }
 
-    public abstract void a();
-
-    @Override
-    public final void run() {
-        wj4 wj4Var = this.a.d;
-        int i = 0;
-        if (wj4Var != null) {
-            ArrayList arrayList = (ArrayList) wj4Var.u();
-            int size = arrayList.size();
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = arrayList.get(i2);
-                i2++;
-                q65 q65Var = (q65) obj;
-                try {
-                    try {
-                        q65Var.getClass();
-                    } catch (Throwable unused) {
-                        q65Var.getClass();
+    public final i4d a(String str) {
+        String str2;
+        boolean z;
+        String str3;
+        int i;
+        SocketFactory socketFactory;
+        Matcher matcher;
+        Matcher matcher2;
+        short s = this.b;
+        if (str != null) {
+            if (s >= 0) {
+                URI create = URI.create(str);
+                if (create != null) {
+                    if (s >= 0) {
+                        String scheme = create.getScheme();
+                        String userInfo = create.getUserInfo();
+                        SecureRandom secureRandom = tj7.a;
+                        String host = create.getHost();
+                        if (host == null) {
+                            String rawAuthority = create.getRawAuthority();
+                            if (rawAuthority != null && (matcher2 = Pattern.compile("^(.*@)?([^:]+)(:\\d+)?$").matcher(rawAuthority)) != null && matcher2.matches()) {
+                                host = matcher2.group(2);
+                            } else {
+                                host = null;
+                            }
+                            if (host == null) {
+                                String uri = create.toString();
+                                if (uri != null && (matcher = Pattern.compile("^\\w+://([^@/]*@)?([^:/]+)(:\\d+)?(/.*)?$").matcher(uri)) != null && matcher.matches()) {
+                                    host = matcher.group(2);
+                                } else {
+                                    str2 = null;
+                                    int port = create.getPort();
+                                    String rawPath = create.getRawPath();
+                                    String rawQuery = create.getRawQuery();
+                                    if (scheme == null && scheme.length() != 0) {
+                                        if (!"wss".equalsIgnoreCase(scheme) && !"https".equalsIgnoreCase(scheme)) {
+                                            if (!"ws".equalsIgnoreCase(scheme) && !"http".equalsIgnoreCase(scheme)) {
+                                                ue6.j("Bad scheme: ".concat(scheme));
+                                                return null;
+                                            }
+                                            z = false;
+                                        } else {
+                                            z = true;
+                                        }
+                                        if (str2 != null && str2.length() != 0) {
+                                            if (rawPath == null || rawPath.length() == 0) {
+                                                str3 = "/";
+                                            } else {
+                                                if (!rawPath.startsWith("/")) {
+                                                    rawPath = "/".concat(rawPath);
+                                                }
+                                                str3 = rawPath;
+                                            }
+                                            if (port >= 0) {
+                                                i = port;
+                                            } else if (z) {
+                                                i = 443;
+                                            } else {
+                                                i = 80;
+                                            }
+                                            this.a.getClass();
+                                            if (z) {
+                                                socketFactory = SSLSocketFactory.getDefault();
+                                            } else {
+                                                socketFactory = SocketFactory.getDefault();
+                                            }
+                                            wsa wsaVar = new wsa(socketFactory, new qa(str2, i), s, null, null);
+                                            wsaVar.d = 1;
+                                            wsaVar.e = (short) 250;
+                                            wsaVar.f = true;
+                                            if (port >= 0) {
+                                                str2 = str2 + ":" + port;
+                                            }
+                                            if (rawQuery != null) {
+                                                str3 = sw6.o(str3, "?", rawQuery);
+                                            }
+                                            return new i4d(z, userInfo, str2, str3, wsaVar);
+                                        }
+                                        ue6.j("The host part is empty.");
+                                        return null;
+                                    }
+                                    ue6.j("The scheme part is empty.");
+                                    return null;
+                                }
+                            }
+                        }
+                        str2 = host;
+                        int port2 = create.getPort();
+                        String rawPath2 = create.getRawPath();
+                        String rawQuery2 = create.getRawQuery();
+                        if (scheme == null) {
+                        }
+                        ue6.j("The scheme part is empty.");
+                        return null;
                     }
-                } catch (Throwable unused2) {
+                    ue6.j("The given timeout value is negative.");
+                    return null;
                 }
+                ue6.j("The given URI is null.");
+                return null;
             }
+            ue6.j("The given timeout value is negative.");
+            return null;
         }
-        a();
-        if (wj4Var != null) {
-            ArrayList arrayList2 = (ArrayList) wj4Var.u();
-            int size2 = arrayList2.size();
-            while (i < size2) {
-                Object obj2 = arrayList2.get(i);
-                i++;
-                q65 q65Var2 = (q65) obj2;
-                try {
-                    try {
-                        q65Var2.getClass();
-                    } catch (Throwable unused3) {
-                        q65Var2.getClass();
-                    }
-                } catch (Throwable unused4) {
-                }
-            }
-        }
+        ue6.j("The given URI is null.");
+        return null;
     }
 }

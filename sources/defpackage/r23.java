@@ -22,7 +22,7 @@ public final class r23 implements Runnable {
                     l33Var.a(obj);
                     return;
                 } else {
-                    uu5.e("callback");
+                    vu5.e("callback");
                     throw null;
                 }
             default:
@@ -34,7 +34,7 @@ public final class r23 implements Runnable {
                     l33Var2.a(obj);
                     return;
                 }
-                uu5.e("callback");
+                vu5.e("callback");
                 throw null;
         }
     }

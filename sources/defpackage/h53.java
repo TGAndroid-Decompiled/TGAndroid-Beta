@@ -40,13 +40,13 @@ public class h53 extends FrameLayout implements m43 {
     public final CropAreaView a;
     public final ImageView b;
     public final Matrix c;
-    public ljc d;
+    public ojc d;
     public a53 e;
     public final RectF f;
     public final RectF h;
     public float n;
     public final boolean r;
-    public final oed s;
+    public final red s;
     public final Matrix w;
     public Bitmap x;
     public boolean y;
@@ -160,12 +160,12 @@ public class h53 extends FrameLayout implements m43 {
                 int size = arrayList.size();
                 int i5 = 0;
                 while (i5 < size) {
-                    njc njcVar = (njc) arrayList.get(i5);
-                    float width = ((njcVar.f / 2.0f) + njcVar.c) * decodeFile.getWidth();
-                    float height = ((njcVar.g / 2.0f) + njcVar.d) * decodeFile.getHeight();
+                    qjc qjcVar = (qjc) arrayList.get(i5);
+                    float width = ((qjcVar.f / 2.0f) + qjcVar.c) * decodeFile.getWidth();
+                    float height = ((qjcVar.g / 2.0f) + qjcVar.d) * decodeFile.getHeight();
                     char c2 = c;
-                    float width2 = njcVar.y * decodeFile.getWidth();
-                    float height2 = njcVar.z * decodeFile.getHeight();
+                    float width2 = qjcVar.y * decodeFile.getWidth();
+                    float height2 = qjcVar.z * decodeFile.getHeight();
                     float[] fArr = new float[4];
                     fArr[0] = width;
                     fArr[1] = height;
@@ -178,25 +178,25 @@ public class h53 extends FrameLayout implements m43 {
                         width3 = decodeFile.getHeight();
                         height3 = decodeFile.getWidth();
                     }
-                    byte b = njcVar.a;
+                    byte b = qjcVar.a;
                     if (b != 1 && b != 11) {
                         float f6 = i3;
                         float f7 = width3;
-                        njcVar.q = (int) ((njcVar.q / f6) * f7);
+                        qjcVar.q = (int) ((qjcVar.q / f6) * f7);
                         float f8 = i4;
                         float f9 = height3;
-                        njcVar.r = (int) ((njcVar.r / f8) * f9);
-                        njcVar.f = ((njcVar.f * f6) / f7) * f4 * f;
-                        njcVar.g = ((njcVar.g * f8) / f9) * f4 * f;
+                        qjcVar.r = (int) ((qjcVar.r / f8) * f9);
+                        qjcVar.f = ((qjcVar.f * f6) / f7) * f4 * f;
+                        qjcVar.g = ((qjcVar.g * f8) / f9) * f4 * f;
                     } else {
-                        njcVar.f = ((njcVar.f * i3) / bitmap.getWidth()) * f4 * f;
-                        njcVar.g = ((njcVar.g * i4) / bitmap.getHeight()) * f4 * f;
+                        qjcVar.f = ((qjcVar.f * i3) / bitmap.getWidth()) * f4 * f;
+                        qjcVar.g = ((qjcVar.g * i4) / bitmap.getHeight()) * f4 * f;
                     }
-                    njcVar.c = (fArr[0] / bitmap.getWidth()) - (njcVar.f / 2.0f);
-                    njcVar.d = (fArr[1] / bitmap.getHeight()) - (njcVar.g / 2.0f);
-                    njcVar.y = fArr[c2] / bitmap.getWidth();
-                    njcVar.z = fArr[3] / bitmap.getHeight();
-                    njcVar.e = (float) (njcVar.e - ((f2 + f3) * 0.017453292519943295d));
+                    qjcVar.c = (fArr[0] / bitmap.getWidth()) - (qjcVar.f / 2.0f);
+                    qjcVar.d = (fArr[1] / bitmap.getHeight()) - (qjcVar.g / 2.0f);
+                    qjcVar.y = fArr[c2] / bitmap.getWidth();
+                    qjcVar.z = fArr[3] / bitmap.getHeight();
+                    qjcVar.e = (float) (qjcVar.e - ((f2 + f3) * 0.017453292519943295d));
                     i5++;
                     i3 = i;
                     i4 = i2;
@@ -206,7 +206,7 @@ public class h53 extends FrameLayout implements m43 {
             }
             decodeFile.recycle();
         } catch (Throwable th) {
-            zd4.g(th, true);
+            ae4.g(th, true);
         }
     }
 
@@ -252,12 +252,12 @@ public class h53 extends FrameLayout implements m43 {
     }
 
     public static String g(String str) {
-        File A = ud4.A(4);
-        File file = new File(A, sja.p() + "_temp.jpg");
+        File A = vd4.A(4);
+        File file = new File(A, vja.p() + "_temp.jpg");
         try {
             gl.E(new File(str), file);
         } catch (Exception e) {
-            zd4.g(e, true);
+            ae4.g(e, true);
         }
         return file.getAbsolutePath();
     }
@@ -283,7 +283,7 @@ public class h53 extends FrameLayout implements m43 {
         }
     }
 
-    public final void a(jr6 jr6Var) {
+    public final void a(kr6 kr6Var) {
         RectF rectF;
         float f;
         int i;
@@ -299,16 +299,16 @@ public class h53 extends FrameLayout implements m43 {
         matrix.getValues(fArr);
         f53 f53Var = this.M;
         float f3 = f53Var.f * cropWidth;
-        jr6Var.k = (int) f53Var.h;
+        kr6Var.k = (int) f53Var.h;
         if (r11.a) {
-            m00.q(jr6Var.k, new StringBuilder("set transformRotation = "));
+            m00.q(kr6Var.k, new StringBuilder("set transformRotation = "));
         }
         while (true) {
-            i = jr6Var.k;
+            i = kr6Var.k;
             if (i >= 0) {
                 break;
             }
-            jr6Var.k = i + 360;
+            kr6Var.k = i + 360;
         }
         if (i != 90 && i != 270) {
             f53 f53Var2 = this.M;
@@ -321,32 +321,32 @@ public class h53 extends FrameLayout implements m43 {
         }
         int i3 = (int) f2;
         float f4 = i2;
-        jr6Var.e = (float) (ceil / Math.ceil(f4 * f3));
+        kr6Var.e = (float) (ceil / Math.ceil(f4 * f3));
         float f5 = i3;
         float ceil3 = (float) (ceil2 / Math.ceil(f3 * f5));
-        jr6Var.f = ceil3;
-        float f6 = jr6Var.e;
+        kr6Var.f = ceil3;
+        float f6 = kr6Var.e;
         if (f6 > 1.0f || ceil3 > 1.0f) {
             float max = Math.max(f6, ceil3);
-            jr6Var.e /= max;
-            jr6Var.f /= max;
+            kr6Var.e /= max;
+            kr6Var.f /= max;
         }
-        jr6Var.c = Math.min(f4 / cropAreaView.getCropWidth(), f5 / cropAreaView.getCropHeight()) * this.M.e;
+        kr6Var.c = Math.min(f4 / cropAreaView.getCropWidth(), f5 / cropAreaView.getCropHeight()) * this.M.e;
         float f7 = fArr[2] / f4;
         f53 f53Var4 = this.M;
         float f8 = f53Var4.e;
-        jr6Var.a = f7 / f8;
-        jr6Var.b = (fArr[5] / f5) / f8;
-        jr6Var.d = f53Var4.i;
-        jr6Var.m = f8;
-        jr6Var.l = f53Var4.j;
-        jr6Var.o = cropWidth;
-        jr6Var.r = f53Var4.k;
-        jr6Var.s = ceil;
-        jr6Var.t = ceil2;
-        jr6Var.u = this.y;
-        jr6Var.v = cropAreaView.getLockAspectRatio();
-        jr6Var.C = true;
+        kr6Var.a = f7 / f8;
+        kr6Var.b = (fArr[5] / f5) / f8;
+        kr6Var.d = f53Var4.i;
+        kr6Var.m = f8;
+        kr6Var.l = f53Var4.j;
+        kr6Var.o = cropWidth;
+        kr6Var.r = f53Var4.k;
+        kr6Var.s = ceil;
+        kr6Var.t = ceil2;
+        kr6Var.u = this.y;
+        kr6Var.v = cropAreaView.getLockAspectRatio();
+        kr6Var.C = true;
     }
 
     public final void c(RectF rectF) {
@@ -422,9 +422,9 @@ public class h53 extends FrameLayout implements m43 {
             float f3 = (cropWidth - b) / 2.0f;
             f53 f53Var = this.M;
             float f4 = f53Var.e;
-            oed oedVar = this.s;
-            float[] fArr = (float[]) oedVar.a;
-            float[] fArr2 = (float[]) oedVar.a;
+            red redVar = this.s;
+            float[] fArr = (float[]) redVar.a;
+            float[] fArr2 = (float[]) redVar.a;
             float f5 = rectF2.left;
             fArr[0] = f5;
             float f6 = rectF2.top;
@@ -522,9 +522,9 @@ public class h53 extends FrameLayout implements m43 {
     }
 
     public int getCurrentHeight() {
-        ljc ljcVar = this.d;
-        if (ljcVar != null) {
-            return ljcVar.getVideoHeight();
+        ojc ojcVar = this.d;
+        if (ojcVar != null) {
+            return ojcVar.getVideoHeight();
         }
         Bitmap bitmap = this.x;
         if (bitmap == null) {
@@ -538,9 +538,9 @@ public class h53 extends FrameLayout implements m43 {
     }
 
     public int getCurrentWidth() {
-        ljc ljcVar = this.d;
-        if (ljcVar != null) {
-            return ljcVar.getVideoWidth();
+        ojc ojcVar = this.d;
+        if (ojcVar != null) {
+            return ojcVar.getVideoWidth();
         }
         Bitmap bitmap = this.x;
         if (bitmap == null) {
@@ -801,8 +801,8 @@ public class h53 extends FrameLayout implements m43 {
         this.J = true;
         String[] strArr = new String[8];
         Integer[][] numArr = {new Integer[]{3, 2}, new Integer[]{5, 3}, new Integer[]{4, 3}, new Integer[]{5, 4}, new Integer[]{7, 5}, new Integer[]{16, 9}};
-        strArr[0] = ue6.M0(2131751654, null);
-        strArr[1] = ue6.M0(2131751652, null);
+        strArr[0] = ve6.M0(2131751654, null);
+        strArr[1] = ve6.M0(2131751652, null);
         int i = 2;
         for (int i2 = 0; i2 < 6; i2++) {
             Integer[] numArr2 = numArr[i2];
@@ -856,7 +856,7 @@ public class h53 extends FrameLayout implements m43 {
         return true;
     }
 
-    public final void p(int i, a53 a53Var, jr6 jr6Var) {
+    public final void p(int i, a53 a53Var, kr6 kr6Var) {
         this.y = true;
         this.d = null;
         this.e = a53Var;
@@ -867,7 +867,7 @@ public class h53 extends FrameLayout implements m43 {
         int currentWidth = getCurrentWidth();
         int currentHeight = getCurrentHeight();
         this.M = new f53(this, currentWidth, currentHeight);
-        cropAreaView.getViewTreeObserver().addOnPreDrawListener(new d53(this, jr6Var, currentHeight, currentWidth, (byte) 0));
+        cropAreaView.getViewTreeObserver().addOnPreDrawListener(new d53(this, kr6Var, currentHeight, currentWidth, (byte) 0));
     }
 
     public final void q() {

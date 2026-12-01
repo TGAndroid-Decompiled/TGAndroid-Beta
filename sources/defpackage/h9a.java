@@ -1,15 +1,26 @@
 package defpackage;
-public final class h9a implements ihc {
-    public final byte a;
-    public final s9a b;
 
-    public h9a(s9a s9aVar, byte b) {
-        this.a = b;
-        this.b = s9aVar;
+import java.util.concurrent.atomic.AtomicReferenceArray;
+public final class h9a extends b4a {
+    public final AtomicReferenceArray g;
+
+    public h9a(long j, h9a h9aVar, int i) {
+        super(j, h9aVar, i);
+        this.g = new AtomicReferenceArray(g9a.f);
     }
 
     @Override
-    public final void a(java.lang.Object r21, java.lang.Object r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.h9a.a(java.lang.Object, java.lang.Object):void");
+    public final int g() {
+        return g9a.f;
+    }
+
+    @Override
+    public final void h(int i, qy2 qy2Var) {
+        this.g.set(i, g9a.e);
+        i();
+    }
+
+    public final String toString() {
+        return "SemaphoreSegment[id=" + this.d + ", hashCode=" + hashCode() + ']';
     }
 }

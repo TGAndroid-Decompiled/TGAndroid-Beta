@@ -1,35 +1,59 @@
 package defpackage;
-public final class pze extends ice {
-    private static final pze zzb;
-    private int zzd;
-    private int zzf;
-    private gde zze = uke.e;
-    private String zzg = "";
 
-    static {
-        pze pzeVar = new pze();
-        zzb = pzeVar;
-        ice.k(pze.class, pzeVar);
-    }
-
-    @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.MappedByteBuffer;
+public abstract class pze {
+    public static kj7 a(MappedByteBuffer mappedByteBuffer) {
+        long j;
+        ByteBuffer duplicate = mappedByteBuffer.duplicate();
+        duplicate.order(ByteOrder.BIG_ENDIAN);
+        duplicate.position(duplicate.position() + 4);
+        int i = duplicate.getShort() & 65535;
+        if (i <= 100) {
+            duplicate.position(duplicate.position() + 6);
+            int i2 = 0;
+            while (true) {
+                if (i2 < i) {
+                    int i3 = duplicate.getInt();
+                    duplicate.position(duplicate.position() + 4);
+                    j = duplicate.getInt() & 4294967295L;
+                    duplicate.position(duplicate.position() + 4);
+                    if (1835365473 == i3) {
+                        break;
                     }
-                    return new kae(zzb);
+                    i2++;
+                } else {
+                    j = -1;
+                    break;
                 }
-                return new pze();
             }
-            return new ale(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001\u001a\u0002င\u0000\u0003ဈ\u0001", new Object[]{"zzd", "zze", "zzf", "zzg"});
+            if (j != -1) {
+                duplicate.position(duplicate.position() + ((int) (j - duplicate.position())));
+                duplicate.position(duplicate.position() + 12);
+                long j2 = duplicate.getInt() & 4294967295L;
+                for (int i4 = 0; i4 < j2; i4++) {
+                    int i5 = duplicate.getInt();
+                    long j3 = duplicate.getInt() & 4294967295L;
+                    duplicate.getInt();
+                    if (1164798569 == i5 || 1701669481 == i5) {
+                        duplicate.position((int) (j3 + j));
+                        ?? bnbVar = new bnb();
+                        duplicate.order(ByteOrder.LITTLE_ENDIAN);
+                        int position = duplicate.position() + duplicate.getInt(duplicate.position());
+                        bnbVar.b = duplicate;
+                        bnbVar.a = position;
+                        int i6 = position - duplicate.getInt(position);
+                        bnbVar.c = i6;
+                        bnbVar.d = bnbVar.b.getShort(i6);
+                        return bnbVar;
+                    }
+                }
+            }
+            et3.d("Cannot read metadata.");
+            return null;
         }
-        return (byte) 1;
+        et3.d("Cannot read metadata.");
+        return null;
     }
 }

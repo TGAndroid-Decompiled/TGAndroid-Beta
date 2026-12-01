@@ -3,7 +3,7 @@ package defpackage;
 import android.util.Log;
 import com.google.firebase.components.ComponentRegistrar;
 import java.lang.reflect.InvocationTargetException;
-public final class vr2 implements k19 {
+public final class vr2 implements n19 {
     public final byte a;
     public final Object b;
 
@@ -29,9 +29,9 @@ public final class vr2 implements k19 {
                     Log.w("ComponentDiscovery", "Class " + str + " is not an found.");
                     return null;
                 } catch (IllegalAccessException e) {
-                    throw new RuntimeException(rw6.o("Could not instantiate ", str, "."), e);
+                    throw new RuntimeException(sw6.o("Could not instantiate ", str, "."), e);
                 } catch (InstantiationException e2) {
-                    throw new RuntimeException(rw6.o("Could not instantiate ", str, "."), e2);
+                    throw new RuntimeException(sw6.o("Could not instantiate ", str, "."), e2);
                 } catch (NoSuchMethodException e3) {
                     throw new RuntimeException(m00.i("Could not instantiate ", str), e3);
                 } catch (InvocationTargetException e4) {
@@ -40,7 +40,7 @@ public final class vr2 implements k19 {
             case 1:
                 return (ComponentRegistrar) obj;
             default:
-                return new cp5((ik4) obj);
+                return new dp5((ik4) obj);
         }
     }
 }

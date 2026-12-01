@@ -1,14 +1,10 @@
 package defpackage;
+public final class gaf {
+    public static final gaf c = new Object();
+    public volatile Thread a;
+    public volatile gaf b;
 
-import android.content.ComponentName;
-import android.content.ServiceConnection;
-import android.os.IBinder;
-public final class gaf implements ServiceConnection {
-    @Override
-    public final void onServiceDisconnected(ComponentName componentName) {
-    }
-
-    @Override
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+    public gaf() {
+        gff.f.b(this, Thread.currentThread());
     }
 }

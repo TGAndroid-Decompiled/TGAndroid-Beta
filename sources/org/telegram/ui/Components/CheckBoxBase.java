@@ -16,9 +16,9 @@ public class CheckBoxBase {
     public float B;
     public String C;
     public sh2 D;
-    public y67 E;
-    public vsb F;
-    public bx4 G;
+    public z67 E;
+    public ysb F;
+    public cx4 G;
     public long H;
     public View a;
     public final Paint d;
@@ -45,19 +45,19 @@ public class CheckBoxBase {
     private Path j = new Path();
     public boolean k = true;
     public float m = 1.0f;
-    public int r = zsb.k7;
+    public int r = ctb.k7;
 
-    public CheckBoxBase(int i, vsb vsbVar, View view) {
-        int i2 = zsb.cd;
+    public CheckBoxBase(int i, ysb ysbVar, View view) {
+        int i2 = ctb.cd;
         this.s = i2;
         this.t = i2;
-        this.u = zsb.h5;
+        this.u = ctb.h5;
         this.v = 0.0f;
         this.w = 1.0f;
         this.z = true;
         this.G = new x22((byte) 11);
         this.H = 200L;
-        this.F = vsbVar;
+        this.F = ysbVar;
         this.a = view;
         this.B = i;
         if (I == null) {

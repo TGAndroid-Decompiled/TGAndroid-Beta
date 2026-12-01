@@ -1,30 +1,54 @@
 package defpackage;
-public final class m89 extends ja {
-    public final k99 c;
 
-    public m89(int i, k99 k99Var) {
-        super(i, false);
-        this.c = k99Var;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public final class m89 extends hc9 {
+    public final byte a;
+    public final y89 b;
+
+    public m89(y89 y89Var, byte b) {
+        this.a = b;
+        this.b = y89Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && m89.class == obj.getClass()) {
-            m89 m89Var = (m89) obj;
-            int i = this.a;
-            int i2 = m89Var.a;
-            if (i == i2 && (i == 0 || i == 3)) {
-                k99 k99Var = this.c;
-                if (k99Var != null && k99Var.equals(m89Var.c)) {
-                    return true;
+    @Override
+    public final void d(Rect rect, View view, RecyclerView recyclerView, vc9 vc9Var) {
+        byte b = this.a;
+        y89 y89Var = this.b;
+        switch (b) {
+            case 0:
+                super.d(rect, view, recyclerView, vc9Var);
+                if (!y89Var.n()) {
+                    int S = RecyclerView.S(view);
+                    if (S == 0) {
+                        rect.left = gl.M(6.0f);
+                    }
+                    rect.right = gl.M(4.0f);
+                    if (S == y89Var.b0.b() - 1) {
+                        if ((!y89Var.V.isEmpty() && !fg7.s1(y89Var.K).M3()) || y89Var.n()) {
+                            rect.right = gl.M(2.0f);
+                            return;
+                        } else {
+                            rect.right = gl.M(6.0f);
+                            return;
+                        }
+                    }
+                    return;
                 }
-                return false;
-            } else if (i == i2) {
-                return true;
-            }
+                rect.left = 0;
+                rect.right = 0;
+                return;
+            default:
+                int S2 = RecyclerView.S(view);
+                if (S2 == 0) {
+                    rect.left = gl.M(8.0f);
+                }
+                if (S2 == y89Var.b0.b() - 1) {
+                    rect.right = gl.M(8.0f);
+                    return;
+                }
+                return;
         }
-        return false;
     }
 }

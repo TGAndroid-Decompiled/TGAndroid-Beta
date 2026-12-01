@@ -1,35 +1,26 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.TextView;
-public final class iv9 implements TextView.OnEditorActionListener {
+import android.content.DialogInterface;
+public final class iv9 implements DialogInterface.OnDismissListener {
     public final byte a;
-    public final hd b;
+    public final xv9 b;
 
-    public iv9(hd hdVar, byte b) {
+    public iv9(xv9 xv9Var, byte b) {
         this.a = b;
-        this.b = hdVar;
+        this.b = xv9Var;
     }
 
     @Override
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        hd hdVar = this.b;
+        xv9 xv9Var = this.b;
         switch (b) {
             case 0:
-                gl.u1(textView);
-                View c = hdVar.c(-1);
-                if (c != null) {
-                    c.callOnClick();
-                }
-                return false;
+                xv9Var.K0 = null;
+                return;
             default:
-                if (i != 6) {
-                    return false;
-                }
-                hdVar.c(-1).callOnClick();
-                return true;
+                xv9Var.dismiss();
+                return;
         }
     }
 }

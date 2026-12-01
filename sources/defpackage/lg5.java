@@ -1,207 +1,186 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.SpannableString;
-import android.text.TextUtils;
+import android.text.SpannableStringBuilder;
+import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
-import java.util.Locale;
 import org.telegram.tgnet.TLRPC;
-public final class lg5 extends pb9 {
+import org.telegram.ui.ActionBar.e;
+public final class lg5 extends sb9 {
     public final Context c;
-    public ArrayList d = new ArrayList();
-    public ArrayList e = new ArrayList();
-    public nh4 f;
-    public String h;
-    public int n;
-    public final mg5 r;
+    public final ng5 d;
 
-    public lg5(mg5 mg5Var, Context context) {
-        this.r = mg5Var;
+    public lg5(ng5 ng5Var, Context context) {
+        this.d = ng5Var;
         this.c = context;
-        C(true);
     }
 
     @Override
-    public final boolean D(vc9 vc9Var) {
-        if (d(vc9Var.b()) == 0) {
+    public final boolean D(yc9 yc9Var) {
+        if (yc9Var.f == 0) {
             return true;
         }
         return false;
     }
 
-    public final void E(String str) {
-        mg5 mg5Var = this.r;
-        if (mg5Var.O) {
-            boolean isEmpty = TextUtils.isEmpty(str);
-            qb9 qb9Var = mg5Var.d;
-            if (!isEmpty) {
-                xtb.h(zsb.d6, mg5Var.getResourceProvider(), qb9Var);
-            } else {
-                qb9Var.setBackground(null);
-            }
-        }
-        if (this.n != 0) {
-            mg5Var.getConnectionsManager().cancelRequest(this.n, true);
-            this.n = 0;
-        }
-        nh4 nh4Var = this.f;
-        if (nh4Var != null) {
-            gl.r(nh4Var);
-            this.f = null;
-        }
-        this.h = null;
-        int b = b();
-        if (b > 0) {
-            this.d.clear();
-            this.e.clear();
-            q(0, b);
-        }
-        boolean isEmpty2 = TextUtils.isEmpty(str);
-        w7b w7bVar = mg5Var.b;
-        if (isEmpty2) {
-            w7bVar.setVisibility(8);
-            mg5Var.b.e(false, true);
-            return;
-        }
-        int visibility = w7bVar.getVisibility();
-        w7b w7bVar2 = mg5Var.b;
-        if (visibility != 0) {
-            w7bVar2.setVisibility(0);
-            mg5Var.b.e(true, false);
-        } else {
-            w7bVar2.e(true, true);
-        }
-        nh4 nh4Var2 = new nh4(this, str, (byte) 28);
-        this.f = nh4Var2;
-        gl.e3(nh4Var2, 300L);
-    }
-
     @Override
     public final int b() {
-        return this.e.size() + this.d.size() + (!this.e.isEmpty());
-    }
-
-    @Override
-    public final long c(int i) {
-        ArrayList arrayList;
-        if (d(i) == 0) {
-            if (i > this.d.size()) {
-                arrayList = this.e;
-            } else {
-                arrayList = this.d;
-            }
-            if (i > this.d.size()) {
-                i = (i - this.d.size()) - 1;
-            }
-            return ((TLRPC.TL_messages_stickerSet) arrayList.get(i)).set.id;
-        }
-        return -1L;
+        return this.d.H;
     }
 
     @Override
     public final int d(int i) {
-        if (this.d.size() == i) {
-            return 1;
+        ng5 ng5Var = this.d;
+        if ((i < ng5Var.F || i >= ng5Var.G) && i != ng5Var.K) {
+            if (i != ng5Var.E && i != ng5Var.I) {
+                if (i != ng5Var.y && i != ng5Var.L) {
+                    if (i == ng5Var.J) {
+                        return 5;
+                    }
+                    return 0;
+                }
+                return 1;
+            }
+            return 4;
         }
         return 0;
     }
 
     @Override
-    public final void t(vc9 vc9Var, int i) {
+    public final void t(yc9 yc9Var, int i) {
+        int i2;
         boolean z;
-        ArrayList arrayList;
-        boolean z2;
-        String str;
         long j;
-        String str2;
-        if (d(i) != 0) {
+        int i3;
+        int i4;
+        ng5 ng5Var = this.d;
+        boolean z2 = ng5Var.O;
+        int i5 = yc9Var.f;
+        View view = yc9Var.a;
+        boolean z3 = true;
+        if (i5 != 0) {
+            if (i5 != 1) {
+                if (i5 != 4) {
+                    if (i5 == 5) {
+                        kg5 kg5Var = (kg5) view;
+                        if (ng5Var.K <= 0) {
+                            z3 = false;
+                        }
+                        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = ng5Var.r;
+                        kg5Var.b = z3;
+                        gv3 gv3Var = kg5Var.a;
+                        jg5 jg5Var = kg5Var.f;
+                        gv3Var.removeTextChangedListener(jg5Var);
+                        if (tL_messages_stickerSet == null) {
+                            gv3Var.setText("");
+                        } else {
+                            String str = tL_messages_stickerSet.set.short_name;
+                            gv3Var.setText(str);
+                            gv3Var.setSelection(str.length());
+                        }
+                        gv3Var.addTextChangedListener(jg5Var);
+                        return;
+                    }
+                    return;
+                } else if (i == ng5Var.I) {
+                    ((mi5) view).setText(ve6.M0(2131754427, null));
+                    return;
+                } else {
+                    mi5 mi5Var = (mi5) view;
+                    if (z2) {
+                        i4 = 2131752087;
+                    } else {
+                        i4 = 2131752072;
+                    }
+                    mi5Var.setText(ve6.M0(i4, null));
+                    return;
+                }
+            } else if (i == ng5Var.y) {
+                if (z2) {
+                    i3 = 2131752086;
+                } else {
+                    i3 = 2131752071;
+                }
+                String M0 = ve6.M0(i3, null);
+                int indexOf = M0.indexOf("@stickers");
+                if (indexOf != -1) {
+                    try {
+                        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
+                        spannableStringBuilder.setSpan(new ui(this, (byte) 1), indexOf, indexOf + 9, 18);
+                        ((lqb) view).setText(spannableStringBuilder);
+                        return;
+                    } catch (Exception e) {
+                        ae4.g(e, true);
+                        ((lqb) view).setText(M0);
+                        return;
+                    }
+                }
+                ((lqb) view).setText(M0);
+                return;
+            } else if (i == ng5Var.L) {
+                ((lqb) view).setText(ve6.M0(2131754422, null));
+                return;
+            } else {
+                return;
+            }
+        }
+        q8b q8bVar = (q8b) view;
+        if (i != ng5Var.K) {
+            i2 = ((e) ng5Var).currentAccount;
+            ArrayList t0 = ov6.d0(i2).t0(ng5Var.d0());
+            int i6 = i - ng5Var.F;
+            TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) t0.get(i6);
+            TLRPC.TL_messages_stickerSet tL_messages_stickerSet3 = (TLRPC.TL_messages_stickerSet) t0.get(i6);
+            if (i6 != t0.size() - 1) {
+                z = true;
+            } else {
+                z = false;
+            }
+            q8bVar.d(tL_messages_stickerSet3, z, false);
+            q8bVar.setDeleteAction(null);
+            TLRPC.TL_messages_stickerSet tL_messages_stickerSet4 = ng5Var.r;
+            if (tL_messages_stickerSet4 != null) {
+                j = tL_messages_stickerSet4.set.id;
+            } else if (ng5Var.c0(ng5Var.w) != null) {
+                j = ng5Var.c0(ng5Var.w).id;
+            } else {
+                j = 0;
+            }
+            if (tL_messages_stickerSet2.set.id != j) {
+                z3 = false;
+            }
+            q8bVar.b(z3, false);
             return;
         }
-        boolean z3 = true;
-        if (i > this.d.size()) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (z) {
-            arrayList = this.e;
-            i = (i - this.d.size()) - 1;
-        } else {
-            arrayList = this.d;
-        }
-        n8b n8bVar = (n8b) vc9Var.a;
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) arrayList.get(i);
-        if (i != arrayList.size() - 1) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        n8bVar.d(tL_messages_stickerSet, z2, !z);
-        String str3 = this.h;
-        if (str3 != null) {
-            str = str3.toLowerCase(Locale.ROOT);
-        } else {
-            str = "";
-        }
-        mg5 mg5Var = this.r;
-        vsb resourceProvider = mg5Var.getResourceProvider();
-        TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
-        String str4 = stickerSet.title;
-        Locale locale = Locale.ROOT;
-        int indexOf = str4.toLowerCase(locale).indexOf(str);
-        if (indexOf != -1) {
-            SpannableString spannableString = new SpannableString(stickerSet.title);
-            spannableString.setSpan(new gq4(zsb.q6, resourceProvider), indexOf, str.length() + indexOf, 0);
-            n8bVar.b.setText(spannableString);
-        }
-        int indexOf2 = stickerSet.short_name.toLowerCase(locale).indexOf(str);
-        if (indexOf2 != -1) {
-            if (stickerSet.emojis) {
-                str2 = "t.me/addemoji/";
-            } else {
-                str2 = "t.me/addstickers/";
-            }
-            int length = str2.length() + indexOf2;
-            SpannableString spannableString2 = new SpannableString(str2 + stickerSet.short_name);
-            spannableString2.setSpan(new gq4(zsb.q6, resourceProvider), length, str.length() + length, 0);
-            n8bVar.c.setText(spannableString2);
-        }
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = mg5Var.r;
-        if (tL_messages_stickerSet2 != null) {
-            j = tL_messages_stickerSet2.set.id;
-        } else if (mg5Var.c0(mg5Var.w) != null) {
-            j = mg5Var.c0(mg5Var.w).id;
-        } else {
-            j = 0;
-        }
-        if (tL_messages_stickerSet.set.id != j) {
-            z3 = false;
-        }
-        n8bVar.b(z3, false);
+        q8bVar.b(false, false);
+        q8bVar.d(ng5Var.r, false, false);
+        q8bVar.setDeleteAction(new td5(this, (byte) 6));
     }
 
     @Override
-    public final vc9 x(ViewGroup viewGroup, int i) {
-        n8b n8bVar;
-        int i2;
+    public final yc9 x(ViewGroup viewGroup, int i) {
+        View q8bVar;
+        Context context = this.c;
         if (i != 0) {
-            int i3 = zsb.B6;
-            mg5 mg5Var = this.r;
-            li5 li5Var = new li5(this.c, i3, 21, 0, 0, false, false, mg5Var.getResourceProvider());
-            if (mg5Var.O) {
-                i2 = 2131752076;
+            if (i != 1) {
+                if (i != 5) {
+                    q8bVar = new mi5(context);
+                    aub.h(ctb.d6, null, q8bVar);
+                } else {
+                    ng5 ng5Var = this.d;
+                    kg5 kg5Var = new kg5(ng5Var, context);
+                    ng5Var.P = kg5Var;
+                    q8bVar = kg5Var;
+                }
             } else {
-                i2 = 2131752075;
+                q8bVar = new lqb(context);
             }
-            li5Var.setText(ue6.M0(i2, null));
-            n8bVar = li5Var;
         } else {
-            n8b n8bVar2 = new n8b(this.c, 3);
-            xtb.h(zsb.d6, null, n8bVar2);
-            n8bVar = n8bVar2;
+            q8bVar = new q8b(context, 3);
+            aub.h(ctb.d6, null, q8bVar);
         }
-        n8bVar.setLayoutParams(new hc9(-1, -2));
-        return new vc9(n8bVar);
+        q8bVar.setLayoutParams(new kc9(-1, -2));
+        return new yc9(q8bVar);
     }
 }

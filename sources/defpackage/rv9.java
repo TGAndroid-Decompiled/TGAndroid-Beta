@@ -1,62 +1,30 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RecordingCanvas;
-import android.graphics.RenderEffect;
-import android.graphics.RenderNode;
-import android.graphics.Shader;
-public final class rv9 implements b25, vl0 {
-    public final RenderNode a;
-    public final cg9 b;
-    public boolean c;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class rv9 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final xv9 b;
 
-    public rv9(cg9 cg9Var) {
-        RenderNode renderNode = new RenderNode("rtmpStreamGlass");
-        this.a = renderNode;
-        this.b = cg9Var;
-        float max = Math.max(0.0f, ((((gl.O(9.0f) * 0.57735f) + 0.5f) / 5.0f) - 0.5f) / 0.57735f);
-        renderNode.setRenderEffect(RenderEffect.createBlurEffect(max, max, Shader.TileMode.CLAMP));
-        renderNode.setPivotX(0.0f);
-        renderNode.setPivotY(0.0f);
-        renderNode.setScaleX(5.0f);
-        renderNode.setScaleY(5.0f);
+    public rv9(xv9 xv9Var, byte b) {
+        this.a = b;
+        this.b = xv9Var;
     }
 
-    public final void a(int i, int i2) {
-        if (!this.c && i > 0 && i2 > 0 && j15.f().a) {
-            int i3 = (i + 4) / 5;
-            int i4 = (i2 + 4) / 5;
-            this.a.setPosition(0, 0, i3, i4);
-            this.c = true;
-            RecordingCanvas beginRecording = this.a.beginRecording(i3, i4);
-            try {
-                beginRecording.scale(0.2f, 0.2f);
-                this.b.m(beginRecording);
-            } finally {
-                this.a.endRecording();
-                this.c = false;
-            }
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        xv9 xv9Var = this.b;
+        switch (b) {
+            case 0:
+                xv9Var.Y = null;
+                return;
+            case 1:
+                xv9Var.V = null;
+                return;
+            default:
+                xv9Var.p0 = null;
+                return;
         }
-    }
-
-    @Override
-    public final ul0 b() {
-        return new qv9(this);
-    }
-
-    @Override
-    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(f, f2, f3, f4);
-        if (j15.f().a && canvas.isHardwareAccelerated()) {
-            canvas.drawRenderNode(this.a);
-        } else {
-            canvas.drawColor(-14933463);
-        }
-        canvas.restore();
-    }
-
-    @Override
-    public final void c(ul0 ul0Var) {
     }
 }

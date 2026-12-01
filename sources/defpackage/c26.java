@@ -1,20 +1,20 @@
 package defpackage;
 
-import java.io.Serializable;
-public abstract class c26 implements qu4, Serializable {
-    public final byte a;
-
-    public c26(int i) {
-        this.a = i;
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+public final class c26 extends c4 {
+    public static final Parcelable.Creator<c26> CREATOR = new z8e((byte) 3);
+    public String a;
+    public String b;
+    public ArrayList c;
 
     @Override
-    public final int getArity() {
-        return this.a;
-    }
-
-    public final String toString() {
-        id9.a.getClass();
-        return jd9.a(this);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.l(parcel, 2, this.a);
+        x3f.l(parcel, 3, this.b);
+        x3f.p(parcel, 4, this.c);
+        x3f.s(parcel, r);
     }
 }

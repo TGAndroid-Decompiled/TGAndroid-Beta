@@ -5,8 +5,8 @@ import org.telegram.ui.ContactsActivity;
 public final class mv2 extends rv2 {
     public final ContactsActivity P;
 
-    public mv2(ContactsActivity contactsActivity, Context context, int i, boolean z, fl6 fl6Var, int i2) {
-        super(context, i, z, fl6Var, i2);
+    public mv2(ContactsActivity contactsActivity, Context context, int i, boolean z, gl6 gl6Var, int i2) {
+        super(context, i, z, gl6Var, i2);
         this.P = contactsActivity;
     }
 
@@ -20,22 +20,22 @@ public final class mv2 extends rv2 {
         boolean z = false;
         X(false);
         ContactsActivity contactsActivity = this.P;
-        qb9 qb9Var = contactsActivity.d;
-        if (qb9Var != null && qb9Var.getAdapter() == this) {
+        tb9 tb9Var = contactsActivity.d;
+        if (tb9Var != null && tb9Var.getAdapter() == this) {
             int b = b();
             boolean z2 = contactsActivity.G;
-            qb9 qb9Var2 = contactsActivity.d;
+            tb9 tb9Var2 = contactsActivity.d;
             if (z2) {
                 if (b != 2) {
                     z = true;
                 }
-                qb9Var2.setFastScrollVisible(z);
+                tb9Var2.setFastScrollVisible(z);
                 return;
             }
             if (b != 0) {
                 z = true;
             }
-            qb9Var2.setFastScrollVisible(z);
+            tb9Var2.setFastScrollVisible(z);
         }
     }
 }

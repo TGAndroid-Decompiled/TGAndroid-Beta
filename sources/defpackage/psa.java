@@ -1,34 +1,65 @@
 package defpackage;
 
-import android.content.Context;
-import android.util.DisplayMetrics;
-import android.view.View;
-public final class psa extends b86 {
-    public final vvc r;
+import java.util.Iterator;
+import java.util.Map;
+public final class psa implements Iterator {
+    public int a = -1;
+    public boolean b;
+    public Iterator c;
+    public final nsa d;
 
-    public psa(vvc vvcVar, Context context) {
-        super(context);
-        this.r = vvcVar;
+    public psa(nsa nsaVar) {
+        this.d = nsaVar;
     }
 
-    @Override
-    public final void g(View view, qc9 qc9Var) {
-        va vaVar = this.r.a;
-        if (vaVar != null) {
-            gc9 layoutManager = vaVar.getLayoutManager();
-            layoutManager.getClass();
-            int[] iArr = {0, gc9.y(view) - layoutManager.E()};
-            int i = iArr[0];
-            int i2 = iArr[1];
-            int m = m(Math.max(Math.abs(i), Math.abs(i2)));
-            if (m > 0) {
-                qc9Var.b(i, i2, m, this.j);
-            }
+    public final Iterator a() {
+        Iterator it = this.c;
+        if (it == null) {
+            Iterator it2 = this.d.b.entrySet().iterator();
+            this.c = it2;
+            return it2;
         }
+        return it;
     }
 
     @Override
-    public final float l(DisplayMetrics displayMetrics) {
-        return 100.0f / displayMetrics.densityDpi;
+    public final boolean hasNext() {
+        int i = this.a + 1;
+        nsa nsaVar = this.d;
+        if (i < nsaVar.a.size() || (!nsaVar.b.isEmpty() && a().hasNext())) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        this.b = true;
+        int i = this.a + 1;
+        this.a = i;
+        nsa nsaVar = this.d;
+        if (i < nsaVar.a.size()) {
+            return (Map.Entry) nsaVar.a.get(this.a);
+        }
+        return (Map.Entry) a().next();
+    }
+
+    @Override
+    public final void remove() {
+        if (this.b) {
+            this.b = false;
+            int i = nsa.f;
+            nsa nsaVar = this.d;
+            nsaVar.c();
+            if (this.a < nsaVar.a.size()) {
+                int i2 = this.a;
+                this.a = i2 - 1;
+                nsaVar.i(i2);
+                return;
+            }
+            a().remove();
+            return;
+        }
+        qmb.g("remove() was called before next()");
     }
 }

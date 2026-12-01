@@ -19,18 +19,18 @@ public final class ey0 extends Dialog {
     public boolean e;
 
     public ey0(py0 py0Var) {
-        super(py0Var.mo24d().getContext(), 2131755352);
+        super(py0Var.mo22d().getContext(), 2131755352);
         Paint paint = new Paint(1);
         this.d = paint;
         this.a = py0Var;
-        qy0 mo24d = py0Var.mo24d();
+        qy0 mo22d = py0Var.mo22d();
         cy0 cy0Var = new cy0(this, getContext());
         this.c = cy0Var;
-        paint.setColor(zsb.w0(null, zsb.a7, false));
-        dy0 dy0Var = new dy0(mo24d);
+        paint.setColor(ctb.w0(null, ctb.a7, false));
+        dy0 dy0Var = new dy0(mo22d);
         this.b = dy0Var;
         setContentView(dy0Var, new ViewGroup.LayoutParams(-1, -1));
-        dy0Var.addView(cy0Var, rxe.e(-1, -2, 80));
+        dy0Var.addView(cy0Var, uxe.e(-1, -2, 80));
         dy0Var.setClipToPadding(false);
     }
 
@@ -43,7 +43,7 @@ public final class ey0 extends Dialog {
                     dy0 dy0Var = ey0Var.b;
                     View view = (View) dy0Var.a;
                     gl.C2(view);
-                    dy0Var.addView(view, rxe.e(-1, -1, 119));
+                    dy0Var.addView(view, uxe.e(-1, -1, 119));
                 }
             }
         }
@@ -68,7 +68,7 @@ public final class ey0 extends Dialog {
         try {
             super.dismiss();
         } catch (Exception e) {
-            zd4.g(e, true);
+            ae4.g(e, true);
         }
     }
 

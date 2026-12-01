@@ -1,128 +1,40 @@
 package defpackage;
 
-import android.view.WindowManager;
-import java.util.Arrays;
-import java.util.Locale;
-import org.telegram.ui.SecretMediaViewer;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 public final class o2a implements Runnable {
     public final byte a;
-    public final SecretMediaViewer b;
+    public final q2a b;
+    public final ArrayList c;
 
-    public o2a(SecretMediaViewer secretMediaViewer, byte b) {
+    public o2a(q2a q2aVar, ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = secretMediaViewer;
+        this.b = q2aVar;
+        this.c = arrayList;
     }
 
     @Override
     public final void run() {
-        Locale locale;
-        String format;
-        String format2;
         byte b = this.a;
-        SecretMediaViewer secretMediaViewer = this.b;
+        ArrayList arrayList = this.c;
+        q2a q2aVar = this.b;
         switch (b) {
             case 0:
-                secretMediaViewer.J0 = null;
-                secretMediaViewer.l0 = (byte) 0;
-                secretMediaViewer.e.setLayerType(0, null);
-                secretMediaViewer.e.setVisibility(4);
-                secretMediaViewer.s = false;
-                secretMediaViewer.M = null;
-                secretMediaViewer.L = false;
-                secretMediaViewer.j();
-                gl.e3(new o2a(secretMediaViewer, (byte) 4), 50L);
-                return;
-            case 1:
-                rt rtVar = secretMediaViewer.e;
-                if (rtVar != null) {
-                    rtVar.setLayerType(0, null);
-                    secretMediaViewer.e.setVisibility(4);
-                    secretMediaViewer.l0 = (byte) 0;
-                    secretMediaViewer.s = false;
-                    secretMediaViewer.M = null;
-                    secretMediaViewer.L = false;
-                    secretMediaViewer.j();
-                    gl.e3(new o2a(secretMediaViewer, (byte) 4), 50L);
-                    secretMediaViewer.e.setScaleX(1.0f);
-                    secretMediaViewer.e.setScaleY(1.0f);
-                    return;
+                for (int i = 0; i < arrayList.size(); i++) {
+                    a87 a87Var = new a87(q2aVar.currentAccount, (TLRPC.Message) arrayList.get(i), false, true);
+                    a87Var.C0 = true;
+                    q2aVar.getSendMessagesHelper().j0(0L, a87Var, true);
                 }
-                return;
-            case 2:
-                jg8 jg8Var = secretMediaViewer.E;
-                if (jg8Var != null) {
-                    long S = jg8Var.S();
-                    long U = secretMediaViewer.E.U();
-                    if (U == -9223372036854775807L) {
-                        S = 0;
-                        U = 0;
-                    }
-                    if (U > 0) {
-                        tkc tkcVar = secretMediaViewer.P;
-                        if (!tkcVar.f) {
-                            tkcVar.h(false, ((float) S) / ((float) U));
-                            secretMediaViewer.Q.invalidate();
-                        }
-                    }
-                    int[] iArr = secretMediaViewer.i1;
-                    Arrays.fill(iArr, 0);
-                    int[] iArr2 = secretMediaViewer.j1;
-                    Arrays.fill(iArr2, 0);
-                    jg8 jg8Var2 = secretMediaViewer.E;
-                    if (jg8Var2 != null) {
-                        long max = Math.max(0L, jg8Var2.S()) / 1000;
-                        long max2 = Math.max(0L, secretMediaViewer.E.U()) / 1000;
-                        iArr[0] = (int) (max / 60);
-                        iArr[1] = (int) (max % 60);
-                        iArr2[0] = (int) (max2 / 60);
-                        iArr2[1] = (int) (max2 % 60);
-                    }
-                    int i = iArr[0];
-                    if (i >= 60) {
-                        locale = Locale.ROOT;
-                        format = String.format(locale, "%02d:%02d:%02d", Integer.valueOf(i / 60), Integer.valueOf(iArr[0] % 60), Integer.valueOf(iArr[1]));
-                    } else {
-                        locale = Locale.ROOT;
-                        format = String.format(locale, "%02d:%02d", Integer.valueOf(i), Integer.valueOf(iArr[1]));
-                    }
-                    int i2 = iArr2[0];
-                    if (i2 >= 60) {
-                        format2 = String.format(locale, "%02d:%02d:%02d", Integer.valueOf(i2 / 60), Integer.valueOf(iArr2[0] % 60), Integer.valueOf(iArr2[1]));
-                    } else {
-                        format2 = String.format(locale, "%02d:%02d", Integer.valueOf(i2), Integer.valueOf(iArr2[1]));
-                    }
-                    secretMediaViewer.R.l(format + " / " + format2, false);
-                    if (secretMediaViewer.E.c0()) {
-                        gl.e3(secretMediaViewer.h1, 17L);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 3:
-                secretMediaViewer.n(false, true);
                 return;
             default:
-                lq5 lq5Var = secretMediaViewer.h0;
-                if (lq5Var != null) {
-                    lq5Var.a();
-                    secretMediaViewer.h0 = null;
-                }
-                secretMediaViewer.h.g0(null);
-                try {
-                    if (secretMediaViewer.d.getParent() != null) {
-                        ((WindowManager) secretMediaViewer.b.getSystemService("window")).removeView(secretMediaViewer.d);
+                q2aVar.getClass();
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    a87 a87Var2 = (a87) q2aVar.getMessagesController().T.f(((Long) arrayList.get(i2)).longValue());
+                    if (a87Var2 != null) {
+                        a87Var2.Z = true;
                     }
-                } catch (Exception e) {
-                    zd4.g(e, true);
                 }
-                secretMediaViewer.i0 = false;
                 return;
         }
-    }
-
-    public o2a(SecretMediaViewer secretMediaViewer, oh8 oh8Var, byte b) {
-        this.a = b;
-        this.b = secretMediaViewer;
     }
 }

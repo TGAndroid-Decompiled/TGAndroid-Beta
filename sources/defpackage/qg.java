@@ -51,7 +51,7 @@ public final class qg implements View.OnClickListener {
                     animatorSet2.setDuration(j);
                     yx0Var.y0.setInterpolator(q53.g);
                     yx0Var.y0.addListener(new cn(yx0Var, intValue, (byte) 2));
-                    kr7.e().k(99, 512);
+                    nr7.e().k(99, 512);
                     yx0Var.y0.start();
                     if (yx0Var.W == 4 && (num = yx0Var.X) != null) {
                         int currentTextColor = ((sx0) arrayList.get(num.intValue())).getTextView().getCurrentTextColor();

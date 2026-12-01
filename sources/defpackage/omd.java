@@ -1,51 +1,77 @@
 package defpackage;
 
-import android.os.Parcel;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.Arrays;
-import java.util.LinkedHashMap;
-public final class omd implements ymd, dpf, ie9 {
-    public static final whe a(Object obj, Object obj2) {
-        whe wheVar = (whe) obj;
-        whe wheVar2 = (whe) obj2;
-        if (!wheVar2.isEmpty()) {
-            if (!wheVar.a) {
-                if (wheVar.isEmpty()) {
-                    wheVar = new whe();
-                } else {
-                    ?? linkedHashMap = new LinkedHashMap(wheVar);
-                    linkedHashMap.a = true;
-                    wheVar = linkedHashMap;
-                }
-            }
-            wheVar.c();
-            if (!wheVar2.isEmpty()) {
-                wheVar.putAll(wheVar2);
-            }
-        }
-        return wheVar;
-    }
+import java.util.Iterator;
+import java.util.Map;
+public final class omd implements Iterator {
+    public final byte a;
+    public Iterator b;
 
-    @Override
-    public final void accept(Object obj, Object obj2) {
-        rme rmeVar = (rme) ((erf) obj).k();
-        b9e b9eVar = new b9e((TaskCompletionSource) obj2, (byte) 2);
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken("com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService");
-        int i = prd.a;
-        obtain.writeStrongBinder(b9eVar);
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            rmeVar.a.transact(1, obtain, obtain2, 0);
-            obtain2.readException();
-        } finally {
-            obtain.recycle();
-            obtain2.recycle();
+    public omd(Iterator it, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                it.getClass();
+                this.b = it;
+                return;
+            default:
+                it.getClass();
+                this.b = it;
+                return;
         }
     }
 
     @Override
-    public final byte[] c(int i, int i2, byte[] bArr) {
-        return Arrays.copyOfRange(bArr, i, i2 + i);
+    public final boolean hasNext() {
+        switch (this.a) {
+            case 0:
+                return this.b.hasNext();
+            case 1:
+                return this.b.hasNext();
+            case 2:
+                return this.b.hasNext();
+            case 3:
+                return this.b.hasNext();
+            default:
+                return this.b.hasNext();
+        }
+    }
+
+    @Override
+    public final Object next() {
+        switch (this.a) {
+            case 0:
+                return ((Map.Entry) this.b.next()).getValue();
+            case 1:
+                return ((Map.Entry) this.b.next()).getValue();
+            case 2:
+                return (String) this.b.next();
+            case 3:
+                return (String) this.b.next();
+            default:
+                return (String) this.b.next();
+        }
+    }
+
+    @Override
+    public final void remove() {
+        switch (this.a) {
+            case 0:
+                this.b.remove();
+                return;
+            case 1:
+                this.b.remove();
+                return;
+            case 2:
+                throw new UnsupportedOperationException();
+            case 3:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
+        }
+    }
+
+    public omd(lrf lrfVar) {
+        this.a = (byte) 4;
+        this.b = lrfVar.a.iterator();
     }
 }

@@ -1,17 +1,30 @@
 package defpackage;
-public final class nke implements dv7 {
-    public static final nke a = new Object();
+public abstract class nke {
+    public static xoa a;
 
-    static {
-        ksb.z(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, new hqd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
+    public static final void a() {
+        try {
+            xoa xoaVar = a;
+            if (xoaVar == null) {
+                xoaVar = (xoa) ((z63) ((il4) ik4.c().b(il4.class))).o.mo15get();
+                xoaVar.getClass();
+                a = xoaVar;
+            }
+            if (xoaVar != null) {
+                if (xoaVar.i) {
+                    if (xoaVar != null) {
+                        xoaVar.a();
+                        return;
+                    } else {
+                        vu5.e("sharedSessionRepository");
+                        throw null;
+                    }
+                }
+                return;
+            }
+            vu5.e("sharedSessionRepository");
             throw null;
+        } catch (Exception unused) {
         }
-        throw new ClassCastException();
     }
 }

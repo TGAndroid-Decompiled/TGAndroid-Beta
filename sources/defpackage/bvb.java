@@ -1,16 +1,48 @@
 package defpackage;
 
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class bvb extends n7 {
-    @Override
-    public final void h() {
+import android.graphics.Point;
+public final class bvb extends jyd {
+    public final byte a;
+    public final jr7 b;
+
+    public bvb(jr7 jr7Var, byte b) {
+        this.a = b;
+        this.b = jr7Var;
     }
 
     @Override
-    public final void i() {
+    public final void a() {
+        switch (this.a) {
+            case 1:
+                ((spc) this.b).w.invalidate();
+                return;
+            default:
+                return;
+        }
     }
 
     @Override
-    public final void l(EditTextBoldCursor editTextBoldCursor) {
+    public final void b(int i, int i2) {
+        boolean z;
+        switch (this.a) {
+            case 0:
+                Point point = gl.q;
+                boolean z2 = false;
+                if (point.x <= point.y) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (i <= i2) {
+                    z2 = true;
+                }
+                if (z == z2) {
+                    ((svb) this.b).z0.invalidate();
+                    return;
+                }
+                return;
+            default:
+                return;
+        }
     }
 }

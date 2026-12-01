@@ -71,7 +71,7 @@ public final class g0 implements ValueAnimator.AnimatorUpdateListener {
                     if (gbVar.r) {
                         floatValue3 = 1.0f - floatValue3;
                     }
-                    float A = (int) nf4.A(1.0f, floatValue3, gbVar.q, gbVar.p * floatValue3);
+                    float A = (int) of4.A(1.0f, floatValue3, gbVar.q, gbVar.p * floatValue3);
                     if (!(gbVar instanceof q92)) {
                         gbVar.a.setTranslationY(A);
                     }
@@ -207,7 +207,7 @@ public final class g0 implements ValueAnimator.AnimatorUpdateListener {
                 dc1 dc1Var = (dc1) obj;
                 dc1Var.o0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 xb1 xb1Var = dc1Var.f;
-                fv3 editText = xb1Var.getEditText();
+                gv3 editText = xb1Var.getEditText();
                 int M = gl.M(-26.0f);
                 int M2 = gl.M(2.0f);
                 editText.setTranslationX(gl.V1(dc1Var.o0, dc1Var.getEditTextLeft() + M, M2));

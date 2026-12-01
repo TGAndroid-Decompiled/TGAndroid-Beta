@@ -1,15 +1,31 @@
 package defpackage;
-public final class y78 implements phc {
+public final class y78 implements Runnable {
     public final byte a;
-    public final z78 b;
+    public final j88 b;
 
-    public y78(z78 z78Var, byte b) {
+    public y78(j88 j88Var, byte b) {
         this.a = b;
-        this.b = z78Var;
+        this.b = j88Var;
     }
 
     @Override
-    public final void a(java.lang.Object r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.y78.a(java.lang.Object):void");
+    public final void run() {
+        byte b = this.a;
+        j88 j88Var = this.b;
+        switch (b) {
+            case 0:
+                if (j88Var.H) {
+                    j88Var.b.invalidate();
+                    return;
+                }
+                return;
+            case 1:
+                j88Var.h();
+                return;
+            default:
+                int i = j88.r0;
+                j88Var.h();
+                return;
+        }
     }
 }

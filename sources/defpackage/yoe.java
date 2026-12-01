@@ -1,17 +1,12 @@
 package defpackage;
-public final class yoe implements dv7 {
-    public static final yoe a = new Object();
-
-    static {
-        ksb.z(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, new hqd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
+public abstract class yoe {
+    public static Exception a(i1 i1Var, String str, Exception exc) {
+        if (exc instanceof w23) {
+            return new w23(i1Var, str);
         }
-        throw new ClassCastException();
+        if (exc instanceof tx4) {
+            return new tx4(i1Var, str);
+        }
+        throw new Exception();
     }
 }

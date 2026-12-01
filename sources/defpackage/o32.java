@@ -20,13 +20,13 @@ public final class o32 implements u32 {
                 if (arrayList.isEmpty()) {
                     return "";
                 }
-                return lb8.f().e((String) arrayList.get(0));
+                return ob8.f().e((String) arrayList.get(0));
             default:
                 ArrayList arrayList2 = mw2Var.e;
                 if (arrayList2.isEmpty()) {
                     return "";
                 }
-                return lb8.f().e((String) arrayList2.get(0));
+                return ob8.f().e((String) arrayList2.get(0));
         }
     }
 }

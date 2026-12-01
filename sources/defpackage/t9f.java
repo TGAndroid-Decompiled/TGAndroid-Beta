@@ -1,11 +1,17 @@
 package defpackage;
-public abstract class t9f {
-    public static void a(int i, Object[] objArr) {
-        for (int i2 = 0; i2 < i; i2++) {
-            if (objArr[i2] == null) {
-                p5d.j(jm9.j(i2, "at index "));
-                return;
-            }
+public final class t9f implements gv7 {
+    public static final t9f a = new Object();
+
+    static {
+        nsb.z(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, new kqd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

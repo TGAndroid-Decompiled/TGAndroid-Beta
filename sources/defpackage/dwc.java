@@ -1,112 +1,130 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Color;
 import android.graphics.LinearGradient;
 import android.graphics.Paint;
 import android.graphics.RectF;
 import android.graphics.Shader;
-import android.view.View;
-public final class dwc extends View {
-    public boolean a;
-    public final fwc b;
+import android.graphics.Typeface;
+import android.os.Build;
+import android.text.TextPaint;
+import android.text.style.ReplacementSpan;
+import org.telegram.messenger.a;
+public final class dwc extends ReplacementSpan {
+    public static Typeface x;
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final ysb e;
+    public final TextPaint f;
+    public final Paint h;
+    public final RectF n;
+    public LinearGradient r;
+    public float s;
+    public int w;
 
-    public dwc(fwc fwcVar, Context context) {
-        super(context);
-        this.b = fwcVar;
+    public dwc(String str, String str2, String str3, String str4, ysb ysbVar) {
+        TextPaint textPaint = new TextPaint(1);
+        this.f = textPaint;
+        this.h = new Paint(1);
+        this.n = new RectF();
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = ysbVar;
+        Typeface typeface = x;
+        if (typeface == null) {
+            if (Build.VERSION.SDK_INT >= 26) {
+                fk.e();
+                typeface = new Typeface.Builder(a.b.getAssets(), "fonts/rmono_var.ttf").setFontVariationSettings("'wght' 500").setWeight(500).build();
+                x = typeface;
+            } else {
+                typeface = gl.o1("fonts/rmono.ttf");
+                x = typeface;
+            }
+        }
+        textPaint.setTypeface(typeface);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
         float f2;
         float f3;
-        boolean z;
-        super.onDraw(canvas);
-        int save = canvas.save();
-        float f4 = 336.0f;
-        float f5 = 205.0f;
-        canvas.scale(getWidth() / 336.0f, getHeight() / 205.0f);
-        fwc fwcVar = this.b;
-        bwc bwcVar = fwcVar.b;
-        int i = 0;
-        if (bwcVar != null) {
-            if (!fwcVar.a && this.a) {
-                z = true;
-            } else {
-                z = false;
-            }
-            bwcVar.g(canvas, z);
+        Paint paint2 = this.f;
+        paint2.setTextSize(paint.getTextSize() * 0.95f);
+        int color = paint.getColor();
+        paint2.setColor(color);
+        int v0 = ctb.v0(ctb.a7, this.e);
+        Paint paint3 = this.h;
+        paint3.setColor(v0);
+        Paint.FontMetricsInt fontMetricsInt = paint2.getFontMetricsInt();
+        float f4 = i4;
+        float f5 = ((fontMetricsInt.ascent + fontMetricsInt.descent) / 2.0f) + f4;
+        float M = gl.M(6.0f);
+        float M2 = gl.M(5.0f);
+        String str = this.a;
+        float M3 = gl.M(21.0f) / 2.0f;
+        float f6 = f5 - M3;
+        float f7 = 2.0f * M2;
+        float f8 = f5 + M3;
+        RectF rectF = this.n;
+        rectF.set(f, f6, paint2.measureText(str) + f + f7, f8);
+        canvas.drawRoundRect(rectF, M, M, paint3);
+        canvas.drawText(str, f + M2, f4, paint2);
+        float M4 = gl.M(3.0f) + rectF.right;
+        String str2 = this.b;
+        float measureText = (paint2.measureText(" ") * 0.3f) + paint2.measureText(str2);
+        String str3 = this.c;
+        float measureText2 = paint2.measureText(str3) + measureText;
+        rectF.set(M4, f6, M4 + measureText2 + f7, f8);
+        canvas.drawRoundRect(rectF, M, M, paint3);
+        float f9 = M4 + M2;
+        LinearGradient linearGradient = this.r;
+        if (linearGradient != null && this.s == f9 && this.w == color) {
+            f2 = f7;
+            f3 = f9;
+        } else {
+            float max = Math.max(0.0f, Math.min(0.4f, paint2.measureText("0") / measureText2));
+            f2 = f7;
+            float min = Math.min(0.49f, ((0.5f - max) * 0.75f) + max);
+            int p1 = ctb.p1(0.0f, color);
+            linearGradient = new LinearGradient(f9, 0.0f, f9 + measureText2, 0.0f, new int[]{color, color, p1, p1, color, color}, new float[]{0.0f, max, min, 1.0f - min, 1.0f - max, 1.0f}, Shader.TileMode.CLAMP);
+            f3 = f9;
+            this.r = linearGradient;
+            this.s = f3;
+            this.w = color;
         }
-        bwc bwcVar2 = fwcVar.b;
-        if (bwcVar2 != null && !fwcVar.a) {
-            bwcVar2.f(canvas);
+        paint2.setShader(linearGradient);
+        canvas.drawText(str2, f3, f4, paint2);
+        canvas.drawText(str3, (f3 + measureText2) - paint2.measureText(str3), f4, paint2);
+        paint2.setShader(null);
+        float M5 = gl.M(3.0f) + rectF.right;
+        String str4 = this.d;
+        rectF.set(M5, f6, paint2.measureText(str4) + M5 + f2, f8);
+        canvas.drawRoundRect(rectF, M, M, paint3);
+        canvas.drawText(str4, M5 + M2, f4, paint2);
+    }
+
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        TextPaint textPaint = this.f;
+        textPaint.setTextSize(paint.getTextSize() * 0.95f);
+        if (fontMetricsInt != null) {
+            Paint.FontMetricsInt fontMetricsInt2 = textPaint.getFontMetricsInt();
+            float f = (fontMetricsInt2.ascent + fontMetricsInt2.descent) / 2.0f;
+            int floor = (int) Math.floor(f - (gl.M(21.0f) / 2.0f));
+            fontMetricsInt.top = floor;
+            fontMetricsInt.ascent = floor;
+            int ceil = (int) Math.ceil((gl.M(21.0f) / 2.0f) + f);
+            fontMetricsInt.bottom = ceil;
+            fontMetricsInt.descent = ceil;
+            fontMetricsInt.leading = 0;
         }
-        bwc bwcVar3 = fwcVar.b;
-        if (bwcVar3 != null) {
-            RectF rectF = bwcVar3.g;
-            Paint paint = bwcVar3.d;
-            double radians = Math.toRadians((bwcVar3.T * 3.6d) - (bwcVar3.S * 3.2d)) - 2.0420352248333655d;
-            float cos = (float) Math.cos(radians);
-            float sin = (float) Math.sin(radians);
-            float abs = ((Math.abs(sin) * 205.0f) + (Math.abs(cos) * 336.0f)) * 0.5f;
-            while (true) {
-                float f6 = 0.8f;
-                if (i >= 3) {
-                    break;
-                }
-                if (i == 0) {
-                    f6 = 0.66f;
-                } else if (i != 1) {
-                    f6 = 0.92f;
-                }
-                if (i == 0) {
-                    f = 0.4f;
-                } else if (i == 1) {
-                    f = 0.24f;
-                } else {
-                    f = 0.1f;
-                }
-                float f7 = f4;
-                float f8 = f5;
-                int rgb = Color.rgb(Math.round(Color.red(bwcVar3.g0) * f6), Math.round(Color.green(bwcVar3.g0) * f6), Math.round(Color.blue(bwcVar3.g0) * f6));
-                int f9 = yn2.f(0.45f, bwcVar3.g0, bwcVar3.h0);
-                int f10 = yn2.f(f, bwcVar3.h0, -1);
-                float f11 = cos * abs;
-                float f12 = sin * abs;
-                paint.setShader(new LinearGradient(168.0f - f11, 102.5f - f12, f11 + 168.0f, f12 + 102.5f, new int[]{rgb, rgb, f9, f10, f10}, new float[]{0.0f, 0.32f, 0.53f, 0.76f, 1.0f}, Shader.TileMode.CLAMP));
-                if (i == 0) {
-                    f2 = 0.3f;
-                } else if (i == 1) {
-                    f2 = 0.88f;
-                } else {
-                    f2 = 1.47f;
-                }
-                if (i == 0) {
-                    f3 = 0.6f;
-                } else if (i == 1) {
-                    f3 = 1.0f;
-                } else {
-                    f3 = 0.43f;
-                }
-                paint.setStrokeWidth(f3);
-                rectF.set(f2, f2, f7 - f2, f8 - f2);
-                float f13 = 25.2f - f2;
-                canvas.drawRoundRect(rectF, f13, f13, paint);
-                i++;
-                f4 = f7;
-                f5 = f8;
-            }
-            float c = bwc.c(((float) Math.sin(Math.toRadians(bwcVar3.T))) * 1.7f);
-            float c2 = bwc.c((-((float) Math.sin(Math.toRadians(bwcVar3.T)))) * 1.7f);
-            int f14 = yn2.f(0.38f, bwcVar3.h0, -1);
-            paint.setShader(new LinearGradient(0.0f, 102.5f, 336.0f, 102.5f, new int[]{bwc.a(c2 * 0.8f, f14), bwc.a(c2 * 0.38f, f14), bwc.a(0.0f, f14), bwc.a(0.0f, f14), bwc.a(0.38f * c, f14), bwc.a(c * 0.8f, f14)}, new float[]{0.0f, 0.15f, 0.34f, 0.66f, 0.85f, 1.0f}, Shader.TileMode.CLAMP));
-            paint.setStrokeWidth(1.05f);
-            rectF.set(0.95f, 0.95f, 335.05f, 204.05f);
-            canvas.drawRoundRect(rectF, 24.25f, 24.25f, paint);
-            paint.setShader(null);
-        }
-        canvas.restoreToCount(save);
+        float M = gl.M(5.0f) * 2.0f;
+        float measureText = textPaint.measureText(this.c) + (textPaint.measureText(" ") * 0.3f) + textPaint.measureText(this.b);
+        float measureText2 = textPaint.measureText(this.d);
+        return (int) Math.ceil((gl.M(3.0f) * 2.0f) + measureText2 + measureText + textPaint.measureText(this.a) + M + M + M);
     }
 }

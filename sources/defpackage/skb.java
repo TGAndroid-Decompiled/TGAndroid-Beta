@@ -1,73 +1,37 @@
 package defpackage;
 
-import android.app.Activity;
+import android.app.AlertDialog;
+import android.app.Dialog;
 import android.content.Context;
-import android.content.ContextWrapper;
-import android.content.res.XmlResourceParser;
-import android.util.Xml;
-import android.view.InflateException;
-import android.view.Menu;
-import android.view.MenuInflater;
-import java.io.IOException;
-import org.xmlpull.v1.XmlPullParserException;
-public final class skb extends MenuInflater {
-    public static final Class[] e;
-    public static final Class[] f;
-    public final Object[] a;
-    public final Object[] b;
-    public final Context c;
-    public Object d;
+import android.content.DialogInterface;
+public class skb extends yg3 {
+    public AlertDialog B0;
+    public DialogInterface.OnCancelListener C0;
+    public AlertDialog D0;
 
-    static {
-        Class[] clsArr = {Context.class};
-        e = clsArr;
-        f = clsArr;
-    }
-
-    public skb(Context context) {
-        super(context);
-        this.c = context;
-        Object[] objArr = {context};
-        this.a = objArr;
-        this.b = objArr;
-    }
-
-    public static Object a(Object obj) {
-        if (obj instanceof Activity) {
-            return obj;
+    @Override
+    public final Dialog P() {
+        AlertDialog alertDialog = this.B0;
+        if (alertDialog == null) {
+            this.s0 = false;
+            AlertDialog alertDialog2 = this.D0;
+            if (alertDialog2 == null) {
+                Context n = n();
+                w1f.h(n);
+                AlertDialog create = new AlertDialog.Builder(n).create();
+                this.D0 = create;
+                return create;
+            }
+            return alertDialog2;
         }
-        if (obj instanceof ContextWrapper) {
-            return a(((ContextWrapper) obj).getBaseContext());
-        }
-        return obj;
-    }
-
-    public final void b(android.content.res.XmlResourceParser r17, android.util.AttributeSet r18, android.view.Menu r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.skb.b(android.content.res.XmlResourceParser, android.util.AttributeSet, android.view.Menu):void");
+        return alertDialog;
     }
 
     @Override
-    public final void inflate(int i, Menu menu) {
-        if (!(menu instanceof j57)) {
-            super.inflate(i, menu);
-            return;
-        }
-        XmlResourceParser xmlResourceParser = null;
-        try {
-            try {
-                xmlResourceParser = this.c.getResources().getLayout(i);
-                b(xmlResourceParser, Xml.asAttributeSet(xmlResourceParser), menu);
-                xmlResourceParser.close();
-            } catch (IOException e2) {
-                throw new InflateException("Error inflating menu XML", e2);
-            } catch (XmlPullParserException e3) {
-                throw new InflateException("Error inflating menu XML", e3);
-            }
-        } catch (Throwable th) {
-            if (xmlResourceParser != null) {
-                xmlResourceParser.close();
-            }
-            throw th;
+    public final void onCancel(DialogInterface dialogInterface) {
+        DialogInterface.OnCancelListener onCancelListener = this.C0;
+        if (onCancelListener != null) {
+            onCancelListener.onCancel(dialogInterface);
         }
     }
 }

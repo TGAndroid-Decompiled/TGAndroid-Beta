@@ -1,20 +1,37 @@
 package defpackage;
-public final class rj5 {
-    public final dk5 a;
-    public final long b;
-    public final int c;
-    public final boolean d;
 
-    public rj5(dk5 dk5Var, long j, int i) {
-        boolean z;
-        this.a = dk5Var;
-        this.b = j;
-        this.c = i;
-        if ((dk5Var instanceof ak5) && ((ak5) dk5Var).y) {
-            z = true;
-        } else {
-            z = false;
+import android.os.SystemClock;
+import java.util.List;
+public final class rj5 extends gh0 {
+    public int h;
+
+    @Override
+    public final void b(long j, long j2, long j3, List list, mp6[] mp6VarArr) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (!a(this.h, elapsedRealtime)) {
+            return;
         }
-        this.d = z;
+        for (int i = this.b - 1; i >= 0; i--) {
+            if (!a(i, elapsedRealtime)) {
+                this.h = i;
+                return;
+            }
+        }
+        qmb.c();
+    }
+
+    @Override
+    public final int d() {
+        return this.h;
+    }
+
+    @Override
+    public final int o() {
+        return 0;
+    }
+
+    @Override
+    public final Object r() {
+        return null;
     }
 }

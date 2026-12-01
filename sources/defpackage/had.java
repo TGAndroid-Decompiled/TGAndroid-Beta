@@ -1,29 +1,29 @@
 package defpackage;
 
+import android.os.BadParcelableException;
+import android.os.Bundle;
 import android.os.Parcel;
 import android.os.Parcelable;
-public final class had extends c4 {
-    public static final Parcelable.Creator<had> CREATOR = new p07((byte) 22);
-    public final int a;
-    public final String b;
-    public final int c;
+public abstract class had {
+    public static final int a = 0;
 
-    public had(int i, int i2, String str) {
-        str.getClass();
-        this.a = i;
-        this.b = str;
-        this.c = i2;
+    static {
+        had.class.getClassLoader();
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = u3f.r(parcel, 20293);
-        u3f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        u3f.l(parcel, 2, this.b);
-        u3f.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        u3f.s(parcel, r);
+    public static Parcelable a(Parcel parcel) {
+        Parcelable.Creator creator = Bundle.CREATOR;
+        if (parcel.readInt() == 0) {
+            return null;
+        }
+        return (Parcelable) creator.createFromParcel(parcel);
+    }
+
+    public static void b(Parcel parcel) {
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail <= 0) {
+            return;
+        }
+        throw new BadParcelableException(mm9.j(dataAvail, "Parcel data not fully consumed, unread size: "));
     }
 }

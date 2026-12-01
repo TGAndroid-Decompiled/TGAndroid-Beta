@@ -1,33 +1,30 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class k3d extends TLObject {
-    public final ArrayList a = new ArrayList();
+import org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface;
+public final class k3d implements WebMessagePayloadBoundaryInterface {
+    public final byte[] a;
 
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        for (int i = 0; i < readInt32; i++) {
-            l3d l3dVar = new l3d();
-            l3dVar.readParams(inputSerializedData, z);
-            if (!TextUtils.isEmpty(l3dVar.b)) {
-                this.a.add(l3dVar);
-            } else {
-                return;
-            }
-        }
+    public k3d(byte[] bArr) {
+        this.a = bArr;
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        ArrayList arrayList = this.a;
-        outputSerializedData.writeInt32(arrayList.size());
-        for (int i = 0; i < arrayList.size(); i++) {
-            ((l3d) arrayList.get(i)).serializeToStream(outputSerializedData);
-        }
+    public final byte[] getAsArrayBuffer() {
+        return this.a;
+    }
+
+    @Override
+    public final String getAsString() {
+        throw new IllegalStateException("Expected 0, but type is 1");
+    }
+
+    @Override
+    public final String[] getSupportedFeatures() {
+        return new String[0];
+    }
+
+    @Override
+    public final int getType() {
+        return 1;
     }
 }

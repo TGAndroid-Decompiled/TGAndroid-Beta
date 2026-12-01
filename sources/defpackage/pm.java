@@ -46,7 +46,7 @@ public final class pm extends qn {
                 ((yc2) obj).setTimeAlpha(f);
                 return;
             case 8:
-                ((v77) obj).d = f;
+                ((w77) obj).d = f;
                 return;
             case 9:
                 ((d52) obj).b(f);
@@ -55,18 +55,18 @@ public final class pm extends qn {
                 ((PollVotesAlert$UserCell) obj).setPlaceholderAlpha(f);
                 return;
             case 11:
-                ((wv8) obj).setCrossfadeProgress(f);
+                ((zv8) obj).setCrossfadeProgress(f);
                 return;
             case 12:
-                v59 v59Var = (v59) obj;
-                v59Var.H = f;
-                v59Var.c();
-                v59Var.invalidateSelf();
+                y59 y59Var = (y59) obj;
+                y59Var.H = f;
+                y59Var.c();
+                y59Var.invalidateSelf();
                 return;
             case 13:
-                v59 v59Var2 = (v59) obj;
-                v59Var2.I = f;
-                v59Var2.invalidateSelf();
+                y59 y59Var2 = (y59) obj;
+                y59Var2.I = f;
+                y59Var2.invalidateSelf();
                 return;
             case 14:
                 ((SecretMediaViewer) obj).setVideoCrossfadeAlpha(f);
@@ -75,52 +75,52 @@ public final class pm extends qn {
                 ((SecretMediaViewer) obj).setAnimationValue(f);
                 return;
             case 16:
-                v2a v2aVar = (v2a) obj;
-                if (v2aVar.a != f) {
-                    v2aVar.a = f;
-                    SecretMediaViewer secretMediaViewer = v2aVar.r;
+                y2a y2aVar = (y2a) obj;
+                if (y2aVar.a != f) {
+                    y2aVar.a = f;
+                    SecretMediaViewer secretMediaViewer = y2aVar.r;
                     secretMediaViewer.R.setAlpha(f);
-                    if (v2aVar.b) {
-                        ara araVar = secretMediaViewer.R;
-                        araVar.setPivotX(araVar.getWidth());
-                        ara araVar2 = secretMediaViewer.R;
-                        araVar2.setPivotY(araVar2.getHeight());
+                    if (y2aVar.b) {
+                        dra draVar = secretMediaViewer.R;
+                        draVar.setPivotX(draVar.getWidth());
+                        dra draVar2 = secretMediaViewer.R;
+                        draVar2.setPivotY(draVar2.getHeight());
                         float f2 = 1.0f - f;
                         float f3 = 1.0f - (0.1f * f2);
                         secretMediaViewer.R.setScaleX(f3);
                         secretMediaViewer.R.setScaleY(f3);
-                        tkc tkcVar = secretMediaViewer.P;
-                        if (tkcVar.y != f2) {
-                            tkcVar.y = f2;
-                            tkcVar.v.invalidate();
+                        wkc wkcVar = secretMediaViewer.P;
+                        if (wkcVar.y != f2) {
+                            wkcVar.y = f2;
+                            wkcVar.v.invalidate();
                             return;
                         }
                         return;
                     }
-                    if (v2aVar.c) {
-                        v2aVar.setTranslationY((1.0f - f) * gl.O(24.0f));
+                    if (y2aVar.c) {
+                        y2aVar.setTranslationY((1.0f - f) * gl.O(24.0f));
                     }
                     secretMediaViewer.Q.setAlpha(f);
                     return;
                 }
                 return;
             case 17:
-                wpb wpbVar = (wpb) obj;
-                wpbVar.setAnimationProgress(f);
-                wpbVar.invalidate();
+                zpb zpbVar = (zpb) obj;
+                zpbVar.setAnimationProgress(f);
+                zpbVar.invalidate();
                 return;
             case 18:
-                xpb xpbVar = (xpb) obj;
-                xpb.a(xpbVar, f);
-                xpbVar.invalidate();
+                aqb aqbVar = (aqb) obj;
+                aqb.a(aqbVar, f);
+                aqbVar.invalidate();
                 return;
             case 19:
-                vqb vqbVar = (vqb) obj;
-                vqb.a(vqbVar, f);
-                vqbVar.invalidate();
+                yqb yqbVar = (yqb) obj;
+                yqb.a(yqbVar, f);
+                yqbVar.invalidate();
                 return;
             default:
-                ((xgc) obj).C0(f);
+                ((ahc) obj).C0(f);
                 return;
         }
     }
@@ -145,31 +145,31 @@ public final class pm extends qn {
             case 7:
                 return Float.valueOf(((yc2) obj).getTimeAlpha());
             case 8:
-                return Float.valueOf(((v77) obj).d);
+                return Float.valueOf(((w77) obj).d);
             case 9:
                 return Float.valueOf(((d52) obj).d);
             case 10:
                 return Float.valueOf(((PollVotesAlert$UserCell) obj).getPlaceholderAlpha());
             case 11:
-                return Float.valueOf(((wv8) obj).T);
+                return Float.valueOf(((zv8) obj).T);
             case 12:
-                return Float.valueOf(((v59) obj).H);
+                return Float.valueOf(((y59) obj).H);
             case 13:
-                return Float.valueOf(((v59) obj).I);
+                return Float.valueOf(((y59) obj).I);
             case 14:
                 return Float.valueOf(((SecretMediaViewer) obj).getVideoCrossfadeAlpha());
             case 15:
                 return Float.valueOf(((SecretMediaViewer) obj).getAnimationValue());
             case 16:
-                return Float.valueOf(((v2a) obj).a);
+                return Float.valueOf(((y2a) obj).a);
             case 17:
-                return Float.valueOf(((wpb) obj).s);
+                return Float.valueOf(((zpb) obj).s);
             case 18:
-                return Float.valueOf(((xpb) obj).h);
+                return Float.valueOf(((aqb) obj).h);
             case 19:
-                return Float.valueOf(((vqb) obj).f);
+                return Float.valueOf(((yqb) obj).f);
             default:
-                return Float.valueOf(((xgc) obj).u1);
+                return Float.valueOf(((ahc) obj).u1);
         }
     }
 }

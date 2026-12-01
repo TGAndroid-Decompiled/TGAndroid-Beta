@@ -1,17 +1,52 @@
 package defpackage;
-public final class f3f implements dv7 {
-    public static final f3f a = new Object();
 
-    static {
-        ksb.z(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, new hqd(1)), 2)), 3)), 4)), 5)));
-    }
+import android.util.Log;
+import android.util.LongSparseArray;
+import java.lang.reflect.Field;
+public abstract class f3f {
+    public static Field a;
+    public static boolean b;
+    public static Class c;
+    public static boolean d;
+    public static Field e;
+    public static boolean f;
+    public static Field g;
+    public static boolean h;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
+    public static void a(Object obj) {
+        LongSparseArray longSparseArray;
+        if (!d) {
+            try {
+                c = Class.forName("android.content.res.ThemedResourceCache");
+            } catch (ClassNotFoundException e2) {
+                Log.e("ResourcesFlusher", "Could not find ThemedResourceCache class", e2);
+            }
+            d = true;
         }
-        throw new ClassCastException();
+        Class cls = c;
+        if (cls != null) {
+            if (!f) {
+                try {
+                    Field declaredField = cls.getDeclaredField("mUnthemedEntries");
+                    e = declaredField;
+                    declaredField.setAccessible(true);
+                } catch (NoSuchFieldException e3) {
+                    Log.e("ResourcesFlusher", "Could not retrieve ThemedResourceCache#mUnthemedEntries field", e3);
+                }
+                f = true;
+            }
+            Field field = e;
+            if (field != null) {
+                try {
+                    longSparseArray = (LongSparseArray) field.get(obj);
+                } catch (IllegalAccessException e4) {
+                    Log.e("ResourcesFlusher", "Could not retrieve value from ThemedResourceCache#mUnthemedEntries", e4);
+                    longSparseArray = null;
+                }
+                if (longSparseArray != null) {
+                    ui9.a(longSparseArray);
+                }
+            }
+        }
     }
 }

@@ -17,19 +17,19 @@ public final class n96 {
         if (!this.i) {
             return;
         }
-        String a = b64.a(this.f);
+        String a = c64.a(this.f);
         StringBuilder sb = this.h;
         if (sb != null) {
-            str = b64.a(sb.toString());
+            str = c64.a(sb.toString());
         } else {
             str = null;
         }
         String str2 = this.e;
-        ?? em6Var = new em6();
-        em6Var.g = str2;
-        em6Var.h = a;
-        em6Var.i = str;
-        this.c.add(em6Var);
+        ?? fm6Var = new fm6();
+        fm6Var.g = str2;
+        fm6Var.h = a;
+        fm6Var.i = str;
+        this.c.add(fm6Var);
         this.d = null;
         this.i = false;
         this.e = null;

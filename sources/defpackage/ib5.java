@@ -1,29 +1,29 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
-public final class ib5 implements gr7 {
-    public final long a;
-    public final LaunchActivity b;
-    public final k5 c;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class ib5 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final jc5 b;
 
-    public ib5(long j, LaunchActivity launchActivity, k5 k5Var) {
-        this.a = j;
-        this.b = launchActivity;
-        this.c = k5Var;
+    public ib5(jc5 jc5Var, byte b) {
+        this.a = b;
+        this.b = jc5Var;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        yd2 yd2Var;
-        TLRPC.GroupCall groupCall;
-        if (VoIPService.getSharedInstance() != null) {
-            kr7.e().n(this, kr7.u2);
-            VoIPService sharedInstance = VoIPService.getSharedInstance();
-            if (sharedInstance != null && (yd2Var = sharedInstance.groupCall) != null && (groupCall = yd2Var.b) != null && groupCall.id == this.a && !this.b.isFinishing()) {
-                jc5.N0(this.b, this.c, null, null, false, null);
-            }
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        jc5 jc5Var = this.b;
+        switch (b) {
+            case 0:
+                jc5Var.K1.setVisibility(4);
+                jc5Var.L1.setVisibility(4);
+                jc5Var.J1.setVisibility(4);
+                return;
+            default:
+                jc5Var.W1 = null;
+                return;
         }
     }
 }

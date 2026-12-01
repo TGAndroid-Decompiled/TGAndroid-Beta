@@ -1,37 +1,36 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.LaunchActivity;
-public final class cb5 extends a {
-    public final ji2 I1;
-    public final jc5 J1;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class cb5 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final ld5 b;
+    public final jc5 c;
 
-    public cb5(jc5 jc5Var, LaunchActivity launchActivity, ji2 ji2Var) {
-        super(launchActivity, null);
-        this.J1 = jc5Var;
-        this.I1 = ji2Var;
+    public cb5(jc5 jc5Var, ld5 ld5Var, byte b) {
+        this.a = b;
+        this.c = jc5Var;
+        this.b = ld5Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        if (getAdditionalSubtitleTextView().getVisibility() == 0) {
-            canvas.save();
-            canvas.translate(getSubtitleTextView().getLeft(), getSubtitleTextView().getY() - gl.M(1.0f));
-            ji2 ji2Var = this.I1;
-            ji2Var.f = (int) (getAdditionalSubtitleTextView().getAlpha() * 255.0f);
-            ji2Var.draw(canvas);
-            canvas.restore();
-            invalidate();
-        }
-    }
-
-    @Override
-    public final void setAlpha(float f) {
-        if (getAlpha() != f) {
-            super.setAlpha(f);
-            this.J1.b.invalidate();
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        jc5 jc5Var = this.c;
+        ld5 ld5Var = this.b;
+        switch (b) {
+            case 0:
+                if (ld5Var.getParent() != null) {
+                    jc5Var.b.removeView(ld5Var);
+                    return;
+                }
+                return;
+            default:
+                if (ld5Var.getParent() != null) {
+                    jc5Var.b.removeView(ld5Var);
+                    return;
+                }
+                return;
         }
     }
 }

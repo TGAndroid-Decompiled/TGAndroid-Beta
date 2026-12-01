@@ -1,51 +1,64 @@
 package defpackage;
-
-import java.io.Serializable;
-public final class jvd extends rvd implements Serializable {
-    public static final jvd b = new jvd((byte) 0);
-    public static final jvd c = new jvd((byte) 1);
-    public final byte a;
-
-    public jvd(byte b2) {
-        this.a = b2;
-    }
-
-    @Override
-    public final rvd a() {
-        switch (this.a) {
-            case 0:
-                return c;
-            default:
-                return b;
+public abstract class jvd {
+    public boolean a(u2 u2Var, l2 l2Var, l2 l2Var2) {
+        synchronized (u2Var) {
+            if (u2Var.b == l2Var) {
+                u2Var.b = l2Var2;
+                return true;
+            }
+            return false;
         }
     }
 
-    @Override
-    public final int compare(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                Comparable comparable = (Comparable) obj;
-                Comparable comparable2 = (Comparable) obj2;
-                comparable.getClass();
-                comparable2.getClass();
-                return comparable.compareTo(comparable2);
-            default:
-                Comparable comparable3 = (Comparable) obj;
-                Comparable comparable4 = (Comparable) obj2;
-                comparable3.getClass();
-                if (comparable3 == comparable4) {
-                    return 0;
-                }
-                return comparable4.compareTo(comparable3);
+    public boolean b(u2 u2Var, Object obj, Object obj2) {
+        synchronized (u2Var) {
+            if (u2Var.a == obj) {
+                u2Var.a = obj2;
+                return true;
+            }
+            return false;
         }
     }
 
-    public final String toString() {
-        switch (this.a) {
-            case 0:
-                return "Ordering.natural()";
-            default:
-                return "Ordering.natural().reverse()";
+    public boolean c(u2 u2Var, t2 t2Var, t2 t2Var2) {
+        synchronized (u2Var) {
+            if (u2Var.c == t2Var) {
+                u2Var.c = t2Var2;
+                return true;
+            }
+            return false;
         }
+    }
+
+    public l2 d(u2 u2Var) {
+        l2 l2Var;
+        l2 l2Var2 = l2.d;
+        synchronized (u2Var) {
+            l2Var = u2Var.b;
+            if (l2Var != l2Var2) {
+                u2Var.b = l2Var2;
+            }
+        }
+        return l2Var;
+    }
+
+    public t2 e(u2 u2Var) {
+        t2 t2Var;
+        t2 t2Var2 = t2.c;
+        synchronized (u2Var) {
+            t2Var = u2Var.c;
+            if (t2Var != t2Var2) {
+                u2Var.c = t2Var2;
+            }
+        }
+        return t2Var;
+    }
+
+    public void f(t2 t2Var, t2 t2Var2) {
+        t2Var.b = t2Var2;
+    }
+
+    public void g(t2 t2Var, Thread thread) {
+        t2Var.a = thread;
     }
 }

@@ -1,21 +1,15 @@
 package defpackage;
-public final class ro4 extends ey2 {
-    public Object a;
-    public int b;
-    public final jl4 c;
-    public jl4 d;
-    public mo4 e;
-    public ww9 f;
+public final class ro4 implements mo4 {
+    public final red a;
+    public final d93 b;
 
-    public ro4(jl4 jl4Var, dy2 dy2Var) {
-        super(dy2Var);
-        this.c = jl4Var;
+    public ro4(red redVar, d93 d93Var) {
+        this.a = redVar;
+        this.b = d93Var;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.b |= Integer.MIN_VALUE;
-        return this.c.k(null, this);
+    public final java.lang.Object k(defpackage.no4 r9, defpackage.dy2 r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ro4.k(no4, dy2):java.lang.Object");
     }
 }

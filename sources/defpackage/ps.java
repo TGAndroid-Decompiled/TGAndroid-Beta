@@ -3,19 +3,19 @@ public abstract class ps {
     public static final int a;
 
     static {
-        Object yi9Var;
+        Object bj9Var;
         int i;
         try {
             String property = System.getProperty("kotlinx.serialization.json.pool.size");
             property.getClass();
-            yi9Var = kib.b(property);
+            bj9Var = nib.b(property);
         } catch (Throwable th) {
-            yi9Var = new yi9(th);
+            bj9Var = new bj9(th);
         }
-        if (yi9Var instanceof yi9) {
-            yi9Var = null;
+        if (bj9Var instanceof bj9) {
+            bj9Var = null;
         }
-        Integer num = (Integer) yi9Var;
+        Integer num = (Integer) bj9Var;
         if (num != null) {
             i = num.intValue();
         } else {

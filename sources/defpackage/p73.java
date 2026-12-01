@@ -1,6 +1,6 @@
 package defpackage;
 public interface p73 {
-    a79 A(long j);
+    d79 A(long j);
 
     long K(long j, long j2);
 

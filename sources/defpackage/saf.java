@@ -1,11 +1,17 @@
 package defpackage;
-public abstract class saf {
-    public static void a(int i, Object[] objArr) {
-        for (int i2 = 0; i2 < i; i2++) {
-            if (objArr[i2] == null) {
-                p5d.j(jm9.j(i2, "at index "));
-                return;
-            }
+public final class saf {
+    public final boolean equals(Object obj) {
+        if (obj == this || (obj instanceof saf)) {
+            return true;
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return 1269983555;
+    }
+
+    public final String toString() {
+        return "MLKitLoggingOptions{libraryName=vision-common, enableFirelog=true, firelogEventType=1}";
     }
 }

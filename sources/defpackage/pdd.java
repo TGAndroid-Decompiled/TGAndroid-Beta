@@ -1,32 +1,37 @@
 package defpackage;
 
-import android.accounts.Account;
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-public final class pdd extends c4 {
-    public static final Parcelable.Creator<pdd> CREATOR = new hbd((byte) 14);
-    public final int a;
-    public final Account b;
-    public final int c;
-    public final GoogleSignInAccount d;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.concurrent.TimeUnit;
+public final class pdd implements ab8 {
+    public final BasePendingResult a;
+    public final TaskCompletionSource b;
+    public final bb8 c;
 
-    public pdd(int i, Account account, int i2, GoogleSignInAccount googleSignInAccount) {
-        this.a = i;
-        this.b = account;
-        this.c = i2;
-        this.d = googleSignInAccount;
+    public pdd(BasePendingResult basePendingResult, TaskCompletionSource taskCompletionSource, bb8 bb8Var) {
+        this.a = basePendingResult;
+        this.b = taskCompletionSource;
+        this.c = bb8Var;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u3f.r(parcel, 20293);
-        u3f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        u3f.k(parcel, 2, this.b, i);
-        u3f.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        u3f.k(parcel, 4, this.d, i);
-        u3f.s(parcel, r);
+    public final void a(Status status) {
+        if (status.b()) {
+            BasePendingResult basePendingResult = this.a;
+            TimeUnit timeUnit = TimeUnit.MILLISECONDS;
+            w1f.j("Result has already been consumed.", !basePendingResult.j);
+            try {
+                if (!basePendingResult.d.await(0L, timeUnit)) {
+                    basePendingResult.e(Status.n);
+                }
+            } catch (InterruptedException unused) {
+                basePendingResult.e(Status.f);
+            }
+            w1f.j("Result is not ready.", basePendingResult.g());
+            this.b.setResult(this.c.J(basePendingResult.j()));
+            return;
+        }
+        this.b.setException(qwd.a(status));
     }
 }

@@ -1,11 +1,23 @@
 package defpackage;
-public final class mra {
-    public float a;
-    public float b;
-    public boolean c;
+public final class mra implements t3a {
+    @Override
+    public final boolean c() {
+        return true;
+    }
 
-    public mra(float f, float f2) {
-        this.a = f;
-        this.b = f2;
+    @Override
+    public final boolean d() {
+        return false;
+    }
+
+    @Override
+    public final s3a e(long j) {
+        v3a v3aVar = new v3a(j, 0L);
+        return new s3a(v3aVar, v3aVar);
+    }
+
+    @Override
+    public final long h() {
+        return -9223372036854775807L;
     }
 }

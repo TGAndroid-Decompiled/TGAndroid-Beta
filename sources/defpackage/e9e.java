@@ -1,71 +1,41 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.net.Uri;
-import android.os.AsyncTask;
-import android.os.Parcel;
-import android.os.RemoteException;
-public final class e9e extends AsyncTask {
-    public static final oh6 c = new oh6("FetchBitmapTask", null);
-    public final cse a;
-    public final dn2 b;
+import android.os.Binder;
+import android.os.IBinder;
+import android.os.IInterface;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class e9e extends Binder implements IInterface {
+    public final byte a;
+    public final TaskCompletionSource b;
 
-    public e9e(Context context, int i, int i2, dn2 dn2Var) {
-        cse cseVar;
-        this.b = dn2Var;
-        Context applicationContext = context.getApplicationContext();
-        zfd zfdVar = new zfd(this);
-        oh6 oh6Var = bhd.a;
-        try {
-            whd b = bhd.b(applicationContext.getApplicationContext());
-            fv7 fv7Var = new fv7(applicationContext.getApplicationContext());
-            Parcel T = b.T(b.R(), 8);
-            int readInt = T.readInt();
-            T.recycle();
-            if (readInt >= 233700000) {
-                cseVar = b.d0(fv7Var, new fv7(this), zfdVar, i, i2);
-            } else {
-                cseVar = b.c0(new fv7(this), zfdVar, i, i2);
-            }
-        } catch (RemoteException | kk7 e) {
-            bhd.a.a(e, "Unable to call %s on %s.", "newFetchBitmapTaskImpl", whd.class.getSimpleName());
-            cseVar = null;
+    public e9e(TaskCompletionSource taskCompletionSource, byte b) {
+        this.a = b;
+        switch (b) {
+            case 2:
+                this.b = taskCompletionSource;
+                attachInterface(this, "com.google.android.gms.auth.api.phone.internal.ISmsRetrieverResultCallback");
+                return;
+            default:
+                this.b = taskCompletionSource;
+                attachInterface(this, "com.google.android.gms.fido.fido2.internal.regular.IFido2AppCallbacks");
+                return;
         }
-        this.a = cseVar;
     }
 
     @Override
-    public final Object doInBackground(Object[] objArr) {
-        Uri uri;
-        cse cseVar;
-        Uri[] uriArr = (Uri[]) objArr;
-        if (uriArr.length == 1 && (uri = uriArr[0]) != null && (cseVar = this.a) != null) {
-            try {
-                ige igeVar = (ige) cseVar;
-                Parcel R = igeVar.R();
-                pqd.c(R, uri);
-                Parcel T = igeVar.T(R, 1);
-                Bitmap bitmap = (Bitmap) pqd.a(T, Bitmap.CREATOR);
-                T.recycle();
-                return bitmap;
-            } catch (RemoteException e) {
-                c.a(e, "Unable to call %s on %s.", "doFetch", cse.class.getSimpleName());
-            }
-        }
-        return null;
+    public final IBinder asBinder() {
+        byte b = this.a;
+        return this;
     }
 
     @Override
-    public final void onPostExecute(Object obj) {
-        Bitmap bitmap = (Bitmap) obj;
-        dn2 dn2Var = this.b;
-        if (dn2Var != null) {
-            ffd ffdVar = (ffd) dn2Var.f;
-            if (ffdVar != null) {
-                ffdVar.c(bitmap);
-            }
-            dn2Var.e = null;
-        }
+    public final boolean onTransact(int r7, android.os.Parcel r8, android.os.Parcel r9, int r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.e9e.onTransact(int, android.os.Parcel, android.os.Parcel, int):boolean");
+    }
+
+    public e9e(oc4 oc4Var, TaskCompletionSource taskCompletionSource) {
+        this.a = (byte) 1;
+        this.b = taskCompletionSource;
+        attachInterface(this, "com.google.android.gms.cloudmessaging.internal.IRegisterCallback");
     }
 }

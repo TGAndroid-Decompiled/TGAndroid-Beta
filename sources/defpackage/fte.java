@@ -1,97 +1,72 @@
 package defpackage;
 
-import android.opengl.GLES20;
-import android.opengl.GLES30;
-import android.util.AtomicFile;
-import java.io.DataInputStream;
-import java.io.DataOutputStream;
-import java.io.FileOutputStream;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
+import android.graphics.Matrix;
 public abstract class fte {
-    public static int a(int i, String str) {
-        int glCreateShader = GLES20.glCreateShader(i);
-        GLES20.glShaderSource(glCreateShader, str);
-        GLES20.glCompileShader(glCreateShader);
-        int[] iArr = new int[1];
-        GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
-        if (iArr[0] != 0) {
-            return glCreateShader;
-        }
-        String glGetShaderInfoLog = GLES20.glGetShaderInfoLog(glCreateShader);
-        GLES20.glDeleteShader(glCreateShader);
-        nmb.g(glGetShaderInfoLog);
-        return 0;
+    public static float[] a(Matrix matrix) {
+        float[] fArr = new float[9];
+        matrix.getValues(fArr);
+        return new float[]{fArr[0], fArr[1], 0.0f, 0.0f, fArr[3], fArr[4], 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, fArr[2], fArr[5], 0.0f, 1.0f};
     }
 
-    public static boolean b(int i, AtomicFile atomicFile) {
-        DataInputStream dataInputStream;
-        if (!atomicFile.getBaseFile().isFile()) {
-            return false;
-        }
-        try {
-            dataInputStream = new DataInputStream(atomicFile.openRead());
-        } catch (Exception unused) {
-        }
-        if (dataInputStream.readInt() == 1145524273) {
-            int readInt = dataInputStream.readInt();
-            int readInt2 = dataInputStream.readInt();
-            if (readInt2 > 0 && readInt2 <= 16777216) {
-                int[] iArr = new int[1];
-                byte[] bArr = new byte[readInt2];
-                dataInputStream.readFully(bArr);
-                if (dataInputStream.read() == -1) {
-                    ByteBuffer order = ByteBuffer.allocateDirect(readInt2).order(ByteOrder.nativeOrder());
-                    order.put(bArr).position(0);
-                    do {
-                    } while (GLES20.glGetError() != 0);
-                    GLES30.glProgramBinary(i, readInt, order, readInt2);
-                    int glGetError = GLES20.glGetError();
-                    GLES20.glGetProgramiv(i, 35714, iArr, 0);
-                    if (glGetError == 0 && iArr[0] != 0) {
-                        dataInputStream.close();
-                        return true;
-                    }
-                    dataInputStream.close();
-                    atomicFile.delete();
-                    return false;
-                }
-                throw new IllegalStateException("Invalid binary size");
-            }
-            throw new IllegalStateException("Invalid binary length");
-        }
-        throw new IllegalStateException("Invalid program cache");
+    public static float[] b(float f, float f2) {
+        float f3 = f - 0.0f;
+        float f4 = f2 - 0.0f;
+        return new float[]{2.0f / f3, 0.0f, 0.0f, 0.0f, 0.0f, 2.0f / f4, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, (-(f + 0.0f)) / f3, (-(f2 + 0.0f)) / f4, -0.0f, 1.0f};
     }
 
-    public static void c(int i, AtomicFile atomicFile) {
-        FileOutputStream fileOutputStream = null;
-        try {
-            int[] iArr = new int[1];
-            int[] iArr2 = new int[1];
-            GLES20.glGetProgramiv(i, 34625, iArr, 0);
-            int i2 = iArr[0];
-            if (i2 > 0 && i2 <= 16777216) {
-                ByteBuffer order = ByteBuffer.allocateDirect(i2).order(ByteOrder.nativeOrder());
-                GLES30.glGetProgramBinary(i, iArr[0], iArr, 0, iArr2, 0, order);
-                int i3 = iArr[0];
-                if (i3 > 0) {
-                    byte[] bArr = new byte[i3];
-                    order.position(0);
-                    order.get(bArr);
-                    fileOutputStream = atomicFile.startWrite();
-                    DataOutputStream dataOutputStream = new DataOutputStream(fileOutputStream);
-                    dataOutputStream.writeInt(1145524273);
-                    dataOutputStream.writeInt(iArr2[0]);
-                    dataOutputStream.writeInt(i3);
-                    dataOutputStream.write(bArr);
-                    dataOutputStream.flush();
-                    atomicFile.finishWrite(fileOutputStream);
-                }
-            }
-        } catch (Exception unused) {
-            if (fileOutputStream != null) {
-                atomicFile.failWrite(fileOutputStream);
-            }
-        }
+    public static float[] c(float[] fArr, float[] fArr2) {
+        float f = fArr[0];
+        float f2 = fArr2[0];
+        float f3 = fArr[4];
+        float f4 = fArr2[1];
+        float f5 = fArr[8];
+        float f6 = fArr2[2];
+        float f7 = fArr[12];
+        float f8 = fArr2[3];
+        float f9 = f7 * f8;
+        float f10 = f9 + (f5 * f6) + (f3 * f4) + (f * f2);
+        float f11 = fArr[1];
+        float f12 = fArr[5];
+        float f13 = fArr[9];
+        float f14 = fArr[13];
+        float f15 = f14 * f8;
+        float f16 = f15 + (f13 * f6) + (f12 * f4) + (f11 * f2);
+        float f17 = fArr[2];
+        float f18 = fArr[6];
+        float f19 = fArr[10];
+        float f20 = fArr[14];
+        float f21 = f20 * f8;
+        float f22 = f21 + (f19 * f6) + (f18 * f4) + (f17 * f2);
+        float f23 = fArr[3];
+        float f24 = fArr[7];
+        float f25 = fArr[11];
+        float f26 = fArr[15];
+        float f27 = f8 * f26;
+        float f28 = f27 + (f6 * f25) + (f4 * f24) + (f2 * f23);
+        float f29 = fArr2[4];
+        float f30 = fArr2[5];
+        float f31 = fArr2[6];
+        float f32 = fArr2[7];
+        float f33 = (f7 * f32) + (f5 * f31) + (f3 * f30) + (f * f29);
+        float f34 = (f14 * f32) + (f13 * f31) + (f12 * f30) + (f11 * f29);
+        float f35 = (f20 * f32) + (f19 * f31) + (f18 * f30) + (f17 * f29);
+        float f36 = f32 * f26;
+        float f37 = f36 + (f31 * f25) + (f30 * f24) + (f29 * f23);
+        float f38 = fArr2[8];
+        float f39 = fArr2[9];
+        float f40 = fArr2[10];
+        float f41 = fArr2[11];
+        float f42 = (f7 * f41) + (f5 * f40) + (f3 * f39) + (f * f38);
+        float f43 = (f14 * f41) + (f13 * f40) + (f12 * f39) + (f11 * f38);
+        float f44 = (f19 * f40) + (f18 * f39) + (f17 * f38);
+        float f45 = f41 * f26;
+        float f46 = f45 + (f40 * f25) + (f39 * f24) + (f38 * f23);
+        float f47 = fArr2[12];
+        float f48 = fArr2[13];
+        float f49 = (f3 * f48) + (f * f47);
+        float f50 = fArr2[14];
+        float f51 = (f5 * f50) + f49;
+        float f52 = fArr2[15];
+        return new float[]{f10, f16, f22, f28, f33, f34, f35, f37, f42, f43, (f20 * f41) + f44, f46, (f7 * f52) + f51, (f14 * f52) + (f13 * f50) + (f12 * f48) + (f11 * f47), (f20 * f52) + (f19 * f50) + (f18 * f48) + (f17 * f47), (f26 * f52) + (f25 * f50) + (f24 * f48) + (f23 * f47)};
     }
 }

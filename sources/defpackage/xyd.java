@@ -1,16 +1,62 @@
 package defpackage;
-public abstract class xyd {
-    public static boolean a(int i, int i2) {
-        if ((i & i2) != 0) {
-            return true;
-        }
-        return false;
+
+import android.content.Context;
+import android.net.ConnectivityManager;
+import android.net.LinkProperties;
+import android.net.Network;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+public final class xyd {
+    public static final ph6 j = new ph6("ConnectivityMonitor", null);
+    public final umf a;
+    public final ConnectivityManager c;
+    public boolean f;
+    public final Context g;
+    public final Object h = new Object();
+    public final Set i = DesugarCollections.synchronizedSet(new HashSet());
+    public final Map d = DesugarCollections.synchronizedMap(new HashMap());
+    public final List e = DesugarCollections.synchronizedList(new ArrayList());
+    public final qyd b = new qyd(this);
+
+    public xyd(Context context, umf umfVar) {
+        this.a = umfVar;
+        this.g = context;
+        this.c = (ConnectivityManager) context.getSystemService("connectivity");
     }
 
-    public static int b(int i, int i2, boolean z) {
-        if (z) {
-            return i | i2;
+    public final void a(Network network, LinkProperties linkProperties) {
+        synchronized (this.h) {
+            if (this.d != null && this.e != null) {
+                j.b("a new network is available", new Object[0]);
+                if (this.d.containsKey(network)) {
+                    this.e.remove(network);
+                }
+                this.d.put(network, linkProperties);
+                this.e.add(network);
+                b();
+            }
         }
-        return i & (~i2);
+    }
+
+    public final void b() {
+        if (this.a == null) {
+            return;
+        }
+        synchronized (this.i) {
+            for (Object obj : this.i) {
+                if (obj == null) {
+                    if (!this.a.a.isShutdown()) {
+                        this.a.execute(new zmd(this, (byte) 2));
+                    }
+                } else {
+                    throw new ClassCastException();
+                }
+            }
+        }
     }
 }

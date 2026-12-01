@@ -1,22 +1,14 @@
 package defpackage;
-public final class ty5 extends su4 implements iu4 {
-    public static final ty5 a = new su4(3, uy5.class, "registerSelectForOnJoin", "registerSelectForOnJoin(Lkotlinx/coroutines/selects/SelectInstance;Ljava/lang/Object;)V", 0);
+public final class ty5 extends tu4 implements ju4 {
+    public static final ty5 a = new tu4(3, vy5.class, "onAwaitInternalProcessResFunc", "onAwaitInternalProcessResFunc(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;", 0);
 
     @Override
     public final Object a(Object obj, Object obj2, Object obj3) {
-        Object v;
-        uy5 uy5Var = (uy5) obj;
-        if (obj2 == null) {
-            int i = uy5.c;
-            do {
-                v = uy5Var.v();
-                if (!(v instanceof gs5)) {
-                    throw null;
-                }
-            } while (uy5Var.K(v) < 0);
-            bwe.c(uy5Var, true, new bh6());
-            throw null;
+        int i = vy5.c;
+        ((vy5) obj).getClass();
+        if (!(obj3 instanceof br2)) {
+            return obj3;
         }
-        throw new ClassCastException();
+        throw ((br2) obj3).a;
     }
 }

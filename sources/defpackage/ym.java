@@ -26,21 +26,21 @@ public final class ym extends View {
         this.c = (byte) 60;
     }
 
-    public final void a(k99 k99Var) {
+    public final void a(m99 m99Var) {
         TLRPC.TL_availableReaction tL_availableReaction;
         TLRPC.TL_availableReaction tL_availableReaction2;
         TLRPC.Document document;
         vl l;
         String V;
-        if (k99Var.f != null) {
-            tL_availableReaction = (TLRPC.TL_availableReaction) nv6.d0(yfc.t0).r.get(k99Var.f);
+        if (m99Var.f != null) {
+            tL_availableReaction = (TLRPC.TL_availableReaction) ov6.d0(bgc.t0).r.get(m99Var.f);
         } else {
             tL_availableReaction = null;
         }
         if (tL_availableReaction == null) {
-            document = vl.e(yfc.t0, k99Var.g);
-            if (document != null && (V = z77.V(document, null, null)) != null) {
-                tL_availableReaction = (TLRPC.TL_availableReaction) nv6.d0(yfc.t0).r.get(V);
+            document = vl.e(bgc.t0, m99Var.g);
+            if (document != null && (V = a87.V(document, null, null)) != null) {
+                tL_availableReaction = (TLRPC.TL_availableReaction) ov6.d0(bgc.t0).r.get(V);
             }
             tL_availableReaction2 = tL_availableReaction;
         } else {
@@ -55,7 +55,7 @@ public final class ym extends View {
                 int i = this.d;
                 this.d = i + 1;
                 imageReceiver.w1 = Integer.toString(i);
-                iq5 b = iq5.b(tL_availableReaction2.around_animation);
+                jq5 b = jq5.b(tL_availableReaction2.around_animation);
                 StringBuilder sb = new StringBuilder();
                 byte b2 = this.b;
                 sb.append((int) b2);
@@ -69,9 +69,9 @@ public final class ym extends View {
                 invalidate();
                 return;
             }
-            l = vl.m(2, k99Var.g, null, yfc.t0);
+            l = vl.m(2, m99Var.g, null, bgc.t0);
         } else {
-            l = vl.l(2, yfc.t0, document);
+            l = vl.l(2, bgc.t0, document);
         }
         if (this.n != null) {
             l.setColorFilter(new PorterDuffColorFilter(this.n.intValue(), PorterDuff.Mode.MULTIPLY));

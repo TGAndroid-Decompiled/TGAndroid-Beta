@@ -71,10 +71,10 @@ public final class jc implements Runnable {
                 }
             case 3:
                 int i5 = AppStartReceiver.a;
-                sja.s();
-                if (sja.r.length() > 0) {
-                    sja.w = true;
-                    sja.x();
+                vja.s();
+                if (vja.r.length() > 0) {
+                    vja.w = true;
+                    vja.x();
                 }
                 a.w();
                 return;
@@ -82,7 +82,7 @@ public final class jc implements Runnable {
                 Utilities.e.c(new jc((byte) 7));
                 return;
             case 5:
-                boolean z2 = zd4.j;
+                boolean z2 = ae4.j;
                 StringBuilder sb = new StringBuilder();
                 for (Map.Entry<Thread, StackTraceElement[]> entry : Thread.getAllStackTraces().entrySet()) {
                     StackTraceElement[] value = entry.getValue();
@@ -96,9 +96,9 @@ public final class jc implements Runnable {
                     }
                     sb.append("\n\n");
                 }
-                zd4.d("ANR thread dump\n".concat(sb.toString()));
-                zd4.j();
-                zd4.c(false);
+                ae4.d("ANR thread dump\n".concat(sb.toString()));
+                ae4.j();
+                ae4.c(false);
                 return;
             case 6:
                 a.w();
@@ -113,9 +113,9 @@ public final class jc implements Runnable {
                 }
                 if (r11.a) {
                     a.k();
-                    zd4.b("No valid Google Play Services APK found.");
+                    ae4.b("No valid Google Play Services APK found.");
                 }
-                sja.g = "__NO_GOOGLE_PLAY_SERVICES__";
+                vja.g = "__NO_GOOGLE_PLAY_SERVICES__";
                 a.k();
                 PushListenerController.sendRegistrationToServer(2, null);
                 return;
@@ -131,7 +131,7 @@ public final class jc implements Runnable {
                             arrayList.add(((Bitmap[]) jpVar.d)[i]);
                         }
                         ((Bitmap[]) jpVar.d)[i] = null;
-                        ((fr5[]) jpVar.c)[i] = null;
+                        ((gr5[]) jpVar.c)[i] = null;
                         i++;
                     }
                     if (arrayList != null) {
@@ -150,7 +150,7 @@ public final class jc implements Runnable {
                 ArrayList arrayList2 = new ArrayList();
                 LongSparseArray longSparseArray2 = new LongSparseArray();
                 try {
-                    File file = new File(ud4.A(4), "webhistory.dat");
+                    File file = new File(vd4.A(4), "webhistory.dat");
                     if (file.exists()) {
                         SerializedData serializedData = new SerializedData(file);
                         long readInt64 = serializedData.readInt64(true);
@@ -162,20 +162,20 @@ public final class jc implements Runnable {
                         }
                     }
                 } catch (Exception e) {
-                    zd4.g(e, true);
+                    ae4.g(e, true);
                 }
                 gl.d3(new j30(arrayList2, longSparseArray2, (byte) 28));
                 return;
             case 13:
                 try {
-                    File file2 = new File(ud4.A(4), "webhistory.dat");
+                    File file2 = new File(vd4.A(4), "webhistory.dat");
                     if (!file2.exists()) {
                         file2.createNewFile();
                     }
-                    long size = uzd.c.size();
+                    long size = xzd.c.size();
                     SerializedData serializedData2 = new SerializedData(true);
                     serializedData2.writeInt64(size);
-                    ArrayList arrayList3 = uzd.c;
+                    ArrayList arrayList3 = xzd.c;
                     int size2 = arrayList3.size();
                     int i6 = 0;
                     while (i6 < size2) {
@@ -185,7 +185,7 @@ public final class jc implements Runnable {
                     }
                     SerializedData serializedData3 = new SerializedData(serializedData2.length());
                     serializedData3.writeInt64(size);
-                    ArrayList arrayList4 = uzd.c;
+                    ArrayList arrayList4 = xzd.c;
                     int size3 = arrayList4.size();
                     while (i < size3) {
                         Object obj3 = arrayList4.get(i);
@@ -198,11 +198,11 @@ public final class jc implements Runnable {
                         fileOutputStream.close();
                         return;
                     } catch (Exception e2) {
-                        zd4.g(e2, true);
+                        ae4.g(e2, true);
                         return;
                     }
                 } catch (Exception e3) {
-                    zd4.g(e3, true);
+                    ae4.g(e3, true);
                     return;
                 }
             case 14:
@@ -218,7 +218,7 @@ public final class jc implements Runnable {
                 e Q = LaunchActivity.Q();
                 if (Q != null) {
                     Bundle bundle = new Bundle();
-                    bundle.putLong("user_id", yfc.h(Q.getCurrentAccount()).e());
+                    bundle.putLong("user_id", bgc.h(Q.getCurrentAccount()).e());
                     Q.presentFragment(new ov1(bundle));
                     return;
                 }
@@ -227,17 +227,17 @@ public final class jc implements Runnable {
                 e Q2 = LaunchActivity.Q();
                 if (Q2 != null) {
                     Bundle bundle2 = new Bundle();
-                    bundle2.putLong("user_id", yfc.h(Q2.getCurrentAccount()).e());
+                    bundle2.putLong("user_id", bgc.h(Q2.getCurrentAccount()).e());
                     bundle2.putInt("chatMode", 1);
                     Q2.presentFragment(new ov1(bundle2));
                     return;
                 }
                 return;
             case 17:
-                g99.b(true);
+                i99.b(true);
                 return;
             case 18:
-                kr7 e4 = kr7.e();
+                nr7 e4 = nr7.e();
                 Boolean bool = Boolean.TRUE;
                 e4.k(268, Boolean.FALSE, bool, bool);
                 return;
@@ -251,7 +251,7 @@ public final class jc implements Runnable {
                 MediaController.z().F0(0, 0, false, false);
                 return;
             case 22:
-                kr7.e().k(100, 512);
+                nr7.e().k(100, 512);
                 return;
             case 23:
                 PhotoViewer.r0().A(false, false);
@@ -267,13 +267,13 @@ public final class jc implements Runnable {
             case 27:
                 return;
             case 28:
-                c7b.y0();
+                f7b.y0();
                 return;
             default:
                 return;
         }
         while (i < 4) {
-            if (yfc.h(i).o()) {
+            if (bgc.h(i).o()) {
                 ConnectionsManager.getInstance(i).resumeNetworkMaybe();
                 Utilities.e.c(new tv2(pw2.r(i), (byte) 3));
             }

@@ -24,13 +24,13 @@ public final class xj4 implements Runnable {
         boolean z = this.b;
         switch (b) {
             case 0:
-                KeyPairGenerator keyPairGenerator = bre.b;
+                KeyPairGenerator keyPairGenerator = ere.b;
                 if (keyPairGenerator == null) {
                     try {
                         keyPairGenerator = KeyPairGenerator.getInstance("RSA", "AndroidKeyStore");
-                        bre.b = keyPairGenerator;
+                        ere.b = keyPairGenerator;
                     } catch (Exception e) {
-                        zd4.g(e, true);
+                        ae4.g(e, true);
                         keyPairGenerator = null;
                     }
                 }
@@ -53,11 +53,11 @@ public final class xj4 implements Runnable {
                         gl.d3(new xj4((byte) 1, z));
                         return;
                     } catch (InvalidAlgorithmParameterException e2) {
-                        zd4.g(e2, true);
+                        ae4.g(e2, true);
                         return;
                     } catch (Exception e3) {
                         if (!e3.getClass().getName().equals("android.security.KeyStoreException")) {
-                            zd4.g(e3, true);
+                            ae4.g(e3, true);
                             return;
                         }
                         return;
@@ -65,14 +65,14 @@ public final class xj4 implements Runnable {
                 }
                 return;
             case 1:
-                kr7.e().k(133, Boolean.valueOf(z));
+                nr7.e().k(133, Boolean.valueOf(z));
                 return;
             case 2:
                 Iterator it = mb6.n.iterator();
                 while (it.hasNext()) {
-                    phc phcVar = (phc) it.next();
-                    if (phcVar != null) {
-                        phcVar.a(Boolean.valueOf(z));
+                    shc shcVar = (shc) it.next();
+                    if (shcVar != null) {
+                        shcVar.a(Boolean.valueOf(z));
                     }
                 }
                 return;
@@ -80,7 +80,7 @@ public final class xj4 implements Runnable {
                 OpusDred.lambda$loadDocument$9(z);
                 return;
             default:
-                kr7.e().k(268, Boolean.FALSE, Boolean.valueOf(z));
+                nr7.e().k(268, Boolean.FALSE, Boolean.valueOf(z));
                 return;
         }
     }

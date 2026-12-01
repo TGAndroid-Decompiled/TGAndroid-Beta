@@ -7,7 +7,7 @@ import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LanguageSelectActivity;
 import org.telegram.ui.LaunchActivity;
-public final class od implements ed, j38 {
+public final class od implements ed, m38 {
     public final byte a;
     public final LaunchActivity b;
 
@@ -17,9 +17,9 @@ public final class od implements ed, j38 {
     }
 
     @Override
-    public final void b(l38 l38Var) {
+    public final void b(o38 o38Var) {
         String str = LaunchActivity.C1;
-        sja.B = false;
+        vja.B = false;
         LaunchActivity launchActivity = this.b;
         Intent intent = launchActivity.K0;
         if (intent != null) {
@@ -47,11 +47,11 @@ public final class od implements ed, j38 {
                 launchActivity.r0.getView().setVisibility(0);
             }
         }
-        kr7.e().k(kr7.o0, l38Var);
+        nr7.e().k(nr7.o0, o38Var);
         try {
-            lt7.n(yfc.t0).Y();
+            ot7.n(bgc.t0).Y();
         } catch (Exception e) {
-            zd4.g(e, true);
+            ae4.g(e, true);
         }
     }
 
@@ -67,7 +67,7 @@ public final class od implements ed, j38 {
                     launchActivity.startActivity(intent);
                     return;
                 } catch (Exception e) {
-                    zd4.g(e, true);
+                    ae4.g(e, true);
                     return;
                 }
             case 1:

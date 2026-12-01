@@ -1,8 +1,10 @@
 package defpackage;
-public abstract class prd {
-    public static final int a = 0;
+public final class prd {
+    public final t3e a;
+    public final x64 b;
 
-    static {
-        prd.class.getClassLoader();
+    public prd(t3e t3eVar, x64 x64Var) {
+        this.a = t3eVar;
+        this.b = x64Var;
     }
 }

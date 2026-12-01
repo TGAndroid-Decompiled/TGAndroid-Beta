@@ -1,13 +1,21 @@
 package defpackage;
+public abstract class ld9 {
+    public static final md9 a;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class ld9 extends c4 {
-    public static final Parcelable.Creator<ld9> CREATOR = new p07((byte) 14);
+    static {
+        ?? r0 = 0;
+        try {
+            r0 = (md9) Class.forName("kotlin.reflect.jvm.internal.ReflectionFactoryImpl").newInstance();
+        } catch (ClassCastException | ClassNotFoundException | IllegalAccessException | InstantiationException unused) {
+        }
+        if (r0 == 0) {
+            r0 = new Object();
+        }
+        a = r0;
+    }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        u3f.s(parcel, u3f.r(parcel, 20293));
+    public static mj2 a(Class cls) {
+        a.getClass();
+        return new mj2(cls);
     }
 }

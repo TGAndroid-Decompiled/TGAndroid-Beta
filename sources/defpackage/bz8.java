@@ -1,8 +1,12 @@
 package defpackage;
 
-import java.io.Serializable;
+import android.graphics.Canvas;
 public interface bz8 {
-    void D();
+    void a(float f);
 
-    void f(int i, Serializable serializable);
+    void b(float f);
+
+    void c(d38 d38Var, Canvas canvas);
+
+    void d(int i, int i2);
 }

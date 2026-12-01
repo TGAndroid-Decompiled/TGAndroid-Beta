@@ -1,6 +1,13 @@
 package defpackage;
 
-import android.graphics.Canvas;
+import android.text.Layout;
+import android.view.View;
 public interface em7 {
-    void b(Canvas canvas);
+    Layout a();
+
+    boolean e();
+
+    View f();
+
+    String g();
 }

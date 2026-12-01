@@ -1,64 +1,82 @@
 package defpackage;
 
-import android.view.KeyEvent;
+import android.graphics.Canvas;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 import android.view.View;
-public final class jd8 implements ed, gj, gb9, k8 {
-    public final byte a;
-    public final qd8 b;
-
-    public jd8(qd8 qd8Var, byte b) {
-        this.a = b;
-        this.b = qd8Var;
-    }
+public final class jd8 extends View {
+    public boolean E;
+    public long F;
+    public float G;
+    public float H;
+    public float I;
+    public a78 J;
+    public TextPaint a;
+    public TextPaint b;
+    public StaticLayout c;
+    public float d;
+    public float e;
+    public StaticLayout f;
+    public float h;
+    public float n;
+    public boolean r;
+    public lm s;
+    public boolean w;
+    public ld8 x;
+    public dfb y;
 
     @Override
-    public final boolean c(int i, View view) {
-        qd8 qd8Var = this.b;
-        if (qd8Var.Z) {
-            qd8Var.e0(view, qd8Var.K.e.get(i));
-            return true;
-        } else if (view instanceof jc8) {
-            zc9 zc9Var = qd8Var.W;
-            boolean z = !((jc8) view).b();
-            qd8Var.Y = z;
-            zc9Var.d(i, view, z);
-            return false;
-        } else {
-            return false;
+    public final void onDraw(Canvas canvas) {
+        float d = this.s.d(this.r);
+        if (d > 0.0f && this.c != null && this.f != null) {
+            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (d * 255.0f), 31);
+            canvas.save();
+            canvas.translate(((getWidth() - this.d) / 2.0f) - this.e, getHeight() * 0.22f);
+            this.c.draw(canvas);
+            canvas.restore();
+            canvas.save();
+            canvas.translate(((getWidth() - this.h) / 2.0f) - this.n, (getHeight() * 0.22f) + gl.M(60.0f));
+            this.f.draw(canvas);
+            canvas.restore();
+            canvas.restore();
         }
     }
 
     @Override
-    public final void n(KeyEvent keyEvent) {
-        qd8 qd8Var;
-        m8 m8Var;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (m8Var = (qd8Var = this.b).n0) != null && m8Var.isShowing()) {
-            qd8Var.n0.d(true);
+    public final void onMeasure(int i, int i2) {
+        float f;
+        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
+        TextPaint textPaint = this.a;
+        textPaint.setColor(-1);
+        float f2 = 0.0f;
+        textPaint.setShadowLayer(gl.M(8.0f), 0.0f, 0.0f, 805306368);
+        textPaint.setTextSize(gl.M(34.0f));
+        TextPaint textPaint2 = this.b;
+        textPaint2.setColor(-1);
+        textPaint2.setShadowLayer(gl.M(12.0f), 0.0f, 0.0f, 805306368);
+        textPaint2.setTextSize(gl.M(58.0f));
+        if (this.c == null) {
+            StaticLayout staticLayout = new StaticLayout(ve6.M0(2131751083, null), textPaint, getMeasuredWidth(), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            this.c = staticLayout;
+            if (staticLayout.getLineCount() > 0) {
+                f = this.c.getLineWidth(0);
+            } else {
+                f = 0.0f;
+            }
+            this.d = f;
+            if (this.c.getLineCount() > 0) {
+                f2 = this.c.getLineLeft(0);
+            }
+            this.e = f2;
         }
     }
 
-    @Override
-    public final void r(hd hdVar, int i) {
-        qd8 qd8Var = this.b;
-        pd8 pd8Var = qd8Var.u0;
-        if (pd8Var != null) {
-            pd8Var.b();
-        } else {
-            qd8Var.b0();
-        }
+    public void setAllowTouch(boolean z) {
+        this.w = z;
     }
 
-    @Override
-    public final void y(int i, int i2, boolean z) {
-        byte b = this.a;
-        qd8 qd8Var = this.b;
-        switch (b) {
-            case 1:
-                qd8Var.i0(i, z);
-                return;
-            default:
-                qd8Var.i0(i, z);
-                return;
-        }
+    public void setFilterView(ld8 ld8Var) {
+        this.x = ld8Var;
     }
 }

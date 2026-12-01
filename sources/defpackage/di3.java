@@ -8,7 +8,7 @@ import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.messenger.a;
 import org.telegram.ui.Components.UndoView;
-public final class di3 implements fb9, gb9, pi4, ed, f15, rv7, g15, mja, ta9 {
+public final class di3 implements ib9, jb9, qi4, ed, g15, uv7, h15, pja, wa9 {
     public final byte a;
     public final yk3 b;
 
@@ -55,7 +55,7 @@ public final class di3 implements fb9, gb9, pi4, ed, f15, rv7, g15, mja, ta9 {
 
     @Override
     public final int g() {
-        return this.b.getThemedColor(zsb.d6);
+        return this.b.getThemedColor(ctb.d6);
     }
 
     @Override
@@ -73,14 +73,14 @@ public final class di3 implements fb9, gb9, pi4, ed, f15, rv7, g15, mja, ta9 {
     }
 
     @Override
-    public final b8d q0(View view, b8d b8dVar) {
+    public final e8d q0(View view, e8d e8dVar) {
         UndoView[] undoViewArr;
         yk3 yk3Var = this.b;
-        yk3Var.w.j(b8dVar);
-        kt5 I0 = gl.I0(b8dVar, false);
+        yk3Var.w.j(e8dVar);
+        lt5 I0 = gl.I0(e8dVar, false);
         yk3Var.l4 = I0.b;
         yk3Var.m4 = I0.d;
-        int i = b8dVar.a.f(8).d;
+        int i = e8dVar.a.f(8).d;
         if (yk3Var.n4 != i) {
             yk3Var.n4 = i;
             yk3Var.fragmentView.requestLayout();
@@ -99,9 +99,9 @@ public final class di3 implements fb9, gb9, pi4, ed, f15, rv7, g15, mja, ta9 {
         }
         qj3 qj3Var = yk3Var.H3;
         if (qj3Var != null) {
-            imc.b(qj3Var, b8dVar);
+            lmc.b(qj3Var, e8dVar);
         }
-        return b8d.b;
+        return e8d.b;
     }
 
     @Override
@@ -134,7 +134,7 @@ public final class di3 implements fb9, gb9, pi4, ed, f15, rv7, g15, mja, ta9 {
                         return;
                     }
                 } catch (Exception e) {
-                    zd4.g(e, true);
+                    ae4.g(e, true);
                     return;
                 }
             case 9:
@@ -144,7 +144,7 @@ public final class di3 implements fb9, gb9, pi4, ed, f15, rv7, g15, mja, ta9 {
                     yk3Var.getParentActivity().startActivity(intent3);
                     return;
                 } catch (Exception e2) {
-                    zd4.g(e2, true);
+                    ae4.g(e2, true);
                     return;
                 }
         }

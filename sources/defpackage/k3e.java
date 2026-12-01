@@ -1,10 +1,16 @@
 package defpackage;
 
-import java.util.logging.Logger;
-public abstract class k3e {
-    public static final int a = 0;
+import android.os.IBinder;
+import android.os.IInterface;
+public final class k3e implements IInterface {
+    public final IBinder a;
 
-    static {
-        Logger.getLogger(k3e.class.getName());
+    public k3e(IBinder iBinder) {
+        this.a = iBinder;
+    }
+
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

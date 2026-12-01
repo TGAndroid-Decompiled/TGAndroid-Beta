@@ -1,50 +1,52 @@
 package defpackage;
+public final class jeb implements Runnable {
+    public final byte a;
+    public final teb b;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-public final class jeb extends seb {
-    public final qeb N;
-
-    public jeb(qeb qebVar, Context context, vsb vsbVar, geb gebVar) {
-        super(context, vsbVar, gebVar);
-        this.N = qebVar;
+    public jeb(teb tebVar, byte b) {
+        this.a = b;
+        this.b = tebVar;
     }
 
     @Override
-    public final void setContainerHeight(float f) {
-        int paddingTop;
-        super.setContainerHeight(f);
-        qeb qebVar = this.N;
-        m85 m85Var = qebVar.E;
-        float y = getY();
-        FrameLayout frameLayout = qebVar.e;
-        if (frameLayout == null) {
-            paddingTop = 0;
-        } else {
-            paddingTop = frameLayout.getPaddingTop();
-        }
-        m85Var.setTranslationY((Math.min(gl.M(150.0f), this.K) + (y - paddingTop)) - 1.0f);
-        if (frameLayout != null) {
-            frameLayout.invalidate();
-        }
-    }
-
-    @Override
-    public final void setTranslationY(float f) {
-        int paddingTop;
-        super.setTranslationY(f);
-        qeb qebVar = this.N;
-        m85 m85Var = qebVar.E;
-        float y = getY();
-        FrameLayout frameLayout = qebVar.e;
-        if (frameLayout == null) {
-            paddingTop = 0;
-        } else {
-            paddingTop = frameLayout.getPaddingTop();
-        }
-        m85Var.setTranslationY((Math.min(gl.M(150.0f), this.K) + (y - paddingTop)) - 1.0f);
-        if (frameLayout != null) {
-            frameLayout.invalidate();
+    public final void run() {
+        byte b = this.a;
+        teb tebVar = this.b;
+        switch (b) {
+            case 0:
+                tebVar.V = false;
+                return;
+            case 1:
+                yeb yebVar = tebVar.a0;
+                h31.h(yebVar.c);
+                super/*yx0*/.dismiss();
+                return;
+            case 2:
+                tebVar.w.setLoading(false);
+                yeb yebVar2 = tebVar.a0;
+                yebVar2.A0();
+                yebVar2.h1.E(0);
+                return;
+            case 3:
+                yeb yebVar3 = tebVar.a0;
+                yebVar3.C1 = 6;
+                yebVar3.h1.E(1);
+                return;
+            case 4:
+                tebVar.n.g(2);
+                tebVar.f.forceLayout();
+                tebVar.k();
+                return;
+            default:
+                int i = tebVar.a;
+                yeb yebVar4 = tebVar.a0;
+                if (i == 0) {
+                    yebVar4.dismiss();
+                    return;
+                } else {
+                    yebVar4.onBackPressed();
+                    return;
+                }
         }
     }
 }

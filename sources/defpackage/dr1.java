@@ -12,7 +12,7 @@ public final class dr1 implements View.OnTouchListener {
     public final Rect c = new Rect();
     public boolean d;
     public boolean e;
-    public final fx4 f;
+    public final gx4 f;
     public final int[] h;
     public View n;
     public float r;
@@ -23,10 +23,10 @@ public final class dr1 implements View.OnTouchListener {
     public dr1(ov1 ov1Var, ImageView imageView) {
         this.x = ov1Var;
         this.w = imageView;
-        fx4 fx4Var = new fx4((Context) null, new th4(this, (byte) 15));
-        this.f = fx4Var;
+        gx4 gx4Var = new gx4((Context) null, new uh4(this, (byte) 15));
+        this.f = gx4Var;
         this.h = new int[2];
-        fx4Var.v = true;
+        gx4Var.v = true;
     }
 
     @Override

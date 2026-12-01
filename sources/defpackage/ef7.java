@@ -1,5 +1,5 @@
 package defpackage;
-public final class ef7 implements gr7 {
+public final class ef7 implements jr7 {
     public final int a;
     public final byte b;
     public final int c;
@@ -18,11 +18,11 @@ public final class ef7 implements gr7 {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = kr7.H;
+        int i3 = nr7.H;
         uf7 uf7Var = this.e;
         int i4 = this.a;
         fg7 fg7Var = this.f;
-        int i5 = kr7.G;
+        int i5 = nr7.G;
         if (i == i5 && ((Integer) objArr[0]).intValue() == i4) {
             int intValue = ((Integer) objArr[1]).intValue();
             boolean booleanValue = ((Boolean) objArr[2]).booleanValue();
@@ -43,7 +43,7 @@ public final class ef7 implements gr7 {
             fg7Var.getNotificationCenter().n(this, i5);
             fg7Var.getNotificationCenter().n(this, i3);
             if (uf7Var != null) {
-                uf7Var.l(booleanValue);
+                uf7Var.f();
             }
         } else if (i == i3 && ((Integer) objArr[0]).intValue() == i4) {
             fg7Var.getNotificationCenter().n(this, i5);

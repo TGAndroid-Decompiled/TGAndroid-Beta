@@ -1,30 +1,21 @@
 package defpackage;
-public final class jdf extends zof {
+public final class jdf extends cpf {
     private static final jdf zzb;
     private int zzd;
     private int zze;
-    private boolean zzf;
-    private int zzg;
-    private boolean zzh;
-    private hpf zzi;
-    private hpf zzj;
-    private String zzk;
+    private double zzf;
+    private double zzg;
+    private double zzh;
+    private double zzi;
 
     static {
-        jdf jdfVar = new jdf();
-        zzb = jdfVar;
-        zof.e(jdf.class, jdfVar);
-    }
-
-    public jdf() {
-        vqf vqfVar = vqf.d;
-        this.zzi = vqfVar;
-        this.zzj = vqfVar;
-        this.zzk = "";
+        ?? cpfVar = new cpf();
+        zzb = cpfVar;
+        cpf.e(jdf.class, cpfVar);
     }
 
     @Override
-    public final Object h(int i, zof zofVar) {
+    public final Object h(int i, cpf cpfVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -35,11 +26,11 @@ public final class jdf extends zof {
                         }
                         return zzb;
                     }
-                    return new yof(zzb);
+                    return new bpf(zzb);
                 }
-                return new jdf();
+                return new cpf();
             }
-            return new wqf(zzb, "\u0001\u0007\u0000\u0001\u0001\t\u0007\u0000\u0002\u0000\u0001᠌\u0000\u0002ဇ\u0001\u0003᠌\u0002\u0004ဇ\u0003\u0007\u001b\b\u001b\tဈ\u0004", new Object[]{"zzd", "zze", ck7.h, "zzf", "zzg", tk2.r, "zzh", "zzi", cjf.class, "zzj", cjf.class, "zzk"});
+            return new zqf(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001ဋ\u0000\u0002က\u0001\u0003က\u0002\u0004က\u0003\u0005က\u0004", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
         }
         return (byte) 1;
     }

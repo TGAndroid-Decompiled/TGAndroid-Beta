@@ -1,27 +1,17 @@
 package defpackage;
-
-import java.util.concurrent.Executor;
-public final class hvd implements Executor {
-    public static final hvd a;
-    public static final hvd[] b;
+public final class hvd implements gv7 {
+    public static final hvd a = new Object();
 
     static {
-        ?? r0 = new Enum("INSTANCE", 0);
-        a = r0;
-        b = new hvd[]{r0};
-    }
-
-    public static hvd[] values() {
-        return (hvd[]) b.clone();
+        nsb.z(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, new mhd(1)), 2)), 3)), 4)), 5)));
     }
 
     @Override
-    public final void execute(Runnable runnable) {
-        runnable.run();
-    }
-
-    @Override
-    public final String toString() {
-        return "MoreExecutors.directExecutor()";
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

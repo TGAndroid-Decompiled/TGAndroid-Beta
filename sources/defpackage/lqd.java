@@ -1,17 +1,20 @@
 package defpackage;
-public final class lqd implements dv7 {
-    public static final lqd a = new Object();
 
-    static {
-        ksb.z(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, new lgd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class lqd extends c4 {
+    public static final Parcelable.Creator<lqd> CREATOR = new rqd((byte) 0);
+    public final int a;
+
+    public lqd(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        x3f.s(parcel, r);
     }
 }

@@ -15,14 +15,14 @@ public final class dj0 implements Runnable {
         switch (b) {
             case 0:
                 xj0 xj0Var = mj0Var.m0;
-                syd sydVar = xj0Var.c;
-                syd sydVar2 = sydVar;
-                if (sydVar == null) {
+                vyd vydVar = xj0Var.c;
+                vyd vydVar2 = vydVar;
+                if (vydVar == null) {
                     ?? obj = new Object();
                     xj0Var.c = obj;
-                    sydVar2 = obj;
+                    vydVar2 = obj;
                 }
-                sydVar2.b();
+                vydVar2.b();
                 return;
             default:
                 mj0Var.m0.u = false;

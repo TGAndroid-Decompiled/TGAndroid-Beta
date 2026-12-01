@@ -1,171 +1,79 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Camera;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
-public final class iza extends View {
-    public float E;
-    public float F;
-    public final Camera G;
-    public final un3 H;
-    public final RectF I;
-    public dza a;
-    public dza b;
-    public dza c;
-    public float d;
-    public float e;
-    public float f;
-    public boolean h;
-    public boolean n;
-    public boolean r;
-    public cza s;
-    public cza w;
-    public cza x;
-    public float y;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stars;
+public final class iza {
+    public final sza a;
+    public nza b;
+    public nza c;
+    public nza d;
+    public eza h;
+    public eza i;
+    public eza j;
+    public eza k;
+    public TL_stars.TL_starGiftUnique l;
+    public long m;
+    public hwa r;
+    public hwa s;
+    public float t;
+    public boolean u;
+    public boolean v;
+    public final ArrayList e = new ArrayList();
+    public final ArrayList f = new ArrayList();
+    public final ArrayList g = new ArrayList();
+    public float n = 0.0f;
+    public boolean o = false;
+    public boolean p = false;
+    public boolean q = false;
 
-    public iza(Context context) {
-        super(context);
-        this.G = new Camera();
-        this.H = new un3((byte) 8);
-        this.I = new RectF();
+    public iza(sza szaVar) {
+        this.a = szaVar;
+        szaVar.c.addOnAttachStateChangeListener(new wc(this, (byte) 21));
     }
 
-    public final void a(Canvas canvas, cza czaVar, float f, float f2, float f3, int[] iArr, int[] iArr2, int[] iArr3) {
-        float f4;
-        float f5;
-        float f6;
-        if (czaVar != null) {
-            Matrix matrix = czaVar.d;
-            Paint paint = czaVar.c;
-            float f7 = (f - 0.5f) / 1.5f;
-            float l = Utilities.l(1.0f - Math.abs(f7));
-            float max = Math.max(0.8f * f2, gl.M(180.0f));
-            float v = pp1.v(f7, max, 1.8f, f2 / 2.0f);
-            float min = Math.min(gl.M(176.0f), f3) / 2.0f;
-            float f8 = v - max;
-            float f9 = v + max;
-            canvas.saveLayerAlpha(f8, 0.0f, f9, f3, 255, 31);
-            matrix.reset();
-            matrix.postTranslate(v, min);
-            czaVar.e.setLocalMatrix(matrix);
-            paint.setAlpha((int) (l * 255.0f));
-            canvas.drawRect(f8, 0.0f, f9, f3, paint);
-            canvas.save();
-            float M = gl.M(90.0f);
-            RectF rectF = this.I;
-            rectF.set(f8, 0.0f, f8 + M, f3);
-            un3 un3Var = this.H;
-            un3Var.s(canvas, rectF, 0, 1.0f);
-            rectF.set(f9 - M, 0.0f, f9, f3);
-            un3Var.s(canvas, rectF, 2, 1.0f);
-            canvas.restore();
-            canvas.restore();
-            for (int i = 0; i < iArr.length; i++) {
-                float width = (getWidth() / (iArr.length - 1)) * i;
-                if (width >= f8 && width <= f9) {
-                    f6 = Math.min(Utilities.l((width - f8) / max), Utilities.l(1.0f - ((width - (f9 - max)) / max)));
-                } else {
-                    f6 = 0.0f;
-                }
-                iArr[i] = zsb.v(iArr[i], zsb.p1(l * f6, czaVar.g));
-            }
-            for (int i2 = 0; i2 < iArr2.length; i2++) {
-                float width2 = (getWidth() / (iArr2.length - 1)) * i2;
-                if (width2 >= f8 && width2 <= f9) {
-                    f5 = Math.min(Utilities.l((width2 - f8) / max), Utilities.l(1.0f - ((width2 - (f9 - max)) / max)));
-                } else {
-                    f5 = 0.0f;
-                }
-                iArr2[i2] = zsb.v(iArr2[i2], zsb.p1(l * f5, czaVar.f));
-            }
-            for (int i3 = 0; i3 < iArr3.length; i3++) {
-                float width3 = (getWidth() / (iArr2.length - 1)) * i3;
-                if (width3 >= f8 && width3 <= f9) {
-                    f4 = Math.min(Utilities.l((width3 - f8) / max), Utilities.l(1.0f - ((width3 - (f9 - max)) / max)));
-                } else {
-                    f4 = 0.0f;
-                }
-                iArr3[i3] = zsb.v(iArr3[i3], zsb.p1(l * f4, czaVar.h));
-            }
+    public final void a() {
+        this.o = false;
+        this.a.c.c();
+        eza ezaVar = this.h;
+        if (ezaVar != null) {
+            ezaVar.a();
         }
+        eza ezaVar2 = this.i;
+        if (ezaVar2 != null) {
+            ezaVar2.a();
+        }
+        eza ezaVar3 = this.j;
+        if (ezaVar3 != null) {
+            ezaVar3.a();
+        }
+        eza ezaVar4 = this.k;
+        if (ezaVar4 != null) {
+            ezaVar4.a();
+        }
+        c();
     }
 
-    public final void b(Canvas canvas, dza dzaVar, float f, boolean z) {
-        if (dzaVar == null) {
-            return;
+    public final void b() {
+        if (this.o && !this.v) {
+            this.v = true;
+            gl.d3(new cza(this, (byte) 1));
         }
-        ImageReceiver imageReceiver = dzaVar.d;
-        float f2 = f;
-        if (z) {
-            f2 = Math.max(0.5f, f2);
-        }
-        float f3 = imageReceiver.L0;
-        float f4 = imageReceiver.M0;
-        float f5 = imageReceiver.N0;
-        float f6 = imageReceiver.O0;
-        float alpha = imageReceiver.getAlpha();
-        float f7 = (f2 - 0.5f) / 1.5f;
-        float l = Utilities.l(1.0f - Math.abs(f7));
-        float width = (getWidth() / 2.0f) - (gl.M(220.0f) * f7);
-        float M = gl.M(80.0f);
-        float S1 = gl.S1(0.85f, 1.0f, l);
-        float M2 = gl.M(160.0f);
-        canvas.save();
-        float f8 = ((M2 / 2.0f) * f7) + width;
-        canvas.translate(f8, M);
-        Camera camera = this.G;
-        camera.save();
-        camera.rotateY(f7 * (-30.0f));
-        camera.applyToCanvas(canvas);
-        camera.restore();
-        canvas.translate(-f8, -M);
-        float f9 = M2 * S1;
-        float f10 = f9 / 2.0f;
-        imageReceiver.i0(width - f10, M - f10, f9, f9);
-        imageReceiver.setAlpha(l);
-        imageReceiver.h(canvas, null);
-        imageReceiver.i0(f3, f4, f5, f6);
-        imageReceiver.setAlpha(alpha);
-        canvas.restore();
     }
 
     public final void c() {
-        boolean z;
-        if (this.a == null && this.b == null && this.c == null && this.s == null && this.w == null && this.x == null) {
-            z = false;
-        } else {
-            z = true;
+        if (this.o) {
+            return;
         }
-        this.c = null;
-        this.b = null;
-        this.a = null;
-        this.f = 0.0f;
-        this.e = 0.0f;
-        this.d = 0.0f;
-        this.r = false;
-        this.n = false;
-        this.h = false;
-        this.x = null;
-        this.w = null;
-        this.s = null;
-        this.F = 0.0f;
-        this.E = 0.0f;
-        this.y = 0.0f;
-        if (z) {
-            invalidate();
+        ArrayList arrayList = this.e;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((gza) obj).a();
         }
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        b(canvas, this.a, this.d, this.h);
-        b(canvas, this.b, this.e, this.n);
-        b(canvas, this.c, this.f, this.r);
+        arrayList.clear();
+        this.f.clear();
+        this.g.clear();
     }
 }

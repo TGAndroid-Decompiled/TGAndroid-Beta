@@ -1,10 +1,9 @@
 package defpackage;
-public final class h74 {
-    public final byte[] a;
-    public final String b;
 
-    public h74(String str, byte[] bArr) {
-        this.a = bArr;
-        this.b = str;
+import android.media.MediaDataSource;
+import android.media.MediaMetadataRetriever;
+public abstract class h74 {
+    public static void a(MediaMetadataRetriever mediaMetadataRetriever, MediaDataSource mediaDataSource) {
+        mediaMetadataRetriever.setDataSource(mediaDataSource);
     }
 }

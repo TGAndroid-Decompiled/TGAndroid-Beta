@@ -1,67 +1,59 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
-public final class gx8 implements pg3 {
-    public final e a;
-    public final Context b;
-    public final bw8 c;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.os.Build;
+public final class gx8 implements c25, l15 {
+    public final wl0 a;
 
-    public gx8(bw8 bw8Var, e eVar, Context context) {
-        this.c = bw8Var;
-        this.a = eVar;
-        this.b = context;
+    public gx8(wl0 wl0Var) {
+        this.a = wl0Var;
     }
 
     @Override
-    public final void k(tg3 tg3Var) {
-        e eVar = this.a;
-        if (eVar.getMessagesController().O1().J(tg3Var.getDialogId())) {
-            eVar.getOrCreateStoryViewer().getClass();
-            eVar.getOrCreateStoryViewer().H(eVar.getContext(), tg3Var.getDialogId(), new ibb(this.c));
+    public final int a() {
+        return ((l15) b()).a();
+    }
+
+    public final c25 b() {
+        b25 f = k15.f();
+        boolean z = f.a;
+        wl0 wl0Var = this.a;
+        if (!z) {
+            return wl0Var.c;
         }
-    }
-
-    @Override
-    public final boolean m() {
-        return true;
-    }
-
-    @Override
-    public final void r() {
-        boolean z;
-        e eVar = this.a;
-        abb O1 = eVar.getMessagesController().O1();
-        ArrayList arrayList = O1.h;
-        if (arrayList.isEmpty()) {
-            return;
+        if (f.b && Build.VERSION.SDK_INT >= 33) {
+            return wl0Var.a;
         }
-        if (O1.D(0, bh3.n(((TL_stories.PeerStories) arrayList.get(0)).peer)) != 0) {
-            z = true;
-        } else {
-            z = false;
+        return wl0Var.b;
+    }
+
+    @Override
+    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
+        ((l15) b()).d(f, f2, i, canvas, rectF);
+    }
+
+    @Override
+    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
+        b().e(f, f2, f3, f4, canvas);
+    }
+
+    @Override
+    public final int f() {
+        return ((l15) b()).f();
+    }
+
+    @Override
+    public final int g() {
+        return ((l15) b()).g();
+    }
+
+    @Override
+    public final boolean h() {
+        c25 b = b();
+        if ((b instanceof l15) && ((l15) b).h()) {
+            return true;
         }
-        ArrayList arrayList2 = new ArrayList();
-        for (int i = 0; i < arrayList.size(); i++) {
-            long n = bh3.n(((TL_stories.PeerStories) arrayList.get(i)).peer);
-            if (!z || O1.D(0, n) != 0) {
-                arrayList2.add(Long.valueOf(n));
-            }
-        }
-        eVar.getOrCreateStoryViewer().K(this.b, null, arrayList2, 0, null, null, new ibb(this.c), false);
-    }
-
-    @Override
-    public final void o(tg3 tg3Var) {
-    }
-
-    @Override
-    public final void u(tg3 tg3Var) {
-    }
-
-    @Override
-    public final void w(tg3 tg3Var) {
+        return false;
     }
 }

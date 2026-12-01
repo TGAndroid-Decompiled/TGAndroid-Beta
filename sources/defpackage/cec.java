@@ -1,32 +1,29 @@
 package defpackage;
+public final class cec implements oy2, py2 {
+    public static final cec a = new Object();
 
-import android.view.View;
-import org.telegram.ui.Components.UndoView;
-public final class cec implements View.OnClickListener {
-    public final byte a;
-    public final UndoView b;
-
-    public cec(UndoView undoView, byte b) {
-        this.a = b;
-        this.b = undoView;
+    @Override
+    public final Object fold(Object obj, hu4 hu4Var) {
+        return hu4Var.invoke(obj, this);
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        UndoView undoView = this.b;
-        switch (b) {
-            case 0:
-                int i = UndoView.j0;
-                if (undoView.a()) {
-                    undoView.d(1, false);
-                    return;
-                }
-                return;
-            default:
-                int i2 = UndoView.j0;
-                undoView.d(1, false);
-                return;
-        }
+    public final oy2 get(py2 py2Var) {
+        return kje.a(this, py2Var);
+    }
+
+    @Override
+    public final qy2 minusKey(py2 py2Var) {
+        return kje.b(this, py2Var);
+    }
+
+    @Override
+    public final qy2 plus(qy2 qy2Var) {
+        return kje.c(this, qy2Var);
+    }
+
+    @Override
+    public final py2 getKey() {
+        return this;
     }
 }

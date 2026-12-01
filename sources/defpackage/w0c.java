@@ -1,28 +1,48 @@
 package defpackage;
-public enum w0c extends s1c {
+public enum w0c extends v1c {
     public w0c() {
-        super("Doctype", 50);
+        super("CommentEnd", 48);
     }
 
     @Override
-    public final void c(czb czbVar, wk1 wk1Var) {
+    public final void c(fzb fzbVar, wk1 wk1Var) {
+        vyb vybVar = fzbVar.n;
         char d = wk1Var.d();
-        x0c x0cVar = s1c.p0;
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '>') {
-                if (d != 65535) {
-                    czbVar.m(this);
-                    czbVar.c = x0cVar;
+        u0c u0cVar = v1c.k0;
+        if (d != 0) {
+            if (d != '!') {
+                if (d != '-') {
+                    qzb qzbVar = v1c.a;
+                    if (d != '>') {
+                        if (d != 65535) {
+                            fzbVar.m(this);
+                            StringBuilder sb = vybVar.e;
+                            sb.append("--");
+                            sb.append(d);
+                            fzbVar.c = u0cVar;
+                            return;
+                        }
+                        fzbVar.l(this);
+                        fzbVar.i();
+                        fzbVar.c = qzbVar;
+                        return;
+                    }
+                    fzbVar.i();
+                    fzbVar.c = qzbVar;
                     return;
                 }
-                czbVar.l(this);
+                fzbVar.m(this);
+                vybVar.e.append('-');
+                return;
             }
-            czbVar.m(this);
-            czbVar.m.s();
-            czbVar.j();
-            czbVar.c = s1c.a;
+            fzbVar.m(this);
+            fzbVar.c = v1c.n0;
             return;
         }
-        czbVar.c = x0cVar;
+        fzbVar.m(this);
+        StringBuilder sb2 = vybVar.e;
+        sb2.append("--");
+        sb2.append((char) 65533);
+        fzbVar.c = u0cVar;
     }
 }

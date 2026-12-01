@@ -1,59 +1,38 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.os.Build;
-public final class dx8 implements b25, k15 {
-    public final wl0 a;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
+public final class dx8 implements oq5 {
+    public final Runnable[] a;
 
-    public dx8(wl0 wl0Var) {
-        this.a = wl0Var;
+    public dx8(Runnable[] runnableArr) {
+        this.a = runnableArr;
     }
 
     @Override
-    public final int a() {
-        return ((k15) b()).a();
-    }
-
-    public final b25 b() {
-        a25 f = j15.f();
-        boolean z = f.a;
-        wl0 wl0Var = this.a;
-        if (!z) {
-            return wl0Var.c;
+    public final void b0(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        if (imageReceiver.B()) {
+            Runnable[] runnableArr = this.a;
+            if (runnableArr[0] != null) {
+                r69 y = imageReceiver.y();
+                if (y == null) {
+                    runnableArr[0].run();
+                    runnableArr[0] = null;
+                } else if (y.t()) {
+                    y.B0 = new dl8(runnableArr, (byte) 16);
+                } else {
+                    runnableArr[0].run();
+                    runnableArr[0] = null;
+                }
+            }
         }
-        if (f.b && Build.VERSION.SDK_INT >= 33) {
-            return wl0Var.a;
-        }
-        return wl0Var.b;
     }
 
     @Override
-    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
-        ((k15) b()).d(f, f2, i, canvas, rectF);
+    public final void L(ImageReceiver imageReceiver) {
     }
 
     @Override
-    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
-        b().e(f, f2, f3, f4, canvas);
-    }
-
-    @Override
-    public final int f() {
-        return ((k15) b()).f();
-    }
-
-    @Override
-    public final int g() {
-        return ((k15) b()).g();
-    }
-
-    @Override
-    public final boolean h() {
-        b25 b = b();
-        if ((b instanceof k15) && ((k15) b).h()) {
-            return true;
-        }
-        return false;
+    public final void B0(int i, Drawable drawable) {
     }
 }

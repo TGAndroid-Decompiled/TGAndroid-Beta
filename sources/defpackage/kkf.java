@@ -1,17 +1,26 @@
 package defpackage;
-public final class kkf extends zof {
+public final class kkf extends cpf {
     private static final kkf zzb;
     private int zzd;
-    private gdf zze;
+    private String zze = "";
+    private kpf zzf;
+    private kpf zzg;
+    private boolean zzh;
 
     static {
-        ?? zofVar = new zof();
-        zzb = zofVar;
-        zof.e(kkf.class, zofVar);
+        kkf kkfVar = new kkf();
+        zzb = kkfVar;
+        cpf.e(kkf.class, kkfVar);
+    }
+
+    public kkf() {
+        yqf yqfVar = yqf.d;
+        this.zzf = yqfVar;
+        this.zzg = yqfVar;
     }
 
     @Override
-    public final Object h(int i, zof zofVar) {
+    public final Object h(int i, cpf cpfVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -22,11 +31,11 @@ public final class kkf extends zof {
                         }
                         return zzb;
                     }
-                    return new yof(zzb);
+                    return new bpf(zzb);
                 }
-                return new zof();
+                return new kkf();
             }
-            return new wqf(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001ဉ\u0000", new Object[]{"zzd", "zze"});
+            return new zqf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0002\u0000\u0001ဈ\u0000\u0002\u001b\u0003\u001b\u0004ဇ\u0001", new Object[]{"zzd", "zze", "zzf", mhf.class, "zzg", pgf.class, "zzh"});
         }
         return (byte) 1;
     }

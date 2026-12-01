@@ -4,18 +4,18 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.PhotoViewer;
-public final class dz1 implements nh8 {
+public final class dz1 implements qh8 {
     public boolean a;
     public final Object b;
     public final Object c;
-    public final rr6 d;
+    public final sr6 d;
     public final fz1 e;
 
-    public dz1(fz1 fz1Var, Object obj, Object obj2, rr6 rr6Var) {
+    public dz1(fz1 fz1Var, Object obj, Object obj2, sr6 sr6Var) {
         this.e = fz1Var;
         this.b = obj;
         this.c = obj2;
-        this.d = rr6Var;
+        this.d = sr6Var;
     }
 
     @Override
@@ -24,7 +24,7 @@ public final class dz1 implements nh8 {
     }
 
     @Override
-    public final int D(int i, pjc pjcVar) {
+    public final int D(int i, sjc sjcVar) {
         return 0;
     }
 
@@ -54,12 +54,12 @@ public final class dz1 implements nh8 {
     }
 
     @Override
-    public final void L(int i, pjc pjcVar, boolean z, int i2, int i3, boolean z2) {
+    public final void L(int i, sjc sjcVar, boolean z, int i2, int i3, boolean z2) {
         this.e.B(null, this.b, null, this.c, z, i2, i3, this.d, this.a);
     }
 
     @Override
-    public final oh8 M(z77 z77Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+    public final rh8 M(a87 a87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
         return null;
     }
 
@@ -104,7 +104,7 @@ public final class dz1 implements nh8 {
     }
 
     @Override
-    public final z77 V() {
+    public final a87 V() {
         return null;
     }
 
@@ -143,13 +143,13 @@ public final class dz1 implements nh8 {
         xb1 xb1Var;
         hc1 d0 = PhotoViewer.r0().d0();
         if (d0 != null && (xb1Var = d0.f) != null) {
-            mv3 mv3Var = xb1Var.a;
-            mv3Var.requestFocus();
-            sv3 sv3Var = xb1Var.Q;
-            if (sv3Var != null) {
-                ((j22) ((oed) sv3Var).a).w(mv3Var);
+            nv3 nv3Var = xb1Var.a;
+            nv3Var.requestFocus();
+            tv3 tv3Var = xb1Var.Q;
+            if (tv3Var != null) {
+                ((j22) ((red) tv3Var).a).w(nv3Var);
             } else {
-                gl.F3(mv3Var);
+                gl.F3(nv3Var);
             }
         }
     }
@@ -165,7 +165,7 @@ public final class dz1 implements nh8 {
     }
 
     @Override
-    public final lq5 k(int i) {
+    public final mq5 k(int i) {
         return null;
     }
 
@@ -230,6 +230,10 @@ public final class dz1 implements nh8 {
     }
 
     @Override
+    public final void A(int i) {
+    }
+
+    @Override
     public final void C() {
     }
 
@@ -243,26 +247,6 @@ public final class dz1 implements nh8 {
 
     @Override
     public final void W() {
-    }
-
-    @Override
-    public final void j() {
-    }
-
-    @Override
-    public final void m() {
-    }
-
-    @Override
-    public final void n() {
-    }
-
-    @Override
-    public final void r() {
-    }
-
-    @Override
-    public final void A(int i) {
     }
 
     @Override
@@ -282,11 +266,27 @@ public final class dz1 implements nh8 {
     }
 
     @Override
-    public final void c(pjc pjcVar) {
+    public final void c(sjc sjcVar) {
     }
 
     @Override
     public final void f(CharSequence charSequence) {
+    }
+
+    @Override
+    public final void j() {
+    }
+
+    @Override
+    public final void m() {
+    }
+
+    @Override
+    public final void n() {
+    }
+
+    @Override
+    public final void r() {
     }
 
     @Override

@@ -1,169 +1,122 @@
 package defpackage;
 
-import android.accounts.Account;
 import android.content.Context;
-import android.content.SharedPreferences;
-import android.net.Uri;
-import android.text.TextUtils;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.common.api.Scope;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.concurrent.locks.ReentrantLock;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class y9b {
-    public static final ReentrantLock c = new ReentrantLock();
-    public static y9b d;
-    public final ReentrantLock a = new ReentrantLock();
-    public final SharedPreferences b;
-
-    public y9b(Context context) {
-        this.b = context.getSharedPreferences("com.google.android.gms.signin", 0);
-    }
-
-    public static y9b a(Context context) {
-        t1f.h(context);
-        ReentrantLock reentrantLock = c;
-        reentrantLock.lock();
-        try {
-            y9b y9bVar = d;
-            if (y9bVar == null) {
-                y9bVar = new y9b(context.getApplicationContext());
-                d = y9bVar;
-            }
-            return y9bVar;
-        } finally {
-            reentrantLock.unlock();
+import android.text.InputFilter;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.Components.NumberTextView;
+public abstract class y9b {
+    public static void a(TLRPC.TL_messages_stickerSet tL_messages_stickerSet, e eVar, ysb ysbVar) {
+        int i = bgc.t0;
+        Context context = eVar.getContext();
+        jy3 jy3Var = new jy3(ysbVar, context, true, false);
+        jy3Var.u1 = new af(i, context, tL_messages_stickerSet);
+        if (eVar.visibleDialog != null) {
+            jy3Var.show();
+        } else {
+            eVar.showDialog(jy3Var);
         }
     }
 
-    public static final String f(String str, String str2) {
-        return rw6.p(str, ":", str2, new StringBuilder(str.length() + 1 + String.valueOf(str2).length()));
-    }
-
-    public final GoogleSignInAccount b() {
-        String e;
-        String e2 = e("defaultGoogleSignInAccount");
-        if (!TextUtils.isEmpty(e2) && (e = e(f("googleSignInAccount", e2))) != null) {
-            try {
-                return GoogleSignInAccount.b(e);
-            } catch (JSONException unused) {
+    public static void b(TLRPC.StickerSet stickerSet, ysb ysbVar, Context context, Runnable runnable) {
+        if (stickerSet != null) {
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ysbVar, context);
+            String M0 = ve6.M0(2131744508, null);
+            hd hdVar = alertDialog$Builder.a;
+            hdVar.S = M0;
+            hdVar.U = ve6.M0(2131744509, null);
+            alertDialog$Builder.j(ve6.M0(2131751555, null), new t1a(runnable, stickerSet, (byte) 6));
+            alertDialog$Builder.g(ve6.M0(2131752562, null), null);
+            hdVar.show();
+            TextView textView = (TextView) hdVar.c(-1);
+            if (textView != null) {
+                aub.X(textView, ctb.q7, ysbVar);
             }
-        }
-        return null;
-    }
-
-    public final void c(GoogleSignInAccount googleSignInAccount, GoogleSignInOptions googleSignInOptions) {
-        t1f.h(googleSignInAccount);
-        t1f.h(googleSignInOptions);
-        String str = googleSignInAccount.n;
-        d("defaultGoogleSignInAccount", str);
-        String f = f("googleSignInAccount", str);
-        JSONObject jSONObject = new JSONObject();
-        try {
-            String str2 = googleSignInAccount.a;
-            if (str2 != null) {
-                jSONObject.put("id", str2);
-            }
-            String str3 = googleSignInAccount.b;
-            if (str3 != null) {
-                jSONObject.put("tokenId", str3);
-            }
-            String str4 = googleSignInAccount.c;
-            if (str4 != null) {
-                jSONObject.put("email", str4);
-            }
-            String str5 = googleSignInAccount.d;
-            if (str5 != null) {
-                jSONObject.put("displayName", str5);
-            }
-            String str6 = googleSignInAccount.s;
-            if (str6 != null) {
-                jSONObject.put("givenName", str6);
-            }
-            String str7 = googleSignInAccount.w;
-            if (str7 != null) {
-                jSONObject.put("familyName", str7);
-            }
-            Uri uri = googleSignInAccount.e;
-            if (uri != null) {
-                jSONObject.put("photoUrl", uri.toString());
-            }
-            String str8 = googleSignInAccount.f;
-            if (str8 != null) {
-                jSONObject.put("serverAuthCode", str8);
-            }
-            jSONObject.put("expirationTime", googleSignInAccount.h);
-            jSONObject.put("obfuscatedIdentifier", str);
-            JSONArray jSONArray = new JSONArray();
-            ArrayList arrayList = googleSignInAccount.r;
-            Scope[] scopeArr = (Scope[]) arrayList.toArray(new Scope[arrayList.size()]);
-            Arrays.sort(scopeArr, rx6.f);
-            int i = 0;
-            for (Scope scope : scopeArr) {
-                jSONArray.put(scope.b);
-            }
-            jSONObject.put("grantedScopes", jSONArray);
-            jSONObject.remove("serverAuthCode");
-            d(f, jSONObject.toString());
-            String f2 = f("googleSignInOptions", str);
-            String str9 = googleSignInOptions.n;
-            String str10 = googleSignInOptions.h;
-            JSONObject jSONObject2 = new JSONObject();
-            try {
-                JSONArray jSONArray2 = new JSONArray();
-                ArrayList arrayList2 = googleSignInOptions.b;
-                Collections.sort(arrayList2, GoogleSignInOptions.G);
-                int size = arrayList2.size();
-                while (i < size) {
-                    Object obj = arrayList2.get(i);
-                    i++;
-                    jSONArray2.put(((Scope) obj).b);
-                }
-                jSONObject2.put("scopes", jSONArray2);
-                Account account = googleSignInOptions.c;
-                if (account != null) {
-                    jSONObject2.put("accountName", account.name);
-                }
-                jSONObject2.put("idTokenRequested", googleSignInOptions.d);
-                jSONObject2.put("forceCodeForRefreshToken", googleSignInOptions.f);
-                jSONObject2.put("serverAuthRequested", googleSignInOptions.e);
-                if (!TextUtils.isEmpty(str10)) {
-                    jSONObject2.put("serverClientId", str10);
-                }
-                if (!TextUtils.isEmpty(str9)) {
-                    jSONObject2.put("hostedDomain", str9);
-                }
-                d(f2, jSONObject2.toString());
-            } catch (JSONException e) {
-                nmb.h(e);
-            }
-        } catch (JSONException e2) {
-            nmb.h(e2);
         }
     }
 
-    public final void d(String str, String str2) {
-        ReentrantLock reentrantLock = this.a;
-        reentrantLock.lock();
-        try {
-            this.b.edit().putString(str, str2).apply();
-        } finally {
-            reentrantLock.unlock();
+    public static void c(TLRPC.StickerSet stickerSet, ysb ysbVar, Context context, lhc lhcVar) {
+        boolean z;
+        int i;
+        float f;
+        int i2;
+        int i3;
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ysbVar, context);
+        if (stickerSet != null) {
+            z = true;
+        } else {
+            z = false;
         }
-    }
-
-    public final String e(String str) {
-        ReentrantLock reentrantLock = this.a;
-        reentrantLock.lock();
-        try {
-            return this.b.getString(str, null);
-        } finally {
-            reentrantLock.unlock();
+        if (z) {
+            i = 2131751179;
+        } else {
+            i = 2131748008;
         }
+        String M0 = ve6.M0(i, null);
+        hd hdVar = alertDialog$Builder.a;
+        hdVar.S = M0;
+        hdVar.U = ve6.M0(2131744513, null);
+        FrameLayout frameLayout = new FrameLayout(context);
+        frameLayout.setPadding(gl.M(24.0f), 0, gl.M(20.0f), 0);
+        ?? editTextBoldCursor = new EditTextBoldCursor(context);
+        int i4 = ctb.j5;
+        aub.X(editTextBoldCursor, i4, ysbVar);
+        editTextBoldCursor.setInputType(16385);
+        editTextBoldCursor.setTextSize(1, 16.0f);
+        aub.X(editTextBoldCursor, i4, ysbVar);
+        aub.l(editTextBoldCursor, 36, ctb.mg, ysbVar);
+        aub.l(editTextBoldCursor, 35, ctb.L6, ysbVar);
+        editTextBoldCursor.setSingleLine(true);
+        editTextBoldCursor.setFocusable(true);
+        editTextBoldCursor.setFilters(new InputFilter[]{new InputFilter.LengthFilter(50), new t42(editTextBoldCursor, (byte) 2)});
+        aub.F(editTextBoldCursor, ctb.k6, ctb.l6, ctb.p7, ysbVar);
+        editTextBoldCursor.setImeOptions(6);
+        editTextBoldCursor.setBackground(null);
+        editTextBoldCursor.requestFocus();
+        float f2 = 0.0f;
+        if (ve6.a0) {
+            f = 28.0f;
+        } else {
+            f = 0.0f;
+        }
+        int M = gl.M(f);
+        if (!ve6.a0) {
+            f2 = 28.0f;
+        }
+        editTextBoldCursor.setPadding(M, 0, gl.M(f2), 0);
+        frameLayout.addView(editTextBoldCursor);
+        NumberTextView numberTextView = new NumberTextView(context);
+        numberTextView.setCenterAlign(true);
+        numberTextView.setTextSize(15);
+        numberTextView.a(50, false);
+        numberTextView.setTextColor(ctb.w0(null, ctb.B6, false));
+        numberTextView.setImportantForAccessibility(2);
+        if (ve6.a0) {
+            i2 = 3;
+        } else {
+            i2 = 5;
+        }
+        frameLayout.addView(numberTextView, uxe.d(26, 20.0f, i2 | 16, 0.0f, 2.0f, 4.0f, 0.0f));
+        editTextBoldCursor.addTextChangedListener(new x9b(numberTextView, editTextBoldCursor));
+        if (z) {
+            editTextBoldCursor.setText(stickerSet.title);
+            editTextBoldCursor.setSelection(stickerSet.title.length());
+        }
+        alertDialog$Builder.n(frameLayout);
+        hdVar.H = (byte) 4;
+        if (z) {
+            i3 = 2131751311;
+        } else {
+            i3 = 2131751710;
+        }
+        alertDialog$Builder.j(ve6.M0(i3, null), new zf(editTextBoldCursor, lhcVar, context, z));
+        alertDialog$Builder.g(ve6.M0(2131752562, null), new cla(editTextBoldCursor, (byte) 17));
+        hd o = alertDialog$Builder.o();
+        o.k0 = false;
+        editTextBoldCursor.setOnEditorActionListener(new lv9(o, (byte) 1));
     }
 }

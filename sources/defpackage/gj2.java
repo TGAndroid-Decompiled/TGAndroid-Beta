@@ -14,7 +14,7 @@ import android.graphics.drawable.Drawable;
 import android.view.animation.LinearInterpolator;
 public final class gj2 extends Drawable implements Animatable {
     public static final LinearInterpolator h = new LinearInterpolator();
-    public static final da4 n = new da4((byte) 1);
+    public static final ea4 n = new ea4((byte) 1);
     public static final int[] r = {-16777216};
     public final ej2 a;
     public float b;
@@ -68,18 +68,18 @@ public final class gj2 extends Drawable implements Animatable {
             ej2Var.e = (((f4 - 0.01f) - f3) * f) + f3;
             ej2Var.f = f4;
             float f5 = ej2Var.m;
-            ej2Var.g = nf4.A((float) (Math.floor(ej2Var.m / 0.8f) + 1.0d), f5, f, f5);
+            ej2Var.g = of4.A((float) (Math.floor(ej2Var.m / 0.8f) + 1.0d), f5, f, f5);
         } else if (f == 1.0f && !z) {
         } else {
             float f6 = ej2Var.m;
             int i = (f > 0.5f ? 1 : (f == 0.5f ? 0 : -1));
             float f7 = ej2Var.k;
-            da4 da4Var = n;
+            ea4 ea4Var = n;
             if (i < 0) {
-                f2 = (da4Var.getInterpolation(f / 0.5f) * 0.79f) + 0.01f + f7;
+                f2 = (ea4Var.getInterpolation(f / 0.5f) * 0.79f) + 0.01f + f7;
             } else {
                 float f8 = f7 + 0.79f;
-                f7 = f8 - (((1.0f - da4Var.getInterpolation((f - 0.5f) / 0.5f)) * 0.79f) + 0.01f);
+                f7 = f8 - (((1.0f - ea4Var.getInterpolation((f - 0.5f) / 0.5f)) * 0.79f) + 0.01f);
                 f2 = f8;
             }
             ej2Var.e = f7;

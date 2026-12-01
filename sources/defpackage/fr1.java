@@ -13,7 +13,7 @@ public final class fr1 implements o7, yt1 {
 
     @Override
     public final void h2() {
-        cz9.d(new dm1(this.a, (byte) 0));
+        fz9.d(new dm1(this.a, (byte) 0));
     }
 
     @Override

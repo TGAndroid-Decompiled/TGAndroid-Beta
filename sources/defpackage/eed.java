@@ -1,61 +1,98 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-public final class eed extends s25 {
-    public final ded F;
+import android.os.AsyncTask;
+import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
+import java.util.Set;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Semaphore;
+public final class eed {
+    public yd6 a;
+    public boolean b = false;
+    public boolean c = false;
+    public boolean d = true;
+    public boolean e = false;
+    public Executor f;
+    public volatile mx g;
+    public volatile mx h;
+    public final Semaphore i;
+    public final Set j;
 
-    public eed(Context context, Looper looper, df4 df4Var, ded dedVar, z25 z25Var, a35 a35Var) {
-        super(68, df4Var, z25Var, a35Var, context, looper);
-        dedVar = dedVar == null ? ded.c : dedVar;
-        mob mobVar = new mob((byte) 9, false);
-        mobVar.b = Boolean.FALSE;
-        ded dedVar2 = ded.c;
-        dedVar.getClass();
-        mobVar.b = Boolean.valueOf(dedVar.a);
-        mobVar.c = dedVar.b;
-        mobVar.c = ydd.a();
-        this.F = new ded(mobVar);
+    public eed(SignInHubActivity signInHubActivity, Set set) {
+        signInHubActivity.getApplicationContext();
+        this.i = new Semaphore(0);
+        this.j = set;
     }
 
-    @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public final void a() {
+        if (this.h == null && this.g != null) {
+            this.g.getClass();
+            if (this.f == null) {
+                this.f = AsyncTask.THREAD_POOL_EXECUTOR;
+            }
+            mx mxVar = this.g;
+            Executor executor = this.f;
+            if (mxVar.b != 1) {
+                int F = yo8.F(mxVar.b);
+                if (F != 1) {
+                    if (F != 2) {
+                        qmb.g("We should never reach this state");
+                        return;
+                    } else {
+                        qmb.g("Cannot execute task: the task has already been executed (a task can be executed only once)");
+                        return;
+                    }
+                }
+                qmb.g("Cannot execute task: the task is already running.");
+                return;
+            }
+            mxVar.b = 2;
+            executor.execute(mxVar.a);
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.credentials.internal.ICredentialsService");
-        if (queryLocalInterface instanceof ged) {
-            return (ged) queryLocalInterface;
+    }
+
+    public final boolean b() {
+        if (this.g == null) {
+            return false;
         }
-        return new k9d(iBinder, "com.google.android.gms.auth.api.credentials.internal.ICredentialsService", (byte) 2);
+        boolean z = this.b;
+        if (!z) {
+            if (z) {
+                c();
+            } else {
+                this.e = true;
+            }
+        }
+        mx mxVar = this.h;
+        mx mxVar2 = this.g;
+        if (mxVar != null) {
+            mxVar2.getClass();
+            this.g = null;
+            return false;
+        }
+        mxVar2.getClass();
+        mx mxVar3 = this.g;
+        mxVar3.c.set(true);
+        boolean cancel = mxVar3.a.cancel(false);
+        if (cancel) {
+            this.h = this.g;
+        }
+        this.g = null;
+        return cancel;
     }
 
-    @Override
-    public final Bundle h() {
-        ded dedVar = this.F;
-        dedVar.getClass();
-        Bundle bundle = new Bundle();
-        bundle.putString("consumer_package", null);
-        bundle.putBoolean("force_save_dialog", dedVar.a);
-        bundle.putString("log_session_id", dedVar.b);
-        return bundle;
+    public final void c() {
+        b();
+        this.g = new mx(this);
+        a();
     }
 
-    @Override
-    public final int i() {
-        return 12800000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.auth.api.credentials.internal.ICredentialsService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.auth.api.credentials.service.START";
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(64);
+        Class<?> cls = getClass();
+        sb.append(cls.getSimpleName());
+        sb.append("{");
+        sb.append(Integer.toHexString(System.identityHashCode(cls)));
+        sb.append(" id=0}");
+        return sb.toString();
     }
 }

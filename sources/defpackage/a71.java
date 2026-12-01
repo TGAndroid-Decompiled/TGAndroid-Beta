@@ -7,7 +7,7 @@ import android.view.ViewPropertyAnimator;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 import java.util.HashSet;
-public class a71 extends FrameLayout implements ssb {
+public class a71 extends FrameLayout implements vsb {
     public final yc a;
     public final gn b;
     public final gn c;
@@ -16,17 +16,17 @@ public class a71 extends FrameLayout implements ssb {
         super(context);
         yc ycVar = new yc((byte) 6, context, this);
         this.a = ycVar;
-        int i = zsb.Fi;
-        ycVar.setBackground(rsb.f(i, 24.0f));
+        int i = ctb.Fi;
+        ycVar.setBackground(usb.f(i, 24.0f));
         ycVar.setImportantForAccessibility(1);
-        c4f.b(ycVar, 0.02f, 1.2f);
-        if (ue6.a0) {
+        f4f.b(ycVar, 0.02f, 1.2f);
+        if (ve6.a0) {
             TextView textView = new TextView(context);
-            textView.setText(ue6.M0(2131752055, null));
+            textView.setText(ve6.M0(2131752055, null));
             textView.setGravity(17);
             et2.s(textView, 1, 14.0f);
-            xtb.X(textView, zsb.Ji, null);
-            ycVar.addView(textView, rxe.e(-2, -1, 17));
+            aub.X(textView, ctb.Ji, null);
+            ycVar.addView(textView, uxe.e(-2, -1, 17));
         }
         gn gnVar = new gn(true, true, true);
         this.b = gnVar;
@@ -34,21 +34,21 @@ public class a71 extends FrameLayout implements ssb {
         gnVar.n(0.25f, 300L, q53Var);
         gnVar.setCallback(ycVar);
         gnVar.w(gl.M(14.0f));
-        gnVar.t(ue6.M0(2131752055, null), true, true);
+        gnVar.t(ve6.M0(2131752055, null), true, true);
         gnVar.b = 5;
         gnVar.x(gl.o());
-        int i2 = zsb.Ji;
-        gnVar.u(zsb.w0(null, i2, false));
+        int i2 = ctb.Ji;
+        gnVar.u(ctb.w0(null, i2, false));
         gn gnVar2 = new gn(true, true, true);
         this.c = gnVar2;
         gnVar2.n(0.25f, 300L, q53Var);
         gnVar2.setCallback(ycVar);
         gnVar2.w(gl.M(14.0f));
         gnVar2.x(gl.o());
-        gnVar2.u(zsb.v(zsb.w0(null, i, false), zsb.p1(0.7f, zsb.w0(null, i2, false))));
+        gnVar2.u(ctb.v(ctb.w0(null, i, false), ctb.p1(0.7f, ctb.w0(null, i2, false))));
         gnVar2.t("", true, true);
         ycVar.setContentDescription(TextUtils.concat(gnVar.i, "\t", gnVar2.i));
-        addView(ycVar, rxe.d(-1, 48.0f, 119, 16.0f, 16.0f, 16.0f, 16.0f));
+        addView(ycVar, uxe.d(-1, 48.0f, 119, 16.0f, 16.0f, 16.0f, 16.0f));
     }
 
     public final void a(long j, boolean z) {
@@ -56,9 +56,9 @@ public class a71 extends FrameLayout implements ssb {
         String j0;
         boolean z2;
         if (z) {
-            M0 = ue6.M0(2131752055, null);
+            M0 = ve6.M0(2131752055, null);
         } else {
-            M0 = ue6.M0(2131752007, null);
+            M0 = ve6.M0(2131752007, null);
         }
         gn gnVar = this.b;
         gnVar.t(M0, true, true);
@@ -83,7 +83,7 @@ public class a71 extends FrameLayout implements ssb {
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(zsb.Fi));
+        hashSet.add(Integer.valueOf(ctb.Fi));
     }
 
     @Override
@@ -110,18 +110,18 @@ public class a71 extends FrameLayout implements ssb {
         try {
             gn gnVar = this.b;
             if (gnVar != null) {
-                gnVar.u(zsb.w0(null, zsb.Ji, false));
+                gnVar.u(ctb.w0(null, ctb.Ji, false));
             }
             gn gnVar2 = this.c;
             if (gnVar2 != null) {
-                gnVar2.u(zsb.v(zsb.w0(null, zsb.Fi, false), zsb.p1(0.7f, zsb.w0(null, zsb.Ji, false))));
+                gnVar2.u(ctb.v(ctb.w0(null, ctb.Fi, false), ctb.p1(0.7f, ctb.w0(null, ctb.Ji, false))));
             }
             yc ycVar = this.a;
             if (ycVar != null) {
                 ycVar.invalidate();
             }
         } catch (Exception e) {
-            zd4.g(e, true);
+            ae4.g(e, true);
         }
     }
 }

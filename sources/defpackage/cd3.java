@@ -36,7 +36,7 @@ public final class cd3 extends AnimatorListenerAdapter {
                 }
                 view.setTranslationX(0.0f);
                 view.setTranslationY(0.0f);
-                vc9 vc9Var = dd3Var.a;
+                yc9 yc9Var = dd3Var.a;
                 fd3Var.O();
                 fd3Var.d(dd3Var.a);
                 fd3Var.B.remove(dd3Var.a);
@@ -51,7 +51,7 @@ public final class cd3 extends AnimatorListenerAdapter {
                 }
                 view.setTranslationX(0.0f);
                 view.setTranslationY(0.0f);
-                vc9 vc9Var2 = dd3Var.b;
+                yc9 yc9Var2 = dd3Var.b;
                 fd3Var.O();
                 fd3Var.d(dd3Var.b);
                 fd3Var.B.remove(dd3Var.b);
@@ -64,10 +64,10 @@ public final class cd3 extends AnimatorListenerAdapter {
     public final void onAnimationStart(Animator animator) {
         switch (this.a) {
             case 0:
-                vc9 vc9Var = this.b.a;
+                yc9 yc9Var = this.b.a;
                 return;
             default:
-                vc9 vc9Var2 = this.b.b;
+                yc9 yc9Var2 = this.b.b;
                 return;
         }
     }

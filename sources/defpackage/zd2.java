@@ -27,7 +27,7 @@ public final class zd2 {
         }
         if (obj != null && zd2.class == obj.getClass()) {
             zd2 zd2Var = (zd2) obj;
-            if (this.b == zd2Var.b && z77.B1(this.a.peer) == z77.B1(zd2Var.a.peer)) {
+            if (this.b == zd2Var.b && a87.B1(this.a.peer) == a87.B1(zd2Var.a.peer)) {
                 return true;
             }
         }

@@ -3,7 +3,7 @@ package defpackage;
 import android.content.Context;
 import android.graphics.PointF;
 import android.view.ViewGroup;
-public final class w96 extends o54 {
+public final class w96 extends p54 {
     public final l96 s0;
     public int t0;
     public int u0;
@@ -20,14 +20,14 @@ public final class w96 extends o54 {
         m();
         this.u0 = 3;
         l96Var.c(3, this.t0);
-        addView(l96Var, rxe.e(-2, -2, 51));
+        addView(l96Var, uxe.e(-2, -2, 51));
         setClipChildren(false);
         setClipToPadding(false);
         k();
     }
 
     @Override
-    public final n54 a() {
+    public final o54 a() {
         return new v96(this, getContext());
     }
 
@@ -49,7 +49,7 @@ public final class w96 extends o54 {
     }
 
     @Override
-    public na9 getSelectionBounds() {
+    public qa9 getSelectionBounds() {
         ViewGroup viewGroup = (ViewGroup) getParent();
         if (viewGroup == null) {
             return new Object();
@@ -59,8 +59,8 @@ public final class w96 extends o54 {
         float M = (gl.M(64.0f) / scaleX) + (scale * getMeasuredWidth());
         float scale2 = getScale();
         float M2 = (gl.M(64.0f) / scaleX) + (scale2 * getMeasuredHeight());
-        float e = jm9.e(M, 2.0f, getPositionX(), scaleX);
-        return new na9(e, jm9.e(M2, 2.0f, getPositionY(), scaleX), ((M * scaleX) + e) - e, M2 * scaleX);
+        float e = mm9.e(M, 2.0f, getPositionX(), scaleX);
+        return new qa9(e, mm9.e(M2, 2.0f, getPositionY(), scaleX), ((M * scaleX) + e) - e, M2 * scaleX);
     }
 
     @Override

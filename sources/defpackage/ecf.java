@@ -1,27 +1,19 @@
 package defpackage;
+
+import android.content.Context;
+import android.content.SharedPreferences;
 public abstract class ecf {
-    public static c9f b;
-    public final byte a = 1;
+    public static SharedPreferences a;
 
-    public static synchronized kbf a(paf pafVar) {
-        kbf kbfVar;
-        synchronized (ecf.class) {
-            c9f c9fVar = b;
-            if (c9fVar == null) {
-                c9fVar = new c9f((byte) 1);
-                b = c9fVar;
+    public static SharedPreferences a(Context context) {
+        SharedPreferences sharedPreferences;
+        synchronized (SharedPreferences.class) {
+            sharedPreferences = a;
+            if (sharedPreferences == null) {
+                sharedPreferences = (SharedPreferences) qbf.a(new fk7(context, (byte) 4));
+                a = sharedPreferences;
             }
-            kbfVar = (kbf) c9fVar.c(pafVar);
         }
-        return kbfVar;
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                return ((tmf) this).c.toString();
-            default:
-                return super.toString();
-        }
+        return sharedPreferences;
     }
 }

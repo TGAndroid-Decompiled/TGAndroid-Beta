@@ -1,52 +1,25 @@
 package defpackage;
+public final class cxc implements zt3 {
+    public final byte a;
+    public final ixc b;
 
-import android.content.Context;
-import android.graphics.SurfaceTexture;
-import android.view.MotionEvent;
-public final class cxc extends gv4 {
-    public final fxc j0;
-
-    public cxc(fxc fxcVar, Context context) {
-        super(context, 1, 4);
-        this.j0 = fxcVar;
+    public cxc(ixc ixcVar, byte b) {
+        this.a = b;
+        this.b = ixcVar;
     }
 
     @Override
-    public final void h() {
-        fxc fxcVar = this.j0;
-        if (fxcVar.e == this) {
-            fxcVar.h();
+    public final void a(tua tuaVar, float f, float f2) {
+        byte b = this.a;
+        ixc ixcVar = this.b;
+        switch (b) {
+            case 0:
+                ixcVar.c.setScaleX(f);
+                ixcVar.c.setScaleY(f);
+                return;
+            default:
+                ixcVar.Q = f2;
+                return;
         }
-    }
-
-    @Override
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        int round = Math.round(Math.min(i, i2) * 3.5f);
-        surfaceTexture.setDefaultBufferSize(round, round);
-        super.onSurfaceTextureAvailable(surfaceTexture, round, round);
-    }
-
-    @Override
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        int round = Math.round(Math.min(i, i2) * 3.5f);
-        surfaceTexture.setDefaultBufferSize(round, round);
-        this.E = round;
-        this.y = round;
-    }
-
-    @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        int round = Math.round(Math.min(getWidth(), getHeight()) * 3.5f);
-        if (round > 0) {
-            surfaceTexture.setDefaultBufferSize(round, round);
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!this.j0.y && super.onTouchEvent(motionEvent)) {
-            return true;
-        }
-        return false;
     }
 }

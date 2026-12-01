@@ -33,16 +33,16 @@ public final class uf2 implements Runnable {
         this.b = str;
     }
 
-    public uf2(i65 i65Var, long j, String str, boolean z, phc phcVar) {
-        this.e = i65Var;
+    public uf2(j65 j65Var, long j, String str, boolean z, shc shcVar) {
+        this.e = j65Var;
         this.c = j;
         this.b = str;
         this.d = z;
-        this.f = phcVar;
+        this.f = shcVar;
     }
 
-    public uf2(ui7 ui7Var, boolean z, long j, Integer[] numArr, CountDownLatch countDownLatch) {
-        this.e = ui7Var;
+    public uf2(vi7 vi7Var, boolean z, long j, Integer[] numArr, CountDownLatch countDownLatch) {
+        this.e = vi7Var;
         this.d = z;
         this.c = j;
         this.f = numArr;

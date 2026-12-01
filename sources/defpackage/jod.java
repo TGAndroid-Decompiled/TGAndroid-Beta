@@ -1,54 +1,33 @@
 package defpackage;
+public final class jod extends bod {
+    public final q29 a;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class jod extends dld {
-    public final transient nhd h;
-    public final transient Object[] n;
-    public final transient boolean r;
-
-    public jod(nhd nhdVar, Object[] objArr) {
-        super((byte) 0);
-        this.h = nhdVar;
-        this.n = objArr;
-        this.r = true;
+    public jod(q29 q29Var) {
+        this.a = q29Var;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.h.get(key))) {
-                return true;
-            }
+    public final Object a() {
+        return this.a;
+    }
+
+    @Override
+    public final boolean b() {
+        return true;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof jod) {
+            return this.a.equals(((jod) obj).a);
         }
         return false;
     }
 
-    @Override
-    public final int h(Object[] objArr) {
-        ikd ikdVar = this.f;
-        if (ikdVar == null) {
-            ikdVar = new eod(this);
-            this.f = ikdVar;
-        }
-        return ikdVar.h(objArr);
+    public final int hashCode() {
+        return this.a.hashCode() + 1502476572;
     }
 
-    @Override
-    public final Iterator iterator() {
-        ikd ikdVar = this.f;
-        if (ikdVar == null) {
-            ikdVar = new eod(this);
-            this.f = ikdVar;
-        }
-        return ikdVar.listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        return this.r ? 1 : 0;
+    public final String toString() {
+        return sw6.o("Optional.of(", this.a.toString(), ")");
     }
 }

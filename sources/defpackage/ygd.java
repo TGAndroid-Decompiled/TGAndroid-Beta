@@ -1,58 +1,46 @@
 package defpackage;
-public final class ygd extends ihd {
-    public final transient ihd r;
 
-    public ygd(ihd ihdVar) {
-        super((byte) 3);
-        this.r = ihdVar;
+import android.content.Context;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+public final class ygd extends t25 {
+    public final Context F;
+
+    public ygd(ef4 ef4Var, a35 a35Var, b35 b35Var, Context context, Looper looper) {
+        super(45, ef4Var, a35Var, b35Var, context, looper);
+        this.F = context;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        return this.r.contains(obj);
-    }
-
-    @Override
-    public final Object get(int i) {
-        ihd ihdVar = this.r;
-        nef.a(i, ihdVar.size());
-        return ihdVar.get((ihdVar.size() - 1) - i);
-    }
-
-    @Override
-    public final int indexOf(Object obj) {
-        ihd ihdVar = this.r;
-        int lastIndexOf = ihdVar.lastIndexOf(obj);
-        if (lastIndexOf < 0) {
-            return -1;
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        return (ihdVar.size() - 1) - lastIndexOf;
-    }
-
-    @Override
-    public final int lastIndexOf(Object obj) {
-        ihd ihdVar = this.r;
-        int indexOf = ihdVar.indexOf(obj);
-        if (indexOf < 0) {
-            return -1;
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.safetynet.internal.ISafetyNetService");
+        if (queryLocalInterface instanceof pme) {
+            return (pme) queryLocalInterface;
         }
-        return (ihdVar.size() - 1) - indexOf;
+        return new pme(iBinder);
     }
 
     @Override
-    public final int size() {
-        return this.r.size();
+    public final int i() {
+        return 12200000;
     }
 
     @Override
-    public final ihd y() {
-        return this.r;
+    public final String l() {
+        return "com.google.android.gms.safetynet.internal.ISafetyNetService";
     }
 
     @Override
-    public final ihd subList(int i, int i2) {
-        ihd ihdVar = this.r;
-        nef.b(i, i2, ihdVar.size());
-        return ihdVar.subList(ihdVar.size() - i2, ihdVar.size() - i).y();
+    public final String n() {
+        return "com.google.android.gms.safetynet.service.START";
+    }
+
+    @Override
+    public final boolean x() {
+        return true;
     }
 }

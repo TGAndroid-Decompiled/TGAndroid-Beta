@@ -26,7 +26,7 @@ public final class za7 implements Runnable {
         fg7 fg7Var = this.b;
         switch (b) {
             case 0:
-                ui7 messagesStorage = fg7Var.getMessagesStorage();
+                vi7 messagesStorage = fg7Var.getMessagesStorage();
                 long j4 = this.d;
                 ArrayList arrayList2 = this.c;
                 fg7Var.getMessagesStorage().T1(j4, -j4, arrayList2, messagesStorage.P0(j4, arrayList2, false, true, 0, 0));
@@ -36,9 +36,9 @@ public final class za7 implements Runnable {
                 if (j3 == 0) {
                     int size = arrayList.size();
                     for (int i2 = 0; i2 < size; i2++) {
-                        z77 z77Var = (z77) fg7Var.V.get(((Integer) arrayList.get(i2)).intValue());
-                        if (z77Var != null) {
-                            z77Var.Z = true;
+                        a87 a87Var = (a87) fg7Var.V.get(((Integer) arrayList.get(i2)).intValue());
+                        if (a87Var != null) {
+                            a87Var.Z = true;
                         }
                     }
                     return;
@@ -46,14 +46,14 @@ public final class za7 implements Runnable {
                 ArrayList arrayList3 = (ArrayList) fg7Var.S.f(-j3);
                 if (arrayList3 != null) {
                     for (int i3 = 0; i3 < arrayList3.size(); i3++) {
-                        z77 z77Var2 = (z77) arrayList3.get(i3);
+                        a87 a87Var2 = (a87) arrayList3.get(i3);
                         int size2 = arrayList.size();
                         int i4 = 0;
                         while (true) {
                             if (i4 >= size2) {
                                 break;
-                            } else if (z77Var2.e1() == ((Integer) arrayList.get(i4)).intValue()) {
-                                z77Var2.Z = true;
+                            } else if (a87Var2.e1() == ((Integer) arrayList.get(i4)).intValue()) {
+                                a87Var2.Z = true;
                             } else {
                                 i4++;
                             }
@@ -82,7 +82,7 @@ public final class za7 implements Runnable {
                             j = tL_forumTopic.id;
                         }
                         messagesController.r3(j5, i6, 0, i, false, j, 0, true, 0);
-                        ui7 messagesStorage2 = fg7Var.getMessagesStorage();
+                        vi7 messagesStorage2 = fg7Var.getMessagesStorage();
                         long j6 = -j5;
                         if (fg7Var.B2(j5)) {
                             j2 = bh3.n(tL_forumTopic.from_id);

@@ -1,19 +1,32 @@
 package defpackage;
-public final class kgd extends nhd {
-    public final transient Object[] e;
 
-    public kgd(Object[] objArr) {
-        super((byte) 6);
-        this.e = objArr;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class kgd extends c4 {
+    public static final Parcelable.Creator<kgd> CREATOR = new efd((byte) 14);
+    public final boolean a;
+
+    public kgd(boolean z) {
+        this.a = z;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof kgd) || this.a != ((kgd) obj).a) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
     }
 
     @Override
-    public final java.lang.Object get(java.lang.Object r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kgd.get(java.lang.Object):java.lang.Object");
-    }
-
-    @Override
-    public final int size() {
-        return 1;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        x3f.s(parcel, r);
     }
 }

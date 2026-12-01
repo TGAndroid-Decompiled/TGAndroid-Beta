@@ -1,16 +1,18 @@
 package defpackage;
 public final class nn7 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
+    public final pr5 a;
+    public final int[] b;
 
-    public nn7(int i, int i2, int i3, int i4, int i5) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
+    public nn7(ce9 ce9Var, int[] iArr, byte b) {
+        switch (b) {
+            case 1:
+                this.a = pr5.q(ce9Var);
+                this.b = iArr;
+                return;
+            default:
+                this.a = pr5.q(ce9Var);
+                this.b = iArr;
+                return;
+        }
     }
 }

@@ -3,12 +3,12 @@ package defpackage;
 import android.view.View;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class p72 implements x24 {
-    public final phc a;
+public final class p72 implements y24 {
+    public final shc a;
     public final r41 b;
 
-    public p72(phc phcVar, r41 r41Var) {
-        this.a = phcVar;
+    public p72(shc shcVar, r41 r41Var) {
+        this.a = shcVar;
         this.b = r41Var;
     }
 
@@ -59,13 +59,13 @@ public final class p72 implements x24 {
 
     @Override
     public final void w(long j, TLRPC.Document document, String str, boolean z) {
-        this.a.a(new vl8(null, document));
+        this.a.a(new yl8(null, document));
         this.b.W(true);
     }
 
     @Override
-    public final void x(View view, TLRPC.Document document, String str, Object obj, v77 v77Var, boolean z, int i) {
-        this.a.a(new vl8(obj, document));
+    public final void x(View view, TLRPC.Document document, String str, Object obj, w77 w77Var, boolean z, int i) {
+        this.a.a(new yl8(obj, document));
         this.b.W(true);
     }
 
@@ -75,23 +75,7 @@ public final class p72 implements x24 {
     }
 
     @Override
-    public final void n() {
-    }
-
-    @Override
-    public final void p() {
-    }
-
-    @Override
-    public final void t() {
-    }
-
-    @Override
-    public final void v() {
-    }
-
-    @Override
-    public final void g(cbc cbcVar) {
+    public final void g(fbc fbcVar) {
     }
 
     @Override
@@ -107,6 +91,14 @@ public final class p72 implements x24 {
     }
 
     @Override
+    public final void n() {
+    }
+
+    @Override
+    public final void p() {
+    }
+
+    @Override
     public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
     }
 
@@ -116,6 +108,14 @@ public final class p72 implements x24 {
 
     @Override
     public final void s(ArrayList arrayList) {
+    }
+
+    @Override
+    public final void t() {
+    }
+
+    @Override
+    public final void v() {
     }
 
     @Override

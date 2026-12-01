@@ -1,0 +1,977 @@
+package defpackage;
+
+import android.animation.AnimatorSet;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.RippleDrawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+public class af5 extends FrameLayout implements vsb {
+    public final bc0 E;
+    public yd2 F;
+    public TLRPC.GroupCallParticipant G;
+    public TLRPC.User H;
+    public TLRPC.Chat I;
+    public final Paint J;
+    public boolean K;
+    public boolean L;
+    public int M;
+    public k5 N;
+    public boolean O;
+    public boolean P;
+    public byte Q;
+    public long R;
+    public final ve5 S;
+    public final ve5 T;
+    public int U;
+    public final ve5 V;
+    public final ve5 W;
+    public final ze5 a;
+    public boolean a0;
+    public final ne0 b;
+    public boolean b0;
+    public final dra c;
+    public boolean c0;
+    public final dra[] d;
+    public final Drawable d0;
+    public final dra e;
+    public AnimatorSet e0;
+    public final u69 f;
+    public float f0;
+    public int g0;
+    public final r69 h;
+    public final r69 n;
+    public final tl r;
+    public final tl s;
+    public kj5 w;
+    public Drawable x;
+    public final we5 y;
+
+    public af5(Context context) {
+        super(context);
+        int i;
+        float f;
+        float f2;
+        int i2;
+        float f3;
+        float f4;
+        int i3;
+        int i4;
+        float f5;
+        float f6;
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        float f7;
+        float f8;
+        int i9;
+        float f9;
+        float f10;
+        this.d = new dra[5];
+        this.S = new Runnable(this) {
+            public final af5 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void run() {
+                byte b = r2;
+                int i10 = 0;
+                af5 af5Var = this.b;
+                switch (b) {
+                    case 0:
+                        af5Var.n.N(0, null);
+                        r69 r69Var = af5Var.h;
+                        r69Var.N(0, null);
+                        af5Var.f.setAnimation(r69Var);
+                        return;
+                    case 1:
+                        u69 u69Var = af5Var.f;
+                        r69 r69Var2 = af5Var.n;
+                        int nextInt = Utilities.b.nextInt(100);
+                        int i11 = 120;
+                        if (nextInt >= 32) {
+                            int i12 = 240;
+                            if (nextInt >= 64) {
+                                i11 = 420;
+                                if (nextInt >= 97) {
+                                    i12 = 540;
+                                    if (nextInt != 98) {
+                                        i11 = 720;
+                                    }
+                                }
+                                i10 = i12;
+                            }
+                            i10 = i11;
+                            i11 = i12;
+                        }
+                        r69Var2.K(i11);
+                        r69Var2.N(i11 - 1, af5Var.S);
+                        u69Var.setAnimation(r69Var2);
+                        r69Var2.H(i10);
+                        u69Var.d();
+                        return;
+                    case 2:
+                        af5Var.a(true, true);
+                        return;
+                    case 3:
+                        af5Var.b0 = false;
+                        af5Var.a(true, true);
+                        af5Var.a.c(0.0d);
+                        af5Var.a0 = false;
+                        return;
+                    default:
+                        af5Var.a(true, true);
+                        return;
+                }
+            }
+        };
+        this.T = new Runnable(this) {
+            public final af5 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void run() {
+                byte b = r2;
+                int i10 = 0;
+                af5 af5Var = this.b;
+                switch (b) {
+                    case 0:
+                        af5Var.n.N(0, null);
+                        r69 r69Var = af5Var.h;
+                        r69Var.N(0, null);
+                        af5Var.f.setAnimation(r69Var);
+                        return;
+                    case 1:
+                        u69 u69Var = af5Var.f;
+                        r69 r69Var2 = af5Var.n;
+                        int nextInt = Utilities.b.nextInt(100);
+                        int i11 = 120;
+                        if (nextInt >= 32) {
+                            int i12 = 240;
+                            if (nextInt >= 64) {
+                                i11 = 420;
+                                if (nextInt >= 97) {
+                                    i12 = 540;
+                                    if (nextInt != 98) {
+                                        i11 = 720;
+                                    }
+                                }
+                                i10 = i12;
+                            }
+                            i10 = i11;
+                            i11 = i12;
+                        }
+                        r69Var2.K(i11);
+                        r69Var2.N(i11 - 1, af5Var.S);
+                        u69Var.setAnimation(r69Var2);
+                        r69Var2.H(i10);
+                        u69Var.d();
+                        return;
+                    case 2:
+                        af5Var.a(true, true);
+                        return;
+                    case 3:
+                        af5Var.b0 = false;
+                        af5Var.a(true, true);
+                        af5Var.a.c(0.0d);
+                        af5Var.a0 = false;
+                        return;
+                    default:
+                        af5Var.a(true, true);
+                        return;
+                }
+            }
+        };
+        this.U = ctb.ih;
+        this.V = new Runnable(this) {
+            public final af5 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void run() {
+                byte b = r2;
+                int i10 = 0;
+                af5 af5Var = this.b;
+                switch (b) {
+                    case 0:
+                        af5Var.n.N(0, null);
+                        r69 r69Var = af5Var.h;
+                        r69Var.N(0, null);
+                        af5Var.f.setAnimation(r69Var);
+                        return;
+                    case 1:
+                        u69 u69Var = af5Var.f;
+                        r69 r69Var2 = af5Var.n;
+                        int nextInt = Utilities.b.nextInt(100);
+                        int i11 = 120;
+                        if (nextInt >= 32) {
+                            int i12 = 240;
+                            if (nextInt >= 64) {
+                                i11 = 420;
+                                if (nextInt >= 97) {
+                                    i12 = 540;
+                                    if (nextInt != 98) {
+                                        i11 = 720;
+                                    }
+                                }
+                                i10 = i12;
+                            }
+                            i10 = i11;
+                            i11 = i12;
+                        }
+                        r69Var2.K(i11);
+                        r69Var2.N(i11 - 1, af5Var.S);
+                        u69Var.setAnimation(r69Var2);
+                        r69Var2.H(i10);
+                        u69Var.d();
+                        return;
+                    case 2:
+                        af5Var.a(true, true);
+                        return;
+                    case 3:
+                        af5Var.b0 = false;
+                        af5Var.a(true, true);
+                        af5Var.a.c(0.0d);
+                        af5Var.a0 = false;
+                        return;
+                    default:
+                        af5Var.a(true, true);
+                        return;
+                }
+            }
+        };
+        this.W = new Runnable(this) {
+            public final af5 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void run() {
+                byte b = r2;
+                int i10 = 0;
+                af5 af5Var = this.b;
+                switch (b) {
+                    case 0:
+                        af5Var.n.N(0, null);
+                        r69 r69Var = af5Var.h;
+                        r69Var.N(0, null);
+                        af5Var.f.setAnimation(r69Var);
+                        return;
+                    case 1:
+                        u69 u69Var = af5Var.f;
+                        r69 r69Var2 = af5Var.n;
+                        int nextInt = Utilities.b.nextInt(100);
+                        int i11 = 120;
+                        if (nextInt >= 32) {
+                            int i12 = 240;
+                            if (nextInt >= 64) {
+                                i11 = 420;
+                                if (nextInt >= 97) {
+                                    i12 = 540;
+                                    if (nextInt != 98) {
+                                        i11 = 720;
+                                    }
+                                }
+                                i10 = i12;
+                            }
+                            i10 = i11;
+                            i11 = i12;
+                        }
+                        r69Var2.K(i11);
+                        r69Var2.N(i11 - 1, af5Var.S);
+                        u69Var.setAnimation(r69Var2);
+                        r69Var2.H(i10);
+                        u69Var.d();
+                        return;
+                    case 2:
+                        af5Var.a(true, true);
+                        return;
+                    case 3:
+                        af5Var.b0 = false;
+                        af5Var.a(true, true);
+                        af5Var.a.c(0.0d);
+                        af5Var.a0 = false;
+                        return;
+                    default:
+                        af5Var.a(true, true);
+                        return;
+                }
+            }
+        };
+        new Runnable(this) {
+            public final af5 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void run() {
+                byte b = r2;
+                int i10 = 0;
+                af5 af5Var = this.b;
+                switch (b) {
+                    case 0:
+                        af5Var.n.N(0, null);
+                        r69 r69Var = af5Var.h;
+                        r69Var.N(0, null);
+                        af5Var.f.setAnimation(r69Var);
+                        return;
+                    case 1:
+                        u69 u69Var = af5Var.f;
+                        r69 r69Var2 = af5Var.n;
+                        int nextInt = Utilities.b.nextInt(100);
+                        int i11 = 120;
+                        if (nextInt >= 32) {
+                            int i12 = 240;
+                            if (nextInt >= 64) {
+                                i11 = 420;
+                                if (nextInt >= 97) {
+                                    i12 = 540;
+                                    if (nextInt != 98) {
+                                        i11 = 720;
+                                    }
+                                }
+                                i10 = i12;
+                            }
+                            i10 = i11;
+                            i11 = i12;
+                        }
+                        r69Var2.K(i11);
+                        r69Var2.N(i11 - 1, af5Var.S);
+                        u69Var.setAnimation(r69Var2);
+                        r69Var2.H(i10);
+                        u69Var.d();
+                        return;
+                    case 2:
+                        af5Var.a(true, true);
+                        return;
+                    case 3:
+                        af5Var.b0 = false;
+                        af5Var.a(true, true);
+                        af5Var.a.c(0.0d);
+                        af5Var.a0 = false;
+                        return;
+                    default:
+                        af5Var.a(true, true);
+                        return;
+                }
+            }
+        };
+        this.g0 = -1;
+        Paint paint = new Paint();
+        this.J = paint;
+        paint.setColor(ctb.w0(null, ctb.Xg, false));
+        this.E = new bc0((ysb) null);
+        setClipChildren(false);
+        ne0 ne0Var = new ne0(context);
+        this.b = ne0Var;
+        ne0Var.setRoundRadius(gl.M(24.0f));
+        boolean z = ve6.a0;
+        if (z) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        int i10 = i | 48;
+        if (z) {
+            f = 0.0f;
+        } else {
+            f = 11.0f;
+        }
+        if (z) {
+            f2 = 11.0f;
+        } else {
+            f2 = 0.0f;
+        }
+        addView(ne0Var, uxe.d(46, 46.0f, i10, f, 6.0f, f2, 0.0f));
+        we5 we5Var = new we5(this, context);
+        this.y = we5Var;
+        we5Var.setSize(gl.M(26.0f));
+        we5Var.setProgressColor(-1);
+        we5Var.setNoProgress(false);
+        boolean z2 = ve6.a0;
+        if (z2) {
+            i2 = 5;
+        } else {
+            i2 = 3;
+        }
+        int i11 = i2 | 48;
+        if (z2) {
+            f3 = 0.0f;
+        } else {
+            f3 = 11.0f;
+        }
+        if (z2) {
+            f4 = 11.0f;
+        } else {
+            f4 = 0.0f;
+        }
+        addView(we5Var, uxe.d(46, 46.0f, i11, f3, 6.0f, f4, 0.0f));
+        gl.U3(we5Var, false, 1.0f, true, false);
+        dra draVar = new dra(context);
+        this.c = draVar;
+        aub.W(draVar, ctb.eh, null);
+        draVar.setTypeface(gl.o());
+        draVar.setTextSize(16);
+        draVar.setDrawablePadding(gl.M(6.0f));
+        if (ve6.a0) {
+            i3 = 5;
+        } else {
+            i3 = 3;
+        }
+        draVar.setGravity(i3 | 48);
+        boolean z3 = ve6.a0;
+        if (z3) {
+            i4 = 5;
+        } else {
+            i4 = 3;
+        }
+        int i12 = i4 | 48;
+        if (z3) {
+            f5 = 54.0f;
+        } else {
+            f5 = 67.0f;
+        }
+        if (z3) {
+            f6 = 67.0f;
+        } else {
+            f6 = 54.0f;
+        }
+        addView(draVar, uxe.d(-1, 20.0f, i12, f5, 10.0f, f6, 0.0f));
+        this.r = new tl(gl.M(20.0f), 9, draVar, false);
+        this.s = new tl(gl.M(20.0f), 9, draVar, false);
+        Drawable drawable = context.getResources().getDrawable(2131232829);
+        this.d0 = drawable;
+        aub.x(this, drawable, ctb.hh, null, PorterDuff.Mode.MULTIPLY);
+        int i13 = 0;
+        while (true) {
+            dra[] draVarArr = this.d;
+            if (i13 >= draVarArr.length) {
+                break;
+            }
+            draVarArr[i13] = new xe5(this, context, i13);
+            this.d[i13].setTextSize(15);
+            dra draVar2 = this.d[i13];
+            if (ve6.a0) {
+                i7 = 5;
+            } else {
+                i7 = 3;
+            }
+            draVar2.setGravity(i7 | 48);
+            if (i13 == 4) {
+                this.d[i13].setBuildFullLayout(true);
+                aub.W(this.d[i13], ctb.ih, null);
+                dra draVar3 = this.d[i13];
+                boolean z4 = ve6.a0;
+                if (z4) {
+                    i9 = 5;
+                } else {
+                    i9 = 3;
+                }
+                int i14 = i9 | 48;
+                if (z4) {
+                    f9 = 54.0f;
+                } else {
+                    f9 = 67.0f;
+                }
+                if (z4) {
+                    f10 = 67.0f;
+                } else {
+                    f10 = 54.0f;
+                }
+                addView(draVar3, uxe.d(-1, -2.0f, i14, f9, 32.0f, f10, 0.0f));
+            } else {
+                if (i13 == 0) {
+                    aub.W(this.d[i13], ctb.gh, null);
+                    this.d[i13].k(ve6.M0(2131748623, null));
+                } else if (i13 == 1) {
+                    aub.W(this.d[i13], ctb.hh, null);
+                    this.d[i13].k(ve6.M0(2131744991, null));
+                    this.d[i13].setDrawablePadding(gl.M(2.0f));
+                } else if (i13 == 2) {
+                    aub.W(this.d[i13], ctb.jh, null);
+                    this.d[i13].k(ve6.M0(2131743001, null));
+                } else if (i13 == 3) {
+                    aub.W(this.d[i13], ctb.gh, null);
+                    this.d[i13].k(ve6.M0(2131742500, null));
+                }
+                dra draVar4 = this.d[i13];
+                boolean z5 = ve6.a0;
+                if (z5) {
+                    i8 = 5;
+                } else {
+                    i8 = 3;
+                }
+                int i15 = i8 | 48;
+                if (z5) {
+                    f7 = 54.0f;
+                } else {
+                    f7 = 67.0f;
+                }
+                if (z5) {
+                    f8 = 67.0f;
+                } else {
+                    f8 = 54.0f;
+                }
+                addView(draVar4, uxe.d(-1, 20.0f, i15, f7, 32.0f, f8, 0.0f));
+            }
+            i13++;
+        }
+        dra draVar5 = new dra(context);
+        this.e = draVar5;
+        draVar5.setMaxLines(3);
+        draVar5.setTextSize(15);
+        aub.W(draVar5, ctb.ih, null);
+        draVar5.setVisibility(8);
+        if (ve6.a0) {
+            i5 = 5;
+        } else {
+            i5 = 3;
+        }
+        addView(draVar5, uxe.d(-1, 60.0f, i5 | 48, 14.0f, 32.0f, 14.0f, 0.0f));
+        r69 r69Var = new r69(2131624332, gl.M(34.0f), gl.M(32.0f), true, null);
+        this.h = r69Var;
+        this.n = new r69(2131624044, gl.M(34.0f), gl.M(32.0f), true, null);
+        ?? imageView = new ImageView(context);
+        this.f = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setAnimation(r69Var);
+        rf0 f0 = ctb.f0(ctb.w0(null, this.U, false) & 620756991, 1, -1);
+        try {
+            RippleDrawable.class.getDeclaredMethod("setForceSoftware", Boolean.TYPE).invoke(f0, Boolean.TRUE);
+        } catch (Throwable unused) {
+        }
+        imageView.setBackground(f0);
+        imageView.setImportantForAccessibility(2);
+        if (ve6.a0) {
+            i6 = 3;
+        } else {
+            i6 = 5;
+        }
+        addView((View) imageView, uxe.d(48, -1.0f, i6 | 16, 6.0f, 0.0f, 6.0f, 0.0f));
+        imageView.setOnClickListener(new td5(this, (byte) 3));
+        this.a = new ze5(gl.M(26.0f), gl.M(29.0f));
+        setWillNotDraw(false);
+        setFocusable(true);
+    }
+
+    public final void a(boolean r20, boolean r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.af5.a(boolean, boolean):void");
+    }
+
+    public final void b(int i) {
+        dra[] draVarArr;
+        float f;
+        float M;
+        float f2;
+        float M2;
+        float f3;
+        int i2;
+        int i3 = 0;
+        int i4 = 0;
+        while (true) {
+            draVarArr = this.d;
+            if (i4 >= draVarArr.length) {
+                break;
+            }
+            dra draVar = draVarArr[i4];
+            if (i4 == i) {
+                i2 = 1;
+            } else {
+                i2 = 2;
+            }
+            draVar.setImportantForAccessibility(i2);
+            i4++;
+        }
+        if (i == 0) {
+            while (i3 < draVarArr.length) {
+                dra draVar2 = draVarArr[i3];
+                if (i3 == i) {
+                    M2 = 0.0f;
+                } else {
+                    M2 = gl.M(-2.0f);
+                }
+                draVar2.setTranslationY(M2);
+                dra draVar3 = draVarArr[i3];
+                if (i3 == i) {
+                    f3 = 1.0f;
+                } else {
+                    f3 = 0.0f;
+                }
+                draVar3.setAlpha(f3);
+                i3++;
+            }
+            return;
+        }
+        while (i3 < draVarArr.length) {
+            dra draVar4 = draVarArr[i3];
+            if (i3 == i) {
+                M = 0.0f;
+            } else {
+                if (i3 == 0) {
+                    f = 2.0f;
+                } else {
+                    f = -2.0f;
+                }
+                M = gl.M(f);
+            }
+            draVar4.setTranslationY(M);
+            dra draVar5 = draVarArr[i3];
+            if (i3 == i) {
+                f2 = 1.0f;
+            } else {
+                f2 = 0.0f;
+            }
+            draVar5.setAlpha(f2);
+            i3++;
+        }
+    }
+
+    public final boolean c() {
+        long j = this.R;
+        if (j > 0) {
+            TLRPC.User user = this.H;
+            if (user == null || user.id != j) {
+                return false;
+            }
+            return true;
+        }
+        TLRPC.Chat chat = this.I;
+        if (chat == null || chat.id != (-j)) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        float M;
+        int i;
+        if (this.O) {
+            Paint paint = this.J;
+            int alpha = paint.getAlpha();
+            float f = this.f0;
+            if (f != 0.0f) {
+                paint.setAlpha((int) ((1.0f - f) * alpha));
+            } else {
+                paint.setAlpha((int) ((1.0f - this.d[4].getFullAlpha()) * alpha));
+            }
+            if (ve6.a0) {
+                M = 0.0f;
+            } else {
+                M = gl.M(68.0f);
+            }
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (ve6.a0) {
+                i = gl.M(68.0f);
+            } else {
+                i = 0;
+            }
+            float f2 = M;
+            canvas2 = canvas;
+            canvas2.drawLine(f2, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, paint);
+            paint.setAlpha(alpha);
+        } else {
+            canvas2 = canvas;
+        }
+        ne0 ne0Var = this.b;
+        int measuredWidth2 = (ne0Var.getMeasuredWidth() / 2) + ne0Var.getLeft();
+        int measuredHeight2 = (ne0Var.getMeasuredHeight() / 2) + ne0Var.getTop();
+        ze5 ze5Var = this.a;
+        ze5Var.f();
+        if (this.f0 == 0.0f) {
+            ze5Var.a(canvas2, measuredWidth2, measuredHeight2, this);
+        }
+        ne0Var.setScaleX(ze5Var.b());
+        ne0Var.setScaleY(ze5Var.b());
+        float b = ze5Var.b();
+        we5 we5Var = this.y;
+        we5Var.setScaleX(b);
+        we5Var.setScaleY(ze5Var.b());
+        super.dispatchDraw(canvas2);
+    }
+
+    public final void e(defpackage.k5 r17, org.telegram.tgnet.TLRPC.GroupCallParticipant r18, defpackage.yd2 r19, long r20, org.telegram.tgnet.TLRPC.FileLocation r22, boolean r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.af5.e(k5, org.telegram.tgnet.TLRPC$GroupCallParticipant, yd2, long, org.telegram.tgnet.TLRPC$FileLocation, boolean):void");
+    }
+
+    public final void f(int i, int i2) {
+        if (this.U != i) {
+            if (this.P) {
+                this.M = ctb.w0(null, i, false);
+            }
+            this.U = i;
+        }
+        if (this.P) {
+            PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(i2, PorterDuff.Mode.SRC_IN);
+            u69 u69Var = this.f;
+            u69Var.setColorFilter(porterDuffColorFilter);
+            ctb.F1(u69Var.getDrawable(), i2 & 620756991, true);
+        }
+    }
+
+    public ne0 getAvatarImageView() {
+        return this.b;
+    }
+
+    public ze5 getAvatarWavesDrawable() {
+        return this.a;
+    }
+
+    public int getClipHeight() {
+        dra draVar = this.e;
+        if (TextUtils.isEmpty(draVar.getText()) || !this.c0) {
+            draVar = this.d[4];
+        }
+        if (draVar.getLineCount() > 1) {
+            return gl.M(8.0f) + draVar.getTop() + draVar.getTextHeight();
+        }
+        return getMeasuredHeight();
+    }
+
+    public CharSequence getName() {
+        return this.c.getText();
+    }
+
+    public TLRPC.GroupCallParticipant getParticipant() {
+        return this.G;
+    }
+
+    public long getPeerId() {
+        TLRPC.GroupCallParticipant groupCallParticipant = this.G;
+        if (groupCallParticipant == null) {
+            return 0L;
+        }
+        return a87.B1(groupCallParticipant.peer);
+    }
+
+    @Override
+    public final boolean hasOverlappingRendering() {
+        return false;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a(false, false);
+        tl tlVar = this.s;
+        if (tlVar != null) {
+            tlVar.a();
+        }
+        tl tlVar2 = this.r;
+        if (tlVar2 != null) {
+            tlVar2.a();
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        if (this.a0) {
+            gl.r(this.W);
+            this.a0 = false;
+        }
+        AnimatorSet animatorSet = this.e0;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+        }
+        tl tlVar = this.s;
+        if (tlVar != null) {
+            tlVar.b();
+        }
+        tl tlVar2 = this.r;
+        if (tlVar2 != null) {
+            tlVar2.b();
+        }
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        int i;
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        if (accessibilityNodeInfo.isEnabled()) {
+            TLRPC.GroupCallParticipant groupCallParticipant = this.G;
+            if (groupCallParticipant.muted && !groupCallParticipant.can_self_unmute) {
+                i = 2131742874;
+            } else {
+                i = 2131742937;
+            }
+            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, ve6.M0(i, null)));
+        }
+    }
+
+    @Override
+    public void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(58.0f), 1073741824));
+    }
+
+    public void setAboutVisible(boolean z) {
+        dra[] draVarArr = this.d;
+        if (z) {
+            draVarArr[4].setTranslationY(0.0f);
+        } else {
+            draVarArr[4].setFullAlpha(0.0f);
+        }
+        invalidate();
+    }
+
+    public void setAmplitude(double d) {
+        int i = (d > 1.5d ? 1 : (d == 1.5d ? 0 : -1));
+        ze5 ze5Var = this.a;
+        if (i > 0) {
+            boolean z = this.a0;
+            ve5 ve5Var = this.W;
+            if (z) {
+                gl.r(ve5Var);
+            }
+            if (!this.b0) {
+                this.b0 = true;
+                a(true, false);
+            }
+            ze5Var.c(d);
+            gl.e3(ve5Var, 500L);
+            this.a0 = true;
+            return;
+        }
+        ze5Var.c(0.0d);
+    }
+
+    public void setDrawAvatar(boolean z) {
+        ne0 ne0Var = this.b;
+        if (ne0Var.getImageReceiver().R0 != z) {
+            ne0Var.getImageReceiver().v0(z, true);
+        }
+    }
+
+    public void setDrawDivider(boolean z) {
+        this.O = z;
+        invalidate();
+    }
+
+    public void setProgressToAvatarPreview(float f) {
+        int i;
+        int i2;
+        int M;
+        int M2;
+        this.f0 = f;
+        if (ve6.a0) {
+            i = gl.M(53.0f);
+        } else {
+            i = -gl.M(53.0f);
+        }
+        this.c.setTranslationX(i * f);
+        boolean c = c();
+        boolean z = true;
+        dra draVar = this.e;
+        float f2 = 0.0f;
+        dra[] draVarArr = this.d;
+        if (c && f > 0.0f) {
+            if (ve6.a0) {
+                M2 = -gl.M(53.0f);
+            } else {
+                M2 = gl.M(53.0f);
+            }
+            float f3 = 1.0f - f;
+            draVar.setTranslationX(M2 * f3);
+            draVar.setVisibility(0);
+            draVar.setAlpha(f);
+            draVarArr[4].setAlpha(f3);
+            dra draVar2 = draVarArr[4];
+            boolean z2 = ve6.a0;
+            int M3 = gl.M(53.0f);
+            if (!z2) {
+                M3 = -M3;
+            }
+            draVar2.setTranslationX(M3 * f);
+        } else {
+            draVar.setVisibility(8);
+            for (int i3 = 0; i3 < draVarArr.length; i3++) {
+                if (!TextUtils.isEmpty(draVarArr[4].getText()) && draVarArr[4].getLineCount() > 1) {
+                    dra draVar3 = draVarArr[i3];
+                    int M4 = gl.M(92.0f);
+                    if (ve6.a0) {
+                        M = gl.M(48.0f);
+                    } else {
+                        M = gl.M(53.0f);
+                    }
+                    draVar3.h(M4, M);
+                    draVarArr[i3].setFullAlpha(f);
+                    draVarArr[i3].setTranslationX(0.0f);
+                    draVarArr[i3].invalidate();
+                } else {
+                    dra draVar4 = draVarArr[i3];
+                    if (ve6.a0) {
+                        i2 = gl.M(53.0f);
+                    } else {
+                        i2 = -gl.M(53.0f);
+                    }
+                    draVar4.setTranslationX(i2 * f);
+                    draVarArr[i3].h(0, 0);
+                }
+            }
+        }
+        int i4 = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
+        if (i4 == 0) {
+            f2 = 1.0f;
+        }
+        this.b.setAlpha(f2);
+        this.a.e(this, (this.b0 && i4 == 0) ? false : false);
+        float f4 = 1.0f - f;
+        u69 u69Var = this.f;
+        u69Var.setAlpha(f4);
+        float f5 = (f4 * 0.4f) + 0.6f;
+        u69Var.setScaleX(f5);
+        u69Var.setScaleY(f5);
+        invalidate();
+    }
+
+    @Override
+    public final void updateColors() {
+        dra draVar;
+        dra[] draVarArr;
+        dra draVar2;
+        try {
+            this.J.setColor(ctb.w0(null, ctb.Xg, false));
+            int i = this.g0;
+            if (i >= 0 && (draVar = this.e) != null && (draVarArr = this.d) != null && i < draVarArr.length && (draVar2 = draVarArr[i]) != null) {
+                aub.a0(draVar2);
+                draVar.setTextColor(draVarArr[this.g0].getTextColor());
+            }
+            invalidate();
+        } catch (Exception e) {
+            ae4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+    }
+
+    public void d(af5 af5Var) {
+    }
+}

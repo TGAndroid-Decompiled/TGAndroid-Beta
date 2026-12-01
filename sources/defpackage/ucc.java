@@ -1,147 +1,99 @@
 package defpackage;
+public abstract class ucc {
+    public static final yd3 a = new yd3("UNDEFINED", (byte) 2);
+    public static final yd3 b = new yd3("REUSABLE_CLAIMED", (byte) 2);
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.Typeface;
-import android.net.Uri;
-import android.util.Log;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.lang.reflect.Array;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.nio.ByteBuffer;
-import java.nio.MappedByteBuffer;
-import java.nio.channels.FileChannel;
-import java.util.List;
-public final class ucc extends l7f {
-    public static final Class a;
-    public static final Constructor b;
-    public static final Method c;
-    public static final Method d;
-
-    static {
-        Class<?> cls;
-        Method method;
-        Method method2;
-        Constructor<?> constructor = null;
-        try {
-            cls = Class.forName("android.graphics.FontFamily");
-            Constructor<?> constructor2 = cls.getConstructor(null);
-            Class<?> cls2 = Integer.TYPE;
-            method2 = cls.getMethod("addFontWeightStyle", ByteBuffer.class, cls2, List.class, cls2, Boolean.TYPE);
-            method = Typeface.class.getMethod("createFromFamiliesWithDefault", Array.newInstance(cls, 1).getClass());
-            constructor = constructor2;
-        } catch (ClassNotFoundException | NoSuchMethodException e) {
-            Log.e("TypefaceCompatApi24Impl", e.getClass().getName(), e);
-            cls = null;
-            method = null;
-            method2 = null;
-        }
-        b = constructor;
-        a = cls;
-        c = method2;
-        d = method;
-    }
-
-    public static boolean f(Object obj, ByteBuffer byteBuffer, int i, int i2, boolean z) {
-        try {
-            return ((Boolean) c.invoke(obj, byteBuffer, Integer.valueOf(i), null, Integer.valueOf(i2), Boolean.valueOf(z))).booleanValue();
-        } catch (IllegalAccessException | InvocationTargetException unused) {
-            return false;
+    public static void a(int i, Object obj) {
+        if (obj != null && !b(i, obj)) {
+            ClassCastException classCastException = new ClassCastException(sw6.o(obj.getClass().getName(), " cannot be cast to ", mm9.j(i, "kotlin.jvm.functions.Function")));
+            vu5.d(classCastException, ucc.class.getName());
+            throw classCastException;
         }
     }
 
-    public static Typeface g(Object obj) {
-        try {
-            Object newInstance = Array.newInstance(a, 1);
-            Array.set(newInstance, 0, obj);
-            return (Typeface) d.invoke(null, newInstance);
-        } catch (IllegalAccessException | InvocationTargetException unused) {
-            return null;
-        }
-    }
-
-    @Override
-    public final Typeface a(Context context, bq4 bq4Var, Resources resources, int i) {
-        Object obj;
-        cq4[] cq4VarArr;
-        MappedByteBuffer mappedByteBuffer;
-        try {
-            obj = b.newInstance(null);
-        } catch (IllegalAccessException | InstantiationException | InvocationTargetException unused) {
-            obj = null;
-        }
-        if (obj != null) {
-            for (cq4 cq4Var : bq4Var.a) {
-                int i2 = cq4Var.f;
-                File c2 = o7f.c(context);
-                if (c2 != null) {
-                    try {
-                        if (o7f.a(c2, resources, i2)) {
-                            try {
-                                FileInputStream fileInputStream = new FileInputStream(c2);
-                                try {
-                                    FileChannel channel = fileInputStream.getChannel();
-                                    mappedByteBuffer = channel.map(FileChannel.MapMode.READ_ONLY, 0L, channel.size());
-                                    fileInputStream.close();
-                                } finally {
-                                    break;
-                                }
-                            } catch (IOException unused2) {
-                                mappedByteBuffer = null;
-                            }
-                            if (mappedByteBuffer != null && f(obj, mappedByteBuffer, cq4Var.e, cq4Var.b, cq4Var.c)) {
-                            }
-                        }
-                    } finally {
-                        c2.delete();
-                    }
-                }
-                mappedByteBuffer = null;
-                if (mappedByteBuffer != null) {
-                }
+    public static boolean b(int i, Object obj) {
+        int i2;
+        if (obj instanceof iu4) {
+            if (obj instanceof ru4) {
+                i2 = ((ru4) obj).getArity();
+            } else if (obj instanceof rt4) {
+                i2 = 0;
+            } else if (obj instanceof tt4) {
+                i2 = 1;
+            } else if (obj instanceof hu4) {
+                i2 = 2;
+            } else if (obj instanceof ju4) {
+                i2 = 3;
+            } else {
+                i2 = -1;
             }
-            return g(obj);
+            if (i2 == i) {
+                return true;
+            }
         }
-        return null;
+        return false;
     }
 
-    @Override
-    public final Typeface b(Context context, fq4[] fq4VarArr, int i) {
-        Object obj;
-        try {
-            obj = b.newInstance(null);
-        } catch (IllegalAccessException | InstantiationException | InvocationTargetException unused) {
-            obj = null;
-        }
-        if (obj != null) {
-            int i2 = 0;
-            rqa rqaVar = new rqa(0);
-            int length = fq4VarArr.length;
-            while (true) {
-                if (i2 < length) {
-                    fq4 fq4Var = fq4VarArr[i2];
-                    Uri uri = fq4Var.a;
-                    ByteBuffer byteBuffer = (ByteBuffer) rqaVar.get(uri);
-                    if (byteBuffer == null) {
-                        byteBuffer = o7f.d(context, uri);
-                        rqaVar.put(uri, byteBuffer);
-                    }
-                    if (byteBuffer == null || !f(obj, byteBuffer, fq4Var.b, fq4Var.c, fq4Var.d)) {
-                        break;
-                    }
-                    i2++;
+    public static final void c(dy2 dy2Var, Object obj) {
+        Object br2Var;
+        bec becVar;
+        if (dy2Var instanceof fq3) {
+            fq3 fq3Var = (fq3) dy2Var;
+            ty2 ty2Var = fq3Var.d;
+            ey2 ey2Var = fq3Var.e;
+            Throwable a2 = cj9.a(obj);
+            if (a2 == null) {
+                br2Var = obj;
+            } else {
+                br2Var = new br2(a2, false);
+            }
+            if (ty2Var.d(ey2Var.getContext())) {
+                fq3Var.f = br2Var;
+                fq3Var.c = 1;
+                ty2Var.c(ey2Var.getContext(), fq3Var);
+                return;
+            }
+            g64 a3 = fwb.a();
+            if (a3.c >= 4294967296L) {
+                fq3Var.f = br2Var;
+                fq3Var.c = 1;
+                js jsVar = a3.e;
+                if (jsVar == null) {
+                    jsVar = new js();
+                    a3.e = jsVar;
+                }
+                jsVar.addLast(fq3Var);
+                return;
+            }
+            a3.g(true);
+            try {
+                hy5 hy5Var = (hy5) ey2Var.getContext().get(qi5.c);
+                if (hy5Var != null && !hy5Var.isActive()) {
+                    fq3Var.resumeWith(l3f.a(hy5Var.getCancellationException()));
                 } else {
-                    Typeface g = g(obj);
-                    if (g != null) {
-                        return Typeface.create(g, i);
+                    Object obj2 = fq3Var.h;
+                    qy2 context = ey2Var.getContext();
+                    Object c = wnd.c(context, obj2);
+                    if (c != wnd.a) {
+                        becVar = pje.c(ey2Var, context, c);
+                    } else {
+                        becVar = null;
+                    }
+                    ey2Var.resumeWith(obj);
+                    if (becVar == null || becVar.S()) {
+                        wnd.a(context, c);
                     }
                 }
+                do {
+                } while (a3.i());
+            } finally {
+                try {
+                    return;
+                } finally {
+                }
             }
+            return;
         }
-        return null;
+        dy2Var.resumeWith(obj);
     }
 }

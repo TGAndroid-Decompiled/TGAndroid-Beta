@@ -1,82 +1,35 @@
 package defpackage;
 
+import android.app.Activity;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-public final class bqc extends FrameLayout {
-    public String a;
-    public final ImageView b;
-    public final TextView c;
-    public boolean d;
-    public final koc e;
-    public final RectF f;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class bqc extends gz5 {
+    public final TLRPC.User i1;
+    public final TLRPC.Chat j1;
+    public final String k1;
+    public final TLRPC.InputPeer l1;
+    public final boolean m1;
+    public final boolean n1;
+    public final Activity o1;
+    public final e p1;
+    public final k5 q1;
 
-    public bqc(Context context, koc kocVar, int i) {
-        super(context);
-        this.f = new RectF();
-        setFocusable(true);
-        setFocusableInTouchMode(true);
-        this.e = kocVar;
-        kocVar.a(this);
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        addView(imageView, rxe.d(24, 24.0f, 16, 8.0f, 2.0f, 8.0f, 2.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTextColor(-1);
-        textView.setTextSize(1, 14.0f);
-        addView(textView, rxe.d(-2, -2.0f, 16, i != 0 ? 36.0f : 14.0f, 2.0f, 14.0f, 2.0f));
+    public bqc(Context context, TLRPC.Chat chat, TLRPC.User user, TLRPC.Chat chat2, String str, TLRPC.InputPeer inputPeer, boolean z, boolean z2, Activity activity, e eVar, k5 k5Var) {
+        super(context, chat);
+        this.i1 = user;
+        this.j1 = chat2;
+        this.k1 = str;
+        this.l1 = inputPeer;
+        this.m1 = z;
+        this.n1 = z2;
+        this.o1 = activity;
+        this.p1 = eVar;
+        this.q1 = k5Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Paint b;
-        Paint b2;
-        Paint b3;
-        RectF rectF = this.f;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        float x = ((View) getParent()).getX() + getX();
-        float y = ((View) getParent()).getY() + getY();
-        koc kocVar = this.e;
-        kocVar.d(x, y);
-        Paint paint = kocVar.l;
-        if (this.d) {
-            b = paint;
-        } else {
-            b = kocVar.b();
-        }
-        int alpha = b.getAlpha();
-        canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), alpha, 31);
-        if (this.d) {
-            b2 = paint;
-        } else {
-            b2 = kocVar.b();
-        }
-        b2.setAlpha(255);
-        float M = gl.M(16.0f);
-        float M2 = gl.M(16.0f);
-        if (this.d) {
-            b3 = paint;
-        } else {
-            b3 = kocVar.b();
-        }
-        canvas.drawRoundRect(rectF, M, M2, b3);
-        if (!this.d) {
-            paint = kocVar.b();
-        }
-        paint.setAlpha(alpha);
-        if (kocVar.e) {
-            int alpha2 = ((Paint) kocVar.d.a).getAlpha();
-            ((Paint) kocVar.d.a).setAlpha(255);
-            canvas.drawRoundRect(rectF, gl.M(16.0f), gl.M(16.0f), (Paint) kocVar.d.a);
-            ((Paint) kocVar.d.a).setAlpha(alpha2);
-        }
-        canvas.restore();
-        super.dispatchDraw(canvas);
+    public final void y0() {
+        dqc.b(this.i1, this.j1, this.k1, this.l1, true, this.m1, this.n1, false, this.o1, this.p1, this.q1, false, false, false);
     }
 }

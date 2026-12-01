@@ -63,7 +63,7 @@ public final class pk0 {
             int i4 = y;
             z = new ThreadPoolExecutor(i4, i4, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue());
         }
-        File file2 = new File(ud4.k(4), "acache");
+        File file2 = new File(vd4.k(4), "acache");
         boolean z3 = true;
         if (!v) {
             file2.mkdir();
@@ -82,14 +82,14 @@ public final class pk0 {
         }
         sb.append(str);
         if (i3 != 0) {
-            str2 = jm9.j(i3, "_fitz");
+            str2 = mm9.j(i3, "_fitz");
         } else {
             str2 = "";
         }
         File file3 = new File(file2, m00.k(sb, str2, ".pcache2"));
         this.m = file3;
         this.f = (i >= gl.M(60.0f) || i2 >= gl.M(60.0f)) ? false : z3;
-        if (sja.o() >= 2) {
+        if (vja.o() >= 2) {
             this.k = file3.exists();
             if (this.k) {
                 try {
@@ -154,7 +154,7 @@ public final class pk0 {
         A = i;
         if (i <= 0) {
             A = 0;
-            o69.U0.postRunnable(new jc((byte) 9));
+            r69.U0.postRunnable(new jc((byte) 9));
         }
     }
 
@@ -252,7 +252,7 @@ public final class pk0 {
                         } catch (Throwable th) {
                             th = th;
                             randomAccessFile2 = randomAccessFile;
-                            zd4.g(th, false);
+                            ae4.g(th, false);
                             int i2 = this.n + 1;
                             this.n = i2;
                             if (i2 > 10) {

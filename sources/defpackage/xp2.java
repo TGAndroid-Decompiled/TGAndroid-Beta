@@ -25,7 +25,7 @@ public final class xp2 extends fd3 {
     }
 
     @Override
-    public final void P(vc9 vc9Var) {
+    public final void P(yc9 yc9Var) {
         yp2 yp2Var = this.F;
         aq2 aq2Var = yp2Var.f;
         int i = aq2.L1;
@@ -44,7 +44,7 @@ public final class xp2 extends fd3 {
     }
 
     @Override
-    public final boolean t(vc9 vc9Var) {
+    public final boolean t(yc9 yc9Var) {
         return true;
     }
 }

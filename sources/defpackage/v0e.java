@@ -1,17 +1,33 @@
 package defpackage;
-public final class v0e implements dv7 {
-    public static final v0e a = new Object();
+public final class v0e extends lce {
+    private static final v0e zzb;
+    private int zzd;
+    private String zze = "";
 
     static {
-        ksb.z(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, new jhd(1)), 2)), 3)));
+        v0e v0eVar = new v0e();
+        zzb = v0eVar;
+        lce.k(v0e.class, v0eVar);
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new nae(zzb);
+                }
+                return new v0e();
+            }
+            return new dle(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001ဈ\u0000", new Object[]{"zzd", "zze"});
         }
-        throw new ClassCastException();
+        return (byte) 1;
     }
 }

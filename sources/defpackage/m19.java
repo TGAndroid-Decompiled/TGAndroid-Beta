@@ -1,9 +1,4 @@
 package defpackage;
-
-import android.widget.FrameLayout;
-public final class m19 extends FrameLayout {
-    @Override
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
+public interface m19 {
+    Object mo15get();
 }

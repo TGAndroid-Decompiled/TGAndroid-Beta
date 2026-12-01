@@ -1,29 +1,32 @@
 package defpackage;
 
-import org.webrtc.AudioTrack;
 import org.webrtc.MediaStream;
 import org.webrtc.NativeLifecycleLock;
+import org.webrtc.VideoTrack;
 public final class q37 implements NativeLifecycleLock.NativePointerCallable {
     public final byte a;
     public final MediaStream b;
-    public final AudioTrack c;
+    public final long c;
+    public final VideoTrack d;
 
-    public q37(MediaStream mediaStream, AudioTrack audioTrack, byte b) {
+    public q37(MediaStream mediaStream, long j, VideoTrack videoTrack, byte b) {
         this.a = b;
         this.b = mediaStream;
-        this.c = audioTrack;
+        this.c = j;
+        this.d = videoTrack;
     }
 
     @Override
     public final Object call(long j) {
-        byte b = this.a;
-        AudioTrack audioTrack = this.c;
-        MediaStream mediaStream = this.b;
-        switch (b) {
+        Boolean lambda$addTrack$2;
+        Boolean lambda$addPreservedTrack$4;
+        switch (this.a) {
             case 0:
-                return MediaStream.d(mediaStream, audioTrack, j);
+                lambda$addTrack$2 = this.b.lambda$addTrack$2(this.c, this.d, j);
+                return lambda$addTrack$2;
             default:
-                return MediaStream.g(mediaStream, audioTrack, j);
+                lambda$addPreservedTrack$4 = this.b.lambda$addPreservedTrack$4(this.c, this.d, j);
+                return lambda$addPreservedTrack$4;
         }
     }
 }

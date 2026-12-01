@@ -1,88 +1,37 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Matrix;
-import android.os.SystemClock;
-import android.view.TextureView;
-import android.view.View;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import org.telegram.ui.Components.r;
-public final class ut5 extends TextureView {
-    public final byte a;
-    public final Object b;
+public final class ut5 extends ne0 {
+    public final te1 H;
+    public final Paint I;
+    public final r J;
 
-    public ut5(byte b, Context context, Object obj) {
+    public ut5(r rVar, Context context, Paint paint) {
         super(context);
-        this.a = b;
-        this.b = obj;
+        this.J = rVar;
+        this.I = paint;
+        this.H = new te1();
     }
 
     @Override
-    public final void invalidate() {
-        yt9 yt9Var;
-        switch (this.a) {
-            case 0:
-                r rVar = (r) this.b;
-                if (!rVar.K0 && (yt9Var = rVar.S) != null && yt9Var.a == 3) {
-                    rVar.K0 = true;
-                    try {
-                        rVar.I0 = SystemClock.elapsedRealtimeNanos();
-                        rVar.B();
-                    } finally {
-                        rVar.K0 = false;
-                    }
-                }
-                super.invalidate();
-                return;
-            default:
-                super.invalidate();
-                return;
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (!this.J.o0) {
+            return;
         }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 1:
-                View.MeasureSpec.getSize(i);
-                super.onMeasure(i, i2);
-                return;
-            case 2:
-                hua huaVar = (hua) this.b;
-                setMeasuredDimension(huaVar.g, huaVar.h);
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
-    }
-
-    @Override
-    public final void setTransform(Matrix matrix) {
-        switch (this.a) {
-            case 1:
-                super.setTransform(matrix);
-                qh4 qh4Var = ((id8) this.b).m0;
-                if (qh4Var != null) {
-                    int width = getWidth();
-                    int height = getHeight();
-                    jm0 jm0Var = qh4Var.J;
-                    if (jm0Var != null) {
-                        Matrix matrix2 = jm0Var.v;
-                        matrix.invert(matrix2);
-                        float f = width;
-                        float f2 = height;
-                        matrix2.preScale(f, f2);
-                        matrix2.postScale(1.0f / f, 1.0f / f2);
-                        jm0Var.c(matrix2);
-                        qh4Var.b(false, false, false);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                super.setTransform(matrix);
-                return;
-        }
+        float min = Math.min(getWidth(), getHeight()) * 0.5f;
+        RectF rectF = gl.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        canvas.drawRoundRect(rectF, min, min, this.I);
+        rectF.inset(gl.M(1.0f), gl.M(1.0f));
+        int width = getWidth();
+        te1 te1Var = this.H;
+        te1Var.f = width;
+        te1Var.a(min, canvas, rectF, null);
+        invalidate();
     }
 }

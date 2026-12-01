@@ -3,7 +3,7 @@ package defpackage;
 import java.util.HashMap;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.PhotoViewer;
-public final class a62 implements phc {
+public final class a62 implements shc {
     public final byte a = 1;
     public final boolean b;
     public final boolean c;

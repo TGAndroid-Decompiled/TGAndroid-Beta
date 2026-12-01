@@ -1,17 +1,10 @@
 package defpackage;
-public final class eud implements dv7 {
-    public static final eud a = new Object();
+public final class eud {
+    public static final eud c = new Object();
+    public volatile Thread a;
+    public volatile eud b;
 
-    static {
-        ksb.z(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, new lgd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public eud() {
+        kud.h.d(this, Thread.currentThread());
     }
 }

@@ -13,8 +13,8 @@ import org.telegram.messenger.Utilities;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
-public final class ob0 extends sra {
-    public final z49 m0;
+public final class ob0 extends vra {
+    public final c59 m0;
     public final yb0 n0;
     public boolean o0;
     public boolean p0;
@@ -26,7 +26,7 @@ public final class ob0 extends sra {
         super(context, null);
         this.s0 = yb0Var;
         this.n0 = yb0Var;
-        this.m0 = new z49((byte) 3);
+        this.m0 = new c59((byte) 3);
     }
 
     @Override
@@ -100,7 +100,7 @@ public final class ob0 extends sra {
         if (view != yb0Var.I) {
             aVar = ((e) yb0Var).actionBar;
             if (view == aVar && yb0Var.O > 0.0f) {
-                paint.setColor(zsb.w0(null, zsb.d6, false));
+                paint.setColor(ctb.w0(null, ctb.d6, false));
                 paint.setAlpha((int) (yb0Var.O * 255.0f));
                 canvas2 = canvas;
                 canvas2.drawRect(0.0f, 0.0f, view.getMeasuredWidth(), view.getMeasuredHeight(), paint);
@@ -148,9 +148,9 @@ public final class ob0 extends sra {
             if (yb0Var.V) {
                 yb0Var.m0(false, 0.0f);
                 yb0Var.a.setExpanded(false);
-                addView(yb0Var.a, 0, rxe.c(-1.0f, -1));
+                addView(yb0Var.a, 0, uxe.c(-1.0f, -1));
             } else {
-                yb0Var.r.addView(yb0Var.a, 0, rxe.c(-2.0f, -1));
+                yb0Var.r.addView(yb0Var.a, 0, uxe.c(-2.0f, -1));
             }
             gl.W2(yb0Var.getParentActivity(), yb0Var.getClassGuid());
         }
@@ -185,8 +185,8 @@ public final class ob0 extends sra {
             } else {
                 i3 = 0;
             }
-            ntb ntbVar = yb0Var.r;
-            ntbVar.setTranslationY((ntbVar.getTranslationY() + ((ViewGroup.MarginLayoutParams) yb0Var.r.getLayoutParams()).topMargin) - i3);
+            qtb qtbVar = yb0Var.r;
+            qtbVar.setTranslationY((qtbVar.getTranslationY() + ((ViewGroup.MarginLayoutParams) yb0Var.r.getLayoutParams()).topMargin) - i3);
             ((ViewGroup.MarginLayoutParams) yb0Var.r.getLayoutParams()).topMargin = i3;
             boolean z4 = yb0Var.M;
             if (!yb0Var.V) {

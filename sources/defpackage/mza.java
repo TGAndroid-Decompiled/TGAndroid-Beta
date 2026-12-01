@@ -1,38 +1,36 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.widget.FrameLayout;
-public final class mza implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final pza b;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+public final class mza extends k51 {
+    public final ysb Q;
+    public String R;
+    public int S;
 
-    public mza(pza pzaVar, byte b) {
-        this.a = b;
-        this.b = pzaVar;
+    public mza(Context context, ysb ysbVar) {
+        super(context);
+        this.Q = ysbVar;
+        aub.X(this, ctb.G6, ysbVar);
+        setTextSize(1, 14.0f);
+        setPadding(0, gl.M(4.0f), 0, gl.M(4.0f));
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        pza pzaVar = this.b;
-        switch (b) {
-            case 0:
-                pzaVar.z0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                pzaVar.d(pzaVar.b0);
-                return;
-            case 1:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float x = m00.x((float) Math.pow((floatValue * 2.0f) - 2.0f, 2.0d), 0.075f, floatValue, 1.0f);
-                pzaVar.A0 = x;
-                FrameLayout frameLayout = pzaVar.b;
-                frameLayout.setScaleX(x);
-                frameLayout.setScaleY(pzaVar.A0);
-                pzaVar.invalidate();
-                return;
-            default:
-                pzaVar.z0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                pzaVar.d(pzaVar.b0);
-                return;
+    public final void e(String str, int i, mwa mwaVar) {
+        q79 q79Var;
+        if (str == this.R && this.S == i) {
+            return;
         }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(zw3.m(str, getPaint().getFontMetricsInt(), false, null, 0));
+        SpannableStringBuilder append = spannableStringBuilder.append((CharSequence) " ");
+        String I0 = bc.I0(i);
+        if (mwaVar != null) {
+            q79Var = new q79(this, mwaVar, i, (byte) 13);
+        } else {
+            q79Var = null;
+        }
+        append.append((CharSequence) l51.b(I0, q79Var, this.Q, null));
+        setText(spannableStringBuilder);
+        this.R = str;
+        this.S = i;
     }
 }

@@ -6,7 +6,7 @@ public final class bb3 {
     public final ArrayList b;
     public final String c;
     public Integer d;
-    public n9f e;
+    public q9f e;
     public final int f;
     public final int g;
     public final byte h;

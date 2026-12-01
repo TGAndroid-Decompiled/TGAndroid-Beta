@@ -18,7 +18,7 @@ import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.FrameLayout;
 import java.util.HashSet;
-public class o51 extends FrameLayout implements pd6, ssb {
+public class o51 extends FrameLayout implements qd6, vsb {
     public int E;
     public boolean F;
     public int G;
@@ -29,7 +29,7 @@ public class o51 extends FrameLayout implements pd6, ssb {
     public float L;
     public ValueAnimator M;
     public boolean N;
-    public ae6 O;
+    public be6 O;
     public boolean P;
     public float Q;
     public boolean R;
@@ -38,7 +38,7 @@ public class o51 extends FrameLayout implements pd6, ssb {
     public float U;
     public ValueAnimator V;
     public int W;
-    public vsb a;
+    public ysb a;
     public boolean a0;
     public int b;
     public boolean b0;
@@ -64,7 +64,7 @@ public class o51 extends FrameLayout implements pd6, ssb {
     public boolean x;
     public boolean y;
 
-    public o51(vsb vsbVar, Context context, boolean z) {
+    public o51(ysb ysbVar, Context context, boolean z) {
         super(context);
         this.b = 8;
         q53 q53Var = q53.h;
@@ -79,24 +79,24 @@ public class o51 extends FrameLayout implements pd6, ssb {
         this.e0 = true;
         this.h0 = 255;
         this.s = z;
-        this.a = vsbVar;
-        c4f.b(this, 0.02f, 1.2f);
+        this.a = ysbVar;
+        f4f.b(this, 0.02f, 1.2f);
         View view = new View(context);
         this.r = view;
-        addView(view, rxe.c(-1.0f, -1));
+        addView(view, uxe.c(-1.0f, -1));
         if (z) {
             int M = gl.M(8.0f);
-            int i = zsb.Fi;
-            int v0 = zsb.v0(i, vsbVar);
+            int i = ctb.Fi;
+            int v0 = ctb.v0(i, ysbVar);
             this.E = v0;
-            ShapeDrawable b0 = zsb.b0(M, v0);
-            ttb M2 = xtb.M(i);
+            ShapeDrawable b0 = ctb.b0(M, v0);
+            wtb M2 = aub.M(i);
             setBackground(b0);
-            xtb.j(this, b0, M2, null, vsbVar);
+            aub.j(this, b0, M2, null, ysbVar);
         }
         Paint paint = new Paint(1);
         this.c = paint;
-        paint.setColor(zsb.v0(zsb.Ji, vsbVar));
+        paint.setColor(ctb.v0(ctb.Ji, ysbVar));
         gn gnVar = new gn(true, true, false, false, true);
         this.d = gnVar;
         gnVar.n(0.3f, 250L, q53Var);
@@ -147,7 +147,7 @@ public class o51 extends FrameLayout implements pd6, ssb {
             return;
         }
         int i2 = this.b;
-        view.setBackground(zsb.Y(i, i2, i2));
+        view.setBackground(ctb.Y(i, i2, i2));
     }
 
     @Override
@@ -187,26 +187,26 @@ public class o51 extends FrameLayout implements pd6, ssb {
             f = 1.0f;
         }
         this.h = f;
-        gnVar.t(ue6.E(i, ' '), z, true);
+        gnVar.t(ve6.E(i, ' '), z, true);
         invalidate();
     }
 
     public final void d() {
         int i;
-        ShapeDrawable b0 = zsb.b0(gl.M(this.b), this.E);
+        ShapeDrawable b0 = ctb.b0(gl.M(this.b), this.E);
         if (this.y) {
             setBackground(b0);
             return;
         }
         if (this.x) {
-            i = zsb.ob;
+            i = ctb.ob;
         } else {
-            i = zsb.Fi;
+            i = ctb.Fi;
         }
-        ttb M = xtb.M(i);
-        vsb vsbVar = this.a;
+        wtb M = aub.M(i);
+        ysb ysbVar = this.a;
         setBackground(b0);
-        xtb.j(this, b0, M, null, vsbVar);
+        aub.j(this, b0, M, null, ysbVar);
     }
 
     @Override
@@ -218,7 +218,7 @@ public class o51 extends FrameLayout implements pd6, ssb {
         this.x = true;
         setFilled(true);
         if (!this.y) {
-            this.E = zsb.v0(zsb.ob, this.a);
+            this.E = ctb.v0(ctb.ob, this.a);
             d();
         }
         updateColors();
@@ -325,25 +325,25 @@ public class o51 extends FrameLayout implements pd6, ssb {
         int i2 = 0;
         if (this.P) {
             boolean z2 = this.R;
-            ae6 ae6Var = this.O;
+            be6 be6Var = this.O;
             if (z2) {
-                if (ae6Var == null) {
-                    ae6 ae6Var2 = new ae6(this.a);
-                    this.O = ae6Var2;
-                    ae6Var2.setCallback(this);
-                    ae6 ae6Var3 = this.O;
-                    ae6Var3.t = 2.0f;
-                    ae6Var3.D = true;
-                    ae6Var3.x.setStrokeWidth(0.0f);
-                    this.O.f(zsb.p1(0.02f, -1), zsb.p1(0.375f, -1));
+                if (be6Var == null) {
+                    be6 be6Var2 = new be6(this.a);
+                    this.O = be6Var2;
+                    be6Var2.setCallback(this);
+                    be6 be6Var3 = this.O;
+                    be6Var3.t = 2.0f;
+                    be6Var3.D = true;
+                    be6Var3.x.setStrokeWidth(0.0f);
+                    this.O.f(ctb.p1(0.02f, -1), ctb.p1(0.375f, -1));
                 }
-                ae6 ae6Var4 = this.O;
-                ae6Var4.c = -1L;
-                ae6Var4.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
+                be6 be6Var4 = this.O;
+                be6Var4.c = -1L;
+                be6Var4.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
                 this.O.j(this.b);
                 this.O.draw(canvas);
-            } else if (ae6Var != null) {
-                ae6Var.a();
+            } else if (be6Var != null) {
+                be6Var.a();
                 this.O.draw(canvas);
                 if (this.O.c()) {
                     this.O.b = -1L;
@@ -401,7 +401,7 @@ public class o51 extends FrameLayout implements pd6, ssb {
             gn gnVar2 = this.f;
             float b = b(gnVar2.c() + gl.M(15.66f), e) + c + f;
             Rect rect = gl.Q;
-            rect.set((int) (((getMeasuredWidth() - b) - getWidth()) / 2.0f), (int) (((getMeasuredHeight() - gnVar.e) / 2.0f) - gl.M(1.0f)), (int) nf4.e(getMeasuredWidth() - b, getWidth(), 2.0f, c), (int) (((getMeasuredHeight() + gnVar.e) / 2.0f) - gl.M(1.0f)));
+            rect.set((int) (((getMeasuredWidth() - b) - getWidth()) / 2.0f), (int) (((getMeasuredHeight() - gnVar.e) / 2.0f) - gl.M(1.0f)), (int) of4.e(getMeasuredWidth() - b, getWidth(), 2.0f, c), (int) (((getMeasuredHeight() + gnVar.e) / 2.0f) - gl.M(1.0f)));
             rect.offset(0, (int) ((-gl.M(7.0f)) * this.L));
             gnVar.C = (int) (gl.S1(0.5f, 1.0f, this.d0) * (1.0f - this.Q) * this.h0);
             gnVar.setBounds(rect);
@@ -409,7 +409,7 @@ public class o51 extends FrameLayout implements pd6, ssb {
             if (this.N) {
                 gn gnVar3 = this.e;
                 b = gnVar3.c();
-                rect.set((int) (((getMeasuredWidth() - b) - getWidth()) / 2.0f), (int) (((getMeasuredHeight() - gnVar3.e) / 2.0f) - gl.M(1.0f)), (int) nf4.e(getMeasuredWidth() - b, getWidth(), 2.0f, b), (int) (((getMeasuredHeight() + gnVar3.e) / 2.0f) - gl.M(1.0f)));
+                rect.set((int) (((getMeasuredWidth() - b) - getWidth()) / 2.0f), (int) (((getMeasuredHeight() - gnVar3.e) / 2.0f) - gl.M(1.0f)), (int) of4.e(getMeasuredWidth() - b, getWidth(), 2.0f, b), (int) (((getMeasuredHeight() + gnVar3.e) / 2.0f) - gl.M(1.0f)));
                 rect.offset(0, gl.M(11.0f));
                 canvas.save();
                 float S12 = gl.S1(0.1f, 1.0f, this.L);
@@ -467,7 +467,7 @@ public class o51 extends FrameLayout implements pd6, ssb {
                 f4 = 0.0f;
             }
             rect.offset(-gl.M(f4), -gl.M(0.4f));
-            float z6 = nf4.z(1.0f, this.Q, this.h0, e);
+            float z6 = of4.z(1.0f, this.Q, this.h0, e);
             if (this.I) {
                 f3 = 1.0f;
             }
@@ -531,14 +531,14 @@ public class o51 extends FrameLayout implements pd6, ssb {
             this.y = true;
             int M = gl.M(this.b);
             this.E = i;
-            setBackground(zsb.b0(M, i));
+            setBackground(ctb.b0(M, i));
             return;
         }
         this.F = true;
         this.d.u(i);
-        int p1 = zsb.p1(0.1f, i);
+        int p1 = ctb.p1(0.1f, i);
         int i2 = this.b;
-        this.r.setBackground(zsb.Y(p1, i2, i2));
+        this.r.setBackground(ctb.Y(p1, i2, i2));
     }
 
     public void setCountFilled(boolean z) {
@@ -689,7 +689,7 @@ public class o51 extends FrameLayout implements pd6, ssb {
         gn gnVar = this.d;
         gnVar.u(i);
         if (!this.s) {
-            setRippleColor(zsb.p1(0.1f, gnVar.a.getColor()));
+            setRippleColor(ctb.p1(0.1f, gnVar.a.getColor()));
         }
     }
 
@@ -709,11 +709,11 @@ public class o51 extends FrameLayout implements pd6, ssb {
         int i2;
         if (!this.y) {
             if (this.x) {
-                i2 = zsb.ob;
+                i2 = ctb.ob;
             } else {
-                i2 = zsb.Fi;
+                i2 = ctb.Fi;
             }
-            this.E = zsb.v0(i2, this.a);
+            this.E = ctb.v0(i2, this.a);
         }
         boolean z = this.F;
         gn gnVar = this.d;
@@ -722,35 +722,35 @@ public class o51 extends FrameLayout implements pd6, ssb {
             if (i3 < 0) {
                 if (this.s) {
                     if (this.x) {
-                        i3 = zsb.pb;
+                        i3 = ctb.pb;
                     } else {
-                        i3 = zsb.Ji;
+                        i3 = ctb.Ji;
                     }
                 } else {
-                    i3 = zsb.Fi;
+                    i3 = ctb.Fi;
                 }
             }
-            gnVar.u(zsb.v0(i3, this.a));
+            gnVar.u(ctb.v0(i3, this.a));
         }
         if (this.s) {
-            setRippleColor(zsb.v0(zsb.i6, this.a));
+            setRippleColor(ctb.v0(ctb.i6, this.a));
         } else if (!this.F) {
-            setRippleColor(zsb.p1(0.1f, gnVar.a.getColor()));
+            setRippleColor(ctb.p1(0.1f, gnVar.a.getColor()));
         }
         if (!this.F) {
             if (this.s) {
                 if (this.x) {
-                    i = zsb.pb;
+                    i = ctb.pb;
                 } else {
-                    i = zsb.Ji;
+                    i = ctb.Ji;
                 }
             } else {
-                i = zsb.Fi;
+                i = ctb.Fi;
             }
-            this.e.u(zsb.v0(i, this.a));
+            this.e.u(ctb.v0(i, this.a));
         }
         this.f.u(this.E);
-        this.c.setColor(zsb.v0(zsb.Ji, this.a));
+        this.c.setColor(ctb.v0(ctb.Ji, this.a));
         invalidate();
     }
 
@@ -766,7 +766,7 @@ public class o51 extends FrameLayout implements pd6, ssb {
     public final void addColorKeys(HashSet hashSet) {
     }
 
-    public o51(Context context, vsb vsbVar) {
-        this(vsbVar, context, true);
+    public o51(Context context, ysb ysbVar) {
+        this(ysbVar, context, true);
     }
 }

@@ -4,23 +4,32 @@ import org.telegram.messenger.voip.GroupCallMessage;
 import org.telegram.messenger.voip.GroupCallMessagesController;
 public final class yc5 implements Runnable {
     public final byte a;
-    public final GroupCallMessage b;
+    public final GroupCallMessagesController b;
+    public final long c;
+    public final GroupCallMessage d;
 
-    public yc5(GroupCallMessage groupCallMessage, byte b) {
+    public yc5(GroupCallMessagesController groupCallMessagesController, long j, GroupCallMessage groupCallMessage, byte b) {
         this.a = b;
-        this.b = groupCallMessage;
+        this.b = groupCallMessagesController;
+        this.c = j;
+        this.d = groupCallMessage;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        GroupCallMessage groupCallMessage = this.b;
+        GroupCallMessage groupCallMessage = this.d;
+        long j = this.c;
+        GroupCallMessagesController groupCallMessagesController = this.b;
         switch (b) {
             case 0:
-                groupCallMessage.notifyStateUpdate();
+                GroupCallMessagesController.b(groupCallMessagesController, j, groupCallMessage);
+                return;
+            case 1:
+                GroupCallMessagesController.g(groupCallMessagesController, j, groupCallMessage);
                 return;
             default:
-                GroupCallMessagesController.lambda$sendCallMessage$4(groupCallMessage);
+                GroupCallMessagesController.f(groupCallMessagesController, j, groupCallMessage);
                 return;
         }
     }

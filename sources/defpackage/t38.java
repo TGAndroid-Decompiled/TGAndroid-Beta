@@ -1,85 +1,118 @@
 package defpackage;
 
 import android.content.Context;
-import android.content.DialogInterface;
-import android.os.Bundle;
-import android.util.Base64;
-import org.json.JSONObject;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-public final class t38 implements l33 {
-    public final pk6 a;
-    public final Context b;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class t38 extends FrameLayout implements vsb {
+    public boolean a;
+    public int b;
     public final int c;
+    public final ysb d;
+    public final FrameLayout e;
+    public final ne0 f;
+    public final TextView h;
+    public final TextView n;
+    public final ImageView r;
+    public boolean s;
+    public String w;
 
-    public t38(pk6 pk6Var, Context context, int i) {
-        this.a = pk6Var;
-        this.b = context;
+    public t38(int i, ysb ysbVar, Context context) {
+        super(context);
         this.c = i;
+        this.d = ysbVar;
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.e = frameLayout;
+        addView(frameLayout, uxe.d(36, 36.0f, 19, 18.5f, 0.0f, 0.0f, 0.0f));
+        ne0 ne0Var = new ne0(context);
+        this.f = ne0Var;
+        ne0Var.setImageResource(2131232040);
+        a();
+        frameLayout.addView(ne0Var, uxe.e(36, 36, 17));
+        TextView b = u5f.b(context, 15.0f, ctb.G6, true, null);
+        this.h = b;
+        b.setSingleLine();
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        b.setEllipsize(truncateAt);
+        addView(b, uxe.d(-1, -2.0f, 55, 72.0f, 8.0f, 46.0f, 0.0f));
+        int i2 = ctb.y6;
+        TextView b2 = u5f.b(context, 13.0f, i2, false, null);
+        this.n = b2;
+        b2.setSingleLine();
+        b2.setEllipsize(truncateAt);
+        addView(b2, uxe.d(-1, -2.0f, 55, 72.0f, 31.0f, 46.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.r = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(2131231250);
+        aub.s(imageView, i2, null, PorterDuff.Mode.SRC_IN);
+        int i3 = ctb.i6;
+        rf0 f0 = ctb.f0(ctb.v0(i3, ysbVar), 1, -1);
+        wtb M = aub.M(i3);
+        imageView.setBackground(f0);
+        aub.j(imageView, f0, null, M, ysbVar);
+        addView(imageView, uxe.d(32, 32.0f, 21, 0.0f, 0.0f, 13.0f, 0.0f));
+    }
+
+    public final void a() {
+        this.b = ctb.p1(0.3f, ctb.v0(ctb.G6, this.d));
+        this.a = true;
+        this.f.setColorFilter(new PorterDuffColorFilter(this.b, PorterDuff.Mode.SRC_IN));
     }
 
     @Override
-    public final void a(Object obj) {
-        mx4 mx4Var = (mx4) obj;
-        boolean z = mx4Var instanceof pq7;
-        pk6 pk6Var = this.a;
-        if (z) {
-            pk6Var.a(0L, null, "EMPTY");
-        } else if (mx4Var instanceof jx4) {
-            pk6Var.a(0L, null, "CANCELLED");
-        } else if (mx4Var instanceof nx4) {
-            pk6Var.a(0L, null, "CANCELLED");
-        } else if (mx4Var != null) {
-            pk6Var.a(0L, null, mx4Var.getMessage());
-        }
-    }
-
-    @Override
-    public final void onResult(Object obj) {
-        final pk6 pk6Var = this.a;
-        i33 i33Var = ((px4) obj).a;
-        TL_account.finishPasskeyLogin finishpasskeylogin = new TL_account.finishPasskeyLogin();
-        finishpasskeylogin.credential = new TL_account.inputPasskeyCredentialPublicKey();
-        try {
-            JSONObject jSONObject = new JSONObject(((Bundle) i33Var.a).getString("androidx.credentials.BUNDLE_KEY_AUTHENTICATION_RESPONSE_JSON"));
-            finishpasskeylogin.credential.id = jSONObject.getString("id");
-            finishpasskeylogin.credential.raw_id = jSONObject.getString("rawId");
-            JSONObject jSONObject2 = jSONObject.getJSONObject("response");
-            TL_account.inputPasskeyResponseLogin inputpasskeyresponselogin = new TL_account.inputPasskeyResponseLogin();
-            TLRPC.TL_dataJSON tL_dataJSON = new TLRPC.TL_dataJSON();
-            inputpasskeyresponselogin.client_data = tL_dataJSON;
-            tL_dataJSON.data = new String(Base64.decode(jSONObject2.getString("clientDataJSON"), 8));
-            inputpasskeyresponselogin.authenticator_data = Base64.decode(jSONObject2.getString("authenticatorData"), 8);
-            inputpasskeyresponselogin.signature = Base64.decode(jSONObject2.getString("signature"), 8);
-            String str = new String(Base64.decode(jSONObject2.getString("userHandle"), 8));
-            inputpasskeyresponselogin.user_handle = str;
-            int parseInt = Integer.parseInt(str.split(":")[0]);
-            final long parseLong = Long.parseLong(inputpasskeyresponselogin.user_handle.split(":")[1]);
-            finishpasskeylogin.credential.response = inputpasskeyresponselogin;
-            hd hdVar = new hd(3, null, this.b);
-            hdVar.q(500L);
-            int i = this.c;
-            if (parseInt != ConnectionsManager.getInstance(i).getCurrentDatacenterId()) {
-                int currentDatacenterId = ConnectionsManager.getInstance(i).getCurrentDatacenterId();
-                long currentAuthKeyId = ConnectionsManager.getInstance(i).getCurrentAuthKeyId();
-                ConnectionsManager.getInstance(i).setDefaultDatacenterId(parseInt);
-                finishpasskeylogin.flags |= 1;
-                finishpasskeylogin.from_dc_id = currentDatacenterId;
-                finishpasskeylogin.from_auth_key_id = currentAuthKeyId;
+    public final void onDraw(Canvas canvas) {
+        float f;
+        super.onDraw(canvas);
+        if (this.s) {
+            Paint U0 = ctb.U0("paintDivider", this.d);
+            if (U0 == null) {
+                U0 = ctb.j0;
             }
-            final int sendRequestTyped = ConnectionsManager.getInstance(i).sendRequestTyped(finishpasskeylogin, new hc((byte) 0), new wx4(hdVar, pk6Var, parseLong, (byte) 4), parseInt, 72);
-            final int i2 = this.c;
-            hdVar.setOnCancelListener(new DialogInterface.OnCancelListener() {
-                @Override
-                public final void onCancel(DialogInterface dialogInterface) {
-                    ConnectionsManager.getInstance(i2).cancelRequest(sendRequestTyped, true);
-                    pk6Var.a(Long.valueOf(parseLong), null, "CANCELLED");
-                }
-            });
-        } catch (Exception e) {
-            zd4.g(e, true);
-            pk6Var.a(0L, null, e.getMessage());
+            Paint paint = U0;
+            float f2 = 72.0f;
+            if (ve6.a0) {
+                f = 0.0f;
+            } else {
+                f = 72.0f;
+            }
+            float M = gl.M(f);
+            float measuredHeight = getMeasuredHeight() - 1;
+            int width = getWidth();
+            if (!ve6.a0) {
+                f2 = 0.0f;
+            }
+            canvas.drawRect(M, measuredHeight, width - gl.M(f2), getMeasuredHeight(), paint);
         }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(56.0f), 1073741824));
+    }
+
+    @Override
+    public final void updateColors() {
+        ne0 ne0Var;
+        int p1;
+        try {
+            if (this.a && (ne0Var = this.f) != null && (p1 = ctb.p1(0.3f, ctb.v0(ctb.G6, this.d))) != this.b) {
+                this.b = p1;
+                ne0Var.setColorFilter(new PorterDuffColorFilter(p1, PorterDuff.Mode.SRC_IN));
+            }
+        } catch (Exception e) {
+            ae4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

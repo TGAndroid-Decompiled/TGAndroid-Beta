@@ -1,42 +1,116 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import android.text.Editable;
+import android.text.TextWatcher;
+import java.util.HashMap;
+import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.p;
-public final class x68 implements f78 {
-    public final p a;
+public final class x68 implements TextWatcher {
+    public final byte a;
+    public final p b;
 
-    public x68(p pVar) {
-        this.a = pVar;
+    public x68(p pVar, byte b) {
+        this.a = b;
+        this.b = pVar;
     }
 
     @Override
-    public final void a(TL_account.Password password) {
-        this.a.b0 = password;
-    }
-
-    @Override
-    public final void b() {
-        this.a.g0 = null;
-    }
-
-    @Override
-    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
-        p pVar = this.a;
-        f78 f78Var = pVar.U;
-        if (f78Var != null) {
-            f78Var.c(str, str2, z, tL_inputPaymentCredentialsGooglePay, tL_paymentSavedCredentialsCard);
+    public final void afterTextChanged(Editable editable) {
+        boolean z;
+        String str;
+        String str2;
+        byte b = this.a;
+        p pVar = this.b;
+        switch (b) {
+            case 0:
+                if (pVar.d0 != 0 && editable.length() == pVar.d0) {
+                    pVar.F0(false);
+                    return;
+                }
+                return;
+            default:
+                HashMap hashMap = pVar.c;
+                if (!pVar.n0) {
+                    pVar.n0 = true;
+                    String h = ob8.h(pVar.f[8].getText().toString(), false);
+                    pVar.f[8].setText(h);
+                    gj5 gj5Var = (gj5) pVar.f[9];
+                    if (h.length() == 0) {
+                        gj5Var.setHintText((String) null);
+                        gj5Var.setHint(ve6.M0(2131747091, null));
+                    } else {
+                        int i = 4;
+                        if (h.length() > 4) {
+                            while (true) {
+                                if (i >= 1) {
+                                    String substring = h.substring(0, i);
+                                    if (((String) hashMap.get(substring)) != null) {
+                                        pVar.f[8].setText(substring);
+                                        str = h.substring(i) + pVar.f[9].getText().toString();
+                                        h = substring;
+                                        z = true;
+                                    } else {
+                                        i--;
+                                    }
+                                } else {
+                                    z = false;
+                                    str = null;
+                                }
+                            }
+                            if (!z) {
+                                str = h.substring(1) + pVar.f[9].getText().toString();
+                                EditTextBoldCursor editTextBoldCursor = pVar.f[8];
+                                h = h.substring(0, 1);
+                                editTextBoldCursor.setText(h);
+                            }
+                        } else {
+                            z = false;
+                            str = null;
+                        }
+                        String str3 = (String) hashMap.get(h);
+                        if (str3 != null && pVar.a.indexOf(str3) != -1 && (str2 = (String) pVar.d.get(h)) != null) {
+                            gj5Var.setHintText(str2.replace('X', (char) 8211));
+                            gj5Var.setHint((CharSequence) null);
+                        } else {
+                            gj5Var.setHintText((String) null);
+                            gj5Var.setHint(ve6.M0(2131747091, null));
+                        }
+                        if (!z) {
+                            EditTextBoldCursor editTextBoldCursor2 = pVar.f[8];
+                            editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
+                        }
+                        if (str != null) {
+                            gj5Var.requestFocus();
+                            gj5Var.setText(str);
+                            gj5Var.setSelection(gj5Var.length());
+                        }
+                    }
+                    pVar.n0 = false;
+                    return;
+                }
+                return;
         }
-        if (pVar.T0) {
-            pVar.removeSelfFromStack();
-        }
-        if (pVar.U != null) {
-            return true;
-        }
-        return false;
     }
 
     @Override
-    public final void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo) {
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

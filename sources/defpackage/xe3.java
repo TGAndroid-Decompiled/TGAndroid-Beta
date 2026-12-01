@@ -1,4 +1,4 @@
 package defpackage;
 public interface xe3 {
-    void f(k19 k19Var);
+    void f(n19 n19Var);
 }

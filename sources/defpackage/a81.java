@@ -32,7 +32,7 @@ public final class a81 extends v71 {
                 } else {
                     z = false;
                 }
-                arrayList.add(new rr6(0, path, 0, z, 0, 0));
+                arrayList.add(new sr6(0, path, 0, z, 0, 0));
                 i++;
             } else {
                 return;
@@ -41,15 +41,15 @@ public final class a81 extends v71 {
     }
 
     @Override
-    public final void t(vc9 vc9Var, int i) {
+    public final void t(yc9 yc9Var, int i) {
         boolean z;
         boolean z2;
         String name;
         String str;
         float f;
-        View view = vc9Var.a;
+        View view = yc9Var.a;
         z71 z71Var = (z71) view;
-        uja ujaVar = (uja) z71Var.b.getChildAt(0);
+        xja xjaVar = (xja) z71Var.b.getChildAt(0);
         ArrayList arrayList = this.e;
         o71 o71Var = ((b81) arrayList.get(i)).d;
         if (o71Var == view.getTag()) {
@@ -67,12 +67,12 @@ public final class a81 extends v71 {
         long lastModified = file.lastModified();
         String str2 = null;
         if (o71Var.h == 5) {
-            name = ue6.M0(2131753926, null);
+            name = ve6.M0(2131753926, null);
         } else {
             name = file.getName();
         }
         String str3 = name;
-        String s = ue6.s(lastModified / 1000, true);
+        String s = ve6.s(lastModified / 1000, true);
         String name2 = file.getName();
         Pattern pattern = Utilities.a;
         int lastIndexOf = name2.lastIndexOf(46);
@@ -84,11 +84,11 @@ public final class a81 extends v71 {
         if (str != null) {
             str2 = str.toUpperCase();
         }
-        ujaVar.d(str3, s, str2, null, 0, z2);
+        xjaVar.d(str3, s, str2, null, 0, z2);
         if (!z) {
-            ujaVar.setPhoto(file.getPath());
+            xjaVar.setPhoto(file.getPath());
         }
-        ne0 imageView = ujaVar.getImageView();
+        ne0 imageView = xjaVar.getImageView();
         if (o71Var.h == 5) {
             f = 20.0f;
         } else {
@@ -101,10 +101,10 @@ public final class a81 extends v71 {
     }
 
     @Override
-    public final vc9 x(ViewGroup viewGroup, int i) {
+    public final yc9 x(ViewGroup viewGroup, int i) {
         z71 z71Var = new z71(this, viewGroup.getContext(), (byte) 0);
         z71Var.e = (byte) 2;
-        z71Var.b.addView(new uja(3, null, viewGroup.getContext()));
-        return new vc9(z71Var);
+        z71Var.b.addView(new xja(3, null, viewGroup.getContext()));
+        return new yc9(z71Var);
     }
 }

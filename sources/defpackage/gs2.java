@@ -1,13 +1,13 @@
 package defpackage;
 
 import java.util.List;
-public final class gs2 implements cda {
-    public final cda a;
-    public final or5 b;
+public final class gs2 implements fda {
+    public final fda a;
+    public final pr5 b;
 
-    public gs2(cda cdaVar, List list) {
-        this.a = cdaVar;
-        this.b = or5.q(list);
+    public gs2(fda fdaVar, List list) {
+        this.a = fdaVar;
+        this.b = pr5.q(list);
     }
 
     @Override
@@ -21,8 +21,8 @@ public final class gs2 implements cda {
     }
 
     @Override
-    public final boolean r(ce6 ce6Var) {
-        return this.a.r(ce6Var);
+    public final boolean r(de6 de6Var) {
+        return this.a.r(de6Var);
     }
 
     @Override

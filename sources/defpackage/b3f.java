@@ -1,32 +1,17 @@
 package defpackage;
-public final class b3f implements j4f {
-    public j4f[] a;
+public final class b3f implements gv7 {
+    public static final b3f a = new Object();
 
-    @Override
-    public final boolean zza(Class cls) {
-        for (j4f j4fVar : this.a) {
-            if (j4fVar.zza(cls)) {
-                return true;
-            }
-        }
-        return false;
+    static {
+        nsb.z(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, new kqd(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
     @Override
-    public final x6f zzb(Class cls) {
-        j4f[] j4fVarArr;
-        String str;
-        for (j4f j4fVar : this.a) {
-            if (j4fVar.zza(cls)) {
-                return j4fVar.zzb(cls);
-            }
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
         }
-        String name = cls.getName();
-        if (name.length() != 0) {
-            str = "No factory is available for message type: ".concat(name);
-        } else {
-            str = new String("No factory is available for message type: ");
-        }
-        throw new UnsupportedOperationException(str);
+        throw new ClassCastException();
     }
 }

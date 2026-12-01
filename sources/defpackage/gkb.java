@@ -1,95 +1,35 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class gkb extends Drawable {
-    public boolean a;
-    public final lm b;
-    public final Drawable c;
-    public final Drawable d;
-    public int e = 255;
+import android.text.StaticLayout;
+import java.util.ArrayList;
+public final class gkb {
+    public final ysb a;
+    public StaticLayout b;
+    public final ArrayList c = new ArrayList(2);
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
 
-    public gkb(yc2 yc2Var) {
-        this.b = new lm(420L, yc2Var, q53.h);
-        this.c = yc2Var.getContext().getResources().getDrawable(2131232795);
-        this.d = yc2Var.getContext().getResources().getDrawable(2131232796);
+    public gkb(ysb ysbVar) {
+        this.a = ysbVar;
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        Drawable drawable = this.d;
-        drawable.setBounds(bounds);
-        drawable.setAlpha(this.e);
-        drawable.draw(canvas);
-        float d = this.b.d(this.a);
-        float centerX = getBounds().centerX();
-        float centerY = getBounds().centerY();
-        float width = getBounds().width();
-        canvas.save();
-        if (d < 0.5f) {
-            float abs = Math.abs(d - 0.5f) + 0.5f;
-            canvas.scale(abs, abs, centerX, centerY);
+    public static void b(StringBuilder sb, int i, boolean z) {
+        if (sb.length() > 0) {
+            if (z) {
+                sb.append(' ');
+                sb.append(ve6.M0(2131743990, null));
+                sb.append(' ');
+            } else {
+                sb.append(", ");
+            }
         }
-        canvas.save();
-        int i = (d > 0.5f ? 1 : (d == 0.5f ? 0 : -1));
-        if (i > 0) {
-            float abs2 = Math.abs(d - 0.5f) + 0.5f;
-            float f = -abs2;
-            float f2 = width * 0.32f;
-            canvas.scale(f, f, getBounds().left + f2, getBounds().bottom - f2);
-            float f3 = 1.0f - abs2;
-            canvas.translate((-width) * f3 * 0.4f, f3 * width * 0.4f);
-        }
-        Rect bounds2 = getBounds();
-        Drawable drawable2 = this.c;
-        drawable2.setBounds(bounds2);
-        drawable2.setAlpha(this.e);
-        drawable2.draw(canvas);
-        canvas.restore();
-        canvas.save();
-        if (i > 0) {
-            float f4 = -(Math.abs(d - 0.5f) + 0.5f);
-            float f5 = 0.32f * width;
-            canvas.scale(f4, f4, getBounds().right - f5, getBounds().top + f5);
-        }
-        canvas.rotate(180.0f, centerX, centerY);
-        if (i > 0) {
-            float abs3 = 1.0f - (Math.abs(d - 0.5f) + 0.5f);
-            canvas.translate((-width) * abs3 * 0.4f, width * abs3 * 0.4f);
-        }
-        drawable2.setBounds(getBounds());
-        drawable2.setAlpha(this.e);
-        drawable2.draw(canvas);
-        canvas.restore();
-        canvas.restore();
+        sb.append(ve6.M0(i, null));
     }
 
-    @Override
-    public final int getIntrinsicHeight() {
-        return this.c.getIntrinsicHeight();
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return this.c.getIntrinsicWidth();
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.e = i;
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.c.setColorFilter(colorFilter);
-        this.d.setColorFilter(colorFilter);
+    public final void a(defpackage.a87 r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gkb.a(a87):void");
     }
 }

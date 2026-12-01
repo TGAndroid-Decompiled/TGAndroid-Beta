@@ -1,34 +1,30 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-public final class i3b extends ClickableSpan {
-    public final yx0[] a;
-    public final Context b;
-    public final boolean c;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import androidx.recyclerview.widget.RecyclerView;
+public final class i3b implements vpa {
+    public final byte a;
+    public final b45 b;
 
-    public i3b(yx0[] yx0VarArr, Context context, boolean z) {
-        this.a = yx0VarArr;
-        this.b = context;
-        this.c = z;
+    public i3b(b45 b45Var, byte b) {
+        this.a = b;
+        this.b = b45Var;
     }
 
     @Override
-    public final void onClick(View view) {
-        int i;
-        this.a[0].dismiss();
-        if (this.c) {
-            i = 2131744576;
-        } else {
-            i = 2131744573;
+    public final void a(Canvas canvas, RectF rectF, RecyclerView recyclerView) {
+        byte b = this.a;
+        b45 b45Var = this.b;
+        switch (b) {
+            case 0:
+                tb9 tb9Var = (tb9) recyclerView;
+                fl0.a(tb9Var, canvas, rectF, tb9Var, b45Var);
+                return;
+            default:
+                tb9 tb9Var2 = (tb9) recyclerView;
+                fl0.a(tb9Var2, canvas, rectF, tb9Var2, b45Var);
+                return;
         }
-        y01.u(this.b, ue6.M0(i, null));
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(false);
     }
 }

@@ -1,112 +1,141 @@
 package defpackage;
 
-import android.graphics.ColorFilter;
-import android.graphics.Outline;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class ml9 extends Drawable implements Drawable.Callback {
-    public final Drawable a;
-    public final Paint b;
-    private final Path c;
-    public final RectF d;
-    public final Outline e;
-    public boolean f;
-    public final boolean h;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.ViewPropertyAnimator;
+import android.widget.ImageView;
+import java.util.HashSet;
+public final class ml9 extends ImageView implements vsb {
+    public final int a;
+    public int b;
+    public boolean c;
+    public boolean d;
+    public byte e;
+    public int f;
+    public final ysb h;
     public boolean n;
+    public boolean r;
+    public boolean s;
 
-    public ml9(Drawable drawable) {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.c = new Path();
-        this.d = new RectF();
-        this.e = new Outline();
-        this.f = true;
-        this.a = drawable;
-        drawable.setCallback(this);
-        paint.setColor(0);
-        this.h = true;
-        a(zsb.I.o());
-    }
-
-    public final void a(boolean z) {
-        float f;
-        this.n = z;
-        float M = gl.M(12.0f);
-        float M2 = gl.M(4.0f);
-        if (z) {
-            f = 0.3f;
-        } else {
-            f = 0.1f;
+    public ml9(int i, ysb ysbVar, Context context) {
+        super(context);
+        this.e = (byte) 20;
+        this.f = ctb.d6;
+        this.n = true;
+        this.s = true;
+        this.b = i;
+        this.a = i;
+        this.h = ysbVar;
+        if (i != 0) {
+            setImageResource(i);
         }
-        this.b.setShadowLayer(M, 0.0f, M2, zsb.p1(f, -16777216));
+        setScaleType(ImageView.ScaleType.CENTER);
+        f4f.a(this);
+        updateColors();
+    }
+
+    public final void a() {
+        e(this.a);
     }
 
     @Override
-    public final void draw(android.graphics.Canvas r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ml9.draw(android.graphics.Canvas):void");
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(ctb.Fi));
+        hashSet.add(Integer.valueOf(ctb.G6));
+        hashSet.add(Integer.valueOf(ctb.i6));
+        hashSet.add(Integer.valueOf(this.f));
+    }
+
+    public final void b() {
+        if (!this.s) {
+            return;
+        }
+        this.s = false;
+        updateColors();
+    }
+
+    public final void c(int i) {
+        if (this.f == i) {
+            return;
+        }
+        this.f = i;
+        updateColors();
+    }
+
+    public final void d() {
+        this.c = true;
+        ol9 ol9Var = new ol9(getContext(), this.b);
+        ol9Var.d = this.f;
+        ol9Var.a(this.d);
+        setImageDrawable(ol9Var);
+    }
+
+    public final void e(int i) {
+        if (this.b == i) {
+            return;
+        }
+        this.b = i;
+        if (this.c) {
+            ol9 ol9Var = new ol9(getContext(), i);
+            ol9Var.d = this.f;
+            ol9Var.a(this.d);
+            gl.N3(this, ol9Var);
+            return;
+        }
+        gl.M3(this, i);
     }
 
     @Override
-    public final int getOpacity() {
-        return -3;
+    public void setEnabled(boolean z) {
+        float f;
+        if (this.n == z) {
+            return;
+        }
+        setClickable(z);
+        ViewPropertyAnimator animate = animate();
+        this.n = z;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.5f;
+        }
+        animate.alpha(f).setDuration(320L).setInterpolator(q53.h).start();
+    }
+
+    public void setPremiumLocked(boolean z) {
+        this.d = z;
+        if (getDrawable() instanceof ol9) {
+            ((ol9) getDrawable()).a(z);
+        }
     }
 
     @Override
-    public final void invalidateDrawable(Drawable drawable) {
-        invalidateSelf();
+    public void setSelected(boolean z) {
+        if (this.r == z) {
+            return;
+        }
+        this.r = z;
+        updateColors();
     }
 
     @Override
-    public final boolean isStateful() {
-        return this.a.isStateful();
-    }
-
-    @Override
-    public final void jumpToCurrentState() {
-        this.a.jumpToCurrentState();
-    }
-
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        this.a.setBounds(rect);
-        this.f = true;
-    }
-
-    @Override
-    public final boolean onStateChange(int[] iArr) {
-        return this.a.setState(iArr);
-    }
-
-    @Override
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
-        scheduleSelf(runnable, j);
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
-    }
-
-    @Override
-    public final void setHotspot(float f, float f2) {
-        this.a.setHotspot(f, f2);
-    }
-
-    @Override
-    public final void setHotspotBounds(int i, int i2, int i3, int i4) {
-        this.a.setHotspotBounds(i, i2, i3, i4);
-    }
-
-    @Override
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-        unscheduleSelf(runnable);
+    public final void updateColors() {
+        int i;
+        boolean z = this.r;
+        ysb ysbVar = this.h;
+        if (z) {
+            if (this.s) {
+                i = ctb.Fi;
+            } else {
+                i = ctb.G6;
+            }
+            int w0 = ctb.w0(null, i, false);
+            setBackground(ctb.Z(ctb.v(ctb.v0(this.f, ysbVar), ctb.p1(0.1f, w0)), ctb.p1(0.1f, w0), gl.M(this.e), gl.M(this.e)));
+            setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.SRC_IN));
+            return;
+        }
+        setBackground(ctb.Z(ctb.v0(this.f, ysbVar), ctb.v0(ctb.i6, ysbVar), gl.M(this.e), gl.M(this.e)));
+        setColorFilter(new PorterDuffColorFilter(ctb.v0(ctb.G6, ysbVar), PorterDuff.Mode.SRC_IN));
     }
 }

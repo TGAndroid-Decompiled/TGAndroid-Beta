@@ -4,7 +4,7 @@ import android.content.Context;
 import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
 import java.util.ArrayList;
-public class ql3 extends lec {
+public class ql3 extends oec {
     public final int Q;
     public final int R;
     public final boolean S;
@@ -27,8 +27,8 @@ public class ql3 extends lec {
     public boolean j0;
     public final dl3 k0;
 
-    public ql3(qb9 qb9Var, Context context, int i, int i2, boolean z, vsb vsbVar) {
-        super(qb9Var, context, i, 0, true, null, vsbVar);
+    public ql3(tb9 tb9Var, Context context, int i, int i2, boolean z, ysb ysbVar) {
+        super(tb9Var, context, i, 0, true, null, ysbVar);
         this.U = new ArrayList();
         this.V = new ArrayList();
         this.W = new ArrayList();
@@ -40,21 +40,21 @@ public class ql3 extends lec {
         this.R = i2;
         this.S = z;
         this.T = new pl3(i, new ll3(this, (byte) 1));
-        this.Z = gl.E2(gl.O2(ue6.M0(2131754162, null), -1, 0, new re0(this, vsbVar, context), null), true);
+        this.Z = gl.E2(gl.O2(ve6.M0(2131754162, null), -1, 0, new re0(this, ysbVar, context), null), true);
         O(false);
-        nv6.d0(i).P0(true);
+        ov6.d0(i).P0(true);
     }
 
     public final void W() {
         boolean isEmpty = TextUtils.isEmpty(this.h0);
-        qb9 qb9Var = this.d;
+        tb9 tb9Var = this.d;
         if (!isEmpty) {
-            if (this.e0 && !this.c0 && qb9Var != null) {
+            if (this.e0 && !this.c0 && tb9Var != null) {
                 int i = 0;
                 while (true) {
-                    if (i >= qb9Var.getChildCount()) {
+                    if (i >= tb9Var.getChildCount()) {
                         break;
-                    } else if (qb9Var.getChildAt(i) instanceof rm4) {
+                    } else if (tb9Var.getChildAt(i) instanceof sm4) {
                         if (this.e0 && !this.c0 && !TextUtils.isEmpty(this.h0)) {
                             X(true);
                         }
@@ -65,9 +65,9 @@ public class ql3 extends lec {
             }
         } else {
             if (!this.j0) {
-                if (qb9Var != null) {
-                    for (int i2 = 0; i2 < qb9Var.getChildCount(); i2++) {
-                        if (!(qb9Var.getChildAt(i2) instanceof rm4)) {
+                if (tb9Var != null) {
+                    for (int i2 = 0; i2 < tb9Var.getChildCount(); i2++) {
+                        if (!(tb9Var.getChildAt(i2) instanceof sm4)) {
                         }
                     }
                 }

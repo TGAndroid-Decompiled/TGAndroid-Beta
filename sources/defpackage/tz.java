@@ -4,14 +4,14 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Path;
 import android.view.View;
-public final class tz extends pza {
+public final class tz extends sza {
     Path H0;
     public final float[] I0;
     public final short J0;
     public final yz K0;
 
-    public tz(yz yzVar, Context context, vsb vsbVar, rz rzVar, i10 i10Var, i10 i10Var2, i10 i10Var3, i10 i10Var4, i10 i10Var5, i10 i10Var6, int i) {
-        super(context, vsbVar, rzVar, i10Var, null, i10Var2, i10Var3, i10Var4, i10Var5, i10Var6);
+    public tz(yz yzVar, Context context, ysb ysbVar, rz rzVar, i10 i10Var, i10 i10Var2, i10 i10Var3, i10 i10Var4, i10 i10Var5, i10 i10Var6, int i) {
+        super(context, ysbVar, rzVar, i10Var, null, i10Var2, i10Var3, i10Var4, i10Var5, i10Var6);
         this.K0 = yzVar;
         this.J0 = i;
         this.H0 = new Path();

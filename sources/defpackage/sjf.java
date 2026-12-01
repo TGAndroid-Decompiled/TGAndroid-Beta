@@ -1,20 +1,28 @@
 package defpackage;
 
-import java.util.HashMap;
-public abstract class sjf {
-    public static final String[] a = {"text1", "text2", "icon", "intent_action", "intent_data", "intent_data_id", "intent_extra_data", "suggest_large_icon", "intent_activity", "thing_proto"};
-    public static final HashMap b = new HashMap(10);
+import android.os.Parcel;
+public final class sjf extends n9d {
+    public final bo5 Z(iv7 iv7Var, String str, int i, iv7 iv7Var2) {
+        Parcel R = R();
+        vqd.b(R, iv7Var);
+        R.writeString(str);
+        R.writeInt(i);
+        vqd.b(R, iv7Var2);
+        Parcel P = P(R, 2);
+        bo5 T = iv7.T(P.readStrongBinder());
+        P.recycle();
+        return T;
+    }
 
-    static {
-        int i = 0;
-        while (true) {
-            String[] strArr = a;
-            if (i < 10) {
-                b.put(strArr[i], Integer.valueOf(i));
-                i++;
-            } else {
-                return;
-            }
-        }
+    public final bo5 a0(iv7 iv7Var, String str, int i, iv7 iv7Var2) {
+        Parcel R = R();
+        vqd.b(R, iv7Var);
+        R.writeString(str);
+        R.writeInt(i);
+        vqd.b(R, iv7Var2);
+        Parcel P = P(R, 3);
+        bo5 T = iv7.T(P.readStrongBinder());
+        P.recycle();
+        return T;
     }
 }

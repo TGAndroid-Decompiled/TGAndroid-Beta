@@ -1,25 +1,32 @@
 package defpackage;
-public final class fj9 extends ky5 {
-    public final ly5 e;
+public abstract class fj9 {
+    public final float a;
+    public final float b;
 
-    public fj9(ly5 ly5Var) {
-        this.e = ly5Var;
+    public fj9(float f, float f2) {
+        this.a = f;
+        this.b = f2;
     }
 
-    @Override
-    public final boolean k() {
+    public static float a(fj9 fj9Var, fj9 fj9Var2) {
+        return zye.a(fj9Var.a, fj9Var.b, fj9Var2.a, fj9Var2.b);
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof fj9) {
+            fj9 fj9Var = (fj9) obj;
+            if (this.a == fj9Var.a && this.b == fj9Var.b) {
+                return true;
+            }
+        }
         return false;
     }
 
-    @Override
-    public final void l(Throwable th) {
-        Object v = j().v();
-        boolean z = v instanceof br2;
-        ly5 ly5Var = this.e;
-        if (z) {
-            ly5Var.resumeWith(i3f.a(((br2) v).a));
-        } else {
-            ly5Var.resumeWith(skd.a(v));
-        }
+    public final int hashCode() {
+        return Float.floatToIntBits(this.b) + (Float.floatToIntBits(this.a) * 31);
+    }
+
+    public final String toString() {
+        return "(" + this.a + ',' + this.b + ')';
     }
 }

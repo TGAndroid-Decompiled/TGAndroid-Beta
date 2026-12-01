@@ -67,20 +67,20 @@ public abstract class ag0 implements dy2, az2, Serializable {
             if (i >= 0) {
                 i3 = ma3Var.l()[i];
             }
-            jk7 jk7Var = cld.b;
-            jk7 jk7Var2 = cld.a;
-            if (jk7Var == null) {
+            kk7 kk7Var = fld.b;
+            kk7 kk7Var2 = fld.a;
+            if (kk7Var == null) {
                 try {
-                    jk7 jk7Var3 = new jk7(Class.class.getDeclaredMethod("getModule", null), getClass().getClassLoader().loadClass("java.lang.Module").getDeclaredMethod("getDescriptor", null), getClass().getClassLoader().loadClass("java.lang.module.ModuleDescriptor").getDeclaredMethod("name", null));
-                    cld.b = jk7Var3;
-                    jk7Var = jk7Var3;
+                    kk7 kk7Var3 = new kk7(Class.class.getDeclaredMethod("getModule", null), getClass().getClassLoader().loadClass("java.lang.Module").getDeclaredMethod("getDescriptor", null), getClass().getClassLoader().loadClass("java.lang.module.ModuleDescriptor").getDeclaredMethod("name", null));
+                    fld.b = kk7Var3;
+                    kk7Var = kk7Var3;
                 } catch (Exception unused2) {
-                    cld.b = jk7Var2;
-                    jk7Var = jk7Var2;
+                    fld.b = kk7Var2;
+                    kk7Var = kk7Var2;
                 }
             }
-            if (jk7Var != jk7Var2 && (method = jk7Var.a) != null && (invoke = method.invoke(getClass(), null)) != null && (method2 = jk7Var.b) != null && (invoke2 = method2.invoke(invoke, null)) != null) {
-                Method method3 = jk7Var.c;
+            if (kk7Var != kk7Var2 && (method = kk7Var.a) != null && (invoke = method.invoke(getClass(), null)) != null && (method2 = kk7Var.b) != null && (invoke2 = method2.invoke(invoke, null)) != null) {
+                Method method3 = kk7Var.c;
                 if (method3 != null) {
                     obj = method3.invoke(invoke2, null);
                 } else {
@@ -101,8 +101,8 @@ public abstract class ag0 implements dy2, az2, Serializable {
     }
 
     public Object invokeSuspend(Object obj) {
-        i3f.b(obj);
-        return gec.a;
+        l3f.b(obj);
+        return jec.a;
     }
 
     @Override
@@ -117,7 +117,7 @@ public abstract class ag0 implements dy2, az2, Serializable {
                     return;
                 }
             } catch (Throwable th) {
-                obj = new yi9(th);
+                obj = new bj9(th);
             }
             ag0Var.releaseIntercepted();
             if (dy2Var instanceof ag0) {

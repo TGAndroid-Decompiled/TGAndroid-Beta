@@ -1,29 +1,22 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class mrc implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final nrc b;
+import android.content.Context;
+public final class mrc extends esb {
+    public final nrc M;
 
-    public mrc(nrc nrcVar, byte b) {
-        this.a = b;
-        this.b = nrcVar;
+    public mrc(nrc nrcVar, Context context) {
+        super(context);
+        this.M = nrcVar;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        nrc nrcVar = this.b;
-        switch (b) {
-            case 0:
-                nrcVar.getClass();
-                nrcVar.R = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nrcVar.a(nrcVar.S, nrcVar.T);
-                return;
-            default:
-                nrcVar.a0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nrcVar.invalidate();
-                return;
-        }
+    public final void onFirstFrameRendered() {
+        super.onFirstFrameRendered();
+        this.M.b();
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
     }
 }

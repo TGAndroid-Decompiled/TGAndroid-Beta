@@ -1,21 +1,42 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
-public final class m7a extends ReplacementSpan {
+import android.util.Pair;
+import java.util.ArrayList;
+import java.util.List;
+public final class m7a implements shc {
     public final byte a;
+    public final o7a b;
+    public final boolean c;
 
-    public m7a(int i) {
-        this.a = i;
+    public m7a(o7a o7aVar, boolean z, byte b) {
+        this.a = b;
+        this.b = o7aVar;
+        this.c = z;
     }
 
     @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return gl.M(this.a);
-    }
-
-    @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    public final void a(Object obj) {
+        byte b = this.a;
+        boolean z = this.c;
+        o7a o7aVar = this.b;
+        switch (b) {
+            case 0:
+                List list = (List) obj;
+                ArrayList arrayList = o7aVar.X1;
+                if (z) {
+                    o7aVar.Y1.addAll(list);
+                }
+                if (o7aVar.i2 == 1) {
+                    arrayList.clear();
+                    arrayList.addAll(list);
+                    o7aVar.d1(true, true);
+                    o7aVar.Z0(true);
+                    return;
+                }
+                return;
+            default:
+                o7aVar.U0(z, (Pair) obj);
+                return;
+        }
     }
 }

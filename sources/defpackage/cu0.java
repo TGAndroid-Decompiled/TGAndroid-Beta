@@ -7,15 +7,15 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public final class cu0 implements phc {
+public final class cu0 implements shc {
     public final byte a = 1;
     public final int b;
     public final long c;
     public final Object d;
     public final Object e;
 
-    public cu0(int i, long j, phc phcVar, TLRPC.WallPaper wallPaper) {
-        this.d = phcVar;
+    public cu0(int i, long j, shc shcVar, TLRPC.WallPaper wallPaper) {
+        this.d = shcVar;
         this.e = wallPaper;
         this.b = i;
         this.c = j;
@@ -33,11 +33,11 @@ public final class cu0 implements phc {
         Object obj3 = this.d;
         switch (b) {
             case 0:
-                t4c t4cVar = (t4c) obj3;
+                w4c w4cVar = (w4c) obj3;
                 yk3 yk3Var = (yk3) obj2;
                 Boolean bool = (Boolean) obj;
-                if (t4cVar != null) {
-                    t4cVar.finishFragment();
+                if (w4cVar != null) {
+                    w4cVar.finishFragment();
                     yk3Var.removeSelfFromStack();
                 } else {
                     yk3Var.finishFragment();
@@ -46,7 +46,7 @@ public final class cu0 implements phc {
                 if (S != null) {
                     if (j >= 0) {
                         TLRPC.User X1 = fg7.s1(i2).X1(Long.valueOf(j));
-                        str = lgc.l(X1);
+                        str = ogc.l(X1);
                         user = X1;
                     } else {
                         TLRPC.Chat M0 = fg7.s1(i2).M0(Long.valueOf(-j));
@@ -64,49 +64,49 @@ public final class cu0 implements phc {
                     } else {
                         i = 2131752960;
                     }
-                    SpannableStringBuilder T2 = gl.T2(ue6.a0(null, null, i, str));
+                    SpannableStringBuilder T2 = gl.T2(ve6.a0(null, null, i, str));
                     b0.getClass();
                     b0.V(Arrays.asList(user), T2, null, null).k(false);
                     return;
                 }
                 return;
             case 1:
-                phc phcVar = (phc) obj3;
+                shc shcVar = (shc) obj3;
                 TLRPC.WallPaper wallPaper = (TLRPC.WallPaper) obj2;
-                n0d n0dVar = (n0d) obj;
-                if (n0dVar != null) {
-                    phcVar.a(n0dVar);
+                q0d q0dVar = (q0d) obj;
+                if (q0dVar != null) {
+                    shcVar.a(q0dVar);
                     return;
                 }
-                iq5 b2 = iq5.b(wallPaper.document);
+                jq5 b2 = jq5.b(wallPaper.document);
                 ImageReceiver imageReceiver = new ImageReceiver(null);
                 imageReceiver.A1 = false;
                 Point point = gl.q;
                 int min = Math.min(point.x, point.y);
                 int max = Math.max(point.x, point.y);
                 imageReceiver.d0(b2, (min / gl.p) + "_" + (max / gl.p) + "_f", null, ".jpg", wallPaper, 1);
-                imageReceiver.h1 = new kf(phcVar, this.b, this.c, (byte) 3);
-                hq5.z().I(imageReceiver, null);
+                imageReceiver.h1 = new kf(shcVar, this.b, this.c, (byte) 3);
+                iq5.z().I(imageReceiver, null);
                 return;
             default:
                 String str2 = (String) obj3;
                 TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer = (TLRPC.TL_messageActionStarGiftOnchainOffer) obj2;
                 if (((Boolean) obj).booleanValue()) {
-                    h31 G = zw7.h().G(2131623990, 3, ue6.a0(null, null, 2131749564, str2));
+                    h31 G = cx7.h().G(2131623990, 3, ve6.a0(null, null, 2131749564, str2));
                     G.u = true;
                     G.j();
                     return;
                 }
-                zw7.g(j);
-                zw7.d.remove(zw7.a(i2, j));
-                zw7.c();
-                zw7.s(2131749524, tL_messageActionStarGiftOnchainOffer.gift);
+                cx7.g(j);
+                cx7.d.remove(cx7.a(i2, j));
+                cx7.c();
+                cx7.s(2131749524, tL_messageActionStarGiftOnchainOffer.gift);
                 return;
         }
     }
 
-    public cu0(t4c t4cVar, yk3 yk3Var, long j, int i) {
-        this.d = t4cVar;
+    public cu0(w4c w4cVar, yk3 yk3Var, long j, int i) {
+        this.d = w4cVar;
         this.e = yk3Var;
         this.c = j;
         this.b = i;

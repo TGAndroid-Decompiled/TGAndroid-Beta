@@ -8,7 +8,7 @@ import android.graphics.Path;
 import android.graphics.RectF;
 import android.view.MotionEvent;
 import android.view.ViewConfiguration;
-public abstract class o96 extends ara {
+public abstract class o96 extends dra {
     public final q96 N0;
     public final Paint O0;
     public u96 P0;
@@ -54,7 +54,7 @@ public abstract class o96 extends ara {
                 j96 b = this.P0.b();
                 b.e(null, 0, 0.0f, 0.0f);
                 b.addRect(0.0f, 0.0f, getPaddingRight() + getTextWidth() + getPaddingLeft(), getHeight(), Path.Direction.CW);
-                gl.e3(new c96(this, u96Var, (byte) 2), ViewConfiguration.getLongPressTimeout());
+                gl.e3(new d96(this, u96Var, (byte) 2), ViewConfiguration.getLongPressTimeout());
                 return true;
             } else if (motionEvent.getAction() == 1) {
                 q96Var.e(true);

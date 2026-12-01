@@ -1,28 +1,42 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_ephemeral;
-public class s54 {
-    public final ArrayList a = new ArrayList();
-    public final fl6 b = new fl6();
-    public final fl6 c = new fl6();
+import android.content.SharedPreferences;
+public final class s54 {
+    public final String a;
+    public final Enum b;
+    public volatile boolean c;
+    public volatile Enum d;
 
-    public final void a(TL_ephemeral.EphemeralMessage ephemeralMessage, TLRPC.TL_message tL_message, z77 z77Var) {
-        long B0 = z77.B0(tL_message);
-        this.a.add(ephemeralMessage);
-        fl6 fl6Var = this.b;
-        TLRPC.TL_messages_messages tL_messages_messages = (TLRPC.TL_messages_messages) fl6Var.f(B0);
-        if (tL_messages_messages == null) {
-            tL_messages_messages = new TLRPC.TL_messages_messages();
-            fl6Var.k(B0, tL_messages_messages);
+    public s54(String str, Enum r2) {
+        this.a = str;
+        this.b = r2;
+    }
+
+    public final Enum a() {
+        if (!this.c) {
+            synchronized (this) {
+                if (!this.c) {
+                    SharedPreferences sharedPreferences = wga.a;
+                    String str = this.a;
+                    Enum r2 = this.b;
+                    String string = sharedPreferences.getString(str, r2.name());
+                    if (string != null) {
+                        try {
+                            r2 = Enum.valueOf(r2.getDeclaringClass(), string);
+                        } catch (IllegalArgumentException unused) {
+                        }
+                    }
+                    this.d = r2;
+                    this.c = true;
+                }
+            }
         }
-        tL_messages_messages.messages.add(tL_message);
-        fl6 fl6Var2 = this.c;
-        ArrayList arrayList = (ArrayList) fl6Var2.f(B0);
-        if (arrayList == null) {
-            arrayList = nf4.t(fl6Var2, B0);
-        }
-        arrayList.add(z77Var);
+        return this.d;
+    }
+
+    public final synchronized void b(Enum r3) {
+        this.d = r3;
+        this.c = true;
+        wga.a.edit().putString(this.a, r3.name()).apply();
     }
 }

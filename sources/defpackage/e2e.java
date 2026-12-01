@@ -1,17 +1,19 @@
 package defpackage;
-public final class e2e implements dv7 {
-    public static final e2e a = new Object();
-
-    static {
-        ksb.z(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, new jhd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+public abstract class e2e {
+    public static void a(Object obj, Object obj2) {
+        if (obj != null) {
+            if (obj2 != null) {
+                return;
+            }
+            throw new NullPointerException("null value in entry: " + obj + "=null");
+        }
+        throw new NullPointerException("null key in entry: null=" + obj2);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
+    public static void b(int i, String str) {
+        if (i >= 0) {
+            return;
         }
-        throw new ClassCastException();
+        throw new IllegalArgumentException(str + " cannot be negative but was: " + i);
     }
 }

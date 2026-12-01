@@ -1,48 +1,47 @@
 package defpackage;
-public final class zef extends zof {
-    private static final zef zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-
-    static {
-        ?? zofVar = new zof();
-        zzb = zofVar;
-        zof.e(zef.class, zofVar);
-    }
-
-    public static xef l() {
-        return (xef) zzb.j();
-    }
-
-    public static void m(zef zefVar, int i) {
-        zefVar.zzd |= 2;
-        zefVar.zzf = i;
-    }
-
-    public static void n(zef zefVar, int i) {
-        zefVar.zze = i - 1;
-        zefVar.zzd |= 1;
-    }
-
-    @Override
-    public final Object h(int i, zof zofVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new yof(zzb);
-                }
-                return new zof();
-            }
-            return new wqf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001", new Object[]{"zzd", "zze", tff.y, "zzf"});
+public abstract class zef {
+    public static void a(int i, int i2) {
+        String a;
+        if (i >= 0 && i < i2) {
+            return;
         }
-        return (byte) 1;
+        if (i >= 0) {
+            if (i2 < 0) {
+                ue6.j(mm9.j(i2, "negative size: "));
+                return;
+            }
+            a = tff.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+        } else {
+            a = tff.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+        }
+        throw new IndexOutOfBoundsException(a);
+    }
+
+    public static void b(int i, int i2, int i3) {
+        String c;
+        if (i >= 0 && i2 >= i && i2 <= i3) {
+            return;
+        }
+        if (i >= 0 && i <= i3) {
+            if (i2 >= 0 && i2 <= i3) {
+                c = tff.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
+            } else {
+                c = c(i2, i3, "end index");
+            }
+        } else {
+            c = c(i, i3, "start index");
+        }
+        throw new IndexOutOfBoundsException(c);
+    }
+
+    public static String c(int i, int i2, String str) {
+        if (i < 0) {
+            return tff.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+        }
+        if (i2 >= 0) {
+            return tff.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        }
+        ue6.j(mm9.j(i2, "negative size: "));
+        return null;
     }
 }

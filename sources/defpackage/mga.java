@@ -1,49 +1,82 @@
 package defpackage;
 
 import android.content.Context;
-import android.widget.LinearLayout;
-import java.util.HashSet;
-public final class mga extends LinearLayout implements ssb {
-    public final vsb a;
-    public final t96 b;
-    public final t96 c;
-    public final o51 d;
-    public final o51 e;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class mga extends edc {
+    static {
+        edc.h(new edc());
+    }
 
-    public mga(Context context, vsb vsbVar) {
-        super(context);
-        this.a = vsbVar;
-        setOrientation(1);
-        int i = zsb.G6;
-        t96 a = r5f.a(context, 15.0f, i, true, vsbVar);
-        this.b = a;
-        a.setGravity(17);
-        addView(a, rxe.t(-1, -2, 55, 32, 20, 32, 0));
-        t96 a2 = r5f.a(context, 13.0f, i, false, vsbVar);
-        this.c = a2;
-        a2.setGravity(17);
-        addView(a2, rxe.s(-1, -2, 55, 32.0f, 9.33f, 32.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(0);
-        o51 i2 = ksb.i(24, vsbVar, context, true);
-        this.d = i2;
-        o51 i3 = ksb.i(24, vsbVar, context, true);
-        this.e = i3;
-        linearLayout.addView(i2, rxe.q(0, 42, 1.0f, 112, 0, 0, 12, 0));
-        linearLayout.addView(i3, rxe.q(0, 42, 1.0f, 112, 0, 0, 0, 0));
-        addView(linearLayout, rxe.t(-1, -2, 55, 24, 18, 24, 16));
+    public static fdc i(int i, int i2, int i3, int i4, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3) {
+        fdc L = fdc.L(mga.class);
+        L.d = i;
+        L.k = i4;
+        L.m = charSequence;
+        L.n = charSequence2;
+        L.o = charSequence3;
+        L.C = (i3 << 32) | (i2 & 4294967295L);
+        return L;
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(zsb.G6));
+    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
+        boolean z2;
+        int i;
+        float f;
+        long j = fdcVar.C;
+        int i2 = (int) j;
+        int i3 = (int) (j >>> 32);
+        nga ngaVar = (nga) view;
+        int i4 = fdcVar.k;
+        CharSequence charSequence = fdcVar.m;
+        CharSequence charSequence2 = fdcVar.n;
+        CharSequence charSequence3 = fdcVar.o;
+        TextView textView = ngaVar.e;
+        TextView textView2 = ngaVar.f;
+        int i5 = 0;
+        if (i2 == 0 && i3 == 0) {
+            z2 = false;
+        } else {
+            z2 = true;
+        }
+        ngaVar.n = z2;
+        FrameLayout frameLayout = ngaVar.c;
+        if (i4 != 0) {
+            i = 0;
+        } else {
+            i = 8;
+        }
+        frameLayout.setVisibility(i);
+        float f2 = 0.0f;
+        if (i4 == 0) {
+            f = gl.M(2.0f);
+        } else {
+            f = 0.0f;
+        }
+        textView.setTranslationX(f);
+        if (i4 == 0) {
+            f2 = gl.M(2.0f);
+        }
+        textView2.setTranslationX(f2);
+        ngaVar.b.b(i2, i3);
+        ngaVar.d.setImageResource(i4);
+        textView.setText(charSequence);
+        boolean isEmpty = TextUtils.isEmpty(charSequence2);
+        ngaVar.r = !isEmpty;
+        if (isEmpty) {
+            i5 = 8;
+        }
+        textView2.setVisibility(i5);
+        textView2.setText(charSequence2);
+        ngaVar.setValue(charSequence3);
+        ngaVar.updateColors();
     }
 
     @Override
-    public final void updateColors() {
-        int i = zsb.G6;
-        vsb vsbVar = this.a;
-        this.b.setTextColor(zsb.v0(i, vsbVar));
-        this.c.setTextColor(zsb.v0(i, vsbVar));
+    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
+        return new nga(context, ysbVar);
     }
 }

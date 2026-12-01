@@ -1,52 +1,70 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public final class u99 extends FrameLayout implements ssb {
-    public final ne0 a;
-    public final jv b;
-    public final Paint c;
-    public TLRPC.Chat d;
-    public final bc0 e;
+import android.os.CountDownTimer;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.Date;
+import org.telegram.tgnet.tl.TL_stories;
+public final class u99 extends CountDownTimer {
+    public final z99 a;
 
-    public u99(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.e = new bc0((vsb) null);
-        ne0 ne0Var = new ne0(getContext());
-        this.a = ne0Var;
-        ne0Var.setRoundRadius(gl.M(30.0f));
-        jv jvVar = new jv(context);
-        Paint paint2 = new Paint(1);
-        jvVar.b = paint2;
-        jvVar.c = jvVar.getContext().getDrawable(2131231939);
-        int i = zsb.h5;
-        paint2.setColor(zsb.w0(null, i, false));
-        this.b = jvVar;
-        jvVar.setAlpha(0.0f);
-        addView(ne0Var, rxe.d(-1, -1.0f, 0, 5.0f, 5.0f, 5.0f, 5.0f));
-        addView(jvVar, rxe.d(28, 28.0f, 85, 0.0f, 0.0f, 0.0f, 3.0f));
-        paint.setColor(zsb.w0(null, i, false));
+    public u99(z99 z99Var) {
+        super(Long.MAX_VALUE, 1000L);
+        this.a = z99Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (getMeasuredHeight() / 2.0f) - gl.M(2.0f), this.c);
-        super.dispatchDraw(canvas);
+    public final void onTick(long j) {
+        z99 z99Var = this.a;
+        tb9 tb9Var = z99Var.j1;
+        ArrayList arrayList = z99Var.P1;
+        ArrayList arrayList2 = new ArrayList(arrayList.size());
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            TL_stories.TL_myBoost tL_myBoost = (TL_stories.TL_myBoost) obj;
+            if (tL_myBoost.cooldown_until_date > 0) {
+                arrayList2.add(tL_myBoost);
+            }
+            if (tL_myBoost.cooldown_until_date * 1000 < System.currentTimeMillis()) {
+                tL_myBoost.cooldown_until_date = 0;
+            }
+        }
+        if (!arrayList2.isEmpty()) {
+            for (int i2 = 0; i2 < tb9Var.getChildCount(); i2++) {
+                View childAt = tb9Var.getChildAt(i2);
+                if (childAt instanceof z7a) {
+                    z7a z7aVar = (z7a) childAt;
+                    if (arrayList2.contains(z7aVar.getBoost())) {
+                        dra draVar = z7aVar.e;
+                        pf0 pf0Var = z7aVar.d;
+                        int i3 = z7aVar.K.cooldown_until_date;
+                        if (i3 > 0) {
+                            z7aVar.setSubtitle(ve6.a0(null, null, 2131753579, z7a.f((i3 * 1000) - System.currentTimeMillis())));
+                            pf0Var.setAlpha(0.65f);
+                            draVar.setAlpha(0.65f);
+                            z7aVar.i(false, 0.3f);
+                        } else {
+                            z7aVar.setSubtitle(ve6.a0(null, null, 2131753646, ve6.D0().n0().format(new Date(z7aVar.K.expires * 1000))));
+                            if (pf0Var.getAlpha() < 1.0f) {
+                                pf0Var.animate().alpha(1.0f).start();
+                                draVar.animate().alpha(1.0f).start();
+                                z7aVar.i(true, 1.0f);
+                            } else {
+                                pf0Var.setAlpha(1.0f);
+                                draVar.setAlpha(1.0f);
+                                z7aVar.i(false, 1.0f);
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 
     @Override
-    public final void updateColors() {
-        this.c.setColor(zsb.w0(null, zsb.h5, false));
-        invalidate();
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void onFinish() {
     }
 }

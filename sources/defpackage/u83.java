@@ -1,6 +1,6 @@
 package defpackage;
 public interface u83 {
-    Object a(gu4 gu4Var, ey2 ey2Var);
+    Object a(hu4 hu4Var, ey2 ey2Var);
 
-    lo4 getData();
+    mo4 getData();
 }

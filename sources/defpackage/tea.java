@@ -1,41 +1,33 @@
 package defpackage;
+public final class tea extends alb implements hu4 {
+    public nt5 a;
+    public vea b;
+    public sea c;
+    public ik4 d;
+    public pea e;
+    public yfa f;
+    public byte h;
+    public final vea n;
+    public final pea r;
 
-import java.util.Locale;
-import java.util.UUID;
-public final class tea {
-    public final rwb a;
-    public final vhc b;
-
-    public tea(rwb rwbVar, vhc vhcVar) {
-        rwbVar.getClass();
-        vhcVar.getClass();
-        this.a = rwbVar;
-        this.b = vhcVar;
+    public tea(vea veaVar, pea peaVar, dy2 dy2Var) {
+        super(2, dy2Var);
+        this.n = veaVar;
+        this.r = peaVar;
     }
 
-    public final mea a(mea meaVar) {
-        String str;
-        int i;
-        String str2;
-        this.b.getClass();
-        UUID randomUUID = UUID.randomUUID();
-        randomUUID.getClass();
-        String uuid = randomUUID.toString();
-        uuid.getClass();
-        String lowerCase = lib.c(uuid, "-", "").toLowerCase(Locale.ROOT);
-        lowerCase.getClass();
-        if (meaVar != null && (str2 = meaVar.b) != null) {
-            str = str2;
-        } else {
-            str = lowerCase;
-        }
-        if (meaVar != null) {
-            i = meaVar.c + 1;
-        } else {
-            i = 0;
-        }
-        int i2 = i;
-        this.a.getClass();
-        return new mea(rwb.a().b, lowerCase, str, i2);
+    @Override
+    public final dy2 create(Object obj, dy2 dy2Var) {
+        return new tea(this.n, this.r, dy2Var);
+    }
+
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        return ((tea) create((yy2) obj, (dy2) obj2)).invokeSuspend(jec.a);
+    }
+
+    @Override
+    public final java.lang.Object invokeSuspend(java.lang.Object r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tea.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 }

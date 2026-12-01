@@ -32,9 +32,9 @@ public final class u96 {
     public long p = -1;
     public final boolean r = !mb6.e(360928);
 
-    public u96(CharacterStyle characterStyle, vsb vsbVar, float f, float f2, int i) {
+    public u96(CharacterStyle characterStyle, ysb ysbVar, float f, float f2, int i) {
         this.i = characterStyle;
-        d(zsb.v0(zsb.Ce, vsbVar));
+        d(ctb.v0(ctb.Ce, ysbVar));
         this.j = f;
         this.k = f2;
         this.q = Math.min(ViewConfiguration.getTapTimeout() * 1.8f, ViewConfiguration.getLongPressTimeout() * 0.8f);

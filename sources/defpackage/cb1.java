@@ -16,22 +16,22 @@ public final class cb1 implements Runnable {
         CameraView.CameraGLThread cameraGLThread = this.b;
         switch (b) {
             case 0:
-                CameraView.CameraGLThread.g(cameraGLThread);
+                cameraGLThread.lambda$onDraw$4();
                 return;
             case 1:
-                CameraView.CameraGLThread.e(cameraGLThread);
+                cameraGLThread.lambda$onDraw$5();
                 return;
             case 2:
-                CameraView.CameraGLThread.f(cameraGLThread);
+                cameraGLThread.lambda$new$0();
                 return;
             case 3:
-                CameraView.CameraGLThread.d(cameraGLThread);
+                cameraGLThread.lambda$new$1();
                 return;
             case 4:
-                CameraView.CameraGLThread.a(cameraGLThread);
+                cameraGLThread.lambda$new$2();
                 return;
             default:
-                CameraView.CameraGLThread.b(cameraGLThread);
+                cameraGLThread.lambda$new$3();
                 return;
         }
     }

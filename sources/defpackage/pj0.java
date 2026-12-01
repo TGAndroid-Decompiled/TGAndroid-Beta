@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class pj0 implements x9d {
+public final class pj0 implements aad {
     public final Context a;
 
     public pj0(Context context) {

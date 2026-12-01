@@ -1,17 +1,30 @@
 package defpackage;
-public final class a2e implements dv7 {
-    public static final a2e a = new Object();
 
-    static {
-        ksb.z(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, new lgd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)));
-    }
+import java.io.IOException;
+public abstract class a2e {
+    protected int zza;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
+    public final byte[] a() {
+        try {
+            lce lceVar = (lce) this;
+            int e = lceVar.e();
+            byte[] bArr = new byte[e];
+            l6e l6eVar = new l6e(e, bArr);
+            jle a = rke.c.a(lceVar.getClass());
+            ac9 ac9Var = l6eVar.a;
+            if (ac9Var == null) {
+                ac9Var = new ac9(l6eVar);
+            }
+            a.c(lceVar, ac9Var);
+            if (e - l6eVar.d == 0) {
+                return bArr;
+            }
+            throw new IllegalStateException("Did not write as much data as expected.");
+        } catch (IOException e2) {
+            kic.g(sw6.o("Serializing ", getClass().getName(), " to a byte array threw an IOException (should never happen)."), e2);
+            return null;
         }
-        throw new ClassCastException();
     }
+
+    public abstract int b(jle jleVar);
 }

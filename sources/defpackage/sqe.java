@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class sqe {
-    public static float a(float f) {
-        return 1.0f - xye.a(f, 0.0f, 1.0f);
+public final class sqe implements gv7 {
+    public static final sqe a = new Object();
+
+    static {
+        nsb.z(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, new kqd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

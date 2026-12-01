@@ -11,7 +11,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_communities;
 public final class iq2 implements fp2 {
     public final Context a;
-    public final vsb b;
+    public final ysb b;
     public final p31 c;
     public final int d;
     public final long e;
@@ -26,17 +26,17 @@ public final class iq2 implements fp2 {
     public int p;
     public hd q;
     public int r;
-    public final fl6 g = new fl6();
+    public final gl6 g = new gl6();
     public final ArrayList j = new ArrayList();
 
-    public iq2(Context context, vsb vsbVar, p31 p31Var, int i, long j) {
+    public iq2(Context context, ysb ysbVar, p31 p31Var, int i, long j) {
         this.a = context;
-        this.b = vsbVar;
+        this.b = ysbVar;
         this.c = p31Var;
         this.d = i;
         this.e = j;
         this.f = fg7.s1(i).M0(Long.valueOf(j));
-        this.o = fg7.s1(i).Y3.getLong(rw6.n(j, "community_requests_last_view_time_"), 0L);
+        this.o = fg7.s1(i).Y3.getLong(sw6.n(j, "community_requests_last_view_time_"), 0L);
     }
 
     public final void a() {
@@ -54,8 +54,8 @@ public final class iq2 implements fp2 {
         }
     }
 
-    public final void b(qec qecVar) {
-        if (!this.m && !this.n && qecVar.f3.M0() + 10 > qecVar.g3.E.size()) {
+    public final void b(tec tecVar) {
+        if (!this.m && !this.n && tecVar.f3.M0() + 10 > tecVar.g3.E.size()) {
             d();
         }
     }
@@ -78,16 +78,16 @@ public final class iq2 implements fp2 {
                             z = false;
                         }
                         int i2 = hp2.b;
-                        cdc K = cdc.K(hp2.class);
-                        K.H = new gp2(n, X1, z2);
-                        K.I = this;
-                        K.j = !z;
-                        arrayList.add(K);
+                        fdc L = fdc.L(hp2.class);
+                        L.H = new gp2(n, X1, z2);
+                        L.I = this;
+                        L.j = !z;
+                        arrayList.add(L);
                     }
                 }
             }
             if (!this.n) {
-                arrayList.add(cdc.p(29));
+                arrayList.add(fdc.p(29));
             }
         }
     }
@@ -126,22 +126,22 @@ public final class iq2 implements fp2 {
                 } else {
                     i = 2131751892;
                 }
-                String M0 = ue6.M0(i, null);
+                String M0 = ve6.M0(i, null);
                 if (z) {
                     str = "CommunityAddAllChatsMessage";
                 } else {
                     str = "CommunityDeclineAllMessage";
                 }
-                SpannableStringBuilder T2 = gl.T2(ue6.G(this.l, str, new Object[0]));
+                SpannableStringBuilder T2 = gl.T2(ve6.G(this.l, str, new Object[0]));
                 if (z) {
                     i2 = 2131754479;
                 } else {
                     i2 = 2131751561;
                 }
-                hd M = ij.M(this.a, this.b, M0, T2, ue6.M0(i2, null), new xfc((byte) 13, this, z));
+                hd M = ij.M(this.a, this.b, M0, T2, ve6.M0(i2, null), new agc((byte) 13, this, z));
                 M.show();
                 if (!z && (textView = (TextView) M.c(-1)) != null) {
-                    xtb.X(textView, zsb.q7, null);
+                    aub.X(textView, ctb.q7, null);
                     return;
                 }
                 return;
@@ -161,7 +161,7 @@ public final class iq2 implements fp2 {
             long j = this.e;
             tL_communities_toggleAllPeerLinkRequestApproval.community = s1.h1(j);
             tL_communities_toggleAllPeerLinkRequestApproval.reject = !z;
-            this.r = s1.getConnectionsManager().sendRequestTyped(tL_communities_toggleAllPeerLinkRequestApproval, new hc((byte) 0), new wx4(s1, j, fq2Var, (byte) 2));
+            this.r = s1.getConnectionsManager().sendRequestTyped(tL_communities_toggleAllPeerLinkRequestApproval, new hc((byte) 0), new xx4(s1, j, fq2Var, (byte) 2));
         }
     }
 
@@ -181,20 +181,20 @@ public final class iq2 implements fp2 {
             i = 2131751836;
         }
         int i3 = this.d;
-        SpannableStringBuilder T2 = gl.T2(ue6.a0(null, null, i, bh3.r(i3, j)));
+        SpannableStringBuilder T2 = gl.T2(ve6.a0(null, null, i, bh3.r(i3, j)));
         gq2 gq2Var = this.i;
         if (gq2Var != null) {
             gq2Var.run();
         }
         this.i = new gq2(this, j, z, (byte) 0);
-        vsb vsbVar = this.b;
+        ysb ysbVar = this.b;
         Context context = this.a;
-        g31 g31Var = new g31(vsbVar, context, false);
+        g31 g31Var = new g31(ysbVar, context, false);
         TLObject b2 = fg7.s1(i3).b2(j);
         tc0 tc0Var = g31Var.a;
         if (b2 != null) {
             tc0Var.setCount(1);
-            tc0Var.b(0, yfc.t0, b2);
+            tc0Var.b(0, bgc.t0, b2);
             i2 = 1;
         } else {
             i2 = 0;
@@ -210,17 +210,17 @@ public final class iq2 implements fp2 {
         t96Var.setText(T2);
         if (t96Var.getLayoutParams() instanceof ViewGroup.MarginLayoutParams) {
             int M = gl.M(74 - ((3 - i2) * 12));
-            if (ue6.a0) {
+            if (ve6.a0) {
                 ((ViewGroup.MarginLayoutParams) t96Var.getLayoutParams()).rightMargin = M;
             } else {
                 ((ViewGroup.MarginLayoutParams) t96Var.getLayoutParams()).leftMargin = M;
             }
         }
-        if (ue6.a0) {
+        if (ve6.a0) {
             tc0Var.setTranslationX(gl.M(32 - ((i2 - 1) * 12)));
         }
-        f31 f31Var = new f31(vsbVar, context, true, true);
-        f31Var.e(ue6.M0(2131743532, null));
+        f31 f31Var = new f31(ysbVar, context, true, true);
+        f31Var.e(ve6.M0(2131743532, null));
         f31Var.b = new ht(this, j, (byte) 11);
         f31Var.c = this.i;
         g31Var.setButton(f31Var);

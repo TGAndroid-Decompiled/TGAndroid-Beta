@@ -1,5 +1,5 @@
 package defpackage;
-public final class b62 implements phc {
+public final class b62 implements shc {
     public final byte a;
     public final boolean b;
     public final Object c;

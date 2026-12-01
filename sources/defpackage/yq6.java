@@ -1,12 +1,10 @@
 package defpackage;
 
-import java.io.File;
-public final class yq6 extends File {
-    @Override
-    public final boolean delete() {
-        if (r11.a) {
-            zd4.d("delete voice file");
-        }
-        return super.delete();
+import org.telegram.messenger.MediaController;
+public final class yq6 {
+    public final MediaController a;
+
+    public yq6(MediaController mediaController) {
+        this.a = mediaController;
     }
 }

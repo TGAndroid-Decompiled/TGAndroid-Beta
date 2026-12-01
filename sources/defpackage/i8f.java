@@ -1,11 +1,8 @@
 package defpackage;
 
-import org.telegram.ui.Dictation.DictationAsr;
+import android.view.View;
 public abstract class i8f {
-    public static boolean a() {
-        if (fg7.e1().getBoolean("asr_live_text", true) && DictationAsr.G()) {
-            return true;
-        }
-        return false;
+    public static void a(View view, float f, float f2, float f3, float f4) {
+        view.setPadding(gl.M(f), gl.M(f2), gl.M(f3), gl.M(f4));
     }
 }

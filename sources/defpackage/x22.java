@@ -9,7 +9,7 @@ import org.telegram.messenger.a;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.Components.CheckBoxBase;
 import org.telegram.utils.code.highlight.PrismaHighlighter;
-public final class x22 implements vqa, wqa, bx4, bw4, ed, jhc, l83, ohc, xr2 {
+public final class x22 implements yqa, zqa, cx4, cw4, ed, mhc, l83, rhc, xr2 {
     public final byte a;
 
     public x22(byte b) {
@@ -97,12 +97,12 @@ public final class x22 implements vqa, wqa, bx4, bw4, ed, jhc, l83, ohc, xr2 {
     }
 
     @Override
-    public final boolean c(rr6 rr6Var) {
+    public final boolean c(sr6 sr6Var) {
         switch (this.a) {
             case 5:
                 return false;
             default:
-                return ChatAttachAlertPhotoLayout.L1.containsValue(rr6Var);
+                return ChatAttachAlertPhotoLayout.L1.containsValue(sr6Var);
         }
     }
 
@@ -112,7 +112,7 @@ public final class x22 implements vqa, wqa, bx4, bw4, ed, jhc, l83, ohc, xr2 {
     }
 
     @Override
-    public final Boolean e(cdc cdcVar, View view, Integer num, Float f, Float f2) {
+    public final Boolean e(fdc fdcVar, View view, Integer num, Float f, Float f2) {
         byte b = this.a;
         return Boolean.FALSE;
     }
@@ -126,7 +126,7 @@ public final class x22 implements vqa, wqa, bx4, bw4, ed, jhc, l83, ohc, xr2 {
     public final Object g(Integer num, Object obj) {
         Integer num2 = (Integer) obj;
         if (num.intValue() == 0) {
-            return ue6.H(',', "Stars", num2.intValue());
+            return ve6.H(',', "Stars", num2.intValue());
         }
         return String.valueOf(num2);
     }
@@ -154,7 +154,7 @@ public final class x22 implements vqa, wqa, bx4, bw4, ed, jhc, l83, ohc, xr2 {
         Void r1 = (Void) obj;
         switch (this.a) {
             case 4:
-                xqa xqaVar = d32.c0;
+                ara araVar = d32.c0;
                 return Boolean.FALSE;
             default:
                 return CheckBoxBase.I;

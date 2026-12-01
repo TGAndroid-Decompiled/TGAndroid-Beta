@@ -35,9 +35,9 @@ public abstract class zg0 extends ka {
             return;
         }
         this.w = true;
-        zp3 zp3Var = Utilities.g;
-        xg0 xg0Var = new xg0((cg6) this, str, (byte) 0);
+        aq3 aq3Var = Utilities.g;
+        xg0 xg0Var = new xg0((dg6) this, str, (byte) 0);
         this.r = xg0Var;
-        zp3Var.d(xg0Var, 400L);
+        aq3Var.d(xg0Var, 400L);
     }
 }

@@ -1,37 +1,32 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class yfd extends nrf {
-    public final transient kgd h;
-    public final transient agd n;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class yfd extends c4 {
+    public static final Parcelable.Creator<yfd> CREATOR = new efd((byte) 11);
+    public final long a;
 
-    public yfd(kgd kgdVar, agd agdVar) {
-        super((byte) 3);
-        this.h = kgdVar;
-        this.n = agdVar;
+    public yfd(long j) {
+        this.a = j;
     }
 
-    @Override
-    public final boolean contains(Object obj) {
-        if (this.h.get(obj) != null) {
-            return true;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof yfd) || this.a != ((yfd) obj).a) {
+            return false;
         }
-        return false;
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Long.valueOf(this.a)});
     }
 
     @Override
-    public final int h(Object[] objArr) {
-        return this.n.h(objArr);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return this.n.listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        this.h.getClass();
-        return 1;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.q(parcel, 1, 8);
+        parcel.writeLong(this.a);
+        x3f.s(parcel, r);
     }
 }

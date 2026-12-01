@@ -1,3 +1,3 @@
 package defpackage;
-public final class wbe extends pxe {
+public final class wbe extends sxe {
 }

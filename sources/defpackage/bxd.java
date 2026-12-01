@@ -1,17 +1,31 @@
 package defpackage;
-public final class bxd implements dv7 {
-    public static final bxd a = new Object();
-
-    static {
-        ksb.z(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, new lgd(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
+public abstract class bxd {
+    public static final int a(qs qsVar, Object obj, int i) {
+        int i2 = qsVar.c;
+        if (i2 == 0) {
+            return -1;
         }
-        throw new ClassCastException();
+        try {
+            int a = xr3.a(i2, i, qsVar.a);
+            if (a < 0 || vu5.a(obj, qsVar.b[a])) {
+                return a;
+            }
+            int i3 = a + 1;
+            while (i3 < i2 && qsVar.a[i3] == i) {
+                if (vu5.a(obj, qsVar.b[i3])) {
+                    return i3;
+                }
+                i3++;
+            }
+            for (int i4 = a - 1; i4 >= 0 && qsVar.a[i4] == i; i4--) {
+                if (vu5.a(obj, qsVar.b[i4])) {
+                    return i4;
+                }
+            }
+            return ~i3;
+        } catch (IndexOutOfBoundsException unused) {
+            ag.b();
+            return 0;
+        }
     }
 }

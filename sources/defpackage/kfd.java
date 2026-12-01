@@ -1,44 +1,38 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class kfd extends nrf {
-    public final transient nhd h;
-    public final transient Object[] n;
-    public final transient boolean r;
+import android.os.Bundle;
+import android.util.Log;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
+public final class kfd implements wr2, OnSuccessListener, OnFailureListener {
+    public final byte a;
 
-    public kfd(nhd nhdVar, Object[] objArr) {
-        super((byte) 3);
-        this.h = nhdVar;
-        this.n = objArr;
-        this.r = true;
+    public kfd(wd1 wd1Var) {
+        this.a = (byte) 3;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.h.get(key))) {
-                return true;
-            }
+    public final Object X(dn2 dn2Var) {
+        switch (this.a) {
+            case 0:
+                vj7 vj7Var = (vj7) dn2Var.a(vj7.class);
+                return new dk7((byte) 0);
+            default:
+                return new re9(dn2Var.H(qe9.class));
         }
-        return false;
     }
 
     @Override
-    public final int h(Object[] objArr) {
-        return l().h(objArr);
+    public final void onFailure(Exception exc) {
+        Log.e("OptionalModuleUtils", "Failed to request modules install request", exc);
     }
 
     @Override
-    public final Iterator iterator() {
-        return l().listIterator(0);
+    public final void onSuccess(Object obj) {
+        s9f.a("com.google.android.gms.cast.MAP_CAST_STATUS_CODES_TO_CAST_REASON_CODES", (Bundle) obj);
     }
 
-    @Override
-    public final int size() {
-        return this.r ? 1 : 0;
+    public kfd(byte b) {
+        this.a = b;
     }
 }

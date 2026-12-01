@@ -1,130 +1,220 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.Typeface;
-import android.os.Build;
-import android.text.TextPaint;
-import android.text.style.ReplacementSpan;
-import org.telegram.messenger.a;
-public final class awc extends ReplacementSpan {
-    public static Typeface x;
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final vsb e;
-    public final TextPaint f;
-    public final Paint h;
-    public final RectF n;
-    public LinearGradient r;
-    public float s;
-    public int w;
+import android.animation.ValueAnimator;
+import android.app.ActivityManager;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.text.style.ForegroundColorSpan;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class awc extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
+    public final FrameLayout c;
+    public final FrameLayout d;
+    public final FrameLayout e;
+    public uv2 f;
+    public boolean h;
+    public boolean n;
+    public ValueAnimator r;
 
-    public awc(String str, String str2, String str3, String str4, vsb vsbVar) {
-        TextPaint textPaint = new TextPaint(1);
-        this.f = textPaint;
-        this.h = new Paint(1);
-        this.n = new RectF();
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = str4;
-        this.e = vsbVar;
-        Typeface typeface = x;
-        if (typeface == null) {
-            if (Build.VERSION.SDK_INT >= 26) {
-                fk.e();
-                typeface = new Typeface.Builder(a.b.getAssets(), "fonts/rmono_var.ttf").setFontVariationSettings("'wght' 500").setWeight(500).build();
-                x = typeface;
+    public awc(Context context, String str) {
+        super(context);
+        float f;
+        char c;
+        ActivityManager activityManager;
+        addView(new svc(context, str), uxe.e(-1, -1, 17));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.c = frameLayout;
+        frameLayout.setBackground(ctb.b0(gl.M(20.0f), -1));
+        frameLayout.setCameraDistance(gl.M(8000.0f));
+        addView(frameLayout, uxe.d(212, 244.0f, 49, 0.0f, 22.0f, 0.0f, 0.0f));
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        this.d = frameLayout2;
+        frameLayout.addView(frameLayout2, uxe.c(-1.0f, -1));
+        FrameLayout frameLayout3 = new FrameLayout(context);
+        frameLayout2.addView(frameLayout3, uxe.d(164, 164.0f, 49, 0.0f, 24.0f, 0.0f, 0.0f));
+        i39 c2 = j39.c("ton://transfer/".concat(str), 768, z54.H, 1.0f, new ColorDrawable(0));
+        frameLayout3.addView(new vn4(context, c2), uxe.c(-1.0f, -1));
+        if (c2 == null) {
+            f = 0.0f;
+        } else {
+            f = c2.k / c2.b;
+        }
+        if (f > 0.0f) {
+            if (vja.o() != 0 && !mb6.f() && (activityManager = (ActivityManager) context.getSystemService("activity")) != null && activityManager.getDeviceConfigurationInfo().reqGlEsVersion >= 196608) {
+                int round = Math.round(f * 164.0f * 1.35f);
+                frameLayout3.addView(new tyc(context), uxe.e(round, round, 17));
             } else {
-                typeface = gl.o1("fonts/rmono.ttf");
-                x = typeface;
+                ImageView imageView = new ImageView(context);
+                imageView.setScaleType(ImageView.ScaleType.FIT_XY);
+                imageView.setImageResource(2131231964);
+                int round2 = Math.round(f * 164.0f);
+                frameLayout3.addView(imageView, uxe.e(round2, round2, 17));
             }
         }
-        textPaint.setTypeface(typeface);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setText(ve6.M0(2131742795, null));
+        textView.setTextColor(-15556886);
+        textView.setTextSize(1, 14.0f);
+        textView.setGravity(17);
+        textView.setCompoundDrawablePadding(gl.M(4.0f));
+        textView.setTypeface(gl.o1("fonts/rmedium.ttf"));
+        textView.setPadding(gl.M(10.0f), 0, gl.M(12.0f), 0);
+        int M = gl.M(18.0f);
+        textView.setBackground(ctb.i0(M, M, M, M, -984578, -1903620, -1903620));
+        Drawable e = m00.e(context, 2131232841);
+        e.setColorFilter(new PorterDuffColorFilter(-15556886, PorterDuff.Mode.SRC_IN));
+        e.setBounds(0, 0, gl.M(14.0f), gl.M(14.0f));
+        textView.setCompoundDrawables(e, null, null, null);
+        f4f.a(textView);
+        frameLayout2.addView(textView, uxe.d(-2, 28.0f, 49, 0.0f, 202.0f, 0.0f, 0.0f));
+        FrameLayout frameLayout4 = new FrameLayout(context);
+        this.e = frameLayout4;
+        frameLayout4.setVisibility(4);
+        frameLayout4.setRotationY(180.0f);
+        frameLayout.addView(frameLayout4, uxe.c(-1.0f, -1));
+        TextView textView2 = new TextView(context);
+        String replace = str.replace(" ", "");
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        int i = 0;
+        int i2 = 0;
+        while (i < replace.length()) {
+            if (i2 > 0) {
+                if (i2 % 3 == 0) {
+                    c = '\n';
+                } else {
+                    c = ' ';
+                }
+                spannableStringBuilder.append(c);
+            }
+            int length = spannableStringBuilder.length();
+            int i3 = i + 4;
+            spannableStringBuilder.append((CharSequence) replace, i, Math.min(i3, replace.length()));
+            if ((i2 & 1) != 0) {
+                spannableStringBuilder.setSpan(new ForegroundColorSpan(-7434605), length, spannableStringBuilder.length(), 33);
+            }
+            i2++;
+            i = i3;
+        }
+        textView2.setText(spannableStringBuilder);
+        textView2.setTextColor(-16777216);
+        textView2.setTextSize(1, 18.0f);
+        textView2.setTypeface(cwc.r0(context));
+        textView2.setGravity(17);
+        textView2.setIncludeFontPadding(false);
+        textView2.setMaxLines(4);
+        textView2.setLineSpacing(0.0f, 1.0f);
+        TextView l = yo8.l(this.e, textView2, uxe.d(-1, 112.0f, 55, 8.0f, 32.0f, 8.0f, 0.0f), context);
+        l.setText(ve6.M0(2131742843, null));
+        l.setTextColor(-15556886);
+        l.setTextSize(1, 14.0f);
+        l.setTypeface(gl.o1("fonts/rmedium.ttf"));
+        l.setGravity(17);
+        l.setCompoundDrawablePadding(gl.M(3.0f));
+        Drawable mutate = context.getResources().getDrawable(2131232406).mutate();
+        mutate.setColorFilter(new PorterDuffColorFilter(-15556886, PorterDuff.Mode.SRC_IN));
+        mutate.setBounds(0, 0, gl.M(16.0f), gl.M(16.0f));
+        l.setCompoundDrawables(mutate, null, null, null);
+        TextView l2 = yo8.l(this.e, l, uxe.d(-2, 28.0f, 49, 0.0f, 149.0f, 0.0f, 0.0f), context);
+        this.b = l2;
+        l2.setText(ve6.M0(2131742636, null));
+        l2.setTextColor(-15556886);
+        l2.setTextSize(1, 14.0f);
+        l2.setTypeface(gl.o1("fonts/rmedium.ttf"));
+        l2.setGravity(17);
+        l2.setPadding(gl.M(12.0f), 0, gl.M(12.0f), 0);
+        int M2 = gl.M(18.0f);
+        l2.setBackground(ctb.i0(M2, M2, M2, M2, -984578, -1903620, -1903620));
+        f4f.a(l2);
+        this.e.addView(l2, uxe.d(-2, 28.0f, 49, 0.0f, 202.0f, 0.0f, 0.0f));
+        View.OnClickListener onClickListener = new View.OnClickListener(this) {
+            public final awc b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                awc awcVar = this.b;
+                switch (b) {
+                    case 0:
+                        if (!awcVar.h && !awcVar.n) {
+                            uv2 uv2Var = awcVar.f;
+                            if (uv2Var != null) {
+                                uv2Var.run();
+                            }
+                            awcVar.a(true);
+                            return;
+                        }
+                        return;
+                    default:
+                        awcVar.a(false);
+                        return;
+                }
+            }
+        };
+        frameLayout3.setOnClickListener(onClickListener);
+        this.a.setOnClickListener(onClickListener);
+        l2.setOnClickListener(new View.OnClickListener(this) {
+            public final awc b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                awc awcVar = this.b;
+                switch (b) {
+                    case 0:
+                        if (!awcVar.h && !awcVar.n) {
+                            uv2 uv2Var = awcVar.f;
+                            if (uv2Var != null) {
+                                uv2Var.run();
+                            }
+                            awcVar.a(true);
+                            return;
+                        }
+                        return;
+                    default:
+                        awcVar.a(false);
+                        return;
+                }
+            }
+        });
     }
 
-    @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        float f2;
-        float f3;
-        Paint paint2 = this.f;
-        paint2.setTextSize(paint.getTextSize() * 0.95f);
-        int color = paint.getColor();
-        paint2.setColor(color);
-        int v0 = zsb.v0(zsb.a7, this.e);
-        Paint paint3 = this.h;
-        paint3.setColor(v0);
-        Paint.FontMetricsInt fontMetricsInt = paint2.getFontMetricsInt();
-        float f4 = i4;
-        float f5 = ((fontMetricsInt.ascent + fontMetricsInt.descent) / 2.0f) + f4;
-        float M = gl.M(6.0f);
-        float M2 = gl.M(5.0f);
-        String str = this.a;
-        float M3 = gl.M(21.0f) / 2.0f;
-        float f6 = f5 - M3;
-        float f7 = 2.0f * M2;
-        float f8 = f5 + M3;
-        RectF rectF = this.n;
-        rectF.set(f, f6, paint2.measureText(str) + f + f7, f8);
-        canvas.drawRoundRect(rectF, M, M, paint3);
-        canvas.drawText(str, f + M2, f4, paint2);
-        float M4 = gl.M(3.0f) + rectF.right;
-        String str2 = this.b;
-        float measureText = (paint2.measureText(" ") * 0.3f) + paint2.measureText(str2);
-        String str3 = this.c;
-        float measureText2 = paint2.measureText(str3) + measureText;
-        rectF.set(M4, f6, M4 + measureText2 + f7, f8);
-        canvas.drawRoundRect(rectF, M, M, paint3);
-        float f9 = M4 + M2;
-        LinearGradient linearGradient = this.r;
-        if (linearGradient != null && this.s == f9 && this.w == color) {
-            f2 = f7;
-            f3 = f9;
-        } else {
-            float max = Math.max(0.0f, Math.min(0.4f, paint2.measureText("0") / measureText2));
-            f2 = f7;
-            float min = Math.min(0.49f, ((0.5f - max) * 0.75f) + max);
-            int p1 = zsb.p1(0.0f, color);
-            linearGradient = new LinearGradient(f9, 0.0f, f9 + measureText2, 0.0f, new int[]{color, color, p1, p1, color, color}, new float[]{0.0f, max, min, 1.0f - min, 1.0f - max, 1.0f}, Shader.TileMode.CLAMP);
-            f3 = f9;
-            this.r = linearGradient;
-            this.s = f3;
-            this.w = color;
+    public final void a(boolean z) {
+        float f;
+        if (this.h != z && !this.n) {
+            this.n = true;
+            this.h = z;
+            FrameLayout frameLayout = this.c;
+            frameLayout.setLayerType(2, null);
+            float rotationY = frameLayout.getRotationY();
+            if (z) {
+                f = 180.0f;
+            } else {
+                f = 0.0f;
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(rotationY, f);
+            this.r = ofFloat;
+            ofFloat.setDuration(420L);
+            this.r.setInterpolator(q53.h);
+            this.r.addUpdateListener(new y1c(this, (byte) 15));
+            this.r.addListener(new qeb(this, (byte) 28));
+            this.r.start();
         }
-        paint2.setShader(linearGradient);
-        canvas.drawText(str2, f3, f4, paint2);
-        canvas.drawText(str3, (f3 + measureText2) - paint2.measureText(str3), f4, paint2);
-        paint2.setShader(null);
-        float M5 = gl.M(3.0f) + rectF.right;
-        String str4 = this.d;
-        rectF.set(M5, f6, paint2.measureText(str4) + M5 + f2, f8);
-        canvas.drawRoundRect(rectF, M, M, paint3);
-        canvas.drawText(str4, M5 + M2, f4, paint2);
-    }
-
-    @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        TextPaint textPaint = this.f;
-        textPaint.setTextSize(paint.getTextSize() * 0.95f);
-        if (fontMetricsInt != null) {
-            Paint.FontMetricsInt fontMetricsInt2 = textPaint.getFontMetricsInt();
-            float f = (fontMetricsInt2.ascent + fontMetricsInt2.descent) / 2.0f;
-            int floor = (int) Math.floor(f - (gl.M(21.0f) / 2.0f));
-            fontMetricsInt.top = floor;
-            fontMetricsInt.ascent = floor;
-            int ceil = (int) Math.ceil((gl.M(21.0f) / 2.0f) + f);
-            fontMetricsInt.bottom = ceil;
-            fontMetricsInt.descent = ceil;
-            fontMetricsInt.leading = 0;
-        }
-        float M = gl.M(5.0f) * 2.0f;
-        float measureText = textPaint.measureText(this.c) + (textPaint.measureText(" ") * 0.3f) + textPaint.measureText(this.b);
-        float measureText2 = textPaint.measureText(this.d);
-        return (int) Math.ceil((gl.M(3.0f) * 2.0f) + measureText2 + measureText + textPaint.measureText(this.a) + M + M + M);
     }
 }

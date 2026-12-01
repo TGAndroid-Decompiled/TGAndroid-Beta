@@ -2,23 +2,23 @@ package defpackage;
 public final class z90 {
     public final Integer a;
     public final Object b;
-    public final dr8 c;
+    public final gr8 c;
     public final ta0 d;
 
-    public z90(Integer num, Object obj, dr8 dr8Var, ta0 ta0Var) {
+    public z90(Integer num, Object obj, gr8 gr8Var, ta0 ta0Var) {
         this.a = num;
         if (obj != null) {
             this.b = obj;
-            this.c = dr8Var;
+            this.c = gr8Var;
             this.d = ta0Var;
             return;
         }
-        p5d.j("Null payload");
+        s5d.j("Null payload");
         throw null;
     }
 
     public static z90 a(Object obj) {
-        return new z90(null, obj, dr8.a, null);
+        return new z90(null, obj, gr8.a, null);
     }
 
     public final boolean equals(Object obj) {

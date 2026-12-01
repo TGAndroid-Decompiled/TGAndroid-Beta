@@ -30,8 +30,8 @@ public final class ct implements Runnable {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.ct.run():void");
     }
 
-    public ct(vn3 vn3Var, int[] iArr, String str, String str2, boolean z, int i, Runnable runnable) {
-        this.e = vn3Var;
+    public ct(wn3 wn3Var, int[] iArr, String str, String str2, boolean z, int i, Runnable runnable) {
+        this.e = wn3Var;
         this.b = iArr;
         this.n = str;
         this.f = str2;
@@ -40,12 +40,12 @@ public final class ct implements Runnable {
         this.h = runnable;
     }
 
-    public ct(o oVar, TLObject tLObject, int i, TLRPC.WebPage webPage, z77 z77Var, boolean z, String str) {
+    public ct(o oVar, TLObject tLObject, int i, TLRPC.WebPage webPage, a87 a87Var, boolean z, String str) {
         this.e = oVar;
         this.b = tLObject;
         this.c = i;
         this.f = webPage;
-        this.h = z77Var;
+        this.h = a87Var;
         this.d = z;
         this.n = str;
     }

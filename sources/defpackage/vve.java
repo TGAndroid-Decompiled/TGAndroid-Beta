@@ -1,40 +1,113 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.List;
 public abstract class vve {
-    public static void a(ByteBuffer byteBuffer, double d) {
-        int i = (int) (d * 1.073741824E9d);
-        byteBuffer.put((byte) (((-16777216) & i) >> 24));
-        byteBuffer.put((byte) ((16711680 & i) >> 16));
-        byteBuffer.put((byte) ((65280 & i) >> 8));
-        byteBuffer.put((byte) (i & 255));
+    public static List a(int... iArr) {
+        if (iArr.length == 0) {
+            return Collections.EMPTY_LIST;
+        }
+        return new av5(0, iArr.length, iArr);
     }
 
-    public static void b(ByteBuffer byteBuffer, double d) {
-        int i = (int) (d * 65536.0d);
-        byteBuffer.put((byte) (((-16777216) & i) >> 24));
-        byteBuffer.put((byte) ((16711680 & i) >> 16));
-        byteBuffer.put((byte) ((65280 & i) >> 8));
-        byteBuffer.put((byte) (i & 255));
+    public static int b(long j) {
+        boolean z;
+        int i = (int) j;
+        if (i == j) {
+            z = true;
+        } else {
+            z = false;
+        }
+        x1f.d(j, "Out of range: %s", z);
+        return i;
     }
 
-    public static void c(ByteBuffer byteBuffer, double d) {
-        short s = (short) (d * 256.0d);
-        byteBuffer.put((byte) ((65280 & s) >> 8));
-        byteBuffer.put((byte) (s & 255));
+    public static int c(byte b, byte b2, byte b3, byte b4) {
+        return (b << 24) | ((b2 & 255) << 16) | ((b3 & 255) << 8) | (b4 & 255);
     }
 
-    public static void d(int i, ByteBuffer byteBuffer) {
-        f((65535 & i) >> 8, byteBuffer);
-        byteBuffer.put((byte) (i & 255));
+    public static int d(long j) {
+        if (j > 2147483647L) {
+            return Integer.MAX_VALUE;
+        }
+        if (j < -2147483648L) {
+            return Integer.MIN_VALUE;
+        }
+        return (int) j;
     }
 
-    public static void e(int i, ByteBuffer byteBuffer) {
-        d((16777215 & i) >> 8, byteBuffer);
-        byteBuffer.put((byte) (i & 255));
+    public static int[] e(Collection collection) {
+        if (collection instanceof av5) {
+            av5 av5Var = (av5) collection;
+            return Arrays.copyOfRange(av5Var.a, av5Var.b, av5Var.c);
+        }
+        Object[] array = collection.toArray();
+        int length = array.length;
+        int[] iArr = new int[length];
+        for (int i = 0; i < length; i++) {
+            Object obj = array[i];
+            obj.getClass();
+            iArr[i] = ((Number) obj).intValue();
+        }
+        return iArr;
     }
 
-    public static void f(int i, ByteBuffer byteBuffer) {
-        byteBuffer.put((byte) (i & 255));
+    public static Integer f(String str) {
+        Long l;
+        byte b;
+        byte b2;
+        str.getClass();
+        if (!str.isEmpty()) {
+            int i = 0;
+            if (str.charAt(0) == '-') {
+                i = 1;
+            }
+            if (i != str.length()) {
+                int i2 = i + 1;
+                char charAt = str.charAt(i);
+                if (charAt < 128) {
+                    b = il6.a[charAt];
+                } else {
+                    byte[] bArr = il6.a;
+                    b = -1;
+                }
+                if (b >= 0 && b < 10) {
+                    long j = -b;
+                    while (true) {
+                        if (i2 < str.length()) {
+                            int i3 = i2 + 1;
+                            char charAt2 = str.charAt(i2);
+                            if (charAt2 < 128) {
+                                b2 = il6.a[charAt2];
+                            } else {
+                                byte[] bArr2 = il6.a;
+                                b2 = -1;
+                            }
+                            if (b2 < 0 || b2 >= 10 || j < -922337203685477580L) {
+                                break;
+                            }
+                            long j2 = j * 10;
+                            long j3 = b2;
+                            if (j2 < Long.MIN_VALUE + j3) {
+                                break;
+                            }
+                            j = j2 - j3;
+                            i2 = i3;
+                        } else if (i != 0) {
+                            l = Long.valueOf(j);
+                        } else if (j != Long.MIN_VALUE) {
+                            l = Long.valueOf(-j);
+                        }
+                    }
+                }
+            }
+        }
+        l = null;
+        if (l == null || l.longValue() != l.intValue()) {
+            return null;
+        }
+        return Integer.valueOf(l.intValue());
     }
 }

@@ -1,37 +1,17 @@
 package defpackage;
-public abstract class j1e {
-    public static l11 a(int i, j11 j11Var, int i2) {
-        int i3 = i2 & 2;
-        j11 j11Var2 = j11.a;
-        if (i3 != 0) {
-            j11Var = j11Var2;
+public final class j1e implements gv7 {
+    public static final j1e a = new Object();
+
+    static {
+        nsb.z(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, new mhd(1)), 2)), 3)), 4)), 5)), 6)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
         }
-        if (i != -2) {
-            if (i != -1) {
-                if (i != 0) {
-                    if (i != Integer.MAX_VALUE) {
-                        if (j11Var == j11Var2) {
-                            return new l11(i);
-                        }
-                        return new st2(i, j11Var);
-                    }
-                    return new l11(Integer.MAX_VALUE);
-                } else if (j11Var == j11Var2) {
-                    return new l11(0);
-                } else {
-                    return new st2(1, j11Var);
-                }
-            } else if (j11Var == j11Var2) {
-                return new st2(1, j11.b);
-            } else {
-                te6.j("CONFLATED capacity cannot be used with non-default onBufferOverflow");
-                return null;
-            }
-        } else if (j11Var == j11Var2) {
-            lf1.p.getClass();
-            return new l11(kf1.b);
-        } else {
-            return new st2(1, j11Var);
-        }
+        throw new ClassCastException();
     }
 }

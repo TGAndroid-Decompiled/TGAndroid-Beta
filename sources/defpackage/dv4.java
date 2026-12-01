@@ -1,44 +1,33 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class dv4 extends AnimatorListenerAdapter {
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
+public final class dv4 implements Runnable {
     public final byte a;
-    public final gv4 b;
+    public final hv4 b;
 
-    public dv4(gv4 gv4Var, byte b) {
+    public dv4(hv4 hv4Var, byte b) {
         this.a = b;
-        this.b = gv4Var;
+        this.b = hv4Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void run() {
+        ValueAnimator valueAnimator;
         byte b = this.a;
-        gv4 gv4Var = this.b;
+        hv4 hv4Var = this.b;
         switch (b) {
             case 0:
-                super.onAnimationEnd(animator);
-                gv4Var.b.d = 0.0f;
-                gv4Var.e0 = null;
-                gv4Var.j(gv4Var.M);
-                return;
-            case 1:
-                super.onAnimationEnd(animator);
-                gv4Var.b.d = 0.0f;
-                gv4Var.e0 = null;
-                gv4Var.j(gv4Var.M);
-                return;
-            case 2:
-                super.onAnimationEnd(animator);
-                gv4Var.b.d = 0.0f;
-                gv4Var.e0 = null;
-                gv4Var.j(gv4Var.M);
-                return;
+                AnimatorSet animatorSet = hv4Var.e0;
+                if ((animatorSet != null && animatorSet.isRunning()) || ((valueAnimator = hv4Var.d0) != null && valueAnimator.isRunning())) {
+                    hv4Var.j(hv4Var.M);
+                    return;
+                } else {
+                    hv4Var.n();
+                    return;
+                }
             default:
-                super.onAnimationEnd(animator);
-                gv4Var.b.d = 0.0f;
-                gv4Var.e0 = null;
-                gv4Var.j(gv4Var.M);
+                hv4Var.l();
                 return;
         }
     }

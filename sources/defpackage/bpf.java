@@ -1,31 +1,45 @@
 package defpackage;
+public abstract class bpf implements Cloneable {
+    public final cpf a;
+    public cpf b;
 
-import android.content.Context;
-public final class bpf implements qof {
-    public final k56 a;
-    public final kof b;
-
-    public bpf(Context context, kof kofVar) {
-        this.b = kofVar;
-        c61 c61Var = c61.e;
-        hac.b(context);
-        fac c = hac.a().c(c61Var);
-        if (c61.d.contains(new v44("json"))) {
-            new k56(new o8f(c, (byte) 6));
+    public bpf(cpf cpfVar) {
+        this.a = cpfVar;
+        if (!cpfVar.g()) {
+            this.b = (cpf) cpfVar.h(4, null);
+        } else {
+            ue6.j("Default instance must be immutable.");
+            throw null;
         }
-        this.a = new k56(new o8f(c, (byte) 7));
     }
 
-    @Override
-    public final void a(px pxVar) {
-        z90 z90Var;
-        this.b.getClass();
-        gac gacVar = (gac) this.a.get();
-        if (pxVar.b) {
-            z90Var = z90.a(pxVar.k());
-        } else {
-            z90Var = new z90(null, pxVar.k(), dr8.b, null);
+    public final defpackage.cpf a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bpf.a():cpf");
+    }
+
+    public final cpf b() {
+        boolean g = this.b.g();
+        cpf cpfVar = this.b;
+        if (!g) {
+            return cpfVar;
         }
-        gacVar.a(z90Var, new nmb((byte) 21));
+        cpfVar.getClass();
+        xqf.c.a(cpfVar.getClass()).a(cpfVar);
+        cpfVar.d();
+        return this.b;
+    }
+
+    public final void c() {
+        if (!this.b.g()) {
+            cpf cpfVar = (cpf) this.a.h(4, null);
+            xqf.c.a(cpfVar.getClass()).c(cpfVar, this.b);
+            this.b = cpfVar;
+        }
+    }
+
+    public final Object clone() {
+        bpf bpfVar = (bpf) this.a.h(5, null);
+        bpfVar.b = b();
+        return bpfVar;
     }
 }

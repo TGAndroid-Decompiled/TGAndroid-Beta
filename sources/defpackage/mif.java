@@ -1,19 +1,18 @@
 package defpackage;
-public final class mif extends zof {
+public final class mif extends cpf {
     private static final mif zzb;
     private int zzd;
-    private int zze;
-    private long zzf;
-    private int zzg;
+    private String zze = "";
+    private String zzf = "";
 
     static {
-        ?? zofVar = new zof();
-        zzb = zofVar;
-        zof.e(mif.class, zofVar);
+        mif mifVar = new mif();
+        zzb = mifVar;
+        cpf.e(mif.class, mifVar);
     }
 
     @Override
-    public final Object h(int i, zof zofVar) {
+    public final Object h(int i, cpf cpfVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -24,11 +23,11 @@ public final class mif extends zof {
                         }
                         return zzb;
                     }
-                    return new yof(zzb);
+                    return new bpf(zzb);
                 }
-                return new zof();
+                return new mif();
             }
-            return new wqf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002ဂ\u0001\u0003᠌\u0002", new Object[]{"zzd", "zze", ck7.s, "zzf", "zzg", iof.h});
+            return new zqf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
         }
         return (byte) 1;
     }

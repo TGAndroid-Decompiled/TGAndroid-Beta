@@ -1,133 +1,26 @@
 package defpackage;
 
-import java.util.AbstractSet;
-import java.util.Iterator;
-import java.util.Map;
-public final class cjd extends AbstractSet {
-    public final byte a;
-    public final oq2 b;
-
-    public cjd(oq2 oq2Var, byte b) {
-        this.a = b;
-        this.b = oq2Var;
+import android.content.Context;
+public final class cjd implements wr2, du3 {
+    @Override
+    public final Object X(dn2 dn2Var) {
+        return new x64(dn2Var.c(xj7.class));
     }
 
     @Override
-    public final void clear() {
-        byte b = this.a;
-        oq2 oq2Var = this.b;
-        switch (b) {
-            case 0:
-                oq2Var.clear();
-                return;
-            default:
-                oq2Var.clear();
-                return;
+    public final bd0 a(Context context, String str, cu3 cu3Var) {
+        bd0 bd0Var = new bd0();
+        int a = cu3Var.a(context, str, true);
+        bd0Var.b = a;
+        if (a != 0) {
+            bd0Var.c = 1;
+            return bd0Var;
         }
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        byte b = this.a;
-        oq2 oq2Var = this.b;
-        switch (b) {
-            case 0:
-                Map n = oq2Var.n();
-                if (n != null) {
-                    return n.entrySet().contains(obj);
-                }
-                if (obj instanceof Map.Entry) {
-                    Map.Entry entry = (Map.Entry) obj;
-                    int x = oq2Var.x(entry.getKey());
-                    if (x != -1) {
-                        Object[] objArr = oq2Var.e;
-                        objArr.getClass();
-                        if (lef.a(objArr[x], entry.getValue())) {
-                            return true;
-                        }
-                    }
-                }
-                return false;
-            default:
-                return oq2Var.containsKey(obj);
+        int b = cu3Var.b(context, str);
+        bd0Var.a = b;
+        if (b != 0) {
+            bd0Var.c = -1;
         }
-    }
-
-    @Override
-    public final Iterator iterator() {
-        byte b = this.a;
-        oq2 oq2Var = this.b;
-        switch (b) {
-            case 0:
-                Map n = oq2Var.n();
-                if (n != null) {
-                    return n.entrySet().iterator();
-                }
-                return new rid(oq2Var, (byte) 1);
-            default:
-                Map n2 = oq2Var.n();
-                if (n2 != null) {
-                    return n2.keySet().iterator();
-                }
-                return new rid(oq2Var, (byte) 0);
-        }
-    }
-
-    @Override
-    public final boolean remove(Object obj) {
-        byte b = this.a;
-        oq2 oq2Var = this.b;
-        switch (b) {
-            case 0:
-                Map n = oq2Var.n();
-                if (n != null) {
-                    return n.entrySet().remove(obj);
-                }
-                if (obj instanceof Map.Entry) {
-                    Map.Entry entry = (Map.Entry) obj;
-                    if (!oq2Var.t()) {
-                        int w = oq2Var.w();
-                        Object key = entry.getKey();
-                        Object value = entry.getValue();
-                        Object obj2 = oq2Var.b;
-                        obj2.getClass();
-                        int[] iArr = oq2Var.c;
-                        iArr.getClass();
-                        Object[] objArr = oq2Var.d;
-                        objArr.getClass();
-                        Object[] objArr2 = oq2Var.e;
-                        objArr2.getClass();
-                        int a = x9f.a(key, value, w, obj2, iArr, objArr, objArr2);
-                        if (a != -1) {
-                            oq2Var.r(a, w);
-                            oq2Var.h--;
-                            oq2Var.f += 32;
-                            return true;
-                        }
-                    }
-                }
-                return false;
-            default:
-                Map n2 = oq2Var.n();
-                if (n2 != null) {
-                    return n2.keySet().remove(obj);
-                }
-                if (oq2Var.z(obj) != oq2.y) {
-                    return true;
-                }
-                return false;
-        }
-    }
-
-    @Override
-    public final int size() {
-        byte b = this.a;
-        oq2 oq2Var = this.b;
-        switch (b) {
-            case 0:
-                return oq2Var.size();
-            default:
-                return oq2Var.size();
-        }
+        return bd0Var;
     }
 }

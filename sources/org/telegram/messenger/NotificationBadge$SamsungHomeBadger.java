@@ -8,7 +8,7 @@ import android.net.Uri;
 import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
-public class NotificationBadge$SamsungHomeBadger implements yq7 {
+public class NotificationBadge$SamsungHomeBadger implements br7 {
     public static final String[] a = {"_id", "class"};
     public static NotificationBadge$DefaultBadger b;
 
@@ -37,25 +37,25 @@ public class NotificationBadge$SamsungHomeBadger implements yq7 {
         ContentResolver contentResolver = a.b.getContentResolver();
         Cursor cursor = null;
         try {
-            cursor = contentResolver.query(parse, a, "package=?", new String[]{ar7.d.getPackageName()}, null);
+            cursor = contentResolver.query(parse, a, "package=?", new String[]{dr7.d.getPackageName()}, null);
             if (cursor != null) {
-                String className = ar7.d.getClassName();
+                String className = dr7.d.getClassName();
                 boolean z = false;
                 while (cursor.moveToNext()) {
-                    contentResolver.update(parse, c(ar7.d, i, false), "_id=?", new String[]{String.valueOf(cursor.getInt(0))});
+                    contentResolver.update(parse, c(dr7.d, i, false), "_id=?", new String[]{String.valueOf(cursor.getInt(0))});
                     if (className.equals(cursor.getString(cursor.getColumnIndex("class")))) {
                         z = true;
                     }
                 }
                 if (!z) {
-                    contentResolver.insert(parse, c(ar7.d, i, true));
+                    contentResolver.insert(parse, c(dr7.d, i, true));
                 }
             }
             if (cursor != null && !cursor.isClosed()) {
                 cursor.close();
             }
         } catch (Throwable th) {
-            LinkedList linkedList = ar7.a;
+            LinkedList linkedList = dr7.a;
             if (cursor != null && !cursor.isClosed()) {
                 cursor.close();
             }

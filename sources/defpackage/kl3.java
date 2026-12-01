@@ -25,12 +25,12 @@ public final class kl3 implements Runnable {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.kl3.run():void");
     }
 
-    public kl3(t17 t17Var, u17 u17Var, int i, s17 s17Var, boolean z) {
+    public kl3(u17 u17Var, v17 v17Var, int i, t17 t17Var, boolean z) {
         this.a = (byte) 2;
-        this.f = t17Var;
-        this.c = u17Var;
+        this.f = u17Var;
+        this.c = v17Var;
         this.b = i;
-        this.e = s17Var;
+        this.e = t17Var;
         this.d = z;
     }
 
@@ -43,27 +43,27 @@ public final class kl3 implements Runnable {
         this.e = hn1Var;
     }
 
-    public kl3(s18 s18Var, p58 p58Var, int i, boolean z, xs5 xs5Var) {
+    public kl3(v18 v18Var, r58 r58Var, int i, boolean z, ys5 ys5Var) {
         this.a = (byte) 4;
-        this.f = s18Var;
-        this.c = p58Var;
+        this.f = v18Var;
+        this.c = r58Var;
         this.b = i;
         this.d = z;
-        this.e = xs5Var;
+        this.e = ys5Var;
     }
 
-    public kl3(kca kcaVar, TLObject tLObject, vba vbaVar, boolean z, int i) {
+    public kl3(nca ncaVar, TLObject tLObject, yba ybaVar, boolean z, int i) {
         this.a = (byte) 5;
-        this.f = kcaVar;
+        this.f = ncaVar;
         this.e = tLObject;
-        this.c = vbaVar;
+        this.c = ybaVar;
         this.d = z;
         this.b = i;
     }
 
-    public kl3(lec lecVar, int i, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, boolean z, TLObject tLObject, byte b) {
+    public kl3(oec oecVar, int i, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, boolean z, TLObject tLObject, byte b) {
         this.a = b;
-        this.f = lecVar;
+        this.f = oecVar;
         this.b = i;
         this.c = tL_messages_searchGlobal;
         this.d = z;

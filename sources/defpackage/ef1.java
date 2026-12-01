@@ -23,9 +23,9 @@ public final class ef1 implements ValueAnimator.AnimatorUpdateListener {
                 return;
             default:
                 ff1Var.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                int i = zsb.z6;
-                vsb vsbVar = ff1Var.b;
-                int f = yn2.f(ff1Var.F, zsb.v0(i, vsbVar), zsb.v0(zsb.n6, vsbVar));
+                int i = ctb.z6;
+                ysb ysbVar = ff1Var.b;
+                int f = yn2.f(ff1Var.F, ctb.v0(i, ysbVar), ctb.v0(ctb.n6, ysbVar));
                 ff1Var.e.b(f);
                 ff1Var.f.setTextColor(f);
                 return;

@@ -1,28 +1,17 @@
 package defpackage;
-public final class bfe extends vec {
-    public boolean b;
-    public final Object c;
+public final class bfe implements gv7 {
+    public static final bfe a = new Object();
 
-    public bfe(Object obj) {
-        super((byte) 12);
-        this.c = obj;
+    static {
+        nsb.z(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, new ogd(1)), 2)));
     }
 
     @Override
-    public final boolean hasNext() {
-        if (!this.b) {
-            return true;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (!this.b) {
-            this.b = true;
-            return this.c;
-        }
-        a95.m();
-        return null;
+        throw new ClassCastException();
     }
 }

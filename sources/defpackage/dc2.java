@@ -5,31 +5,31 @@ import android.view.View;
 import android.widget.FrameLayout;
 import java.util.HashSet;
 import org.telegram.ui.Components.RadialProgressView;
-public final class dc2 extends FrameLayout implements ssb {
+public final class dc2 extends FrameLayout implements vsb {
     public final rt a;
     public final RadialProgressView b;
-    public final vsb c;
+    public final ysb c;
     public float d;
     public int e;
 
-    public dc2(Context context, vsb vsbVar) {
+    public dc2(Context context, ysb ysbVar) {
         super(context);
         int i;
-        this.c = vsbVar;
+        this.c = ysbVar;
         rt rtVar = new rt(this, context);
         this.a = rtVar;
         rtVar.setWillNotDraw(false);
-        addView(rtVar, rxe.e(36, 36, 17));
-        RadialProgressView radialProgressView = new RadialProgressView(context, vsbVar);
+        addView(rtVar, uxe.e(36, 36, 17));
+        RadialProgressView radialProgressView = new RadialProgressView(context, ysbVar);
         this.b = radialProgressView;
         radialProgressView.setSize(gl.M(28.0f));
-        if (zsb.g1(vsbVar)) {
-            i = zsb.Ka;
+        if (ctb.g1(ysbVar)) {
+            i = ctb.Ka;
         } else {
-            i = zsb.Zc;
+            i = ctb.Zc;
         }
-        radialProgressView.setProgressColor(zsb.v0(i, vsbVar));
-        rtVar.addView(radialProgressView, rxe.e(32, 32, 17));
+        radialProgressView.setProgressColor(ctb.v0(i, ysbVar));
+        rtVar.addView(radialProgressView, uxe.e(32, 32, 17));
     }
 
     public final void a(float f, int i) {
@@ -58,18 +58,18 @@ public final class dc2 extends FrameLayout implements ssb {
     @Override
     public final void updateColors() {
         int i;
-        vsb vsbVar = this.c;
+        ysb ysbVar = this.c;
         try {
             RadialProgressView radialProgressView = this.b;
-            if (zsb.g1(vsbVar)) {
-                i = zsb.Ka;
+            if (ctb.g1(ysbVar)) {
+                i = ctb.Ka;
             } else {
-                i = zsb.Zc;
+                i = ctb.Zc;
             }
-            radialProgressView.setProgressColor(zsb.v0(i, vsbVar));
+            radialProgressView.setProgressColor(ctb.v0(i, ysbVar));
             invalidate();
         } catch (Exception e) {
-            zd4.g(e, true);
+            ae4.g(e, true);
         }
     }
 

@@ -4,13 +4,13 @@ import android.animation.ValueAnimator;
 import android.content.Context;
 import android.view.View;
 import java.util.ArrayList;
-public final class qa2 extends iqb {
+public final class qa2 extends lqb {
     public final wa2 E;
     public ValueAnimator x;
     public int y;
 
-    public qa2(wa2 wa2Var, Context context, vsb vsbVar) {
-        super(12, vsbVar, context);
+    public qa2(wa2 wa2Var, Context context, ysb ysbVar) {
+        super(12, ysbVar, context);
         this.E = wa2Var;
         this.y = -1;
     }
@@ -56,18 +56,18 @@ public final class qa2 extends iqb {
             wa2 wa2Var = this.E;
             if (indexOf >= 0) {
                 charSequence.replace(indexOf, indexOf + 1, " ");
-                charSequence.setSpan(new gq4(zsb.p7, wa2.Y(wa2Var)), 0, indexOf, 33);
+                charSequence.setSpan(new hq4(ctb.p7, wa2.Y(wa2Var)), 0, indexOf, 33);
             }
-            zcc[] zccVarArr = (zcc[]) charSequence.getSpans(0, charSequence.length(), zcc.class);
+            cdc[] cdcVarArr = (cdc[]) charSequence.getSpans(0, charSequence.length(), cdc.class);
             l7 l7Var = wa2Var.b;
             if (l7Var != null && l7Var.getText() != null) {
                 str = wa2Var.b.getText().toString();
             } else {
                 str = "";
             }
-            for (int i = 0; i < zccVarArr.length; i++) {
-                charSequence.setSpan(new r1((Object) this, str, (byte) 4), charSequence.getSpanStart(zccVarArr[i]), charSequence.getSpanEnd(zccVarArr[i]), 33);
-                charSequence.removeSpan(zccVarArr[i]);
+            for (int i = 0; i < cdcVarArr.length; i++) {
+                charSequence.setSpan(new r1((Object) this, str, (byte) 4), charSequence.getSpanStart(cdcVarArr[i]), charSequence.getSpanEnd(cdcVarArr[i]), 33);
+                charSequence.removeSpan(cdcVarArr[i]);
             }
         }
         super.setText(charSequence);

@@ -1,22 +1,34 @@
 package defpackage;
-public enum o0c extends s1c {
+public enum o0c extends v1c {
     public o0c() {
-        super("MarkupDeclarationOpen", 43);
+        super("AfterAttributeValue_quoted", 40);
     }
 
     @Override
-    public final void c(czb czbVar, wk1 wk1Var) {
-        if (wk1Var.k("--")) {
-            czbVar.n.s();
-            czbVar.c = s1c.i0;
-        } else if (wk1Var.l("DOCTYPE")) {
-            czbVar.c = s1c.o0;
-        } else if (wk1Var.k("[CDATA[")) {
-            czbVar.e();
-            czbVar.c = s1c.E0;
-        } else {
-            czbVar.m(this);
-            czbVar.a(s1c.g0);
+    public final void c(fzb fzbVar, wk1 wk1Var) {
+        char d = wk1Var.d();
+        g0c g0cVar = v1c.X;
+        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
+            if (d != '/') {
+                qzb qzbVar = v1c.a;
+                if (d != '>') {
+                    if (d != 65535) {
+                        fzbVar.m(this);
+                        wk1Var.q();
+                        fzbVar.c = g0cVar;
+                        return;
+                    }
+                    fzbVar.l(this);
+                    fzbVar.c = qzbVar;
+                    return;
+                }
+                fzbVar.k();
+                fzbVar.c = qzbVar;
+                return;
+            }
+            fzbVar.c = v1c.f0;
+            return;
         }
+        fzbVar.c = g0cVar;
     }
 }

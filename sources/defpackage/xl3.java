@@ -13,7 +13,7 @@ import android.widget.LinearLayout;
 import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
-public final class xl3 extends FrameLayout implements ssb {
+public final class xl3 extends FrameLayout implements vsb {
     public final LinearLayout a;
     public final LinearLayout b;
     public final fm c;
@@ -43,12 +43,12 @@ public final class xl3 extends FrameLayout implements ssb {
         LinearLayout linearLayout = new LinearLayout(context);
         this.b = linearLayout;
         linearLayout.setOrientation(1);
-        if (ue6.a0) {
+        if (ve6.a0) {
             i = gl.M(24.0f);
         } else {
             i = 0;
         }
-        if (ue6.a0) {
+        if (ve6.a0) {
             M = 0;
         } else {
             M = gl.M(24.0f);
@@ -61,49 +61,49 @@ public final class xl3 extends FrameLayout implements ssb {
         fmVar.setTextSize(1, 14.0f);
         fmVar.setTypeface(gl.o());
         fmVar.setMaxLines(5);
-        if (ue6.a0) {
+        if (ve6.a0) {
             i2 = 5;
         } else {
             i2 = 3;
         }
-        linearLayout.addView(fmVar, rxe.p(-2, -2, 0.0f, i2 | 48));
+        linearLayout.addView(fmVar, uxe.p(-2, -2, 0.0f, i2 | 48));
         t96 t96Var = new t96(context, null);
         this.d = t96Var;
         t96Var.setTextSize(1, 13.0f);
         t96Var.setEllipsize(truncateAt);
         t96Var.setMaxLines(5);
-        linearLayout.addView(t96Var, rxe.p(-1, -2, 0.0f, 48));
-        kr7.i(fmVar);
-        kr7.i(t96Var);
+        linearLayout.addView(t96Var, uxe.p(-1, -2, 0.0f, 48));
+        nr7.i(fmVar);
+        nr7.i(t96Var);
         LinearLayout linearLayout2 = new LinearLayout(context);
         this.a = linearLayout2;
         linearLayout2.setOrientation(0);
-        if (ue6.a0) {
-            linearLayout2.addView(linearLayout, rxe.d(-1, -1.0f, 16, 7.0f, 0.0f, 7.0f, 0.0f));
-            linearLayout2.addView(tc0Var, rxe.d(0, -1.0f, 16, 0.0f, 0.0f, -2.0f, 0.0f));
-            linearLayout2.addView(ne0Var, rxe.d(36, 36.0f, 21, 0.0f, 0.0f, -2.0f, 0.0f));
+        if (ve6.a0) {
+            linearLayout2.addView(linearLayout, uxe.d(-1, -1.0f, 16, 7.0f, 0.0f, 7.0f, 0.0f));
+            linearLayout2.addView(tc0Var, uxe.d(0, -1.0f, 16, 0.0f, 0.0f, -2.0f, 0.0f));
+            linearLayout2.addView(ne0Var, uxe.d(36, 36.0f, 21, 0.0f, 0.0f, -2.0f, 0.0f));
         } else {
-            linearLayout2.addView(ne0Var, rxe.d(36, 36.0f, 19, -2.0f, 0.0f, 0.0f, 0.0f));
-            linearLayout2.addView(tc0Var, rxe.d(0, -1.0f, 16, -2.0f, 0.0f, 0.0f, 0.0f));
-            linearLayout2.addView(linearLayout, rxe.d(-1, -1.0f, 16, 7.0f, 0.0f, 7.0f, 0.0f));
+            linearLayout2.addView(ne0Var, uxe.d(36, 36.0f, 19, -2.0f, 0.0f, 0.0f, 0.0f));
+            linearLayout2.addView(tc0Var, uxe.d(0, -1.0f, 16, -2.0f, 0.0f, 0.0f, 0.0f));
+            linearLayout2.addView(linearLayout, uxe.d(-1, -1.0f, 16, 7.0f, 0.0f, 7.0f, 0.0f));
         }
-        addView(linearLayout2, rxe.c(-1.0f, -1));
+        addView(linearLayout2, uxe.c(-1.0f, -1));
         linearLayout2.setClipChildren(false);
         linearLayout2.setClipToPadding(false);
         ImageView imageView = new ImageView(context);
         this.e = imageView;
         imageView.setImageResource(2131230875);
-        if (ue6.a0) {
+        if (ve6.a0) {
             i3 = 3;
         } else {
             i3 = 5;
         }
-        addView(imageView, rxe.d(16, 16.0f, i3 | 16, 4.0f, 0.0f, 4.0f, 0.0f));
+        addView(imageView, uxe.d(16, 16.0f, i3 | 16, 4.0f, 0.0f, 4.0f, 0.0f));
         ImageView imageView2 = new ImageView(context);
         this.f = imageView2;
         imageView2.setImageResource(2131232104);
         imageView2.setPadding(gl.M(6.0f), gl.M(6.0f), gl.M(6.0f), gl.M(6.0f));
-        addView(imageView2, rxe.d(36, 36.0f, (ue6.a0 ? 3 : 5) | 16, -4.0f, 0.0f, -4.0f, 0.0f));
+        addView(imageView2, uxe.d(36, 36.0f, (ve6.a0 ? 3 : 5) | 16, -4.0f, 0.0f, -4.0f, 0.0f));
         imageView2.setVisibility(8);
         setClipToPadding(false);
         setClipChildren(false);
@@ -197,7 +197,7 @@ public final class xl3 extends FrameLayout implements ssb {
         } else {
             i3 = 0;
         }
-        if (ue6.a0) {
+        if (ve6.a0) {
             i4 = i3;
             i3 = 0;
         } else {
@@ -244,23 +244,23 @@ public final class xl3 extends FrameLayout implements ssb {
     public final void updateColors() {
         int i;
         if (this.r) {
-            i = zsb.q7;
+            i = ctb.q7;
         } else {
-            i = zsb.G6;
+            i = ctb.G6;
         }
-        this.c.setTextColor(zsb.w0(null, i, false));
-        int i2 = zsb.y6;
-        int w0 = zsb.w0(null, i2, false);
+        this.c.setTextColor(ctb.w0(null, i, false));
+        int i2 = ctb.y6;
+        int w0 = ctb.w0(null, i2, false);
         t96 t96Var = this.d;
         t96Var.setTextColor(w0);
-        t96Var.setLinkTextColor(zsb.w0(null, zsb.Xc, false));
-        int w02 = zsb.w0(null, i2, false);
+        t96Var.setLinkTextColor(ctb.w0(null, ctb.Xc, false));
+        int w02 = ctb.w0(null, i2, false);
         PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
         this.e.setColorFilter(w02, mode);
-        int w03 = zsb.w0(null, i2, false);
+        int w03 = ctb.w0(null, i2, false);
         ImageView imageView = this.f;
         imageView.setColorFilter(w03, mode);
-        imageView.setBackground(rsb.c(null, rsb.b(zsb.w0(null, rsb.a, false))));
+        imageView.setBackground(usb.c(null, usb.b(ctb.w0(null, usb.a, false))));
     }
 
     @Override

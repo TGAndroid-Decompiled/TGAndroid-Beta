@@ -18,9 +18,9 @@ public final class gx2 implements Runnable {
                 return;
             case 1:
                 vx2Var.A.g0(null);
-                v18 v18Var = vx2Var.C;
-                if (v18Var != null) {
-                    v18Var.a();
+                y18 y18Var = vx2Var.C;
+                if (y18Var != null) {
+                    y18Var.a();
                     vx2Var.z.removeView(vx2Var.C);
                     vx2Var.C = null;
                     return;

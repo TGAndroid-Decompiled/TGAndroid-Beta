@@ -1,57 +1,149 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class svc extends FrameLayout implements ssb {
-    public final vsb a;
-    public final ImageView b;
-    public final TextView c;
-    public final TextView d;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PathMeasure;
+import android.graphics.RectF;
+import android.view.View;
+import android.view.animation.LinearInterpolator;
+public final class svc extends View {
+    public ValueAnimator E;
+    public final Paint a;
+    private final Path b;
+    public final PathMeasure c;
+    public final String d;
+    public final RectF e;
+    public final float[] f;
+    public final float[] h;
+    public String n;
+    public float[] r;
+    public float s;
+    public float w;
+    public float x;
+    public float y;
 
-    public svc(Context context, vsb vsbVar) {
+    public svc(Context context, String str) {
         super(context);
-        this.a = vsbVar;
-        setPadding(gl.M(36.0f), gl.M(8.0f), gl.M(36.0f), gl.M(8.0f));
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        addView(imageView, rxe.d(28, 28.0f, 51, 0.0f, 2.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, rxe.d(-1, -2.0f, 55, 42.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        et2.s(textView, 1, 14.0f);
-        TextView m = vo8.m(linearLayout, textView, rxe.t(-1, -2, 55, 0, 0, 0, 2), context);
-        this.d = m;
-        m.setTextSize(1, 14.0f);
-        linearLayout.addView(m, rxe.t(-1, -2, 55, 0, 0, 0, 2));
-        updateColors();
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Path();
+        this.c = new PathMeasure();
+        this.e = new RectF();
+        this.f = new float[2];
+        this.h = new float[2];
+        this.d = cwc.m0(str.toUpperCase().replace('_', ' ').replace('-', ' ')).concat("   ·   ");
+        paint.setColor(-16747826);
+        paint.setTextSize(gl.M(12.0f));
+        paint.setTypeface(gl.o1("fonts/rmono.ttf"));
     }
 
-    public final void a(int i, CharSequence charSequence, CharSequence charSequence2) {
-        this.b.setImageResource(i);
-        this.c.setText(charSequence);
-        this.d.setText(charSequence2);
+    public final void a() {
+        if (isAttachedToWindow() && this.x > 0.0f) {
+            ValueAnimator valueAnimator = this.E;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, this.x);
+            this.E = ofFloat;
+            ofFloat.setDuration(Math.max(1L, (this.x / gl.M(24.0f)) * 1000.0f));
+            this.E.setInterpolator(new LinearInterpolator());
+            this.E.setRepeatCount(-1);
+            this.E.addUpdateListener(new y1c(this, (byte) 14));
+            this.E.start();
+        }
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(zsb.G6));
-        hashSet.add(Integer.valueOf(zsb.z6));
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a();
     }
 
     @Override
-    public final void updateColors() {
-        int i = zsb.G6;
-        vsb vsbVar = this.a;
-        this.b.setColorFilter(new PorterDuffColorFilter(zsb.v0(i, vsbVar), PorterDuff.Mode.SRC_IN));
-        this.c.setTextColor(zsb.v0(i, vsbVar));
-        this.d.setTextColor(zsb.v0(zsb.z6, vsbVar));
+    public final void onDetachedFromWindow() {
+        ValueAnimator valueAnimator = this.E;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.E = null;
+        }
+        super.onDetachedFromWindow();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float[] fArr;
+        super.onDraw(canvas);
+        if (this.r != null && this.w > 0.0f && this.x > 0.0f) {
+            int i = 0;
+            float f = 0.0f;
+            while (i < this.n.length()) {
+                float f2 = this.r[i] * this.s;
+                float f3 = ((f2 / 2.0f) + f) - this.y;
+                float f4 = this.w;
+                float f5 = f3 % f4;
+                if (f5 < 0.0f) {
+                    f5 += f4;
+                }
+                if (this.n.charAt(i) != ' ') {
+                    PathMeasure pathMeasure = this.c;
+                    float[] fArr2 = this.f;
+                    if (pathMeasure.getPosTan(f5, fArr2, this.h)) {
+                        canvas.save();
+                        canvas.translate(fArr2[0], fArr2[1]);
+                        canvas.rotate((float) Math.toDegrees(Math.atan2(fArr[1], fArr[0])));
+                        canvas2 = canvas;
+                        canvas2.drawText(this.n, i, i + 1, (-this.r[i]) / 2.0f, gl.M(3.0f), this.a);
+                        canvas2.restore();
+                        f += f2;
+                        i++;
+                        canvas = canvas2;
+                    }
+                }
+                canvas2 = canvas;
+                f += f2;
+                i++;
+                canvas = canvas2;
+            }
+        }
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        float M = gl.M(12.0f) + gl.M(266.0f);
+        RectF rectF = this.e;
+        rectF.set(((i - gl.M(212.0f)) / 2.0f) - gl.M(12.0f), gl.M(22.0f) - gl.M(12.0f), ((gl.M(212.0f) + i) / 2.0f) + gl.M(12.0f), M);
+        this.b.reset();
+        this.b.addRoundRect(rectF, gl.M(32.0f), gl.M(32.0f), Path.Direction.CW);
+        Path path = this.b;
+        PathMeasure pathMeasure = this.c;
+        pathMeasure.setPath(path, true);
+        this.w = pathMeasure.getLength();
+        Paint paint = this.a;
+        String str = this.d;
+        int max = Math.max(1, Math.round(this.w / paint.measureText(str)));
+        StringBuilder sb = new StringBuilder(str.length() * max);
+        int i5 = 0;
+        for (int i6 = 0; i6 < max; i6++) {
+            sb.append(str);
+        }
+        String sb2 = sb.toString();
+        this.n = sb2;
+        this.r = new float[sb2.length()];
+        float f = 0.0f;
+        while (i5 < this.n.length()) {
+            int i7 = i5 + 1;
+            this.r[i5] = paint.measureText(this.n, i5, i7);
+            f += this.r[i5];
+            i5 = i7;
+        }
+        float f2 = this.w;
+        this.s = f2 / f;
+        this.x = f2 / max;
+        a();
     }
 }

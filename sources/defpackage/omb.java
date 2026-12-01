@@ -1,46 +1,87 @@
 package defpackage;
-public final class omb implements ppa, y94 {
+
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_chatlists;
+import org.telegram.tgnet.tl.TL_communities;
+import org.telegram.tgnet.tl.TL_feed;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.tgnet.tl.TL_payments;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.tgnet.tl.TL_stars;
+public final class omb implements Vector.TLDeserializer {
     public final byte a;
-    public final smb b;
 
-    public omb(smb smbVar, byte b) {
+    public omb(byte b) {
         this.a = b;
-        this.b = smbVar;
     }
 
     @Override
-    public final void D(float f, int i) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final int b() {
-        return this.b.b0;
-    }
-
-    @Override
-    public final void v(int i, float f, float f2, z94 z94Var) {
-        byte b = this.a;
-        smb smbVar = this.b;
-        switch (b) {
+    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        switch (this.a) {
+            case 0:
+                return TL_chatlists.TL_exportedChatlistInvite.TLdeserialize(inputSerializedData, i, z);
             case 1:
-                smbVar.G0();
-                return;
+                return TL_communities.CommunityPeerRequest.TLdeserialize(inputSerializedData, i, z);
             case 2:
-                smbVar.G0();
-                return;
+                return TL_feed.FeedItem.TLdeserialize(inputSerializedData, i, z);
+            case 3:
+                return TL_feed.InterestCategory.TLdeserialize(inputSerializedData, i, z);
+            case 4:
+                return TL_iv.PageBlock.TLdeserialize(inputSerializedData, i, z);
+            case 5:
+                return TLRPC.InputPhoto.TLdeserialize(inputSerializedData, i, z);
+            case 6:
+                return TL_keyboard.PageButton.TLdeserialize(inputSerializedData, i, z);
+            case 7:
+                return TL_iv.PageListItem.TLdeserialize(inputSerializedData, i, z);
+            case 8:
+                return TL_iv.PageListOrderedItem.TLdeserialize(inputSerializedData, i, z);
+            case 9:
+                return TL_iv.pageRelatedArticle.TLdeserialize(inputSerializedData, i, z);
+            case 10:
+                return TL_iv.pageTableRow.TLdeserialize(inputSerializedData, i, z);
+            case 11:
+                return TL_iv.pageTableCell.TLdeserialize(inputSerializedData, i, z);
+            case 12:
+                return TL_keyboard.KeyboardButton.TLdeserialize(inputSerializedData, i, z);
+            case 13:
+                return TL_keyboard.KeyboardInlineButton.TLdeserialize(inputSerializedData, i, z);
+            case 14:
+                return TL_stars.TL_StarGiftAuctionAcquiredGift.TLdeserialize(inputSerializedData, i, z);
+            case 15:
+                return TL_stars.TL_StarGiftActiveAuctionState.TLdeserialize(inputSerializedData, i, z);
+            case 16:
+                return TL_payments.connectedBotStarRef.TLdeserialize(inputSerializedData, i, z);
+            case 17:
+                return TL_payments.starRefProgram.TLdeserialize(inputSerializedData, i, z);
+            case 18:
+                return TLRPC.PhoneConnection.TLdeserialize(inputSerializedData, i, z);
+            case 19:
+                return TLRPC.GroupCallParticipant.TLdeserialize(inputSerializedData, i, z);
+            case 20:
+                return TL_phone.groupCallDonor.TLdeserialize(inputSerializedData, i, z);
+            case 21:
+                return TL_phone.TL_groupCallStreamChannel.TLdeserialize(inputSerializedData, i, z);
+            case 22:
+                return TL_stars.TL_starsGiftOption.TLdeserialize(inputSerializedData, i, z);
+            case 23:
+                return TL_stars.TL_starsGiveawayOption.TLdeserialize(inputSerializedData, i, z);
+            case 24:
+                return TL_stars.TL_starsTopupOption.TLdeserialize(inputSerializedData, i, z);
+            case 25:
+                return TL_stars.SavedStarGift.TLdeserialize(inputSerializedData, i, z);
+            case 26:
+                return TL_stars.TL_payments_starGiftOnchainOfferTxMessage.TLdeserialize(inputSerializedData, i, z);
+            case 27:
+                return TL_stars.StarsSubscription.TLdeserialize(inputSerializedData, i, z);
+            case 28:
+                return TL_stars.StarsTransaction.TLdeserialize(inputSerializedData, i, z);
             default:
-                smbVar.X.setAlpha(f);
-                return;
+                return TL_stars.TL_AuctionBidLevel.TLdeserialize(inputSerializedData, i, z);
         }
-    }
-
-    private final void a(float f, int i) {
-    }
-
-    private final void c(float f, int i) {
-    }
-
-    private final void d(float f, int i) {
     }
 }

@@ -1,5 +1,5 @@
 package defpackage;
-public final class zg2 implements qm6, ura {
+public final class zg2 implements rm6, xra {
     public final byte a;
     public final ah2 b;
 
@@ -9,9 +9,9 @@ public final class zg2 implements qm6, ura {
     }
 
     @Override
-    public final boolean a(rm6 rm6Var, boolean z) {
+    public final boolean a(sm6 sm6Var, boolean z) {
         eh2 eh2Var = this.b.d;
-        return eh2Var.h0(eh2Var.a.E(((Integer) rm6Var.getTag()).intValue()), !z, rm6Var);
+        return eh2Var.h0(eh2Var.a.E(((Integer) sm6Var.getTag()).intValue()), !z, sm6Var);
     }
 
     @Override

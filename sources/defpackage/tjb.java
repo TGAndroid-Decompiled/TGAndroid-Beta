@@ -1,25 +1,29 @@
 package defpackage;
+public final class tjb {
+    public static final tjb c = new tjb(-9223372036854775807L, false);
+    public long a;
+    public boolean b;
 
-import android.content.Context;
-public final class tjb extends li5 {
-    public final hn r;
+    public tjb(long j, boolean z) {
+        this.a = j;
+        this.b = z;
+    }
 
-    public tjb(Context context, vsb vsbVar) {
-        super(context, vsbVar);
-        int i;
-        hn hnVar = new hn(context, true, true, true);
-        this.r = hnVar;
-        hnVar.b(0.45f, 240L, q53.h);
-        if (ue6.a0) {
-            i = 3;
+    public final void a(long j) {
+        this.a = ov6.r(this.a, j);
+    }
+
+    public final void b(boolean z) {
+        long j;
+        if (z) {
+            j = 1;
         } else {
-            i = 5;
+            j = 0;
         }
-        hnVar.setGravity(i);
-        hnVar.setTextSize(gl.M(15.0f));
-        hnVar.setTypeface(gl.o());
-        xtb.U(hnVar, zsb.L6, vsbVar);
-        addView(hnVar, rxe.d(-2, 24.0f, (ue6.a0 ? 3 : 5) | 80, 24.0f, 0.0f, 24.0f, 0.0f));
-        xtb.h(zsb.h5, vsbVar, this);
+        a(j);
+    }
+
+    public final void c(float f) {
+        a(Float.floatToIntBits(f));
     }
 }

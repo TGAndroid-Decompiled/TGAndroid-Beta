@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class tpe {
-    public abstract void a(Throwable th);
+public final class tpe implements gv7 {
+    public static final tpe a = new Object();
 
-    public abstract void b(oda odaVar);
+    static {
+        nsb.z(nsb.r(uud.class, nsb.v(nsb.r(uud.class, nsb.v(nsb.r(uud.class, new mtd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

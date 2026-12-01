@@ -10,15 +10,15 @@ public final class u01 {
     public final int c;
     public final boolean d;
     public final Executor e;
-    public final cg9 f;
+    public final fg9 f;
 
-    public u01(int i, TLRPC.InputGroupCall inputGroupCall, int i2, boolean z, Executor executor, cg9 cg9Var) {
+    public u01(int i, TLRPC.InputGroupCall inputGroupCall, int i2, boolean z, Executor executor, fg9 fg9Var) {
         this.a = i;
         this.b = inputGroupCall;
         this.c = i2;
         this.d = z;
         this.e = executor;
-        this.f = cg9Var;
+        this.f = fg9Var;
     }
 
     public final vg a(c01 c01Var, b01 b01Var) {

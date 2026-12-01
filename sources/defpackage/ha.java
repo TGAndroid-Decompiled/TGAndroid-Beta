@@ -15,7 +15,7 @@ public final class ha {
     public Object g;
     public Object h;
 
-    public ha(nu8 nu8Var) {
+    public ha(qu8 qu8Var) {
         this.a = (byte) 0;
         this.c = new dd(30, (byte) 12);
         this.d = new ArrayList();
@@ -23,8 +23,8 @@ public final class ha {
         this.b = 0;
         boolean z = r11.a;
         this.f = new ArrayList();
-        this.g = nu8Var;
-        this.h = new th4(this, (byte) 23);
+        this.g = qu8Var;
+        this.h = new uh4(this, (byte) 23);
     }
 
     public final boolean a(int i2) {
@@ -60,14 +60,14 @@ public final class ha {
         ArrayList arrayList = (ArrayList) this.e;
         int size = arrayList.size();
         for (int i2 = 0; i2 < size; i2++) {
-            ((nu8) this.g).s2((ga) arrayList.get(i2));
+            ((qu8) this.g).s2((ga) arrayList.get(i2));
         }
         l(arrayList);
         this.b = 0;
     }
 
     public final void c() {
-        nu8 nu8Var = (nu8) this.g;
+        qu8 qu8Var = (qu8) this.g;
         b();
         ArrayList arrayList = (ArrayList) this.d;
         int size = arrayList.size();
@@ -78,25 +78,25 @@ public final class ha {
                 if (b != 2) {
                     if (b != 4) {
                         if (b == 8) {
-                            nu8Var.s2(gaVar);
-                            nu8Var.v2(gaVar.b, gaVar.d);
+                            qu8Var.s2(gaVar);
+                            qu8Var.v2(gaVar.b, gaVar.d);
                         }
                     } else {
-                        nu8Var.s2(gaVar);
-                        nu8Var.t2(gaVar.b, gaVar.d, gaVar.c);
+                        qu8Var.s2(gaVar);
+                        qu8Var.t2(gaVar.b, gaVar.d, gaVar.c);
                     }
                 } else {
-                    nu8Var.s2(gaVar);
+                    qu8Var.s2(gaVar);
                     int i3 = gaVar.b;
                     int i4 = gaVar.d;
-                    RecyclerView recyclerView = (RecyclerView) nu8Var.b;
+                    RecyclerView recyclerView = (RecyclerView) qu8Var.b;
                     recyclerView.h0(i3, i4, true);
                     recyclerView.y0 = true;
                     recyclerView.v0.c += i4;
                 }
             } else {
-                nu8Var.s2(gaVar);
-                nu8Var.u2(gaVar.b, gaVar.d);
+                qu8Var.s2(gaVar);
+                qu8Var.u2(gaVar.b, gaVar.d);
             }
         }
         l(arrayList);
@@ -115,7 +115,7 @@ public final class ha {
                 if (b2 == 4) {
                     i2 = 1;
                 } else {
-                    te6.h(gaVar, "op should be remove or update.");
+                    ue6.h(gaVar, "op should be remove or update.");
                     return;
                 }
             } else {
@@ -151,24 +151,24 @@ public final class ha {
             }
             return;
         }
-        te6.j("should not dispatch add or move for pre layout");
+        ue6.j("should not dispatch add or move for pre layout");
     }
 
     public final void e(ga gaVar, int i2) {
-        nu8 nu8Var = (nu8) this.g;
-        nu8Var.s2(gaVar);
+        qu8 qu8Var = (qu8) this.g;
+        qu8Var.s2(gaVar);
         byte b = gaVar.a;
         if (b != 2) {
             if (b == 4) {
-                nu8Var.t2(i2, gaVar.d, gaVar.c);
+                qu8Var.t2(i2, gaVar.d, gaVar.c);
                 return;
             } else {
-                te6.j("only remove and update ops can be dispatched in first pass");
+                ue6.j("only remove and update ops can be dispatched in first pass");
                 return;
             }
         }
         int i3 = gaVar.d;
-        RecyclerView recyclerView = (RecyclerView) nu8Var.b;
+        RecyclerView recyclerView = (RecyclerView) qu8Var.b;
         recyclerView.h0(i2, i3, true);
         recyclerView.y0 = true;
         recyclerView.v0.c += i3;
@@ -261,31 +261,31 @@ public final class ha {
     }
 
     public final void j(ga gaVar) {
-        nu8 nu8Var = (nu8) this.g;
+        qu8 qu8Var = (qu8) this.g;
         ((ArrayList) this.e).add(gaVar);
         byte b = gaVar.a;
         if (b != 1) {
             if (b != 2) {
                 if (b != 4) {
                     if (b == 8) {
-                        nu8Var.v2(gaVar.b, gaVar.d);
+                        qu8Var.v2(gaVar.b, gaVar.d);
                         return;
                     } else {
-                        te6.h(gaVar, "Unknown update op type for ");
+                        ue6.h(gaVar, "Unknown update op type for ");
                         return;
                     }
                 }
-                nu8Var.t2(gaVar.b, gaVar.d, gaVar.c);
+                qu8Var.t2(gaVar.b, gaVar.d, gaVar.c);
                 return;
             }
             int i2 = gaVar.b;
             int i3 = gaVar.d;
-            RecyclerView recyclerView = (RecyclerView) nu8Var.b;
+            RecyclerView recyclerView = (RecyclerView) qu8Var.b;
             recyclerView.h0(i2, i3, false);
             recyclerView.y0 = true;
             return;
         }
-        nu8Var.u2(gaVar.b, gaVar.d);
+        qu8Var.u2(gaVar.b, gaVar.d);
     }
 
     public final void k() {
@@ -383,7 +383,7 @@ public final class ha {
     public final String toString() {
         switch (this.a) {
             case 2:
-                yhb yhbVar = yhb.e;
+                bib bibVar = bib.e;
                 return m();
             default:
                 return super.toString();

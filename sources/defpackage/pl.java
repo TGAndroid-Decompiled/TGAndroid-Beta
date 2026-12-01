@@ -34,28 +34,28 @@ public final class pl implements RequestDelegate {
         switch (this.a) {
             case 0:
                 rl rlVar = (rl) this.b;
-                kr7.f(rlVar.e).d(new ql(rlVar, (ArrayList) this.c, tLObject, (byte) 0));
+                nr7.f(rlVar.e).d(new ql(rlVar, (ArrayList) this.c, tLObject, (byte) 0));
                 return;
             case 1:
-                gl.d3(new gv6((s20) this.b, (hd) this.c, tLObject, (byte) 10));
+                gl.d3(new hv6((s20) this.b, (hd) this.c, tLObject, (byte) 10));
                 return;
             case 2:
-                gl.d3(new gv6(tLObject, (fg7) this.b, (j7a) this.c));
+                gl.d3(new hv6(tLObject, (fg7) this.b, (m7a) this.c));
                 return;
             case 3:
                 fg7 fg7Var = (fg7) this.b;
-                z55 z55Var = (z55) this.c;
+                a65 a65Var = (a65) this.c;
                 if (tLObject instanceof TLRPC.TL_contacts_found) {
                     TLRPC.TL_contacts_found tL_contacts_found = (TLRPC.TL_contacts_found) tLObject;
                     fg7Var.j4(tL_contacts_found.users, false);
                     ArrayList arrayList = new ArrayList();
                     for (int i2 = 0; i2 < tL_contacts_found.users.size(); i2++) {
                         TLRPC.User user = tL_contacts_found.users.get(i2);
-                        if (!user.self && !lgc.z(user) && !lgc.C(user.id)) {
+                        if (!user.self && !ogc.z(user) && !ogc.C(user.id)) {
                             arrayList.add(user);
                         }
                     }
-                    gl.d3(new j30(z55Var, arrayList, (byte) 11));
+                    gl.d3(new j30(a65Var, arrayList, (byte) 11));
                     return;
                 }
                 return;
@@ -63,13 +63,13 @@ public final class pl implements RequestDelegate {
                 gl.d3(new yc7(tLObject, (ArrayList) this.c, (String) this.b, tL_error, (byte) 12));
                 return;
             case 5:
-                gl.d3(new gv6((byte) 26, (mt0) this.b, (Context) this.c, tLObject));
+                gl.d3(new hv6((byte) 26, (mt0) this.b, (Context) this.c, tLObject));
                 return;
             case 6:
                 gl.d3(new yc7((lt0) this.b, tLObject, (String) this.c, tL_error, (byte) 13));
                 return;
             case 7:
-                gl.d3(new gv6((byte) 27, (boolean[]) this.b, (cu0) this.c, tLObject));
+                gl.d3(new hv6((byte) 27, (boolean[]) this.b, (cu0) this.c, tLObject));
                 return;
             case 8:
                 gl.d3(new fv0((d51) this.b, tLObject, (TL_account.TL_businessChatLink) this.c, (byte) 7));
@@ -83,7 +83,7 @@ public final class pl implements RequestDelegate {
                 gl.d3(new fv0(bh1Var, tLObject, (hd) this.c, (byte) 18));
                 return;
             case 11:
-                gl.d3(new fv0((ii1) this.b, tLObject, (ysb) this.c, (byte) 19));
+                gl.d3(new fv0((ii1) this.b, tLObject, (btb) this.c, (byte) 19));
                 return;
             case 12:
                 gl.d3(new fv0((wj1) this.b, tLObject, (Activity) this.c, (byte) 22));
@@ -107,7 +107,7 @@ public final class pl implements RequestDelegate {
                 gl.d3(new co1((ov1) this.b, tLObject, (TLRPC.User) this.c, (byte) 0));
                 return;
             case 15:
-                gl.d3(new po1((ov1) this.b, tLObject, tL_error, (ui7) this.c, (byte) 0));
+                gl.d3(new po1((ov1) this.b, tLObject, tL_error, (vi7) this.c, (byte) 0));
                 return;
             case 16:
                 ov1 ov1Var2 = (ov1) this.b;
@@ -124,7 +124,7 @@ public final class pl implements RequestDelegate {
                     return;
                 }
             case 17:
-                gl.d3(new co1((rt1) this.b, tLObject, (z77) this.c, (byte) 5));
+                gl.d3(new co1((rt1) this.b, tLObject, (a87) this.c, (byte) 5));
                 return;
             case 18:
                 gl.d3(new sy1((j22) this.b, (y12) this.c, (byte) 7));
@@ -151,17 +151,17 @@ public final class pl implements RequestDelegate {
                 gl.d3(new po1(te2Var, tL_error, tLObject, (TwoStepVerificationActivity) this.c, false, (byte) 9));
                 return;
             case 23:
-                gl.d3(new co1((pf2) this.b, tLObject, (ysb) this.c, (byte) 21));
+                gl.d3(new co1((pf2) this.b, tLObject, (btb) this.c, (byte) 21));
                 return;
             case 24:
-                gl.d3(new kb2((gh2) this.b, (yh7) this.c, (byte) 16));
+                gl.d3(new kb2((gh2) this.b, (zh7) this.c, (byte) 16));
                 return;
             case 25:
-                ConnectionsManager.lambda$sendRequestTyped$3((Executor) this.b, (ihc) this.c, tLObject, tL_error);
+                ConnectionsManager.lambda$sendRequestTyped$3((Executor) this.b, (lhc) this.c, tLObject, tL_error);
                 return;
             case 26:
                 pw2 pw2Var = (pw2) this.b;
-                cs8 cs8Var = (cs8) this.c;
+                fs8 fs8Var = (fs8) this.c;
                 if (tL_error == null) {
                     pw2Var.a0.clear();
                     pw2Var.Z.clear();
@@ -172,10 +172,10 @@ public final class pl implements RequestDelegate {
                     pw2Var.b = false;
                     pw2Var.r = false;
                     pw2Var.w = "";
-                    gl.d3(new kb2(pw2Var, cs8Var, (byte) 28));
+                    gl.d3(new kb2(pw2Var, fs8Var, (byte) 28));
                     return;
                 }
-                gl.d3(cs8Var);
+                gl.d3(fs8Var);
                 return;
             case 27:
                 pw2 pw2Var2 = (pw2) this.b;
@@ -223,7 +223,7 @@ public final class pl implements RequestDelegate {
                 }
                 return;
             default:
-                gl.d3(new kw2((dx3) this.b, tLObject, (z77) this.c, (byte) 18));
+                gl.d3(new kw2((dx3) this.b, tLObject, (a87) this.c, (byte) 18));
                 return;
         }
     }

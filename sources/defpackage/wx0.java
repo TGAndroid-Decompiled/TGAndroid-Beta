@@ -16,7 +16,7 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import java.util.HashSet;
 import org.telegram.messenger.camera.CameraView;
-public abstract class wx0 extends FrameLayout implements ssb {
+public abstract class wx0 extends FrameLayout implements vsb {
     public float E;
     public boolean F;
     public final Paint G;
@@ -28,7 +28,7 @@ public abstract class wx0 extends FrameLayout implements ssb {
     public boolean e;
     public boolean f;
     public AnimatorSet h;
-    public final z49 n;
+    public final c59 n;
     public final Rect r;
     public final Paint s;
     public boolean w;
@@ -48,7 +48,7 @@ public abstract class wx0 extends FrameLayout implements ssb {
         this.y = 0.0f;
         this.E = 0.0f;
         this.G = new Paint(1);
-        this.n = new z49((byte) 3);
+        this.n = new c59((byte) 3);
         setWillNotDraw(false);
     }
 
@@ -78,7 +78,7 @@ public abstract class wx0 extends FrameLayout implements ssb {
             this.h.setDuration((int) ((Math.max(0.0f, translationY) / gl.a1(false, 0.8f)) * 250.0f));
             this.h.setInterpolator(q53.f);
             this.h.addListener(new vx0(this, (byte) 0));
-            kr7.e().k(kr7.j1, 512);
+            nr7.e().k(nr7.j1, 512);
             this.h.start();
             return;
         }
@@ -95,7 +95,7 @@ public abstract class wx0 extends FrameLayout implements ssb {
         if (i2 >= 26) {
             int i3 = yx0Var.E0;
             if (i3 >= 0) {
-                paint.setColor(zsb.v0(i3, yx0Var.H0));
+                paint.setColor(ctb.v0(i3, yx0Var.H0));
             } else {
                 paint.setColor(yx0Var.F0);
             }
@@ -346,7 +346,7 @@ public abstract class wx0 extends FrameLayout implements ssb {
         if (yx0Var.h && yx0Var.f != null && yx0Var.e != 0) {
             int i5 = yx0Var.a0;
             if (i5 >= 0) {
-                i = zsb.v0(i5, yx0Var.H0);
+                i = ctb.v0(i5, yx0Var.H0);
             } else {
                 i = 0;
             }
@@ -485,7 +485,7 @@ public abstract class wx0 extends FrameLayout implements ssb {
             int i = yx0.g1;
             yx0Var.x0();
         } catch (Exception e) {
-            zd4.g(e, true);
+            ae4.g(e, true);
         }
         yx0Var.l0();
     }

@@ -15,7 +15,7 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Locale;
 import org.telegram.messenger.a;
-public final class lz2 extends lb9 {
+public final class lz2 extends ob9 {
     public final Context r;
     public final HashMap s = new HashMap();
     public final ArrayList w = new ArrayList();
@@ -67,12 +67,12 @@ public final class lz2 extends lb9 {
                 bufferedReader.close();
                 open.close();
             } catch (Exception e) {
-                zd4.g(e, true);
+                ae4.g(e, true);
             }
         }
         if (Build.VERSION.SDK_INT >= 24) {
-            if (ue6.D0().y != null) {
-                locale = ue6.D0().y;
+            if (ve6.D0().y != null) {
+                locale = ve6.D0().y;
             } else {
                 locale = Locale.getDefault();
             }
@@ -99,7 +99,7 @@ public final class lz2 extends lb9 {
     }
 
     @Override
-    public final void G(qb9 qb9Var, float f, int[] iArr) {
+    public final void G(tb9 tb9Var, float f, int[] iArr) {
         iArr[0] = (int) (b() * f);
         iArr[1] = 0;
     }
@@ -133,7 +133,7 @@ public final class lz2 extends lb9 {
     }
 
     @Override
-    public final boolean V(int i, int i2, vc9 vc9Var) {
+    public final boolean V(int i, int i2, yc9 yc9Var) {
         if (i2 < ((ArrayList) this.s.get(this.w.get(i))).size()) {
             return true;
         }
@@ -141,16 +141,16 @@ public final class lz2 extends lb9 {
     }
 
     @Override
-    public final void W(int i, int i2, vc9 vc9Var) {
-        if (vc9Var.f == 0) {
+    public final void W(int i, int i2, yc9 yc9Var) {
+        if (yc9Var.f == 0) {
             kz2 kz2Var = (kz2) ((ArrayList) this.s.get(this.w.get(i))).get(i2);
-            qrb qrbVar = (qrb) vc9Var.a;
+            trb trbVar = (trb) yc9Var.a;
             String str = null;
-            CharSequence m = yw3.m(oz2.Z(kz2Var), qrbVar.getTextView().getPaint().getFontMetricsInt(), false, null, 0);
+            CharSequence m = zw3.m(oz2.Z(kz2Var), trbVar.getTextView().getPaint().getFontMetricsInt(), false, null, 0);
             if (this.x.h) {
                 str = "+" + kz2Var.c;
             }
-            qrbVar.c(m, str, false, false);
+            trbVar.c(m, str, false, false);
         }
     }
 
@@ -169,15 +169,15 @@ public final class lz2 extends lb9 {
     }
 
     @Override
-    public final vc9 x(ViewGroup viewGroup, int i) {
+    public final yc9 x(ViewGroup viewGroup, int i) {
         View Y;
         Context context = this.r;
         if (i != 0) {
-            Y = new nq3(context, null);
+            Y = new oq3(context, null);
             Y.setPadding(gl.M(24.0f), gl.M(8.0f), gl.M(24.0f), gl.M(8.0f));
         } else {
             Y = oz2.Y(context);
         }
-        return new vc9(Y);
+        return new yc9(Y);
     }
 }

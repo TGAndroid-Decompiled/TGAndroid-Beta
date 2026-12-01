@@ -1,68 +1,45 @@
 package defpackage;
 
-import android.animation.TimeAnimator;
-import android.animation.ValueAnimator;
-public final class yua extends TimeAnimator {
-    public int a;
-    public int b;
-    public ValueAnimator.AnimatorUpdateListener c;
-    public Float d;
-    public float[] e;
+import android.graphics.PointF;
+import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public final class yua {
+    public static final Pattern a = Pattern.compile("\\{([^}]*)\\}");
+    public static final Pattern b;
+    public static final Pattern c;
+    public static final Pattern d;
 
-    @Override
-    public final void addUpdateListener(ValueAnimator.AnimatorUpdateListener animatorUpdateListener) {
-        this.c = animatorUpdateListener;
+    static {
+        String str = jhc.a;
+        Locale locale = Locale.US;
+        b = Pattern.compile(String.format(locale, "\\\\pos\\((%1$s),(%1$s)\\)", "\\s*\\d+(?:\\.\\d+)?\\s*"));
+        c = Pattern.compile(String.format(locale, "\\\\move\\(%1$s,%1$s,(%1$s),(%1$s)(?:,%1$s,%1$s)?\\)", "\\s*\\d+(?:\\.\\d+)?\\s*"));
+        d = Pattern.compile("\\\\an(\\d+)");
     }
 
-    @Override
-    public final void end() {
-        this.c = null;
-        super.end();
-    }
-
-    @Override
-    public final Object getAnimatedValue() {
-        return this.d;
-    }
-
-    @Override
-    public final void setFloatValues(float[] fArr) {
-        super.setFloatValues(fArr);
-        this.e = fArr;
-    }
-
-    @Override
-    public final void start() {
-        setTimeListener(new TimeAnimator.TimeListener() {
-            @Override
-            public final void onTimeUpdate(TimeAnimator timeAnimator, long j, long j2) {
-                int i;
-                yua yuaVar = yua.this;
-                int i2 = yuaVar.a;
-                if (i2 > 0 && (i = yuaVar.b) > 0) {
-                    int i3 = i2 - 1;
-                    yuaVar.a = i3;
-                    if (yuaVar.c != null) {
-                        float[] fArr = yuaVar.e;
-                        if (fArr != null && fArr.length == 2) {
-                            float interpolation = yuaVar.getInterpolator().getInterpolation(1.0f - (i3 / i));
-                            float[] fArr2 = yuaVar.e;
-                            float f = fArr2[0];
-                            yuaVar.d = Float.valueOf(((fArr2[1] - f) * interpolation) + f);
-                            yuaVar.c.onAnimationUpdate(yuaVar);
-                            return;
-                        }
-                        yuaVar.end();
-                        return;
-                    }
-                    return;
-                }
-                yuaVar.end();
+    public static PointF a(String str) {
+        String group;
+        String group2;
+        Matcher matcher = b.matcher(str);
+        Matcher matcher2 = c.matcher(str);
+        boolean find = matcher.find();
+        boolean find2 = matcher2.find();
+        if (find) {
+            if (find2) {
+                ald.e("SsaStyle.Overrides", "Override has both \\pos(x,y) and \\move(x1,y1,x2,y2); using \\pos values. override='" + str + "'");
             }
-        });
-        int duration = (int) (((float) getDuration()) / gl.t);
-        this.a = duration;
-        this.b = duration;
-        super.start();
+            group = matcher.group(1);
+            group2 = matcher.group(2);
+        } else if (find2) {
+            group = matcher2.group(1);
+            group2 = matcher2.group(2);
+        } else {
+            return null;
+        }
+        group.getClass();
+        float parseFloat = Float.parseFloat(group.trim());
+        group2.getClass();
+        return new PointF(parseFloat, Float.parseFloat(group2.trim()));
     }
 }

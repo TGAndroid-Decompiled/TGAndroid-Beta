@@ -1,47 +1,45 @@
 package defpackage;
-public final class fu7 implements i06 {
-    public final i06 a;
-    public final jda b;
 
-    public fu7(i06 i06Var) {
-        i06Var.getClass();
-        this.a = i06Var;
-        this.b = new jda(i06Var.d());
-    }
+import android.net.Uri;
+import android.text.TextUtils;
+import java.io.File;
+import java.io.IOException;
+import org.telegram.tgnet.TLRPC;
+public final class fu7 {
+    public boolean a;
+    public boolean b;
+    public int c;
+    public int d;
+    public TLRPC.Document e;
+    public String f;
+    public String g;
 
-    @Override
-    public final void b(m30 m30Var, Object obj) {
-        if (obj != null) {
-            m30Var.j(this.a, obj);
-        } else {
-            m30Var.g();
+    public final Uri a(int i) {
+        if (!TextUtils.isEmpty(this.g)) {
+            return Uri.fromFile(new File(this.g));
         }
-    }
-
-    @Override
-    public final Object c(mqf mqfVar) {
-        if (mqfVar.i()) {
-            return mqfVar.l(this.a);
+        TLRPC.Document document = this.e;
+        if (document != null) {
+            String str = document.file_name_fixed;
+            String B = vd4.B(document);
+            if (B != null) {
+                String lowerCase = B.toLowerCase();
+                if (!str.endsWith(lowerCase)) {
+                    str = sw6.o(str, ".", lowerCase);
+                }
+                File file = new File(gl.E0(), str);
+                if (!file.exists()) {
+                    try {
+                        vd4.H(i);
+                        gl.E(vd4.J(this.e), file);
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                    }
+                }
+                return Uri.fromFile(file);
+            }
+            return null;
         }
         return null;
-    }
-
-    @Override
-    public final ida d() {
-        return this.b;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && fu7.class == obj.getClass() && uu5.a(this.a, ((fu7) obj).a)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
     }
 }

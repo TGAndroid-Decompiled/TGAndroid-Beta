@@ -39,7 +39,7 @@ public final class qu0 implements RequestDelegate {
                 gl.d3(new qt((cw0) obj4, (String) obj, tLObject, tL_error, this.b, (yv0) obj2, (aw0) obj3));
                 return;
             case 1:
-                gl.d3(new se(tLObject, this.b, (hd) obj4, (Context) obj, (vsb) obj2, (gf5) obj3));
+                gl.d3(new se(tLObject, this.b, (hd) obj4, (Context) obj, (ysb) obj2, (hf5) obj3));
                 return;
             case 2:
                 gl.d3(new se((yd2) obj4, this.b, tLObject, (bt0) obj, (ArrayList) obj2, (HashSet) obj3, (byte) 5));
@@ -56,23 +56,23 @@ public final class qu0 implements RequestDelegate {
                 return;
             case 6:
                 String str2 = LaunchActivity.C1;
-                gl.d3(new qt((LaunchActivity) obj4, tL_error, tLObject, (TLRPC.TL_inputInvoiceSlug) obj2, (tj5) obj3, this.b, (String) obj));
+                gl.d3(new qt((LaunchActivity) obj4, tL_error, tLObject, (TLRPC.TL_inputInvoiceSlug) obj2, (uj5) obj3, this.b, (String) obj));
                 return;
             case 7:
                 String str3 = LaunchActivity.C1;
-                gl.d3(new qt((LaunchActivity) obj4, tL_error, tLObject, this.b, (hd) obj2, (tj5) obj3, (String) obj));
+                gl.d3(new qt((LaunchActivity) obj4, tL_error, tLObject, this.b, (hd) obj2, (uj5) obj3, (String) obj));
                 return;
             case 8:
-                gl.d3(new qt((r47) obj4, this.b, (ArrayList) obj, (fl6) obj2, tL_error, tLObject, (fg7) obj3));
+                gl.d3(new qt((s47) obj4, this.b, (ArrayList) obj, (gl6) obj2, tL_error, tLObject, (fg7) obj3));
                 return;
             case 9:
-                gl.d3(new se(tLObject, this.b, (TLRPC.PhotoSize) obj4, (TLRPC.PhotoSize) obj, (qt1) obj2, (wn5) obj3, (byte) 8));
+                gl.d3(new se(tLObject, this.b, (TLRPC.PhotoSize) obj4, (TLRPC.PhotoSize) obj, (qt1) obj2, (xn5) obj3, (byte) 8));
                 return;
             case 10:
-                gl.d3(new se((in8) obj4, (Integer[]) obj, this.b, tLObject, (ArrayList) obj2, (TLRPC.PollAnswerVoters) obj3, (byte) 9));
+                gl.d3(new se((ln8) obj4, (Integer[]) obj, this.b, tLObject, (ArrayList) obj2, (TLRPC.PollAnswerVoters) obj3, (byte) 9));
                 return;
             case 11:
-                gl.d3(new se((o51) obj4, tLObject, (yx0[]) obj, (vsb) obj2, this.b, (TLRPC.TL_messages_checkChatInvite) obj3));
+                gl.d3(new se((o51) obj4, tLObject, (yx0[]) obj, (ysb) obj2, this.b, (TLRPC.TL_messages_checkChatInvite) obj3));
                 return;
             case 12:
                 gl.d3(new va7((o51) obj4, (yx0[]) obj2, this.b, (TLObject) obj3, (String) obj, (byte) 27));
@@ -81,7 +81,7 @@ public final class qu0 implements RequestDelegate {
                 gl.d3(new qt((hd) obj4, tLObject, this.b, (TLRPC.Document) obj, tL_error, this.e, (TLRPC.TL_stickers_addStickerToSet) obj3));
                 return;
             default:
-                gl.d3(new se((rcb) obj4, tLObject, this.d, (ArrayList) obj2, (boolean[]) obj3, this.b));
+                gl.d3(new se((ucb) obj4, tLObject, this.d, (ArrayList) obj2, (boolean[]) obj3, this.b));
                 return;
         }
     }
@@ -95,18 +95,18 @@ public final class qu0 implements RequestDelegate {
         this.f = obj4;
     }
 
-    public qu0(o51 o51Var, yx0[] yx0VarArr, vsb vsbVar, int i, TLRPC.TL_messages_checkChatInvite tL_messages_checkChatInvite) {
+    public qu0(o51 o51Var, yx0[] yx0VarArr, ysb ysbVar, int i, TLRPC.TL_messages_checkChatInvite tL_messages_checkChatInvite) {
         this.a = (byte) 11;
         this.c = o51Var;
         this.d = yx0VarArr;
-        this.e = vsbVar;
+        this.e = ysbVar;
         this.b = i;
         this.f = tL_messages_checkChatInvite;
     }
 
-    public qu0(rcb rcbVar, Object obj, ArrayList arrayList, boolean[] zArr, int i) {
+    public qu0(ucb ucbVar, Object obj, ArrayList arrayList, boolean[] zArr, int i) {
         this.a = (byte) 14;
-        this.c = rcbVar;
+        this.c = ucbVar;
         this.d = obj;
         this.e = arrayList;
         this.f = zArr;
@@ -131,12 +131,12 @@ public final class qu0 implements RequestDelegate {
         this.f = obj4;
     }
 
-    public qu0(LaunchActivity launchActivity, int i, hd hdVar, tj5 tj5Var, String str) {
+    public qu0(LaunchActivity launchActivity, int i, hd hdVar, uj5 uj5Var, String str) {
         this.a = (byte) 7;
         this.c = launchActivity;
         this.b = i;
         this.e = hdVar;
-        this.f = tj5Var;
+        this.f = uj5Var;
         this.d = str;
     }
 

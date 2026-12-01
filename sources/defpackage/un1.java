@@ -15,7 +15,7 @@ public final class un1 implements Runnable {
     @Override
     public final void run() {
         a8 a8Var;
-        kj5 kj5Var;
+        lj5 lj5Var;
         byte b = this.a;
         boolean z = true;
         ov1 ov1Var = this.b;
@@ -87,10 +87,10 @@ public final class un1 implements Runnable {
                 return;
             case 14:
                 ov1Var.L5(false);
-                kp8 kp8Var = new kp8((e) ov1Var, 24, true);
-                kp8Var.n0 = false;
-                kp8Var.G0 = new yl1(ov1Var, (byte) 8);
-                kp8Var.show();
+                np8 np8Var = new np8((e) ov1Var, 24, true);
+                np8Var.n0 = false;
+                np8Var.G0 = new yl1(ov1Var, (byte) 8);
+                np8Var.show();
                 return;
             case 15:
                 ov1Var.x6(false, true, 0.0f);
@@ -145,8 +145,8 @@ public final class un1 implements Runnable {
                 return;
             case 25:
                 ds1 ds1Var = ov1Var.g3;
-                if ((ds1Var == null || ds1Var.getVisibility() != 0) && (kj5Var = ov1Var.L1) != null) {
-                    kj5Var.w();
+                if ((ds1Var == null || ds1Var.getVisibility() != 0) && (lj5Var = ov1Var.L1) != null) {
+                    lj5Var.w();
                     return;
                 }
                 return;
@@ -166,14 +166,14 @@ public final class un1 implements Runnable {
                     boolean T = ae2.T(ov1Var.e);
                     hd hdVar2 = alertDialog$Builder.a;
                     if (T && !ov1Var.e.megagroup) {
-                        hdVar2.U = ue6.M0(2131748831, null);
-                        hdVar2.S = ue6.M0(2131748830, null);
+                        hdVar2.U = ve6.M0(2131748831, null);
+                        hdVar2.S = ve6.M0(2131748830, null);
                     } else {
-                        hdVar2.U = ue6.M0(2131748829, null);
-                        hdVar2.S = ue6.M0(2131748828, null);
+                        hdVar2.U = ve6.M0(2131748829, null);
+                        hdVar2.S = ve6.M0(2131748828, null);
                     }
-                    alertDialog$Builder.j(ue6.M0(2131748827, null), new ip1(ov1Var, (byte) 3));
-                    alertDialog$Builder.g(ue6.M0(2131752562, null), new ip1(ov1Var, (byte) 4));
+                    alertDialog$Builder.j(ve6.M0(2131748827, null), new ip1(ov1Var, (byte) 3));
+                    alertDialog$Builder.g(ve6.M0(2131752562, null), new ip1(ov1Var, (byte) 4));
                     ov1Var.showDialog(hdVar2);
                     return;
                 }

@@ -1,18 +1,7 @@
 package defpackage;
-
-import android.view.View;
-import android.view.WindowInsets;
-public abstract class ylc {
-    public static WindowInsets a(View view, WindowInsets windowInsets) {
-        int i = kmc.a;
-        return view.dispatchApplyWindowInsets(windowInsets);
-    }
-
-    public static WindowInsets b(View view, WindowInsets windowInsets) {
-        return view.onApplyWindowInsets(windowInsets);
-    }
-
-    public static void c(View view) {
-        view.requestApplyInsets();
+public final class ylc implements mw7 {
+    @Override
+    public final fx2 a(fx2 fx2Var) {
+        return fx2Var;
     }
 }

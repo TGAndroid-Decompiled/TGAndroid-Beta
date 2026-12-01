@@ -1,17 +1,50 @@
 package defpackage;
-public final class jpd implements dv7 {
-    public static final jpd a = new Object();
+public final class jpd extends opd {
+    public final transient int c;
+    public final transient int d;
+    public final opd e;
 
-    static {
-        ksb.z(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, new jhd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    public jpd(opd opdVar, int i, int i2) {
+        this.e = opdVar;
+        this.c = i;
+        this.d = i2;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Object get(int i) {
+        qaf.a(i, this.d);
+        return this.e.get(i + this.c);
+    }
+
+    @Override
+    public final int i() {
+        return this.e.j() + this.c + this.d;
+    }
+
+    @Override
+    public final int j() {
+        return this.e.j() + this.c;
+    }
+
+    @Override
+    public final boolean l() {
+        return true;
+    }
+
+    @Override
+    public final Object[] m() {
+        return this.e.m();
+    }
+
+    @Override
+    public final opd subList(int i, int i2) {
+        qaf.c(i, i2, this.d);
+        int i3 = this.c;
+        return this.e.subList(i + i3, i2 + i3);
+    }
+
+    @Override
+    public final int size() {
+        return this.d;
     }
 }

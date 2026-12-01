@@ -9,11 +9,11 @@ public final class w41 extends EditTextBoldCursor {
     public final kl N1;
     public int O1;
     public final gn P1;
-    public final vsb Q1;
+    public final ysb Q1;
 
-    public w41(Activity activity, vsb vsbVar) {
+    public w41(Activity activity, ysb ysbVar) {
         super(activity);
-        this.Q1 = vsbVar;
+        this.Q1 = ysbVar;
         this.N1 = new kl(this);
         gn gnVar = new gn(false, true, true);
         this.P1 = gnVar;
@@ -28,11 +28,11 @@ public final class w41 extends EditTextBoldCursor {
         int i;
         super.dispatchDraw(canvas);
         if (this.O1 < 0) {
-            i = zsb.p7;
+            i = ctb.p7;
         } else {
-            i = zsb.P5;
+            i = ctb.P5;
         }
-        int a = this.N1.a(zsb.v0(i, this.Q1), false);
+        int a = this.N1.a(ctb.v0(i, this.Q1), false);
         gn gnVar = this.P1;
         gnVar.u(a);
         gnVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());

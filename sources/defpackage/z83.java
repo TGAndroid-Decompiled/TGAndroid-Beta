@@ -2,7 +2,7 @@ package defpackage;
 
 import java.io.File;
 import java.util.LinkedHashSet;
-public final class z83 extends c26 implements qt4 {
+public final class z83 extends d26 implements rt4 {
     public final byte b;
     public final u93 c;
 
@@ -16,13 +16,13 @@ public final class z83 extends c26 implements qt4 {
     public final Object invoke() {
         switch (this.b) {
             case 0:
-                return ((bf4) this.c.j.getValue()).c;
+                return ((cf4) this.c.j.getValue()).c;
             default:
-                ye4 ye4Var = this.c.a;
-                File canonicalFile = ((File) ye4Var.c.invoke()).getCanonicalFile();
-                synchronized (ye4.e) {
+                ze4 ze4Var = this.c.a;
+                File canonicalFile = ((File) ze4Var.c.invoke()).getCanonicalFile();
+                synchronized (ze4.e) {
                     String absolutePath = canonicalFile.getAbsolutePath();
-                    LinkedHashSet linkedHashSet = ye4.d;
+                    LinkedHashSet linkedHashSet = ze4.d;
                     if (!linkedHashSet.contains(absolutePath)) {
                         absolutePath.getClass();
                         linkedHashSet.add(absolutePath);
@@ -30,7 +30,7 @@ public final class z83 extends c26 implements qt4 {
                         throw new IllegalStateException(("There are multiple DataStores active for the same file: " + absolutePath + ". You should either maintain your DataStore as a singleton or confirm that there is no two DataStore's active on the same file (by confirming that the scope is cancelled).").toString());
                     }
                 }
-                return new bf4(canonicalFile, ye4Var.a, (nu5) ye4Var.b.invoke(canonicalFile), new xe4(canonicalFile, (byte) 0));
+                return new cf4(canonicalFile, ze4Var.a, (ou5) ze4Var.b.invoke(canonicalFile), new ye4(canonicalFile, (byte) 0));
         }
     }
 }

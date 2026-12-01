@@ -1,69 +1,56 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
-public final class u29 extends Drawable {
-    private Path a = new Path();
-    public final Paint b = new Paint(1);
-    public float c;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class u29 extends c4 {
+    public static final Parcelable.Creator<u29> CREATOR = new ujd((byte) 2);
+    public final yke a;
+    public final String b;
+    public final String c;
+    public final String d;
 
-    public u29() {
-        a();
+    public u29(String str, byte[] bArr, String str2, String str3) {
+        w1f.h(bArr);
+        this.a = yke.o(bArr.length, bArr);
+        w1f.h(str);
+        this.b = str;
+        this.c = str2;
+        w1f.h(str3);
+        this.d = str3;
     }
 
-    public final void a() {
-        int M = gl.M(18.0f);
-        this.a.reset();
-        float f = M >> 1;
-        this.a.moveTo(f, gl.O(4.98f));
-        this.a.lineTo(gl.O(4.95f), gl.O(9.0f));
-        this.a.lineTo(M - gl.O(4.95f), gl.O(9.0f));
-        this.a.lineTo(f, gl.O(4.98f));
-        Paint.Style style = Paint.Style.FILL_AND_STROKE;
-        Paint paint = this.b;
-        paint.setStyle(style);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeWidth(gl.O(1.0f));
-        this.c = gl.p;
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        if (this.c != gl.p) {
-            a();
+    public final boolean equals(Object obj) {
+        if (obj instanceof u29) {
+            u29 u29Var = (u29) obj;
+            if (r0f.a(this.a, u29Var.a) && r0f.a(this.b, u29Var.b) && r0f.a(this.c, u29Var.c) && r0f.a(this.d, u29Var.d)) {
+                return true;
+            }
+            return false;
         }
-        canvas.save();
-        canvas.translate(getBounds().left, getBounds().top);
-        Path path = this.a;
-        Paint paint = this.b;
-        canvas.drawPath(path, paint);
-        canvas.drawRect(gl.O(7.56f), gl.O(8.0f), gl.M(18.0f) - gl.O(7.56f), gl.O(11.1f), paint);
-        canvas.restore();
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d});
+    }
+
+    public final String toString() {
+        StringBuilder p = yo8.p("PublicKeyCredentialUserEntity{\n id=", kyd.b(this.a.p()), ", \n name='");
+        p.append(this.b);
+        p.append("', \n icon='");
+        p.append(this.c);
+        p.append("', \n displayName='");
+        return m00.k(p, this.d, "'}");
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        return gl.M(18.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return gl.M(18.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.c(parcel, 2, this.a.p());
+        x3f.l(parcel, 3, this.b);
+        x3f.l(parcel, 4, this.c);
+        x3f.l(parcel, 5, this.d);
+        x3f.s(parcel, r);
     }
 }

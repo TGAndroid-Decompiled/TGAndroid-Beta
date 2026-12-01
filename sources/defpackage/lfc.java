@@ -1,89 +1,38 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.WeakHashMap;
-public final class lfc extends ViewGroup {
-    public final Paint a;
-    public View b;
-    public boolean c;
+import androidx.core.widget.NestedScrollView;
+public final class lfc extends NestedScrollView {
+    public boolean W;
+    public final mfc a0;
 
-    public lfc(Context context) {
+    public lfc(mfc mfcVar, Context context) {
         super(context);
-        this.a = new Paint(1);
-        setClipToPadding(false);
-    }
-
-    public final boolean a() {
-        View view = this.b;
-        if (view != null && view.getVisibility() == 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int paddingBottom = getPaddingBottom();
-        float S1 = gl.S1(0.1f, 0.75f, gl.R0(paddingBottom));
-        int w0 = zsb.w0(null, zsb.Fi, false);
-        int k = yn2.k(zsb.p1(S1, zsb.w0(null, zsb.d6, false)), w0);
-        Paint paint = this.a;
-        paint.setColor(w0);
-        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - paddingBottom, paint);
-        paint.setColor(k);
-        canvas.drawRect(0.0f, getMeasuredHeight() - paddingBottom, getMeasuredWidth(), getMeasuredHeight(), paint);
-        super.dispatchDraw(canvas);
+        this.a0 = mfcVar;
     }
 
     @Override
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int childCount = getChildCount();
-        for (int i5 = 0; i5 < childCount; i5++) {
-            View childAt = getChildAt(i5);
-            childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
-        }
+        super.onLayout(z, i, i2, i3, i4);
+        this.a0.z0();
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        boolean a = a();
-        int size = View.MeasureSpec.getSize(i);
-        if (a) {
-            i3 = getPaddingBottom() + gl.M(44.0f);
-        } else {
-            i3 = 0;
-        }
-        setMeasuredDimension(size, i3);
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, 1073741824);
-        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(i3, 1073741824);
-        int childCount = getChildCount();
-        for (int i4 = 0; i4 < childCount; i4++) {
-            getChildAt(i4).measure(makeMeasureSpec, makeMeasureSpec2);
-        }
-        if (this.c != a) {
-            this.c = a;
-            WeakHashMap weakHashMap = imc.a;
-            ylc.c(this);
-        }
+    public final void onMeasure(int r9, int r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lfc.onMeasure(int, int):void");
     }
 
     @Override
-    public final void onViewAdded(View view) {
-        super.onViewAdded(view);
-        this.b = view;
+    public final void onScrollChanged(int i, int i2, int i3, int i4) {
+        super.onScrollChanged(i, i2, i3, i4);
+        this.a0.z0();
     }
 
     @Override
-    public final void setPadding(int i, int i2, int i3, int i4) {
-        super.setPadding(i, i2, i3, i4);
-        int childCount = getChildCount();
-        for (int i5 = 0; i5 < childCount; i5++) {
-            getChildAt(i5).setPadding(i, i2, i3, i4);
+    public final void requestLayout() {
+        if (this.W) {
+            return;
         }
+        super.requestLayout();
     }
 }

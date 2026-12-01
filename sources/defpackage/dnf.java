@@ -1,26 +1,16 @@
 package defpackage;
-public final class dnf extends zlf implements Runnable {
-    public final Runnable n;
 
-    public dnf(Runnable runnable) {
-        runnable.getClass();
-        this.n = runnable;
+import android.os.IBinder;
+import android.os.IInterface;
+public final class dnf implements IInterface {
+    public final IBinder a;
+
+    public dnf(IBinder iBinder) {
+        this.a = iBinder;
     }
 
     @Override
-    public final String a() {
-        return rw6.o("task=[", this.n.toString(), "]");
-    }
-
-    @Override
-    public final void run() {
-        try {
-            this.n.run();
-        } catch (Error | RuntimeException e) {
-            if (zlf.f.f(this, null, new slf(e))) {
-                zlf.g(this);
-            }
-            throw e;
-        }
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

@@ -1,3 +1,3 @@
 package defpackage;
-public final class im2 extends oyb {
+public final class im2 extends ryb {
 }

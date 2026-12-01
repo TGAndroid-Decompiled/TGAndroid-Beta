@@ -32,7 +32,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.ui.Wallet.c;
-public final class c52 extends x12 implements gr7 {
+public final class c52 extends x12 implements jr7 {
     public final o51 A0;
     public boolean B0;
     public final SpannableString C0;
@@ -48,7 +48,7 @@ public final class c52 extends x12 implements gr7 {
     public boolean K0;
     public final FrameLayout L;
     public float L0;
-    public final syc M;
+    public final vyc M;
     public boolean M0;
     public final r7 N;
     public boolean N0;
@@ -56,7 +56,7 @@ public final class c52 extends x12 implements gr7 {
     public boolean O0;
     public final ShapeDrawable P;
     public float P0;
-    public final y67 Q;
+    public final z67 Q;
     public float Q0;
     public zn2 R;
     public float R0;
@@ -76,16 +76,16 @@ public final class c52 extends x12 implements gr7 {
     public Activity a0;
     public TL_wallet.walletTransaction a1;
     public int b0;
-    public twc b1;
+    public wwc b1;
     public final y42 c0;
-    public xzc c1;
+    public a0d c1;
     public final LinearLayout d0;
     public boolean d1;
     public final FrameLayout e0;
     public hd e1;
     public final TextView f0;
     public boolean f1;
-    public final jzc g0;
+    public final mzc g0;
     public DecimalFormat g1;
     public final EditTextBoldCursor h0;
     public boolean h1;
@@ -107,15 +107,15 @@ public final class c52 extends x12 implements gr7 {
     public ValueAnimator r0;
     public long s0;
     public boolean t0;
-    public lj4 u0;
+    public ql4 u0;
     public final FrameLayout v0;
     public final FrameLayout w0;
-    public qua x0;
+    public tua x0;
     public float y0;
     public float z0;
 
-    public c52(j22 j22Var, Context context, int i, TLRPC.User user, vsb vsbVar) {
-        super(j22Var, vsbVar, context);
+    public c52(j22 j22Var, Context context, int i, TLRPC.User user, ysb ysbVar) {
+        super(j22Var, ysbVar, context);
         this.s0 = -1L;
         this.y0 = 1.0f;
         this.z0 = 1.0f;
@@ -129,31 +129,31 @@ public final class c52 extends x12 implements gr7 {
         this.L = frameLayout;
         frameLayout.setClipChildren(false);
         frameLayout.setClipToPadding(false);
-        addView(frameLayout, rxe.e(-1, -1, 55));
+        addView(frameLayout, uxe.e(-1, -1, 55));
         r7 a = this.d.g2.x().a(31, 2131231250);
         this.N = a;
-        a.setContentDescription(ue6.M0(2131754834, null));
-        a.e(2, 2131232052, ue6.M0(2131742780, null));
-        a.e(3, 2131231785, ue6.M0(2131742848, null));
+        a.setContentDescription(ve6.M0(2131754834, null));
+        a.e(2, 2131232052, ve6.M0(2131742780, null));
+        a.e(3, 2131231785, ve6.M0(2131742848, null));
         a.setVisibility(8);
-        r7 r7Var = new r7(context, null, 0, zsb.v0(zsb.G6, this.c), false, vsbVar);
+        r7 r7Var = new r7(context, null, 0, ctb.v0(ctb.G6, this.c), false, ysbVar);
         this.O = r7Var;
         r7Var.setIcon(2131231250);
-        r7Var.setContentDescription(ue6.M0(2131754834, null));
-        int i2 = zsb.i6;
-        rf0 f0 = zsb.f0(zsb.v0(i2, this.c), 1, -1);
-        ttb M = xtb.M(i2);
+        r7Var.setContentDescription(ve6.M0(2131754834, null));
+        int i2 = ctb.i6;
+        rf0 f0 = ctb.f0(ctb.v0(i2, this.c), 1, -1);
+        wtb M = aub.M(i2);
         r7Var.setBackground(f0);
-        xtb.j(r7Var, f0, null, M, vsbVar);
-        r7Var.setOnClickListener(new zd(this, vsbVar, i, (byte) 5));
-        syc sycVar = new syc(vsbVar, context, new sy1(this, user, (byte) 16), new sy1(this, vsbVar, (byte) 17));
-        this.M = sycVar;
-        sycVar.a(this.S, user);
-        addView(sycVar, rxe.d(-2, 64.0f, 49, 6.0f, 0.0f, 6.0f, 0.0f));
+        aub.j(r7Var, f0, null, M, ysbVar);
+        r7Var.setOnClickListener(new zd(this, ysbVar, i, (byte) 5));
+        vyc vycVar = new vyc(ysbVar, context, new sy1(this, user, (byte) 16), new sy1(this, ysbVar, (byte) 17));
+        this.M = vycVar;
+        vycVar.a(this.S, user);
+        addView(vycVar, uxe.d(-2, 64.0f, 49, 6.0f, 0.0f, 6.0f, 0.0f));
         FrameLayout frameLayout2 = new FrameLayout(context);
         frameLayout2.setClipChildren(false);
         frameLayout2.setClipToPadding(false);
-        frameLayout.addView(frameLayout2, rxe.e(-1, -1, 55));
+        frameLayout.addView(frameLayout2, uxe.e(-1, -1, 55));
         ?? linearLayout = new LinearLayout(context);
         this.c0 = linearLayout;
         linearLayout.setOrientation(1);
@@ -195,10 +195,10 @@ public final class c52 extends x12 implements gr7 {
                 }
             }
         });
-        frameLayout2.addView((View) linearLayout, rxe.e(-1, -2, 17));
-        jzc jzcVar = new jzc(0, vsbVar, context);
-        this.g0 = jzcVar;
-        jzcVar.setOnClickListener(new View.OnClickListener(this) {
+        frameLayout2.addView((View) linearLayout, uxe.e(-1, -2, 17));
+        mzc mzcVar = new mzc(0, ysbVar, context);
+        this.g0 = mzcVar;
+        mzcVar.setOnClickListener(new View.OnClickListener(this) {
             public final c52 b;
 
             {
@@ -234,8 +234,8 @@ public final class c52 extends x12 implements gr7 {
                 }
             }
         });
-        linearLayout.addView(jzcVar, rxe.t(-1, 64, 49, 16, 0, 16, 0));
-        EditTextBoldCursor editText = jzcVar.getEditText();
+        linearLayout.addView(mzcVar, uxe.t(-1, 64, 49, 16, 0, 16, 0));
+        EditTextBoldCursor editText = mzcVar.getEditText();
         this.h0 = editText;
         editText.setFilters(new InputFilter[]{new t42(this, (byte) 0)});
         editText.setImeOptions(33554438);
@@ -293,20 +293,20 @@ public final class c52 extends x12 implements gr7 {
         hnVar.c.m(0.35f, 320L, 3.5f, q53.h);
         hnVar.setScaleProperty(0.35f);
         hnVar.setText(g0(c.D(i), 0L));
-        int i3 = zsb.d6;
-        int i4 = zsb.z6;
-        ttb p = xtb.p(i3, i4);
-        xtb.m(hnVar, p.a, p.b, 4, 0.0f, vsbVar);
+        int i3 = ctb.d6;
+        int i4 = ctb.z6;
+        wtb p = aub.p(i3, i4);
+        aub.m(hnVar, p.a, p.b, 4, 0.0f, ysbVar);
         hnVar.setTextSize(gl.M(14.0f));
         hnVar.setTypeface(gl.o1("fonts/gram.ttf"));
         hnVar.setGravity(17);
         hnVar.setPadding(gl.M(10.0f), 0, gl.M(10.0f), 0);
         hnVar.setAllowCancel(true);
-        ShapeDrawable b0 = zsb.b0(gl.M(14.0f), zsb.p1(0.08f, zsb.v0(i4, this.c)));
+        ShapeDrawable b0 = ctb.b0(gl.M(14.0f), ctb.p1(0.08f, ctb.v0(i4, this.c)));
         this.P = b0;
         hnVar.setSizeableBackground(b0);
-        linearLayout.addView(hnVar, rxe.t(-2, 28, 49, 0, 8, 0, 0));
-        c4f.a(hnVar);
+        linearLayout.addView(hnVar, uxe.t(-2, 28, 49, 0, 8, 0, 0));
+        f4f.a(hnVar);
         hnVar.setOnClickListener(new View.OnClickListener(this) {
             public final c52 b;
 
@@ -345,19 +345,19 @@ public final class c52 extends x12 implements gr7 {
         });
         FrameLayout frameLayout3 = new FrameLayout(context);
         this.e0 = frameLayout3;
-        linearLayout.addView(frameLayout3, rxe.r(-2, -2, 49));
+        linearLayout.addView(frameLayout3, uxe.r(-2, -2, 49));
         LinearLayout linearLayout2 = new LinearLayout(context);
         this.d0 = linearLayout2;
         linearLayout2.setOrientation(1);
-        frameLayout3.addView(linearLayout2, rxe.e(-2, -2, 49));
+        frameLayout3.addView(linearLayout2, uxe.e(-2, -2, 49));
         TextView textView = new TextView(context);
         this.f0 = textView;
         textView.setTextSize(1, 14.0f);
-        xtb.X(textView, i4, vsbVar);
+        aub.X(textView, i4, ysbVar);
         textView.setPadding(gl.M(10.0f), 0, gl.M(10.0f), 0);
-        jm9.p(textView, 17, null, 2131742571);
-        frameLayout3.addView(textView, rxe.d(-2, 28.0f, 49, 0.0f, 8.0f, 0.0f, 0.0f));
-        c4f.a(textView);
+        mm9.p(textView, 17, null, 2131742571);
+        frameLayout3.addView(textView, uxe.d(-2, 28.0f, 49, 0.0f, 8.0f, 0.0f, 0.0f));
+        f4f.a(textView);
         textView.setOnClickListener(new View.OnClickListener(this) {
             public final c52 b;
 
@@ -405,25 +405,25 @@ public final class c52 extends x12 implements gr7 {
         this.f1 = false;
         TextView textView2 = new TextView(context);
         this.j0 = textView2;
-        y67 y67Var = new y67(0, true, false, null);
-        this.Q = y67Var;
-        y67Var.x = false;
+        z67 z67Var = new z67(0, true, false, null);
+        this.Q = z67Var;
+        z67Var.x = false;
         Paint.Style style = Paint.Style.STROKE;
-        Paint paint = y67Var.c;
+        Paint paint = z67Var.c;
         paint.setStyle(style);
         paint.setStrokeWidth(Math.max(1.0f, gl.O(0.5f)));
-        int i5 = zsb.bm;
-        paint.setColor(zsb.v0(i5, this.c));
-        y67Var.w = Integer.valueOf(zsb.v0(i5, this.c));
+        int i5 = ctb.bm;
+        paint.setColor(ctb.v0(i5, this.c));
+        z67Var.w = Integer.valueOf(ctb.v0(i5, this.c));
         textView2.setPadding(gl.M(15.0f), gl.M(7.0f), gl.M(19.0f), gl.M(8.0f));
-        textView2.setBackground(y67Var);
+        textView2.setBackground(z67Var);
         textView2.setTextSize(1, 14.0f);
-        xtb.X(textView2, i4, vsbVar);
+        aub.X(textView2, i4, ysbVar);
         textView2.setTypeface(gl.o());
         textView2.setVisibility(8);
         textView2.setEllipsize(TextUtils.TruncateAt.END);
         textView2.setMaxLines(4);
-        linearLayout2.addView(textView2, rxe.t(-2, -2, 49, 32, 12, 32, 0));
+        linearLayout2.addView(textView2, uxe.t(-2, -2, 49, 32, 12, 32, 0));
         textView2.setOnClickListener(new View.OnClickListener(this) {
             public final c52 b;
 
@@ -460,17 +460,17 @@ public final class c52 extends x12 implements gr7 {
                 }
             }
         });
-        c4f.b(textView2, 0.02f, 1.2f);
-        t96 t96Var = new t96(context, vsbVar);
+        f4f.b(textView2, 0.02f, 1.2f);
+        t96 t96Var = new t96(context, ysbVar);
         this.k0 = t96Var;
-        xtb.X(t96Var, zsb.q7, vsbVar);
-        xtb.G(t96Var, zsb.Fi, vsbVar);
+        aub.X(t96Var, ctb.q7, ysbVar);
+        aub.G(t96Var, ctb.Fi, ysbVar);
         t96Var.setTextSize(1, 14.0f);
         t96Var.setGravity(17);
         t96Var.setTypeface(gl.o());
         t96Var.setPadding(gl.M(10.0f), 0, gl.M(10.0f), 0);
         t0(false);
-        linearLayout2.addView(t96Var, rxe.t(-2, -2, 49, 0, 10, 0, 0));
+        linearLayout2.addView(t96Var, uxe.t(-2, -2, 49, 0, 10, 0, 0));
         FrameLayout frameLayout4 = new FrameLayout(context);
         this.v0 = frameLayout4;
         frameLayout4.setPadding(gl.M(16.0f), 0, gl.M(16.0f), gl.M(12.0f));
@@ -480,27 +480,27 @@ public final class c52 extends x12 implements gr7 {
         frameLayout4.setClipToPadding(false);
         frameLayout5.setClipChildren(false);
         frameLayout5.setClipToPadding(false);
-        frameLayout4.addView(frameLayout5, rxe.c(-1.0f, -1));
+        frameLayout4.addView(frameLayout5, uxe.c(-1.0f, -1));
         TextView textView3 = new TextView(context);
         this.l0 = textView3;
-        xtb.X(textView3, i4, vsbVar);
+        aub.X(textView3, i4, ysbVar);
         textView3.setTextSize(1, 14.0f);
         textView3.setGravity(17);
-        frameLayout5.addView(textView3, rxe.e(-1, 20, 55));
+        frameLayout5.addView(textView3, uxe.e(-1, 20, 55));
         TextView textView4 = new TextView(context);
         this.m0 = textView4;
-        xtb.X(textView4, i4, vsbVar);
+        aub.X(textView4, i4, ysbVar);
         textView4.setTextSize(1, 14.0f);
         textView4.setGravity(17);
         textView4.setPadding(0, gl.M(4.0f), 0, gl.M(4.0f));
         textView4.setVisibility(8);
-        frameLayout5.addView(textView4, rxe.d(-1, -2.0f, 55, 0.0f, 24.0f, 0.0f, 0.0f));
-        SpannableString spannableString3 = new SpannableString(ue6.M0(2131748525, null));
+        frameLayout5.addView(textView4, uxe.d(-1, -2.0f, 55, 0.0f, 24.0f, 0.0f, 0.0f));
+        SpannableString spannableString3 = new SpannableString(ve6.M0(2131748525, null));
         this.n0 = spannableString3;
-        spannableString3.setSpan(new de6(gl.M(80.0f), textView4), 0, spannableString3.length(), 33);
-        o51 i6 = ksb.i(24, vsbVar, context, true);
+        spannableString3.setSpan(new ee6(gl.M(80.0f), textView4), 0, spannableString3.length(), 33);
+        o51 i6 = nsb.i(24, ysbVar, context, true);
         this.A0 = i6;
-        i6.setText(ue6.M0(2131742643, null));
+        i6.setText(ve6.M0(2131742643, null));
         i6.setEnabled(false);
         i6.setOnClickListener(new View.OnClickListener(this) {
             public final c52 b;
@@ -538,10 +538,10 @@ public final class c52 extends x12 implements gr7 {
                 }
             }
         });
-        frameLayout5.addView(i6, rxe.e(-1, 48, 87));
-        frameLayout.addView(frameLayout4, rxe.d(-1, 92.0f, 87, 0.0f, 0.0f, 0.0f, 70.0f));
+        frameLayout5.addView(i6, uxe.e(-1, 48, 87));
+        frameLayout.addView(frameLayout4, uxe.d(-1, 92.0f, 87, 0.0f, 0.0f, 0.0f, 70.0f));
         C0(false, false);
-        kr7.f(i).b(this, kr7.c4);
+        nr7.f(i).b(this, nr7.c4);
         x0();
         this.U = true;
         c.D(i).n0(user, new v42(this, (byte) 0));
@@ -713,9 +713,9 @@ public final class c52 extends x12 implements gr7 {
         } else {
             z = false;
         }
-        jzc jzcVar = this.g0;
-        jzcVar.e(f2, max, z);
-        jzcVar.setTranslationY((1.0f - this.y0) * (((this.c0.getHeight() / 2.0f) - jzcVar.getTop()) - (jzcVar.getHeight() / 2.0f)));
+        mzc mzcVar = this.g0;
+        mzcVar.e(f2, max, z);
+        mzcVar.setTranslationY((1.0f - this.y0) * (((this.c0.getHeight() / 2.0f) - mzcVar.getTop()) - (mzcVar.getHeight() / 2.0f)));
         float f3 = this.z0;
         hn hnVar = this.i0;
         hnVar.setAlpha(f3);
@@ -741,12 +741,12 @@ public final class c52 extends x12 implements gr7 {
                     f = 1.0f - f;
                 }
                 float f2 = this.T0;
-                float A = nf4.A(this.U0, f2, f, f2);
+                float A = of4.A(this.U0, f2, f, f2);
                 float f3 = this.R0;
-                float A2 = nf4.A(this.S0, f3, f, f3);
+                float A2 = of4.A(this.S0, f3, f, f3);
                 frameLayout.setTranslationY(A - (getBottomYOnScreen() - frameLayout.getTranslationY()));
-                syc sycVar = this.M;
-                sycVar.setTranslationY(A2 - (i0(sycVar) - sycVar.getTranslationY()));
+                vyc vycVar = this.M;
+                vycVar.setTranslationY(A2 - (i0(vycVar) - vycVar.getTranslationY()));
                 z0();
             }
         }
@@ -760,7 +760,7 @@ public final class c52 extends x12 implements gr7 {
             try {
                 activity.setRequestedOrientation(this.b0);
             } catch (Exception e) {
-                zd4.g(e, true);
+                ae4.g(e, true);
             }
             this.a0 = null;
         }
@@ -862,8 +862,8 @@ public final class c52 extends x12 implements gr7 {
         float bottomYOnScreen = getBottomYOnScreen();
         FrameLayout frameLayout = this.v0;
         frameLayout.setTranslationY(this.U0 - (bottomYOnScreen - frameLayout.getTranslationY()));
-        syc sycVar = this.M;
-        sycVar.setTranslationY(this.S0 - (i0(sycVar) - sycVar.getTranslationY()));
+        vyc vycVar = this.M;
+        vycVar.setTranslationY(this.S0 - (i0(vycVar) - vycVar.getTranslationY()));
         this.V0 = true;
         requestLayout();
     }
@@ -886,7 +886,7 @@ public final class c52 extends x12 implements gr7 {
         this.i1 = false;
         boolean z2 = this.h1;
         FrameLayout frameLayout = this.L;
-        syc sycVar = this.M;
+        vyc vycVar = this.M;
         if (z2) {
             this.h1 = false;
             this.T0 = this.j1;
@@ -902,7 +902,7 @@ public final class c52 extends x12 implements gr7 {
             if (this.O0) {
                 i0 = this.Q0;
             } else {
-                i0 = i0(sycVar);
+                i0 = i0(vycVar);
             }
             this.R0 = i0;
             int i = this.m1;
@@ -912,14 +912,14 @@ public final class c52 extends x12 implements gr7 {
             this.n1 = f2;
         }
         this.U0 = getBottomYOnScreen() - this.v0.getTranslationY();
-        this.S0 = i0(sycVar) - sycVar.getTranslationY();
+        this.S0 = i0(vycVar) - vycVar.getTranslationY();
         B0();
     }
 
     @Override
     public final void J(int i) {
         if (i == 2) {
-            zvc.N0(this.J, this.c, getContext());
+            cwc.N0(this.J, this.c, getContext());
         } else if (i == 3) {
             n0();
         }
@@ -971,9 +971,9 @@ public final class c52 extends x12 implements gr7 {
             layoutParams2.topMargin = d;
             frameLayout.setLayoutParams(layoutParams2);
         }
-        int e = rw6.e(4.0f, d - j22Var.T.c, 0);
-        syc sycVar = this.M;
-        FrameLayout.LayoutParams layoutParams3 = (FrameLayout.LayoutParams) sycVar.getLayoutParams();
+        int e = sw6.e(4.0f, d - j22Var.T.c, 0);
+        vyc vycVar = this.M;
+        FrameLayout.LayoutParams layoutParams3 = (FrameLayout.LayoutParams) vycVar.getLayoutParams();
         if (this.K0) {
             M2 = gl.M(4.0f) + a.getCurrentActionBarHeight();
         } else {
@@ -982,7 +982,7 @@ public final class c52 extends x12 implements gr7 {
         int max = Math.max(0, M2);
         if (layoutParams3.topMargin != max) {
             layoutParams3.topMargin = max;
-            sycVar.setLayoutParams(layoutParams3);
+            vycVar.setLayoutParams(layoutParams3);
         }
         y0();
     }
@@ -999,7 +999,7 @@ public final class c52 extends x12 implements gr7 {
                 X.setRequestedOrientation(1);
                 this.a0 = X;
             } catch (Exception e) {
-                zd4.g(e, true);
+                ae4.g(e, true);
             }
         }
         this.W0 = false;
@@ -1015,24 +1015,24 @@ public final class c52 extends x12 implements gr7 {
         float f = 0.0f;
         this.c0.setTranslationY(0.0f);
         this.v0.setTranslationY(0.0f);
-        syc sycVar = this.M;
-        sycVar.setTranslationY(0.0f);
-        sycVar.setAlpha(1.0f);
+        vyc vycVar = this.M;
+        vycVar.setTranslationY(0.0f);
+        vycVar.setAlpha(1.0f);
         this.O0 = false;
-        j22Var.g2.setTitle(ue6.M0(2131742639, null));
+        j22Var.g2.setTitle(ve6.M0(2131742639, null));
         j22Var.g2.setDrawGlassTitle(false);
         this.N.setVisibility(0);
         editTextBoldCursor.clearFocus();
         m0();
-        jzc jzcVar = this.g0;
-        if (jzcVar.getDiamondView().f == null) {
+        mzc mzcVar = this.g0;
+        if (mzcVar.getDiamondView().f == null) {
             f = 1.0f;
         }
         this.z0 = f;
         this.y0 = f;
         A0();
         if (this.y0 < 1.0f) {
-            jzcVar.getDiamondView().l(new r42(this, (byte) 4));
+            mzcVar.getDiamondView().l(new r42(this, (byte) 4));
         }
     }
 
@@ -1068,9 +1068,9 @@ public final class c52 extends x12 implements gr7 {
 
     public final void d0() {
         this.g0.getDiamondView().l(null);
-        qua quaVar = this.x0;
-        if (quaVar != null) {
-            quaVar.d();
+        tua tuaVar = this.x0;
+        if (tuaVar != null) {
+            tuaVar.d();
         }
         this.y0 = 1.0f;
         A0();
@@ -1078,7 +1078,7 @@ public final class c52 extends x12 implements gr7 {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == kr7.c4) {
+        if (i == nr7.c4) {
             boolean z = this.t0;
             w0();
             if (z != this.t0) {
@@ -1148,7 +1148,7 @@ public final class c52 extends x12 implements gr7 {
 
     @Override
     public int getCustomBackground() {
-        return zsb.v0(zsb.d6, this.c);
+        return ctb.v0(ctb.d6, this.c);
     }
 
     @Override
@@ -1191,23 +1191,23 @@ public final class c52 extends x12 implements gr7 {
     public final void i() {
         try {
             r7 r7Var = this.O;
-            vsb vsbVar = this.c;
+            ysb ysbVar = this.c;
             if (r7Var != null) {
-                r7Var.setIconColor(zsb.v0(zsb.G6, vsbVar));
+                r7Var.setIconColor(ctb.v0(ctb.G6, ysbVar));
             }
             ShapeDrawable shapeDrawable = this.P;
             if (shapeDrawable != null) {
-                zsb.A1(zsb.p1(0.08f, zsb.v0(zsb.z6, vsbVar)), shapeDrawable);
+                ctb.A1(ctb.p1(0.08f, ctb.v0(ctb.z6, ysbVar)), shapeDrawable);
                 hn hnVar = this.i0;
                 if (hnVar != null) {
                     hnVar.invalidate();
                 }
             }
-            y67 y67Var = this.Q;
-            if (y67Var != null) {
-                int v0 = zsb.v0(zsb.bm, vsbVar);
-                y67Var.c.setColor(v0);
-                y67Var.w = Integer.valueOf(v0);
+            z67 z67Var = this.Q;
+            if (z67Var != null) {
+                int v0 = ctb.v0(ctb.bm, ysbVar);
+                z67Var.c.setColor(v0);
+                z67Var.w = Integer.valueOf(v0);
                 TextView textView = this.j0;
                 if (textView != null) {
                     textView.invalidate();
@@ -1215,14 +1215,14 @@ public final class c52 extends x12 implements gr7 {
             }
             zn2 zn2Var = this.R;
             if (zn2Var != null) {
-                zn2Var.y = zsb.v0(zsb.Fi, vsbVar);
+                zn2Var.y = ctb.v0(ctb.Fi, ysbVar);
                 t96 t96Var = this.k0;
                 if (t96Var != null) {
                     t96Var.invalidate();
                 }
             }
         } catch (Exception e) {
-            zd4.g(e, true);
+            ae4.g(e, true);
         }
     }
 
@@ -1299,10 +1299,10 @@ public final class c52 extends x12 implements gr7 {
 
     public final void m0() {
         if (!this.W && !TextUtils.isEmpty(this.S)) {
-            lj4 lj4Var = this.u0;
+            ql4 ql4Var = this.u0;
             byte[] bArr = null;
-            if (lj4Var != null) {
-                lj4Var.run();
+            if (ql4Var != null) {
+                ql4Var.run();
                 this.u0 = null;
             }
             this.s0 = -1L;
@@ -1457,7 +1457,7 @@ public final class c52 extends x12 implements gr7 {
                     if (this.F0) {
                         bArr = getPublicKey();
                     }
-                    D.q0(user, str, gramNanoAmount, str2, bArr, null, null, new phc(this) {
+                    D.q0(user, str, gramNanoAmount, str2, bArr, null, null, new shc(this) {
                         public final c52 b;
 
                         {
@@ -1494,7 +1494,7 @@ public final class c52 extends x12 implements gr7 {
                                     return;
                             }
                         }
-                    }, new phc(this) {
+                    }, new shc(this) {
                         public final c52 b;
 
                         {
@@ -1553,13 +1553,13 @@ public final class c52 extends x12 implements gr7 {
         t96 t96Var = this.k0;
         if (z) {
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-            spannableStringBuilder.append((CharSequence) ue6.M0(2131742726, null));
+            spannableStringBuilder.append((CharSequence) ve6.M0(2131742726, null));
             spannableStringBuilder.append((CharSequence) " ");
             int length = spannableStringBuilder.length();
-            spannableStringBuilder.append((CharSequence) ue6.M0(2131742780, null));
+            spannableStringBuilder.append((CharSequence) ve6.M0(2131742780, null));
             spannableStringBuilder.append((CharSequence) " >");
             zn2 zn2Var = new zn2(2131232716, 0);
-            zn2Var.y = zsb.v0(zsb.Fi, this.c);
+            zn2Var.y = ctb.v0(ctb.Fi, this.c);
             float O = gl.O(0.66f);
             zn2Var.r = 0.0f;
             zn2Var.s = O;
@@ -1626,26 +1626,26 @@ public final class c52 extends x12 implements gr7 {
         }
         this.W = true;
         d0();
-        twc twcVar = this.b1;
-        if (twcVar != null) {
-            AnimatorSet animatorSet = twcVar.m;
-            if (!twcVar.v) {
+        wwc wwcVar = this.b1;
+        if (wwcVar != null) {
+            AnimatorSet animatorSet = wwcVar.m;
+            if (!wwcVar.v) {
                 if (animatorSet.isStarted()) {
                     animatorSet.cancel();
                 } else {
-                    twcVar.a(false);
+                    wwcVar.a(false);
                 }
             }
             this.b1 = null;
         }
-        xzc xzcVar = this.c1;
-        if (xzcVar != null) {
-            AnimatorSet animatorSet2 = xzcVar.m;
-            if (!xzcVar.s) {
+        a0d a0dVar = this.c1;
+        if (a0dVar != null) {
+            AnimatorSet animatorSet2 = a0dVar.m;
+            if (!a0dVar.s) {
                 if (animatorSet2.isStarted()) {
                     animatorSet2.cancel();
                 } else {
-                    xzcVar.b();
+                    a0dVar.b();
                 }
             }
             this.c1 = null;
@@ -1660,7 +1660,7 @@ public final class c52 extends x12 implements gr7 {
             try {
                 activity.setRequestedOrientation(this.b0);
             } catch (Exception e) {
-                zd4.g(e, true);
+                ae4.g(e, true);
             }
             this.a0 = null;
         }
@@ -1679,12 +1679,12 @@ public final class c52 extends x12 implements gr7 {
         if (hdVar != null) {
             hdVar.dismiss();
         }
-        lj4 lj4Var = this.u0;
-        if (lj4Var != null) {
-            lj4Var.run();
+        ql4 ql4Var = this.u0;
+        if (ql4Var != null) {
+            ql4Var.run();
             this.u0 = null;
         }
-        kr7.f(this.J).n(this, kr7.c4);
+        nr7.f(this.J).n(this, nr7.c4);
         j22 j22Var = this.d;
         j22Var.g2.x().removeView(this.N);
         j22Var.j(this.h0);
@@ -1739,9 +1739,9 @@ public final class c52 extends x12 implements gr7 {
         o51 o51Var = this.A0;
         o51Var.setLoading(z3);
         if (TextUtils.isEmpty(gramsText)) {
-            V = ue6.M0(2131742643, null);
+            V = ve6.M0(2131742643, null);
         } else {
-            V = ue6.V(null, null, 2131742644, c.x(gramsText));
+            V = ve6.V(null, null, 2131742644, c.x(gramsText));
         }
         o51Var.i(V, true, true);
         boolean isEmpty = TextUtils.isEmpty(editTextBoldCursor.getText());
@@ -1766,7 +1766,7 @@ public final class c52 extends x12 implements gr7 {
             s0(spannableStringBuilder, length, spannableStringBuilder.length(), '.');
             spannableStringBuilder.append((CharSequence) " ");
             int length2 = spannableStringBuilder.length();
-            spannableStringBuilder.append((CharSequence) ue6.M0(2131749279, null));
+            spannableStringBuilder.append((CharSequence) ve6.M0(2131749279, null));
             spannableStringBuilder.setSpan(new RelativeSizeSpan(0.85714287f), length2, spannableStringBuilder.length(), 33);
             g0 = spannableStringBuilder.append((CharSequence) " ").append((CharSequence) this.C0);
         } else {
@@ -1781,7 +1781,7 @@ public final class c52 extends x12 implements gr7 {
         float f;
         int i = this.J;
         c D = c.D(i);
-        this.l0.setText(ue6.V(null, null, 2131742828, c.x(c.t(D.A(), true))));
+        this.l0.setText(ve6.V(null, null, 2131742828, c.x(c.t(D.A(), true))));
         long f2 = fg7.s1(i).l4.x0.f();
         if (!D.O() && D.A() >= f2) {
             z = true;
@@ -1823,9 +1823,9 @@ public final class c52 extends x12 implements gr7 {
         int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
         TextView textView = this.m0;
         if (i2 >= 0) {
-            textView.setText(ue6.V(null, null, 2131742714, c.w(j, false)));
+            textView.setText(ve6.V(null, null, 2131742714, c.w(j, false)));
         } else {
-            textView.setText(ue6.V(null, null, 2131742714, this.n0));
+            textView.setText(ve6.V(null, null, 2131742714, this.n0));
         }
     }
 
@@ -1957,9 +1957,9 @@ public final class c52 extends x12 implements gr7 {
             if (frameLayout.getHeight() > 0) {
                 View view2 = this.L;
                 float i0 = i0(view2);
-                syc sycVar = this.M;
-                if (sycVar.getVisibility() == 0) {
-                    f = Math.max(i0, (sycVar.getScaleY() * (sycVar.getContentBottom() - sycVar.getPivotY())) + sycVar.getPivotY() + i0(sycVar));
+                vyc vycVar = this.M;
+                if (vycVar.getVisibility() == 0) {
+                    f = Math.max(i0, (vycVar.getScaleY() * (vycVar.getContentBottom() - vycVar.getPivotY())) + vycVar.getPivotY() + i0(vycVar));
                 } else {
                     f = i0;
                 }

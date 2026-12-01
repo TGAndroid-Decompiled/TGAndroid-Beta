@@ -1,39 +1,5 @@
 package defpackage;
-public final class wq3 implements i19 {
-    public static final Object c = new Object();
-    public volatile i19 a;
-    public volatile Object b;
 
-    public static i19 a(i19 i19Var) {
-        if (i19Var instanceof wq3) {
-            return i19Var;
-        }
-        ?? obj = new Object();
-        obj.b = c;
-        obj.a = i19Var;
-        return obj;
-    }
-
-    @Override
-    public final Object mo14get() {
-        Object obj;
-        Object obj2 = this.b;
-        Object obj3 = c;
-        if (obj2 == obj3) {
-            synchronized (this) {
-                obj = this.b;
-                if (obj == obj3) {
-                    obj = this.a.mo14get();
-                    Object obj4 = this.b;
-                    if (obj4 != obj3 && obj4 != obj) {
-                        throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");
-                    }
-                    this.b = obj;
-                    this.a = null;
-                }
-            }
-            return obj;
-        }
-        return obj2;
-    }
+import java.util.RandomAccess;
+public abstract class wq3 extends t3 implements RandomAccess {
 }

@@ -1,43 +1,12 @@
 package defpackage;
 
-import android.os.LocaleList;
 import java.util.Locale;
-public final class ze6 implements ye6 {
-    public final LocaleList a;
+public interface ze6 {
+    String a();
 
-    public ze6(Object obj) {
-        this.a = (LocaleList) obj;
-    }
+    Object b();
 
-    @Override
-    public final String a() {
-        return this.a.toLanguageTags();
-    }
+    Locale get(int i);
 
-    @Override
-    public final Object b() {
-        return this.a;
-    }
-
-    public final boolean equals(Object obj) {
-        return this.a.equals(((ye6) obj).b());
-    }
-
-    @Override
-    public final Locale get(int i) {
-        return this.a.get(i);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    @Override
-    public final int size() {
-        return this.a.size();
-    }
-
-    public final String toString() {
-        return this.a.toString();
-    }
+    int size();
 }

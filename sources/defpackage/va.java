@@ -2,13 +2,13 @@ package defpackage;
 
 import android.app.Activity;
 import android.content.Context;
-public final class va extends qec {
+public final class va extends tec {
     public final byte n3 = 3;
     public final Object o3;
 
-    public va(Context context, int i, ym8 ym8Var, ky8 ky8Var, ky8 ky8Var2, vsb vsbVar, yka ykaVar) {
-        super(context, i, 0, false, ym8Var, ky8Var, ky8Var2, vsbVar, 3, 1);
-        this.o3 = ykaVar;
+    public va(Context context, int i, bn8 bn8Var, ny8 ny8Var, ny8 ny8Var2, ysb ysbVar, bla blaVar) {
+        super(context, i, 0, false, bn8Var, ny8Var, ny8Var2, ysbVar, 3, 1);
+        this.o3 = blaVar;
     }
 
     @Override
@@ -48,7 +48,7 @@ public final class va extends qec {
     public final void Q1() {
         switch (this.n3) {
             case 2:
-                gl.e0(((nfb) this.o3).b, new ul7(this, (byte) 2));
+                gl.e0(((qfb) this.o3).b, new vl7(this, (byte) 2));
                 return;
             default:
                 return;
@@ -96,32 +96,32 @@ public final class va extends qec {
                 return;
             case 3:
                 super.onLayout(z, i, i2, i3, i4);
-                ((yka) obj).p();
+                ((bla) obj).p();
                 return;
             case 4:
                 super.onLayout(z, i, i2, i3, i4);
-                ((nec) obj).c = -1;
+                ((qec) obj).c = -1;
                 return;
         }
     }
 
-    public va(nfb nfbVar, Activity activity, int i, sm7 sm7Var, gp6 gp6Var, d73 d73Var) {
-        super(activity, i, 0, false, sm7Var, gp6Var, null, d73Var, -1, 0);
-        this.o3 = nfbVar;
+    public va(qfb qfbVar, Activity activity, int i, tm7 tm7Var, hp6 hp6Var, d73 d73Var) {
+        super(activity, i, 0, false, tm7Var, hp6Var, null, d73Var, -1, 0);
+        this.o3 = qfbVar;
     }
 
-    public va(eb ebVar, Activity activity, int i, c cVar, ta taVar, un5 un5Var) {
-        super(activity, i, 0, false, cVar, taVar, null, un5Var);
+    public va(eb ebVar, Activity activity, int i, c cVar, ta taVar, vn5 vn5Var) {
+        super(activity, i, 0, false, cVar, taVar, null, vn5Var);
         this.o3 = ebVar;
     }
 
-    public va(t22 t22Var, Context context, int i, c cVar, n22 n22Var, n22 n22Var2, vsb vsbVar) {
-        super(context, i, 0, false, cVar, n22Var, n22Var2, vsbVar);
+    public va(t22 t22Var, Context context, int i, c cVar, n22 n22Var, n22 n22Var2, ysb ysbVar) {
+        super(context, i, 0, false, cVar, n22Var, n22Var2, ysbVar);
         this.o3 = t22Var;
     }
 
-    public va(nec necVar, nec necVar2, d9b d9bVar, mec mecVar, mec mecVar2) {
-        super(necVar2, d9bVar, mecVar, mecVar2);
-        this.o3 = necVar;
+    public va(qec qecVar, qec qecVar2, g9b g9bVar, pec pecVar, pec pecVar2) {
+        super(qecVar2, g9bVar, pecVar, pecVar2);
+        this.o3 = qecVar;
     }
 }

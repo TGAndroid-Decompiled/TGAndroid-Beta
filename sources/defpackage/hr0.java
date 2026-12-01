@@ -17,14 +17,14 @@ public final class hr0 implements View.OnClickListener {
         rr0 rr0Var = this.b;
         switch (b) {
             case 0:
-                xka xkaVar = rr0Var.a0;
-                nab nabVar = rr0Var.a;
-                if (nabVar == null) {
+                ala alaVar = rr0Var.a0;
+                qab qabVar = rr0Var.a;
+                if (qabVar == null) {
                     str = "";
                 } else {
-                    str = nabVar.E;
+                    str = qabVar.E;
                 }
-                xkaVar.a(str);
+                alaVar.a(str);
                 return;
             default:
                 rr0Var.a0.b(rr0Var.a.E);

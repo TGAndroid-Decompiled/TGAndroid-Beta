@@ -1,128 +1,58 @@
 package defpackage;
 
-import android.app.Activity;
+import android.app.AppOpsManager;
 import android.content.Context;
-import android.content.Intent;
-import android.net.Uri;
-import org.telegram.messenger.a;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.LaunchActivity;
+import android.os.Binder;
+import android.os.Build;
+import android.os.Process;
+import j$.util.Objects;
 public abstract class g1f {
-    public static int a = 1500;
-
-    public static boolean a() {
-        Activity activity = LaunchActivity.H1;
-        if (activity == null) {
-            activity = gl.X(a.b);
-        }
-        if (activity == null) {
-            return false;
-        }
-        return activity.shouldShowRequestPermissionRationale("android.permission.POST_NOTIFICATIONS");
-    }
-
-    public static void b(String[] strArr, String[] strArr2, phc phcVar) {
-        Activity activity = LaunchActivity.H1;
-        if (activity == null) {
-            activity = gl.X(a.b);
-        }
-        if (activity == null) {
-            return;
-        }
-        for (String str : strArr) {
-            if (activity.checkSelfPermission(str) != 0) {
-                for (String str2 : strArr) {
-                    if (activity.shouldShowRequestPermissionRationale(str2)) {
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, activity);
-                        int i = zsb.L5;
-                        alertDialog$Builder.l(2131624119, 72, zsb.w0(null, i, false), null);
-                        alertDialog$Builder.m(i, null);
-                        alertDialog$Builder.a.U = gl.T2(ue6.M0(2131747028, null));
-                        alertDialog$Builder.j(ue6.M0(2131747019, null), new ne(activity, (byte) 3));
-                        alertDialog$Builder.g(ue6.M0(2131751729, null), null);
-                        alertDialog$Builder.a.show();
-                        phcVar.a(Boolean.FALSE);
-                        return;
+    public static int a(Context context, String str, int i, int i2, String str2) {
+        int noteProxyOpNoThrow;
+        if (context.checkPermission(str, i, i2) != -1) {
+            String permissionToOp = AppOpsManager.permissionToOp(str);
+            if (permissionToOp != null) {
+                if (str2 == null) {
+                    String[] packagesForUid = context.getPackageManager().getPackagesForUid(i2);
+                    if (packagesForUid != null && packagesForUid.length > 0) {
+                        str2 = packagesForUid[0];
                     }
                 }
-                e(strArr2, new eb8(strArr2, activity, phcVar, (byte) 1));
-                return;
+                int myUid = Process.myUid();
+                String packageName = context.getPackageName();
+                if (myUid == i2 && Objects.equals(packageName, str2)) {
+                    if (Build.VERSION.SDK_INT >= 29) {
+                        AppOpsManager appOpsManager = (AppOpsManager) context.getSystemService(AppOpsManager.class);
+                        int callingUid = Binder.getCallingUid();
+                        int i3 = 1;
+                        if (appOpsManager == null) {
+                            noteProxyOpNoThrow = 1;
+                        } else {
+                            noteProxyOpNoThrow = appOpsManager.checkOpNoThrow(permissionToOp, callingUid, str2);
+                        }
+                        if (noteProxyOpNoThrow == 0) {
+                            String i4 = qr.i(context);
+                            if (appOpsManager != null) {
+                                i3 = appOpsManager.checkOpNoThrow(permissionToOp, i2, i4);
+                            }
+                            noteProxyOpNoThrow = i3;
+                        }
+                    } else {
+                        noteProxyOpNoThrow = ((AppOpsManager) context.getSystemService(AppOpsManager.class)).noteProxyOpNoThrow(permissionToOp, str2);
+                    }
+                } else {
+                    noteProxyOpNoThrow = ((AppOpsManager) context.getSystemService(AppOpsManager.class)).noteProxyOpNoThrow(permissionToOp, str2);
+                }
+                if (noteProxyOpNoThrow != 0) {
+                    return -2;
+                }
             }
+            return 0;
         }
-        phcVar.a(Boolean.TRUE);
+        return -1;
     }
 
-    public static void c(int i, int i2, String[] strArr, String[] strArr2, phc phcVar) {
-        Activity activity = LaunchActivity.H1;
-        if (activity == null) {
-            activity = gl.X(a.b);
-        }
-        if (activity == null) {
-            return;
-        }
-        for (String str : strArr) {
-            if (activity.checkSelfPermission(str) == 0) {
-                phcVar.a(Boolean.TRUE);
-                return;
-            }
-        }
-        for (String str2 : strArr) {
-            if (!activity.shouldShowRequestPermissionRationale(str2)) {
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, activity);
-                int i3 = zsb.L5;
-                alertDialog$Builder.l(i, 72, zsb.w0(null, i3, false), null);
-                alertDialog$Builder.m(i3, null);
-                alertDialog$Builder.a.U = gl.T2(ue6.M0(i2, null));
-                alertDialog$Builder.j(ue6.M0(2131747019, null), new ne(activity, (byte) 2));
-                alertDialog$Builder.g(ue6.M0(2131751729, null), null);
-                alertDialog$Builder.a.show();
-                phcVar.a(Boolean.FALSE);
-                return;
-            }
-        }
-        e(strArr2, new eb8(strArr2, activity, phcVar, (byte) 0));
-    }
-
-    public static boolean d(String str) {
-        Context context = LaunchActivity.H1;
-        if (context == null) {
-            context = gl.X(a.b);
-        }
-        if (context != null && context.checkSelfPermission(str) == 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public static void e(String[] strArr, phc phcVar) {
-        Activity activity = LaunchActivity.H1;
-        if (activity == null) {
-            activity = gl.X(a.b);
-        }
-        if (activity == null) {
-            return;
-        }
-        int i = a;
-        a = i + 1;
-        gr7[] gr7VarArr = {new fb8(i, phcVar, gr7VarArr)};
-        kr7.e().a(gr7VarArr[0], kr7.s5);
-        activity.requestPermissions(strArr, i);
-    }
-
-    public static void f() {
-        Activity activity = LaunchActivity.H1;
-        if (activity == null) {
-            activity = gl.X(a.b);
-        }
-        if (activity == null) {
-            return;
-        }
-        Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-        intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-        try {
-            activity.startActivity(intent);
-        } catch (Exception e) {
-            zd4.g(e, true);
-        }
+    public static int b(Context context, String str) {
+        return a(context, str, Process.myPid(), Process.myUid(), context.getPackageName());
     }
 }

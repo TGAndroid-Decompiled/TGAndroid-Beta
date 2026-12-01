@@ -1,15 +1,18 @@
 package defpackage;
-public final class lud {
-    public static final lud a;
-    public static final lud[] b;
 
-    static {
-        ?? r0 = new Enum("DEFAULT", 0);
-        a = r0;
-        b = new lud[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class lud extends ho5 {
+    public final Boolean b;
+    public final TaskCompletionSource c;
+
+    public lud(Boolean bool, TaskCompletionSource taskCompletionSource) {
+        this.b = bool;
+        this.c = taskCompletionSource;
     }
 
-    public static lud[] values() {
-        return (lud[]) b.clone();
+    @Override
+    public final void T(Status status) {
+        q5f.a(status, this.b, this.c);
     }
 }

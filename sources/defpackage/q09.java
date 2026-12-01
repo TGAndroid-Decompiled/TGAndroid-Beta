@@ -1,28 +1,47 @@
 package defpackage;
-public final class q09 {
-    public final int a;
-    public final boolean b;
 
-    public q09(int i, boolean z) {
-        this.a = i;
-        this.b = z;
+import java.util.concurrent.atomic.AtomicBoolean;
+public final class q09 extends yq4 {
+    public final rx9 b;
+    public final wp3 c;
+    public final AtomicBoolean d;
+
+    public q09(rx9 rx9Var) {
+        super(rx9Var);
+        this.b = rx9Var;
+        this.c = new wp3();
+        this.d = new AtomicBoolean(false);
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && q09.class == obj.getClass()) {
-                q09 q09Var = (q09) obj;
-                if (this.a == q09Var.a && this.b == q09Var.b) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    @Override
+    public final void a(long j, int i, int i2, int i3, z6c z6cVar) {
+        h().a(j, i, i2, i3, z6cVar);
+    }
+
+    @Override
+    public final void b(m28 m28Var, int i, int i2) {
+        h().b(m28Var, i, i2);
+    }
+
+    @Override
+    public final int c(f83 f83Var, int i, boolean z) {
+        return h().c(f83Var, i, z);
+    }
+
+    @Override
+    public final void e(int i, m28 m28Var) {
+        h().e(i, m28Var);
+    }
+
+    @Override
+    public final int f(f83 f83Var, int i, boolean z) {
+        return h().f(f83Var, i, z);
+    }
+
+    public final a7c h() {
+        if (this.d.get()) {
+            return this.c;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return (this.a * 31) + (this.b ? 1 : 0);
+        return this.b;
     }
 }

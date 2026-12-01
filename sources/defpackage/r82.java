@@ -21,7 +21,7 @@ import org.telegram.ui.DataSettingsActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 import org.webrtc.DataChannel;
 import org.webrtc.NativeLifecycleLock;
-public final class r82 implements ck9, pi7, ed, bcc, l8, hr8, wr2, OnFailureListener, e5a, NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativeCallable, fb9, gb6, fb6, n94, gb9 {
+public final class r82 implements fk9, qi7, ed, ecc, l8, kr8, wr2, OnFailureListener, h5a, NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativeCallable, ib9, gb6, fb6, o94, jb9 {
     public final byte a;
     public final Object b;
     public final Object c;
@@ -50,60 +50,60 @@ public final class r82 implements ck9, pi7, ed, bcc, l8, hr8, wr2, OnFailureList
     }
 
     @Override
-    public final void a(zo4 zo4Var) {
+    public final void a(ap4 ap4Var) {
         byte b = this.a;
         Object obj = this.c;
         SpannableString spannableString = (SpannableString) this.b;
         switch (b) {
             case 7:
-                gl.d3(new co1(spannableString, zo4Var, (yf2) obj, (byte) 24));
+                gl.d3(new co1(spannableString, ap4Var, (yf2) obj, (byte) 24));
                 return;
             default:
-                gl.d3(new co1(spannableString, zo4Var, (cq2) obj, (byte) 25));
+                gl.d3(new co1(spannableString, ap4Var, (cq2) obj, (byte) 25));
                 return;
         }
     }
 
     @Override
-    public final hx5 b(tk9 tk9Var) {
-        vsb vsbVar = (vsb) this.c;
-        w82 w82Var = (w82) ((t07) this.b).c;
-        hx5 hx5Var = new hx5(w82Var, vsbVar, tk9Var, false, false, true);
-        w82Var.T = hx5Var;
-        return hx5Var;
+    public final ix5 b(wk9 wk9Var) {
+        ysb ysbVar = (ysb) this.c;
+        w82 w82Var = (w82) ((u07) this.b).c;
+        ix5 ix5Var = new ix5(w82Var, ysbVar, wk9Var, false, false, true);
+        w82Var.T = ix5Var;
+        return ix5Var;
     }
 
     @Override
     public final boolean c(int i, View view) {
         gm gmVar;
-        tz3 tz3Var = (tz3) this.b;
+        uz3 uz3Var = (uz3) this.b;
         Context context = (Context) this.c;
-        if (!(view instanceof mz3) || (gmVar = ((mz3) view).c) == null) {
+        if (!(view instanceof nz3) || (gmVar = ((nz3) view).c) == null) {
             return false;
         }
-        a8 a8Var = new a8(tz3Var.getContext(), true, true);
+        a8 a8Var = new a8(uz3Var.getContext(), true, true);
         a8Var.setItemHeight(48);
         a8Var.setPadding(gl.M(26.0f), 0, gl.M(26.0f), 0);
-        a8Var.setText(ue6.M0(2131751724, null));
+        a8Var.setText(ve6.M0(2131751724, null));
         a8Var.getTextView().setTextSize(1, 14.4f);
         a8Var.getTextView().setTypeface(gl.o());
-        a8Var.setOnClickListener(new pf3(tz3Var, gmVar, (byte) 9));
+        a8Var.setOnClickListener(new pf3(uz3Var, gmVar, (byte) 9));
         LinearLayout linearLayout = new LinearLayout(context);
-        Drawable mutate = tz3Var.getContext().getDrawable(2131232583).mutate();
-        xtb.x(linearLayout, mutate, zsb.G8, tz3Var.H0, PorterDuff.Mode.MULTIPLY);
+        Drawable mutate = uz3Var.getContext().getDrawable(2131232583).mutate();
+        aub.x(linearLayout, mutate, ctb.G8, uz3Var.H0, PorterDuff.Mode.MULTIPLY);
         linearLayout.setBackground(mutate);
         linearLayout.addView(a8Var);
         m8 m8Var = new m8(linearLayout, -2, -2);
-        tz3Var.w1 = m8Var;
+        uz3Var.w1 = m8Var;
         m8Var.setClippingEnabled(true);
-        tz3Var.w1.g();
-        tz3Var.w1.setInputMethodMode(2);
-        tz3Var.w1.setSoftInputMode(0);
-        tz3Var.w1.setOutsideTouchable(true);
-        tz3Var.w1.setAnimationStyle(2131755191);
+        uz3Var.w1.g();
+        uz3Var.w1.setInputMethodMode(2);
+        uz3Var.w1.setSoftInputMode(0);
+        uz3Var.w1.setOutsideTouchable(true);
+        uz3Var.w1.setAnimationStyle(2131755191);
         int[] iArr = new int[2];
         view.getLocationInWindow(iArr);
-        tz3Var.w1.showAtLocation(view, 51, (view.getMeasuredWidth() / 2) + (iArr[0] - gl.M(49.0f)), iArr[1] - gl.M(52.0f));
+        uz3Var.w1.showAtLocation(view, 51, (view.getMeasuredWidth() / 2) + (iArr[0] - gl.M(49.0f)), iArr[1] - gl.M(52.0f));
         try {
             view.performHapticFeedback(0, 1);
         } catch (Exception unused) {
@@ -129,21 +129,21 @@ public final class r82 implements ck9, pi7, ed, bcc, l8, hr8, wr2, OnFailureList
     }
 
     @Override
-    public final void e(Object obj, jm4 jm4Var) {
-        ((uj) obj).k((y74) this.c, new t07(jm4Var, ((kb3) this.b).e));
+    public final void e(Object obj, km4 km4Var) {
+        ((uj) obj).k((z74) this.c, new u07(km4Var, ((kb3) this.b).e));
     }
 
     @Override
-    public final k94[] f(Uri uri, Map map) {
-        k94 od3Var;
+    public final l94[] f(Uri uri, Map map) {
+        l94 od3Var;
         pd3 pd3Var = (pd3) this.b;
-        jq4 jq4Var = (jq4) this.c;
-        if (pd3Var.c.i(jq4Var)) {
-            od3Var = new mjb(pd3Var.c.v(jq4Var), null);
+        kq4 kq4Var = (kq4) this.c;
+        if (pd3Var.c.i(kq4Var)) {
+            od3Var = new pjb(pd3Var.c.v(kq4Var), null);
         } else {
-            od3Var = new od3(jq4Var);
+            od3Var = new od3(kq4Var);
         }
-        return new k94[]{od3Var};
+        return new l94[]{od3Var};
     }
 
     @Override
@@ -178,7 +178,7 @@ public final class r82 implements ck9, pi7, ed, bcc, l8, hr8, wr2, OnFailureList
         tj tjVar = (tj) this.b;
         switch (b) {
             case 20:
-                ((uj) obj).w(tjVar, (mw6) this.c);
+                ((uj) obj).w(tjVar, (nw6) this.c);
                 return;
             default:
                 ((uj) obj).onRenderedFirstFrame(tjVar);
@@ -189,7 +189,7 @@ public final class r82 implements ck9, pi7, ed, bcc, l8, hr8, wr2, OnFailureList
     @Override
     public final void onFailure(Exception exc) {
         String str;
-        mx4 jx4Var;
+        nx4 kx4Var;
         String str2;
         z13 y13Var;
         byte b = this.a;
@@ -210,24 +210,24 @@ public final class r82 implements ck9, pi7, ed, bcc, l8, hr8, wr2, OnFailureList
                 if (hashCode != -1567968963) {
                     if (hashCode != -154594663) {
                         if (hashCode == 1996705159 && str.equals("GET_NO_CREDENTIALS")) {
-                            jx4Var = new pq7(str3);
+                            kx4Var = new sq7(str3);
                         }
-                        jx4Var = new lx4(str3, (byte) 2);
+                        kx4Var = new mx4(str3, (byte) 2);
                     } else {
                         if (str.equals("GET_INTERRUPTED")) {
-                            jx4Var = new nx4(str3);
+                            kx4Var = new ox4(str3);
                         }
-                        jx4Var = new lx4(str3, (byte) 2);
+                        kx4Var = new mx4(str3, (byte) 2);
                     }
                 } else {
                     if (str.equals("GET_CANCELED_TAG")) {
-                        jx4Var = new jx4(str3);
+                        kx4Var = new kx4(str3);
                     }
-                    jx4Var = new lx4(str3, (byte) 2);
+                    kx4Var = new mx4(str3, (byte) 2);
                 }
                 CredentialProviderPlayServicesImpl.Companion.getClass();
                 if (!j43.a(cancellationSignal)) {
-                    t33Var.f().execute(new s33(t33Var, jx4Var, (byte) 0));
+                    t33Var.f().execute(new s33(t33Var, kx4Var, (byte) 0));
                     return;
                 }
                 return;
@@ -255,7 +255,7 @@ public final class r82 implements ck9, pi7, ed, bcc, l8, hr8, wr2, OnFailureList
                         executor.execute(new z33(a43Var, y13Var, (byte) 0));
                         return;
                     } else {
-                        uu5.e("executor");
+                        vu5.e("executor");
                         throw null;
                     }
                 }
@@ -302,7 +302,7 @@ public final class r82 implements ck9, pi7, ed, bcc, l8, hr8, wr2, OnFailureList
                 ((gh3) obj2).n0((TLRPC.User) obj);
                 return;
             case 24:
-                nv6 mediaDataController = ((yk3) obj2).getMediaDataController();
+                ov6 mediaDataController = ((yk3) obj2).getMediaDataController();
                 long j = ((TLRPC.User) obj).id;
                 for (int i2 = 0; i2 < mediaDataController.m1.size(); i2++) {
                     if (((TLRPC.TL_topPeer) mediaDataController.m1.get(i2)).peer.user_id == j) {
@@ -311,7 +311,7 @@ public final class r82 implements ck9, pi7, ed, bcc, l8, hr8, wr2, OnFailureList
                         tL_contacts_resetTopPeerRating.category = new TLRPC.TL_topPeerCategoryBotsApp();
                         tL_contacts_resetTopPeerRating.peer = mediaDataController.getMessagesController().j1(j);
                         mediaDataController.getConnectionsManager().sendRequest(tL_contacts_resetTopPeerRating, new ag2((byte) 0));
-                        mediaDataController.getMessagesStorage().a.c(new iu6(mediaDataController, j, 2));
+                        mediaDataController.getMessagesStorage().a.c(new ju6(mediaDataController, j, 2));
                         mediaDataController.getNotificationCenter().k(85, new Object[0]);
                         return;
                     }
@@ -324,11 +324,11 @@ public final class r82 implements ck9, pi7, ed, bcc, l8, hr8, wr2, OnFailureList
                 yk3 yk3Var = ((pk3) obj2).b;
                 yk3Var.getConnectionsManager().sendRequest(tL_messages_updateDialogFilter, null);
                 yk3Var.getMessagesController().s4(lf7Var);
-                ui7 messagesStorage = yk3Var.getMessagesStorage();
+                vi7 messagesStorage = yk3Var.getMessagesStorage();
                 messagesStorage.a.c(new dc7(messagesStorage, lf7Var, (byte) 20));
                 return;
             default:
-                ((ev3) obj2).a(((jt0) obj).getText().toString().trim());
+                ((fv3) obj2).a(((jt0) obj).getText().toString().trim());
                 return;
         }
     }
@@ -392,10 +392,10 @@ public final class r82 implements ck9, pi7, ed, bcc, l8, hr8, wr2, OnFailureList
                 return;
             case 3:
                 pb2 pb2Var2 = (pb2) obj2;
-                xf5 xf5Var = (xf5) obj;
+                yf5 yf5Var = (yf5) obj;
                 if (j != 0) {
                     pb2Var2.getMessagesController().p5(j, false);
-                    pb2Var2.c0(pb2Var2.getMessagesController().M0(Long.valueOf(j)), xf5Var);
+                    pb2Var2.c0(pb2Var2.getMessagesController().M0(Long.valueOf(j)), yf5Var);
                     return;
                 }
                 return;

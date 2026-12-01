@@ -9,14 +9,14 @@ import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
 public final class yb5 {
     public final int a;
-    public uw3 c;
+    public vw3 c;
     public vl d;
     public boolean e;
     public boolean f;
     public long g;
     public String l;
     public final Drawable[] b = new Drawable[6];
-    public final un3 h = new un3((byte) 8);
+    public final vn3 h = new vn3((byte) 8);
     public final HashSet i = new HashSet();
     public boolean j = false;
     public final kc2 k = new kc2(this, (byte) 1);
@@ -28,7 +28,7 @@ public final class yb5 {
         while (true) {
             Drawable[] drawableArr = this.b;
             if (i2 < drawableArr.length) {
-                drawableArr[i2] = yw3.g(jc5.W0());
+                drawableArr[i2] = zw3.g(jc5.W0());
                 i2++;
             } else {
                 this.g = System.currentTimeMillis();
@@ -129,7 +129,7 @@ public final class yb5 {
                     drawableArr[i] = drawableArr[i2];
                     i = i2;
                 }
-                drawableArr[drawableArr.length - 1] = yw3.g(jc5.W0());
+                drawableArr[drawableArr.length - 1] = zw3.g(jc5.W0());
                 if (this.f) {
                     this.e = true;
                 }
@@ -141,14 +141,14 @@ public final class yb5 {
         float f6 = rectF2.left;
         float f7 = rectF2.top;
         rectF2.set(f6, f7, rectF2.right, f7 + M);
-        un3 un3Var = this.h;
-        un3Var.s(canvas, rectF2, 1, 1.0f);
+        vn3 vn3Var = this.h;
+        vn3Var.s(canvas, rectF2, 1, 1.0f);
         rectF2.set(rectF);
         rectF2.inset(f5, f5);
         float f8 = rectF2.left;
         float f9 = rectF2.bottom;
         rectF2.set(f8, f9 - M, rectF2.right, f9);
-        un3Var.s(canvas, rectF2, 3, 1.0f);
+        vn3Var.s(canvas, rectF2, 3, 1.0f);
         canvas.restore();
         return !z2;
     }
@@ -156,10 +156,10 @@ public final class yb5 {
     public final void c() {
         TLRPC.Document document;
         if (this.d != null && this.l != null) {
-            int k = yfc.k();
+            int k = bgc.k();
             TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName = new TLRPC.TL_inputStickerSetShortName();
             tL_inputStickerSetShortName.short_name = "StaticEmoji";
-            TLRPC.TL_messages_stickerSet m0 = nv6.d0(k).m0(tL_inputStickerSetShortName, 0, false, true, new dl3(this, (byte) 16));
+            TLRPC.TL_messages_stickerSet m0 = ov6.d0(k).m0(tL_inputStickerSetShortName, 0, false, true, new dl3(this, (byte) 16));
             if (m0 != null) {
                 String replace = this.l.replace("️", "");
                 ArrayList<TLRPC.Document> arrayList = m0.documents;
@@ -173,7 +173,7 @@ public final class yb5 {
                     TLRPC.Document document2 = arrayList.get(i);
                     i++;
                     TLRPC.Document document3 = document2;
-                    if (TextUtils.equals(z77.V(document3, null, null).replace("️", ""), replace)) {
+                    if (TextUtils.equals(a87.V(document3, null, null).replace("️", ""), replace)) {
                         document = document3;
                         break;
                     }
@@ -184,7 +184,7 @@ public final class yb5 {
                     vlVar.i(false);
                     return;
                 }
-                zd4.d("emoji \"" + this.l + "\" not found in addemoji/" + tL_inputStickerSetShortName.short_name);
+                ae4.d("emoji \"" + this.l + "\" not found in addemoji/" + tL_inputStickerSetShortName.short_name);
             }
         }
     }

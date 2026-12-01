@@ -1,7 +1,7 @@
 package defpackage;
-public final class nk2 implements bx6, ax6 {
-    public final bx6 a;
-    public ax6 b;
+public final class nk2 implements cx6, bx6 {
+    public final cx6 a;
+    public bx6 b;
     public mk2[] c = new mk2[0];
     public long d;
     public boolean e;
@@ -11,9 +11,9 @@ public final class nk2 implements bx6, ax6 {
     public long r;
     public pk2 s;
 
-    public nk2(bx6 bx6Var, boolean z, long j, long j2, int i) {
+    public nk2(cx6 cx6Var, boolean z, long j, long j2, int i) {
         long j3;
-        this.a = bx6Var;
+        this.a = cx6Var;
         if (z) {
             j3 = j;
         } else {
@@ -26,13 +26,13 @@ public final class nk2 implements bx6, ax6 {
     }
 
     @Override
-    public final void a(bx6 bx6Var) {
+    public final void a(cx6 cx6Var) {
         if (this.s != null) {
             return;
         }
-        ax6 ax6Var = this.b;
-        ax6Var.getClass();
-        ax6Var.a(this);
+        bx6 bx6Var = this.b;
+        bx6Var.getClass();
+        bx6Var.a(this);
     }
 
     public final boolean b() {
@@ -43,8 +43,8 @@ public final class nk2 implements bx6, ax6 {
     }
 
     @Override
-    public final long c(defpackage.k84[] r18, boolean[] r19, defpackage.qx9[] r20, boolean[] r21, long r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nk2.c(k84[], boolean[], qx9[], boolean[], long):long");
+    public final long c(defpackage.l84[] r18, boolean[] r19, defpackage.tx9[] r20, boolean[] r21, long r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nk2.c(l84[], boolean[], tx9[], boolean[], long):long");
     }
 
     @Override
@@ -71,25 +71,25 @@ public final class nk2 implements bx6, ax6 {
     }
 
     @Override
-    public final long h(long j, r3a r3aVar) {
+    public final long h(long j, u3a u3aVar) {
         long j2;
         long j3 = this.n;
         if (j == j3) {
             return j3;
         }
-        long j4 = ghc.j(r3aVar.a, 0L, j - j3);
-        long j5 = r3aVar.b;
+        long j4 = jhc.j(u3aVar.a, 0L, j - j3);
+        long j5 = u3aVar.b;
         long j6 = this.r;
         if (j6 == Long.MIN_VALUE) {
             j2 = Long.MAX_VALUE;
         } else {
             j2 = j6 - j;
         }
-        long j7 = ghc.j(j5, 0L, j2);
-        if (j4 != r3aVar.a || j7 != r3aVar.b) {
-            r3aVar = new r3a(j4, j7);
+        long j7 = jhc.j(j5, 0L, j2);
+        if (j4 != u3aVar.a || j7 != u3aVar.b) {
+            u3aVar = new u3a(j4, j7);
         }
-        return this.a.h(j, r3aVar);
+        return this.a.h(j, u3aVar);
     }
 
     @Override
@@ -156,19 +156,19 @@ public final class nk2 implements bx6, ax6 {
     }
 
     @Override
-    public final void o(ax6 ax6Var, long j) {
-        this.b = ax6Var;
+    public final void o(bx6 bx6Var, long j) {
+        this.b = bx6Var;
         this.a.o(this, j);
     }
 
     @Override
-    public final u6c q() {
+    public final x6c q() {
         return this.a.q();
     }
 
     @Override
-    public final boolean r(ce6 ce6Var) {
-        return this.a.r(ce6Var);
+    public final boolean r(de6 de6Var) {
+        return this.a.r(de6Var);
     }
 
     @Override
@@ -189,10 +189,10 @@ public final class nk2 implements bx6, ax6 {
     }
 
     @Override
-    public final void z(cda cdaVar) {
-        bx6 bx6Var = (bx6) cdaVar;
-        ax6 ax6Var = this.b;
-        ax6Var.getClass();
-        ax6Var.z(this);
+    public final void z(fda fdaVar) {
+        cx6 cx6Var = (cx6) fdaVar;
+        bx6 bx6Var = this.b;
+        bx6Var.getClass();
+        bx6Var.z(this);
     }
 }

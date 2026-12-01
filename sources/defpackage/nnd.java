@@ -1,14 +1,39 @@
 package defpackage;
-public abstract class nnd {
-    public static final Object a = new Object();
 
-    public static final Object a(gta gtaVar, int i) {
-        Object obj;
-        gtaVar.getClass();
-        int a2 = wr3.a(gtaVar.c, i, gtaVar.a);
-        if (a2 >= 0 && (obj = gtaVar.b[a2]) != a) {
-            return obj;
+import java.util.concurrent.TimeUnit;
+public abstract class nnd {
+    public static final int[] a;
+
+    static {
+        int[] iArr = new int[TimeUnit.values().length];
+        a = iArr;
+        try {
+            iArr[TimeUnit.NANOSECONDS.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
         }
-        return null;
+        try {
+            a[TimeUnit.MICROSECONDS.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            a[TimeUnit.MILLISECONDS.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            a[TimeUnit.SECONDS.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            a[TimeUnit.MINUTES.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            a[TimeUnit.HOURS.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            a[TimeUnit.DAYS.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
     }
 }

@@ -1,64 +1,46 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.view.animation.LinearInterpolator;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
-public final class ez7 {
-    public final long a;
-    public final float b;
-    public final float c;
-    public final o69 d;
-    public final Paint e;
-    public final ImageReceiver f;
-    public final ppb g;
-    public boolean h;
-    public final lm i;
-    public final lm j;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.widget.TextView;
+public final class ez7 extends TextView {
+    public final fz7 a;
 
-    public ez7(fz7 fz7Var, View view, int i, long j, int i2, boolean z) {
-        Paint paint = new Paint(1);
-        this.e = paint;
-        this.a = j;
-        e9d e9dVar = Utilities.c;
-        this.b = Utilities.l(e9dVar.nextFloat());
-        this.c = Utilities.l(e9dVar.nextFloat());
+    public ez7(fz7 fz7Var, Context context, int i) {
+        super(context);
+        this.a = fz7Var;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        fz7 fz7Var = this.a;
+        if (fz7Var.e.getAdapter() instanceof r24) {
+            ((r24) fz7Var.e.getAdapter()).getClass();
+        }
+    }
+
+    @Override
+    public final void setSelected(boolean z) {
+        float f;
+        float f2;
+        super.setSelected(z);
+        Drawable background = getBackground();
+        fz7 fz7Var = this.a;
+        if (background != null) {
+            if (z) {
+                f2 = 0.1f;
+            } else {
+                f2 = 0.05f;
+            }
+            ctb.F1(background, fz7Var.b(f2), true);
+        }
         if (z) {
-            int[] iArr = fz7Var.f;
-            o69 o69Var = new o69(iArr[e9dVar.nextInt(iArr.length)], gl.M(70.0f), gl.M(70.0f));
-            this.d = o69Var;
-            o69Var.M(view);
-            o69Var.E(true);
-            o69Var.F(0);
-            o69Var.start();
+            f = 0.8f;
+        } else {
+            f = 0.6f;
         }
-        TLObject b2 = fg7.s1(i).b2(j);
-        bc0 bc0Var = new bc0((vsb) null);
-        bc0Var.k(b2);
-        ImageReceiver imageReceiver = new ImageReceiver(view);
-        this.f = imageReceiver;
-        imageReceiver.i0(gl.M(2.0f), gl.M(2.0f), gl.M(14.0f), gl.M(14.0f));
-        imageReceiver.q0(gl.M(7.0f));
-        imageReceiver.U(b2, bc0Var, null);
-        view.addOnAttachStateChangeListener(new wc(this, (byte) 12));
-        if (view.isAttachedToWindow()) {
-            imageReceiver.I();
-        }
-        paint.setColor(-1135603);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("⭐️");
-        zn2 zn2Var = new zn2(2131232774, 0);
-        zn2Var.H = 0.875f;
-        spannableStringBuilder.setSpan(zn2Var, 0, spannableStringBuilder.length(), 33);
-        spannableStringBuilder.append((CharSequence) " ");
-        spannableStringBuilder.append((CharSequence) ue6.E(i2, ','));
-        this.g = new ppb(spannableStringBuilder, 10.0f, gl.o1("fonts/num.otf"));
-        lm lmVar = new lm(2000L, view, new LinearInterpolator());
-        this.i = lmVar;
-        lmVar.e(true, 0.0f);
-        lmVar.e(false, 1.0f);
-        this.j = new lm(view, 350L, 240L, q53.h);
+        setTextColor(fz7Var.b(f));
     }
 }

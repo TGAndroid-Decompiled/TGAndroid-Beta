@@ -1,14 +1,17 @@
 package defpackage;
-public abstract class i3f {
-    public static final yi9 a(Throwable th) {
-        th.getClass();
-        return new yi9(th);
+public final class i3f implements gv7 {
+    public static final i3f a = new Object();
+
+    static {
+        nsb.z(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, new kqd(1)), 2)), 3)), 4)), 5)));
     }
 
-    public static final void b(Object obj) {
-        if (!(obj instanceof yi9)) {
-            return;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
         }
-        throw ((yi9) obj).a;
+        throw new ClassCastException();
     }
 }

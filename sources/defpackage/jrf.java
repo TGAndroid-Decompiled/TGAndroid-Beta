@@ -1,121 +1,29 @@
 package defpackage;
+public final class jrf {
+    public static final jrf e = new jrf(new int[0], new Object[0], false);
+    public final int[] a;
+    public final Object[] b;
+    public int c = -1;
+    public boolean d;
 
-import sun.misc.Unsafe;
-public final class jrf extends cfc {
-    public final byte b;
-
-    public jrf(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
+    public jrf(int[] iArr, Object[] objArr, boolean z) {
+        this.a = iArr;
+        this.b = objArr;
+        this.d = z;
     }
 
-    @Override
-    public final double k(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                return Double.longBitsToDouble(unsafe.getLong(obj, j));
-            default:
-                return Double.longBitsToDouble(unsafe.getLong(obj, j));
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || !(obj instanceof jrf)) {
+            return false;
+        }
+        jrf jrfVar = (jrf) obj;
+        return true;
     }
 
-    @Override
-    public final float p(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                return Float.intBitsToFloat(unsafe.getInt(obj, j));
-            default:
-                return Float.intBitsToFloat(unsafe.getInt(obj, j));
-        }
-    }
-
-    @Override
-    public final void s(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (krf.g) {
-                    krf.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    krf.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-            default:
-                if (krf.g) {
-                    krf.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    krf.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-        }
-    }
-
-    @Override
-    public final void u(Object obj, long j, byte b) {
-        switch (this.b) {
-            case 0:
-                if (krf.g) {
-                    krf.c(obj, j, b);
-                    return;
-                } else {
-                    krf.d(obj, j, b);
-                    return;
-                }
-            default:
-                if (krf.g) {
-                    krf.c(obj, j, b);
-                    return;
-                } else {
-                    krf.d(obj, j, b);
-                    return;
-                }
-        }
-    }
-
-    @Override
-    public final void v(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-        }
-    }
-
-    @Override
-    public final void w(Object obj, long j, float f) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-            default:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-        }
-    }
-
-    @Override
-    public final boolean x(Object obj, long j) {
-        switch (this.b) {
-            case 0:
-                if (krf.g) {
-                    return krf.j(obj, j);
-                }
-                return krf.k(obj, j);
-            default:
-                if (krf.g) {
-                    return krf.j(obj, j);
-                }
-                return krf.k(obj, j);
-        }
+    public final int hashCode() {
+        return 506991;
     }
 }

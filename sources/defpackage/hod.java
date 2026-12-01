@@ -1,14 +1,29 @@
 package defpackage;
-public abstract class hod {
-    public static final ga4 a;
-    public static final ga4 b;
-    public static final ga4[] c;
 
-    static {
-        ga4 ga4Var = new ga4("CLIENT_TELEMETRY", 1L);
-        a = ga4Var;
-        ga4 ga4Var2 = new ga4("CLIENT_NOTIFICATION_TELEMETRY", 1L);
-        b = ga4Var2;
-        c = new ga4[]{ga4Var, ga4Var2};
+import java.util.AbstractMap;
+public final class hod extends lkd {
+    public final mod h;
+
+    public hod(mod modVar) {
+        super((byte) 0);
+        this.h = modVar;
+    }
+
+    @Override
+    public final Object get(int i) {
+        mod modVar = this.h;
+        zcf.a(i, modVar.r ? 1 : 0);
+        Object[] objArr = modVar.n;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        obj.getClass();
+        Object obj2 = objArr[i2 + 1];
+        obj2.getClass();
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    }
+
+    @Override
+    public final int size() {
+        return this.h.r ? 1 : 0;
     }
 }

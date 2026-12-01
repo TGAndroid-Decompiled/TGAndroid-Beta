@@ -21,13 +21,13 @@ public abstract class mb6 {
     public static volatile boolean m;
     public static HashSet n;
 
-    public static void a(phc phcVar) {
+    public static void a(shc shcVar) {
         HashSet hashSet = n;
         if (hashSet == null) {
             hashSet = new HashSet();
             n = hashSet;
         }
-        hashSet.add(phcVar);
+        hashSet.add(shcVar);
     }
 
     public static int b() {
@@ -35,7 +35,7 @@ public abstract class mb6 {
         if (!m && (l == 0 || elapsedRealtime - l > 60000)) {
             m = true;
             l = elapsedRealtime;
-            Utilities.e.c(new on3((byte) 23));
+            Utilities.e.c(new pn3((byte) 23));
         }
         return k;
     }
@@ -81,7 +81,7 @@ public abstract class mb6 {
         int d2 = d(false);
         if ((i2 & 16388) > 0) {
             int i6 = i2 & (-16389);
-            if (yfc.n()) {
+            if (bgc.n()) {
                 i5 = 4;
             } else {
                 i5 = 16384;
@@ -90,7 +90,7 @@ public abstract class mb6 {
         }
         if ((i2 & 8200) > 0) {
             int i7 = i2 & (-8201);
-            if (yfc.n()) {
+            if (bgc.n()) {
                 i4 = 8;
             } else {
                 i4 = 8192;
@@ -99,7 +99,7 @@ public abstract class mb6 {
         }
         if ((i2 & 4112) > 0) {
             int i8 = i2 & (-4113);
-            if (yfc.n()) {
+            if (bgc.n()) {
                 i3 = 16;
             } else {
                 i3 = 4096;
@@ -121,10 +121,10 @@ public abstract class mb6 {
         int i2;
         int i3 = c;
         int i4 = f;
-        if (sja.o() == 0) {
+        if (vja.o() == 0) {
             i3 = a;
             i4 = d;
-        } else if (sja.o() == 1) {
+        } else if (vja.o() == 1) {
             i3 = b;
             i4 = e;
         }
@@ -149,7 +149,7 @@ public abstract class mb6 {
                 }
             } else {
                 if (e1.contains("light_mode")) {
-                    if (sja.o() == 0) {
+                    if (vja.o() == 0) {
                         i2 = 1;
                     } else {
                         i2 = 0;
@@ -205,11 +205,11 @@ public abstract class mb6 {
             int intExtra = intent.getIntExtra("level", -1);
             int intExtra2 = intent.getIntExtra("scale", -1);
             if (intExtra >= 0 && intExtra2 > 0) {
-                int b2 = xye.b(Math.round((intExtra * 100.0f) / intExtra2), 0, 100);
+                int b2 = aze.b(Math.round((intExtra * 100.0f) / intExtra2), 0, 100);
                 l = SystemClock.elapsedRealtime();
                 if (k != b2) {
                     k = b2;
-                    gl.d3(new on3((byte) 24));
+                    gl.d3(new pn3((byte) 24));
                 }
             }
         }
@@ -221,14 +221,14 @@ public abstract class mb6 {
             vl.t();
         }
         if ((i4 & 32) > 0) {
-            int[] iArr = flb.u;
-            flb.A = e(32);
-            zsb.s1(true);
+            int[] iArr = ilb.u;
+            ilb.A = e(32);
+            ctb.s1(true);
         }
-        if (!xyd.a(i4, 256) && !xyd.a(i4, 262144)) {
+        if (!azd.a(i4, 256) && !azd.a(i4, 262144)) {
             return;
         }
-        j15.f();
+        k15.f();
     }
 
     public static void j(boolean z) {

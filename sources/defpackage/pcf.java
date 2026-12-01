@@ -1,57 +1,36 @@
 package defpackage;
-public abstract class pcf {
-    public static String a(vke vkeVar) {
-        StringBuilder sb = new StringBuilder(vkeVar.k());
-        for (int i = 0; i < vkeVar.k(); i++) {
-            byte h = vkeVar.h(i);
-            if (h != 34) {
-                if (h != 39) {
-                    if (h != 92) {
-                        switch (h) {
-                            case 7:
-                                sb.append("\\a");
-                                continue;
-                            case 8:
-                                sb.append("\\b");
-                                continue;
-                            case 9:
-                                sb.append("\\t");
-                                continue;
-                            case 10:
-                                sb.append("\\n");
-                                continue;
-                            case 11:
-                                sb.append("\\v");
-                                continue;
-                            case 12:
-                                sb.append("\\f");
-                                continue;
-                            case 13:
-                                sb.append("\\r");
-                                continue;
-                            default:
-                                if (h >= 32 && h <= 126) {
-                                    sb.append((char) h);
-                                    continue;
-                                } else {
-                                    sb.append('\\');
-                                    sb.append((char) (((h >>> 6) & 3) + 48));
-                                    sb.append((char) (((h >>> 3) & 7) + 48));
-                                    sb.append((char) ((h & 7) + 48));
-                                    break;
-                                }
-                                break;
+public final class pcf extends cpf {
+    private static final gpf zzb = new Object();
+    private static final pcf zzd;
+    private int zze;
+    private String zzf = "";
+    private String zzg = "";
+    private fpf zzh = dpf.d;
+
+    static {
+        pcf pcfVar = new pcf();
+        zzd = pcfVar;
+        cpf.e(pcf.class, pcfVar);
+    }
+
+    @Override
+    public final Object h(int i, cpf cpfVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
                         }
-                    } else {
-                        sb.append("\\\\");
+                        return zzd;
                     }
-                } else {
-                    sb.append("\\'");
+                    return new bpf(zzd);
                 }
-            } else {
-                sb.append("\\\"");
+                return new pcf();
             }
+            return new zqf(zzd, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001ဈ\u0000\u0002ဈ\u0001\u0003ࠞ", new Object[]{"zze", "zzf", "zzg", "zzh", q9f.E});
         }
-        return sb.toString();
+        return (byte) 1;
     }
 }

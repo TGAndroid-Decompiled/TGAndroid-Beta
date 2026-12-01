@@ -2,7 +2,7 @@ package defpackage;
 
 import android.text.style.URLSpan;
 import android.view.View;
-public final class so1 implements qhc {
+public final class so1 implements thc {
     public final byte a;
     public final Object b;
     public final Object c;
@@ -24,14 +24,14 @@ public final class so1 implements qhc {
                 ov1 ov1Var = (ov1) obj3;
                 View view = (View) obj2;
                 URLSpan uRLSpan = (URLSpan) obj;
-                z77 z77Var = ov1Var.v5;
+                a87 a87Var = ov1Var.v5;
                 if (view instanceof yc2) {
                     yc2Var = (yc2) view;
                 }
-                ov1Var.l6(uRLSpan, false, z77Var, yc2Var);
+                ov1Var.l6(uRLSpan, false, a87Var, yc2Var);
                 return Boolean.TRUE;
             default:
-                return ol8.d((View) obj, (String) obj3, (String) obj2, null, null);
+                return rl8.d((View) obj, (String) obj3, (String) obj2, null, null);
         }
     }
 }

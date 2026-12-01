@@ -1,73 +1,44 @@
 package defpackage;
+public final class klc {
+    public static final klc d = new klc(0, 0);
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public final int a;
+    public final int b;
+    public final float c;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.os.AsyncTask;
-import java.util.ArrayList;
-public final class klc extends AsyncTask {
-    public int a = 0;
-    public final Paint b = new Paint(3);
-    public final nlc c;
-
-    public klc(nlc nlcVar) {
-        this.c = nlcVar;
+    static {
+        String str = jhc.a;
+        e = "0";
+        f = "1";
+        g = "3";
     }
 
-    @Override
-    public final Object doInBackground(Object[] objArr) {
-        Bitmap frameAtTime;
-        nlc nlcVar = this.c;
-        this.a = ((Integer[]) objArr)[0].intValue();
-        Bitmap bitmap = null;
-        if (!isCancelled()) {
-            try {
-                frameAtTime = nlcVar.E.getFrameAtTime(nlcVar.I * this.a * 1000, 2);
-            } catch (Exception e) {
-                e = e;
-            }
-            try {
-                if (!isCancelled()) {
-                    if (frameAtTime != null) {
-                        Bitmap createBitmap = Bitmap.createBitmap(nlcVar.J, nlcVar.K, frameAtTime.getConfig());
-                        Canvas canvas = new Canvas(createBitmap);
-                        float max = Math.max(nlcVar.J / frameAtTime.getWidth(), nlcVar.K / frameAtTime.getHeight());
-                        int width = (int) (frameAtTime.getWidth() * max);
-                        int height = (int) (frameAtTime.getHeight() * max);
-                        Rect rect = new Rect(0, 0, frameAtTime.getWidth(), frameAtTime.getHeight());
-                        int i = nlcVar.J;
-                        int i2 = nlcVar.K;
-                        canvas.drawBitmap(frameAtTime, rect, new Rect((i - width) / 2, (i2 - height) / 2, (i + width) / 2, (i2 + height) / 2), this.b);
-                        frameAtTime.recycle();
-                        return createBitmap;
-                    }
-                    return frameAtTime;
-                }
-            } catch (Exception e2) {
-                e = e2;
-                bitmap = frameAtTime;
-                zd4.g(e, true);
-                return bitmap;
-            }
-        }
-        return null;
+    public klc(float f2, int i, int i2) {
+        this.a = i;
+        this.b = i2;
+        this.c = f2;
     }
 
-    @Override
-    public final void onPostExecute(Object obj) {
-        Bitmap bitmap = (Bitmap) obj;
-        if (!isCancelled()) {
-            nlc nlcVar = this.c;
-            ArrayList arrayList = nlcVar.G;
-            ?? obj2 = new Object();
-            obj2.a = bitmap;
-            arrayList.add(obj2);
-            nlcVar.invalidate();
-            int i = this.a;
-            if (i < nlcVar.L) {
-                nlcVar.d(i + 1);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof klc) {
+            klc klcVar = (klc) obj;
+            if (this.a == klcVar.a && this.b == klcVar.b && this.c == klcVar.c) {
+                return true;
             }
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Float.floatToRawIntBits(this.c) + ((((217 + this.a) * 31) + this.b) * 31);
+    }
+
+    public klc(int i, int i2) {
+        this(1.0f, i, i2);
     }
 }

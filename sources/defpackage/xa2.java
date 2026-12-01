@@ -6,7 +6,7 @@ import android.graphics.Path;
 import android.graphics.RectF;
 import android.widget.TextView;
 public final class xa2 extends TextView {
-    public zza a;
+    public c0b a;
     private final Path b;
 
     public xa2(Context context) {
@@ -29,23 +29,23 @@ public final class xa2 extends TextView {
     @Override
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
-        zza zzaVar = new zza(10);
-        this.a = zzaVar;
-        zzaVar.N = 100;
-        zzaVar.I = false;
-        zzaVar.L = true;
-        zzaVar.G = false;
-        zzaVar.J = true;
-        zzaVar.H = true;
-        zzaVar.r = (byte) 1;
-        zzaVar.w = 0.98f;
-        zzaVar.v = 0.98f;
-        zzaVar.u = 0.98f;
-        zzaVar.g = false;
-        zzaVar.o = 0.0f;
-        zzaVar.x = (short) 750;
-        zzaVar.y = (short) 750;
-        zzaVar.c();
+        c0b c0bVar = new c0b(10);
+        this.a = c0bVar;
+        c0bVar.N = 100;
+        c0bVar.I = false;
+        c0bVar.L = true;
+        c0bVar.G = false;
+        c0bVar.J = true;
+        c0bVar.H = true;
+        c0bVar.r = (byte) 1;
+        c0bVar.w = 0.98f;
+        c0bVar.v = 0.98f;
+        c0bVar.u = 0.98f;
+        c0bVar.g = false;
+        c0bVar.o = 0.0f;
+        c0bVar.x = (short) 750;
+        c0bVar.y = (short) 750;
+        c0bVar.c();
         RectF rectF = gl.P;
         rectF.set(0.0f, 0.0f, getWidth(), getHeight());
         this.a.a.set(rectF);

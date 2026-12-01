@@ -22,7 +22,7 @@ public abstract class v33 {
         int length = numArr.length;
         if (length != 0) {
             if (length != 1) {
-                set = new LinkedHashSet(ao6.b(numArr.length));
+                set = new LinkedHashSet(bo6.b(numArr.length));
                 for (Integer num : numArr) {
                     set.add(num);
                 }
@@ -31,7 +31,7 @@ public abstract class v33 {
                 set.getClass();
             }
         } else {
-            set = i44.a;
+            set = j44.a;
         }
         b = set;
         c = true;
@@ -45,13 +45,13 @@ public abstract class v33 {
         intent.setFlags(65536);
     }
 
-    public static boolean b(Bundle bundle, gu4 gu4Var, Executor executor, l33 l33Var, CancellationSignal cancellationSignal) {
+    public static boolean b(Bundle bundle, hu4 hu4Var, Executor executor, l33 l33Var, CancellationSignal cancellationSignal) {
         executor.getClass();
         l33Var.getClass();
         if (!bundle.getBoolean("FAILURE_RESPONSE")) {
             return false;
         }
-        Object invoke = gu4Var.invoke(bundle.getString("EXCEPTION_TYPE"), bundle.getString("EXCEPTION_MESSAGE"));
+        Object invoke = hu4Var.invoke(bundle.getString("EXCEPTION_TYPE"), bundle.getString("EXCEPTION_MESSAGE"));
         CredentialProviderPlayServicesImpl.Companion.getClass();
         if (!j43.a(cancellationSignal)) {
             executor.execute(new fw2(l33Var, invoke, (byte) 17));

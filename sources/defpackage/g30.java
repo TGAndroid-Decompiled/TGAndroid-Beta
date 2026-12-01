@@ -17,7 +17,7 @@ public final class g30 implements Runnable {
 
     @Override
     public final void run() {
-        lec lecVar;
+        oec oecVar;
         switch (this.a) {
             case 0:
                 r30 r30Var = (r30) this.d;
@@ -76,13 +76,13 @@ public final class g30 implements Runnable {
                 return;
             case 3:
                 long j7 = this.b;
-                ((ho3) this.d).l(j7, Math.max(120L, this.c - j7));
+                ((io3) this.d).l(j7, Math.max(120L, this.c - j7));
                 return;
             case 4:
                 fg7 fg7Var = (fg7) this.d;
                 long j8 = this.b;
                 long j9 = this.c;
-                fl6 fl6Var = fg7Var.J1;
+                gl6 gl6Var = fg7Var.J1;
                 HashMap hashMap = fg7Var.L1;
                 if (j8 != 0) {
                     String str = j9 + "_" + j8;
@@ -95,23 +95,23 @@ public final class g30 implements Runnable {
                     }
                     return;
                 }
-                yf7 yf7Var2 = (yf7) fl6Var.f(j9);
+                yf7 yf7Var2 = (yf7) gl6Var.f(j9);
                 if (yf7Var2 != null) {
                     fg7Var.P(yf7Var2);
                     fg7Var.I1.remove(yf7Var2);
-                    fl6Var.l(j9);
+                    gl6Var.l(j9);
                     return;
                 }
                 return;
             default:
-                x2d x2dVar = (x2d) this.d;
+                a3d a3dVar = (a3d) this.d;
                 long j10 = this.b;
                 long j11 = this.c;
-                x2dVar.h = j10;
-                x2dVar.n = j11;
-                va vaVar = x2dVar.a;
-                if (vaVar != null && (lecVar = vaVar.g3) != null && vaVar.H) {
-                    lecVar.O(true);
+                a3dVar.h = j10;
+                a3dVar.n = j11;
+                va vaVar = a3dVar.a;
+                if (vaVar != null && (oecVar = vaVar.g3) != null && vaVar.H) {
+                    oecVar.O(true);
                     return;
                 }
                 return;

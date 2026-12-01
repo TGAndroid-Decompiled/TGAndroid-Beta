@@ -2,11 +2,11 @@ package defpackage;
 
 import android.content.Context;
 import android.view.MotionEvent;
-public final class lk3 extends ps4 {
+public final class lk3 extends qs4 {
     public final byte L;
 
-    public lk3(Context context, vsb vsbVar, byte b) {
-        super(context, vsbVar);
+    public lk3(Context context, ysb ysbVar, byte b) {
+        super(context, ysbVar);
         this.L = b;
     }
 

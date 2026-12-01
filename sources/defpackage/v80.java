@@ -23,6 +23,6 @@ public final class v80 extends j03 {
     }
 
     public final String toString() {
-        return jm9.k(new StringBuilder("ProfilingTrigger{trigger="), this.a, "}");
+        return mm9.k(new StringBuilder("ProfilingTrigger{trigger="), this.a, "}");
     }
 }

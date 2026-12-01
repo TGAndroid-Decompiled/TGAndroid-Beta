@@ -1,25 +1,25 @@
 package defpackage;
 
 import java.nio.ByteBuffer;
-public final class kf3 extends uqa implements ijb {
+public final class kf3 extends xqa implements ljb {
     public final String r;
-    public final rjb s;
+    public final ujb s;
 
-    public kf3(String str, rjb rjbVar) {
-        super(new njb[2], new ojb[2]);
+    public kf3(String str, ujb ujbVar) {
+        super(new qjb[2], new rjb[2]);
         this.r = str;
         q(1024);
-        this.s = rjbVar;
+        this.s = ujbVar;
     }
 
     @Override
     public final ya3 f() {
-        return new njb();
+        return new qjb();
     }
 
     @Override
     public final ab3 g() {
-        return new zqa(this);
+        return new cra(this);
     }
 
     @Override
@@ -34,29 +34,29 @@ public final class kf3 extends uqa implements ijb {
 
     @Override
     public final wa3 i(ya3 ya3Var, ab3 ab3Var, boolean z) {
-        njb njbVar = (njb) ya3Var;
-        ojb ojbVar = (ojb) ab3Var;
+        qjb qjbVar = (qjb) ya3Var;
+        rjb rjbVar = (rjb) ab3Var;
         try {
-            ByteBuffer byteBuffer = njbVar.c;
+            ByteBuffer byteBuffer = qjbVar.c;
             byteBuffer.getClass();
             byte[] array = byteBuffer.array();
             int limit = byteBuffer.limit();
-            rjb rjbVar = this.s;
+            ujb ujbVar = this.s;
             if (z) {
-                rjbVar.reset();
+                ujbVar.reset();
             }
-            hjb s = rjbVar.s(0, limit, array);
-            long j = njbVar.e;
-            long j2 = njbVar.r;
-            ojbVar.timeUs = j;
-            ojbVar.a = s;
+            kjb s = ujbVar.s(0, limit, array);
+            long j = qjbVar.e;
+            long j2 = qjbVar.r;
+            rjbVar.timeUs = j;
+            rjbVar.a = s;
             if (j2 != Long.MAX_VALUE) {
                 j = j2;
             }
-            ojbVar.b = j;
-            ojbVar.shouldBeSkipped = false;
+            rjbVar.b = j;
+            rjbVar.shouldBeSkipped = false;
             return null;
-        } catch (jjb e) {
+        } catch (mjb e) {
             return e;
         }
     }

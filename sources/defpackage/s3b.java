@@ -1,61 +1,95 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-public final class s3b extends FrameLayout {
-    public final hn a;
-    public final ImageView b;
-    public int c;
-    public boolean d;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+public final class s3b extends d0b {
+    public Paint[] r;
+    public final short s;
+    public final byte w;
 
-    public s3b(Context context) {
+    public s3b(Context context, int i, int i2) {
         super(context);
-        hn hnVar = new hn(context, false, false, false);
-        this.a = hnVar;
-        hnVar.getDrawable().r(true, true);
-        hnVar.setTextSize(gl.M(15.0f));
-        addView(hnVar, rxe.i(-1.0f, -1.0f, 8388627, 22.0f, 0.0f, 58.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(2131230874);
-        addView(imageView, rxe.i(24.0f, 24.0f, 8388629, 0.0f, 0.0f, 17.0f, 0.0f));
+        this.s = i;
+        this.w = i2;
+        c();
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.c = Integer.MAX_VALUE;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
+    public final void a() {
         int i;
-        super.onDraw(canvas);
-        if (this.d) {
-            if (ue6.a0) {
-                M = 0.0f;
-            } else {
-                M = gl.M(22.0f);
-            }
-            float f = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (ue6.a0) {
-                i = gl.M(22.0f);
-            } else {
-                i = 0;
-            }
-            canvas.drawRect(f, measuredHeight, measuredWidth - i, getMeasuredHeight(), zsb.j0);
+        int f;
+        float f2;
+        int i2;
+        int i3;
+        c0b c0bVar = new c0b(this.s);
+        this.a = c0bVar;
+        c0bVar.N = 105;
+        int i4 = 0;
+        c0bVar.L = false;
+        c0bVar.G = false;
+        c0bVar.J = true;
+        c0bVar.H = true;
+        c0bVar.I = false;
+        c0bVar.m = true;
+        c0bVar.h = true;
+        byte b = this.w;
+        if (b == 1) {
+            c0bVar.k = gl.M(24.0f);
         }
+        if (b == 2) {
+            i = 40;
+        } else {
+            i = 20;
+        }
+        this.r = new Paint[i];
+        while (true) {
+            Paint[] paintArr = this.r;
+            if (i4 >= paintArr.length) {
+                break;
+            }
+            paintArr[i4] = new Paint(1);
+            if (b == 2) {
+                if (i4 >= 20) {
+                    f2 = (i4 - 20) / 19.0f;
+                    i2 = -1005568;
+                    i3 = -2062336;
+                } else if (i4 % 5 == 0) {
+                    f = -2340;
+                } else {
+                    f2 = i4 / 19.0f;
+                    i2 = -10645;
+                    i3 = -20165;
+                }
+                f = yn2.f(f2, i2, i3);
+            } else {
+                f = yn2.f(i4 / (this.r.length - 1), -371690, -14281);
+            }
+            this.r[i4].setColorFilter(new PorterDuffColorFilter(f, PorterDuff.Mode.SRC_IN));
+            i4++;
+        }
+        c0b c0bVar2 = this.a;
+        c0bVar2.l = new l22(this, (byte) 9);
+        c0bVar2.r = (byte) 17;
+        c0bVar2.s = (byte) 18;
+        c0bVar2.t = (byte) 19;
+        if (b == 2) {
+            c0bVar2.M = true;
+            c0bVar2.r = (byte) 9;
+            c0bVar2.s = (byte) 11;
+            c0bVar2.t = (byte) 13;
+            c0bVar2.o = 1.6f;
+            c0bVar2.x = (short) 1400;
+            c0bVar2.y = (short) 1600;
+            c0bVar2.K = true;
+        }
+        c0bVar2.P = ctb.G6;
+        c0bVar2.c();
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(48.0f), 1073741824));
+    public final int getStarsRectWidth() {
+        return getMeasuredWidth();
     }
 }

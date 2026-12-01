@@ -1,3 +1,3 @@
 package defpackage;
-public interface ci2 extends gy5 {
+public interface ci2 extends hy5 {
 }

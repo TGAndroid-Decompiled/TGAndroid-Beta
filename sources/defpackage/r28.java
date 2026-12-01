@@ -1,41 +1,55 @@
 package defpackage;
 
-import org.telegram.ui.PasscodeActivity;
-public final class r28 implements Runnable {
-    public final byte a;
-    public final PasscodeActivity b;
-    public final boolean c;
+import android.net.Uri;
+import java.io.IOException;
+public final class r28 implements ud6 {
+    public final long a;
+    public final t83 b;
+    public final byte c;
+    public final a7b d;
+    public final q28 e;
+    public volatile Object f;
 
-    public r28(PasscodeActivity passcodeActivity, boolean z, byte b) {
-        this.a = b;
-        this.b = passcodeActivity;
-        this.c = z;
+    public r28(d4d d4dVar) {
+        this.d = new a7b((n83) d4dVar.b);
+        this.b = (t83) d4dVar.c;
+        this.c = (byte) 4;
+        this.e = (q28) d4dVar.d;
+        this.a = pd6.h.getAndIncrement();
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        PasscodeActivity passcodeActivity = this.b;
-        switch (b) {
-            case 0:
-                passcodeActivity.getMediaDataController().o();
-                if (z) {
-                    passcodeActivity.presentFragment(new PasscodeActivity(0), true);
-                    z86 z86Var = passcodeActivity.V;
-                    if (z86Var != null) {
-                        gl.d3(z86Var);
-                        passcodeActivity.V = null;
-                    }
-                } else {
-                    passcodeActivity.finishFragment();
-                }
-                kr7.e().k(51, new Object[0]);
-                return;
-            default:
-                passcodeActivity.x.e(true, z);
-                gl.r(passcodeActivity.U);
-                return;
+    public final void a() {
+        this.d.b = 0L;
+        r83 r83Var = new r83(this.d, this.b);
+        try {
+            r83Var.a.open(r83Var.b);
+            r83Var.d = true;
+            Uri uri = this.d.a.getUri();
+            uri.getClass();
+            this.f = this.e.y(uri, r83Var);
+            try {
+                r83Var.close();
+            } catch (IOException unused) {
+            }
+        } finally {
+            String str = jhc.a;
+            try {
+                r83Var.close();
+            } catch (IOException unused2) {
+            }
         }
+    }
+
+    @Override
+    public final void e() {
+    }
+
+    public r28(n83 n83Var, t83 t83Var, int i, q28 q28Var) {
+        this.d = new a7b(n83Var);
+        this.b = t83Var;
+        this.c = i;
+        this.e = q28Var;
+        this.a = pd6.h.getAndIncrement();
     }
 }

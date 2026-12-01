@@ -12,7 +12,7 @@ public final class si3 implements Runnable {
     public final boolean b;
     public final long c;
     public final boolean d;
-    public final gr7 e;
+    public final jr7 e;
     public final TLObject f;
     public final TLObject h;
 
@@ -30,10 +30,10 @@ public final class si3 implements Runnable {
         byte b = this.a;
         TLObject tLObject = this.h;
         TLObject tLObject2 = this.f;
-        gr7 gr7Var = this.e;
+        jr7 jr7Var = this.e;
         switch (b) {
             case 0:
-                yk3 yk3Var = (yk3) gr7Var;
+                yk3 yk3Var = (yk3) jr7Var;
                 TLRPC.Chat chat = (TLRPC.Chat) tLObject2;
                 TLRPC.User user = (TLRPC.User) tLObject;
                 long j = this.c;
@@ -53,36 +53,36 @@ public final class si3 implements Runnable {
                 yk3Var.getMessagesController().H(yk3Var.Y2);
                 return;
             default:
-                rgb rgbVar = (rgb) gr7Var;
+                ugb ugbVar = (ugb) jr7Var;
                 TL_stories.StoryItem storyItem = (TL_stories.StoryItem) tLObject2;
                 TLRPC.InputGroupCall inputGroupCall = (TLRPC.InputGroupCall) tLObject;
                 boolean z2 = this.b;
                 long j2 = this.c;
                 if (!z2) {
-                    cd6.N = cd6.g(rgbVar.b, rgbVar.c, storyItem, j2, storyItem.id, z2, inputGroupCall, true, this.d);
+                    dd6.N = dd6.g(ugbVar.b, ugbVar.c, storyItem, j2, storyItem.id, z2, inputGroupCall, true, this.d);
                 }
-                mgb mgbVar = rgbVar.G;
-                if (mgbVar != null) {
-                    mgbVar.f(false);
+                pgb pgbVar = ugbVar.G;
+                if (pgbVar != null) {
+                    pgbVar.f(false);
                 }
-                rgbVar.G = null;
-                rgbVar.K = false;
-                RectF rectF = rgbVar.I;
+                ugbVar.G = null;
+                ugbVar.K = false;
+                RectF rectF = ugbVar.I;
                 Point point = gl.q;
                 rectF.set(0.0f, 0.0f, point.x, point.y);
-                rgbVar.H = gl.M(8.0f);
-                rgbVar.p(true);
+                ugbVar.H = gl.M(8.0f);
+                ugbVar.p(true);
                 e S = LaunchActivity.S();
                 storyItem.dialogId = j2;
                 storyItem.justUploaded = true;
-                S.getOrCreateStoryViewer().J(rgbVar.b, storyItem, null);
-                kr7.f(rgbVar.c).k(176, Long.valueOf(inputGroupCall.id));
+                S.getOrCreateStoryViewer().J(ugbVar.b, storyItem, null);
+                nr7.f(ugbVar.c).k(176, Long.valueOf(inputGroupCall.id));
                 return;
         }
     }
 
-    public si3(rgb rgbVar, boolean z, TL_stories.StoryItem storyItem, long j, TLRPC.InputGroupCall inputGroupCall, boolean z2) {
-        this.e = rgbVar;
+    public si3(ugb ugbVar, boolean z, TL_stories.StoryItem storyItem, long j, TLRPC.InputGroupCall inputGroupCall, boolean z2) {
+        this.e = ugbVar;
         this.b = z;
         this.f = storyItem;
         this.c = j;

@@ -19,7 +19,7 @@ public final class i7 implements Transition.TransitionListener {
                 ((r7) obj).j0.e();
                 return;
             case 1:
-                ((ps4) obj).G.e();
+                ((qs4) obj).G.e();
                 return;
             default:
                 return;
@@ -35,10 +35,10 @@ public final class i7 implements Transition.TransitionListener {
                 ((r7) obj).j0.e();
                 return;
             case 1:
-                ((ps4) obj).G.e();
+                ((qs4) obj).G.e();
                 return;
             default:
-                ((yh7) obj).run();
+                ((zh7) obj).run();
                 return;
         }
     }
@@ -62,7 +62,7 @@ public final class i7 implements Transition.TransitionListener {
                 ((r7) obj).j0.d();
                 return;
             case 1:
-                ((ps4) obj).G.d();
+                ((qs4) obj).G.d();
                 return;
             default:
                 return;

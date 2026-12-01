@@ -9,15 +9,15 @@ import java.util.concurrent.atomic.AtomicBoolean;
 public final class ak {
     public static final Uri g = Uri.parse("content://androidx.car.app.connection");
     public final Context a;
-    public final c17 b;
+    public final d17 b;
     public final Executor c;
     public final zj d;
     public final AtomicBoolean e;
     public final AtomicBoolean f;
 
-    public ak(Context context, c17 c17Var) {
+    public ak(Context context, d17 d17Var) {
         this.a = context.getApplicationContext();
-        this.b = c17Var;
+        this.b = d17Var;
         Executor a = be0.a();
         this.c = a;
         this.d = new zj(this, (byte) 0);

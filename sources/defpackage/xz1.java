@@ -8,7 +8,7 @@ import android.graphics.Paint;
 import android.graphics.Shader;
 import android.view.View;
 import java.util.HashSet;
-public final class xz1 extends View implements ssb {
+public final class xz1 extends View implements vsb {
     public LinearGradient E;
     public int F;
     public int G;
@@ -19,13 +19,13 @@ public final class xz1 extends View implements ssb {
     public cm0 b;
     public int c;
     public int d;
-    public d25 e;
+    public e25 e;
     public int f;
     public int h;
     public final Paint n;
     public LinearGradient r;
     public LinearGradient s;
-    public vsb w;
+    public ysb w;
     public final Paint x;
     public LinearGradient y;
 
@@ -75,9 +75,9 @@ public final class xz1 extends View implements ssb {
         Canvas canvas2;
         Paint paint;
         super.onDraw(canvas);
-        if (zsb.g1(this.w)) {
-            int w0 = zsb.w0(null, zsb.Ca, false);
-            int w02 = zsb.w0(null, zsb.Da, false);
+        if (ctb.g1(this.w)) {
+            int w0 = ctb.w0(null, ctb.Ca, false);
+            int w02 = ctb.w0(null, ctb.Da, false);
             int measuredHeight = getMeasuredHeight();
             if (this.y == null || this.G != w0 || this.F != w02 || this.H != this.c || this.I != this.d || this.J != measuredHeight) {
                 this.G = w0;
@@ -191,8 +191,8 @@ public final class xz1 extends View implements ssb {
         }
     }
 
-    public void setResourcesProvider(vsb vsbVar) {
-        this.w = vsbVar;
+    public void setResourcesProvider(ysb ysbVar) {
+        this.w = ysbVar;
     }
 
     public void setup(wl0 wl0Var) {
@@ -202,20 +202,20 @@ public final class xz1 extends View implements ssb {
     public void setupColorKey(int i) {
         this.f = i;
         if (this.e == null) {
-            d25 d25Var = new d25();
-            this.e = d25Var;
-            d25Var.a(zsb.w0(null, i, false));
-            d25 d25Var2 = this.e;
-            setup(new wl0(d25Var2, d25Var2, d25Var2));
+            e25 e25Var = new e25();
+            this.e = e25Var;
+            e25Var.a(ctb.w0(null, i, false));
+            e25 e25Var2 = this.e;
+            setup(new wl0(e25Var2, e25Var2, e25Var2));
         }
     }
 
     @Override
     public final void updateColors() {
         int i;
-        d25 d25Var = this.e;
-        if (d25Var != null && (i = this.f) != -1) {
-            d25Var.a(zsb.w0(null, i, false));
+        e25 e25Var = this.e;
+        if (e25Var != null && (i = this.f) != -1) {
+            e25Var.a(ctb.w0(null, i, false));
             invalidate();
         }
     }

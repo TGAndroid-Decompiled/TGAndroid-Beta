@@ -1,46 +1,48 @@
 package defpackage;
-public final class cff extends khf {
-    public final transient int h;
-    public final transient int n;
-    public final khf r;
+public final class cff extends cpf {
+    private static final cff zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
 
-    public cff(khf khfVar, int i, int i2) {
-        super((byte) 2);
-        this.r = khfVar;
-        this.h = i;
-        this.n = i2;
+    static {
+        ?? cpfVar = new cpf();
+        zzb = cpfVar;
+        cpf.e(cff.class, cpfVar);
+    }
+
+    public static aff l() {
+        return (aff) zzb.j();
+    }
+
+    public static void m(cff cffVar, int i) {
+        cffVar.zzd |= 2;
+        cffVar.zzf = i;
+    }
+
+    public static void n(cff cffVar, int i) {
+        cffVar.zze = i - 1;
+        cffVar.zzd |= 1;
     }
 
     @Override
-    public final Object get(int i) {
-        acf.a(i, this.n);
-        return this.r.get(i + this.h);
-    }
-
-    @Override
-    public final int i() {
-        return this.r.j() + this.h + this.n;
-    }
-
-    @Override
-    public final int j() {
-        return this.r.j() + this.h;
-    }
-
-    @Override
-    public final Object[] k() {
-        return this.r.k();
-    }
-
-    @Override
-    public final khf subList(int i, int i2) {
-        acf.b(i, i2, this.n);
-        int i3 = this.h;
-        return this.r.subList(i + i3, i2 + i3);
-    }
-
-    @Override
-    public final int size() {
-        return this.n;
+    public final Object h(int i, cpf cpfVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new bpf(zzb);
+                }
+                return new cpf();
+            }
+            return new zqf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001", new Object[]{"zzd", "zze", wff.y, "zzf"});
+        }
+        return (byte) 1;
     }
 }

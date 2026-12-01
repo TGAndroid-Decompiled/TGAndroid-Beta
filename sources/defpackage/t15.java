@@ -1,105 +1,185 @@
 package defpackage;
 
 import android.graphics.RectF;
-import java.util.ArrayList;
-public final class t15 {
-    public final ArrayList a = new ArrayList();
-    public int b;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class t15 implements t57 {
+    public final pg0 a;
+    public final zl0 b;
+    public final ysb c;
+    public final int d;
+    public FrameLayout e;
+    public View f;
+    public tqa h;
+    public boolean n;
+    public boolean r;
 
-    public final RectF a(float f, float f2, float f3, float f4) {
-        RectF rectF;
-        int i = this.b;
-        ArrayList arrayList = this.a;
-        if (i < arrayList.size()) {
-            rectF = (RectF) arrayList.get(this.b);
-            rectF.set(f, f2, f3, f4);
-        } else {
-            rectF = new RectF(f, f2, f3, f4);
-            arrayList.add(rectF);
-        }
-        this.b++;
-        return rectF;
+    public t15(pg0 pg0Var, zl0 zl0Var, ysb ysbVar, int i) {
+        this.a = pg0Var;
+        this.b = zl0Var;
+        this.c = ysbVar;
+        this.d = i;
     }
 
-    public final void b(float f, float f2, float f3) {
+    @Override
+    public final boolean a() {
+        return this.n;
+    }
+
+    @Override
+    public final void b(tqa tqaVar, r7 r7Var) {
+        boolean z;
         int i = 0;
-        while (i < this.b) {
-            RectF rectF = (RectF) this.a.get(i);
-            float f4 = rectF.right;
-            if (f4 > 0.0f) {
-                float f5 = rectF.bottom;
-                if (f5 > f) {
-                    float f6 = rectF.left;
-                    if (f6 < f2) {
-                        float f7 = rectF.top;
-                        if (f7 < f3) {
-                            if (f6 < 0.0f) {
-                                rectF.left = 0.0f;
-                            }
-                            if (f7 < f) {
-                                rectF.top = f;
-                            }
-                            if (f4 > f2) {
-                                rectF.right = f2;
-                            }
-                            if (f5 > f3) {
-                                rectF.bottom = f3;
-                            }
-                            i++;
-                        }
-                    }
-                }
-            }
-            d(i);
+        if (tqaVar != null) {
+            z = true;
+        } else {
+            z = false;
         }
+        this.r = z;
+        FrameLayout frameLayout = this.e;
+        if (z) {
+            i = 4;
+        }
+        frameLayout.setVisibility(i);
     }
 
-    public final RectF c(int i) {
-        if (i >= 0 && i < this.b) {
-            return (RectF) this.a.get(i);
-        }
-        te6.g(this.b, jm9.l(i, "index=", ", size="));
-        return null;
-    }
-
-    public final void d(int i) {
-        int i2;
-        if (i >= 0 && i < (i2 = this.b)) {
-            int i3 = i2 - 1;
-            ArrayList arrayList = this.a;
-            RectF rectF = (RectF) arrayList.get(i);
-            if (i != i3) {
-                arrayList.set(i, (RectF) arrayList.get(i3));
-                arrayList.set(i3, rectF);
-            }
-            this.b = i3;
-            return;
-        }
-        te6.g(this.b, jm9.l(i, "index=", ", size="));
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof t15) {
-                t15 t15Var = (t15) obj;
-                if (this.b == t15Var.b) {
-                    for (int i = 0; i < this.b; i++) {
-                        if (((RectF) this.a.get(i)).equals(t15Var.a.get(i))) {
-                        }
-                    }
-                    return true;
-                }
-            }
-            return false;
-        }
+    @Override
+    public final boolean c(r7 r7Var, RectF rectF) {
+        int i = this.d;
+        rectF.set(i, i, this.e.getWidth() - i, this.e.getHeight() - i);
         return true;
     }
 
-    public final int hashCode() {
-        int i = 1;
-        for (int i2 = 0; i2 < this.b; i2++) {
-            i = (i * 31) + ((RectF) this.a.get(i2)).hashCode();
+    @Override
+    public final boolean d() {
+        return true;
+    }
+
+    @Override
+    public final boolean e(r7 r7Var) {
+        return false;
+    }
+
+    public final boolean f(FrameLayout frameLayout, View view, boolean z, tqa tqaVar, ix5 ix5Var) {
+        FrameLayout frameLayout2;
+        if (tqaVar == null || tqaVar.I || !frameLayout.isAttachedToWindow() || frameLayout.getWidth() <= 0 || !(ix5Var.F instanceof ActionBarPopupWindow$ActionBarPopupWindowLayout)) {
+            return false;
         }
-        return i;
+        if (this.r && (frameLayout2 = this.e) != null && frameLayout2 != frameLayout) {
+            frameLayout2.setVisibility(0);
+        }
+        this.e = frameLayout;
+        this.f = view;
+        this.n = z;
+        this.h = tqaVar;
+        ix5Var.p = new nx0(tqaVar, (byte) 1);
+        tqaVar.f(this, null, (ActionBarPopupWindow$ActionBarPopupWindowLayout) ix5Var.F);
+        return true;
+    }
+
+    @Override
+    public final boolean g() {
+        return true;
+    }
+
+    @Override
+    public final int getButtonsGlassBackgroundColor() {
+        zl0 zl0Var = this.b;
+        return zl0Var.a(zl0Var.e);
+    }
+
+    @Override
+    public final ml0 getButtonsGlassColorProvider() {
+        return this.b;
+    }
+
+    @Override
+    public final int getMenuAnchorTint() {
+        return 0;
+    }
+
+    @Override
+    public final int getMenuDimAlpha() {
+        return -1;
+    }
+
+    @Override
+    public final int getMenuExtraBelow() {
+        return 0;
+    }
+
+    @Override
+    public final ml0 getMenuGlassColorProvider() {
+        return this.b;
+    }
+
+    @Override
+    public final View getMenuHostView() {
+        return this.e;
+    }
+
+    @Override
+    public final int getMenuMaxHeight() {
+        return 0;
+    }
+
+    @Override
+    public final ysb getMenuResourcesProvider() {
+        return this.c;
+    }
+
+    @Override
+    public final int getMenuRise() {
+        return gl.M(8.0f);
+    }
+
+    @Override
+    public final View getMenuView() {
+        return this.f;
+    }
+
+    @Override
+    public final tqa getOpenMenuOverlay() {
+        if (this.r) {
+            return this.h;
+        }
+        return null;
+    }
+
+    @Override
+    public final boolean h() {
+        return true;
+    }
+
+    @Override
+    public final boolean i() {
+        return false;
+    }
+
+    @Override
+    public final boolean j(r7 r7Var) {
+        return true;
+    }
+
+    @Override
+    public final ul0 k(tqa tqaVar) {
+        ul0 c = this.a.d.c(tqaVar, null, false);
+        c.q(this.b);
+        yo8.r(c, gl.M(23.0f), 6.0f);
+        return c;
+    }
+
+    @Override
+    public final boolean l() {
+        return false;
+    }
+
+    @Override
+    public final void setMenuGlassFrostedProgress(float f) {
+        f25 f25Var = this.a.e;
+        if (f25Var != null) {
+            f25Var.k(f);
+        }
     }
 }

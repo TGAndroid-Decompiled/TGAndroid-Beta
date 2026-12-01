@@ -3,44 +3,32 @@ package defpackage;
 import android.os.Parcel;
 import android.os.Parcelable;
 import j$.util.Objects;
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Comparator;
 import java.util.UUID;
-public final class os3 implements Comparator, Parcelable {
-    public static final Parcelable.Creator<os3> CREATOR = new s31((byte) 15);
-    public final ns3[] a;
-    public int b;
+public final class os3 implements Parcelable {
+    public static final Parcelable.Creator<os3> CREATOR = new s31((byte) 16);
+    public int a;
+    public final UUID b;
     public final String c;
-    public final int d;
+    public final String d;
+    public final byte[] e;
 
     public os3(Parcel parcel) {
+        this.b = new UUID(parcel.readLong(), parcel.readLong());
         this.c = parcel.readString();
-        ns3[] ns3VarArr = (ns3[]) parcel.createTypedArray(ns3.CREATOR);
-        String str = ghc.a;
-        this.a = ns3VarArr;
-        this.d = ns3VarArr.length;
+        String readString = parcel.readString();
+        String str = jhc.a;
+        this.d = readString;
+        this.e = parcel.createByteArray();
     }
 
-    public final os3 a(String str) {
-        if (Objects.equals(this.c, str)) {
-            return this;
+    public final boolean a(UUID uuid) {
+        UUID uuid2 = a61.b;
+        UUID uuid3 = this.b;
+        if (!uuid2.equals(uuid3) && !uuid.equals(uuid3)) {
+            return false;
         }
-        return new os3(str, false, this.a);
-    }
-
-    @Override
-    public final int compare(Object obj, Object obj2) {
-        ns3 ns3Var = (ns3) obj;
-        ns3 ns3Var2 = (ns3) obj2;
-        UUID uuid = a61.b;
-        if (uuid.equals(ns3Var.b)) {
-            if (uuid.equals(ns3Var2.b)) {
-                return 0;
-            }
-            return 1;
-        }
-        return ns3Var.b.compareTo(ns3Var2.b);
+        return true;
     }
 
     @Override
@@ -48,52 +36,54 @@ public final class os3 implements Comparator, Parcelable {
         return 0;
     }
 
-    @Override
     public final boolean equals(Object obj) {
-        if (this == obj) {
+        if (!(obj instanceof os3)) {
+            return false;
+        }
+        if (obj == this) {
             return true;
         }
-        if (obj != null && os3.class == obj.getClass()) {
-            os3 os3Var = (os3) obj;
-            if (Objects.equals(this.c, os3Var.c) && Arrays.equals(this.a, os3Var.a)) {
-                return true;
-            }
+        os3 os3Var = (os3) obj;
+        if (!Objects.equals(this.c, os3Var.c) || !Objects.equals(this.d, os3Var.d) || !Objects.equals(this.b, os3Var.b) || !Arrays.equals(this.e, os3Var.e)) {
+            return false;
         }
-        return false;
+        return true;
     }
 
     public final int hashCode() {
         int hashCode;
-        int i = this.b;
+        int i = this.a;
         if (i == 0) {
+            int hashCode2 = this.b.hashCode() * 31;
             String str = this.c;
             if (str == null) {
                 hashCode = 0;
             } else {
                 hashCode = str.hashCode();
             }
-            int hashCode2 = (hashCode * 31) + Arrays.hashCode(this.a);
-            this.b = hashCode2;
-            return hashCode2;
+            int hashCode3 = Arrays.hashCode(this.e) + et2.j((hashCode2 + hashCode) * 31, 31, this.d);
+            this.a = hashCode3;
+            return hashCode3;
         }
         return i;
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
+        UUID uuid = this.b;
+        parcel.writeLong(uuid.getMostSignificantBits());
+        parcel.writeLong(uuid.getLeastSignificantBits());
         parcel.writeString(this.c);
-        parcel.writeTypedArray(this.a, 0);
+        parcel.writeString(this.d);
+        parcel.writeByteArray(this.e);
     }
 
-    public os3(String str, boolean z, ns3... ns3VarArr) {
+    public os3(UUID uuid, String str, String str2, byte[] bArr) {
+        uuid.getClass();
+        this.b = uuid;
         this.c = str;
-        ns3VarArr = z ? (ns3[]) ns3VarArr.clone() : ns3VarArr;
-        this.a = ns3VarArr;
-        this.d = ns3VarArr.length;
-        Arrays.sort(ns3VarArr, this);
-    }
-
-    public os3(String str, ArrayList arrayList) {
-        this(str, false, (ns3[]) arrayList.toArray(new ns3[0]));
+        str2.getClass();
+        this.d = pj7.n(str2);
+        this.e = bArr;
     }
 }

@@ -22,21 +22,21 @@ public final class vu2 implements Runnable {
             case 0:
                 if (user != null && fv2Var.N == null && fv2Var.O == null) {
                     if (user.phone == null && (str = fv2Var.M) != null) {
-                        user.phone = lb8.h(str, false);
+                        user.phone = ob8.h(str, false);
                     }
                     fv2Var.b.setText(user.first_name);
-                    gv3 gv3Var = fv2Var.b.d;
-                    gv3Var.setSelection(gv3Var.length());
+                    hv3 hv3Var = fv2Var.b.d;
+                    hv3Var.setSelection(hv3Var.length());
                     fv2Var.c.setText(user.last_name);
                 }
                 TLRPC.UserFull Y1 = fv2Var.getMessagesController().Y1(fv2Var.I);
                 if (Y1 != null) {
                     TLRPC.TL_textWithEntities tL_textWithEntities = Y1.note;
-                    hv3 hv3Var = fv2Var.d;
+                    iv3 iv3Var = fv2Var.d;
                     if (tL_textWithEntities != null) {
-                        hv3Var.setText(tL_textWithEntities);
+                        iv3Var.setText(tL_textWithEntities);
                     } else {
-                        hv3Var.setText("");
+                        iv3Var.setText("");
                     }
                 }
                 if (fv2Var.K) {

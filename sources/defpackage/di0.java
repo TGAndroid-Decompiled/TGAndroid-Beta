@@ -7,7 +7,7 @@ public final class di0 {
     public final boolean a;
 
     static {
-        z31 z31Var = eqb.c;
+        z31 z31Var = hqb.c;
         b = "\u200e";
         c = "\u200f";
         d = new di0(false);
@@ -15,7 +15,7 @@ public final class di0 {
     }
 
     public di0(boolean z) {
-        z31 z31Var = eqb.a;
+        z31 z31Var = hqb.a;
         this.a = z;
     }
 

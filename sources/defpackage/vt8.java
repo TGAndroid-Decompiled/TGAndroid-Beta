@@ -1,77 +1,93 @@
 package defpackage;
 
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Intent;
 import android.graphics.RectF;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
+import android.net.Uri;
+import org.telegram.messenger.a;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ProfileActivity;
-public final class vt8 implements phc {
+public final class vt8 implements Runnable {
     public final byte a;
     public final ProfileActivity b;
+    public final TLRPC.User c;
 
-    public vt8(ProfileActivity profileActivity, byte b) {
+    public vt8(ProfileActivity profileActivity, TLRPC.User user, byte b) {
         this.a = b;
         this.b = profileActivity;
+        this.c = user;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        ProfileActivity profileActivity = this.b;
-        switch (b) {
+    public final void run() {
+        boolean z;
+        boolean z2;
+        switch (this.a) {
             case 0:
-                View view = (View) obj;
+                ProfileActivity profileActivity = this.b;
+                TLRPC.User user = this.c;
                 RectF rectF = ProfileActivity.Z6;
-                if (view instanceof cqb) {
-                    cqb cqbVar = (cqb) view;
-                    cqbVar.a.setLoading(profileActivity.o5);
-                    cqbVar.b.setLoading(profileActivity.o5);
+                profileActivity.presentFragment(ov1.fa(user.id));
+                return;
+            case 1:
+                ProfileActivity profileActivity2 = this.b;
+                TLRPC.User user2 = this.c;
+                RectF rectF2 = ProfileActivity.Z6;
+                if (profileActivity2.getParentActivity() != null) {
+                    TLRPC.UserFull userFull = profileActivity2.w2;
+                    if (userFull != null && userFull.video_calls_available) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    dqc.m(user2, false, z, profileActivity2.getParentActivity(), profileActivity2.w2, profileActivity2.getAccountInstance());
                     return;
                 }
                 return;
-            case 1:
-                RectF rectF2 = ProfileActivity.Z6;
-                profileActivity.v2((Boolean) obj);
-                return;
             case 2:
-                View view2 = (View) obj;
+                ProfileActivity profileActivity3 = this.b;
+                TLRPC.User user3 = this.c;
                 RectF rectF3 = ProfileActivity.Z6;
-                if (view2 instanceof li5) {
-                    ((li5) view2).setTextColor(zsb.v0(zsb.L6, profileActivity.A0));
-                } else if (view2 instanceof cqb) {
-                    ((cqb) view2).updateColors();
-                } else if (view2 instanceof spb) {
-                    ((spb) view2).updateColors();
-                } else if (view2 instanceof t1) {
-                    ((t1) view2).updateColors();
-                } else if (view2 instanceof ws7) {
-                    ((ws7) view2).getCheckBox().invalidate();
-                } else if (view2 instanceof az8) {
-                    az8 az8Var = (az8) view2;
-                    gk2 gk2Var = az8Var.r;
-                    int M = gl.M(8.0f);
-                    int i = zsb.o6;
-                    vsb vsbVar = az8Var.a;
-                    int p1 = zsb.p1(0.1f, zsb.v0(i, vsbVar));
-                    int p12 = zsb.p1(0.22f, zsb.v0(i, vsbVar));
-                    gk2Var.setBackground(zsb.i0(M, M, M, M, p1, p12, p12));
-                    gk2Var.setTextColor(zsb.v0(i, vsbVar));
-                } else if (view2 instanceof jx8) {
-                    ((jx8) view2).updateColors();
+                if (profileActivity3.getParentActivity() != null) {
+                    TLRPC.UserFull userFull2 = profileActivity3.w2;
+                    if (userFull2 != null && userFull2.video_calls_available) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    dqc.m(user3, true, z2, profileActivity3.getParentActivity(), profileActivity3.w2, profileActivity3.getAccountInstance());
+                    return;
                 }
-                lw8 lw8Var = profileActivity.d;
-                profileActivity.a.getClass();
-                lw8Var.d(RecyclerView.S(view2));
-                profileActivity.d.getClass();
                 return;
-            default:
+            case 3:
+                ProfileActivity profileActivity4 = this.b;
+                TLRPC.User user4 = this.c;
                 RectF rectF4 = ProfileActivity.Z6;
-                profileActivity.getClass();
-                ArrayList arrayList = new ArrayList(1);
-                arrayList.add((TLRPC.InputStickerSet) obj);
-                profileActivity.showDialog(new tz3(profileActivity, profileActivity.getParentActivity(), profileActivity.A0, arrayList));
-                return;
+                try {
+                    Intent intent = new Intent("android.intent.action.DIAL", Uri.parse("tel:+" + user4.phone));
+                    intent.addFlags(268435456);
+                    profileActivity4.getParentActivity().startActivityForResult(intent, 500);
+                    return;
+                } catch (Exception e) {
+                    ae4.g(e, true);
+                    return;
+                }
+            default:
+                ProfileActivity profileActivity5 = this.b;
+                TLRPC.User user5 = this.c;
+                RectF rectF5 = ProfileActivity.Z6;
+                try {
+                    ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", "+" + user5.phone));
+                    if (gl.D3()) {
+                        p31.b0(profileActivity5).i(ve6.M0(2131747014, null)).j();
+                        return;
+                    }
+                    return;
+                } catch (Exception e2) {
+                    ae4.g(e2, true);
+                    return;
+                }
         }
     }
 }

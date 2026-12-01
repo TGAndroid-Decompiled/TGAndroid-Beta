@@ -18,13 +18,13 @@ public final class wk4 implements OnSuccessListener {
         FirebaseMessaging firebaseMessaging = this.b;
         switch (b) {
             case 0:
-                q5c q5cVar = (q5c) obj;
-                if (firebaseMessaging.f.z() && q5cVar.g.a() != null) {
-                    synchronized (q5cVar) {
-                        z = q5cVar.f;
+                t5c t5cVar = (t5c) obj;
+                if (firebaseMessaging.f.z() && t5cVar.g.a() != null) {
+                    synchronized (t5cVar) {
+                        z = t5cVar.f;
                     }
                     if (!z) {
-                        q5cVar.e(0L);
+                        t5cVar.e(0L);
                         return;
                     }
                     return;
@@ -33,7 +33,7 @@ public final class wk4 implements OnSuccessListener {
             default:
                 yk2 yk2Var = (yk2) obj;
                 if (yk2Var != null) {
-                    jze.b(yk2Var.a);
+                    mze.b(yk2Var.a);
                     firebaseMessaging.e();
                     return;
                 }

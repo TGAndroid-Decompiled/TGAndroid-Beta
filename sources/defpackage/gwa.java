@@ -1,67 +1,59 @@
 package defpackage;
-public final class gwa implements Runnable {
-    public final byte a;
-    public final tza b;
-    public final long c;
 
-    public gwa(tza tzaVar, long j, byte b) {
+import android.view.View;
+public final class gwa implements View.OnClickListener {
+    public final byte a;
+    public final wza b;
+    public final int c;
+
+    public gwa(wza wzaVar, int i, byte b) {
         this.a = b;
-        this.b = tzaVar;
-        this.c = j;
+        this.b = wzaVar;
+        this.c = i;
     }
 
     @Override
-    public final void run() {
+    public final void onClick(View view) {
         byte b = this.a;
-        long j = this.c;
-        tza tzaVar = this.b;
+        int i = -1;
+        int i2 = this.c;
+        wza wzaVar = this.b;
         switch (b) {
             case 0:
-                tzaVar.T1(j);
+                wzaVar.L2 = i2;
+                fya fyaVar = wzaVar.Q1;
+                int currentPosition = fyaVar.getCurrentPosition();
+                if (i2 > wzaVar.r1()) {
+                    i = 1;
+                }
+                fyaVar.E(currentPosition + i);
                 return;
             case 1:
-                tzaVar.T1(j);
+                wzaVar.L2 = i2;
+                fya fyaVar2 = wzaVar.Q1;
+                int currentPosition2 = fyaVar2.getCurrentPosition();
+                if (i2 > wzaVar.r1()) {
+                    i = 1;
+                }
+                fyaVar2.E(currentPosition2 + i);
                 return;
             case 2:
-                ewa ewaVar = tzaVar.o3;
-                tzaVar.u2(1, true, null);
-                if (j > 0) {
-                    gl.r(ewaVar);
-                    gl.d3(ewaVar);
-                    return;
+                wzaVar.L2 = i2;
+                fya fyaVar3 = wzaVar.Q1;
+                int currentPosition3 = fyaVar3.getCurrentPosition();
+                if (i2 > wzaVar.r1()) {
+                    i = 1;
                 }
-                return;
-            case 3:
-                tzaVar.T1(j);
-                return;
-            case 4:
-                tzaVar.T1(j);
-                return;
-            case 5:
-                y3b y3bVar = new y3b(tzaVar.getContext(), tzaVar.H0, this.c, 10, null, new yba(tzaVar, new boolean[]{false}, (byte) 22), 0L);
-                y3bVar.setOnDismissListener(new oxa(tzaVar, (byte) 0));
-                y3bVar.show();
-                return;
-            case 6:
-                tzaVar.P1(j);
-                return;
-            case 7:
-                tzaVar.T1(j);
-                return;
-            case 8:
-                tzaVar.P1(j);
-                return;
-            case 9:
-                tzaVar.T1(j);
-                return;
-            case 10:
-                tzaVar.P1(j);
-                return;
-            case 11:
-                tzaVar.T1(j);
+                fyaVar3.E(currentPosition3 + i);
                 return;
             default:
-                tzaVar.P1(j);
+                wzaVar.L2 = i2;
+                fya fyaVar4 = wzaVar.Q1;
+                int currentPosition4 = fyaVar4.getCurrentPosition();
+                if (i2 > wzaVar.r1()) {
+                    i = 1;
+                }
+                fyaVar4.E(currentPosition4 + i);
                 return;
         }
     }

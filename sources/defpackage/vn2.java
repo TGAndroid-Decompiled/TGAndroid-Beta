@@ -22,8 +22,8 @@ public final class vn2 extends yx0 {
     public px n1;
     public boolean o1;
 
-    public vn2(Context context, vsb vsbVar) {
-        super(1, vsbVar, context, true);
+    public vn2(Context context, ysb ysbVar) {
+        super(1, ysbVar, context, true);
         this.k1 = new Path();
         H(-14342875);
         Drawable mutate = context.getResources().getDrawable(2131232747).mutate();
@@ -37,12 +37,12 @@ public final class vn2 extends yx0 {
         imageView.setImageResource(2131232557);
         PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
         imageView.setColorFilter(new PorterDuffColorFilter(-1, mode));
-        imageView.setBackground(zsb.f0(1090519039, 1, -1));
+        imageView.setBackground(ctb.f0(1090519039, 1, -1));
         imageView.setOnClickListener(new fc1(this, context, (byte) 22));
         ImageView imageView2 = new ImageView(context);
         imageView2.setImageResource(2131231248);
         imageView2.setColorFilter(new PorterDuffColorFilter(-1, mode));
-        imageView2.setBackground(zsb.f0(1090519039, 1, -1));
+        imageView2.setBackground(ctb.f0(1090519039, 1, -1));
         imageView2.setOnClickListener(new f91(this, (byte) 16));
         nn2 nn2Var = new nn2(this, context);
         this.j1 = nn2Var;
@@ -56,19 +56,19 @@ public final class vn2 extends yx0 {
         sn2Var.a(this.l1);
         uh2Var.c = new rn2(this, context);
         uh2Var.d = new un2(this, context);
-        unc uncVar = new unc(context, this.H0);
-        uncVar.setAdapter(new pn2(uh2Var, (byte) 0));
-        uh2Var.addView(uncVar, rxe.l(1.0f, -1, 0));
-        uh2Var.addView(nn2Var, rxe.k(12.0f, 0.0f, 12.0f, 0.0f, -1, 48));
+        xnc xncVar = new xnc(context, this.H0);
+        xncVar.setAdapter(new pn2(uh2Var, (byte) 0));
+        uh2Var.addView(xncVar, uxe.l(1.0f, -1, 0));
+        uh2Var.addView(nn2Var, uxe.k(12.0f, 0.0f, 12.0f, 0.0f, -1, 48));
         LinearLayout linearLayout2 = new LinearLayout(context);
         linearLayout2.setOrientation(0);
         linearLayout2.setGravity(16);
-        linearLayout2.addView(imageView, rxe.o(28, 28));
-        linearLayout2.addView(uncVar.k(8, false), rxe.q(-1, 40, 1.0f, 16, 12, 0, 12, 0));
-        linearLayout2.addView(imageView2, rxe.o(28, 28));
-        uh2Var.addView(linearLayout2, rxe.k(14.0f, 0.0f, 14.0f, 0.0f, -1, 48));
+        linearLayout2.addView(imageView, uxe.o(28, 28));
+        linearLayout2.addView(xncVar.k(8, false), uxe.q(-1, 40, 1.0f, 16, 12, 0, 12, 0));
+        linearLayout2.addView(imageView2, uxe.o(28, 28));
+        uh2Var.addView(linearLayout2, uxe.k(14.0f, 0.0f, 14.0f, 0.0f, -1, 48));
         this.h1 = uh2Var;
-        linearLayout.addView(uh2Var, rxe.o(-1, 0));
+        linearLayout.addView(uh2Var, uxe.o(-1, 0));
         mn2 mn2Var = new mn2(this, context, linearLayout);
         mn2Var.addView(linearLayout);
         this.N = mn2Var;
@@ -135,7 +135,7 @@ public final class vn2 extends yx0 {
                 if (f2 <= 0.5f) {
                     B = 1.0f - (((1.0f - f2) * 0.22000003f) + 0.78f);
                 } else {
-                    B = rw6.B(1.0f, f2, 0.22f, 1.0f);
+                    B = sw6.B(1.0f, f2, 0.22f, 1.0f);
                 }
                 rn2Var.d = f - B;
                 rn2Var.e = fArr[0] / 360.0f;

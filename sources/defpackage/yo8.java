@@ -1,131 +1,198 @@
 package defpackage;
 
+import android.app.Activity;
 import android.content.Context;
-import android.graphics.Paint;
 import android.view.View;
+import android.view.ViewPropertyAnimator;
 import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class yo8 extends FrameLayout implements az7 {
-    public final vsb a;
-    public final ArrayList b;
-    public final xo8 c;
-    public final xo8 d;
-    public final xo8 e;
-    public final boolean f;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.Random;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public abstract class yo8 {
+    public static final int[] a = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138};
 
-    public yo8(Context context, vsb vsbVar) {
-        super(context);
-        i56[] values;
-        this.b = new ArrayList();
-        this.a = vsbVar;
-        for (i56 i56Var : i56.values()) {
-            if (i56Var.e) {
-                this.b.add(i56Var);
-            }
-            if (this.b.size() == 3) {
-                break;
-            }
+    public static boolean A(Object obj) {
+        if (obj != null) {
+            return true;
         }
-        if (this.b.size() < 3) {
-            zd4.g(new IllegalArgumentException("There should be at least 3 premium icons!"), true);
-            this.f = true;
-            return;
-        }
-        this.c = a(context, 0);
-        this.d = a(context, 1);
-        this.e = a(context, 2);
-        setClipChildren(false);
+        return false;
     }
 
-    public final xo8 a(Context context, int i) {
-        i56 i56Var = (i56) this.b.get(i);
-        ?? lrVar = new lr(context);
-        zza zzaVar = new zza(20);
-        lrVar.e = zzaVar;
-        Paint paint = new Paint(1);
-        lrVar.f = paint;
-        zzaVar.r = (byte) 12;
-        zzaVar.s = (byte) 8;
-        zzaVar.t = (byte) 6;
-        if (i == 1) {
-            zzaVar.N = 1001;
+    public static int B(float f, int i, int i2) {
+        return i2 - (gl.M(f) + i);
+    }
+
+    public static int C(yl5 yl5Var, float f, int i) {
+        yl5Var.getClass();
+        return gl.M(f) + i;
+    }
+
+    public static int D(float f, int i, int i2) {
+        return (i - gl.M(f)) / i2;
+    }
+
+    public static int E(float f, int i, int i2) {
+        return View.MeasureSpec.makeMeasureSpec(gl.M(f) + i, i2);
+    }
+
+    public static int F(int i) {
+        if (i != 0) {
+            return i - 1;
         }
+        throw null;
+    }
+
+    public static int[] G(int i) {
+        int[] iArr = new int[i];
+        System.arraycopy(a, 0, iArr, 0, i);
+        return iArr;
+    }
+
+    public static int a(cw cwVar) {
+        int boundLeft = cwVar.getBoundLeft();
+        int boundRight = cwVar.getBoundRight();
+        if (boundLeft >= 0 && boundRight >= 0 && boundRight >= boundLeft) {
+            return boundRight - boundLeft;
+        }
+        return -1;
+    }
+
+    public static Integer b(int i) {
         if (i == 0) {
-            zzaVar.N = 1002;
+            return null;
         }
-        zzaVar.O = this.a;
-        zzaVar.P = zsb.Qk;
-        zzaVar.c();
-        paint.setColor(-1);
-        lrVar.setLayoutParams(rxe.d(-2, -2.0f, 17, 0.0f, 52.0f, 0.0f, 0.0f));
-        lrVar.setForeground(i56Var.c);
-        lrVar.setBackgroundResource(i56Var.b);
-        lrVar.setPadding(gl.M(8.0f));
-        lrVar.setBackgroundOuterPadding(gl.M(32.0f));
-        addView(lrVar);
-        return lrVar;
+        return Integer.valueOf(i - 1);
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        if (this.f) {
-            return;
+    public static boolean c(int i, int i2) {
+        if (i != 0) {
+            if (i == i2) {
+                return true;
+            }
+            return false;
         }
-        int min = Math.min(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
-        int M = gl.M(76.0f);
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.c.getLayoutParams();
-        layoutParams.height = M;
-        layoutParams.width = M;
-        float f = M;
-        layoutParams.bottomMargin = (int) ((min * 0.1f) + f);
-        FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) this.d.getLayoutParams();
-        layoutParams2.height = M;
-        layoutParams2.width = M;
-        int i3 = (int) (f * 0.95f);
-        layoutParams2.rightMargin = i3;
-        FrameLayout.LayoutParams layoutParams3 = (FrameLayout.LayoutParams) this.e.getLayoutParams();
-        layoutParams3.height = M;
-        layoutParams3.width = M;
-        layoutParams3.leftMargin = i3;
+        throw null;
     }
 
-    @Override
-    public void setOffset(float f) {
-        if (this.f) {
-            return;
-        }
-        float abs = Math.abs(f / getMeasuredWidth());
-        float interpolation = q53.i.getInterpolation(abs);
-        int right = getRight();
-        xo8 xo8Var = this.e;
-        xo8Var.setTranslationX(((xo8Var.getWidth() * 1.5f) + (right - xo8Var.getRight()) + gl.M(32.0f)) * interpolation);
-        xo8Var.setTranslationY(gl.M(16.0f) * interpolation);
-        float f2 = 1.0f;
-        float i = Utilities.i(gl.S1(1.0f, 1.5f, interpolation), 1.0f, 0.0f);
-        xo8Var.setScaleX(i);
-        xo8Var.setScaleY(i);
-        int top = getTop();
-        xo8 xo8Var2 = this.c;
-        xo8Var2.setTranslationY((((top - xo8Var2.getTop()) - (xo8Var2.getHeight() * 1.8f)) - gl.M(32.0f)) * abs);
-        xo8Var2.setTranslationX(gl.M(16.0f) * abs);
-        float i2 = Utilities.i(gl.S1(1.0f, 1.8f, abs), 1.0f, 0.0f);
-        xo8Var2.setScaleX(i2);
-        xo8Var2.setScaleY(i2);
-        float interpolation2 = q53.g.getInterpolation(abs);
-        int left = getLeft();
-        xo8 xo8Var3 = this.d;
-        xo8Var3.setTranslationX((((left - xo8Var3.getLeft()) - (xo8Var3.getWidth() * 2.5f)) + gl.M(32.0f)) * interpolation2);
-        xo8Var3.setTranslationY(((xo8Var3.getHeight() * 2.5f) + (getBottom() - xo8Var3.getBottom()) + gl.M(32.0f)) * interpolation2);
-        float i3 = Utilities.i(gl.S1(1.0f, 2.5f, abs), 1.0f, 0.0f);
-        xo8Var3.setScaleX(i3);
-        xo8Var3.setScaleY(i3);
-        if (abs < 0.4f) {
-            f2 = abs / 0.4f;
-        }
-        xo8Var.h = f2;
-        xo8Var2.h = f2;
-        xo8Var3.h = f2;
+    public static double d(double d, double d2, double d3) {
+        return (Math.cos(d) * d2) + d3;
+    }
+
+    public static float e(Random random, float f, float f2) {
+        return (random.nextFloat() * f) + f2;
+    }
+
+    public static int f(float f, int i, int i2) {
+        return View.MeasureSpec.makeMeasureSpec(i - gl.M(f), i2);
+    }
+
+    public static int g(int i, int i2, int i3, int i4) {
+        return ((i - i2) / i3) + i4;
+    }
+
+    public static int h(yl5 yl5Var, float f, int i) {
+        yl5Var.getClass();
+        return i - gl.M(f);
+    }
+
+    public static yx0 i(Activity activity, boolean z, int i, ysb ysbVar) {
+        yx0 yx0Var = new yx0(i, ysbVar, activity, z);
+        yx0Var.G();
+        return yx0Var;
+    }
+
+    public static gt2 j(String str, int i, int i2, int i3, mt2 mt2Var) {
+        ft2 b = et2.b();
+        b.b = str;
+        b.w(i);
+        b.x(i2, i3);
+        return b.v(mt2Var);
+    }
+
+    public static gt2 k(String str, String str2, int i, mt2 mt2Var) {
+        ft2 b = et2.b();
+        b.b = str;
+        b.c = str2;
+        b.w(i);
+        return b.v(mt2Var);
+    }
+
+    public static TextView l(FrameLayout frameLayout, TextView textView, FrameLayout.LayoutParams layoutParams, Context context) {
+        frameLayout.addView(textView, layoutParams);
+        return new TextView(context);
+    }
+
+    public static TextView m(LinearLayout linearLayout, TextView textView, LinearLayout.LayoutParams layoutParams, Context context) {
+        linearLayout.addView(textView, layoutParams);
+        return new TextView(context);
+    }
+
+    public static String n(long j, String str, String str2) {
+        return str + j + str2;
+    }
+
+    public static StringBuilder o(long j, String str, String str2) {
+        StringBuilder sb = new StringBuilder(str);
+        sb.append(j);
+        sb.append(str2);
+        return sb;
+    }
+
+    public static StringBuilder p(String str, String str2, String str3) {
+        StringBuilder sb = new StringBuilder(str);
+        sb.append(str2);
+        sb.append(str3);
+        return sb;
+    }
+
+    public static void q(long j, StringBuilder sb) {
+        sb.append(j);
+        ae4.b(sb.toString());
+    }
+
+    public static void r(ul0 ul0Var, float f, float f2) {
+        ul0Var.s(f);
+        ul0Var.r(gl.M(f2));
+    }
+
+    public static void s(ViewPropertyAnimator viewPropertyAnimator, float f, long j) {
+        viewPropertyAnimator.alpha(f).setDuration(j).start();
+    }
+
+    public static void t(ViewPropertyAnimator viewPropertyAnimator, q53 q53Var, long j) {
+        viewPropertyAnimator.setInterpolator(q53Var).setDuration(j).start();
+    }
+
+    public static void u(FrameLayout frameLayout, ysb ysbVar, TLRPC.TL_error tL_error, boolean z) {
+        new p31(frameLayout, ysbVar).g0(tL_error, z);
+    }
+
+    public static void v(TextView textView, int i, float f) {
+        textView.setTypeface(gl.o());
+        textView.setTextSize(i, f);
+    }
+
+    public static void w(TextView textView, int i, float f, int i2, int i3) {
+        textView.setTextSize(i, f);
+        textView.setLines(i2);
+        textView.setMaxLines(i3);
+    }
+
+    public static void x(TextView textView, int i, ysb ysbVar, String str, int i2) {
+        aub.X(textView, i, ysbVar);
+        textView.setText(ve6.M0(i2, str));
+    }
+
+    public static void y(String str, int i, AlertDialog$Builder alertDialog$Builder, ed edVar) {
+        alertDialog$Builder.g(ve6.M0(i, str), edVar);
+        alertDialog$Builder.o();
+    }
+
+    public static void z(String str, String str2, String str3, StringBuilder sb) {
+        sb.append(str);
+        sb.append(str2);
+        sb.append(str3);
     }
 }

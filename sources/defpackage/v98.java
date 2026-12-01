@@ -1,65 +1,68 @@
 package defpackage;
 
-import android.app.Activity;
+import android.content.Context;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stories;
-public final class v98 implements yt5 {
-    public final ua8 a;
+import org.telegram.tgnet.TLRPC;
+public final class v98 extends ija {
+    public final xa8 Q2;
 
-    public v98(ua8 ua8Var) {
-        this.a = ua8Var;
+    public v98(xa8 xa8Var, Context context, String str, String str2, boolean z, bv0 bv0Var) {
+        super(context, null, null, str, null, false, str2, null, false, false, z, null, bv0Var);
+        this.Q2 = xa8Var;
     }
 
     @Override
-    public final void G(rr6 rr6Var, pjc pjcVar, boolean z, int i, boolean z2, long j) {
-        k5 accountInstance;
-        k5 accountInstance2;
-        boolean z3;
-        k5 accountInstance3;
-        ua8 ua8Var = this.a;
-        TL_stories.StoryItem storyItem = ua8Var.E1.a;
-        if (storyItem != null && !(storyItem instanceof TL_stories.TL_storyItemSkipped)) {
-            storyItem.dialogId = ua8Var.r1;
-            if (rr6Var.b) {
-                accountInstance3 = ua8Var.getAccountInstance();
-                String str = rr6Var.I;
-                long j2 = ua8Var.r1;
-                ArrayList arrayList = rr6Var.n;
-                kca.a0(rr6Var.x, i, j2, 0L, j, 0L, accountInstance3, null, null, null, null, null, null, pjcVar, rr6Var.a, str, null, arrayList, null, storyItem, z, false, rr6Var.M);
-            } else if (rr6Var.h != null) {
-                accountInstance2 = ua8Var.getAccountInstance();
-                kca.Y(accountInstance2, rr6Var.h, rr6Var.c, null, ua8Var.r1, null, null, null, rr6Var.n, rr6Var.r, null, rr6Var.x, null, pjcVar, z, i, false, rr6Var.a, null, 0L, j, 0L, null);
-            } else if (rr6Var.I != null) {
-                accountInstance = ua8Var.getAccountInstance();
-                kca.Y(accountInstance, rr6Var.I, rr6Var.c, null, ua8Var.r1, null, null, null, rr6Var.n, rr6Var.r, null, rr6Var.x, null, pjcVar, z, i, false, rr6Var.a, null, 0L, j, 0L, null);
-            }
-            if (j <= 0) {
-                z3 = true;
+    public final void F() {
+        super.F();
+        this.Q2.P2 = null;
+    }
+
+    @Override
+    public final void G0(gl6 gl6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        String str;
+        if (!z) {
+            return;
+        }
+        xa8 xa8Var = this.Q2;
+        p31 p31Var = new p31(xa8Var.S0, this.H0);
+        if (gl6Var.m() == 1) {
+            long j = gl6Var.j(0);
+            if (j == bgc.h(this.a).n) {
+                h31 G = p31Var.G(2131624187, 5000, gl.T2(ve6.a0(null, null, 2131744109, new Object[0])));
+                G.s = false;
+                G.j();
             } else {
-                z3 = false;
+                int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+                int i3 = this.a;
+                if (i2 < 0) {
+                    TLRPC.Chat M0 = fg7.s1(i3).M0(Long.valueOf(-j));
+                    if (tL_forumTopic != null) {
+                        str = tL_forumTopic.title;
+                    } else {
+                        str = M0.title;
+                    }
+                    h31 G2 = p31Var.G(2131624029, 5000, gl.T2(ve6.a0(null, null, 2131744122, str)));
+                    G2.s = false;
+                    G2.j();
+                } else {
+                    h31 G3 = p31Var.G(2131624029, 5000, gl.T2(ve6.a0(null, null, 2131744122, fg7.s1(i3).X1(Long.valueOf(j)).first_name)));
+                    G3.s = false;
+                    G3.j();
+                }
             }
-            ua8Var.a0(z3);
+        } else {
+            h31 Q = p31Var.Q(2131624029, 36, gl.T2(ve6.G(gl6Var.m(), "StorySharedToManyChats", Integer.valueOf(gl6Var.m()))));
+            Q.s = false;
+            Q.j();
+        }
+        try {
+            xa8Var.performHapticFeedback(3);
+        } catch (Exception unused) {
         }
     }
 
     @Override
-    public final int getClassGuid() {
-        return this.a.p2;
-    }
-
-    @Override
-    public final View getFragmentView() {
-        return this.a;
-    }
-
-    @Override
-    public final Activity getParentActivity() {
-        return gl.X(this.a.getContext());
-    }
-
-    @Override
-    public final boolean y() {
-        return false;
+    public final void H0(View view) {
+        this.Q2.b1();
     }
 }

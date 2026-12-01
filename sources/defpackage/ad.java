@@ -12,34 +12,34 @@ public final class ad extends FrameLayout {
     public final TextView a;
     public final ImageView b;
 
-    public ad(Context context, vsb vsbVar) {
+    public ad(Context context, ysb ysbVar) {
         super(context);
         int i;
-        int i2 = zsb.I5;
-        Drawable f0 = zsb.f0(zsb.v0(i2, vsbVar), 2, -1);
-        ttb M = xtb.M(i2);
+        int i2 = ctb.I5;
+        Drawable f0 = ctb.f0(ctb.v0(i2, ysbVar), 2, -1);
+        wtb M = aub.M(i2);
         setBackground(f0);
-        xtb.j(this, f0, null, M, vsbVar);
+        aub.j(this, f0, null, M, ysbVar);
         setPadding(gl.M(23.0f), 0, gl.M(23.0f), 0);
         ImageView imageView = new ImageView(context);
         this.b = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        xtb.s(imageView, zsb.J5, vsbVar, PorterDuff.Mode.MULTIPLY);
-        if (ue6.a0) {
+        aub.s(imageView, ctb.J5, ysbVar, PorterDuff.Mode.MULTIPLY);
+        if (ve6.a0) {
             i = 5;
         } else {
             i = 3;
         }
-        addView(imageView, rxe.e(-2, 40, i | 16));
+        addView(imageView, uxe.e(-2, 40, i | 16));
         TextView textView = new TextView(context);
         this.a = textView;
         textView.setLines(1);
         textView.setSingleLine(true);
         textView.setGravity(1);
         textView.setEllipsize(TextUtils.TruncateAt.END);
-        xtb.X(textView, zsb.j5, vsbVar);
+        aub.X(textView, ctb.j5, ysbVar);
         textView.setTextSize(1, 16.0f);
-        addView(textView, rxe.e(-2, -2, (ue6.a0 ? 5 : 3) | 16));
+        addView(textView, uxe.e(-2, -2, (ve6.a0 ? 5 : 3) | 16));
     }
 
     public final void a(int i, CharSequence charSequence) {
@@ -51,12 +51,12 @@ public final class ad extends FrameLayout {
         if (i != 0) {
             imageView.setImageResource(i);
             imageView.setVisibility(0);
-            if (ue6.a0) {
+            if (ve6.a0) {
                 M = 0;
             } else {
                 M = gl.M(56.0f);
             }
-            if (ue6.a0) {
+            if (ve6.a0) {
                 i2 = gl.M(56.0f);
             } else {
                 i2 = 0;

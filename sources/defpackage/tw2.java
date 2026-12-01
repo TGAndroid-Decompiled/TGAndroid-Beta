@@ -13,10 +13,10 @@ public final class tw2 extends AbstractThreadedSyncAdapter {
         try {
             tw2 tw2Var = ContactsSyncAdapterService.a;
             if (r11.a) {
-                zd4.b("performSync: " + account.toString());
+                ae4.b("performSync: " + account.toString());
             }
         } catch (OperationCanceledException e) {
-            zd4.g(e, true);
+            ae4.g(e, true);
         }
     }
 }

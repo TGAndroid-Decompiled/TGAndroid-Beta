@@ -1,6 +1,12 @@
 package defpackage;
 
-import android.widget.AdapterView;
-import android.widget.HorizontalScrollView;
-public abstract class uz9 extends HorizontalScrollView implements AdapterView.OnItemSelectedListener {
+import android.view.View;
+public interface uz9 {
+    void a(float f);
+
+    void c(int i, boolean z);
+
+    void e();
+
+    boolean w0(int i, View view);
 }

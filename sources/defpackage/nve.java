@@ -1,20 +1,17 @@
 package defpackage;
+public final class nve implements gv7 {
+    public static final nve a = new Object();
 
-import android.os.Build;
-import android.view.inputmethod.EditorInfo;
-import android.view.inputmethod.InputConnection;
-public abstract class nve {
-    public static InputConnection a(InputConnection inputConnection, EditorInfo editorInfo, ft5 ft5Var) {
-        if (editorInfo != null) {
-            if (Build.VERSION.SDK_INT >= 25) {
-                return new dt5(inputConnection, ft5Var);
-            }
-            if (cw3.a(editorInfo).length == 0) {
-                return inputConnection;
-            }
-            return new et5(inputConnection, ft5Var);
+    static {
+        nsb.z(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, new kqd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
         }
-        p5d.j("editorInfo must be non-null");
-        return null;
+        throw new ClassCastException();
     }
 }

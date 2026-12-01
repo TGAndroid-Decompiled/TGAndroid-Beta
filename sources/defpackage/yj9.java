@@ -1,22 +1,33 @@
 package defpackage;
-public interface yj9 {
-    void E1();
 
-    brb H0();
+import android.content.Context;
+import android.view.View;
+public final class yj9 extends edc {
+    public static final int b = 0;
 
-    void O0(CharSequence charSequence);
+    static {
+        edc.h(new edc());
+    }
 
-    arb Y0();
+    @Override
+    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
+        zj9 zj9Var = (zj9) view;
+        xk0 xk0Var = (xk0) fdcVar.H;
+        zj9Var.a = xk0Var;
+        zj9Var.F = (xj9) fdcVar.I;
+        zj9Var.c(xk0Var);
+        zj9Var.i();
+    }
 
-    xk0 d1();
+    @Override
+    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
+        zj9 zj9Var = new zj9(i, ysbVar, context);
+        zj9Var.setBackground(new nl9(ctb.v0(ctb.d6, ysbVar)));
+        return zj9Var;
+    }
 
-    void e(tk9 tk9Var);
-
-    boolean g1();
-
-    void j2();
-
-    void p();
-
-    void r1(int i, int i2);
+    @Override
+    public final boolean f() {
+        return false;
+    }
 }

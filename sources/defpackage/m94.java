@@ -1,10 +1,22 @@
 package defpackage;
-public interface m94 {
-    public static final ncf v = new ncf((byte) 19);
+public interface m94 extends f83 {
+    void b(int i, int i2, byte[] bArr);
 
-    void B();
+    boolean c(byte[] bArr, int i, int i2, boolean z);
 
-    x6c c0(int i, int i2);
+    boolean d(byte[] bArr, int i, int i2, boolean z);
 
-    void f0(q3a q3aVar);
+    long e();
+
+    void g(int i);
+
+    long getLength();
+
+    long getPosition();
+
+    void k();
+
+    void n(int i);
+
+    void readFully(byte[] bArr, int i, int i2);
 }

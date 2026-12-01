@@ -1,48 +1,31 @@
 package defpackage;
-public final class opf extends khf {
-    public static final opf r = new opf(0, new Object[0]);
-    public final transient Object[] h;
-    public final transient int n;
 
-    public opf(int i, Object[] objArr) {
-        super((byte) 2);
-        this.h = objArr;
-        this.n = i;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class opf extends c4 {
+    public static final Parcelable.Creator<opf> CREATOR = new eqf((byte) 4);
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof opf)) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.FALSE});
+    }
+
+    public final String toString() {
+        return "DevicePublicKeyExtension{devicePublicKey=false}";
     }
 
     @Override
-    public final Object get(int i) {
-        acf.a(i, this.n);
-        Object obj = this.h[i];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override
-    public final int i() {
-        return this.n;
-    }
-
-    @Override
-    public final int j() {
-        return 0;
-    }
-
-    @Override
-    public final Object[] k() {
-        return this.h;
-    }
-
-    @Override
-    public final int size() {
-        return this.n;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.q(parcel, 1, 4);
+        parcel.writeInt(0);
+        x3f.s(parcel, r);
     }
 }

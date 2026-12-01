@@ -5,29 +5,34 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.view.View;
 public final class mz7 extends View {
-    public final Paint a;
+    public int a;
     public float b;
+    public final nz7 c;
 
-    public mz7(Context context) {
+    public mz7(nz7 nz7Var, Context context) {
         super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeWidth(gl.M(2.0f));
+        this.c = nz7Var;
+        setPadding(gl.M(4.0f), gl.M(4.0f), gl.M(4.0f), gl.M(4.0f));
+        setLayoutParams(new kc9(-2, 0));
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        Paint paint = this.a;
-        canvas.drawLine((getWidth() / 2.0f) + gl.M(gl.S1(-6.7f, -7.0f, this.b)), (getHeight() / 2.0f) + gl.M(gl.S1(0.71f, 0.0f, this.b)), (getWidth() / 2.0f) + gl.M(gl.S1(-2.45f, 7.0f, this.b)), (getHeight() / 2.0f) + gl.M(gl.S1(4.79f, 0.0f, this.b)), paint);
-        canvas.drawLine((getWidth() / 2.0f) + gl.M(gl.S1(-2.45f, 0.0f, this.b)), (getHeight() / 2.0f) + gl.M(gl.S1(4.79f, 7.0f, this.b)), (getWidth() / 2.0f) + gl.M(gl.S1(6.59f, 0.0f, this.b)), (getHeight() / 2.0f) + gl.M(gl.S1(-4.27f, -7.0f, this.b)), paint);
-    }
-
-    public void setProgress(float f) {
-        this.b = f;
-        invalidate();
+        nz7 nz7Var = this.c;
+        Paint paint = nz7Var.g3;
+        nz7Var.f3.setColor(this.a);
+        float min = Math.min((getWidth() - getPaddingLeft()) - getPaddingRight(), (getHeight() - getPaddingTop()) - getPaddingBottom()) / 2.0f;
+        if (this.b != 0.0f) {
+            min -= (paint.getStrokeWidth() + gl.M(3.0f)) * this.b;
+        }
+        float width = ((getWidth() / 2.0f) + getPaddingLeft()) - getPaddingRight();
+        float height = ((getHeight() / 2.0f) + getPaddingTop()) - getPaddingBottom();
+        nz7.G1(width, height, min, this.a, canvas);
+        if (this.b != 0.0f) {
+            paint.setColor(this.a);
+            paint.setAlpha(255);
+            canvas.drawCircle(width, height, (Math.min((getWidth() - getPaddingLeft()) - getPaddingRight(), (getHeight() - getPaddingTop()) - getPaddingBottom()) / 2.0f) - gl.M(2.0f), paint);
+        }
     }
 }

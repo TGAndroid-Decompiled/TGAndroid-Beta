@@ -1,63 +1,54 @@
 package defpackage;
-public final class ah9 implements Runnable {
-    public final byte a;
-    public final fi9 b;
-    public final qec[] c;
-    public final hx5 d;
 
-    public ah9(fi9 fi9Var, qec[] qecVarArr, hx5 hx5Var, byte b) {
+import java.util.Comparator;
+import org.telegram.tgnet.tl.TL_stars;
+public final class ah9 implements Comparator {
+    public final byte a;
+    public final ii9 b;
+
+    public ah9(ii9 ii9Var, byte b) {
         this.a = b;
-        this.b = fi9Var;
-        this.c = qecVarArr;
-        this.d = hx5Var;
+        this.b = ii9Var;
     }
 
     @Override
-    public final void run() {
+    public final int compare(Object obj, Object obj2) {
         byte b = this.a;
-        hx5 hx5Var = this.d;
-        qec[] qecVarArr = this.c;
-        fi9 fi9Var = this.b;
+        ii9 ii9Var = this.b;
         switch (b) {
             case 0:
-                wh9 wh9Var = fi9Var.e;
-                if (!wh9Var.l.isEmpty()) {
-                    wh9Var.l.clear();
-                    wh9Var.p();
-                    qec qecVar = qecVarArr[0];
-                    if (qecVar != null) {
-                        qecVar.g3.O(true);
-                    }
-                    hx5Var.y0 = true;
-                    return;
+                zh9 zh9Var = ii9Var.e;
+                Integer num = (Integer) zh9Var.o.get(Integer.valueOf(((TL_stars.starGiftAttributeBackdrop) obj).backdrop_id));
+                Integer num2 = (Integer) zh9Var.o.get(Integer.valueOf(((TL_stars.starGiftAttributeBackdrop) obj2).backdrop_id));
+                if (num == null) {
+                    return 1;
                 }
-                return;
+                if (num2 == null) {
+                    return -1;
+                }
+                return num2.intValue() - num.intValue();
             case 1:
-                wh9 wh9Var2 = fi9Var.e;
-                if (!wh9Var2.k.isEmpty()) {
-                    wh9Var2.k.clear();
-                    wh9Var2.p();
-                    qec qecVar2 = qecVarArr[0];
-                    if (qecVar2 != null) {
-                        qecVar2.g3.O(true);
-                    }
-                    hx5Var.y0 = true;
-                    return;
+                zh9 zh9Var2 = ii9Var.e;
+                Integer num3 = (Integer) zh9Var2.n.get(Long.valueOf(((TL_stars.starGiftAttributeModel) obj).document.id));
+                Integer num4 = (Integer) zh9Var2.n.get(Long.valueOf(((TL_stars.starGiftAttributeModel) obj2).document.id));
+                if (num3 == null) {
+                    return 1;
                 }
-                return;
+                if (num4 == null) {
+                    return -1;
+                }
+                return num4.intValue() - num3.intValue();
             default:
-                wh9 wh9Var3 = fi9Var.e;
-                if (!wh9Var3.m.isEmpty()) {
-                    wh9Var3.m.clear();
-                    wh9Var3.p();
-                    qec qecVar3 = qecVarArr[0];
-                    if (qecVar3 != null) {
-                        qecVar3.g3.O(true);
-                    }
-                    hx5Var.y0 = true;
-                    return;
+                zh9 zh9Var3 = ii9Var.e;
+                Integer num5 = (Integer) zh9Var3.p.get(Long.valueOf(((TL_stars.starGiftAttributePattern) obj).document.id));
+                Integer num6 = (Integer) zh9Var3.p.get(Long.valueOf(((TL_stars.starGiftAttributePattern) obj2).document.id));
+                if (num5 == null) {
+                    return 1;
                 }
-                return;
+                if (num6 == null) {
+                    return -1;
+                }
+                return num6.intValue() - num5.intValue();
         }
     }
 }

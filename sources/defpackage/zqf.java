@@ -1,54 +1,44 @@
 package defpackage;
+public final class zqf {
+    public final qnf a;
+    public final String b;
+    public final Object[] c;
+    public final int d;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class zqf extends xmf {
-    public final transient nhd h;
-    public final transient Object[] n;
-    public final transient boolean r;
-
-    public zqf(nhd nhdVar, Object[] objArr) {
-        super((byte) 2);
-        this.h = nhdVar;
-        this.n = objArr;
-        this.r = true;
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.h.get(key))) {
-                return true;
+    public zqf(qnf qnfVar, String str, Object[] objArr) {
+        this.a = qnfVar;
+        this.b = str;
+        this.c = objArr;
+        char charAt = str.charAt(0);
+        if (charAt < 55296) {
+            this.d = charAt;
+            return;
+        }
+        int i = charAt & 8191;
+        int i2 = 1;
+        int i3 = 13;
+        while (true) {
+            int i4 = i2 + 1;
+            char charAt2 = str.charAt(i2);
+            if (charAt2 >= 55296) {
+                i |= (charAt2 & 8191) << i3;
+                i3 += 13;
+                i2 = i4;
+            } else {
+                this.d = i | (charAt2 << i3);
+                return;
             }
         }
-        return false;
     }
 
-    @Override
-    public final int h(Object[] objArr) {
-        khf khfVar = this.f;
-        if (khfVar == null) {
-            khfVar = new nqf(this);
-            this.f = khfVar;
+    public final int a() {
+        int i = this.d;
+        if ((i & 1) != 0) {
+            return 1;
         }
-        return khfVar.h(objArr);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        khf khfVar = this.f;
-        if (khfVar == null) {
-            khfVar = new nqf(this);
-            this.f = khfVar;
+        if ((i & 4) == 4) {
+            return 3;
         }
-        return khfVar.listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        return this.r ? 1 : 0;
+        return 2;
     }
 }

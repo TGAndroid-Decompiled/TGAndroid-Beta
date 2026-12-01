@@ -1,35 +1,39 @@
 package defpackage;
-public final class hp7 implements Runnable {
-    public final byte a;
-    public final dq7 b;
-    public final int c;
 
-    public hp7(dq7 dq7Var, int i, byte b) {
-        this.a = b;
-        this.b = dq7Var;
-        this.c = i;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public final class hp7 extends ws5 {
+    public static final Pattern e = Pattern.compile(" *$");
+
+    @Override
+    public final fm6 b() {
+        int i;
+        this.d++;
+        fm6 fm6Var = (fm6) this.b.d;
+        if (fm6Var instanceof tpb) {
+            tpb tpbVar = (tpb) fm6Var;
+            if (tpbVar.g.endsWith(" ")) {
+                String str = tpbVar.g;
+                Matcher matcher = e.matcher(str);
+                if (matcher.find()) {
+                    i = matcher.end() - matcher.start();
+                } else {
+                    i = 0;
+                }
+                if (i > 0) {
+                    tpbVar.g = et2.m(i, 0, str);
+                }
+                if (i >= 2) {
+                    return new y34((byte) 1);
+                }
+                return new y34((byte) 2);
+            }
+        }
+        return new y34((byte) 2);
     }
 
     @Override
-    public final void run() {
-        zp7 zp7Var;
-        byte b = this.a;
-        int i = this.c;
-        dq7 dq7Var = this.b;
-        switch (b) {
-            case 0:
-                if (!dq7Var.h && (zp7Var = dq7Var.b[i].f) != null) {
-                    zp7Var.post(new hp7(dq7Var, i, (byte) 2));
-                    return;
-                }
-                return;
-            case 1:
-                dq7Var.O0(i);
-                dq7Var.M0(i);
-                return;
-            default:
-                dq7Var.M0(i);
-                return;
-        }
+    public final char c() {
+        return '\n';
     }
 }

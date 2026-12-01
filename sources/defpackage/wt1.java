@@ -29,7 +29,7 @@ public final class wt1 extends qn {
         vt1 vt1Var = this.c;
         switch (b) {
             case 0:
-                ((v77) obj).e = f;
+                ((w77) obj).e = f;
                 View view = vt1Var.c.R.fragmentView;
                 if (view != null) {
                     view.invalidate();
@@ -37,7 +37,7 @@ public final class wt1 extends qn {
                 }
                 return;
             case 1:
-                ((v77) obj).g = f;
+                ((w77) obj).g = f;
                 View view2 = vt1Var.c.R.fragmentView;
                 if (view2 != null) {
                     view2.invalidate();
@@ -45,7 +45,7 @@ public final class wt1 extends qn {
                 }
                 return;
             default:
-                ((v77) obj).f = f;
+                ((w77) obj).f = f;
                 View view3 = vt1Var.c.R.fragmentView;
                 if (view3 != null) {
                     view3.invalidate();
@@ -59,11 +59,11 @@ public final class wt1 extends qn {
     public final Object get(Object obj) {
         switch (this.b) {
             case 0:
-                return Float.valueOf(((v77) obj).e);
+                return Float.valueOf(((w77) obj).e);
             case 1:
-                return Float.valueOf(((v77) obj).g);
+                return Float.valueOf(((w77) obj).g);
             default:
-                return Float.valueOf(((v77) obj).f);
+                return Float.valueOf(((w77) obj).f);
         }
     }
 }

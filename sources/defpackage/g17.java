@@ -1,132 +1,114 @@
 package defpackage;
 
-import android.graphics.Bitmap;
 import android.os.Bundle;
-import android.text.TextUtils;
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-public final class g17 implements s17 {
-    public final t17 a;
-    public final qv6 b;
-    public final int c;
+public final class g17 implements t17 {
+    public final byte a;
+    public final u17 b;
 
-    public g17(t17 t17Var, qv6 qv6Var, int i) {
-        this.a = t17Var;
-        this.b = qv6Var;
-        this.c = i;
+    public g17(u17 u17Var, i79 i79Var) {
+        this.a = (byte) 1;
+        this.b = u17Var;
     }
 
     @Override
-    public final void a(a07 a07Var) {
-        byte[] bArr;
-        qv6 qv6Var = this.b;
-        if (TextUtils.isEmpty(qv6Var.a)) {
-            xkd.f("MediaSessionLegacyStub", "onAddQueueItem(): Media ID shouldn't be empty");
-            return;
-        }
-        int i = p56.a;
-        String str = qv6Var.a;
-        wv6 wv6Var = new wv6();
-        zv6 zv6Var = new zv6();
-        List list = Collections.EMPTY_LIST;
-        mr5 mr5Var = or5.b;
-        zd9 zd9Var = zd9.e;
-        bw6 bw6Var = new bw6();
-        ew6 ew6Var = ew6.d;
-        if (str == null) {
-            str = "";
-        }
-        String str2 = str;
-        un3 un3Var = new un3((byte) 17, false);
-        un3Var.b = qv6Var.r;
-        ew6 ew6Var2 = new ew6(un3Var);
-        CharSequence charSequence = qv6Var.b;
-        ow6 ow6Var = new ow6();
-        ow6Var.f = qv6Var.c;
-        ow6Var.g = qv6Var.d;
-        ow6Var.n = qv6Var.h;
-        Bundle bundle = null;
-        ow6Var.i = p56.c(null);
-        Bitmap bitmap = qv6Var.e;
-        if (bitmap == null) {
-            bArr = null;
-        } else {
-            if (qv6Var.f == null) {
-                try {
-                    ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-                    bitmap.compress(Bitmap.CompressFormat.PNG, 0, byteArrayOutputStream);
-                    qv6Var.f = byteArrayOutputStream.toByteArray();
-                    byteArrayOutputStream.close();
-                } catch (IOException e) {
-                    xkd.g("MediaDescriptionCompat", "Failed to compress MediaDescriptionCompat artwork", e);
+    public final void a(b07 b07Var) {
+        byte b = this.a;
+        u17 u17Var = this.b;
+        switch (b) {
+            case 0:
+                u17Var.j.m(b07Var);
+                return;
+            case 1:
+                c17 c17Var = u17Var.j;
+                c17Var.t();
+                if (c17Var.t.S0() != null) {
+                    jpf jpfVar = c17Var.e;
+                    c17Var.q(b07Var);
+                    jpfVar.getClass();
+                    ete.c(new dfa(-6));
+                    return;
                 }
-            }
-            bArr = qv6Var.f;
-        }
-        int i2 = 3;
-        if (bArr != null) {
-            ow6Var.b(bArr, 3);
-        }
-        Bundle bundle2 = qv6Var.n;
-        if (bundle2 != null) {
-            bundle = new Bundle(bundle2);
-        }
-        boolean z = true;
-        if (bundle != null && bundle.containsKey("android.media.extra.BT_FOLDER_TYPE")) {
-            long j = bundle.getLong("android.media.extra.BT_FOLDER_TYPE");
-            if (j != 0) {
-                if (j == 1) {
-                    i2 = 1;
-                } else if (j == 2) {
-                    i2 = 2;
-                } else if (j != 3) {
-                    if (j == 4) {
-                        i2 = 4;
-                    } else if (j == 5) {
-                        i2 = 5;
-                    } else if (j == 6) {
-                        i2 = 6;
-                    }
+                return;
+            case 2:
+                c17 c17Var2 = u17Var.j;
+                c17Var2.t();
+                c17Var2.t.S();
+                return;
+            case 3:
+                c17 c17Var3 = u17Var.j;
+                c17Var3.t();
+                c17Var3.t.C();
+                return;
+            case 4:
+                c17 c17Var4 = u17Var.j;
+                c17Var4.t();
+                c17Var4.t.L0();
+                return;
+            case 5:
+                c17 c17Var5 = u17Var.j;
+                c17Var5.t();
+                c17Var5.t.K0();
+                return;
+            case 6:
+                c17 c17Var6 = u17Var.j;
+                c17Var6.getClass();
+                dr5 c = ete.c(Boolean.TRUE);
+                y07 y07Var = new y07(c17Var6, b07Var, true);
+                c.b(new wu4(c, y07Var, (byte) 0), new sf2(c17Var6, (byte) 3));
+                return;
+            case 7:
+                c17 c17Var7 = u17Var.j;
+                c17Var7.t();
+                c17Var7.t.a();
+                return;
+            case 8:
+                c17 c17Var8 = u17Var.j;
+                c17Var8.t();
+                c17Var8.t.stop();
+                return;
+            case 9:
+                c17 c17Var9 = u17Var.j;
+                c17Var9.t();
+                cl8 cl8Var = c17Var9.t;
+                if (jhc.d0(cl8Var, c17Var9.p)) {
+                    jhc.L(cl8Var);
+                    return;
+                } else if (cl8Var != null && cl8Var.m0(1)) {
+                    cl8Var.b();
+                    return;
+                } else {
+                    return;
                 }
-                ow6Var.q = Integer.valueOf(i2);
-                bundle.remove("android.media.extra.BT_FOLDER_TYPE");
-            }
-            i2 = 0;
-            ow6Var.q = Integer.valueOf(i2);
-            bundle.remove("android.media.extra.BT_FOLDER_TYPE");
+            case 10:
+                c17 c17Var10 = u17Var.j;
+                c17Var10.t();
+                c17Var10.t.J0();
+                return;
+            case 11:
+                c17 c17Var11 = u17Var.j;
+                c17Var11.t();
+                c17Var11.t.d0();
+                return;
+            default:
+                c17 c17Var12 = u17Var.j;
+                c17Var12.t();
+                cl8 cl8Var2 = c17Var12.t;
+                String str = jhc.a;
+                if (cl8Var2 != null && cl8Var2.m0(1)) {
+                    cl8Var2.b();
+                    return;
+                }
+                return;
         }
-        ow6Var.r = Boolean.FALSE;
-        if (bundle != null && bundle.containsKey("androidx.media3.session.EXTRAS_KEY_MEDIA_TYPE_COMPAT")) {
-            ow6Var.I = Integer.valueOf((int) bundle.getLong("androidx.media3.session.EXTRAS_KEY_MEDIA_TYPE_COMPAT"));
-            bundle.remove("androidx.media3.session.EXTRAS_KEY_MEDIA_TYPE_COMPAT");
-        }
-        if (bundle != null && bundle.containsKey("androidx.media.utils.extras.CUSTOM_BROWSER_ACTION_ID_LIST")) {
-            ArrayList<String> stringArrayList = bundle.getStringArrayList("androidx.media.utils.extras.CUSTOM_BROWSER_ACTION_ID_LIST");
-            stringArrayList.getClass();
-            ow6Var.K = or5.q(or5.q(stringArrayList));
-        }
-        if (bundle != null && bundle.containsKey("androidx.media3.mediadescriptioncompat.title")) {
-            ow6Var.a = bundle.getCharSequence("androidx.media3.mediadescriptioncompat.title");
-            ow6Var.e = charSequence;
-            bundle.remove("androidx.media3.mediadescriptioncompat.title");
-        } else {
-            ow6Var.a = charSequence;
-        }
-        if (bundle != null && !bundle.isEmpty()) {
-            ow6Var.J = bundle;
-        }
-        ow6Var.s = Boolean.TRUE;
-        qw6 qw6Var = new qw6(ow6Var);
-        if (zv6Var.b != null && zv6Var.a == null) {
-            z = false;
-        }
-        u1f.p(z);
-        iw6 iw6Var = new iw6(str2, new xv6(wv6Var), null, new cw6(bw6Var), qw6Var, ew6Var2);
-        t17 t17Var = this.a;
-        bb6 k = t17Var.j.k(a07Var, or5.u(iw6Var));
-        k.b(new vu4(k, new jp(t17Var, a07Var, this.c), (byte) 0), new sf2(t17Var, (byte) 4));
+    }
+
+    public g17(u17 u17Var, byte b) {
+        this.a = b;
+        this.b = u17Var;
+    }
+
+    public g17(u17 u17Var, eea eeaVar, Bundle bundle) {
+        this.a = (byte) 0;
+        this.b = u17Var;
     }
 }

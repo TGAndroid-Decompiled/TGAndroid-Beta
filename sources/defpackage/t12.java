@@ -1,5 +1,5 @@
 package defpackage;
-public final class t12 implements rra {
+public final class t12 implements ura {
     public final j22 a;
 
     public t12(j22 j22Var) {

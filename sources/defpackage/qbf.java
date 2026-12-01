@@ -1,23 +1,15 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.Comparator;
-import java.util.SortedSet;
+import android.os.StrictMode;
+import java.util.concurrent.Callable;
 public abstract class qbf {
-    public static boolean a(Comparator comparator, Collection collection) {
-        Object obj;
-        comparator.getClass();
-        collection.getClass();
-        if (collection instanceof SortedSet) {
-            obj = ((SortedSet) collection).comparator();
-            if (obj == null) {
-                obj = jvd.b;
-            }
-        } else if (collection instanceof cud) {
-            obj = ((cud) collection).s;
-        } else {
-            return false;
+    public static Object a(Callable callable) {
+        StrictMode.ThreadPolicy threadPolicy = StrictMode.getThreadPolicy();
+        try {
+            StrictMode.setThreadPolicy(StrictMode.ThreadPolicy.LAX);
+            return callable.call();
+        } finally {
+            StrictMode.setThreadPolicy(threadPolicy);
         }
-        return comparator.equals(obj);
     }
 }

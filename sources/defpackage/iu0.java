@@ -6,7 +6,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_bots;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public abstract class iu0 implements gr7, kg0, py0 {
+public abstract class iu0 implements jr7, kg0, py0 {
     public static void l(int i, long j) {
         TL_bots.BotInfo botInfo;
         TLRPC.UserFull Y1 = fg7.s1(i).Y1(j);
@@ -24,7 +24,7 @@ public abstract class iu0 implements gr7, kg0, py0 {
                             break;
                         }
                     } else {
-                        str = ue6.M0(2131753083, null);
+                        str = ve6.M0(2131753083, null);
                         break;
                     }
                 }

@@ -1,173 +1,91 @@
 package defpackage;
 
-import android.graphics.Canvas;
+import android.animation.ValueAnimator;
 import android.graphics.Paint;
 import android.graphics.Path;
-import java.util.ArrayList;
-public final class s76 extends zf0 {
-    @Override
-    public final r76 h(bl1 bl1Var) {
-        return new r76(bl1Var, true, null);
-    }
+public class s76 {
+    public final bl1 a;
+    public final Paint b;
+    public final Paint c;
+    public final Paint d;
+    public final Path e;
+    public final Path f;
+    public final Path g;
+    public ValueAnimator h;
+    public ValueAnimator i;
+    public int j;
+    public final float[] k;
+    public final float[] l;
+    public int m;
+    public boolean n;
+    public float o;
+    public final ysb p;
 
-    @Override
-    public final void k(android.graphics.Canvas r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.s76.k(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void n(Canvas canvas) {
-        float f;
-        boolean z;
-        ArrayList arrayList;
+    public s76(bl1 bl1Var, boolean z, ysb ysbVar) {
         int i;
         int i2;
-        float f2;
-        ArrayList arrayList2;
-        int i3;
-        float f3;
-        float f4;
-        getMeasuredHeight();
-        getMeasuredHeight();
-        ArrayList arrayList3 = this.d;
-        int size = arrayList3.size();
-        cl1 cl1Var = this.i0;
-        if (cl1Var != null) {
-            float[] fArr = cl1Var.b;
-            if (fArr.length < 2) {
-                f = 1.0f;
-            } else {
-                f = fArr[1] * this.D0;
-            }
-            int i4 = 0;
-            while (i4 < size) {
-                r76 r76Var = (r76) arrayList3.get(i4);
-                boolean z2 = r76Var.n;
-                Paint paint = r76Var.b;
-                float[] fArr2 = r76Var.l;
-                float f5 = 0.0f;
-                if (!z2 && r76Var.o == 0.0f) {
-                    arrayList = arrayList3;
-                    i = size;
-                    i2 = i4;
-                } else {
-                    r76Var.e.reset();
-                    int length = this.i0.b.length;
-                    long[] jArr = r76Var.a.a;
-                    r76Var.f.reset();
-                    int i5 = 0;
-                    int i6 = 0;
-                    while (true) {
-                        z = zf0.B1;
-                        if (i5 >= length) {
-                            break;
-                        }
-                        int i7 = i4;
-                        long j = jArr[i5];
-                        if (j < 0) {
-                            arrayList2 = arrayList3;
-                            i3 = size;
-                            f2 = f5;
-                        } else {
-                            f2 = f5;
-                            cl1 cl1Var2 = this.i0;
-                            arrayList2 = arrayList3;
-                            float f6 = cl1Var2.b[i5] * this.D0;
-                            if (zf0.C1) {
-                                f4 = this.k0;
-                                f3 = this.l0;
-                                i3 = size;
-                            } else {
-                                i3 = size;
-                                float f7 = (float) cl1Var2.e;
-                                f3 = (float) cl1Var2.f;
-                                f4 = f7;
-                            }
-                            float f8 = (1.0f - ((((float) j) - f3) / (f4 - f3))) * this.C0;
-                            if (z) {
-                                if (i6 == 0) {
-                                    float f9 = f / 2.0f;
-                                    fArr2[i6] = f6 - f9;
-                                    fArr2[i6 + 1] = f8;
-                                    float f10 = f6 + f9;
-                                    fArr2[i6 + 2] = f10;
-                                    fArr2[i6 + 3] = f8;
-                                    int i8 = i6 + 5;
-                                    fArr2[i6 + 4] = f10;
-                                    i6 += 6;
-                                    fArr2[i8] = f8;
-                                } else if (i5 == length - 1) {
-                                    float f11 = f / 2.0f;
-                                    float f12 = f6 - f11;
-                                    fArr2[i6] = f12;
-                                    fArr2[i6 + 1] = f8;
-                                    fArr2[i6 + 2] = f12;
-                                    fArr2[i6 + 3] = f8;
-                                    float f13 = f6 + f11;
-                                    fArr2[i6 + 4] = f13;
-                                    fArr2[i6 + 5] = f8;
-                                    fArr2[i6 + 6] = f13;
-                                    fArr2[i6 + 7] = f8;
-                                    int i9 = i6 + 9;
-                                    fArr2[i6 + 8] = f13;
-                                    i6 += 10;
-                                    fArr2[i9] = f2;
-                                } else {
-                                    float f14 = f / 2.0f;
-                                    float f15 = f6 - f14;
-                                    fArr2[i6] = f15;
-                                    fArr2[i6 + 1] = f8;
-                                    fArr2[i6 + 2] = f15;
-                                    fArr2[i6 + 3] = f8;
-                                    float f16 = f6 + f14;
-                                    fArr2[i6 + 4] = f16;
-                                    fArr2[i6 + 5] = f8;
-                                    int i10 = i6 + 7;
-                                    fArr2[i6 + 6] = f16;
-                                    i6 += 8;
-                                    fArr2[i10] = f8;
-                                }
-                            } else {
-                                Path path = r76Var.e;
-                                float f17 = f6 - (f / 2.0f);
-                                if (i5 == 0) {
-                                    path.moveTo(f17, f8);
-                                } else {
-                                    path.lineTo(f17, f8);
-                                }
-                                r76Var.e.lineTo((f / 2.0f) + f6, f8);
-                            }
-                        }
-                        i5++;
-                        i4 = i7;
-                        f5 = f2;
-                        arrayList3 = arrayList2;
-                        size = i3;
-                    }
-                    arrayList = arrayList3;
-                    i = size;
-                    i2 = i4;
-                    float f18 = f5;
-                    r76Var.j = i6;
-                    if (r76Var.n || r76Var.o != f18) {
-                        paint.setAlpha((int) (r76Var.o * 255.0f));
-                        if (z) {
-                            canvas.drawLines(fArr2, 0, r76Var.j, paint);
-                        } else {
-                            canvas.drawPath(r76Var.e, paint);
-                        }
-                    }
-                }
-                i4 = i2 + 1;
-                arrayList3 = arrayList;
-                size = i;
-            }
+        Paint paint = new Paint(1);
+        this.b = paint;
+        Paint paint2 = new Paint(1);
+        this.c = paint2;
+        Paint paint3 = new Paint(1);
+        this.d = paint3;
+        this.e = new Path();
+        this.f = new Path();
+        this.g = new Path();
+        this.n = true;
+        this.o = 1.0f;
+        this.p = ysbVar;
+        this.a = bl1Var;
+        paint2.setStrokeWidth(gl.O(2.0f));
+        Paint.Style style = Paint.Style.STROKE;
+        paint2.setStyle(style);
+        if (!zf0.B1) {
+            paint2.setStrokeJoin(Paint.Join.ROUND);
         }
+        paint2.setColor(bl1Var.h);
+        paint.setStrokeWidth(gl.O(1.0f));
+        paint.setStyle(style);
+        paint.setColor(bl1Var.h);
+        paint3.setStrokeWidth(gl.O(10.0f));
+        paint3.setStyle(style);
+        paint3.setStrokeCap(Paint.Cap.ROUND);
+        paint3.setColor(bl1Var.h);
+        long[] jArr = bl1Var.a;
+        int length = jArr.length;
+        if (z) {
+            i = length << 3;
+        } else {
+            i = length << 2;
+        }
+        this.k = new float[i];
+        int length2 = jArr.length;
+        if (z) {
+            i2 = length2 << 3;
+        } else {
+            i2 = length2 << 2;
+        }
+        this.l = new float[i2];
     }
 
-    @Override
-    public final void t() {
-        this.Q0 = true;
-        super.t();
+    public void a() {
+        int i;
+        bl1 bl1Var = this.a;
+        int i2 = bl1Var.g;
+        ysb ysbVar = this.p;
+        if (i2 >= 0 && ctb.d1(i2)) {
+            i = ctb.v0(bl1Var.g, ysbVar);
+            this.m = i;
+        } else {
+            if (yn2.h(ctb.v0(ctb.d6, ysbVar)) < 0.5d) {
+                i = bl1Var.i;
+            } else {
+                i = bl1Var.h;
+            }
+            this.m = i;
+        }
+        this.c.setColor(i);
+        this.b.setColor(this.m);
+        this.d.setColor(this.m);
     }
 }

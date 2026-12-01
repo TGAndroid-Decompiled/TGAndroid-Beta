@@ -67,55 +67,55 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.ui.Wallet.c;
-public final class fg7 extends bg0 implements gr7 {
+public final class fg7 extends bg0 implements jr7 {
     public static volatile long q5 = 0;
     public static volatile long r5 = 0;
     public static final int s5 = 1050111;
     public static final int t5 = 31;
     public static volatile fg7[] u5 = new fg7[4];
     public static final Object[] v5 = new Object[4];
-    public final fl6 A0;
+    public final gl6 A0;
     public final HashMap A1;
-    public final wj6 A2;
+    public final xj6 A2;
     public String A3;
-    public final fl6 A4;
-    public final fl6 B0;
-    public final fl6 B1;
+    public final gl6 A4;
+    public final gl6 B0;
+    public final gl6 B1;
     public final vb7 B2;
     public HashMap B3;
     public long B4;
     public int C0;
-    public final fl6 C1;
+    public final gl6 C1;
     public long C2;
     public HashMap C3;
     public final Set C4;
     public long D0;
-    public final fl6 D1;
+    public final gl6 D1;
     public int D2;
     public boolean D3;
     public final boolean D4;
     public final ArrayList E;
     public final SparseIntArray E0;
-    public final fl6 E1;
+    public final gl6 E1;
     public byte E2;
     public boolean E3;
     public final byte E4;
     public final ArrayList F;
     public final SparseIntArray F0;
-    public final fl6 F1;
+    public final gl6 F1;
     public boolean F2;
     public wf7 F3;
     public final byte F4;
     public final ArrayList G;
     public ArrayList G0;
-    public final fl6 G1;
+    public final gl6 G1;
     public String G2;
     public wf7 G3;
     public ArrayList G4;
     public final ArrayList H;
     public ArrayList H0;
-    public final fl6 H1;
-    public final fl6 H2;
+    public final gl6 H1;
+    public final gl6 H2;
     public int H3;
     public final LongSparseIntArray H4;
     public final ArrayList I;
@@ -126,20 +126,20 @@ public final class fg7 extends bg0 implements gr7 {
     public final LongSparseIntArray I4;
     public final ArrayList J;
     public final SparseArray J0;
-    public final fl6 J1;
+    public final gl6 J1;
     public String J2;
     public int J3;
     public final LongSparseIntArray J4;
     public final ArrayList K;
     public boolean K0;
     public final ArrayList K1;
-    public usb K2;
+    public xsb K2;
     public Set K3;
-    public final fl6 K4;
+    public final gl6 K4;
     public final ArrayList L;
     public boolean L0;
     public final HashMap L1;
-    public kgc L2;
+    public ngc L2;
     public Set L3;
     public final HashSet L4;
     public final ArrayList M;
@@ -149,49 +149,49 @@ public final class fg7 extends bg0 implements gr7 {
     public long M3;
     public boolean M4;
     public final lf7[] N;
-    public final fl6 N0;
+    public final gl6 N0;
     public int N1;
     public String N2;
     public Set N3;
     public TLRPC.TL_exportedContactToken N4;
     public int O;
     public final LongSparseLongArray O0;
-    public fl6 O1;
+    public gl6 O1;
     public int O2;
     public long O3;
     public HashMap O4;
     public final ConcurrentHashMap P;
     public final LongSparseIntArray P0;
-    public fl6 P1;
+    public gl6 P1;
     public final byte P2;
     public Long P3;
     public HashSet P4;
     public final ConcurrentHashMap Q;
-    public final fl6 Q0;
+    public final gl6 Q0;
     public ae7 Q1;
     public int Q2;
     public boolean Q3;
-    public fl6 Q4;
-    public final fl6 R;
-    public final fl6 R0;
+    public gl6 Q4;
+    public final gl6 R;
+    public final gl6 R0;
     public boolean R1;
     public int R2;
     public boolean R3;
     public boolean R4;
-    public final fl6 S;
-    public final fl6 S0;
+    public final gl6 S;
+    public final gl6 S0;
     public final SparseIntArray S1;
     public int S2;
     public String S3;
     public boolean S4;
-    public final fl6 T;
-    public final fl6 T0;
+    public final gl6 T;
+    public final gl6 T0;
     public final SparseBooleanArray T1;
     public int T2;
     public HashSet T3;
-    public final fl6 T4;
+    public final gl6 T4;
     public final LongSparseIntArray U;
-    public final fl6 U0;
+    public final gl6 U0;
     public final SparseBooleanArray U1;
     public int U2;
     public int[] U3;
@@ -208,19 +208,19 @@ public final class fg7 extends bg0 implements gr7 {
     public int W2;
     public int[][] W3;
     public boolean W4;
-    public fl6 X;
+    public gl6 X;
     public final ArrayList X0;
     public boolean X1;
     public final int X2;
     public final SharedPreferences X3;
     public TLRPC.messages_AvailableEffects X4;
-    public fl6 Y;
+    public gl6 Y;
     public long Y0;
     public boolean Y1;
     public final int Y2;
     public final SharedPreferences Y3;
     public final ff7 Y4;
-    public final fl6[] Z;
+    public final gl6[] Z;
     public long Z0;
     public boolean Z1;
     public int Z2;
@@ -235,41 +235,41 @@ public final class fg7 extends bg0 implements gr7 {
     public ArrayList a5;
     public final ConcurrentHashMap b;
     public final LongSparseIntArray b0;
-    public final fl6 b1;
+    public final gl6 b1;
     public boolean b2;
     public int b3;
     public int b4;
     public long b5;
     public final ConcurrentHashMap c;
     public int c0;
-    public final fl6 c1;
+    public final gl6 c1;
     public boolean c2;
     public int c3;
     public iv2 c4;
     public TL_account.contentSettings c5;
     public final ConcurrentHashMap d;
     public final SparseArray d0;
-    public final fl6 d1;
+    public final gl6 d1;
     public long d2;
     public final int d3;
     public long d4;
     public boolean d5;
     public final ConcurrentHashMap e;
-    public abb e0;
-    public final fl6 e1;
+    public dbb e0;
+    public final gl6 e1;
     public boolean e2;
     public final int e3;
     public long e4;
     public final HashSet e5;
     public final ConcurrentHashMap f;
-    public dy9 f0;
+    public gy9 f0;
     public VoIPDebugToSend f1;
     public TLRPC.TL_messages_peerDialogs f2;
     public int f3;
     public vb7 f4;
     public final HashSet f5;
-    public vdc g0;
-    public final fl6 g1;
+    public ydc g0;
+    public final gl6 g1;
     public TLRPC.messages_Dialogs g2;
     public int g3;
     public final ConcurrentHashMap g4;
@@ -279,7 +279,7 @@ public final class fg7 extends bg0 implements gr7 {
     public final HashSet h1;
     public final SparseIntArray h2;
     public int h3;
-    public final s3c h4;
+    public final v3c h4;
     public final LongSparseArray h5;
     public lh1 i0;
     public final LongSparseLongArray i1;
@@ -291,9 +291,9 @@ public final class fg7 extends bg0 implements gr7 {
     public final ConcurrentHashMap j1;
     public TLRPC.WebPage j2;
     public int j3;
-    public final aac j4;
+    public final dac j4;
     public zf7 j5;
-    public final fl6 k0;
+    public final gl6 k0;
     public final int k1;
     public int k2;
     public int k3;
@@ -331,12 +331,12 @@ public final class fg7 extends bg0 implements gr7 {
     public final HashMap p4;
     public final gf7 p5;
     public final LongSparseIntArray q0;
-    public final fl6 q1;
+    public final gl6 q1;
     public TLRPC.Dialog q2;
     public String q3;
     public final ArrayList q4;
-    public final fl6 r;
-    public final fl6 r0;
+    public final gl6 r;
+    public final gl6 r0;
     public final LongSparseIntArray r1;
     public boolean r2;
     public String r3;
@@ -347,30 +347,30 @@ public final class fg7 extends bg0 implements gr7 {
     public long s2;
     public int s3;
     public final tc7 s4;
-    public final fl6 t0;
-    public final fl6 t1;
+    public final gl6 t0;
+    public final gl6 t1;
     public int t2;
     public String t3;
     public final tc7 t4;
-    public final fl6 u0;
-    public final fl6 u1;
+    public final gl6 u0;
+    public final gl6 u1;
     public String u2;
     public String u3;
     public final tc7 u4;
-    public final fl6 v0;
-    public final fl6 v1;
+    public final gl6 v0;
+    public final gl6 v1;
     public String v2;
     public Set v3;
-    public final ic6 v4;
+    public final jc6 v4;
     public final SparseArray w;
     public boolean w0;
     public final HashMap w1;
     public String w2;
     public Set w3;
     public u61 w4;
-    public final fl6 x;
+    public final gl6 x;
     public final LongSparseIntArray x0;
-    public final fl6 x1;
+    public final gl6 x1;
     public boolean x2;
     public TLRPC.TL_pendingSuggestion x3;
     public final vb7 x4;
@@ -381,10 +381,10 @@ public final class fg7 extends bg0 implements gr7 {
     public ArrayList y3;
     public final vb7 y4;
     public boolean z0;
-    public final fl6 z1;
+    public final gl6 z1;
     public int z2;
     public HashSet z3;
-    public final fl6 z4;
+    public final gl6 z4;
 
     static {
         for (int i = 0; i < 4; i++) {
@@ -405,10 +405,10 @@ public final class fg7 extends bg0 implements gr7 {
         this.f = new ConcurrentHashMap(3, 1.0f, 2);
         this.h = new HashMap();
         this.n = new ArrayList();
-        this.r = new fl6();
+        this.r = new gl6();
         this.s = new ArrayList();
         this.w = new SparseArray();
-        this.x = new fl6();
+        this.x = new gl6();
         this.y = new ArrayList();
         this.E = new ArrayList();
         this.F = new ArrayList();
@@ -423,35 +423,35 @@ public final class fg7 extends bg0 implements gr7 {
         this.O = Integer.MAX_VALUE;
         this.P = new ConcurrentHashMap(100, 1.0f, 2);
         this.Q = new ConcurrentHashMap(100, 1.0f, 2);
-        this.R = new fl6();
-        this.S = new fl6();
-        this.T = new fl6();
+        this.R = new gl6();
+        this.S = new gl6();
+        this.T = new gl6();
         this.U = new LongSparseIntArray();
         this.V = new SparseArray();
         this.W = new ConcurrentHashMap(20, 1.0f, 2);
-        this.X = new fl6();
-        this.Y = new fl6();
-        this.Z = new fl6[12];
+        this.X = new gl6();
+        this.Y = new gl6();
+        this.Z = new gl6[12];
         this.a0 = new ConcurrentHashMap(20, 1.0f, 2);
         this.b0 = new LongSparseIntArray();
         this.d0 = new SparseArray();
-        this.k0 = new fl6();
+        this.k0 = new gl6();
         this.l0 = new ArrayList();
         this.m0 = new ArrayList();
         this.n0 = new ArrayList();
         this.o0 = new ArrayList();
         this.p0 = new ArrayList();
         this.q0 = new LongSparseIntArray();
-        this.r0 = new fl6();
+        this.r0 = new gl6();
         this.s0 = new LongSparseIntArray();
-        this.t0 = new fl6();
-        this.u0 = new fl6();
-        this.v0 = new fl6();
+        this.t0 = new gl6();
+        this.u0 = new gl6();
+        this.v0 = new gl6();
         this.w0 = false;
         this.x0 = new LongSparseIntArray();
         this.y0 = -1;
-        this.A0 = new fl6();
-        this.B0 = new fl6();
+        this.A0 = new gl6();
+        this.B0 = new gl6();
         this.E0 = new SparseIntArray();
         this.F0 = new SparseIntArray();
         this.G0 = new ArrayList();
@@ -459,22 +459,22 @@ public final class fg7 extends bg0 implements gr7 {
         this.I0 = new ArrayList();
         this.J0 = new SparseArray();
         this.M0 = new ArrayList();
-        this.N0 = new fl6();
+        this.N0 = new gl6();
         this.O0 = new LongSparseLongArray();
         this.P0 = new LongSparseIntArray();
-        this.Q0 = new fl6();
-        this.R0 = new fl6();
-        this.S0 = new fl6();
-        this.T0 = new fl6();
-        this.U0 = new fl6();
+        this.Q0 = new gl6();
+        this.R0 = new gl6();
+        this.S0 = new gl6();
+        this.T0 = new gl6();
+        this.U0 = new gl6();
         this.V0 = new ArrayList();
         this.W0 = new ArrayList();
         this.X0 = new ArrayList();
-        this.b1 = new fl6();
-        this.c1 = new fl6();
-        this.d1 = new fl6();
-        this.e1 = new fl6();
-        this.g1 = new fl6();
+        this.b1 = new gl6();
+        this.c1 = new gl6();
+        this.d1 = new gl6();
+        this.e1 = new gl6();
+        this.g1 = new gl6();
         this.h1 = new HashSet();
         this.i1 = new LongSparseLongArray();
         this.j1 = new ConcurrentHashMap();
@@ -484,26 +484,26 @@ public final class fg7 extends bg0 implements gr7 {
         this.n1 = new HashSet();
         this.o1 = new HashSet();
         this.p1 = new LongSparseLongArray();
-        this.q1 = new fl6();
+        this.q1 = new gl6();
         this.r1 = new LongSparseIntArray();
         this.s1 = new SparseIntArray();
-        this.t1 = new fl6();
-        this.u1 = new fl6();
-        this.v1 = new fl6();
+        this.t1 = new gl6();
+        this.u1 = new gl6();
+        this.v1 = new gl6();
         this.w1 = new HashMap();
-        this.x1 = new fl6();
+        this.x1 = new gl6();
         this.y1 = new HashMap();
-        this.z1 = new fl6();
+        this.z1 = new gl6();
         this.A1 = new HashMap();
-        this.B1 = new fl6();
-        this.C1 = new fl6();
-        this.D1 = new fl6();
-        this.E1 = new fl6();
-        this.F1 = new fl6();
-        this.G1 = new fl6();
-        this.H1 = new fl6();
+        this.B1 = new gl6();
+        this.C1 = new gl6();
+        this.D1 = new gl6();
+        this.E1 = new gl6();
+        this.F1 = new gl6();
+        this.G1 = new gl6();
+        this.H1 = new gl6();
         this.I1 = new ArrayList();
-        this.J1 = new fl6();
+        this.J1 = new gl6();
         this.K1 = new ArrayList();
         this.L1 = new HashMap();
         this.S1 = new SparseIntArray();
@@ -513,9 +513,9 @@ public final class fg7 extends bg0 implements gr7 {
         this.Z1 = true;
         this.h2 = new SparseIntArray();
         this.i2 = new ArrayList();
-        this.A2 = new wj6((byte) 4);
+        this.A2 = new xj6((byte) 4);
         this.B2 = new vb7(this, (byte) 12);
-        this.H2 = new fl6();
+        this.H2 = new gl6();
         this.I2 = new HashMap();
         this.M2 = new df7(this);
         this.P2 = (byte) 100;
@@ -534,11 +534,11 @@ public final class fg7 extends bg0 implements gr7 {
         this.s4 = new tc7(this, (byte) 0);
         this.t4 = new tc7(this, (byte) 1);
         this.u4 = new tc7(this, (byte) 2);
-        this.v4 = new ic6(this, (byte) 18);
+        this.v4 = new jc6(this, (byte) 18);
         this.x4 = new vb7(this, (byte) 14);
         this.y4 = new vb7(this, (byte) 22);
-        this.z4 = new fl6();
-        this.A4 = new fl6();
+        this.z4 = new gl6();
+        this.A4 = new gl6();
         this.C4 = DesugarCollections.synchronizedSet(new HashSet());
         this.D4 = true;
         this.E4 = (byte) 2;
@@ -547,9 +547,9 @@ public final class fg7 extends bg0 implements gr7 {
         this.H4 = new LongSparseIntArray();
         this.I4 = new LongSparseIntArray();
         this.J4 = new LongSparseIntArray();
-        this.K4 = new fl6();
+        this.K4 = new gl6();
         this.L4 = new HashSet();
-        this.T4 = new fl6();
+        this.T4 = new gl6();
         this.U4 = new HashSet();
         this.V4 = new vb7(this, (byte) 24);
         this.Y4 = new ff7(this);
@@ -560,7 +560,7 @@ public final class fg7 extends bg0 implements gr7 {
         this.i5 = new HashMap();
         this.n5 = new vb7(this, (byte) 6);
         this.p5 = new gf7(this);
-        hq5.z();
+        iq5.z();
         getMessagesStorage();
         getLocationController();
         gl.d3(new vb7(this, (byte) 7));
@@ -642,11 +642,11 @@ public final class fg7 extends bg0 implements gr7 {
             try {
                 a = DesugarArrays.stream(string2.split(",")).mapToInt(new mm((byte) 8)).toArray();
             } catch (Exception e) {
-                zd4.g(e, true);
-                a = dj5.a();
+                ae4.g(e, true);
+                a = ej5.a();
             }
         } else {
-            a = dj5.a();
+            a = ej5.a();
         }
         this.U3 = a;
         this.S3 = this.Y3.getString("storiesPosting", "enabled");
@@ -690,7 +690,7 @@ public final class fg7 extends bg0 implements gr7 {
         vb7 vb7Var = new vb7(this, (byte) 11);
         this.l4.H3.a(vb7Var);
         this.l4.I3.a(vb7Var);
-        this.l4.J3.a(new wj6((byte) 5));
+        this.l4.J3.a(new xj6((byte) 5));
         this.l4.B0.a(new vb7(this, (byte) 13));
         System.currentTimeMillis();
         this.P3 = null;
@@ -773,7 +773,7 @@ public final class fg7 extends bg0 implements gr7 {
                     serializedData.cleanup();
                 }
             } catch (Exception e2) {
-                zd4.g(e2, true);
+                ae4.g(e2, true);
             }
         }
         String string6 = this.Y3.getString("emojiSounds", null);
@@ -798,7 +798,7 @@ public final class fg7 extends bg0 implements gr7 {
                     serializedData2.cleanup();
                 }
             } catch (Exception e3) {
-                zd4.g(e3, true);
+                ae4.g(e3, true);
             }
         }
         String string7 = this.Y3.getString("gifSearchEmojies", null);
@@ -825,27 +825,27 @@ public final class fg7 extends bg0 implements gr7 {
                     serializedData3.cleanup();
                 }
             } catch (Exception e4) {
-                zd4.g(e4, true);
+                ae4.g(e4, true);
             }
         }
         gl.e3(new vb7(this, (byte) 14), 2000L);
         gl.e3(new vb7(this, (byte) 6), 2000L);
         gl.e3(new vb7(this, (byte) 17), 400L);
         ?? bg0Var = new bg0(i);
-        bg0Var.a = new fl6();
-        bg0Var.b = new fl6();
+        bg0Var.a = new gl6();
+        bg0Var.b = new gl6();
         bg0Var.c = new LongSparseIntArray();
         bg0Var.d = new LongSparseIntArray();
-        bg0Var.e = new fl6();
-        bg0Var.f = new fl6();
+        bg0Var.e = new gl6();
+        bg0Var.f = new gl6();
         bg0Var.h = new LongSparseLongArray();
         bg0Var.n = new LongSparseIntArray();
         new LongSparseIntArray();
         bg0Var.r = new LongSparseIntArray();
-        bg0Var.s = new fl6();
+        bg0Var.s = new gl6();
         this.h4 = bg0Var;
         this.i4 = new i61(i);
-        this.j4 = new aac(this);
+        this.j4 = new dac(this);
         Utilities.e.c(new vb7(this, (byte) 19));
     }
 
@@ -854,8 +854,8 @@ public final class fg7 extends bg0 implements gr7 {
         int i;
         int i2 = Integer.MIN_VALUE;
         for (int i3 = 0; arrayList != null && i3 < arrayList.size(); i3++) {
-            z77 z77Var = (z77) arrayList.get(i3);
-            if (z77Var != null && (message = z77Var.k) != null && (i = message.date) > i2) {
+            a87 a87Var = (a87) arrayList.get(i3);
+            if (a87Var != null && (message = a87Var.k) != null && (i = message.date) > i2) {
                 i2 = i;
             }
         }
@@ -996,7 +996,7 @@ public final class fg7 extends bg0 implements gr7 {
             return ((TL_update.TL_updateChannelViewForumAsMessages) update).channel_id;
         }
         if (r11.a) {
-            zd4.d("trying to get unknown update channel_id for " + update);
+            ae4.d("trying to get unknown update channel_id for " + update);
             return 0L;
         }
         return 0L;
@@ -1136,35 +1136,35 @@ public final class fg7 extends bg0 implements gr7 {
         return s1(0).Z3;
     }
 
-    public static TLRPC.TL_wallPaperSettings d2(usb usbVar) {
+    public static TLRPC.TL_wallPaperSettings d2(xsb xsbVar) {
         TLRPC.TL_wallPaperSettings tL_wallPaperSettings = new TLRPC.TL_wallPaperSettings();
-        tL_wallPaperSettings.blur = usbVar.i;
-        tL_wallPaperSettings.motion = usbVar.j;
-        int i = usbVar.d;
+        tL_wallPaperSettings.blur = xsbVar.i;
+        tL_wallPaperSettings.motion = xsbVar.j;
+        int i = xsbVar.d;
         if (i != 0) {
             tL_wallPaperSettings.background_color = i & 16777215;
             int i2 = tL_wallPaperSettings.flags;
-            tL_wallPaperSettings.intensity = (int) (usbVar.k * 100.0f);
+            tL_wallPaperSettings.intensity = (int) (xsbVar.k * 100.0f);
             tL_wallPaperSettings.flags = i2 | 9;
         } else {
-            float f = usbVar.k;
+            float f = xsbVar.k;
             if (f > 0.0f) {
                 tL_wallPaperSettings.intensity = (int) (f * 100.0f);
                 tL_wallPaperSettings.flags |= 8;
             }
         }
-        int i3 = usbVar.e;
+        int i3 = xsbVar.e;
         if (i3 != 0) {
             tL_wallPaperSettings.second_background_color = i3 & 16777215;
-            tL_wallPaperSettings.rotation = gl.r1(usbVar.h, true);
+            tL_wallPaperSettings.rotation = gl.r1(xsbVar.h, true);
             tL_wallPaperSettings.flags |= 16;
         }
-        int i4 = usbVar.f;
+        int i4 = xsbVar.f;
         if (i4 != 0) {
             tL_wallPaperSettings.third_background_color = i4 & 16777215;
             tL_wallPaperSettings.flags |= 32;
         }
-        int i5 = usbVar.g;
+        int i5 = xsbVar.g;
         if (i5 != 0) {
             tL_wallPaperSettings.fourth_background_color = i5 & 16777215;
             tL_wallPaperSettings.flags |= 64;
@@ -1199,16 +1199,16 @@ public final class fg7 extends bg0 implements gr7 {
     public static void f5(String str, e eVar) {
         if (eVar != null && eVar.getParentActivity() != null) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, eVar.getResourceProvider(), eVar.getParentActivity());
-            String M0 = ue6.M0(2131751411, null);
+            String M0 = ve6.M0(2131751411, null);
             hd hdVar = alertDialog$Builder.a;
             hdVar.S = M0;
             HashMap hashMap = new HashMap();
-            int i = zsb.L5;
+            int i = ctb.L5;
             hashMap.put("info1", Integer.valueOf(eVar.getThemedColor(i)));
             hashMap.put("info2", Integer.valueOf(eVar.getThemedColor(i)));
             alertDialog$Builder.l(2131624110, 52, eVar.getThemedColor(i), hashMap);
             hdVar.X = true;
-            alertDialog$Builder.j(ue6.M0(2131751998, null), null);
+            alertDialog$Builder.j(ve6.M0(2131751998, null), null);
             hdVar.U = str;
             eVar.showDialog(hdVar);
         }
@@ -1219,7 +1219,7 @@ public final class fg7 extends bg0 implements gr7 {
             if (chat.access_hash == 0 && chat.fromMessageDialogId != 0 && chat.fromMessageId != 0) {
                 TLRPC.TL_inputChannelFromMessage tL_inputChannelFromMessage = new TLRPC.TL_inputChannelFromMessage();
                 tL_inputChannelFromMessage.channel_id = chat.id;
-                tL_inputChannelFromMessage.peer = s1(yfc.t0).j1(chat.fromMessageDialogId);
+                tL_inputChannelFromMessage.peer = s1(bgc.t0).j1(chat.fromMessageDialogId);
                 tL_inputChannelFromMessage.msg_id = chat.fromMessageId;
                 return tL_inputChannelFromMessage;
             }
@@ -1259,7 +1259,7 @@ public final class fg7 extends bg0 implements gr7 {
             if (chat != null && chat.access_hash == 0 && chat.fromMessageDialogId != 0 && chat.fromMessageId != 0) {
                 TLRPC.TL_inputPeerChannelFromMessage tL_inputPeerChannelFromMessage = new TLRPC.TL_inputPeerChannelFromMessage();
                 tL_inputPeerChannelFromMessage.channel_id = chat.id;
-                tL_inputPeerChannelFromMessage.peer = s1(yfc.t0).j1(chat.fromMessageDialogId);
+                tL_inputPeerChannelFromMessage.peer = s1(bgc.t0).j1(chat.fromMessageDialogId);
                 tL_inputPeerChannelFromMessage.msg_id = chat.fromMessageId;
                 return tL_inputPeerChannelFromMessage;
             }
@@ -1277,7 +1277,7 @@ public final class fg7 extends bg0 implements gr7 {
         if (user != null && user.access_hash == 0 && user.fromMessageDialogId != 0 && user.fromMessageId != 0) {
             TLRPC.TL_inputPeerUserFromMessage tL_inputPeerUserFromMessage = new TLRPC.TL_inputPeerUserFromMessage();
             tL_inputPeerUserFromMessage.user_id = user.id;
-            tL_inputPeerUserFromMessage.peer = s1(yfc.t0).j1(user.fromMessageDialogId);
+            tL_inputPeerUserFromMessage.peer = s1(bgc.t0).j1(user.fromMessageDialogId);
             tL_inputPeerUserFromMessage.msg_id = user.fromMessageId;
             return tL_inputPeerUserFromMessage;
         }
@@ -1314,9 +1314,9 @@ public final class fg7 extends bg0 implements gr7 {
     public static TLRPC.TL_emojiStatusCollectible p0(TL_stars.TL_starGiftUnique tL_starGiftUnique) {
         TLRPC.TL_emojiStatusCollectible tL_emojiStatusCollectible = new TLRPC.TL_emojiStatusCollectible();
         tL_emojiStatusCollectible.collectible_id = tL_starGiftUnique.id;
-        TL_stars.starGiftAttributeModel stargiftattributemodel = (TL_stars.starGiftAttributeModel) f2b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributeModel.class);
-        TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = (TL_stars.starGiftAttributeBackdrop) f2b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributeBackdrop.class);
-        TL_stars.starGiftAttributePattern stargiftattributepattern = (TL_stars.starGiftAttributePattern) f2b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributePattern.class);
+        TL_stars.starGiftAttributeModel stargiftattributemodel = (TL_stars.starGiftAttributeModel) i2b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributeModel.class);
+        TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = (TL_stars.starGiftAttributeBackdrop) i2b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributeBackdrop.class);
+        TL_stars.starGiftAttributePattern stargiftattributepattern = (TL_stars.starGiftAttributePattern) i2b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributePattern.class);
         tL_emojiStatusCollectible.title = tL_starGiftUnique.title + " #" + tL_starGiftUnique.num;
         if (stargiftattributemodel != null) {
             tL_emojiStatusCollectible.document_id = stargiftattributemodel.document.id;
@@ -1333,15 +1333,15 @@ public final class fg7 extends bg0 implements gr7 {
         return tL_emojiStatusCollectible;
     }
 
-    public static TLRPC.InputWallPaper r1(usb usbVar) {
-        if (usbVar.l > 0) {
+    public static TLRPC.InputWallPaper r1(xsb xsbVar) {
+        if (xsbVar.l > 0) {
             TLRPC.TL_inputWallPaper tL_inputWallPaper = new TLRPC.TL_inputWallPaper();
-            tL_inputWallPaper.id = usbVar.l;
-            tL_inputWallPaper.access_hash = usbVar.m;
+            tL_inputWallPaper.id = xsbVar.l;
+            tL_inputWallPaper.access_hash = xsbVar.m;
             return tL_inputWallPaper;
         }
         TLRPC.TL_inputWallPaperSlug tL_inputWallPaperSlug = new TLRPC.TL_inputWallPaperSlug();
-        tL_inputWallPaperSlug.slug = usbVar.c;
+        tL_inputWallPaperSlug.slug = xsbVar.c;
         return tL_inputWallPaperSlug;
     }
 
@@ -1464,28 +1464,28 @@ public final class fg7 extends bg0 implements gr7 {
             tL_messages_editChatTitle2.title = str;
             tL_messages_editChatTitle = tL_messages_editChatTitle2;
         }
-        getConnectionsManager().sendRequest(tL_messages_editChatTitle, new vx3(this, vo2Var, (byte) 29), 64);
+        getConnectionsManager().sendRequest(tL_messages_editChatTitle, new wx3(this, vo2Var, (byte) 29), 64);
     }
 
     public final void A0() {
-        ui7 messagesStorage = getMessagesStorage();
+        vi7 messagesStorage = getMessagesStorage();
         messagesStorage.I();
         int i = messagesStorage.w;
-        ui7 messagesStorage2 = getMessagesStorage();
+        vi7 messagesStorage2 = getMessagesStorage();
         messagesStorage2.I();
         int i2 = messagesStorage2.r;
-        ui7 messagesStorage3 = getMessagesStorage();
+        vi7 messagesStorage3 = getMessagesStorage();
         messagesStorage3.I();
         int i3 = messagesStorage3.n;
-        ui7 messagesStorage4 = getMessagesStorage();
+        vi7 messagesStorage4 = getMessagesStorage();
         messagesStorage4.I();
         A4(true, i, i2, i3, messagesStorage4.s);
-        lt7 notificationsController = getNotificationsController();
+        ot7 notificationsController = getNotificationsController();
         notificationsController.getClass();
         if (Build.VERSION.SDK_INT < 26) {
             return;
         }
-        lt7.l0.c(new ys7(notificationsController, (byte) 7));
+        ot7.l0.c(new bt7(notificationsController, (byte) 7));
     }
 
     public final String A1(long j, boolean z) {
@@ -1493,9 +1493,9 @@ public final class fg7 extends bg0 implements gr7 {
         if (j >= 0) {
             TLRPC.User X1 = X1(Long.valueOf(j));
             if (z) {
-                return gl.D2(gl.B2(lgc.k(X1, true)));
+                return gl.D2(gl.B2(ogc.k(X1, true)));
             }
-            return gl.D2(gl.B2(lgc.r(X1)));
+            return gl.D2(gl.B2(ogc.r(X1)));
         }
         TLRPC.Chat M0 = M0(Long.valueOf(-j));
         if (M0 == null) {
@@ -1543,27 +1543,27 @@ public final class fg7 extends bg0 implements gr7 {
         long j3;
         ArrayList l;
         int i = (j2 > 0L ? 1 : (j2 == 0L ? 0 : -1));
-        s3c s3cVar = this.h4;
+        v3c v3cVar = this.h4;
         if (i == 0) {
             TLRPC.Dialog dialog = (TLRPC.Dialog) this.R.f(j);
             if (dialog != null) {
                 dialog.unread_poll_votes_count = 0;
             }
-            if ((v2(j) || C2(j)) && (l = s3cVar.l((j3 = -j))) != null) {
+            if ((v2(j) || C2(j)) && (l = v3cVar.l((j3 = -j))) != null) {
                 for (int i2 = 0; i2 < l.size(); i2++) {
                     TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) l.get(i2);
                     if (tL_forumTopic != null) {
                         tL_forumTopic.unread_poll_votes_count = 0;
                     }
                 }
-                s3cVar.y(j3, true);
+                v3cVar.y(j3, true);
             }
         } else {
             long j4 = -j;
-            TLRPC.TL_forumTopic f = s3cVar.f(j4, j2);
+            TLRPC.TL_forumTopic f = v3cVar.f(j4, j2);
             if (f != null && f.unread_poll_votes_count > 0) {
                 f.unread_poll_votes_count = 0;
-                s3cVar.y(j4, true);
+                v3cVar.y(j4, true);
             }
         }
         getMessagesStorage().j2(0, j, j2, false);
@@ -1574,7 +1574,7 @@ public final class fg7 extends bg0 implements gr7 {
             tL_messages_readPollVotes.flags |= 1;
         }
         getConnectionsManager().sendRequest(tL_messages_readPollVotes, new ag2((byte) 0));
-        kr7.f(this.currentAccount).k(2, 1048576);
+        nr7.f(this.currentAccount).k(2, 1048576);
     }
 
     public final void A4(boolean r23, final int r24, final int r25, final int r26, final int r27) {
@@ -1606,7 +1606,7 @@ public final class fg7 extends bg0 implements gr7 {
             }
         }
         getMessagesStorage().z1();
-        getNotificationCenter().k(kr7.N2, new Object[0]);
+        getNotificationCenter().k(nr7.N2, new Object[0]);
         O1().x.b();
     }
 
@@ -1618,7 +1618,7 @@ public final class fg7 extends bg0 implements gr7 {
             q0(1, zArr);
             if (zArr[0]) {
                 h5(null);
-                getNotificationCenter().k(kr7.r, new Object[0]);
+                getNotificationCenter().k(nr7.r, new Object[0]);
             }
         }
         getNotificationCenter().k(2, 0);
@@ -1653,7 +1653,7 @@ public final class fg7 extends bg0 implements gr7 {
                 ArrayList arrayList = new ArrayList();
                 ArrayList arrayList2 = new ArrayList();
                 arrayList2.add(tL_messageService);
-                arrayList.add(new z77(this.currentAccount, tL_messageService, true, false));
+                arrayList.add(new a87(this.currentAccount, tL_messageService, true, false));
                 getMessagesStorage().k1(arrayList2, true, true, false, 0, false, 0, 0L);
                 gl.d3(new za7(this, j, arrayList, (byte) 3));
             }
@@ -1681,27 +1681,27 @@ public final class fg7 extends bg0 implements gr7 {
         long j3;
         ArrayList l;
         int i = (j2 > 0L ? 1 : (j2 == 0L ? 0 : -1));
-        s3c s3cVar = this.h4;
+        v3c v3cVar = this.h4;
         if (i == 0) {
             TLRPC.Dialog dialog = (TLRPC.Dialog) this.R.f(j);
             if (dialog != null) {
                 dialog.unread_reactions_count = 0;
             }
-            if ((v2(j) || C2(j)) && (l = s3cVar.l((j3 = -j))) != null) {
+            if ((v2(j) || C2(j)) && (l = v3cVar.l((j3 = -j))) != null) {
                 for (int i2 = 0; i2 < l.size(); i2++) {
                     TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) l.get(i2);
                     if (tL_forumTopic != null) {
                         tL_forumTopic.unread_reactions_count = 0;
                     }
                 }
-                s3cVar.y(j3, true);
+                v3cVar.y(j3, true);
             }
         } else {
             long j4 = -j;
-            TLRPC.TL_forumTopic f = s3cVar.f(j4, j2);
+            TLRPC.TL_forumTopic f = v3cVar.f(j4, j2);
             if (f != null && f.unread_reactions_count > 0) {
                 f.unread_reactions_count = 0;
-                s3cVar.y(j4, true);
+                v3cVar.y(j4, true);
             }
         }
         getMessagesStorage().k2(0, j, j2, false);
@@ -1717,7 +1717,7 @@ public final class fg7 extends bg0 implements gr7 {
             }
         }
         getConnectionsManager().sendRequest(tL_messages_readReactions, new ag2((byte) 0));
-        kr7.f(this.currentAccount).k(2, 1048576);
+        nr7.f(this.currentAccount).k(2, 1048576);
     }
 
     public final boolean B4(long j) {
@@ -1753,8 +1753,8 @@ public final class fg7 extends bg0 implements gr7 {
         String M06;
         int i3;
         String a0;
-        fl6 fl6Var = new fl6();
-        fl6 fl6Var2 = new fl6();
+        gl6 gl6Var = new gl6();
+        gl6 gl6Var2 = new gl6();
         Iterator it3 = this.W.entrySet().iterator();
         while (true) {
             int i4 = 1;
@@ -1767,10 +1767,10 @@ public final class fg7 extends bg0 implements gr7 {
                     Map.Entry entry2 = (Map.Entry) it4.next();
                     Integer num = (Integer) entry2.getKey();
                     ArrayList arrayList = (ArrayList) entry2.getValue();
-                    fl6 fl6Var3 = new fl6();
-                    fl6 fl6Var4 = new fl6();
-                    fl6Var.k(l.longValue(), fl6Var3);
-                    fl6Var2.k(l.longValue(), fl6Var4);
+                    gl6 gl6Var3 = new gl6();
+                    gl6 gl6Var4 = new gl6();
+                    gl6Var.k(l.longValue(), gl6Var3);
+                    gl6Var2.k(l.longValue(), gl6Var4);
                     if (l.longValue() <= 0 && !B && arrayList.size() != i4) {
                         StringBuilder sb = new StringBuilder();
                         int size = arrayList.size();
@@ -1806,15 +1806,15 @@ public final class fg7 extends bg0 implements gr7 {
                         }
                         if (sb.length() != 0) {
                             if (i3 == 1) {
-                                a0 = ue6.a0("IsTypingGroup", null, 2131748834, sb.toString());
+                                a0 = ve6.a0("IsTypingGroup", null, 2131748834, sb.toString());
                             } else if (arrayList.size() > 2) {
                                 try {
-                                    a0 = String.format(ue6.J0(arrayList.size() - 2, "AndMoreTypingGroup"), sb.toString(), Integer.valueOf(arrayList.size() - 2));
+                                    a0 = String.format(ve6.J0(arrayList.size() - 2, "AndMoreTypingGroup"), sb.toString(), Integer.valueOf(arrayList.size() - 2));
                                 } catch (Exception unused) {
                                     a0 = "LOC_ERR: AndMoreTypingGroup";
                                 }
                             } else {
-                                a0 = ue6.a0("AreTypingGroup", null, 2131754106, sb.toString());
+                                a0 = ve6.a0("AreTypingGroup", null, 2131754106, sb.toString());
                             }
                             str = a0;
                             i2 = 0;
@@ -1836,96 +1836,96 @@ public final class fg7 extends bg0 implements gr7 {
                             TLRPC.SendMessageAction sendMessageAction = xf7Var.c;
                             if (sendMessageAction instanceof TLRPC.TL_sendMessageRecordAudioAction) {
                                 if (z) {
-                                    M06 = ue6.a0("IsRecordingAudio", null, 2131748845, Z1(X12));
+                                    M06 = ve6.a0("IsRecordingAudio", null, 2131748845, Z1(X12));
                                 } else {
-                                    M06 = ue6.M0(2131746070, null);
+                                    M06 = ve6.M0(2131746070, null);
                                 }
                                 str = M06;
                                 i = 1;
                             } else {
                                 if (sendMessageAction instanceof TLRPC.TL_sendMessageRecordRoundAction) {
                                     if (z) {
-                                        M05 = ue6.a0("IsRecordingRound", null, 2131748844, Z1(X12));
+                                        M05 = ve6.a0("IsRecordingRound", null, 2131748844, Z1(X12));
                                     } else {
-                                        M05 = ue6.M0(2131746069, null);
+                                        M05 = ve6.M0(2131746069, null);
                                     }
                                     str = M05;
                                 } else if (sendMessageAction instanceof TLRPC.TL_sendMessageUploadRoundAction) {
                                     if (z) {
-                                        str = ue6.a0("IsSendingVideo", null, 2131748836, Z1(X12));
+                                        str = ve6.a0("IsSendingVideo", null, 2131748836, Z1(X12));
                                     } else {
-                                        str = ue6.M0(2131745295, null);
+                                        str = ve6.M0(2131745295, null);
                                     }
                                 } else {
                                     if (sendMessageAction instanceof TLRPC.TL_sendMessageUploadAudioAction) {
                                         if (z) {
-                                            M04 = ue6.a0("IsSendingAudio", null, 2131748840, Z1(X12));
+                                            M04 = ve6.a0("IsSendingAudio", null, 2131748840, Z1(X12));
                                         } else {
-                                            M04 = ue6.M0(2131745302, null);
+                                            M04 = ve6.M0(2131745302, null);
                                         }
                                     } else if (sendMessageAction instanceof TLRPC.TL_sendMessageUploadVideoAction) {
                                         if (z) {
-                                            M04 = ue6.a0("IsSendingVideo", null, 2131748836, Z1(X12));
+                                            M04 = ve6.a0("IsSendingVideo", null, 2131748836, Z1(X12));
                                         } else {
-                                            M04 = ue6.M0(2131745295, null);
+                                            M04 = ve6.M0(2131745295, null);
                                         }
                                     } else if (sendMessageAction instanceof TLRPC.TL_sendMessageRecordVideoAction) {
                                         if (z) {
-                                            M04 = ue6.a0("IsRecordingVideo", null, 2131748843, Z1(X12));
+                                            M04 = ve6.a0("IsRecordingVideo", null, 2131748843, Z1(X12));
                                         } else {
-                                            M04 = ue6.M0(2131746066, null);
+                                            M04 = ve6.M0(2131746066, null);
                                         }
                                     } else if (sendMessageAction instanceof TLRPC.TL_sendMessageUploadDocumentAction) {
                                         if (z) {
-                                            M04 = ue6.a0("IsSendingFile", null, 2131748839, Z1(X12));
+                                            M04 = ve6.a0("IsSendingFile", null, 2131748839, Z1(X12));
                                         } else {
-                                            M04 = ue6.M0(2131745301, null);
+                                            M04 = ve6.M0(2131745301, null);
                                         }
                                     } else if (sendMessageAction instanceof TLRPC.TL_sendMessageUploadPhotoAction) {
                                         if (z) {
-                                            M04 = ue6.a0("IsSendingPhoto", null, 2131748837, Z1(X12));
+                                            M04 = ve6.a0("IsSendingPhoto", null, 2131748837, Z1(X12));
                                         } else {
-                                            M04 = ue6.M0(2131745298, null);
+                                            M04 = ve6.M0(2131745298, null);
                                         }
                                     } else if (sendMessageAction instanceof TLRPC.TL_sendMessageGamePlayAction) {
                                         if (z) {
-                                            M03 = ue6.a0("IsSendingGame", null, 2131748838, Z1(X12));
+                                            M03 = ve6.a0("IsSendingGame", null, 2131748838, Z1(X12));
                                         } else {
-                                            M03 = ue6.M0(2131745300, null);
+                                            M03 = ve6.M0(2131745300, null);
                                         }
                                         i = 3;
                                         str = M03;
                                     } else {
                                         if (sendMessageAction instanceof TLRPC.TL_sendMessageGeoLocationAction) {
                                             if (z) {
-                                                M0 = ue6.a0("IsSelectingLocation", null, 2131748841, Z1(X12));
+                                                M0 = ve6.a0("IsSelectingLocation", null, 2131748841, Z1(X12));
                                             } else {
-                                                M0 = ue6.M0(2131745366, null);
+                                                M0 = ve6.M0(2131745366, null);
                                             }
                                         } else if (sendMessageAction instanceof TLRPC.TL_sendMessageChooseContactAction) {
                                             if (z) {
-                                                M0 = ue6.a0("IsSelectingContact", null, 2131748842, Z1(X12));
+                                                M0 = ve6.a0("IsSelectingContact", null, 2131748842, Z1(X12));
                                             } else {
-                                                M0 = ue6.M0(2131745367, null);
+                                                M0 = ve6.M0(2131745367, null);
                                             }
                                         } else {
                                             if (sendMessageAction instanceof TLRPC.TL_sendMessageEmojiInteractionSeen) {
                                                 String str2 = ((TLRPC.TL_sendMessageEmojiInteractionSeen) sendMessageAction).emoticon;
                                                 if (z) {
-                                                    M02 = ue6.a0("IsEnjoyngAnimations", null, 2131748846, Z1(X12), str2);
+                                                    M02 = ve6.a0("IsEnjoyngAnimations", null, 2131748846, Z1(X12), str2);
                                                 } else {
-                                                    M02 = ue6.a0("EnjoyngAnimations", null, 2131751082, str2);
+                                                    M02 = ve6.a0("EnjoyngAnimations", null, 2131751082, str2);
                                                 }
                                             } else if (sendMessageAction instanceof TLRPC.TL_sendMessageChooseStickerAction) {
                                                 if (z) {
-                                                    M02 = ue6.a0("IsChoosingSticker", null, 2131748847, Z1(X12));
+                                                    M02 = ve6.a0("IsChoosingSticker", null, 2131748847, Z1(X12));
                                                 } else {
-                                                    M02 = ue6.M0(2131752063, null);
+                                                    M02 = ve6.M0(2131752063, null);
                                                 }
                                             } else if (z) {
-                                                M0 = ue6.a0("IsTypingGroup", null, 2131748834, Z1(X12));
+                                                M0 = ve6.a0("IsTypingGroup", null, 2131748834, Z1(X12));
                                             } else {
-                                                M0 = ue6.M0(2131743565, null);
+                                                M0 = ve6.M0(2131743565, null);
                                             }
                                             str = M02;
                                             i = 5;
@@ -1946,28 +1946,28 @@ public final class fg7 extends bg0 implements gr7 {
                         }
                     }
                     if (str != null) {
-                        Paint paint = zsb.F0;
+                        Paint paint = ctb.F0;
                         if (paint == null) {
                             paint = new Paint();
                             paint.setTypeface(gl.o());
                             paint.setTextSize(gl.M(14.0f));
                         }
-                        fl6Var3.k(num.intValue(), yw3.m(str, paint.getFontMetricsInt(), false, null, 0));
-                        fl6Var4.k(num.intValue(), Integer.valueOf(i2));
+                        gl6Var3.k(num.intValue(), zw3.m(str, paint.getFontMetricsInt(), false, null, 0));
+                        gl6Var4.k(num.intValue(), Integer.valueOf(i2));
                     }
                     it3 = it;
                     it4 = it2;
                     i4 = 1;
                 }
             } else {
-                this.c0 = fl6Var.m();
-                gl.d3(new na7(this, fl6Var, fl6Var2, (byte) 1));
+                this.c0 = gl6Var.m();
+                gl.d3(new na7(this, gl6Var, gl6Var2, (byte) 1));
                 return;
             }
         }
     }
 
-    public final boolean C(Bundle bundle, e eVar, z77 z77Var, rq1 rq1Var) {
+    public final boolean C(Bundle bundle, e eVar, a87 a87Var, rq1 rq1Var) {
         TLRPC.User user;
         TLRPC.Chat chat;
         String E1;
@@ -1996,8 +1996,8 @@ public final class fg7 extends bg0 implements gr7 {
                 if (E1 != null) {
                     f5(E1, eVar);
                     return false;
-                } else if (i != 0 && z77Var != null && chat != null && chat.access_hash == 0) {
-                    long B0 = z77.B0(z77Var.k);
+                } else if (i != 0 && a87Var != null && chat != null && chat.access_hash == 0) {
+                    long B0 = a87.B0(a87Var.k);
                     if (!bh3.B(B0)) {
                         if (rq1Var != null) {
                             rq1Var.d();
@@ -2013,11 +2013,11 @@ public final class fg7 extends bg0 implements gr7 {
                             TLRPC.Chat M0 = M0(Long.valueOf(-B0));
                             TLRPC.TL_channels_getMessages tL_channels_getMessages = new TLRPC.TL_channels_getMessages();
                             tL_channels_getMessages.channel = i1(M0);
-                            tL_channels_getMessages.id.add(Integer.valueOf(z77Var.e1()));
+                            tL_channels_getMessages.id.add(Integer.valueOf(a87Var.e1()));
                             tL_messages_getMessages = tL_channels_getMessages;
                         } else {
                             TLRPC.TL_messages_getMessages tL_messages_getMessages2 = new TLRPC.TL_messages_getMessages();
-                            tL_messages_getMessages2.id.add(Integer.valueOf(z77Var.e1()));
+                            tL_messages_getMessages2.id.add(Integer.valueOf(a87Var.e1()));
                             tL_messages_getMessages = tL_messages_getMessages2;
                         }
                         int sendRequest = getConnectionsManager().sendRequest(tL_messages_getMessages, new tn0(this, (Object) hdVar, (Object) rq1Var, (Object) eVar, (Object) bundle, (byte) 11));
@@ -2027,14 +2027,14 @@ public final class fg7 extends bg0 implements gr7 {
                             hdVar.show();
                             return false;
                         }
-                        rq1Var.b = new j95(this, sendRequest, eVar, (byte) 12);
+                        rq1Var.b = new k95(this, sendRequest, eVar, (byte) 12);
                         rq1Var.d();
                         return false;
                     }
                     return true;
-                } else if (i != 0 && z77Var != null && rq1Var != null) {
+                } else if (i != 0 && a87Var != null && rq1Var != null) {
                     rq1Var.d();
-                    rq1Var.b = r0(-j2, i, new un3(rq1Var, eVar, bundle, (byte) 21));
+                    rq1Var.b = r0(-j2, i, new vn3(rq1Var, eVar, bundle, (byte) 21));
                     return false;
                 } else {
                     return true;
@@ -2051,17 +2051,17 @@ public final class fg7 extends bg0 implements gr7 {
         if (j == j2) {
             return "";
         }
-        fl6 fl6Var = (fl6) this.q1.f(j);
-        if (fl6Var != null && (channelParticipant2 = (TLRPC.ChannelParticipant) fl6Var.f(j2)) != null) {
+        gl6 gl6Var = (gl6) this.q1.f(j);
+        if (gl6Var != null && (channelParticipant2 = (TLRPC.ChannelParticipant) gl6Var.f(j2)) != null) {
             String str = channelParticipant2.rank;
             if (str != null) {
                 return str;
             }
             if (channelParticipant2 instanceof TLRPC.TL_channelParticipantCreator) {
-                return ue6.M0(2131752164, null);
+                return ve6.M0(2131752164, null);
             }
             if (channelParticipant2 instanceof TLRPC.TL_channelParticipantAdmin) {
-                return ue6.M0(2131752165, null);
+                return ve6.M0(2131752165, null);
             }
         }
         TLRPC.ChatFull N0 = N0(j);
@@ -2081,10 +2081,10 @@ public final class fg7 extends bg0 implements gr7 {
                         return channelParticipant.rank;
                     }
                     if (chatParticipant instanceof TLRPC.TL_chatParticipantCreator) {
-                        return ue6.M0(2131752164, null);
+                        return ve6.M0(2131752164, null);
                     }
                     if (chatParticipant instanceof TLRPC.TL_chatParticipantAdmin) {
-                        return ue6.M0(2131752165, null);
+                        return ve6.M0(2131752165, null);
                     }
                 } else {
                     i++;
@@ -2095,13 +2095,13 @@ public final class fg7 extends bg0 implements gr7 {
     }
 
     public final CharSequence C1(long j, long j2, boolean z) {
-        fl6 fl6Var;
+        gl6 gl6Var;
         TLRPC.User X1;
         TLRPC.UserStatus userStatus;
-        if ((z && bh3.D(j) && (X1 = X1(Long.valueOf(j))) != null && (userStatus = X1.status) != null && userStatus.expires < 0) || (fl6Var = (fl6) this.X.f(j)) == null) {
+        if ((z && bh3.D(j) && (X1 = X1(Long.valueOf(j))) != null && (userStatus = X1.status) != null && userStatus.expires < 0) || (gl6Var = (gl6) this.X.f(j)) == null) {
             return null;
         }
-        return (CharSequence) fl6Var.f(j2);
+        return (CharSequence) gl6Var.f(j2);
     }
 
     public final boolean C2(long j) {
@@ -2119,7 +2119,7 @@ public final class fg7 extends bg0 implements gr7 {
         if (tL_chatAdminRights != null) {
             TLRPC.TL_chatAdminRights tL_chatAdminRights2 = null;
             if (chat != null && user != null) {
-                if (lgc.D(user)) {
+                if (ogc.D(user)) {
                     tL_chatAdminRights2 = chat.admin_rights;
                 } else {
                     TLRPC.ChatFull N0 = N0(chat.id);
@@ -2155,30 +2155,30 @@ public final class fg7 extends bg0 implements gr7 {
         return true;
     }
 
-    public final void C4(z77 z77Var) {
+    public final void C4(a87 a87Var) {
         long j;
-        if (z77Var == null) {
+        if (a87Var == null) {
             return;
         }
-        ui7 messagesStorage = getMessagesStorage();
-        long B0 = z77.B0(z77Var.k);
-        int P0 = z77Var.P0();
+        vi7 messagesStorage = getMessagesStorage();
+        long B0 = a87.B0(a87Var.k);
+        int P0 = a87Var.P0();
         messagesStorage.getClass();
-        fl6 fl6Var = new fl6(1);
+        gl6 gl6Var = new gl6(1);
         ArrayList arrayList = new ArrayList(1);
         arrayList.add(Integer.valueOf(P0));
-        fl6Var.k(B0, arrayList);
-        messagesStorage.J(new kd7((Object) messagesStorage, (Object) fl6Var, false, (byte) 2));
+        gl6Var.k(B0, arrayList);
+        messagesStorage.J(new kd7((Object) messagesStorage, (Object) gl6Var, false, (byte) 2));
         TL_ephemeral.TL_deleteMessage tL_deleteMessage = new TL_ephemeral.TL_deleteMessage();
-        tL_deleteMessage.peer = j1(z77.B0(z77Var.k));
-        TLRPC.Message message = z77Var.k;
+        tL_deleteMessage.peer = j1(a87.B0(a87Var.k));
+        TLRPC.Message message = a87Var.k;
         if (message != null) {
             j = message.ephemeralReceiverBotId;
         } else {
             j = 0;
         }
         tL_deleteMessage.receiver_id = o1(j);
-        tL_deleteMessage.id = z77Var.P0();
+        tL_deleteMessage.id = a87Var.P0();
         getConnectionsManager().sendRequestTyped(tL_deleteMessage, new aq0((byte) 0));
     }
 
@@ -2198,9 +2198,9 @@ public final class fg7 extends bg0 implements gr7 {
             while (i2 < size) {
                 Object obj = arrayList.get(i2);
                 i2++;
-                z77 z77Var = (z77) obj;
-                if (z77Var.p3() && !arrayList2.contains(Long.valueOf(z77Var.k.from_id.user_id))) {
-                    arrayList2.add(Long.valueOf(z77Var.k.from_id.user_id));
+                a87 a87Var = (a87) obj;
+                if (a87Var.p3() && !arrayList2.contains(Long.valueOf(a87Var.k.from_id.user_id))) {
+                    arrayList2.add(Long.valueOf(a87Var.k.from_id.user_id));
                 }
             }
             ConcurrentHashMap concurrentHashMap2 = (ConcurrentHashMap) concurrentHashMap.get(Long.valueOf(j));
@@ -2268,7 +2268,7 @@ public final class fg7 extends bg0 implements gr7 {
                 }
                 break;
         }
-        int i = kr7.U;
+        int i = nr7.U;
         switch (c) {
             case 0:
                 getNotificationCenter().k(i, Long.valueOf(j), 2);
@@ -2302,11 +2302,11 @@ public final class fg7 extends bg0 implements gr7 {
     }
 
     public final Integer D1(long j, long j2) {
-        fl6 fl6Var = (fl6) this.Y.f(j);
-        if (fl6Var == null) {
+        gl6 gl6Var = (gl6) this.Y.f(j);
+        if (gl6Var == null) {
             return null;
         }
-        return (Integer) fl6Var.f(j2);
+        return (Integer) gl6Var.f(j2);
     }
 
     public final boolean D2(long j) {
@@ -2351,8 +2351,8 @@ public final class fg7 extends bg0 implements gr7 {
         }
         String str2 = str;
         M0(Long.valueOf(j));
-        fl6 fl6Var = (fl6) this.q1.f(j);
-        if (fl6Var != null && (channelParticipant = (TLRPC.ChannelParticipant) fl6Var.f(j2)) != null) {
+        gl6 gl6Var = (gl6) this.q1.f(j);
+        if (gl6Var != null && (channelParticipant = (TLRPC.ChannelParticipant) gl6Var.f(j2)) != null) {
             channelParticipant.rank = str2;
         }
         TLRPC.ChatFull N0 = N0(j);
@@ -2372,22 +2372,22 @@ public final class fg7 extends bg0 implements gr7 {
                 }
             }
         }
-        kr7.f(this.currentAccount).k(2, 0);
-        kr7.f(this.currentAccount).k(kr7.Y3, Long.valueOf(j), Long.valueOf(j2), str2);
-        ui7 a0 = ui7.a0(this.currentAccount);
-        a0.a.c(new zg7(a0, -j, j2, str2, (byte) 0));
+        nr7.f(this.currentAccount).k(2, 0);
+        nr7.f(this.currentAccount).k(nr7.Y3, Long.valueOf(j), Long.valueOf(j2), str2);
+        vi7 a0 = vi7.a0(this.currentAccount);
+        a0.a.c(new ah7(a0, -j, j2, str2, (byte) 0));
     }
 
     public final void E(long j, boolean z) {
         TLRPC.Chat M0 = M0(Long.valueOf(j));
         if (ae2.T(M0) && !M0.creator) {
-            fl6 fl6Var = this.R0;
-            if (fl6Var.h(j) < 0) {
+            gl6 gl6Var = this.R0;
+            if (gl6Var.h(j) < 0) {
                 if (ae2.p0(M0)) {
                     z = false;
                 }
                 boolean z2 = z;
-                fl6Var.k(j, Boolean.TRUE);
+                gl6Var.k(j, Boolean.TRUE);
                 TLRPC.TL_channels_getParticipant tL_channels_getParticipant = new TLRPC.TL_channels_getParticipant();
                 tL_channels_getParticipant.channel = h1(j);
                 tL_channels_getParticipant.participant = j1(getUserConfig().e());
@@ -2456,7 +2456,7 @@ public final class fg7 extends bg0 implements gr7 {
     }
 
     public final void E4(Object obj, TLRPC.Document document) {
-        if (obj != null && z77.s3(document, false)) {
+        if (obj != null && a87.s3(document, false)) {
             TLRPC.TL_messages_saveGif tL_messages_saveGif = new TLRPC.TL_messages_saveGif();
             TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
             tL_messages_saveGif.id = tL_inputDocument;
@@ -2468,7 +2468,7 @@ public final class fg7 extends bg0 implements gr7 {
                 tL_inputDocument.file_reference = new byte[0];
             }
             tL_messages_saveGif.unsave = false;
-            getConnectionsManager().sendRequest(tL_messages_saveGif, new k95(this, obj, tL_messages_saveGif, (byte) 18));
+            getConnectionsManager().sendRequest(tL_messages_saveGif, new l95(this, obj, tL_messages_saveGif, (byte) 18));
         }
     }
 
@@ -2525,19 +2525,19 @@ public final class fg7 extends bg0 implements gr7 {
         }
     }
 
-    public final dy9 F1() {
-        dy9 dy9Var = this.f0;
-        if (dy9Var != null) {
-            return dy9Var;
+    public final gy9 F1() {
+        gy9 gy9Var = this.f0;
+        if (gy9Var != null) {
+            return gy9Var;
         }
         synchronized (v5[this.currentAccount]) {
-            dy9 dy9Var2 = this.f0;
-            if (dy9Var2 != null) {
-                return dy9Var2;
+            gy9 gy9Var2 = this.f0;
+            if (gy9Var2 != null) {
+                return gy9Var2;
             }
-            dy9 dy9Var3 = new dy9(this.currentAccount);
-            this.f0 = dy9Var3;
-            return dy9Var3;
+            gy9 gy9Var3 = new gy9(this.currentAccount);
+            this.f0 = gy9Var3;
+            return gy9Var3;
         }
     }
 
@@ -2545,7 +2545,7 @@ public final class fg7 extends bg0 implements gr7 {
         for (int i = 0; i < 2; i++) {
             if (this.N[i] == lf7Var) {
                 h5(null);
-                getNotificationCenter().k(kr7.r, Boolean.TRUE);
+                getNotificationCenter().k(nr7.r, Boolean.TRUE);
                 return;
             }
         }
@@ -2562,7 +2562,7 @@ public final class fg7 extends bg0 implements gr7 {
         SharedPreferences.Editor edit = sharedPreferences.edit();
         int i2 = 2;
         if (peerSettings.business_bot_id != 0) {
-            edit.putLong(rw6.n(j, "dialog_botid"), peerSettings.business_bot_id);
+            edit.putLong(sw6.n(j, "dialog_botid"), peerSettings.business_bot_id);
             edit.putString("dialog_boturl" + j, peerSettings.business_bot_manage_url);
             String str = "dialog_botflags" + j;
             boolean z2 = peerSettings.business_bot_paused;
@@ -2575,15 +2575,15 @@ public final class fg7 extends bg0 implements gr7 {
         } else {
             edit.remove("dialog_botid" + j).remove("dialog_boturl" + j).remove("dialog_botflags" + j);
         }
-        edit.putLong(rw6.n(j, "dialog_bar_paying_"), peerSettings.charge_paid_message_stars);
+        edit.putLong(sw6.n(j, "dialog_bar_paying_"), peerSettings.charge_paid_message_stars);
         if (peerSettings.spam && j > 0 && !r2(j)) {
             objArr = 1;
         } else {
             objArr = null;
         }
         boolean d4 = d4(edit, j, peerSettings.spam);
-        int i3 = kr7.Q0;
-        int i4 = kr7.r;
+        int i3 = nr7.Q0;
+        int i4 = nr7.r;
         if (objArr == null) {
             if (sharedPreferences.getInt("dialog_bar_vis3" + j, 0) == 3) {
                 edit.apply();
@@ -2600,7 +2600,7 @@ public final class fg7 extends bg0 implements gr7 {
             z = false;
         }
         if (r11.a) {
-            StringBuilder o = vo8.o(j, "peer settings loaded for ", " add = ");
+            StringBuilder o = yo8.o(j, "peer settings loaded for ", " add = ");
             o.append(peerSettings.add_contact);
             o.append(" block = ");
             o.append(peerSettings.block_contact);
@@ -2616,9 +2616,9 @@ public final class fg7 extends bg0 implements gr7 {
             o.append(peerSettings.geo_distance);
             o.append(" invite = ");
             o.append(peerSettings.invite_members);
-            zd4.b(o.toString());
+            ae4.b(o.toString());
         }
-        String n = rw6.n(j, "dialog_bar_vis3");
+        String n = sw6.n(j, "dialog_bar_vis3");
         if (z) {
             i2 = 1;
         }
@@ -2636,7 +2636,7 @@ public final class fg7 extends bg0 implements gr7 {
         edit.putInt("dialog_bar_chat_with_date" + j, peerSettings.request_chat_date);
         if (sharedPreferences.getInt("dialog_bar_distance" + j, -1) != -2) {
             if ((peerSettings.flags & 64) != 0) {
-                edit.putInt(rw6.n(j, "dialog_bar_distance"), peerSettings.geo_distance);
+                edit.putInt(sw6.n(j, "dialog_bar_distance"), peerSettings.geo_distance);
             } else {
                 edit.remove("dialog_bar_distance" + j);
             }
@@ -2662,7 +2662,7 @@ public final class fg7 extends bg0 implements gr7 {
     }
 
     public final boolean G(boolean z) {
-        fl6 fl6Var;
+        gl6 gl6Var;
         int i;
         int currentTime = getConnectionsManager().getCurrentTime();
         if ((this.O1 == null && this.P1 == null) || (!z && ((i = this.N1) == 0 || i > currentTime))) {
@@ -2672,19 +2672,19 @@ public final class fg7 extends bg0 implements gr7 {
         if (this.Q1 != null && !z) {
             Utilities.d.a(this.Q1);
         }
-        fl6 fl6Var2 = null;
+        gl6 gl6Var2 = null;
         this.Q1 = null;
-        fl6 fl6Var3 = this.O1;
-        if (fl6Var3 != null) {
-            fl6Var = fl6Var3.clone();
+        gl6 gl6Var3 = this.O1;
+        if (gl6Var3 != null) {
+            gl6Var = gl6Var3.clone();
         } else {
-            fl6Var = null;
+            gl6Var = null;
         }
-        fl6 fl6Var4 = this.P1;
-        if (fl6Var4 != null) {
-            fl6Var2 = fl6Var4.clone();
+        gl6 gl6Var4 = this.P1;
+        if (gl6Var4 != null) {
+            gl6Var2 = gl6Var4.clone();
         }
-        gl.d3(new na7(this, fl6Var, fl6Var2, (byte) 0));
+        gl.d3(new na7(this, gl6Var, gl6Var2, (byte) 0));
         return true;
     }
 
@@ -2735,7 +2735,7 @@ public final class fg7 extends bg0 implements gr7 {
             x01Var.d();
         }
         lc7 lc7Var = new lc7(this, eVar, x01Var, zArr, user, str, z, z2, r9);
-        nv6 mediaDataController = getMediaDataController();
+        ov6 mediaDataController = getMediaDataController();
         long j = user.id;
         HashMap hashMap = mediaDataController.y1;
         TL_bots.BotInfo botInfo = (TL_bots.BotInfo) hashMap.get(j + "_" + j);
@@ -2743,7 +2743,7 @@ public final class fg7 extends bg0 implements gr7 {
         if (user.bot_has_main_app) {
             lc7Var.run();
         } else if (botInfo == null) {
-            nv6 mediaDataController2 = getMediaDataController();
+            ov6 mediaDataController2 = getMediaDataController();
             long j2 = user.id;
             mediaDataController2.J0(j2, j2, false, i, new mc7(this, zArr, botInfoArr, user, i, lc7Var));
         } else {
@@ -3240,7 +3240,7 @@ public final class fg7 extends bg0 implements gr7 {
         }
     }
 
-    public final boolean G5(long j, k99 k99Var, boolean z) {
+    public final boolean G5(long j, m99 m99Var, boolean z) {
         long j2;
         int i;
         if (this.Q4 == null) {
@@ -3257,16 +3257,16 @@ public final class fg7 extends bg0 implements gr7 {
                 TLRPC.TL_messages_savedReactionsTags tL_messages_savedReactionsTags = (TLRPC.TL_messages_savedReactionsTags) this.Q4.f(j2);
                 if (tL_messages_savedReactionsTags == null) {
                     if (j2 != 0) {
-                        fl6 fl6Var = this.Q4;
+                        gl6 gl6Var = this.Q4;
                         tL_messages_savedReactionsTags = new TLRPC.TL_messages_savedReactionsTags();
-                        fl6Var.k(j2, tL_messages_savedReactionsTags);
+                        gl6Var.k(j2, tL_messages_savedReactionsTags);
                     }
                 }
                 int i3 = 0;
                 boolean z3 = false;
                 while (i3 < tL_messages_savedReactionsTags.tags.size()) {
                     TLRPC.TL_savedReactionTag tL_savedReactionTag = tL_messages_savedReactionsTags.tags.get(i3);
-                    if (k99Var.f(tL_savedReactionTag.reaction)) {
+                    if (m99Var.f(tL_savedReactionTag.reaction)) {
                         int i4 = tL_savedReactionTag.count;
                         if (z) {
                             i = 1;
@@ -3288,7 +3288,7 @@ public final class fg7 extends bg0 implements gr7 {
                 }
                 if (!z3 && z) {
                     TLRPC.TL_savedReactionTag tL_savedReactionTag2 = new TLRPC.TL_savedReactionTag();
-                    tL_savedReactionTag2.reaction = k99Var.g();
+                    tL_savedReactionTag2.reaction = m99Var.g();
                     tL_savedReactionTag2.count = 1;
                     tL_messages_savedReactionsTags.tags.add(tL_savedReactionTag2);
                     z2 = true;
@@ -3302,8 +3302,8 @@ public final class fg7 extends bg0 implements gr7 {
         if (i == 0) {
             return;
         }
-        ui7 messagesStorage = getMessagesStorage();
-        messagesStorage.a.c(new mg7(messagesStorage, i, (byte) 0));
+        vi7 messagesStorage = getMessagesStorage();
+        messagesStorage.a.c(new ng7(messagesStorage, i, (byte) 0));
     }
 
     public final int H0() {
@@ -3321,11 +3321,11 @@ public final class fg7 extends bg0 implements gr7 {
     public final TLRPC.TL_messages_savedReactionsTags H1(long j, boolean z) {
         HashSet hashSet = this.P4;
         if (hashSet != null && hashSet.contains(Long.valueOf(j)) && !z) {
-            fl6 fl6Var = this.Q4;
-            if (fl6Var == null) {
+            gl6 gl6Var = this.Q4;
+            if (gl6Var == null) {
                 return null;
             }
-            return (TLRPC.TL_messages_savedReactionsTags) fl6Var.f(j);
+            return (TLRPC.TL_messages_savedReactionsTags) gl6Var.f(j);
         }
         HashSet hashSet2 = this.P4;
         if (hashSet2 == null) {
@@ -3375,7 +3375,7 @@ public final class fg7 extends bg0 implements gr7 {
             } else if (eVar.getParentActivity() != null) {
                 final hd[] hdVarArr = {new hd(3, null, eVar.getParentActivity())};
                 final boolean[] zArr = {false};
-                getMessagesController().a2().a(str, null, new phc() {
+                getMessagesController().a2().a(str, null, new shc() {
                     @Override
                     public final void a(Object obj) {
                         Long l = (Long) obj;
@@ -3406,9 +3406,9 @@ public final class fg7 extends bg0 implements gr7 {
                                     if (eVar2 instanceof ov1) {
                                         ((ov1) eVar2).Pb();
                                     }
-                                    p31.b0(eVar2).t(ue6.M0(2131747857, null), null).j();
+                                    p31.b0(eVar2).t(ve6.M0(2131747857, null), null).j();
                                 } catch (Exception e) {
-                                    zd4.g(e, true);
+                                    ae4.g(e, true);
                                 }
                             }
                         }
@@ -3419,13 +3419,13 @@ public final class fg7 extends bg0 implements gr7 {
                     x01Var.d();
                     return;
                 }
-                gl.e3(new ok6(hdVarArr, zArr, eVar, (byte) 19), 500L);
+                gl.e3(new pk6(hdVarArr, zArr, eVar, (byte) 19), 500L);
             }
         }
     }
 
     public final void H4(long j, TLRPC.TL_messages_savedReactionsTags tL_messages_savedReactionsTags) {
-        getMessagesStorage().a.c(new ft6(this, j, tL_messages_savedReactionsTags, (byte) 7));
+        getMessagesStorage().a.c(new gt6(this, j, tL_messages_savedReactionsTags, (byte) 7));
     }
 
     public final void H5(TLObject tLObject, String str, boolean z) {
@@ -3475,7 +3475,7 @@ public final class fg7 extends bg0 implements gr7 {
         TLRPC.TL_channels_getParticipant tL_channels_getParticipant = new TLRPC.TL_channels_getParticipant();
         tL_channels_getParticipant.channel = h1(chat.id);
         tL_channels_getParticipant.participant = n1(user);
-        getConnectionsManager().sendRequest(tL_channels_getParticipant, new l45(tf7Var, (byte) 12));
+        getConnectionsManager().sendRequest(tL_channels_getParticipant, new m45(tf7Var, (byte) 12));
     }
 
     public final void I0(long j) {
@@ -3494,12 +3494,12 @@ public final class fg7 extends bg0 implements gr7 {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.fg7.I3(org.telegram.tgnet.TLRPC$User, org.telegram.tgnet.TLRPC$Chat, org.telegram.ui.ActionBar.e, int):void");
     }
 
-    public final void I4(ysb ysbVar, xsb xsbVar, boolean z, boolean z2) {
+    public final void I4(btb btbVar, atb atbVar, boolean z, boolean z2) {
         TLRPC.TL_theme tL_theme;
-        if (xsbVar != null) {
-            tL_theme = xsbVar.r;
+        if (atbVar != null) {
+            tL_theme = atbVar.r;
         } else {
-            tL_theme = ysbVar.G;
+            tL_theme = btbVar.G;
         }
         if (tL_theme != null) {
             TL_account.saveTheme savetheme = new TL_account.saveTheme();
@@ -3512,7 +3512,7 @@ public final class fg7 extends bg0 implements gr7 {
             getConnectionsManager().resumeNetworkMaybe();
         }
         if (!z2) {
-            h2(ysbVar, xsbVar, z);
+            h2(btbVar, atbVar, z);
         }
     }
 
@@ -3534,17 +3534,17 @@ public final class fg7 extends bg0 implements gr7 {
         Exception exc;
         if (!bh3.B(dialog.id)) {
             long j2 = dialog.id;
-            fl6 fl6Var = this.U0;
-            if (fl6Var.h(j2) < 0) {
+            gl6 gl6Var = this.U0;
+            if (gl6Var.h(j2) < 0) {
                 TLRPC.TL_messages_getHistory tL_messages_getHistory = new TLRPC.TL_messages_getHistory();
                 if (inputPeer == null) {
                     inputPeer = j1(dialog.id);
                 }
                 tL_messages_getHistory.peer = inputPeer;
                 tL_messages_getHistory.limit = 1;
-                fl6Var.k(dialog.id, Boolean.TRUE);
+                gl6Var.k(dialog.id, Boolean.TRUE);
                 if (r11.a) {
-                    vo8.q(dialog.id, new StringBuilder("checkLastDialogMessage for "));
+                    yo8.q(dialog.id, new StringBuilder("checkLastDialogMessage for "));
                 }
                 if (j == 0) {
                     try {
@@ -3571,7 +3571,7 @@ public final class fg7 extends bg0 implements gr7 {
                         tL_messages_getHistory.peer.serializeToStream(nativeByteBuffer);
                     } catch (Exception e2) {
                         exc = e2;
-                        zd4.g(exc, true);
+                        ae4.g(exc, true);
                         j = getMessagesStorage().A(nativeByteBuffer);
                         getConnectionsManager().sendRequest(tL_messages_getHistory, new zb7(this, dialog, j, (byte) 12));
                     }
@@ -3589,13 +3589,13 @@ public final class fg7 extends bg0 implements gr7 {
     public final String J1(TLRPC.Reaction reaction) {
         TLRPC.TL_messages_savedReactionsTags tL_messages_savedReactionsTags;
         boolean z;
-        fl6 fl6Var = this.Q4;
-        if (fl6Var == null || (tL_messages_savedReactionsTags = (TLRPC.TL_messages_savedReactionsTags) fl6Var.f(0L)) == null) {
+        gl6 gl6Var = this.Q4;
+        if (gl6Var == null || (tL_messages_savedReactionsTags = (TLRPC.TL_messages_savedReactionsTags) gl6Var.f(0L)) == null) {
             return null;
         }
         for (int i = 0; i < tL_messages_savedReactionsTags.tags.size(); i++) {
             TLRPC.Reaction reaction2 = tL_messages_savedReactionsTags.tags.get(i).reaction;
-            Paint paint = l99.S;
+            Paint paint = n99.S;
             if (reaction instanceof TLRPC.TL_reactionEmoji) {
                 if (reaction2 instanceof TLRPC.TL_reactionEmoji) {
                     z = TextUtils.equals(((TLRPC.TL_reactionEmoji) reaction).emoticon, ((TLRPC.TL_reactionEmoji) reaction2).emoticon);
@@ -3631,25 +3631,25 @@ public final class fg7 extends bg0 implements gr7 {
             int i2 = this.currentAccount;
             long e = getUserConfig().e();
             if (e == 0) {
-                Object obj = i65.g;
+                Object obj = j65.g;
             } else {
-                synchronized (i65.g) {
-                    ArrayList o = i65.o(context, e);
+                synchronized (j65.g) {
+                    ArrayList o = j65.o(context, e);
                     int size = o.size();
                     int i3 = 0;
                     while (i3 < size) {
                         Object obj2 = o.get(i3);
                         i3++;
-                        new i65(i2, context, (String) obj2).C();
+                        new j65(i2, context, (String) obj2).C();
                     }
                 }
             }
-            if (getUserConfig().d && sja.f.length() == 0) {
+            if (getUserConfig().d && vja.f.length() == 0) {
                 TL_account.unregisterDevice unregisterdevice = new TL_account.unregisterDevice();
-                unregisterdevice.token = sja.f;
-                unregisterdevice.token_type = sja.e;
+                unregisterdevice.token = vja.f;
+                unregisterdevice.token_type = vja.e;
                 for (int i4 = 0; i4 < 4; i4++) {
-                    yfc h = yfc.h(i4);
+                    bgc h = bgc.h(i4);
                     if (i4 != this.currentAccount && h.o()) {
                         unregisterdevice.other_uids.add(Long.valueOf(h.e()));
                     }
@@ -3667,20 +3667,20 @@ public final class fg7 extends bg0 implements gr7 {
             connectionsManager.cleanup(z);
         }
         getUserConfig().b();
-        bc4.a(bc4.j.c(this.currentAccount, 0, 0, false));
-        o4f.a(this.currentAccount);
-        ArrayList arrayList2 = (ArrayList) getNotificationCenter().a.get(kr7.H2);
+        cc4.a(cc4.j.c(this.currentAccount, 0, 0, false));
+        r4f.a(this.currentAccount);
+        ArrayList arrayList2 = (ArrayList) getNotificationCenter().a.get(nr7.H2);
         if (arrayList2 == null) {
             arrayList = null;
         } else {
             arrayList = new ArrayList(arrayList2.size());
             for (int i5 = 0; i5 < arrayList2.size(); i5++) {
-                gr7 gr7Var = (gr7) arrayList2.get(i5);
-                if (gr7Var instanceof jr7) {
-                    gr7Var = (gr7) ((jr7) gr7Var).b.get();
+                jr7 jr7Var = (jr7) arrayList2.get(i5);
+                if (jr7Var instanceof mr7) {
+                    jr7Var = (jr7) ((mr7) jr7Var).b.get();
                 }
-                if (gr7Var != null) {
-                    arrayList.add(gr7Var);
+                if (jr7Var != null) {
+                    arrayList.add(jr7Var);
                 }
             }
         }
@@ -3692,11 +3692,11 @@ public final class fg7 extends bg0 implements gr7 {
                 }
             }
         }
-        if (yfc.t0 == this.currentAccount) {
+        if (bgc.t0 == this.currentAccount) {
             int i7 = 0;
             while (true) {
                 if (i7 < 4) {
-                    if (yfc.h(i7).o()) {
+                    if (bgc.h(i7).o()) {
                         break;
                     }
                     i7++;
@@ -3706,17 +3706,17 @@ public final class fg7 extends bg0 implements gr7 {
                 }
             }
             if (i7 != -1) {
-                yfc.t0 = i7;
-                yfc.h(0).u(false);
+                bgc.t0 = i7;
+                bgc.h(0).u(false);
                 LaunchActivity launchActivity = LaunchActivity.H1;
                 if (launchActivity != null) {
                     launchActivity.J();
                 }
             }
         }
-        getNotificationCenter().k(kr7.H2, new Object[0]);
-        ui7 messagesStorage = getMessagesStorage();
-        messagesStorage.a.c(new uh7(messagesStorage, false, (byte) 1));
+        getNotificationCenter().k(nr7.H2, new Object[0]);
+        vi7 messagesStorage = getMessagesStorage();
+        messagesStorage.a.c(new vh7(messagesStorage, false, (byte) 1));
         O();
         pw2 contactsController = getContactsController();
         contactsController.getClass();
@@ -3729,7 +3729,7 @@ public final class fg7 extends bg0 implements gr7 {
                 int i9 = 0;
                 while (true) {
                     if (i9 < 4) {
-                        if (yfc.h(i9).f() != null) {
+                        if (bgc.h(i9).f() != null) {
                             if (!account.name.equals("" + f.id)) {
                             }
                         }
@@ -3748,8 +3748,8 @@ public final class fg7 extends bg0 implements gr7 {
         }
     }
 
-    public final void J4(defpackage.ysb r20, defpackage.xsb r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fg7.J4(ysb, xsb):void");
+    public final void J4(defpackage.btb r20, defpackage.atb r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fg7.J4(btb, atb):void");
     }
 
     public final void K(boolean z) {
@@ -3793,15 +3793,15 @@ public final class fg7 extends bg0 implements gr7 {
         }
     }
 
-    public final void K0(TLRPC.Chat chat, TLRPC.User user, phc phcVar) {
+    public final void K0(TLRPC.Chat chat, TLRPC.User user, shc shcVar) {
         if (chat != null) {
             TLRPC.TL_channels_getParticipant tL_channels_getParticipant = new TLRPC.TL_channels_getParticipant();
             tL_channels_getParticipant.channel = h1(chat.id);
             tL_channels_getParticipant.participant = n1(user);
-            getConnectionsManager().sendRequest(tL_channels_getParticipant, new ih1(phcVar, (byte) 1));
+            getConnectionsManager().sendRequest(tL_channels_getParticipant, new ih1(shcVar, (byte) 1));
             return;
         }
-        phcVar.a(null);
+        shcVar.a(null);
     }
 
     public final TLRPC.TL_channels_sendAsPeers K1(long j) {
@@ -3841,9 +3841,9 @@ public final class fg7 extends bg0 implements gr7 {
             NativeByteBuffer nativeByteBuffer2 = null;
             h5(null);
             if (!z && !W0.isEmpty() && m00.g(1, W0) == dialog && !this.U1.get(i)) {
-                nf4.w(1, W0);
+                of4.w(1, W0);
             }
-            getNotificationCenter().k(kr7.r, new Object[0]);
+            getNotificationCenter().k(nr7.r, new Object[0]);
             if (!bh3.B(j) && j2 != -1) {
                 TLRPC.TL_messages_toggleDialogPin tL_messages_toggleDialogPin = new TLRPC.TL_messages_toggleDialogPin();
                 tL_messages_toggleDialogPin.pinned = z;
@@ -3870,12 +3870,12 @@ public final class fg7 extends bg0 implements gr7 {
                         } catch (Exception e2) {
                             e = e2;
                             nativeByteBuffer2 = nativeByteBuffer;
-                            zd4.g(e, true);
+                            ae4.g(e, true);
                             nativeByteBuffer = nativeByteBuffer2;
                             A = getMessagesStorage().A(nativeByteBuffer);
                             getConnectionsManager().sendRequest(tL_messages_toggleDialogPin, new oa7(this, A, (byte) 9));
-                            ui7 messagesStorage = getMessagesStorage();
-                            messagesStorage.a.c(new sg7(messagesStorage, dialog.pinnedNum, j, (byte) 3));
+                            vi7 messagesStorage = getMessagesStorage();
+                            messagesStorage.a.c(new tg7(messagesStorage, dialog.pinnedNum, j, (byte) 3));
                             return true;
                         }
                         A = getMessagesStorage().A(nativeByteBuffer);
@@ -3885,8 +3885,8 @@ public final class fg7 extends bg0 implements gr7 {
                     getConnectionsManager().sendRequest(tL_messages_toggleDialogPin, new oa7(this, A, (byte) 9));
                 }
             }
-            ui7 messagesStorage2 = getMessagesStorage();
-            messagesStorage2.a.c(new sg7(messagesStorage2, dialog.pinnedNum, j, (byte) 3));
+            vi7 messagesStorage2 = getMessagesStorage();
+            messagesStorage2.a.c(new tg7(messagesStorage2, dialog.pinnedNum, j, (byte) 3));
             return true;
         }
         return false;
@@ -3968,20 +3968,20 @@ public final class fg7 extends bg0 implements gr7 {
             tL_channels_getChannelRecommendations = tL_channels_getChannelRecommendations2;
         }
         this.O4.put(Long.valueOf(j), null);
-        getConnectionsManager().sendRequest(tL_channels_getChannelRecommendations, new ev6(this, p, j, (byte) 1));
+        getConnectionsManager().sendRequest(tL_channels_getChannelRecommendations, new fv6(this, p, j, (byte) 1));
         return hf7Var;
     }
 
     public final TLRPC.TL_channels_sendAsPeers L1(long j, boolean z) {
-        fl6 fl6Var;
+        gl6 gl6Var;
         TLRPC.Chat M0;
         if (z) {
-            fl6Var = this.v1;
+            gl6Var = this.v1;
         } else {
-            fl6Var = this.u1;
+            gl6Var = this.u1;
         }
-        fl6 fl6Var2 = fl6Var;
-        bg7 bg7Var = (bg7) fl6Var2.f(j);
+        gl6 gl6Var2 = gl6Var;
+        bg7 bg7Var = (bg7) gl6Var2.f(j);
         if (bg7Var != null) {
             return bg7Var.a;
         }
@@ -3989,18 +3989,18 @@ public final class fg7 extends bg0 implements gr7 {
             return null;
         }
         ?? obj = new Object();
-        fl6Var2.k(j, obj);
+        gl6Var2.k(j, obj);
         TLRPC.TL_channels_getSendAs tL_channels_getSendAs = new TLRPC.TL_channels_getSendAs();
         tL_channels_getSendAs.peer = j1(j);
         tL_channels_getSendAs.for_live_stories = z;
-        getConnectionsManager().sendRequest(tL_channels_getSendAs, new dt0(this, fl6Var2, j, (bg7) obj, z));
+        getConnectionsManager().sendRequest(tL_channels_getSendAs, new dt0(this, gl6Var2, j, (bg7) obj, z));
         return null;
     }
 
     public final boolean L2(long j) {
         String str = "dialog_bar_vis3" + j;
         SharedPreferences sharedPreferences = this.X3;
-        if (sharedPreferences.getInt(str, 0) != 2 || (!rw6.w("dialog_bar_report", j, sharedPreferences, false) && !rw6.w("dialog_bar_block", j, sharedPreferences, false))) {
+        if (sharedPreferences.getInt(str, 0) != 2 || (!sw6.w("dialog_bar_report", j, sharedPreferences, false) && !sw6.w("dialog_bar_block", j, sharedPreferences, false))) {
             return false;
         }
         return true;
@@ -4025,8 +4025,8 @@ public final class fg7 extends bg0 implements gr7 {
         getConnectionsManager().sendRequest(tL_messages_updatePinnedMessage, new be7(this, i, chat, user, z));
     }
 
-    public final void L4(java.io.File r9, defpackage.usb r10, boolean r11, long r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fg7.L4(java.io.File, usb, boolean, long):void");
+    public final void L4(java.io.File r9, defpackage.xsb r10, boolean r11, long r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fg7.L4(java.io.File, xsb, boolean, long):void");
     }
 
     public final void M(long j, long j2, SparseBooleanArray sparseBooleanArray) {
@@ -4120,17 +4120,17 @@ public final class fg7 extends bg0 implements gr7 {
     }
 
     public final cg7 N1(long j) {
-        fl6 fl6Var = this.t1;
-        cg7 cg7Var = (cg7) fl6Var.f(j);
+        gl6 gl6Var = this.t1;
+        cg7 cg7Var = (cg7) gl6Var.f(j);
         if (cg7Var != null && (cg7Var.d || Math.abs(SystemClock.elapsedRealtime() - cg7Var.c) <= 300000)) {
             return cg7Var;
         }
-        if (j >= 0 ? !lgc.v(X1(Long.valueOf(j))) : !ae2.T(M0(Long.valueOf(-j)))) {
+        if (j >= 0 ? !ogc.v(X1(Long.valueOf(j))) : !ae2.T(M0(Long.valueOf(-j)))) {
             return null;
         }
         ?? obj = new Object();
         obj.d = true;
-        fl6Var.k(j, obj);
+        gl6Var.k(j, obj);
         TLRPC.TL_messages_getSponsoredMessages tL_messages_getSponsoredMessages = new TLRPC.TL_messages_getSponsoredMessages();
         tL_messages_getSponsoredMessages.peer = j1(j);
         getConnectionsManager().sendRequest(tL_messages_getSponsoredMessages, new zb7(this, j, (Object) obj, (byte) 0));
@@ -4174,18 +4174,18 @@ public final class fg7 extends bg0 implements gr7 {
                 ArrayList arrayList8 = arrayList;
                 arrayList8.remove(tLObject);
                 if (arrayList8.isEmpty()) {
-                    final ui7 messagesStorage = fg7.this.getMessagesStorage();
-                    zp3 zp3Var = messagesStorage.a;
+                    final vi7 messagesStorage = fg7.this.getMessagesStorage();
+                    aq3 aq3Var = messagesStorage.a;
                     final ArrayList arrayList9 = arrayList4;
                     final SparseArray sparseArray2 = sparseArray;
                     final ArrayList arrayList10 = arrayList5;
                     final HashMap hashMap2 = hashMap;
                     final HashSet hashSet2 = hashSet;
                     final Runnable runnable2 = runnable;
-                    zp3Var.c(new Runnable() {
+                    aq3Var.c(new Runnable() {
                         @Override
                         public final void run() {
-                            ui7.this.Z0(tL_messages_dialogs3, tL_messages_dialogs4, arrayList7, arrayList6, arrayList9, sparseArray2, arrayList10, hashMap2, hashSet2, runnable2);
+                            vi7.this.Z0(tL_messages_dialogs3, tL_messages_dialogs4, arrayList7, arrayList6, arrayList9, sparseArray2, arrayList10, hashMap2, hashSet2, runnable2);
                         }
                     });
                 }
@@ -4233,12 +4233,12 @@ public final class fg7 extends bg0 implements gr7 {
         contactsController.S = null;
         Utilities.e.c(new tv2(contactsController, (byte) 4));
         MediaController.z().k();
-        lt7 notificationsController = getNotificationsController();
+        ot7 notificationsController = getNotificationsController();
         notificationsController.w.clear();
         notificationsController.x.clear();
         notificationsController.R = false;
-        lt7.l0.c(new ys7(notificationsController, (byte) 2));
-        kca sendMessagesHelper = getSendMessagesHelper();
+        ot7.l0.c(new bt7(notificationsController, (byte) 2));
+        nca sendMessagesHelper = getSendMessagesHelper();
         sendMessagesHelper.a.clear();
         sendMessagesHelper.b.clear();
         sendMessagesHelper.c.clear();
@@ -4254,7 +4254,7 @@ public final class fg7 extends bg0 implements gr7 {
         sendMessagesHelper.F.clear();
         sendMessagesHelper.G.clear();
         sendMessagesHelper.H.o();
-        n2a secretChatHelper = getSecretChatHelper();
+        q2a secretChatHelper = getSecretChatHelper();
         secretChatHelper.a.clear();
         secretChatHelper.e.clear();
         secretChatHelper.b.clear();
@@ -4263,15 +4263,15 @@ public final class fg7 extends bg0 implements gr7 {
         secretChatHelper.f.clear();
         secretChatHelper.h.clear();
         secretChatHelper.n = false;
-        og6 locationController = getLocationController();
+        pg6 locationController = getLocationController();
         locationController.J.clear();
         locationController.K.b();
         locationController.c.b();
         locationController.H.b();
         locationController.d.b();
-        og6.s();
-        Utilities.d.c(new fg6(locationController, (byte) 2));
-        nv6 mediaDataController = getMediaDataController();
+        pg6.s();
+        Utilities.d.c(new gg6(locationController, (byte) 2));
+        ov6 mediaDataController = getMediaDataController();
         int i = 0;
         while (true) {
             ArrayList[] arrayListArr = mediaDataController.g0;
@@ -4326,7 +4326,7 @@ public final class fg7 extends bg0 implements gr7 {
         mediaDataController.l0 = false;
         mediaDataController.C1.clear();
         if (Build.VERSION.SDK_INT >= 25) {
-            Utilities.e.c(new wj6((byte) 3));
+            Utilities.e.c(new xj6((byte) 3));
         }
         mediaDataController.b0.clear();
         mediaDataController.o1 = false;
@@ -4335,7 +4335,7 @@ public final class fg7 extends bg0 implements gr7 {
         mediaDataController.k1.clear();
         mediaDataController.l1.clear();
         mediaDataController.m1.clear();
-        gl.d3(new ms6(mediaDataController, (byte) 5));
+        gl.d3(new ns6(mediaDataController, (byte) 5));
         mediaDataController.u1.b();
         mediaDataController.v1.b();
         mediaDataController.w1.edit().clear().apply();
@@ -4349,7 +4349,7 @@ public final class fg7 extends bg0 implements gr7 {
         F1().a();
         c cVar = c.T[this.currentAccount];
         if (cVar != null) {
-            i65.A(cVar.M);
+            j65.A(cVar.M);
             cVar.J.clear();
             cVar.Q.clear();
             WalletEngine2 walletEngine2 = cVar.b;
@@ -4358,9 +4358,9 @@ public final class fg7 extends bg0 implements gr7 {
                 cVar.b = null;
                 cVar.d = null;
             }
-            m55 m55Var = cVar.o;
-            if (m55Var != null) {
-                m55Var.b();
+            n55 n55Var = cVar.o;
+            if (n55Var != null) {
+                n55Var.b();
             }
             int i3 = cVar.a;
             if (cVar.C >= 0) {
@@ -4377,9 +4377,9 @@ public final class fg7 extends bg0 implements gr7 {
             }
             cVar.u0();
             cVar.G.clear();
-            r65 r65Var = cVar.t;
-            if (r65Var != null) {
-                r65Var.h();
+            s65 s65Var = cVar.t;
+            if (s65Var != null) {
+                s65Var.h();
                 cVar.t = null;
             }
             gl.r(cVar.H);
@@ -4390,36 +4390,36 @@ public final class fg7 extends bg0 implements gr7 {
                 }
             }
         }
-        e65 e65Var = e65.m[this.currentAccount];
-        if (e65Var != null) {
-            if (e65Var.d >= 0) {
-                ConnectionsManager.getInstance(e65Var.a).cancelRequest(e65Var.d, true);
-                e65Var.d = -1;
+        f65 f65Var = f65.m[this.currentAccount];
+        if (f65Var != null) {
+            if (f65Var.d >= 0) {
+                ConnectionsManager.getInstance(f65Var.a).cancelRequest(f65Var.d, true);
+                f65Var.d = -1;
             }
-            gl.r(e65Var.g);
-            gl.r(e65Var.h);
-            e65Var.f = -1;
-            e65Var.e = null;
-            e65Var.i = 0;
-            e65Var.k = false;
-            e65Var.b = null;
-            e65Var.c = 0L;
-            e65Var.j = 0;
-            e65Var.i().edit().clear().apply();
+            gl.r(f65Var.g);
+            gl.r(f65Var.h);
+            f65Var.f = -1;
+            f65Var.e = null;
+            f65Var.i = 0;
+            f65Var.k = false;
+            f65Var.b = null;
+            f65Var.c = 0L;
+            f65Var.j = 0;
+            f65Var.i().edit().clear().apply();
         }
-        abb abbVar = this.e0;
-        if (abbVar != null) {
-            abbVar.p();
+        dbb dbbVar = this.e0;
+        if (dbbVar != null) {
+            dbbVar.p();
         }
-        vdc vdcVar = this.g0;
-        if (vdcVar != null) {
-            vdcVar.a();
+        ydc ydcVar = this.g0;
+        if (ydcVar != null) {
+            ydcVar.a();
         }
         this.n3 = false;
         yk3.F4[this.currentAccount] = false;
         this.X3.edit().clear().commit();
         this.Z3.edit().putLong("lastGifLoadTime", 0L).putLong("lastStickersLoadTime", 0L).putLong("lastStickersLoadTimeMask", 0L).putLong("lastStickersLoadTimeFavs", 0L).commit();
-        rw6.i(this.Y3.edit().remove("archivehint").remove("proximityhint").remove("archivehint_l").remove("gifhint"), "reminderhint", "soundHint", "dcDomainName2", "webFileDatacenterId").remove("themehint").remove("showFiltersTooltip").remove("transcribeButtonPressed").commit();
+        sw6.i(this.Y3.edit().remove("archivehint").remove("proximityhint").remove("archivehint_l").remove("gifhint"), "reminderhint", "soundHint", "dcDomainName2", "webFileDatacenterId").remove("themehint").remove("showFiltersTooltip").remove("transcribeButtonPressed").commit();
         SharedPreferences sharedPreferences = a.b.getSharedPreferences("shortcut_widget", 0);
         SharedPreferences.Editor editor = null;
         ArrayList arrayList2 = null;
@@ -4547,13 +4547,13 @@ public final class fg7 extends bg0 implements gr7 {
         this.x0.clear();
         int i6 = 0;
         while (true) {
-            fl6[] fl6VarArr = this.Z;
-            if (i6 >= fl6VarArr.length) {
+            gl6[] gl6VarArr = this.Z;
+            if (i6 >= gl6VarArr.length) {
                 break;
             }
-            fl6 fl6Var = fl6VarArr[i6];
-            if (fl6Var != null) {
-                fl6Var.b();
+            gl6 gl6Var = gl6VarArr[i6];
+            if (gl6Var != null) {
+                gl6Var.b();
             }
             i6++;
         }
@@ -4613,19 +4613,19 @@ public final class fg7 extends bg0 implements gr7 {
         return this.l4.s3.f();
     }
 
-    public final abb O1() {
-        abb abbVar = this.e0;
-        if (abbVar != null) {
-            return abbVar;
+    public final dbb O1() {
+        dbb dbbVar = this.e0;
+        if (dbbVar != null) {
+            return dbbVar;
         }
         synchronized (v5[this.currentAccount]) {
-            abb abbVar2 = this.e0;
-            if (abbVar2 != null) {
-                return abbVar2;
+            dbb dbbVar2 = this.e0;
+            if (dbbVar2 != null) {
+                return dbbVar2;
             }
-            abb abbVar3 = new abb(this.currentAccount);
-            this.e0 = abbVar3;
-            return abbVar3;
+            dbb dbbVar3 = new dbb(this.currentAccount);
+            this.e0 = dbbVar3;
+            return dbbVar3;
         }
     }
 
@@ -4633,7 +4633,7 @@ public final class fg7 extends bg0 implements gr7 {
         if (j != 0 && !bh3.B(j) && j != getUserConfig().e()) {
             String str = "dialog_bar_vis3" + j;
             SharedPreferences sharedPreferences = this.X3;
-            if (sharedPreferences.getInt(str, 0) == 2 && rw6.w("dialog_bar_report", j, sharedPreferences, false) && !rw6.w("dialog_bar_replied", j, sharedPreferences, false)) {
+            if (sharedPreferences.getInt(str, 0) == 2 && sw6.w("dialog_bar_report", j, sharedPreferences, false) && !sw6.w("dialog_bar_replied", j, sharedPreferences, false)) {
                 return true;
             }
         }
@@ -4723,7 +4723,7 @@ public final class fg7 extends bg0 implements gr7 {
             if (X1 == null || X1.contact_require_premium || X1.send_paid_messages_stars != 0) {
                 TLRPC.UserFull Y1 = Y1(j);
                 if (Y1 != null) {
-                    return lgc.q(Y1);
+                    return ogc.q(Y1);
                 }
                 o1(j);
                 this.U4.add(Long.valueOf(j));
@@ -4743,7 +4743,7 @@ public final class fg7 extends bg0 implements gr7 {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.fg7.P4(int, int, long, long, java.lang.String):boolean");
     }
 
-    public final void Q(Activity activity, TLRPC.Chat chat, e eVar, mi7 mi7Var) {
+    public final void Q(Activity activity, TLRPC.Chat chat, e eVar, ni7 ni7Var) {
         hd hdVar;
         TLRPC.TL_channels_convertToGigagroup tL_channels_convertToGigagroup = new TLRPC.TL_channels_convertToGigagroup();
         tL_channels_convertToGigagroup.channel = i1(chat);
@@ -4752,7 +4752,7 @@ public final class fg7 extends bg0 implements gr7 {
         } else {
             hdVar = null;
         }
-        int sendRequest = getConnectionsManager().sendRequest(tL_channels_convertToGigagroup, new xn0(this, activity, hdVar, mi7Var, eVar, tL_channels_convertToGigagroup, (byte) 2));
+        int sendRequest = getConnectionsManager().sendRequest(tL_channels_convertToGigagroup, new xn0(this, activity, hdVar, ni7Var, eVar, tL_channels_convertToGigagroup, (byte) 2));
         if (hdVar != null) {
             hdVar.setOnCancelListener(new ad7(this, sendRequest, (byte) 1));
             try {
@@ -4762,7 +4762,7 @@ public final class fg7 extends bg0 implements gr7 {
         }
     }
 
-    public final ld6 Q0(long j) {
+    public final md6 Q0(long j) {
         TLRPC.Chat M0;
         ?? obj = new Object();
         ArrayList arrayList = (ArrayList) this.x.f(j);
@@ -4775,7 +4775,7 @@ public final class fg7 extends bg0 implements gr7 {
                 if (j2 < 0 && (M0 = M0(Long.valueOf(-j2))) != null && (M0.forum || (M0.monoforum && ae2.A(this.currentAccount, M0, 24)))) {
                     s1(this.currentAccount).h4.h(M0.id);
                     int i2 = obj.a;
-                    int[] iArr = s3c.w;
+                    int[] iArr = v3c.w;
                     int i3 = iArr[0];
                     obj.a = i2 + i3;
                     obj.b += iArr[1];
@@ -4820,10 +4820,10 @@ public final class fg7 extends bg0 implements gr7 {
         if (message == null || bh3.n(message.peer_id) != getUserConfig().e() || (tL_messageReactions = message.reactions) == null || !tL_messageReactions.reactions_as_tags || tL_messageReactions.results == null) {
             return false;
         }
-        long Q1 = z77.Q1(getUserConfig().e(), message);
+        long Q1 = a87.Q1(getUserConfig().e(), message);
         boolean z = false;
         for (int i = 0; i < message.reactions.results.size(); i++) {
-            if (G5(Q1, k99.d(message.reactions.results.get(i).reaction), false)) {
+            if (G5(Q1, m99.d(message.reactions.results.get(i).reaction), false)) {
                 z = true;
             }
         }
@@ -4837,7 +4837,7 @@ public final class fg7 extends bg0 implements gr7 {
         getConnectionsManager().sendRequest(tL_channels_setBoostsToUnblockRestrictions, new oa7(this, j, (byte) 14));
     }
 
-    public final void R(Context context, long j, e eVar, pi7 pi7Var, kb2 kb2Var) {
+    public final void R(Context context, long j, e eVar, qi7 qi7Var, kb2 kb2Var) {
         hd hdVar;
         TLRPC.TL_messages_migrateChat tL_messages_migrateChat = new TLRPC.TL_messages_migrateChat();
         tL_messages_migrateChat.chat_id = j;
@@ -4846,7 +4846,7 @@ public final class fg7 extends bg0 implements gr7 {
         } else {
             hdVar = null;
         }
-        int sendRequest = getConnectionsManager().sendRequest(tL_messages_migrateChat, new zc7(this, context, hdVar, pi7Var, j, kb2Var, eVar, tL_messages_migrateChat));
+        int sendRequest = getConnectionsManager().sendRequest(tL_messages_migrateChat, new zc7(this, context, hdVar, qi7Var, j, kb2Var, eVar, tL_messages_migrateChat));
         if (hdVar != null) {
             hdVar.setOnCancelListener(new ad7(this, sendRequest, (byte) 0));
             try {
@@ -4856,10 +4856,10 @@ public final class fg7 extends bg0 implements gr7 {
         }
     }
 
-    public final void R0(phc phcVar) {
+    public final void R0(shc shcVar) {
         if (this.c5 != null && System.currentTimeMillis() - this.b5 < 3600000) {
-            if (phcVar != null) {
-                phcVar.a(this.c5);
+            if (shcVar != null) {
+                shcVar.a(this.c5);
                 return;
             }
             return;
@@ -4869,8 +4869,8 @@ public final class fg7 extends bg0 implements gr7 {
             arrayList = new ArrayList();
             this.a5 = arrayList;
         }
-        if (phcVar != null) {
-            arrayList.add(phcVar);
+        if (shcVar != null) {
+            arrayList.add(shcVar);
         }
         if (this.Z4) {
             return;
@@ -4879,19 +4879,19 @@ public final class fg7 extends bg0 implements gr7 {
         getConnectionsManager().sendRequest(new TL_account.getContentSettings(), new ra7(this, (byte) 23));
     }
 
-    public final vdc R1() {
-        vdc vdcVar = this.g0;
-        if (vdcVar != null) {
-            return vdcVar;
+    public final ydc R1() {
+        ydc ydcVar = this.g0;
+        if (ydcVar != null) {
+            return ydcVar;
         }
         synchronized (v5[this.currentAccount]) {
-            vdc vdcVar2 = this.g0;
-            if (vdcVar2 != null) {
-                return vdcVar2;
+            ydc ydcVar2 = this.g0;
+            if (ydcVar2 != null) {
+                return ydcVar2;
             }
-            vdc vdcVar3 = new vdc(this.currentAccount);
-            this.g0 = vdcVar3;
-            return vdcVar3;
+            ydc ydcVar3 = new ydc(this.currentAccount);
+            this.g0 = ydcVar3;
+            return ydcVar3;
         }
     }
 
@@ -4920,7 +4920,7 @@ public final class fg7 extends bg0 implements gr7 {
     }
 
     public final void R3(LongSparseIntArray longSparseIntArray, LongSparseIntArray longSparseIntArray2) {
-        gl.d3(new ok6(this, longSparseIntArray, longSparseIntArray2, (byte) 20));
+        gl.d3(new pk6(this, longSparseIntArray, longSparseIntArray2, (byte) 20));
     }
 
     public final void R4(int i, long j) {
@@ -4943,7 +4943,7 @@ public final class fg7 extends bg0 implements gr7 {
                     tL_messages_createChat.users.add(q1(X1));
                 }
             }
-            return getConnectionsManager().sendRequest(tL_messages_createChat, new k95(this, eVar, tL_messages_createChat, (byte) 16), 2);
+            return getConnectionsManager().sendRequest(tL_messages_createChat, new l95(this, eVar, tL_messages_createChat, (byte) 16), 2);
         } else if (!z && i != 2 && i != 4 && i != 5) {
             return 0;
         } else {
@@ -4971,7 +4971,7 @@ public final class fg7 extends bg0 implements gr7 {
                 tL_channels_createChannel.address = str3;
                 tL_channels_createChannel.flags |= 4;
             }
-            return getConnectionsManager().sendRequest(tL_channels_createChannel, new k95(this, eVar, tL_channels_createChannel, (byte) 17), 2);
+            return getConnectionsManager().sendRequest(tL_channels_createChannel, new l95(this, eVar, tL_channels_createChannel, (byte) 17), 2);
         }
     }
 
@@ -4988,14 +4988,14 @@ public final class fg7 extends bg0 implements gr7 {
     }
 
     public final void S3(long j, TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants) {
-        fl6 fl6Var = new fl6(tL_channels_channelParticipants.participants.size());
+        gl6 gl6Var = new gl6(tL_channels_channelParticipants.participants.size());
         for (int i = 0; i < tL_channels_channelParticipants.participants.size(); i++) {
             TLRPC.ChannelParticipant channelParticipant = tL_channels_channelParticipants.participants.get(i);
-            fl6Var.k(z77.B1(channelParticipant.peer), channelParticipant);
+            gl6Var.k(a87.B1(channelParticipant.peer), channelParticipant);
         }
-        ui7 messagesStorage = getMessagesStorage();
-        messagesStorage.a.c(new ft6(messagesStorage, j, fl6Var, (byte) 10));
-        gl.d3(new v61((Object) this, j, (Object) fl6Var, false, (byte) 6));
+        vi7 messagesStorage = getMessagesStorage();
+        messagesStorage.a.c(new gt6(messagesStorage, j, gl6Var, (byte) 10));
+        gl.d3(new v61((Object) this, j, (Object) gl6Var, false, (byte) 6));
     }
 
     public final void S4(boolean z) {
@@ -5039,7 +5039,7 @@ public final class fg7 extends bg0 implements gr7 {
         } catch (Exception e2) {
             e = e2;
             nativeByteBuffer2 = nativeByteBuffer;
-            zd4.g(e, true);
+            ae4.g(e, true);
             nativeByteBuffer = nativeByteBuffer2;
             return getMessagesStorage().A(nativeByteBuffer);
         }
@@ -5120,9 +5120,9 @@ public final class fg7 extends bg0 implements gr7 {
     }
 
     public final void U(long j, long j2) {
-        ui7 messagesStorage = getMessagesStorage();
+        vi7 messagesStorage = getMessagesStorage();
         messagesStorage.getClass();
-        messagesStorage.J(new kh7(messagesStorage, 0, j, j2, (byte) 5));
+        messagesStorage.J(new lh7(messagesStorage, 0, j, j2, (byte) 5));
         TLRPC.TL_messages_deleteParticipantReactions tL_messages_deleteParticipantReactions = new TLRPC.TL_messages_deleteParticipantReactions();
         tL_messages_deleteParticipantReactions.peer = j1(j);
         tL_messages_deleteParticipantReactions.participant = j1(j2);
@@ -5130,11 +5130,11 @@ public final class fg7 extends bg0 implements gr7 {
     }
 
     public final of7 U0(long j) {
-        fl6 fl6Var = this.A4;
-        of7 of7Var = (of7) fl6Var.f(j);
+        gl6 gl6Var = this.A4;
+        of7 of7Var = (of7) gl6Var.f(j);
         if (of7Var == null) {
             of7 of7Var2 = new of7(this, j);
-            fl6Var.k(j, of7Var2);
+            gl6Var.k(j, of7Var2);
             return of7Var2;
         }
         return of7Var;
@@ -5151,8 +5151,8 @@ public final class fg7 extends bg0 implements gr7 {
         return false;
     }
 
-    public final void U3(final org.telegram.tgnet.TLRPC.messages_Messages r50, final int r51, long r52, final long r54, final int r56, final int r57, final int r58, final boolean r59, final int r60, final int r61, final int r62, final int r63, final int r64, final int r65, final boolean r66, final int r67, long r68, final int r70, final boolean r71, final int r72, final boolean r73, final boolean r74, final defpackage.qxb r75) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fg7.U3(org.telegram.tgnet.TLRPC$messages_Messages, int, long, long, int, int, int, boolean, int, int, int, int, int, int, boolean, int, long, int, boolean, int, boolean, boolean, qxb):void");
+    public final void U3(final org.telegram.tgnet.TLRPC.messages_Messages r50, final int r51, long r52, final long r54, final int r56, final int r57, final int r58, final boolean r59, final int r60, final int r61, final int r62, final int r63, final int r64, final int r65, final boolean r66, final int r67, long r68, final int r70, final boolean r71, final int r72, final boolean r73, final boolean r74, final defpackage.txb r75) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fg7.U3(org.telegram.tgnet.TLRPC$messages_Messages, int, long, long, int, int, int, boolean, int, int, int, int, int, int, boolean, int, long, int, boolean, int, boolean, boolean, txb):void");
     }
 
     public final void U4(long j, TLRPC.TL_chatBannedRights tL_chatBannedRights, boolean z, e eVar) {
@@ -5177,14 +5177,14 @@ public final class fg7 extends bg0 implements gr7 {
         TLRPC.Chat M0 = M0(Long.valueOf(-dialog.id));
         if (M0 != null && (M0.forum || M0.monoforum)) {
             this.h4.h(-dialog.id);
-            return s3c.w[0];
+            return v3c.w[0];
         }
         return i;
     }
 
     public final void V3(int i, int i2, long j) {
         if (r11.a) {
-            vo8.q(j, et2.o("processNewChannelDifferenceParams pts = ", i, " pts_count = ", i2, " channeldId = "));
+            yo8.q(j, et2.o("processNewChannelDifferenceParams pts = ", i, " pts_count = ", i2, " channeldId = "));
         }
         LongSparseIntArray longSparseIntArray = this.P0;
         int i3 = longSparseIntArray.get(j);
@@ -5197,11 +5197,11 @@ public final class fg7 extends bg0 implements gr7 {
         }
         if (i3 + i2 == i) {
             if (r11.a) {
-                zd4.b("APPLY CHANNEL PTS");
+                ae4.b("APPLY CHANNEL PTS");
             }
             longSparseIntArray.put(j, i);
-            ui7 messagesStorage = getMessagesStorage();
-            messagesStorage.a.c(new sg7(messagesStorage, i, j, (byte) 5));
+            vi7 messagesStorage = getMessagesStorage();
+            messagesStorage.a.c(new tg7(messagesStorage, i, j, (byte) 5));
         } else if (i3 != i) {
             LongSparseLongArray longSparseLongArray = this.O0;
             long j2 = longSparseLongArray.get(j);
@@ -5210,7 +5210,7 @@ public final class fg7 extends bg0 implements gr7 {
                 return;
             }
             if (r11.a) {
-                zd4.b("ADD CHANNEL UPDATE TO QUEUE pts = " + i + " pts_count = " + i2);
+                ae4.b("ADD CHANNEL UPDATE TO QUEUE pts = " + i + " pts_count = " + i2);
             }
             if (j2 == 0) {
                 longSparseLongArray.put(j, System.currentTimeMillis());
@@ -5219,10 +5219,10 @@ public final class fg7 extends bg0 implements gr7 {
             updates.pts = i;
             updates.pts_count = i2;
             updates.chat_id = j;
-            fl6 fl6Var = this.N0;
-            ArrayList arrayList = (ArrayList) fl6Var.f(j);
+            gl6 gl6Var = this.N0;
+            ArrayList arrayList = (ArrayList) gl6Var.f(j);
             if (arrayList == null) {
-                arrayList = nf4.t(fl6Var, j);
+                arrayList = of4.t(gl6Var, j);
             }
             arrayList.add(updates);
         }
@@ -5238,8 +5238,8 @@ public final class fg7 extends bg0 implements gr7 {
         if (dialog != null) {
             dialog.ttl_period = i;
         }
-        ui7 messagesStorage = getMessagesStorage();
-        messagesStorage.a.c(new sg7(messagesStorage, i, j, (byte) 1));
+        vi7 messagesStorage = getMessagesStorage();
+        messagesStorage.a.c(new tg7(messagesStorage, i, j, (byte) 1));
         int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
         TLRPC.ChatFull chatFull = null;
         if (i2 > 0) {
@@ -5264,11 +5264,11 @@ public final class fg7 extends bg0 implements gr7 {
             userFull = null;
         }
         if (chatFull != null) {
-            kr7 notificationCenter = getNotificationCenter();
+            nr7 notificationCenter = getNotificationCenter();
             Boolean bool = Boolean.FALSE;
-            notificationCenter.k(kr7.T, chatFull, 0, bool, bool);
+            notificationCenter.k(nr7.T, chatFull, 0, bool, bool);
         } else if (userFull != null) {
-            getNotificationCenter().k(kr7.E0, Long.valueOf(j), userFull);
+            getNotificationCenter().k(nr7.E0, Long.valueOf(j), userFull);
         }
     }
 
@@ -5546,7 +5546,7 @@ public final class fg7 extends bg0 implements gr7 {
                                 try {
                                     parseLong = Long.parseLong(((TLRPC.TL_jsonString) jSONValue2).value);
                                 } catch (Exception e) {
-                                    zd4.g(e, true);
+                                    ae4.g(e, true);
                                 }
                                 if (parseLong != this.M3) {
                                     this.M3 = parseLong;
@@ -5588,7 +5588,7 @@ public final class fg7 extends bg0 implements gr7 {
                                 if (z6 != this.n3) {
                                     this.n3 = z6;
                                     edit.putBoolean("showFiltersTooltip", z6);
-                                    getNotificationCenter().k(kr7.Q2, new Object[0]);
+                                    getNotificationCenter().k(nr7.Q2, new Object[0]);
                                     z4 = true;
                                     tL_jsonObject5 = tL_jsonObject2;
                                     z5 = z3;
@@ -5685,7 +5685,7 @@ public final class fg7 extends bg0 implements gr7 {
                             z3 = z5;
                             TLRPC.JSONValue jSONValue7 = tL_jsonObjectValue2.value;
                             if ((jSONValue7 instanceof TLRPC.TL_jsonNumber) && (i5 = (int) ((TLRPC.TL_jsonNumber) jSONValue7).value) > 0) {
-                                sja.v(i5 - 1);
+                                vja.v(i5 - 1);
                             }
                             tL_jsonObject5 = tL_jsonObject2;
                             z5 = z3;
@@ -5892,7 +5892,7 @@ public final class fg7 extends bg0 implements gr7 {
                                     }
                                 }
                             } catch (Exception e2) {
-                                zd4.g(e2, true);
+                                ae4.g(e2, true);
                                 break;
                             }
                             if (!this.B3.equals(hashMap)) {
@@ -6267,7 +6267,7 @@ public final class fg7 extends bg0 implements gr7 {
                                                             iArr2[(i12 * 7) + i11] = (int) Long.parseLong("FF" + str5, 16);
                                                         } catch (Exception e3) {
                                                             e = e3;
-                                                            zd4.g(e, true);
+                                                            ae4.g(e, true);
                                                             i33 = i34;
                                                             i32 = i12;
                                                             arrayList4 = arrayList;
@@ -6418,8 +6418,8 @@ public final class fg7 extends bg0 implements gr7 {
                                     this.o3 = tL_jsonBool.value;
                                     edit.putBoolean("databaseMigrationEnabled", this.o3);
                                     if (this.o3) {
-                                        ui7 messagesStorage = getMessagesStorage();
-                                        messagesStorage.a.c(new rg7(messagesStorage, (byte) 20));
+                                        vi7 messagesStorage = getMessagesStorage();
+                                        messagesStorage.a.c(new sg7(messagesStorage, (byte) 20));
                                     }
                                     z4 = true;
                                     tL_jsonObject5 = tL_jsonObject2;
@@ -6533,7 +6533,7 @@ public final class fg7 extends bg0 implements gr7 {
                                                         tL_jsonObject11 = tL_jsonObject12;
                                                     } catch (Exception e5) {
                                                         e = e5;
-                                                        zd4.g(e, true);
+                                                        ae4.g(e, true);
                                                         tL_jsonObject5 = tL_jsonObject2;
                                                         z5 = z3;
                                                         i18 = i4;
@@ -6575,7 +6575,7 @@ public final class fg7 extends bg0 implements gr7 {
                                             i4 = i18;
                                             tL_jsonObject2 = tL_jsonObject5;
                                             z3 = z5;
-                                            zd4.g(e, true);
+                                            ae4.g(e, true);
                                             tL_jsonObject5 = tL_jsonObject2;
                                             z5 = z3;
                                             i18 = i4;
@@ -6723,7 +6723,7 @@ public final class fg7 extends bg0 implements gr7 {
                                     mb6.b = (int) ((TLRPC.TL_jsonNumber) arrayList6.get(1)).value;
                                     mb6.c = (int) ((TLRPC.TL_jsonNumber) arrayList6.get(2)).value;
                                 } catch (Exception e8) {
-                                    zd4.g(e8, true);
+                                    ae4.g(e8, true);
                                 }
                             }
                         }
@@ -6736,7 +6736,7 @@ public final class fg7 extends bg0 implements gr7 {
                                     mb6.e = (int) ((TLRPC.TL_jsonNumber) arrayList7.get(1)).value;
                                     mb6.f = (int) ((TLRPC.TL_jsonNumber) arrayList7.get(2)).value;
                                 } catch (Exception e9) {
-                                    zd4.g(e9, true);
+                                    ae4.g(e9, true);
                                 }
                             }
                         }
@@ -6760,7 +6760,7 @@ public final class fg7 extends bg0 implements gr7 {
                     try {
                         ((Runnable) it.next()).run();
                     } catch (Exception e10) {
-                        zd4.g(e10, true);
+                        ae4.g(e10, true);
                     }
                 }
                 if (z8) {
@@ -6777,29 +6777,29 @@ public final class fg7 extends bg0 implements gr7 {
             m00.q(i3, et2.o("processNewDifferenceParams seq = -1 pts = ", i, " date = ", i2, " pts_count = "));
         }
         if (i != -1) {
-            ui7 messagesStorage = getMessagesStorage();
+            vi7 messagesStorage = getMessagesStorage();
             messagesStorage.I();
             if (messagesStorage.r + i3 == i) {
                 if (r11.a) {
-                    zd4.b("APPLY PTS");
+                    ae4.b("APPLY PTS");
                 }
                 getMessagesStorage().K1(i);
-                ui7 messagesStorage2 = getMessagesStorage();
-                ui7 messagesStorage3 = getMessagesStorage();
+                vi7 messagesStorage2 = getMessagesStorage();
+                vi7 messagesStorage3 = getMessagesStorage();
                 messagesStorage3.I();
                 int i4 = messagesStorage3.w;
-                ui7 messagesStorage4 = getMessagesStorage();
+                vi7 messagesStorage4 = getMessagesStorage();
                 messagesStorage4.I();
                 int i5 = messagesStorage4.r;
-                ui7 messagesStorage5 = getMessagesStorage();
+                vi7 messagesStorage5 = getMessagesStorage();
                 messagesStorage5.I();
                 int i6 = messagesStorage5.n;
-                ui7 messagesStorage6 = getMessagesStorage();
+                vi7 messagesStorage6 = getMessagesStorage();
                 messagesStorage6.I();
                 messagesStorage2.B1(i4, i5, i6, messagesStorage6.s);
                 return;
             }
-            ui7 messagesStorage7 = getMessagesStorage();
+            vi7 messagesStorage7 = getMessagesStorage();
             messagesStorage7.I();
             if (messagesStorage7.r != i) {
                 if (!this.Y1 && this.Z0 != 0 && Math.abs(System.currentTimeMillis() - this.Z0) > 1500) {
@@ -6807,7 +6807,7 @@ public final class fg7 extends bg0 implements gr7 {
                     return;
                 }
                 if (r11.a) {
-                    zd4.b("ADD UPDATE TO QUEUE pts = " + i + " pts_count = " + i3);
+                    ae4.b("ADD UPDATE TO QUEUE pts = " + i + " pts_count = " + i3);
                 }
                 if (this.Z0 == 0) {
                     this.Z0 = System.currentTimeMillis();
@@ -6833,7 +6833,7 @@ public final class fg7 extends bg0 implements gr7 {
                 }
                 K4();
                 h5(null);
-                getNotificationCenter().k(kr7.O2, Integer.valueOf(lf7Var.a));
+                getNotificationCenter().k(nr7.O2, Integer.valueOf(lf7Var.a));
             }
         }
     }
@@ -6843,20 +6843,20 @@ public final class fg7 extends bg0 implements gr7 {
     }
 
     public final void X0() {
-        ui7 messagesStorage = getMessagesStorage();
+        vi7 messagesStorage = getMessagesStorage();
         messagesStorage.I();
         int i = messagesStorage.r;
-        ui7 messagesStorage2 = getMessagesStorage();
+        vi7 messagesStorage2 = getMessagesStorage();
         messagesStorage2.I();
         int i2 = messagesStorage2.n;
-        ui7 messagesStorage3 = getMessagesStorage();
+        vi7 messagesStorage3 = getMessagesStorage();
         messagesStorage3.I();
         Y0(i, i2, messagesStorage3.s, false);
     }
 
     public final TLRPC.User X1(Long l) {
         if (l.longValue() == 0) {
-            return yfc.h(this.currentAccount).f();
+            return bgc.h(this.currentAccount).f();
         }
         return (TLRPC.User) this.d.get(l);
     }
@@ -6866,7 +6866,7 @@ public final class fg7 extends bg0 implements gr7 {
     }
 
     public final void X4(long j, long j2) {
-        this.Y3.edit().putLong(rw6.n(j, "forumlasttopic"), j2).apply();
+        this.Y3.edit().putLong(sw6.n(j, "forumlasttopic"), j2).apply();
     }
 
     public final void Y(ArrayList arrayList, ArrayList arrayList2, TLRPC.EncryptedChat encryptedChat, long j, boolean z, int i, boolean z2, long j2, TLObject tLObject, int i2) {
@@ -6874,8 +6874,8 @@ public final class fg7 extends bg0 implements gr7 {
     }
 
     public final void Y0(int i, int i2, int i3, boolean z) {
-        k4(sja.e, sja.f);
-        ui7 messagesStorage = getMessagesStorage();
+        k4(vja.e, vja.f);
+        vi7 messagesStorage = getMessagesStorage();
         messagesStorage.I();
         if (messagesStorage.r == 0) {
             if (!this.a2) {
@@ -6904,11 +6904,11 @@ public final class fg7 extends bg0 implements gr7 {
             if (r11.a) {
                 StringBuilder o = et2.o("start getDifference with date = ", i2, " pts = ", i, " qts = ");
                 o.append(i3);
-                zd4.b(o.toString());
-                zd4.b("getDifference: isUpdating = true");
+                ae4.b(o.toString());
+                ae4.b("getDifference: isUpdating = true");
             }
             getConnectionsManager().setIsUpdating(true);
-            getConnectionsManager().sendRequest(tL_updates_getDifference, new qq6(this, i2, i3, (byte) 1));
+            getConnectionsManager().sendRequest(tL_updates_getDifference, new rq6(this, i2, i3, (byte) 1));
         }
     }
 
@@ -6916,8 +6916,8 @@ public final class fg7 extends bg0 implements gr7 {
         return (TLRPC.UserFull) this.b1.f(j);
     }
 
-    public final void Y2(int r63, java.util.ArrayList r64, java.util.ArrayList r65, java.util.ArrayList r66, java.util.ArrayList r67, defpackage.fl6 r68, int r69, org.telegram.messenger.support.LongSparseIntArray r70, defpackage.fl6 r71, defpackage.fl6 r72, java.util.ArrayList r73, defpackage.fl6 r74, defpackage.fl6 r75, defpackage.u54 r76, defpackage.fl6 r77, boolean r78, java.util.ArrayList r79, java.util.ArrayList r80, defpackage.fl6 r81, defpackage.fl6 r82, defpackage.fl6 r83, java.util.ArrayList r84) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fg7.Y2(int, java.util.ArrayList, java.util.ArrayList, java.util.ArrayList, java.util.ArrayList, fl6, int, org.telegram.messenger.support.LongSparseIntArray, fl6, fl6, java.util.ArrayList, fl6, fl6, u54, fl6, boolean, java.util.ArrayList, java.util.ArrayList, fl6, fl6, fl6, java.util.ArrayList):void");
+    public final void Y2(int r63, java.util.ArrayList r64, java.util.ArrayList r65, java.util.ArrayList r66, java.util.ArrayList r67, defpackage.gl6 r68, int r69, org.telegram.messenger.support.LongSparseIntArray r70, defpackage.gl6 r71, defpackage.gl6 r72, java.util.ArrayList r73, defpackage.gl6 r74, defpackage.gl6 r75, defpackage.v54 r76, defpackage.gl6 r77, boolean r78, java.util.ArrayList r79, java.util.ArrayList r80, defpackage.gl6 r81, defpackage.gl6 r82, defpackage.gl6 r83, java.util.ArrayList r84) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fg7.Y2(int, java.util.ArrayList, java.util.ArrayList, java.util.ArrayList, java.util.ArrayList, gl6, int, org.telegram.messenger.support.LongSparseIntArray, gl6, gl6, java.util.ArrayList, gl6, gl6, v54, gl6, boolean, java.util.ArrayList, java.util.ArrayList, gl6, gl6, gl6, java.util.ArrayList):void");
     }
 
     public final void Y3(org.telegram.tgnet.TLRPC.Updates r36, boolean r37) {
@@ -6938,7 +6938,7 @@ public final class fg7 extends bg0 implements gr7 {
                 if (sparseArray != null) {
                     int size = sparseArray.size();
                     for (int i = 0; i < size; i++) {
-                        ((z77) sparseArray.valueAt(i)).v0 = false;
+                        ((a87) sparseArray.valueAt(i)).v0 = false;
                     }
                 }
             }
@@ -7030,7 +7030,7 @@ public final class fg7 extends bg0 implements gr7 {
                     c = 5;
                 } else if (z5) {
                     if (i == 5) {
-                        o59 f = o59.f(this.currentAccount);
+                        r59 f = r59.f(this.currentAccount);
                         int size2 = arrayList.size();
                         int i6 = 0;
                         while (i6 < size2) {
@@ -7042,14 +7042,14 @@ public final class fg7 extends bg0 implements gr7 {
                             int i7 = 0;
                             while (true) {
                                 if (i7 < arrayList5.size()) {
-                                    n59 n59Var = (n59) arrayList5.get(i7);
+                                    q59 q59Var = (q59) arrayList5.get(i7);
                                     c2 = c3;
-                                    if (n59Var.h.contains(num2)) {
-                                        n59Var.h.remove(num2);
-                                        if (n59Var.a() <= 0) {
-                                            arrayList5.remove(n59Var);
+                                    if (q59Var.h.contains(num2)) {
+                                        q59Var.h.remove(num2);
+                                        if (q59Var.a() <= 0) {
+                                            arrayList5.remove(q59Var);
                                         }
-                                        kr7.f(f.a).k(kr7.F1, new Object[0]);
+                                        nr7.f(f.a).k(nr7.F1, new Object[0]);
                                     } else {
                                         i7++;
                                         c3 = c2;
@@ -7075,9 +7075,9 @@ public final class fg7 extends bg0 implements gr7 {
                     } else {
                         if (j4 == 0) {
                             for (int i8 = 0; i8 < arrayList.size(); i8++) {
-                                z77 z77Var = (z77) this.V.get(((Integer) arrayList.get(i8)).intValue());
-                                if (z77Var != null) {
-                                    z77Var.Z = true;
+                                a87 a87Var = (a87) this.V.get(((Integer) arrayList.get(i8)).intValue());
+                                if (a87Var != null) {
+                                    a87Var.Z = true;
                                 }
                             }
                         } else {
@@ -7088,7 +7088,7 @@ public final class fg7 extends bg0 implements gr7 {
                         j6 = j;
                         j3 = j4;
                         getMessagesStorage().T1(j6, j3, arrayList, null);
-                        kr7 notificationCenter = getNotificationCenter();
+                        nr7 notificationCenter = getNotificationCenter();
                         Long valueOf = Long.valueOf(j3);
                         Boolean valueOf2 = Boolean.valueOf(z4);
                         Boolean valueOf3 = Boolean.valueOf(z3);
@@ -7101,11 +7101,11 @@ public final class fg7 extends bg0 implements gr7 {
                         objArr[3] = Boolean.FALSE;
                         objArr[4] = valueOf3;
                         objArr[c] = valueOf4;
-                        notificationCenter.k(kr7.v, objArr);
+                        notificationCenter.k(nr7.v, objArr);
                     }
                 }
                 j3 = j4;
-                kr7 notificationCenter2 = getNotificationCenter();
+                nr7 notificationCenter2 = getNotificationCenter();
                 Long valueOf5 = Long.valueOf(j3);
                 Boolean valueOf22 = Boolean.valueOf(z4);
                 Boolean valueOf32 = Boolean.valueOf(z3);
@@ -7118,7 +7118,7 @@ public final class fg7 extends bg0 implements gr7 {
                 objArr2[3] = Boolean.FALSE;
                 objArr2[4] = valueOf32;
                 objArr2[c] = valueOf42;
-                notificationCenter2.k(kr7.v, objArr2);
+                notificationCenter2.k(nr7.v, objArr2);
             } else {
                 i4 = i2;
                 b = 3;
@@ -7155,7 +7155,7 @@ public final class fg7 extends bg0 implements gr7 {
                             e = e2;
                             nativeByteBuffer8 = nativeByteBuffer9;
                             z9 = true;
-                            zd4.g(e, z9);
+                            ae4.g(e, z9);
                             nativeByteBuffer9 = nativeByteBuffer8;
                             z10 = z9;
                             A4 = getMessagesStorage().A(nativeByteBuffer9);
@@ -7192,7 +7192,7 @@ public final class fg7 extends bg0 implements gr7 {
                             e = e4;
                             nativeByteBuffer6 = nativeByteBuffer7;
                             z8 = true;
-                            zd4.g(e, z8);
+                            ae4.g(e, z8);
                             nativeByteBuffer7 = nativeByteBuffer6;
                             A3 = getMessagesStorage().A(nativeByteBuffer7);
                             tL_messages_deleteQuickReplyMessages = tL_messages_deleteQuickReplyMessages2;
@@ -7225,7 +7225,7 @@ public final class fg7 extends bg0 implements gr7 {
                             e = e6;
                             nativeByteBuffer4 = nativeByteBuffer5;
                             z7 = true;
-                            zd4.g(e, z7);
+                            ae4.g(e, z7);
                             nativeByteBuffer5 = nativeByteBuffer4;
                             A2 = getMessagesStorage().A(nativeByteBuffer5);
                             tL_channels_deleteMessages = tL_channels_deleteMessages2;
@@ -7262,7 +7262,7 @@ public final class fg7 extends bg0 implements gr7 {
                         } catch (Exception e8) {
                             e = e8;
                             nativeByteBuffer2 = nativeByteBuffer3;
-                            zd4.g(e, true);
+                            ae4.g(e, true);
                             nativeByteBuffer3 = nativeByteBuffer2;
                             A = getMessagesStorage().A(nativeByteBuffer3);
                             tL_messages_deleteMessages = tL_messages_deleteMessages2;
@@ -7290,14 +7290,14 @@ public final class fg7 extends bg0 implements gr7 {
         return null;
     }
 
-    public final int Z2(final long j, final long j2, final boolean z, boolean z2, final ihc ihcVar) {
+    public final int Z2(final long j, final long j2, final boolean z, boolean z2, final lhc lhcVar) {
         TL_communities.TL_communities_togglePeerLink tL_communities_togglePeerLink = new TL_communities.TL_communities_togglePeerLink();
         tL_communities_togglePeerLink.community = h1(j2);
         tL_communities_togglePeerLink.peer = j1(j);
         tL_communities_togglePeerLink.deleted = z;
         tL_communities_togglePeerLink.visible = !z2;
         tL_communities_togglePeerLink.hidden = z2;
-        return getConnectionsManager().sendRequestTyped(tL_communities_togglePeerLink, new hc((byte) 0), new ihc() {
+        return getConnectionsManager().sendRequestTyped(tL_communities_togglePeerLink, new hc((byte) 0), new lhc() {
             @Override
             public final void a(Object obj, Object obj2) {
                 TLRPC.Chat M0;
@@ -7305,9 +7305,9 @@ public final class fg7 extends bg0 implements gr7 {
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
                 fg7 fg7Var = fg7.this;
                 long j3 = j;
-                ihc ihcVar2 = ihcVar;
+                lhc lhcVar2 = lhcVar;
                 if (tL_error != null && TextUtils.equals("CHANNEL_ALREADY_LINKED", tL_error.text) && (M0 = fg7Var.M0(Long.valueOf(-j3))) != null) {
-                    fg7Var.Z2(j3, M0.linked_community_id, true, false, ihcVar2);
+                    fg7Var.Z2(j3, M0.linked_community_id, true, false, lhcVar2);
                     return;
                 }
                 boolean z3 = bool instanceof TLRPC.TL_boolTrue;
@@ -7323,7 +7323,7 @@ public final class fg7 extends bg0 implements gr7 {
                                 j5 = j4;
                             }
                             X1.linked_community_id = j5;
-                            X1.flags2 = xyd.b(X1.flags2, 2097152, !z4);
+                            X1.flags2 = azd.b(X1.flags2, 2097152, !z4);
                         }
                     } else {
                         TLRPC.Chat M02 = fg7Var.M0(Long.valueOf(-j3));
@@ -7332,12 +7332,12 @@ public final class fg7 extends bg0 implements gr7 {
                                 j5 = j4;
                             }
                             M02.linked_community_id = j5;
-                            M02.flags2 = xyd.b(M02.flags2, 1048576, !z4);
+                            M02.flags2 = azd.b(M02.flags2, 1048576, !z4);
                         }
                     }
                 }
                 fg7Var.e3(0, j4, true);
-                ihcVar2.a(bool, tL_error);
+                lhcVar2.a(bool, tL_error);
             }
         });
     }
@@ -7375,7 +7375,7 @@ public final class fg7 extends bg0 implements gr7 {
             this.y.remove(dialog);
             h5(null);
         }
-        getNotificationCenter().k(kr7.r, Boolean.TRUE);
+        getNotificationCenter().k(nr7.r, Boolean.TRUE);
     }
 
     public final void a0(long j, long j2, ArrayList arrayList) {
@@ -7386,14 +7386,14 @@ public final class fg7 extends bg0 implements gr7 {
         return (TLRPC.EncryptedChat) this.c.get(num);
     }
 
-    public final kgc a2() {
-        kgc kgcVar = this.L2;
-        if (kgcVar == null) {
-            kgc kgcVar2 = new kgc(this.currentAccount);
-            this.L2 = kgcVar2;
-            return kgcVar2;
+    public final ngc a2() {
+        ngc ngcVar = this.L2;
+        if (ngcVar == null) {
+            ngc ngcVar2 = new ngc(this.currentAccount);
+            this.L2 = ngcVar2;
+            return ngcVar2;
         }
-        return kgcVar;
+        return ngcVar;
     }
 
     public final void a3(boolean z) {
@@ -7459,7 +7459,7 @@ public final class fg7 extends bg0 implements gr7 {
                                 lruCache.remove(chat2.username);
                                 String str2 = chat.username;
                                 if (str2 != null) {
-                                    lruCache.put(str2, new jgc(-chat.id));
+                                    lruCache.put(str2, new mgc(-chat.id));
                                 }
                             }
                             chat2.title = chat.title;
@@ -7513,7 +7513,7 @@ public final class fg7 extends bg0 implements gr7 {
                                 } else {
                                     chat2.flags = i12 & (-1073741825);
                                 }
-                                getNotificationCenter().k(kr7.u5, Long.valueOf(chat.id), Boolean.valueOf(chat.forum), Boolean.valueOf(chat.forum_tabs), Boolean.valueOf(chat.forum_sidebar));
+                                getNotificationCenter().k(nr7.u5, Long.valueOf(chat.id), Boolean.valueOf(chat.forum), Boolean.valueOf(chat.forum_tabs), Boolean.valueOf(chat.forum_sidebar));
                             }
                         }
                     } else {
@@ -7658,7 +7658,7 @@ public final class fg7 extends bg0 implements gr7 {
             tL_channels_editBanned.participant = l1(chat);
         }
         tL_channels_editBanned.banned_rights = tL_chatBannedRights;
-        getConnectionsManager().sendRequest(tL_channels_editBanned, new i95(this, j, l31Var, eVar, tL_channels_editBanned, z));
+        getConnectionsManager().sendRequest(tL_channels_editBanned, new j95(this, j, l31Var, eVar, tL_channels_editBanned, z));
     }
 
     public final int b(int i, int i2, long j) {
@@ -7690,13 +7690,13 @@ public final class fg7 extends bg0 implements gr7 {
         }
         CountDownLatch countDownLatch = new CountDownLatch(1);
         ArrayList arrayList = new ArrayList();
-        ui7 messagesStorage = getMessagesStorage();
+        vi7 messagesStorage = getMessagesStorage();
         messagesStorage.getClass();
         messagesStorage.a.c(new md7(messagesStorage, i, arrayList, countDownLatch, (byte) 26));
         try {
             countDownLatch.await();
         } catch (Exception e) {
-            zd4.g(e, true);
+            ae4.g(e, true);
         }
         if (arrayList.size() == 2) {
             TLRPC.EncryptedChat encryptedChat2 = (TLRPC.EncryptedChat) arrayList.get(0);
@@ -7729,8 +7729,8 @@ public final class fg7 extends bg0 implements gr7 {
         }
         longSparseIntArray.put(j, (int) (SystemClock.elapsedRealtime() / 1000));
         if (z) {
-            ui7 messagesStorage = getMessagesStorage();
-            messagesStorage.a.c(new wh7(messagesStorage, j, (byte) 6));
+            vi7 messagesStorage = getMessagesStorage();
+            messagesStorage.a.c(new xh7(messagesStorage, j, (byte) 6));
             return;
         }
         TLRPC.TL_channels_getParticipants tL_channels_getParticipants = new TLRPC.TL_channels_getParticipants();
@@ -7761,7 +7761,7 @@ public final class fg7 extends bg0 implements gr7 {
         final boolean z2;
         TLRPC.TL_messages_deleteChatUser tL_messages_deleteChatUser;
         TLRPC.Chat M0 = M0(Long.valueOf(j));
-        if ((inputPeer instanceof TLRPC.TL_inputPeerUser) && lgc.D(getMessagesController().X1(Long.valueOf(inputPeer.user_id)))) {
+        if ((inputPeer instanceof TLRPC.TL_inputPeerUser) && ogc.D(getMessagesController().X1(Long.valueOf(inputPeer.user_id)))) {
             z2 = true;
         } else {
             z2 = false;
@@ -7845,9 +7845,9 @@ public final class fg7 extends bg0 implements gr7 {
         return null;
     }
 
-    public final void c3(Long l, k04 k04Var, int i) {
+    public final void c3(Long l, l04 l04Var, int i) {
         HashSet hashSet = this.n1;
-        if (k04Var == null && (hashSet.contains(l) || this.o1.contains(l))) {
+        if (l04Var == null && (hashSet.contains(l) || this.o1.contains(l))) {
             return;
         }
         hashSet.add(l);
@@ -7857,7 +7857,7 @@ public final class fg7 extends bg0 implements gr7 {
         tL_channels_getParticipants.filter = new TLRPC.TL_channelParticipantsRecent();
         tL_channels_getParticipants.offset = 0;
         tL_channels_getParticipants.limit = i;
-        getConnectionsManager().sendRequest(tL_channels_getParticipants, new k95(this, l, k04Var, (byte) 19));
+        getConnectionsManager().sendRequest(tL_channels_getParticipants, new l95(this, l, l04Var, (byte) 19));
     }
 
     public final void c4(ArrayList arrayList, boolean z) {
@@ -7916,33 +7916,33 @@ public final class fg7 extends bg0 implements gr7 {
         long j;
         TLRPC.InputPeer tL_inputPeerChat;
         final int i4;
-        fl6 fl6Var;
+        gl6 gl6Var;
         int m;
         SparseBooleanArray sparseBooleanArray = this.T1;
         if (!sparseBooleanArray.get(i) && !this.e2) {
             sparseBooleanArray.put(i, true);
-            int i5 = kr7.r;
+            int i5 = nr7.r;
             getNotificationCenter().k(i5, new Object[0]);
             if (r11.a) {
                 StringBuilder o = et2.o("folderId = ", i, " load cacheOffset = ", i2, " count = ");
                 o.append(i3);
                 o.append(" cache = ");
                 o.append(z);
-                zd4.b(o.toString());
+                ae4.b(o.toString());
             }
             long[] jArr = null;
             if (z) {
-                final ui7 messagesStorage = getMessagesStorage();
+                final vi7 messagesStorage = getMessagesStorage();
                 if (i2 == 0) {
                     i4 = 0;
                 } else {
                     i4 = this.S1.get(i, 0);
                 }
-                if (i == 0 && i2 == 0 && (m = (fl6Var = messagesStorage.getMediaDataController().u1).m()) > 0) {
+                if (i == 0 && i2 == 0 && (m = (gl6Var = messagesStorage.getMediaDataController().u1).m()) > 0) {
                     jArr = new long[m];
                     for (int i6 = 0; i6 < m; i6++) {
-                        if (((fl6) fl6Var.n(i6)).f(0L) != null) {
-                            jArr[i6] = fl6Var.j(i6);
+                        if (((gl6) gl6Var.n(i6)).f(0L) != null) {
+                            jArr[i6] = gl6Var.j(i6);
                         }
                     }
                 }
@@ -7950,7 +7950,7 @@ public final class fg7 extends bg0 implements gr7 {
                 messagesStorage.a.c(new Runnable() {
                     @Override
                     public final void run() {
-                        ui7.this.B0(i, i4, i3, jArr2);
+                        vi7.this.B0(i, i4, i3, jArr2);
                     }
                 });
                 return;
@@ -8002,17 +8002,17 @@ public final class fg7 extends bg0 implements gr7 {
                         TLRPC.Dialog dialog = (TLRPC.Dialog) W0.get(size);
                         if (!dialog.pinned && !bh3.B(dialog.id) && dialog.top_message > 0) {
                             ArrayList arrayList = (ArrayList) this.S.f(dialog.id);
-                            z77 z77Var = null;
+                            a87 a87Var = null;
                             if (arrayList != null) {
                                 for (int i8 = 0; i8 < arrayList.size(); i8++) {
-                                    z77 z77Var2 = (z77) arrayList.get(i8);
-                                    if (z77Var2 != null && (z77Var == null || z77Var2.e1() > z77Var.e1())) {
-                                        z77Var = (z77) arrayList.get(i8);
+                                    a87 a87Var2 = (a87) arrayList.get(i8);
+                                    if (a87Var2 != null && (a87Var == null || a87Var2.e1() > a87Var.e1())) {
+                                        a87Var = (a87) arrayList.get(i8);
                                     }
                                 }
                             }
-                            if (z77Var != null && z77Var.e1() > 0) {
-                                TLRPC.Message message = z77Var.k;
+                            if (a87Var != null && a87Var.e1() > 0) {
+                                TLRPC.Message message = a87Var.k;
                                 tL_messages_getDialogs.offset_date = message.date;
                                 tL_messages_getDialogs.offset_id = message.id;
                                 TLRPC.Peer peer = message.peer_id;
@@ -8102,7 +8102,7 @@ public final class fg7 extends bg0 implements gr7 {
                     }
                 };
                 if (!user.bot && z2) {
-                    k(j, user, str2, eVar, true, new ok6(this, tL_channels_editAdmin, requestDelegate, (byte) 22), rf7Var);
+                    k(j, user, str2, eVar, true, new pk6(this, tL_channels_editAdmin, requestDelegate, (byte) 22), rf7Var);
                     return;
                 } else {
                     getConnectionsManager().sendRequest(tL_channels_editAdmin, requestDelegate);
@@ -8121,22 +8121,22 @@ public final class fg7 extends bg0 implements gr7 {
             if (!z5 && !z2 && TextUtils.isEmpty(str2)) {
                 getConnectionsManager().sendRequest(tL_messages_editChatAdmin, vi3Var);
             } else {
-                k(j, user, str2, eVar, true, new ok6(this, tL_messages_editChatAdmin, vi3Var, (byte) 23), rf7Var);
+                k(j, user, str2, eVar, true, new pk6(this, tL_messages_editChatAdmin, vi3Var, (byte) 23), rf7Var);
             }
         }
     }
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        z77 z77Var;
-        ysb ysbVar;
+        a87 a87Var;
+        btb btbVar;
         TLRPC.InputFile inputFile;
-        xsb xsbVar;
+        atb atbVar;
         TLRPC.InputFile inputFile2;
         TLRPC.TL_theme tL_theme;
         TLRPC.TL_inputThemeSettings tL_inputThemeSettings;
         fg7 fg7Var = this;
-        int i3 = kr7.U1;
+        int i3 = nr7.U1;
         HashMap hashMap = fg7Var.I2;
         TLRPC.BaseTheme baseTheme = null;
         if (i == i3) {
@@ -8154,49 +8154,49 @@ public final class fg7 extends bg0 implements gr7 {
                     TL_account.uploadWallPaper uploadwallpaper = new TL_account.uploadWallPaper();
                     uploadwallpaper.file = inputFile3;
                     uploadwallpaper.mime_type = "image/jpeg";
-                    usb usbVar = fg7Var.K2;
+                    xsb xsbVar = fg7Var.K2;
                     String str4 = fg7Var.J2;
                     TLRPC.TL_wallPaperSettings tL_wallPaperSettings = new TLRPC.TL_wallPaperSettings();
-                    tL_wallPaperSettings.blur = usbVar.i;
-                    tL_wallPaperSettings.motion = usbVar.j;
+                    tL_wallPaperSettings.blur = xsbVar.i;
+                    tL_wallPaperSettings.motion = xsbVar.j;
                     uploadwallpaper.settings = tL_wallPaperSettings;
-                    usb usbVar2 = fg7Var.K2;
-                    usbVar2.r = 1.0f;
-                    usbVar2.s = new ArrayList();
-                    fg7Var.K2.s.add(Integer.valueOf(fg7Var.getConnectionsManager().sendRequest(uploadwallpaper, new mu0((Object) fg7Var, (Object) usbVar, (Object) tL_wallPaperSettings, str4, (byte) 10))));
+                    xsb xsbVar2 = fg7Var.K2;
+                    xsbVar2.r = 1.0f;
+                    xsbVar2.s = new ArrayList();
+                    fg7Var.K2.s.add(Integer.valueOf(fg7Var.getConnectionsManager().sendRequest(uploadwallpaper, new mu0((Object) fg7Var, (Object) xsbVar, (Object) tL_wallPaperSettings, str4, (byte) 10))));
                 } else {
                     Object obj = hashMap.get(str);
-                    if (obj instanceof ysb) {
-                        ysbVar = (ysb) obj;
-                        if (str.equals(ysbVar.I)) {
-                            ysbVar.K = inputFile3;
-                            ysbVar.I = null;
-                        } else if (str.equals(ysbVar.J)) {
-                            ysbVar.L = inputFile3;
-                            ysbVar.J = null;
+                    if (obj instanceof btb) {
+                        btbVar = (btb) obj;
+                        if (str.equals(btbVar.I)) {
+                            btbVar.K = inputFile3;
+                            btbVar.I = null;
+                        } else if (str.equals(btbVar.J)) {
+                            btbVar.L = inputFile3;
+                            btbVar.J = null;
                         }
-                        inputFile = ysbVar.K;
-                        inputFile2 = ysbVar.L;
-                        xsbVar = null;
-                    } else if (obj instanceof xsb) {
-                        xsb xsbVar2 = (xsb) obj;
-                        if (str.equals(xsbVar2.u)) {
-                            xsbVar2.w = inputFile3;
-                            xsbVar2.u = null;
-                        } else if (str.equals(xsbVar2.v)) {
-                            xsbVar2.x = inputFile3;
-                            xsbVar2.v = null;
+                        inputFile = btbVar.K;
+                        inputFile2 = btbVar.L;
+                        atbVar = null;
+                    } else if (obj instanceof atb) {
+                        atb atbVar2 = (atb) obj;
+                        if (str.equals(atbVar2.u)) {
+                            atbVar2.w = inputFile3;
+                            atbVar2.u = null;
+                        } else if (str.equals(atbVar2.v)) {
+                            atbVar2.x = inputFile3;
+                            atbVar2.v = null;
                         }
-                        ysb ysbVar2 = xsbVar2.b;
-                        TLRPC.InputFile inputFile4 = xsbVar2.w;
-                        inputFile2 = xsbVar2.x;
-                        xsbVar = xsbVar2;
-                        ysbVar = ysbVar2;
+                        btb btbVar2 = atbVar2.b;
+                        TLRPC.InputFile inputFile4 = atbVar2.w;
+                        inputFile2 = atbVar2.x;
+                        atbVar = atbVar2;
+                        btbVar = btbVar2;
                         inputFile = inputFile4;
                     } else {
-                        ysbVar = null;
+                        btbVar = null;
                         inputFile = null;
-                        xsbVar = null;
+                        atbVar = null;
                         inputFile2 = null;
                     }
                     hashMap.remove(str);
@@ -8210,13 +8210,13 @@ public final class fg7 extends bg0 implements gr7 {
                         uploadtheme.thumb = inputFile;
                         inputFile.name = "theme-preview.jpg";
                         uploadtheme.flags |= 1;
-                        if (xsbVar != null) {
-                            xsbVar.x = null;
-                            xsbVar.w = null;
-                            tL_theme = xsbVar.r;
+                        if (atbVar != null) {
+                            atbVar.x = null;
+                            atbVar.w = null;
+                            tL_theme = atbVar.r;
                             TLRPC.TL_inputThemeSettings tL_inputThemeSettings2 = new TLRPC.TL_inputThemeSettings();
-                            String str5 = ysbVar.a;
-                            int i4 = zsb.a;
+                            String str5 = btbVar.a;
+                            int i4 = ctb.a;
                             if ("Blue".equals(str5)) {
                                 baseTheme = new TLRPC.TL_baseThemeClassic();
                             } else if ("Day".equals(str5)) {
@@ -8229,38 +8229,38 @@ public final class fg7 extends bg0 implements gr7 {
                                 baseTheme = new TLRPC.TL_baseThemeNight();
                             }
                             tL_inputThemeSettings2.base_theme = baseTheme;
-                            tL_inputThemeSettings2.accent_color = xsbVar.c;
-                            int i5 = xsbVar.d;
+                            tL_inputThemeSettings2.accent_color = atbVar.c;
+                            int i5 = atbVar.d;
                             if (i5 != 0) {
                                 tL_inputThemeSettings2.flags |= 8;
                                 tL_inputThemeSettings2.outbox_accent_color = i5;
                             }
-                            int i6 = xsbVar.e;
+                            int i6 = atbVar.e;
                             if (i6 != 0) {
                                 tL_inputThemeSettings2.message_colors.add(Integer.valueOf(i6));
                                 tL_inputThemeSettings2.flags |= 1;
-                                int i7 = xsbVar.f;
+                                int i7 = atbVar.f;
                                 if (i7 != 0) {
                                     tL_inputThemeSettings2.message_colors.add(Integer.valueOf(i7));
-                                    int i8 = xsbVar.g;
+                                    int i8 = atbVar.g;
                                     if (i8 != 0) {
                                         tL_inputThemeSettings2.message_colors.add(Integer.valueOf(i8));
-                                        int i9 = xsbVar.h;
+                                        int i9 = atbVar.h;
                                         if (i9 != 0) {
                                             tL_inputThemeSettings2.message_colors.add(Integer.valueOf(i9));
                                         }
                                     }
                                 }
-                                tL_inputThemeSettings2.message_colors_animated = xsbVar.i;
+                                tL_inputThemeSettings2.message_colors_animated = atbVar.i;
                             }
                             tL_inputThemeSettings2.flags |= 2;
                             tL_inputThemeSettings2.wallpaper_settings = new TLRPC.TL_wallPaperSettings();
-                            if (!TextUtils.isEmpty(xsbVar.o)) {
+                            if (!TextUtils.isEmpty(atbVar.o)) {
                                 TLRPC.TL_inputWallPaperSlug tL_inputWallPaperSlug = new TLRPC.TL_inputWallPaperSlug();
-                                tL_inputWallPaperSlug.slug = xsbVar.o;
+                                tL_inputWallPaperSlug.slug = atbVar.o;
                                 tL_inputThemeSettings2.wallpaper = tL_inputWallPaperSlug;
                                 TLRPC.WallPaperSettings wallPaperSettings = tL_inputThemeSettings2.wallpaper_settings;
-                                wallPaperSettings.intensity = (int) (xsbVar.p * 100.0f);
+                                wallPaperSettings.intensity = (int) (atbVar.p * 100.0f);
                                 wallPaperSettings.flags |= 8;
                             } else {
                                 TLRPC.TL_inputWallPaperNoFile tL_inputWallPaperNoFile = new TLRPC.TL_inputWallPaperNoFile();
@@ -8268,25 +8268,25 @@ public final class fg7 extends bg0 implements gr7 {
                                 tL_inputThemeSettings2.wallpaper = tL_inputWallPaperNoFile;
                             }
                             TLRPC.WallPaperSettings wallPaperSettings2 = tL_inputThemeSettings2.wallpaper_settings;
-                            wallPaperSettings2.motion = xsbVar.q;
-                            long j = xsbVar.j;
+                            wallPaperSettings2.motion = atbVar.q;
+                            long j = atbVar.j;
                             if (j != 0) {
                                 wallPaperSettings2.background_color = (int) j;
                                 wallPaperSettings2.flags |= 1;
                             }
-                            long j2 = xsbVar.k;
+                            long j2 = atbVar.k;
                             if (j2 != 0) {
                                 wallPaperSettings2.second_background_color = (int) j2;
                                 wallPaperSettings2.flags |= 16;
-                                wallPaperSettings2.rotation = gl.r1(xsbVar.n, true);
+                                wallPaperSettings2.rotation = gl.r1(atbVar.n, true);
                             }
-                            long j3 = xsbVar.l;
+                            long j3 = atbVar.l;
                             if (j3 != 0) {
                                 TLRPC.WallPaperSettings wallPaperSettings3 = tL_inputThemeSettings2.wallpaper_settings;
                                 wallPaperSettings3.third_background_color = (int) j3;
                                 wallPaperSettings3.flags |= 32;
                             }
-                            long j4 = xsbVar.m;
+                            long j4 = atbVar.m;
                             if (j4 != 0) {
                                 TLRPC.WallPaperSettings wallPaperSettings4 = tL_inputThemeSettings2.wallpaper_settings;
                                 wallPaperSettings4.fourth_background_color = (int) j4;
@@ -8294,19 +8294,19 @@ public final class fg7 extends bg0 implements gr7 {
                             }
                             tL_inputThemeSettings = tL_inputThemeSettings2;
                         } else {
-                            ysbVar.L = null;
-                            ysbVar.K = null;
-                            tL_theme = ysbVar.G;
+                            btbVar.L = null;
+                            btbVar.K = null;
+                            tL_theme = btbVar.G;
                             tL_inputThemeSettings = null;
                         }
-                        ysb ysbVar3 = ysbVar;
+                        btb btbVar3 = btbVar;
                         fg7Var = this;
-                        getConnectionsManager().sendRequest(uploadtheme, new tn0(fg7Var, (Object) tL_theme, (Object) ysbVar3, (Object) tL_inputThemeSettings, (Object) xsbVar, (byte) 10));
+                        getConnectionsManager().sendRequest(uploadtheme, new tn0(fg7Var, (Object) tL_theme, (Object) btbVar3, (Object) tL_inputThemeSettings, (Object) atbVar, (byte) 10));
                     }
                 }
                 fg7Var = this;
             }
-        } else if (i == kr7.V1) {
+        } else if (i == nr7.V1) {
             String str6 = (String) objArr[0];
             String str7 = fg7Var.G2;
             if (str7 != null && str7.equals(str6)) {
@@ -8318,22 +8318,22 @@ public final class fg7 extends bg0 implements gr7 {
                     fg7Var.K2 = null;
                 } else {
                     Object remove = hashMap.remove(str6);
-                    boolean z = remove instanceof ysb;
-                    int i10 = kr7.M2;
+                    boolean z = remove instanceof btb;
+                    int i10 = nr7.M2;
                     if (z) {
-                        ysb ysbVar4 = (ysb) remove;
-                        ysbVar4.L = null;
-                        ysbVar4.K = null;
-                        fg7Var.getNotificationCenter().k(i10, ysbVar4, 0);
-                    } else if (remove instanceof xsb) {
-                        xsb xsbVar3 = (xsb) remove;
-                        xsbVar3.u = null;
-                        fg7Var.getNotificationCenter().k(i10, xsbVar3.b, xsbVar3);
+                        btb btbVar4 = (btb) remove;
+                        btbVar4.L = null;
+                        btbVar4.K = null;
+                        fg7Var.getNotificationCenter().k(i10, btbVar4, 0);
+                    } else if (remove instanceof atb) {
+                        atb atbVar3 = (atb) remove;
+                        atbVar3.u = null;
+                        fg7Var.getNotificationCenter().k(i10, atbVar3.b, atbVar3);
                     }
                 }
             }
         }
-        if (i == kr7.W1) {
+        if (i == nr7.W1) {
             String str9 = (String) objArr[0];
             String str10 = fg7Var.J2;
             if (str10 != null && str10.equals(str9)) {
@@ -8342,7 +8342,7 @@ public final class fg7 extends bg0 implements gr7 {
             }
             return;
         }
-        int i11 = kr7.J;
+        int i11 = nr7.J;
         SparseArray sparseArray = fg7Var.V;
         if (i == i11) {
             if (!((Boolean) objArr[6]).booleanValue()) {
@@ -8351,65 +8351,65 @@ public final class fg7 extends bg0 implements gr7 {
                 Long l = (Long) objArr[3];
                 ArrayList arrayList = (ArrayList) fg7Var.S.f(l.longValue());
                 for (int i12 = 0; arrayList != null && i12 < arrayList.size(); i12++) {
-                    z77 z77Var2 = (z77) arrayList.get(i12);
-                    if (z77Var2 != null && (z77Var2.e1() == num.intValue() || z77Var2.k.local_id == num.intValue())) {
-                        z77Var2.k.id = num2.intValue();
-                        z77Var2.k.send_state = 0;
+                    a87 a87Var2 = (a87) arrayList.get(i12);
+                    if (a87Var2 != null && (a87Var2.e1() == num.intValue() || a87Var2.k.local_id == num.intValue())) {
+                        a87Var2.k.id = num2.intValue();
+                        a87Var2.k.send_state = 0;
                     }
-                    z77 z77Var3 = (z77) sparseArray.get(num.intValue());
-                    if (z77Var3 != null) {
+                    a87 a87Var3 = (a87) sparseArray.get(num.intValue());
+                    if (a87Var3 != null) {
                         sparseArray.remove(num.intValue());
-                        sparseArray.put(num2.intValue(), z77Var3);
+                        sparseArray.put(num2.intValue(), a87Var3);
                     }
                 }
                 TLRPC.Dialog dialog = (TLRPC.Dialog) fg7Var.R.f(l.longValue());
                 if (dialog != null && dialog.top_message == num.intValue()) {
                     dialog.top_message = num2.intValue();
-                    fg7Var.getNotificationCenter().k(kr7.r, new Object[0]);
+                    fg7Var.getNotificationCenter().k(nr7.r, new Object[0]);
                 }
                 if (bh3.y(l.longValue())) {
                     TLRPC.ChatFull chatFull = (TLRPC.ChatFull) fg7Var.c1.f(-l.longValue());
                     TLRPC.Chat M0 = fg7Var.M0(Long.valueOf(-l.longValue()));
-                    if (M0 != null && !ae2.N(M0) && !z77.f3(num2.intValue()) && chatFull != null && chatFull.slowmode_seconds != 0) {
+                    if (M0 != null && !ae2.N(M0) && !a87.f3(num2.intValue()) && chatFull != null && chatFull.slowmode_seconds != 0) {
                         chatFull.slowmode_next_send_date = fg7Var.getConnectionsManager().getCurrentTime() + chatFull.slowmode_seconds;
                         chatFull.flags |= 262144;
                         fg7Var.getMessagesStorage().P1(chatFull, false);
                     }
                 }
             }
-        } else if (i == kr7.l0) {
+        } else if (i == nr7.l0) {
             TLRPC.Message message = (TLRPC.Message) objArr[0];
-            if (message.peer_id.channel_id == 0 && (z77Var = (z77) sparseArray.get(message.id)) != null) {
-                z77Var.k.media = z77.n1(message);
-                if (z77.n1(message).ttl_seconds != 0) {
-                    if ((z77.n1(message).photo instanceof TLRPC.TL_photoEmpty) || (z77.n1(message).document instanceof TLRPC.TL_documentEmpty)) {
-                        z77Var.K5();
-                        fg7Var.getNotificationCenter().k(kr7.f0, new Object[0]);
+            if (message.peer_id.channel_id == 0 && (a87Var = (a87) sparseArray.get(message.id)) != null) {
+                a87Var.k.media = a87.n1(message);
+                if (a87.n1(message).ttl_seconds != 0) {
+                    if ((a87.n1(message).photo instanceof TLRPC.TL_photoEmpty) || (a87.n1(message).document instanceof TLRPC.TL_documentEmpty)) {
+                        a87Var.K5();
+                        fg7Var.getNotificationCenter().k(nr7.f0, new Object[0]);
                     }
                 }
             }
-        } else if (i == kr7.i5) {
+        } else if (i == nr7.i5) {
             fg7Var.a3(false);
             fg7Var.getContactsController().J(true);
             if ((fg7Var.R3 && !fg7Var.getUserConfig().p()) || fg7Var.getUserConfig().p()) {
-                fg7Var.getNotificationCenter().k(kr7.n3, new Object[0]);
+                fg7Var.getNotificationCenter().k(nr7.n3, new Object[0]);
             }
         }
     }
 
-    public final void e(z77 z77Var, TLRPC.SuggestedPost suggestedPost) {
-        z77 z77Var2 = z77Var;
-        if (z77Var2 != null && z77Var2.k != null) {
+    public final void e(a87 a87Var, TLRPC.SuggestedPost suggestedPost) {
+        a87 a87Var2 = a87Var;
+        if (a87Var2 != null && a87Var2.k != null) {
             ArrayList arrayList = new ArrayList(1);
-            arrayList.add(z77Var2);
-            kca sendMessagesHelper = getSendMessagesHelper();
-            long B0 = z77.B0(z77Var2.k);
-            boolean z = !z77.l3(z77Var2.k);
-            TLRPC.Message message = z77Var2.k;
+            arrayList.add(a87Var2);
+            nca sendMessagesHelper = getSendMessagesHelper();
+            long B0 = a87.B0(a87Var2.k);
+            boolean z = !a87.l3(a87Var2.k);
+            TLRPC.Message message = a87Var2.k;
             if (message.suggested_post == null) {
-                z77Var2 = null;
+                a87Var2 = null;
             }
-            sendMessagesHelper.p0(arrayList, B0, z, false, true, 0, 0, z77Var2, -1, 0L, bh3.n(message.saved_peer_id), la7.b(suggestedPost));
+            sendMessagesHelper.p0(arrayList, B0, z, false, true, 0, 0, a87Var2, -1, 0L, bh3.n(message.saved_peer_id), la7.b(suggestedPost));
         }
     }
 
@@ -8428,7 +8428,7 @@ public final class fg7 extends bg0 implements gr7 {
         TLRPC.Chat M0 = M0(Long.valueOf(j));
         boolean T = ae2.T(M0);
         if (T) {
-            if (lgc.D(user)) {
+            if (ogc.D(user)) {
                 if (M0.creator && z) {
                     TLRPC.TL_channels_deleteChannel tL_channels_deleteChannel = new TLRPC.TL_channels_deleteChannel();
                     tL_channels_deleteChannel.channel = i1(M0);
@@ -8480,7 +8480,7 @@ public final class fg7 extends bg0 implements gr7 {
             tL_messages_deleteChatUser3.revoke_history = true;
             tL_messages_deleteChatUser = tL_messages_deleteChatUser3;
         }
-        if (lgc.D(user)) {
+        if (ogc.D(user)) {
             V(0, -j, z2);
         }
         getConnectionsManager().sendRequest(tL_messages_deleteChatUser, new ob7(this, T, user, j), 64);
@@ -8491,10 +8491,10 @@ public final class fg7 extends bg0 implements gr7 {
     }
 
     public final void e4(long j, TLRPC.DraftMessage draftMessage) {
-        fl6 fl6Var = this.R;
-        if (fl6Var.h(j) < 0) {
+        gl6 gl6Var = this.R;
+        if (gl6Var.h(j) < 0) {
             if (!ae2.o0(this.currentAccount, j) || ae2.z(this.currentAccount, 24, j)) {
-                nv6 mediaDataController = getMediaDataController();
+                ov6 mediaDataController = getMediaDataController();
                 ArrayList arrayList = this.y;
                 int size = arrayList.size();
                 int i = 1;
@@ -8512,7 +8512,7 @@ public final class fg7 extends bg0 implements gr7 {
                     i = 0;
                 }
                 tL_dialog.flags = i;
-                fl6Var.k(j, tL_dialog);
+                gl6Var.k(j, tL_dialog);
                 arrayList.add(tL_dialog);
                 h5(null);
             }
@@ -8524,7 +8524,7 @@ public final class fg7 extends bg0 implements gr7 {
         int i = this.currentAccount;
         long j = tL_webBrowserSettings.hash;
         this.p5.g(i, null, tL_webBrowserSettings);
-        getNotificationCenter().k(kr7.U5, new Object[0]);
+        getNotificationCenter().k(nr7.U5, new Object[0]);
     }
 
     public final void f(TLRPC.Chat chat) {
@@ -8536,9 +8536,9 @@ public final class fg7 extends bg0 implements gr7 {
     }
 
     public final void f0(long j, int i, long j2) {
-        ui7 messagesStorage = getMessagesStorage();
+        vi7 messagesStorage = getMessagesStorage();
         messagesStorage.getClass();
-        messagesStorage.J(new kh7(messagesStorage, i, j, j2, (byte) 5));
+        messagesStorage.J(new lh7(messagesStorage, i, j, j2, (byte) 5));
         TLRPC.TL_messages_deleteParticipantReaction tL_messages_deleteParticipantReaction = new TLRPC.TL_messages_deleteParticipantReaction();
         tL_messages_deleteParticipantReaction.peer = j1(j);
         tL_messages_deleteParticipantReaction.participant = j1(j2);
@@ -8564,10 +8564,10 @@ public final class fg7 extends bg0 implements gr7 {
         }
     }
 
-    public final void f3(TLRPC.User user, int i, boolean z, phc phcVar) {
+    public final void f3(TLRPC.User user, int i, boolean z, shc shcVar) {
         if (user != null) {
             HashSet hashSet = this.h1;
-            if (phcVar == null) {
+            if (shcVar == null) {
                 if (!hashSet.contains(Long.valueOf(user.id))) {
                     if (!z && this.i1.get(user.id) > 0) {
                         return;
@@ -8583,7 +8583,7 @@ public final class fg7 extends bg0 implements gr7 {
             if (this.P.get(Long.valueOf(j)) == null || this.Q.get(Long.valueOf(j)) == null) {
                 m4(null, j);
             }
-            getConnectionsManager().bindRequestToGuid(getConnectionsManager().sendRequest(tL_users_getFullUser, new ve7(this, user, j, phcVar, i)), i);
+            getConnectionsManager().bindRequestToGuid(getConnectionsManager().sendRequest(tL_users_getFullUser, new ve7(this, user, j, shcVar, i)), i);
         }
     }
 
@@ -8605,7 +8605,7 @@ public final class fg7 extends bg0 implements gr7 {
         HashMap hashMap = this.h;
         TLRPC.Chat chat2 = (TLRPC.Chat) hashMap.get(valueOf);
         boolean z = chat.call_active;
-        int i = kr7.z2;
+        int i = nr7.z2;
         if (z && chat.call_not_empty && chat.migrated_to == null && !ae2.r0(chat)) {
             if (chat2 == null) {
                 hashMap.put(Long.valueOf(chat.id), chat);
@@ -8623,14 +8623,14 @@ public final class fg7 extends bg0 implements gr7 {
         int[] iArr = {i};
         kd2 kd2Var = new kd2(this, m, j, inputPeer, i, iArr);
         if (iArr[0] <= 0 && m == 0) {
-            ui7 messagesStorage = getMessagesStorage();
-            messagesStorage.a.c(new ft6(messagesStorage, j, new lu1(iArr, kd2Var, (byte) 1), (byte) 17));
+            vi7 messagesStorage = getMessagesStorage();
+            messagesStorage.a.c(new gt6(messagesStorage, j, new lu1(iArr, kd2Var, (byte) 1), (byte) 17));
             return;
         }
         kd2Var.run();
     }
 
-    public final yd2 g1(long j, boolean z, v46 v46Var) {
+    public final yd2 g1(long j, boolean z, w46 w46Var) {
         TLRPC.InputGroupCall inputGroupCall;
         TLRPC.ChatFull N0 = N0(j);
         if (N0 != null && (inputGroupCall = N0.call) != null) {
@@ -8644,7 +8644,7 @@ public final class fg7 extends bg0 implements gr7 {
                         TL_phone.getGroupCall getgroupcall = new TL_phone.getGroupCall();
                         getgroupcall.call = N0.call;
                         getgroupcall.limit = 20;
-                        getConnectionsManager().sendRequest(getgroupcall, new zb7(this, j, v46Var, (byte) 11));
+                        getConnectionsManager().sendRequest(getgroupcall, new zb7(this, j, w46Var, (byte) 11));
                     }
                 }
             }
@@ -8733,27 +8733,27 @@ public final class fg7 extends bg0 implements gr7 {
         return i1(M0(Long.valueOf(j)));
     }
 
-    public final void h2(ysb ysbVar, xsb xsbVar, boolean z) {
+    public final void h2(btb btbVar, atb atbVar, boolean z) {
         TLRPC.TL_theme tL_theme;
         String str;
         boolean z2;
         boolean z3;
-        if (xsbVar != null) {
-            tL_theme = xsbVar.r;
-            str = xsbVar.o;
+        if (atbVar != null) {
+            tL_theme = atbVar.r;
+            str = atbVar.o;
         } else {
-            tL_theme = ysbVar.G;
-            str = ysbVar.e;
+            tL_theme = btbVar.G;
+            str = btbVar.e;
         }
-        if (xsbVar == null && ysbVar.h) {
+        if (atbVar == null && btbVar.h) {
             z2 = true;
         } else {
             z2 = false;
         }
-        if (xsbVar != null) {
-            z3 = xsbVar.q;
+        if (atbVar != null) {
+            z3 = atbVar.q;
         } else {
-            z3 = ysbVar.n;
+            z3 = btbVar.n;
         }
         TL_account.installTheme installtheme = new TL_account.installTheme();
         installtheme.dark = z;
@@ -8779,12 +8779,12 @@ public final class fg7 extends bg0 implements gr7 {
         }
     }
 
-    public final void h3(final long j, final long j2, final boolean z, final int i, final int i2, final int i3, boolean z2, final int i4, final int i5, final int i6, final int i7, final int i8, final long j3, final int i9, final int i10, final int i11, final int i12, final boolean z3, final int i13, boolean z4, final boolean z5, final boolean z6, qxb qxbVar, long j4) {
+    public final void h3(final long j, final long j2, final boolean z, final int i, final int i2, final int i3, boolean z2, final int i4, final int i5, final int i6, final int i7, final int i8, final long j3, final int i9, final int i10, final int i11, final int i12, final boolean z3, final int i13, boolean z4, final boolean z5, final boolean z6, txb txbVar, long j4) {
         int i14;
-        qxb qxbVar2;
+        txb txbVar2;
         TLRPC.TL_forumTopic f;
         if (r11.a) {
-            StringBuilder o = vo8.o(j, "load messages in chat ", " topic_id ");
+            StringBuilder o = yo8.o(j, "load messages in chat ", " topic_id ");
             o.append(j3);
             o.append(" count ");
             o.append(i);
@@ -8815,30 +8815,30 @@ public final class fg7 extends bg0 implements gr7 {
             o.append(z3);
             o.append(" isTopic ");
             o.append(z6);
-            zd4.b(o.toString());
+            ae4.b(o.toString());
         } else {
             i14 = i4;
         }
-        if (r11.a && qxbVar == null && i8 == 0) {
-            qxbVar2 = new qxb("MessageLoaderLogger dialogId=" + j + " index=" + i9 + " count=" + i);
+        if (r11.a && txbVar == null && i8 == 0) {
+            txbVar2 = new txb("MessageLoaderLogger dialogId=" + j + " index=" + i9 + " count=" + i);
         } else {
-            qxbVar2 = qxbVar;
+            txbVar2 = txbVar;
         }
         int i15 = (j3 > 0L ? 1 : (j3 == 0L ? 0 : -1));
         if ((i15 == 0 || z6 || i8 == 8 || i8 == 3 || i8 == 5 || i8 == 9) && i8 != 2 && (z2 || bh3.B(j))) {
-            ui7 messagesStorage = getMessagesStorage();
+            vi7 messagesStorage = getMessagesStorage();
             messagesStorage.getClass();
-            messagesStorage.a.c(new oh7(messagesStorage, qxb.d(qxbVar2, "MessagesStorage.getMessages: storageQueue.postRunnable"), qxbVar2, j, j2, i, i2, i3, i14, i5, i6, i8, j3, i9, z5, z6));
+            messagesStorage.a.c(new ph7(messagesStorage, txb.d(txbVar2, "MessagesStorage.getMessages: storageQueue.postRunnable"), txbVar2, j, j2, i, i2, i3, i14, i5, i6, i8, j3, i9, z5, z6));
             return;
         }
-        qxb qxbVar3 = qxbVar2;
+        txb txbVar3 = txbVar2;
         int i16 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
         TLRPC.Chat M0 = i16 < 0 ? M0(Long.valueOf(-j)) : null;
         if (i8 == 9) {
             TL_ephemeral.TL_getWelcomeMessages tL_getWelcomeMessages = new TL_ephemeral.TL_getWelcomeMessages();
             tL_getWelcomeMessages.peer = j1(j);
             tL_getWelcomeMessages.hash = j4;
-            getConnectionsManager().bindRequestToGuid(getConnectionsManager().sendRequestTyped(tL_getWelcomeMessages, new ihc() {
+            getConnectionsManager().bindRequestToGuid(getConnectionsManager().sendRequestTyped(tL_getWelcomeMessages, new lhc() {
                 @Override
                 public final void a(Object obj, Object obj2) {
                     TL_ephemeral.WelcomeMessages welcomeMessages = (TL_ephemeral.WelcomeMessages) obj;
@@ -8851,7 +8851,7 @@ public final class fg7 extends bg0 implements gr7 {
                         while (i17 < size) {
                             TL_ephemeral.EphemeralMessage ephemeralMessage = arrayList.get(i17);
                             i17++;
-                            tL_messages_messages.messages.add(v54.b(ephemeralMessage));
+                            tL_messages_messages.messages.add(w54.b(ephemeralMessage));
                         }
                         fg7.this.U3(tL_messages_messages, tL_messages_messages.messages.size(), j, j2, i, i2, i3, false, i5, i10, i7, i11, i12, i6, false, i8, j3, i9, z3, i13, z5, z6, null);
                     }
@@ -8902,7 +8902,7 @@ public final class fg7 extends bg0 implements gr7 {
                             }
                             return;
                         }
-                        gl.d3(new a76(fg7Var, i17, tL_messages_getPeerDialogs, tL_error, (byte) 8));
+                        gl.d3(new b76(fg7Var, i17, tL_messages_getPeerDialogs, tL_error, (byte) 8));
                     }
                 });
                 return;
@@ -8948,7 +8948,7 @@ public final class fg7 extends bg0 implements gr7 {
             tL_messages_getSavedHistory.offset_date = i3;
             getConnectionsManager().bindRequestToGuid(getConnectionsManager().sendRequest(tL_messages_getSavedHistory, new sc7(this, j, i, i2, i3, j2, i5, i10, i7, i11, i12, i6, i8, j3, i9, z3, i13, z5, z6, tL_messages_getSavedHistory, (byte) 0)), i5);
         } else if (z4 && z6 && i6 == 2 && i7 == 0 && (f = this.h4.f(-j, j3)) != null) {
-            h3(j, j2, z, i, i2, i3, false, i4, i5, i6, f.top_message, i8, j3, i9, i10, f.unread_count, i12, z3, f.unread_mentions_count, false, z5, z6, qxbVar3, 0L);
+            h3(j, j2, z, i, i2, i3, false, i4, i5, i6, f.top_message, i8, j3, i9, i10, f.unread_count, i12, z3, f.unread_mentions_count, false, z5, z6, txbVar3, 0L);
         } else if (i8 == 0) {
             TLRPC.TL_messages_getReplies tL_messages_getReplies = new TLRPC.TL_messages_getReplies();
             tL_messages_getReplies.peer = j1(j);
@@ -8981,35 +8981,35 @@ public final class fg7 extends bg0 implements gr7 {
         if (N0 != null) {
             N0.call = yd2Var.h(yd2Var.a);
         }
-        getNotificationCenter().k(kr7.v2, Long.valueOf(j), Long.valueOf(yd2Var.b.id), Boolean.FALSE);
+        getNotificationCenter().k(nr7.v2, Long.valueOf(j), Long.valueOf(yd2Var.b.id), Boolean.FALSE);
         e3(0, j, true);
     }
 
-    public final void h5(defpackage.fl6 r30) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fg7.h5(fl6):void");
+    public final void h5(defpackage.gl6 r30) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fg7.h5(gl6):void");
     }
 
     public final void i(ArrayList arrayList, long j) {
         int i;
-        fl6 fl6Var = this.B0;
-        SparseArray sparseArray = (SparseArray) fl6Var.f(j);
+        gl6 gl6Var = this.B0;
+        SparseArray sparseArray = (SparseArray) gl6Var.f(j);
         if (sparseArray == null) {
             sparseArray = new SparseArray();
-            fl6Var.k(j, sparseArray);
+            gl6Var.k(j, sparseArray);
             this.C0++;
         }
         int size = sparseArray.size();
         for (int i2 = 0; i2 < size; i2++) {
-            ((z77) sparseArray.valueAt(i2)).v0 = false;
+            ((a87) sparseArray.valueAt(i2)).v0 = false;
         }
         int currentTime = getConnectionsManager().getCurrentTime();
         int size2 = arrayList.size();
         int i3 = Integer.MAX_VALUE;
         boolean z = false;
         for (int i4 = 0; i4 < size2; i4++) {
-            z77 z77Var = (z77) arrayList.get(i4);
-            if (z77Var.D == 17) {
-                TLRPC.MessageMedia messageMedia = z77Var.k.media;
+            a87 a87Var = (a87) arrayList.get(i4);
+            if (a87Var.D == 17) {
+                TLRPC.MessageMedia messageMedia = a87Var.k.media;
                 if (messageMedia instanceof TLRPC.TL_messageMediaPoll) {
                     TLRPC.Poll poll = ((TLRPC.TL_messageMediaPoll) messageMedia).poll;
                     if (!poll.closed && (i = poll.close_date) != 0) {
@@ -9019,12 +9019,12 @@ public final class fg7 extends bg0 implements gr7 {
                             i3 = Math.min(i3, i - currentTime);
                         }
                     }
-                    int e1 = z77Var.e1();
-                    z77 z77Var2 = (z77) sparseArray.get(e1);
-                    if (z77Var2 != null) {
-                        z77Var2.v0 = true;
+                    int e1 = a87Var.e1();
+                    a87 a87Var2 = (a87) sparseArray.get(e1);
+                    if (a87Var2 != null) {
+                        a87Var2.v0 = true;
                     } else {
-                        sparseArray.put(e1, z77Var);
+                        sparseArray.put(e1, a87Var);
                     }
                 }
             }
@@ -9048,8 +9048,8 @@ public final class fg7 extends bg0 implements gr7 {
         }
         long j2 = j;
         if (i == 0) {
-            ui7 messagesStorage = getMessagesStorage();
-            messagesStorage.a.c(new jh7(messagesStorage, -chat.id, j2, (byte) 3));
+            vi7 messagesStorage = getMessagesStorage();
+            messagesStorage.a.c(new kh7(messagesStorage, -chat.id, j2, (byte) 3));
         }
         TLRPC.TL_channels_deleteParticipantHistory tL_channels_deleteParticipantHistory = new TLRPC.TL_channels_deleteParticipantHistory();
         tL_channels_deleteParticipantHistory.channel = i1(chat);
@@ -9064,7 +9064,7 @@ public final class fg7 extends bg0 implements gr7 {
 
     public final void i2(int i) {
         this.d0.remove(i);
-        getNotificationCenter().k(kr7.C5, Integer.valueOf(i));
+        getNotificationCenter().k(nr7.C5, Integer.valueOf(i));
     }
 
     public final void i3(TLRPC.User user, TLRPC.Chat chat, boolean z) {
@@ -9078,20 +9078,20 @@ public final class fg7 extends bg0 implements gr7 {
         } else {
             j = user.id;
         }
-        fl6 fl6Var = this.k0;
-        if (fl6Var.h(j) < 0) {
+        gl6 gl6Var = this.k0;
+        if (gl6Var.h(j) < 0) {
             if (r11.a) {
-                zd4.b("request spam button for " + j);
+                ae4.b("request spam button for " + j);
             }
             int i = this.X3.getInt("dialog_bar_vis3" + j, 0);
             if (!z && (i == 1 || i == 3)) {
                 if (r11.a) {
-                    zd4.b("dialog bar already hidden for " + j);
+                    ae4.b("dialog bar already hidden for " + j);
                     return;
                 }
                 return;
             }
-            fl6Var.k(j, Boolean.TRUE);
+            gl6Var.k(j, Boolean.TRUE);
             TLRPC.TL_messages_getPeerSettings tL_messages_getPeerSettings = new TLRPC.TL_messages_getPeerSettings();
             if (user != null) {
                 tL_messages_getPeerSettings.peer = j1(user.id);
@@ -9110,7 +9110,7 @@ public final class fg7 extends bg0 implements gr7 {
         return !this.l4.X2.f;
     }
 
-    public final void j(final long j, final TLRPC.User user, int i, String str, final e eVar, final boolean z, final Runnable runnable, final rf7 rf7Var, final phc phcVar, boolean z2) {
+    public final void j(final long j, final TLRPC.User user, int i, String str, final e eVar, final boolean z, final Runnable runnable, final rf7 rf7Var, final shc shcVar, boolean z2) {
         boolean z3;
         final boolean z4;
         TLRPC.TL_messages_addChatUser tL_messages_addChatUser;
@@ -9118,8 +9118,8 @@ public final class fg7 extends bg0 implements gr7 {
             if (rf7Var != null) {
                 rf7Var.b(null);
             }
-            if (phcVar != null) {
-                phcVar.a(null);
+            if (shcVar != null) {
+                shcVar.a(null);
                 return;
             }
             return;
@@ -9195,12 +9195,12 @@ public final class fg7 extends bg0 implements gr7 {
                 if (z7 && (inputUser instanceof TLRPC.TL_inputUserSelf)) {
                     gl.d3(new db7(fg7Var2, j2, (byte) 10));
                 }
-                phc phcVar2 = phcVar;
+                shc shcVar2 = shcVar;
                 Runnable runnable2 = runnable;
                 TLRPC.User user3 = user;
                 if (tL_error != null) {
                     if ("JOIN_GUARD_TIMEOUT".equals(tL_error.text)) {
-                        gl.d3(new dc7(phcVar2, runnable2, (byte) 6));
+                        gl.d3(new dc7(shcVar2, runnable2, (byte) 6));
                         return;
                     } else if ("PRIVACY_PREMIUM_REQUIRED".equals(tL_error.text)) {
                         TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers = new TLRPC.TL_messages_invitedUsers();
@@ -9210,10 +9210,10 @@ public final class fg7 extends bg0 implements gr7 {
                         tL_missingInvitee.premium_would_allow_invite = true;
                         tL_missingInvitee.premium_required_for_pm = true;
                         tL_messages_invitedUsers.missing_invitees.add(tL_missingInvitee);
-                        gl.d3(new md7(fg7Var2, phcVar2, tL_messages_invitedUsers, j2, (byte) 0));
+                        gl.d3(new md7(fg7Var2, shcVar2, tL_messages_invitedUsers, j2, (byte) 0));
                         return;
                     } else {
-                        gl.d3(new un0(phcVar2, (byte) 10));
+                        gl.d3(new un0(shcVar2, (byte) 10));
                         if ("USER_ALREADY_PARTICIPANT".equals(tL_error.text) && z) {
                             if (runnable2 != null) {
                                 gl.d3(runnable2);
@@ -9226,10 +9226,10 @@ public final class fg7 extends bg0 implements gr7 {
                         TLObject tLObject2 = tL_messages_addChatUser3;
                         boolean z8 = z5;
                         if (rf7Var2 != null) {
-                            hu6 hu6Var = new hu6(fg7Var2, rf7Var2, tL_error, eVar3, tLObject2, z7, z8);
+                            iu6 iu6Var = new iu6(fg7Var2, rf7Var2, tL_error, eVar3, tLObject2, z7, z8);
                             fg7Var = fg7Var2;
                             eVar2 = eVar3;
-                            gl.d3(hu6Var);
+                            gl.d3(iu6Var);
                         } else {
                             fg7Var = fg7Var2;
                             eVar2 = eVar3;
@@ -9250,8 +9250,8 @@ public final class fg7 extends bg0 implements gr7 {
                 } else if (tLObject instanceof TLRPC.Updates) {
                     updates = (TLRPC.Updates) tLObject;
                 } else {
-                    zd4.d("unexpected " + tLObject + " in addUserToChat");
-                    gl.d3(new un0(phcVar2, (byte) 11));
+                    ae4.d("unexpected " + tLObject + " in addUserToChat");
+                    gl.d3(new un0(shcVar2, (byte) 11));
                     return;
                 }
                 int i2 = 0;
@@ -9270,7 +9270,7 @@ public final class fg7 extends bg0 implements gr7 {
                 }
                 fg7Var2.Y3(updates, false);
                 if (tL_messages_invitedUsers2 != null && !tL_messages_invitedUsers2.missing_invitees.isEmpty()) {
-                    gl.d3(new od7(fg7Var2, updates, phcVar2, tL_messages_invitedUsers2, j2, (byte) 0));
+                    gl.d3(new od7(fg7Var2, updates, shcVar2, tL_messages_invitedUsers2, j2, (byte) 0));
                     return;
                 }
                 TLRPC.Updates updates2 = updates;
@@ -9288,12 +9288,12 @@ public final class fg7 extends bg0 implements gr7 {
                     user2 = user3;
                 }
                 if (runnable2 != null) {
-                    gl.d3(new ok6(fg7Var2, updates2, runnable2, (byte) 24));
+                    gl.d3(new pk6(fg7Var2, updates2, runnable2, (byte) 24));
                 }
-                if (phcVar2 != null) {
-                    gl.d3(new un0(phcVar2, (byte) 9));
+                if (shcVar2 != null) {
+                    gl.d3(new un0(shcVar2, (byte) 9));
                 }
-                if (lgc.D(user2) && !ae2.V(M0) && z6) {
+                if (ogc.D(user2) && !ae2.V(M0) && z6) {
                     gl.d3(new db7(fg7Var2, j2, (byte) 12));
                 }
             }
@@ -9319,10 +9319,10 @@ public final class fg7 extends bg0 implements gr7 {
                 return;
             }
             if (X1.photo != null) {
-                ui7 messagesStorage = getMessagesStorage();
-                messagesStorage.a.c(new jh7(messagesStorage, X1.id, X1.photo.photo_id, (byte) 0));
+                vi7 messagesStorage = getMessagesStorage();
+                messagesStorage.a.c(new kh7(messagesStorage, X1.id, X1.photo.photo_id, (byte) 0));
             }
-            getNotificationCenter().k(kr7.j0, new Object[0]);
+            getNotificationCenter().k(nr7.j0, new Object[0]);
             getNotificationCenter().k(2, Integer.valueOf(s5));
             getConnectionsManager().sendRequest(tL_photos_updateProfilePhoto, new oa7(this, e, (byte) 6));
             return;
@@ -9454,26 +9454,26 @@ public final class fg7 extends bg0 implements gr7 {
 
     public final void k4(int i, String str) {
         if (!TextUtils.isEmpty(str) && !this.c2 && getUserConfig().e() != 0) {
-            if (!getUserConfig().d || !str.equals(sja.f)) {
+            if (!getUserConfig().d || !str.equals(vja.f)) {
                 this.c2 = true;
                 this.d2 = SystemClock.elapsedRealtime();
-                if (sja.k == null) {
-                    sja.k = new byte[256];
-                    Utilities.b.nextBytes(sja.k);
-                    sja.x();
+                if (vja.k == null) {
+                    vja.k = new byte[256];
+                    Utilities.b.nextBytes(vja.k);
+                    vja.x();
                 }
                 TL_account.registerDevice registerdevice = new TL_account.registerDevice();
                 registerdevice.token_type = i;
                 registerdevice.token = str;
                 registerdevice.no_muted = false;
-                registerdevice.secret = sja.k;
+                registerdevice.secret = vja.k;
                 for (int i2 = 0; i2 < 4; i2++) {
-                    yfc h = yfc.h(i2);
+                    bgc h = bgc.h(i2);
                     if (i2 != this.currentAccount && h.o()) {
                         long e = h.e();
                         registerdevice.other_uids.add(Long.valueOf(e));
                         if (r11.a) {
-                            m00.q(this.currentAccount, vo8.o(e, "add other uid = ", " for account "));
+                            m00.q(this.currentAccount, yo8.o(e, "add other uid = ", " for account "));
                         }
                     }
                 }
@@ -9504,7 +9504,7 @@ public final class fg7 extends bg0 implements gr7 {
         }
     }
 
-    public final void l(TLRPC.Chat chat, e eVar, ArrayList arrayList, int i, su2 su2Var, su2 su2Var2, ma8 ma8Var) {
+    public final void l(TLRPC.Chat chat, e eVar, ArrayList arrayList, int i, su2 su2Var, su2 su2Var2, pa8 pa8Var) {
         int size = arrayList.size();
         int[] iArr = {0};
         TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers = new TLRPC.TL_messages_invitedUsers();
@@ -9513,7 +9513,7 @@ public final class fg7 extends bg0 implements gr7 {
         long j = chat2.id;
         for (int i2 = 0; i2 < size; i2++) {
             TLRPC.User user = (TLRPC.User) arrayList.get(i2);
-            j(j, user, i, null, eVar, false, new dc7(su2Var, user, (byte) 10), new wp6(su2Var2, user, (byte) 9), new mc7(this, tL_messages_invitedUsers, iArr, size, chat2, ma8Var), false);
+            j(j, user, i, null, eVar, false, new dc7(su2Var, user, (byte) 10), new xp6(su2Var2, user, (byte) 9), new mc7(this, tL_messages_invitedUsers, iArr, size, chat2, pa8Var), false);
             i4(user, false, false);
             chat2 = chat;
         }
@@ -9561,7 +9561,7 @@ public final class fg7 extends bg0 implements gr7 {
             hashMap.remove(Long.valueOf(j));
             if (!s2((TLRPC.Dialog) this.R.f(j)) && l0()) {
                 h5(null);
-                getNotificationCenter().k(kr7.P2, Long.valueOf(j));
+                getNotificationCenter().k(nr7.P2, Long.valueOf(j));
             }
         }
     }
@@ -9599,7 +9599,7 @@ public final class fg7 extends bg0 implements gr7 {
     public final void m0(int i, long j, SparseArray sparseArray) {
         Utilities.d.c(new ib7(this, i, (byte) 1));
         if (sparseArray != null) {
-            gl.d3(new ft6(this, j, sparseArray, (byte) 3));
+            gl.d3(new gt6(this, j, sparseArray, (byte) 3));
         }
     }
 
@@ -9662,8 +9662,8 @@ public final class fg7 extends bg0 implements gr7 {
         Exception exc;
         if (chat instanceof TLRPC.TL_channel) {
             long j2 = chat.id;
-            fl6 fl6Var = this.S0;
-            if (fl6Var.h(j2) < 0) {
+            gl6 gl6Var = this.S0;
+            if (gl6Var.h(j2) < 0) {
                 int i = (chat.access_hash > 0L ? 1 : (chat.access_hash == 0L ? 0 : -1));
                 if (i == 0 && chat.fromMessageDialogId != 0 && chat.fromMessageId != 0) {
                     tL_inputPeerChannel = new TLRPC.TL_inputPeerChannelFromMessage();
@@ -9681,7 +9681,7 @@ public final class fg7 extends bg0 implements gr7 {
                     tL_inputPeerChannel.channel_id = chat.id;
                     tL_inputPeerChannel.access_hash = chat.access_hash;
                 }
-                fl6Var.k(chat.id, Boolean.TRUE);
+                gl6Var.k(chat.id, Boolean.TRUE);
                 TLRPC.TL_messages_getPeerDialogs tL_messages_getPeerDialogs = new TLRPC.TL_messages_getPeerDialogs();
                 TLRPC.TL_inputDialogPeer tL_inputDialogPeer = new TLRPC.TL_inputDialogPeer();
                 tL_inputDialogPeer.peer = tL_inputPeerChannel;
@@ -9698,7 +9698,7 @@ public final class fg7 extends bg0 implements gr7 {
                         chat.serializeToStream(nativeByteBuffer);
                     } catch (Exception e2) {
                         exc = e2;
-                        zd4.g(exc, true);
+                        ae4.g(exc, true);
                         j = getMessagesStorage().A(nativeByteBuffer);
                         getConnectionsManager().sendRequest(tL_messages_getPeerDialogs, new zb7(this, j, chat, (byte) 13));
                     }
@@ -9712,7 +9712,7 @@ public final class fg7 extends bg0 implements gr7 {
     public final void m4(ArrayList arrayList, long j) {
         if (j != 0 || (arrayList != null && !arrayList.isEmpty())) {
             TLRPC.TL_messages_getPeerDialogs tL_messages_getPeerDialogs = new TLRPC.TL_messages_getPeerDialogs();
-            fl6 fl6Var = this.z4;
+            gl6 gl6Var = this.z4;
             if (arrayList != null) {
                 for (int i = 0; i < arrayList.size(); i++) {
                     TLRPC.InputPeer j1 = j1(((TLRPC.Dialog) arrayList.get(i)).id);
@@ -9720,10 +9720,10 @@ public final class fg7 extends bg0 implements gr7 {
                         TLRPC.TL_inputDialogPeer tL_inputDialogPeer = new TLRPC.TL_inputDialogPeer();
                         tL_inputDialogPeer.peer = j1;
                         long m = bh3.m(j1);
-                        Long l = (Long) fl6Var.f(m);
+                        Long l = (Long) gl6Var.f(m);
                         if (l == null || System.currentTimeMillis() - l.longValue() > 240000) {
                             tL_messages_getPeerDialogs.peers.add(tL_inputDialogPeer);
-                            fl6Var.k(m, Long.valueOf(System.currentTimeMillis()));
+                            gl6Var.k(m, Long.valueOf(System.currentTimeMillis()));
                         }
                     }
                 }
@@ -9733,10 +9733,10 @@ public final class fg7 extends bg0 implements gr7 {
                     TLRPC.TL_inputDialogPeer tL_inputDialogPeer2 = new TLRPC.TL_inputDialogPeer();
                     tL_inputDialogPeer2.peer = j12;
                     long m2 = bh3.m(j12);
-                    Long l2 = (Long) fl6Var.f(m2);
+                    Long l2 = (Long) gl6Var.f(m2);
                     if (l2 == null || System.currentTimeMillis() - l2.longValue() > 240000) {
                         tL_messages_getPeerDialogs.peers.add(tL_inputDialogPeer2);
-                        fl6Var.k(m2, Long.valueOf(System.currentTimeMillis()));
+                        gl6Var.k(m2, Long.valueOf(System.currentTimeMillis()));
                     }
                 } else {
                     return;
@@ -9775,15 +9775,15 @@ public final class fg7 extends bg0 implements gr7 {
         for (int i = 0; i < arrayList.size(); i++) {
             TLRPC.Dialog dialog = (TLRPC.Dialog) arrayList.get(i);
             if (dialog.peer != null && (dialog.notify_settings instanceof TLRPC.TL_peerNotifySettings)) {
-                au7 au7Var = getNotificationsController().h0;
-                au7Var.getClass();
-                long B1 = z77.B1(dialog.peer);
+                du7 du7Var = getNotificationsController().h0;
+                du7Var.getClass();
+                long B1 = a87.B1(dialog.peer);
                 if ((dialog.notify_settings.flags & 2) != 0) {
-                    edit.putBoolean(rw6.n(B1, "silent_"), dialog.notify_settings.silent);
+                    edit.putBoolean(sw6.n(B1, "silent_"), dialog.notify_settings.silent);
                 } else {
                     edit.remove("silent_" + B1);
                 }
-                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(au7Var.a);
+                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(du7Var.a);
                 TLRPC.PeerNotifySettings peerNotifySettings = dialog.notify_settings;
                 if ((peerNotifySettings.flags & 4) != 0) {
                     if (peerNotifySettings.mute_until > connectionsManager.getCurrentTime()) {
@@ -9792,7 +9792,7 @@ public final class fg7 extends bg0 implements gr7 {
                             dialog.notify_settings.mute_until = Integer.MAX_VALUE;
                         } else {
                             edit.putInt("notify2_" + B1, 3);
-                            edit.putInt(rw6.n(B1, "notifyuntil_"), dialog.notify_settings.mute_until);
+                            edit.putInt(sw6.n(B1, "notifyuntil_"), dialog.notify_settings.mute_until);
                         }
                     } else {
                         edit.putInt("notify2_" + B1, 0);
@@ -9830,13 +9830,13 @@ public final class fg7 extends bg0 implements gr7 {
         NativeByteBuffer nativeByteBuffer;
         if (inputPeer != null) {
             long m = bh3.m(inputPeer);
-            fl6 fl6Var = this.T0;
-            if (fl6Var.h(m) >= 0) {
+            gl6 gl6Var = this.T0;
+            if (gl6Var.h(m) >= 0) {
                 return;
             }
-            fl6Var.k(m, Boolean.TRUE);
+            gl6Var.k(m, Boolean.TRUE);
             if (r11.a) {
-                zd4.b("load unknown dialog " + m);
+                ae4.b("load unknown dialog " + m);
             }
             TLRPC.TL_messages_getPeerDialogs tL_messages_getPeerDialogs = new TLRPC.TL_messages_getPeerDialogs();
             TLRPC.TL_inputDialogPeer tL_inputDialogPeer = new TLRPC.TL_inputDialogPeer();
@@ -9855,7 +9855,7 @@ public final class fg7 extends bg0 implements gr7 {
                 } catch (Exception e2) {
                     exc = e2;
                     nativeByteBuffer2 = nativeByteBuffer;
-                    zd4.g(exc, true);
+                    ae4.g(exc, true);
                     nativeByteBuffer = nativeByteBuffer2;
                     j = getMessagesStorage().A(nativeByteBuffer);
                     getConnectionsManager().sendRequest(tL_messages_getPeerDialogs, new fb7(this, j, m, (byte) 1));
@@ -9881,7 +9881,7 @@ public final class fg7 extends bg0 implements gr7 {
                 inputPeer.serializeToStream(nativeByteBuffer);
             } catch (Exception e2) {
                 exc = e2;
-                zd4.g(exc, true);
+                ae4.g(exc, true);
                 j = getMessagesStorage().A(nativeByteBuffer);
                 long j2 = j;
                 TLRPC.TL_messages_getUnreadMentions tL_messages_getUnreadMentions = new TLRPC.TL_messages_getUnreadMentions();
@@ -9938,8 +9938,8 @@ public final class fg7 extends bg0 implements gr7 {
         getMessagesStorage().r1(j);
         ArrayList arrayList = new ArrayList();
         arrayList.add(Integer.valueOf(i));
-        ui7 messagesStorage = getMessagesStorage();
-        messagesStorage.a.c(new di7(messagesStorage, arrayList, j2, (byte) 2));
+        vi7 messagesStorage = getMessagesStorage();
+        messagesStorage.a.c(new ei7(messagesStorage, arrayList, j2, (byte) 2));
     }
 
     public final TLRPC.InputUser o1(long j) {
@@ -9951,7 +9951,7 @@ public final class fg7 extends bg0 implements gr7 {
     }
 
     public final void o3(int i, TLRPC.User user, boolean z) {
-        ui7 messagesStorage = getMessagesStorage();
+        vi7 messagesStorage = getMessagesStorage();
         if (user == null) {
             messagesStorage.getClass();
         } else {
@@ -9962,7 +9962,7 @@ public final class fg7 extends bg0 implements gr7 {
     public final void o4(long j, HashMap hashMap, int i) {
         boolean z;
         HashMap hashMap2;
-        fl6 fl6Var;
+        gl6 gl6Var;
         boolean z2 = false;
         if (i == 1) {
             z = true;
@@ -9974,16 +9974,16 @@ public final class fg7 extends bg0 implements gr7 {
         }
         if (z) {
             hashMap2 = this.y1;
-            fl6Var = this.z1;
+            gl6Var = this.z1;
         } else if (z2) {
             hashMap2 = this.A1;
-            fl6Var = this.B1;
+            gl6Var = this.B1;
         } else {
             hashMap2 = this.w1;
-            fl6Var = this.x1;
+            gl6Var = this.x1;
         }
         HashMap hashMap3 = hashMap2;
-        fl6 fl6Var2 = fl6Var;
+        gl6 gl6Var2 = gl6Var;
         for (Map.Entry entry : hashMap.entrySet()) {
             String str = (String) entry.getKey();
             ArrayList arrayList = (ArrayList) entry.getValue();
@@ -9995,7 +9995,7 @@ public final class fg7 extends bg0 implements gr7 {
             arrayList2.addAll(arrayList);
             TL_account.getWebPagePreview getwebpagepreview = new TL_account.getWebPagePreview();
             getwebpagepreview.message = str;
-            getConnectionsManager().sendRequest(getwebpagepreview, new h45(this, hashMap3, str, fl6Var2, j, i));
+            getConnectionsManager().sendRequest(getwebpagepreview, new i45(this, hashMap3, str, gl6Var2, j, i));
         }
     }
 
@@ -10006,7 +10006,7 @@ public final class fg7 extends bg0 implements gr7 {
         tL_channels_toggleForum.tabs = z2;
         tL_channels_toggleForum.sidebar = z3;
         getConnectionsManager().sendRequest(tL_channels_toggleForum, new ra7(this, (byte) 15), 64);
-        getNotificationCenter().k(kr7.u5, Long.valueOf(j), Boolean.valueOf(z), Boolean.valueOf(z2), Boolean.valueOf(z3));
+        getNotificationCenter().k(nr7.u5, Long.valueOf(j), Boolean.valueOf(z), Boolean.valueOf(z2), Boolean.valueOf(z3));
     }
 
     public final boolean p(ArrayList arrayList) {
@@ -10068,7 +10068,7 @@ public final class fg7 extends bg0 implements gr7 {
         Boolean bool;
         StringBuilder sb = new StringBuilder("notify2_");
         boolean z = false;
-        sb.append(lt7.p(j, j2, false));
+        sb.append(ot7.p(j, j2, false));
         String sb2 = sb.toString();
         SharedPreferences sharedPreferences = this.X3;
         int i = sharedPreferences.getInt(sb2, -1);
@@ -10090,7 +10090,7 @@ public final class fg7 extends bg0 implements gr7 {
             return true;
         } else {
             if (i == 3) {
-                if (sharedPreferences.getInt("notifyuntil_" + lt7.p(j, j2, false), 0) >= getConnectionsManager().getCurrentTime()) {
+                if (sharedPreferences.getInt("notifyuntil_" + ot7.p(j, j2, false), 0) >= getConnectionsManager().getCurrentTime()) {
                     return true;
                 }
             }
@@ -10144,7 +10144,7 @@ public final class fg7 extends bg0 implements gr7 {
             this.w3 = new HashSet(arrayList2);
         }
         this.x3 = tL_pendingSuggestion;
-        getNotificationCenter().k(kr7.s1, new Object[0]);
+        getNotificationCenter().k(nr7.s1, new Object[0]);
         SharedPreferences.Editor edit = this.Y3.edit();
         edit.putStringSet("pendingSuggestions", this.v3);
         edit.putStringSet("dismissedSuggestions", this.w3);
@@ -10157,8 +10157,8 @@ public final class fg7 extends bg0 implements gr7 {
             return;
         }
         long j = i | 2305843009213693952L;
-        fl6 fl6Var = this.R;
-        if (((TLRPC.Dialog) fl6Var.f(j)) instanceof TLRPC.TL_dialogFolder) {
+        gl6 gl6Var = this.R;
+        if (((TLRPC.Dialog) gl6Var.f(j)) instanceof TLRPC.TL_dialogFolder) {
             zArr[0] = false;
             return;
         }
@@ -10169,7 +10169,7 @@ public final class fg7 extends bg0 implements gr7 {
         TLRPC.TL_folder tL_folder = new TLRPC.TL_folder();
         tL_dialogFolder.folder = tL_folder;
         tL_folder.id = i;
-        tL_folder.title = ue6.M0(2131754121, null);
+        tL_folder.title = ve6.M0(2131754121, null);
         tL_dialogFolder.pinned = true;
         int i2 = 0;
         int i3 = 0;
@@ -10192,7 +10192,7 @@ public final class fg7 extends bg0 implements gr7 {
         TLRPC.TL_messages_dialogs tL_messages_dialogs = new TLRPC.TL_messages_dialogs();
         tL_messages_dialogs.dialogs.add(tL_dialogFolder);
         getMessagesStorage().e1(tL_messages_dialogs, 1);
-        fl6Var.k(j, tL_dialogFolder);
+        gl6Var.k(j, tL_dialogFolder);
         arrayList.add(0, tL_dialogFolder);
     }
 
@@ -10217,7 +10217,7 @@ public final class fg7 extends bg0 implements gr7 {
     }
 
     public final boolean q2(long j, long j2) {
-        return this.X3.getBoolean("sound_enabled_" + lt7.p(j, j2, false), true);
+        return this.X3.getBoolean("sound_enabled_" + ot7.p(j, j2, false), true);
     }
 
     public final void q3() {
@@ -10301,12 +10301,12 @@ public final class fg7 extends bg0 implements gr7 {
                                 } else {
                                     z5 = false;
                                 }
-                                N0.flags2 = xyd.b(i, 8388608, z5);
+                                N0.flags2 = azd.b(i, 8388608, z5);
                                 N0.guard_bot_id = j5;
                                 fg7Var2.getMessagesStorage().P1(N0, false);
-                                kr7 notificationCenter = fg7Var2.getNotificationCenter();
+                                nr7 notificationCenter = fg7Var2.getNotificationCenter();
                                 Boolean bool = Boolean.FALSE;
-                                notificationCenter.k(kr7.T, N0, 0, bool, bool);
+                                notificationCenter.k(nr7.T, N0, 0, bool, bool);
                             }
                             fg7Var2.getNotificationCenter().k(2, 8192);
                         }
@@ -10332,7 +10332,7 @@ public final class fg7 extends bg0 implements gr7 {
             return;
         }
         if (tL_updateWebBrowserException.delete) {
-            if (xyd.a(tL_updateWebBrowserException.flags, 1)) {
+            if (azd.a(tL_updateWebBrowserException.flags, 1)) {
                 boolean z = tL_updateWebBrowserException.open_external_browser;
                 TL_account.TL_webBrowserSettings tL_webBrowserSettings2 = this.o5;
                 if (z) {
@@ -10381,7 +10381,7 @@ public final class fg7 extends bg0 implements gr7 {
         if (j2 != 0 && getMessagesController().M0(Long.valueOf(j2)) == null) {
             boolean[] zArr = new boolean[1];
             Runnable[] runnableArr = new Runnable[1];
-            ui7 messagesStorage = getMessagesStorage();
+            vi7 messagesStorage = getMessagesStorage();
             messagesStorage.a.c(new gb7(this, zArr, messagesStorage, j2, runnableArr, j, i2, uf7Var));
             return new hb7(zArr, runnableArr, (byte) 0);
         }
@@ -10393,8 +10393,8 @@ public final class fg7 extends bg0 implements gr7 {
         int i5 = i3;
         int i6 = i2;
         ef7 ef7Var = new ef7(this, generateClassGuid, i5, i6, j, uf7Var);
-        getNotificationCenter().a(ef7Var, kr7.G);
-        getNotificationCenter().a(ef7Var, kr7.H);
+        getNotificationCenter().a(ef7Var, nr7.G);
+        getNotificationCenter().a(ef7Var, nr7.H);
         if (i6 != 0) {
             fg7Var = this;
             i4 = generateClassGuid;
@@ -10408,7 +10408,7 @@ public final class fg7 extends bg0 implements gr7 {
     }
 
     public final boolean r2(long j) {
-        if (j <= 0 || !rw6.w("dialog_bar_spam", j, this.X3, false)) {
+        if (j <= 0 || !sw6.w("dialog_bar_spam", j, this.X3, false)) {
             return false;
         }
         return true;
@@ -10423,12 +10423,12 @@ public final class fg7 extends bg0 implements gr7 {
         ArrayList arrayList2;
         long j = dialog.id;
         int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-        fl6 fl6Var = this.x;
+        gl6 gl6Var = this.x;
         if (i > 0) {
             TLRPC.User X1 = X1(Long.valueOf(j));
             if (X1 != null) {
                 long j2 = X1.linked_community_id;
-                if (j2 != 0 && (arrayList2 = (ArrayList) fl6Var.f(j2)) != null) {
+                if (j2 != 0 && (arrayList2 = (ArrayList) gl6Var.f(j2)) != null) {
                     arrayList2.remove(dialog);
                     return;
                 }
@@ -10439,7 +10439,7 @@ public final class fg7 extends bg0 implements gr7 {
         TLRPC.Chat M0 = M0(Long.valueOf(-j));
         if (M0 != null) {
             long j3 = M0.linked_community_id;
-            if (j3 != 0 && (arrayList = (ArrayList) fl6Var.f(j3)) != null) {
+            if (j3 != 0 && (arrayList = (ArrayList) gl6Var.f(j3)) != null) {
                 arrayList.remove(dialog);
             }
         }
@@ -10473,7 +10473,7 @@ public final class fg7 extends bg0 implements gr7 {
                 boolean z = dialog instanceof TLRPC.TL_dialogCommunity;
                 long j = dialog.id;
                 if (z) {
-                    ld6 Q0 = Q0(-j);
+                    md6 Q0 = Q0(-j);
                     if (Q0.a > 0 || Q0.b > 0) {
                     }
                 } else {
@@ -10484,13 +10484,13 @@ public final class fg7 extends bg0 implements gr7 {
                     }
                     if (chat != null && (chat.forum || (chat.monoforum && ae2.A(this.currentAccount, chat, 24)))) {
                         long j2 = chat.id;
-                        s3c s3cVar = this.h4;
-                        if (s3cVar.l(j2) == null) {
+                        v3c v3cVar = this.h4;
+                        if (v3cVar.l(j2) == null) {
                             if (dialog.unread_count > 0 || (dialog.unread_mentions_count > 0 && !chat.monoforum)) {
                             }
                         } else {
-                            s3cVar.h(chat.id);
-                            int[] iArr = s3c.w;
+                            v3cVar.h(chat.id);
+                            int[] iArr = v3c.w;
                             if (iArr[0] > 0 || (iArr[1] > 0 && !chat.monoforum)) {
                             }
                         }
@@ -10524,7 +10524,7 @@ public final class fg7 extends bg0 implements gr7 {
             fg7Var.getMessagesStorage().H1(j3, true);
             if (fg7Var.l0()) {
                 fg7Var.h5(null);
-                fg7Var.getNotificationCenter().k(kr7.r, new Object[0]);
+                fg7Var.getNotificationCenter().k(nr7.r, new Object[0]);
             }
         } else {
             fg7Var = this;
@@ -10553,7 +10553,7 @@ public final class fg7 extends bg0 implements gr7 {
                     } catch (Exception e2) {
                         exc = e2;
                         nativeByteBuffer2 = nativeByteBuffer;
-                        zd4.g(exc, true);
+                        ae4.g(exc, true);
                         nativeByteBuffer = nativeByteBuffer2;
                         j2 = fg7Var.getMessagesStorage().A(nativeByteBuffer);
                         fg7Var.getConnectionsManager().sendRequest(tL_messages_markDialogUnread, new oa7(fg7Var, j2, (byte) 8));
@@ -10576,7 +10576,7 @@ public final class fg7 extends bg0 implements gr7 {
         if (hashSet.contains(0)) {
             h5(null);
         }
-        getNotificationCenter().k(kr7.N2, new Object[0]);
+        getNotificationCenter().k(nr7.N2, new Object[0]);
     }
 
     public final void s5(long j, boolean z) {
@@ -10588,8 +10588,8 @@ public final class fg7 extends bg0 implements gr7 {
             M0.collapsed_in_dialogs = z;
             a4(M0, true);
             h5(null);
-            getNotificationCenter().k(kr7.W5, Long.valueOf(j), Boolean.valueOf(z));
-            getNotificationCenter().k(kr7.r, new Object[0]);
+            getNotificationCenter().k(nr7.W5, Long.valueOf(j), Boolean.valueOf(z));
+            getNotificationCenter().k(nr7.r, new Object[0]);
         }
         getConnectionsManager().sendRequestTypedAndProcessUpdates(tL_communities_toggleCommunityCollapsedInDialogs, new hc((byte) 0), new aq0((byte) 2));
     }
@@ -10641,14 +10641,14 @@ public final class fg7 extends bg0 implements gr7 {
         ArrayList arrayList2 = (ArrayList) this.S.f(j);
         if (arrayList2 != null) {
             for (int i = 0; i < arrayList2.size(); i++) {
-                z77 z77Var = (z77) arrayList2.get(i);
-                if (z77Var != null) {
+                a87 a87Var = (a87) arrayList2.get(i);
+                if (a87Var != null) {
                     int i2 = 0;
                     while (true) {
                         if (i2 >= arrayList.size()) {
                             break;
-                        } else if (z77Var.e1() == ((Integer) arrayList.get(i2)).intValue()) {
-                            z77Var.Z = true;
+                        } else if (a87Var.e1() == ((Integer) arrayList.get(i2)).intValue()) {
+                            a87Var.Z = true;
                             break;
                         } else {
                             i2++;
@@ -10661,16 +10661,16 @@ public final class fg7 extends bg0 implements gr7 {
 
     public final void t4(int i) {
         long j = i | 2305843009213693952L;
-        fl6 fl6Var = this.R;
-        TLRPC.Dialog dialog = (TLRPC.Dialog) fl6Var.f(j);
+        gl6 gl6Var = this.R;
+        TLRPC.Dialog dialog = (TLRPC.Dialog) gl6Var.f(j);
         if (dialog == null) {
             return;
         }
-        fl6Var.l(j);
+        gl6Var.l(j);
         this.y.remove(dialog);
         h5(null);
-        getNotificationCenter().k(kr7.r, new Object[0]);
-        getNotificationCenter().k(kr7.d0, Integer.valueOf(i));
+        getNotificationCenter().k(nr7.r, new Object[0]);
+        getNotificationCenter().k(nr7.d0, Integer.valueOf(i));
     }
 
     public final void t5(Runnable runnable, long j) {
@@ -10698,8 +10698,8 @@ public final class fg7 extends bg0 implements gr7 {
         } else {
             tL_contacts_unblock.id = l1(M0);
         }
-        getNotificationCenter().k(kr7.g0, new Object[0]);
-        getConnectionsManager().sendRequest(tL_contacts_unblock, new l45(runnable, (byte) 11));
+        getNotificationCenter().k(nr7.g0, new Object[0]);
+        getConnectionsManager().sendRequest(tL_contacts_unblock, new m45(runnable, (byte) 11));
     }
 
     public final void u(long j) {
@@ -10735,7 +10735,7 @@ public final class fg7 extends bg0 implements gr7 {
         if (i >= 0) {
             this.y0 = i + 1;
         }
-        getNotificationCenter().k(kr7.g0, new Object[0]);
+        getNotificationCenter().k(nr7.g0, new Object[0]);
         TLRPC.TL_contacts_block tL_contacts_block = new TLRPC.TL_contacts_block();
         if (user != null) {
             tL_contacts_block.id = n1(user);
@@ -10758,7 +10758,7 @@ public final class fg7 extends bg0 implements gr7 {
                     int size2 = tL_messages_peerDialogs.messages.size();
                     for (int i3 = 0; i3 < size2; i3++) {
                         TLRPC.Message message = tL_messages_peerDialogs.messages.get(i3);
-                        if (n == z77.B0(message) && dialog.top_message == message.id) {
+                        if (n == a87.B0(message) && dialog.top_message == message.id) {
                             TLRPC.TL_dialog tL_dialog = new TLRPC.TL_dialog();
                             tL_dialog.peer = dialog.peer;
                             tL_dialog.top_message = dialog.top_message;
@@ -10857,7 +10857,7 @@ public final class fg7 extends bg0 implements gr7 {
         }
         this.q2 = null;
         h5(null);
-        getNotificationCenter().k(kr7.r, new Object[0]);
+        getNotificationCenter().k(nr7.r, new Object[0]);
     }
 
     public final void u5(long j, TLRPC.EmojiStatus emojiStatus, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
@@ -10869,7 +10869,7 @@ public final class fg7 extends bg0 implements gr7 {
         } else {
             z = true;
         }
-        if ((emojiStatus instanceof TLRPC.TL_inputEmojiStatusCollectible) && vo8.A(tL_starGiftUnique)) {
+        if ((emojiStatus instanceof TLRPC.TL_inputEmojiStatusCollectible) && yo8.A(tL_starGiftUnique)) {
             emojiStatus2 = p0(tL_starGiftUnique);
         } else {
             emojiStatus2 = emojiStatus;
@@ -10881,7 +10881,7 @@ public final class fg7 extends bg0 implements gr7 {
             tL_channels_updateEmojiStatus = updateemojistatus;
             if (f != null) {
                 f.emoji_status = emojiStatus2;
-                getNotificationCenter().k(kr7.p5, f);
+                getNotificationCenter().k(nr7.p5, f);
                 tL_channels_updateEmojiStatus = updateemojistatus;
             }
         } else {
@@ -10903,7 +10903,7 @@ public final class fg7 extends bg0 implements gr7 {
         getConnectionsManager().sendRequest(tL_channels_updateEmojiStatus, null);
     }
 
-    public final a4d v(long j) {
+    public final d4d v(long j) {
         ArrayList<TL_communities.CommunityPeer> arrayList;
         TLRPC.ChatFull N0 = N0(j);
         ArrayList arrayList2 = new ArrayList();
@@ -10923,11 +10923,11 @@ public final class fg7 extends bg0 implements gr7 {
                 }
             }
         }
-        a4d a4dVar = new a4d((byte) 8);
-        ArrayList arrayList3 = (ArrayList) a4dVar.d;
-        ArrayList arrayList4 = (ArrayList) a4dVar.e;
-        ArrayList arrayList5 = (ArrayList) a4dVar.c;
-        ArrayList arrayList6 = (ArrayList) a4dVar.b;
+        d4d d4dVar = new d4d((byte) 8);
+        ArrayList arrayList3 = (ArrayList) d4dVar.d;
+        ArrayList arrayList4 = (ArrayList) d4dVar.e;
+        ArrayList arrayList5 = (ArrayList) d4dVar.c;
+        ArrayList arrayList6 = (ArrayList) d4dVar.b;
         int size2 = arrayList2.size();
         while (i < size2) {
             Object obj = arrayList2.get(i);
@@ -10949,7 +10949,7 @@ public final class fg7 extends bg0 implements gr7 {
         Collections.sort(arrayList5, tc7Var);
         Collections.sort(arrayList3, tc7Var);
         Collections.sort(arrayList4, tc7Var);
-        return a4dVar;
+        return d4dVar;
     }
 
     public final boolean v0(lf7 lf7Var) {
@@ -10994,12 +10994,12 @@ public final class fg7 extends bg0 implements gr7 {
             }
             return false;
         }
-        return lgc.w(X1(Long.valueOf(j)));
+        return ogc.w(X1(Long.valueOf(j)));
     }
 
     public final void v3(long j, int i, long j2) {
-        ui7 messagesStorage = getMessagesStorage();
-        messagesStorage.a.c(new kh7(messagesStorage, i, -j, j2, (byte) 0));
+        vi7 messagesStorage = getMessagesStorage();
+        messagesStorage.a.c(new lh7(messagesStorage, i, -j, j2, (byte) 0));
         if (j != 0) {
             TLRPC.TL_channels_readMessageContents tL_channels_readMessageContents = new TLRPC.TL_channels_readMessageContents();
             tL_channels_readMessageContents.channel = h1(j);
@@ -11017,7 +11017,7 @@ public final class fg7 extends bg0 implements gr7 {
             int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
             if (i == 0) {
                 TLRPC.TL_pendingSuggestion tL_pendingSuggestion = this.x3;
-                int i2 = kr7.s1;
+                int i2 = nr7.s1;
                 if (tL_pendingSuggestion != null && TextUtils.equals(str, tL_pendingSuggestion.suggestion)) {
                     this.x3 = null;
                     getNotificationCenter().k(i2, new Object[0]);
@@ -11072,8 +11072,8 @@ public final class fg7 extends bg0 implements gr7 {
         return arrayList;
     }
 
-    public final boolean w2(z77 z77Var) {
-        if (z77Var != null && v2(z77.B0(z77Var.k))) {
+    public final boolean w2(a87 a87Var) {
+        if (a87Var != null && v2(a87.B0(a87Var.k))) {
             return true;
         }
         return false;
@@ -11081,8 +11081,8 @@ public final class fg7 extends bg0 implements gr7 {
 
     public final void w3(long j, long j2) {
         if (!bh3.B(j) && j != getUserConfig().e()) {
-            ui7 messagesStorage = getMessagesStorage();
-            messagesStorage.a.c(new kh7(messagesStorage, j2, j, 0, (byte) 1));
+            vi7 messagesStorage = getMessagesStorage();
+            messagesStorage.a.c(new lh7(messagesStorage, j2, j, 0, (byte) 1));
             TLRPC.TL_messages_readMentions tL_messages_readMentions = new TLRPC.TL_messages_readMentions();
             tL_messages_readMentions.peer = j1(j);
             if (j2 != 0) {
@@ -11093,9 +11093,9 @@ public final class fg7 extends bg0 implements gr7 {
         }
     }
 
-    public final void w4(k99 k99Var, String str) {
+    public final void w4(m99 m99Var, String str) {
         int i;
-        k99 k99Var2;
+        m99 m99Var2;
         boolean z;
         boolean z2;
         long j;
@@ -11106,14 +11106,14 @@ public final class fg7 extends bg0 implements gr7 {
         int i4;
         int i5;
         int i6;
-        fl6 fl6Var = this.Q4;
-        if (fl6Var != null) {
+        gl6 gl6Var = this.Q4;
+        if (gl6Var != null) {
             long j3 = 0;
-            TLRPC.TL_messages_savedReactionsTags tL_messages_savedReactionsTags = (TLRPC.TL_messages_savedReactionsTags) fl6Var.f(0L);
+            TLRPC.TL_messages_savedReactionsTags tL_messages_savedReactionsTags = (TLRPC.TL_messages_savedReactionsTags) gl6Var.f(0L);
             if (tL_messages_savedReactionsTags == null) {
-                fl6 fl6Var2 = this.Q4;
+                gl6 gl6Var2 = this.Q4;
                 TLRPC.TL_messages_savedReactionsTags tL_messages_savedReactionsTags2 = new TLRPC.TL_messages_savedReactionsTags();
-                fl6Var2.k(0L, tL_messages_savedReactionsTags2);
+                gl6Var2.k(0L, tL_messages_savedReactionsTags2);
                 tL_messages_savedReactionsTags = tL_messages_savedReactionsTags2;
             }
             int i7 = 0;
@@ -11122,8 +11122,8 @@ public final class fg7 extends bg0 implements gr7 {
                 i = 1;
                 if (i8 < tL_messages_savedReactionsTags.tags.size()) {
                     TLRPC.TL_savedReactionTag tL_savedReactionTag = tL_messages_savedReactionsTags.tags.get(i8);
-                    k99Var2 = k99Var;
-                    if (k99Var2.f(tL_savedReactionTag.reaction)) {
+                    m99Var2 = m99Var;
+                    if (m99Var2.f(tL_savedReactionTag.reaction)) {
                         boolean isEmpty = TextUtils.isEmpty(str);
                         String str3 = tL_savedReactionTag.title;
                         if (isEmpty) {
@@ -11144,7 +11144,7 @@ public final class fg7 extends bg0 implements gr7 {
                         i8++;
                     }
                 } else {
-                    k99Var2 = k99Var;
+                    m99Var2 = m99Var;
                     z = false;
                     z2 = false;
                     break;
@@ -11152,7 +11152,7 @@ public final class fg7 extends bg0 implements gr7 {
             }
             if (!z2) {
                 TLRPC.TL_savedReactionTag tL_savedReactionTag2 = new TLRPC.TL_savedReactionTag();
-                tL_savedReactionTag2.reaction = k99Var2.g();
+                tL_savedReactionTag2.reaction = m99Var2.g();
                 if (!TextUtils.isEmpty(str)) {
                     tL_savedReactionTag2.title = str;
                 }
@@ -11162,13 +11162,13 @@ public final class fg7 extends bg0 implements gr7 {
             }
             if (z) {
                 TLRPC.TL_messages_updateSavedReactionTag tL_messages_updateSavedReactionTag = new TLRPC.TL_messages_updateSavedReactionTag();
-                tL_messages_updateSavedReactionTag.reaction = k99Var2.g();
+                tL_messages_updateSavedReactionTag.reaction = m99Var2.g();
                 if (!TextUtils.isEmpty(str)) {
                     tL_messages_updateSavedReactionTag.flags |= 1;
                     tL_messages_updateSavedReactionTag.title = str;
                 }
                 getConnectionsManager().sendRequest(tL_messages_updateSavedReactionTag, null);
-                Collections.sort(tL_messages_savedReactionsTags.tags, new ic6(this, (byte) 19));
+                Collections.sort(tL_messages_savedReactionsTags.tags, new jc6(this, (byte) 19));
                 long j4 = 0;
                 int i9 = 0;
                 while (i9 < tL_messages_savedReactionsTags.tags.size()) {
@@ -11208,7 +11208,7 @@ public final class fg7 extends bg0 implements gr7 {
                                     }
                                 }
                                 i2 = i;
-                                j2 = nv6.r(j5, j6);
+                                j2 = ov6.r(j5, j6);
                             } else {
                                 throw new NumberFormatException("empty string");
                             }
@@ -11216,7 +11216,7 @@ public final class fg7 extends bg0 implements gr7 {
                             long j7 = j4;
                             i2 = i;
                             if (reaction instanceof TLRPC.TL_reactionCustomEmoji) {
-                                j2 = nv6.r(j7, ((TLRPC.TL_reactionCustomEmoji) reaction).document_id);
+                                j2 = ov6.r(j7, ((TLRPC.TL_reactionCustomEmoji) reaction).document_id);
                             } else {
                                 j2 = j7;
                             }
@@ -11246,12 +11246,12 @@ public final class fg7 extends bg0 implements gr7 {
                                         throw new NumberFormatException(substring2.toString());
                                     }
                                 }
-                                j2 = nv6.r(j2, j8);
+                                j2 = ov6.r(j2, j8);
                             } else {
                                 throw new NumberFormatException("empty string");
                             }
                         }
-                        j4 = nv6.r(j2, tL_savedReactionTag3.count);
+                        j4 = ov6.r(j2, tL_savedReactionTag3.count);
                     }
                     i9++;
                     j3 = j;
@@ -11260,7 +11260,7 @@ public final class fg7 extends bg0 implements gr7 {
                 }
                 tL_messages_savedReactionsTags.hash = j4;
                 H4(j3, tL_messages_savedReactionsTags);
-                getNotificationCenter().k(kr7.i3, Long.valueOf(j3));
+                getNotificationCenter().k(nr7.i3, Long.valueOf(j3));
             }
         }
     }
@@ -11345,7 +11345,7 @@ public final class fg7 extends bg0 implements gr7 {
             int i = 0;
             for (int i2 = 0; i2 < tL_messages_stickerSet.documents.size(); i2++) {
                 try {
-                    if (z77.W3(tL_messages_stickerSet.documents.get(i2))) {
+                    if (a87.W3(tL_messages_stickerSet.documents.get(i2))) {
                         NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(tL_messages_stickerSet.getObjectSize());
                         tL_messages_stickerSet.serializeToStream(nativeByteBuffer);
                         nativeByteBuffer.position(0);
@@ -11355,7 +11355,7 @@ public final class fg7 extends bg0 implements gr7 {
                         nativeByteBuffer.reuse();
                         while (i < tL_messages_stickerSet2.documents.size()) {
                             try {
-                                if (z77.W3(tL_messages_stickerSet2.documents.get(i))) {
+                                if (a87.W3(tL_messages_stickerSet2.documents.get(i))) {
                                     tL_messages_stickerSet2.documents.remove(i);
                                     tL_messages_stickerSet2.packs.remove(i);
                                     i--;
@@ -11407,8 +11407,8 @@ public final class fg7 extends bg0 implements gr7 {
                 getSecretChatHelper().u(a1, arrayList, null);
                 if (i > 0) {
                     int currentTime = getConnectionsManager().getCurrentTime();
-                    ui7 messagesStorage = getMessagesStorage();
-                    messagesStorage.a.c(new hi7(messagesStorage, a1.id, arrayList, 0, currentTime, currentTime));
+                    vi7 messagesStorage = getMessagesStorage();
+                    messagesStorage.a.c(new ii7(messagesStorage, a1.id, arrayList, 0, currentTime, currentTime));
                 }
             }
         }
@@ -11460,8 +11460,8 @@ public final class fg7 extends bg0 implements gr7 {
                     }
                 }
             }
-            ui7 messagesStorage = getMessagesStorage();
-            messagesStorage.a.c(new ph7(messagesStorage, arrayList2, arrayList3, (byte) 1));
+            vi7 messagesStorage = getMessagesStorage();
+            messagesStorage.a.c(new qh7(messagesStorage, arrayList2, arrayList3, (byte) 1));
             NativeByteBuffer nativeByteBuffer2 = null;
             try {
                 nativeByteBuffer = new NativeByteBuffer(i2 + 12);
@@ -11479,7 +11479,7 @@ public final class fg7 extends bg0 implements gr7 {
             } catch (Exception e2) {
                 e = e2;
                 nativeByteBuffer2 = nativeByteBuffer;
-                zd4.g(e, true);
+                ae4.g(e, true);
                 nativeByteBuffer = nativeByteBuffer2;
                 j = getMessagesStorage().A(nativeByteBuffer);
                 getConnectionsManager().sendRequest(tL_messages_reorderPinnedDialogs, new oa7(this, j, (byte) 7));
@@ -11505,14 +11505,14 @@ public final class fg7 extends bg0 implements gr7 {
     }
 
     public final void y(long j, int i, long j2) {
-        fl6 fl6Var;
-        fl6 fl6Var2;
+        gl6 gl6Var;
+        gl6 gl6Var2;
         if (i >= 0) {
-            fl6[] fl6VarArr = this.Z;
-            if (i < fl6VarArr.length && (fl6Var = fl6VarArr[i]) != null && (fl6Var2 = (fl6) fl6Var.f(j)) != null) {
-                fl6Var2.l(j2);
-                if (fl6Var2.m() == 0) {
-                    fl6Var.l(j);
+            gl6[] gl6VarArr = this.Z;
+            if (i < gl6VarArr.length && (gl6Var = gl6VarArr[i]) != null && (gl6Var2 = (gl6) gl6Var.f(j)) != null) {
+                gl6Var2.l(j2);
+                if (gl6Var2.m() == 0) {
+                    gl6Var.l(j);
                 }
             }
         }
@@ -11548,13 +11548,13 @@ public final class fg7 extends bg0 implements gr7 {
     }
 
     public final void y4(int i, long j, boolean z) {
-        y1b y1bVar = new y1b(j, i);
+        b2b b2bVar = new b2b(j, i);
         HashSet hashSet = this.e5;
-        if (hashSet.contains(y1bVar)) {
+        if (hashSet.contains(b2bVar)) {
             return;
         }
-        hashSet.add(y1bVar);
-        this.f5.add(new Pair(y1bVar, new AtomicBoolean(z)));
+        hashSet.add(b2bVar);
+        this.f5.add(new Pair(b2bVar, new AtomicBoolean(z)));
         vb7 vb7Var = this.g5;
         gl.r(vb7Var);
         gl.d3(vb7Var);
@@ -11574,7 +11574,7 @@ public final class fg7 extends bg0 implements gr7 {
             try {
                 Collections.sort(arrayList, this.s4);
             } catch (Exception e) {
-                zd4.g(e, true);
+                ae4.g(e, true);
             }
             int size = arrayList.size();
             int i = 0;
@@ -11610,7 +11610,7 @@ public final class fg7 extends bg0 implements gr7 {
         }
     }
 
-    public final void z(long j, TLRPC.TL_inputChatPhoto tL_inputChatPhoto, TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, TLRPC.VideoSize videoSize, double d, String str, TLRPC.FileLocation fileLocation, TLRPC.FileLocation fileLocation2, tb5 tb5Var) {
+    public final void z(long j, TLRPC.TL_inputChatPhoto tL_inputChatPhoto, TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, TLRPC.VideoSize videoSize, double d, String str, TLRPC.FileLocation fileLocation, TLRPC.FileLocation fileLocation2, ql4 ql4Var) {
         TLRPC.InputChatPhoto inputChatPhoto;
         TLRPC.TL_messages_editChatPhoto tL_messages_editChatPhoto;
         if (tL_inputChatPhoto != null) {
@@ -11646,7 +11646,7 @@ public final class fg7 extends bg0 implements gr7 {
             tL_messages_editChatPhoto2.photo = inputChatPhoto;
             tL_messages_editChatPhoto = tL_messages_editChatPhoto2;
         }
-        getConnectionsManager().sendRequest(tL_messages_editChatPhoto, new fd7(this, tL_inputChatPhoto, fileLocation, fileLocation2, str, j, tb5Var), 64);
+        getConnectionsManager().sendRequest(tL_messages_editChatPhoto, new fd7(this, tL_inputChatPhoto, fileLocation, fileLocation2, str, j, ql4Var), 64);
     }
 
     public final String z1(long j) {
@@ -11657,7 +11657,7 @@ public final class fg7 extends bg0 implements gr7 {
         TLRPC.ChatParticipants chatParticipants;
         ArrayList<TLRPC.ChatParticipant> arrayList;
         if (chat != null && user != null) {
-            if (lgc.D(user)) {
+            if (ogc.D(user)) {
                 return !ae2.r0(chat);
             }
             TLRPC.ChatFull N0 = N0(chat.id);
@@ -11673,31 +11673,31 @@ public final class fg7 extends bg0 implements gr7 {
         return false;
     }
 
-    public final void z3(z77 z77Var) {
-        if (z77Var.r1) {
+    public final void z3(a87 a87Var) {
+        if (a87Var.r1) {
             return;
         }
         ArrayList arrayList = new ArrayList();
-        if (z77Var.k.mentioned) {
-            ui7 messagesStorage = getMessagesStorage();
-            messagesStorage.a.c(new kh7(messagesStorage, z77Var.e1(), -z77Var.k.peer_id.channel_id, z77.B0(z77Var.k), (byte) 0));
+        if (a87Var.k.mentioned) {
+            vi7 messagesStorage = getMessagesStorage();
+            messagesStorage.a.c(new lh7(messagesStorage, a87Var.e1(), -a87Var.k.peer_id.channel_id, a87.B0(a87Var.k), (byte) 0));
         }
-        arrayList.add(Integer.valueOf(z77Var.e1()));
-        long B0 = z77.B0(z77Var.k);
+        arrayList.add(Integer.valueOf(a87Var.e1()));
+        long B0 = a87.B0(a87Var.k);
         getMessagesStorage().S0(0, 0, B0, arrayList);
-        getNotificationCenter().k(kr7.C0, Long.valueOf(B0), arrayList);
-        int e1 = z77Var.e1();
-        TLRPC.Message message = z77Var.k;
+        getNotificationCenter().k(nr7.C0, Long.valueOf(B0), arrayList);
+        int e1 = a87Var.e1();
+        TLRPC.Message message = a87Var.k;
         if (e1 < 0) {
-            x3(z77.B0(message), Integer.MIN_VALUE, z77Var.k.random_id);
+            x3(a87.B0(message), Integer.MIN_VALUE, a87Var.k.random_id);
         } else if (message.peer_id.channel_id != 0) {
             TLRPC.TL_channels_readMessageContents tL_channels_readMessageContents = new TLRPC.TL_channels_readMessageContents();
-            tL_channels_readMessageContents.channel = h1(z77Var.k.peer_id.channel_id);
-            tL_channels_readMessageContents.id.add(Integer.valueOf(z77Var.e1()));
+            tL_channels_readMessageContents.channel = h1(a87Var.k.peer_id.channel_id);
+            tL_channels_readMessageContents.id.add(Integer.valueOf(a87Var.e1()));
             getConnectionsManager().sendRequest(tL_channels_readMessageContents, new ag2((byte) 0));
         } else {
             TLRPC.TL_messages_readMessageContents tL_messages_readMessageContents = new TLRPC.TL_messages_readMessageContents();
-            tL_messages_readMessageContents.id.add(Integer.valueOf(z77Var.e1()));
+            tL_messages_readMessageContents.id.add(Integer.valueOf(a87Var.e1()));
             getConnectionsManager().sendRequest(tL_messages_readMessageContents, new ra7(this, (byte) 1));
         }
     }

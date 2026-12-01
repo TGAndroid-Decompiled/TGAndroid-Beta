@@ -3,7 +3,7 @@ package defpackage;
 import android.view.View;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class kh3 implements phc {
+public final class kh3 implements shc {
     public final byte a;
     public final int b;
 

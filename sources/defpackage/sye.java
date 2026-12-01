@@ -1,25 +1,28 @@
 package defpackage;
-
-import java.util.Map;
 public abstract class sye {
-    public static int a(int i) {
-        if (i < 3) {
-            b2e.b(i, "expectedSize");
-            return i + 1;
-        } else if (i < 1073741824) {
-            return (int) Math.ceil(i / 0.75d);
-        } else {
-            return Integer.MAX_VALUE;
+    public static long[] a(long[]... jArr) {
+        boolean z;
+        long j = 0;
+        for (long[] jArr2 : jArr) {
+            j += jArr2.length;
         }
+        int i = (int) j;
+        if (j == i) {
+            z = true;
+        } else {
+            z = false;
+        }
+        x1f.d(j, "the total number of elements (%s) in the arrays must fit in an int", z);
+        long[] jArr3 = new long[i];
+        int i2 = 0;
+        for (long[] jArr4 : jArr) {
+            System.arraycopy(jArr4, 0, jArr3, i2, jArr4.length);
+            i2 += jArr4.length;
+        }
+        return jArr3;
     }
 
-    public static boolean b(Map map, Object obj) {
-        if (map == obj) {
-            return true;
-        }
-        if (obj instanceof Map) {
-            return map.entrySet().equals(((Map) obj).entrySet());
-        }
-        return false;
+    public static int b(long j) {
+        return (int) (j ^ (j >>> 32));
     }
 }

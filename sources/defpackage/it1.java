@@ -2,7 +2,7 @@ package defpackage;
 
 import android.graphics.Bitmap;
 import java.util.ArrayList;
-public final class it1 extends hh8 {
+public final class it1 extends kh8 {
     public final Bitmap a;
     public final ArrayList b;
     public final ov1 c;
@@ -14,12 +14,12 @@ public final class it1 extends hh8 {
     }
 
     @Override
-    public final void L(int i, pjc pjcVar, boolean z, int i2, int i3, boolean z2) {
-        this.c.G((rr6) this.b.get(0), pjcVar, z, i2, z2, 0L);
+    public final void L(int i, sjc sjcVar, boolean z, int i2, int i3, boolean z2) {
+        this.c.G((sr6) this.b.get(0), sjcVar, z, i2, z2, 0L);
     }
 
     @Override
-    public final lq5 k(int i) {
-        return new lq5(this.a, null, 0);
+    public final mq5 k(int i) {
+        return new mq5(this.a, null, 0);
     }
 }

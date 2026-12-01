@@ -1,141 +1,193 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.ViewPropertyAnimator;
-import android.widget.ImageView;
-import java.util.HashSet;
-public final class jl9 extends ImageView implements ssb {
-    public final int a;
-    public int b;
-    public boolean c;
-    public boolean d;
-    public byte e;
-    public int f;
-    public final vsb h;
-    public boolean n;
-    public boolean r;
-    public boolean s;
+import android.text.SpannableString;
+import android.view.KeyEvent;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.StickersActivity;
+public final class jl9 implements y24 {
+    public final ql9 a;
 
-    public jl9(int i, vsb vsbVar, Context context) {
-        super(context);
-        this.e = (byte) 20;
-        this.f = zsb.d6;
-        this.n = true;
-        this.s = true;
-        this.b = i;
-        this.a = i;
-        this.h = vsbVar;
+    public jl9(ql9 ql9Var) {
+        this.a = ql9Var;
+    }
+
+    @Override
+    public final boolean A() {
+        return false;
+    }
+
+    @Override
+    public final long a() {
+        return 0L;
+    }
+
+    @Override
+    public final boolean b() {
+        return false;
+    }
+
+    @Override
+    public final boolean c() {
+        return false;
+    }
+
+    @Override
+    public final int f() {
+        return 0;
+    }
+
+    @Override
+    public final boolean h() {
+        return false;
+    }
+
+    @Override
+    public final void j(int i) {
+        wk9 focusedEditTextOrNull;
+        boolean z = false;
+        ql9 ql9Var = this.a;
+        if (i != 0 && (focusedEditTextOrNull = ql9Var.Q.getFocusedEditTextOrNull()) != null) {
+            ql9Var.S0 = focusedEditTextOrNull;
+            ql9Var.T0 = Math.max(0, focusedEditTextOrNull.getSelectionEnd());
+        }
         if (i != 0) {
-            setImageResource(i);
+            z = true;
         }
-        setScaleType(ImageView.ScaleType.CENTER);
-        c4f.a(this);
-        updateColors();
-    }
-
-    public final void a() {
-        e(this.a);
+        ql9Var.D0 = z;
+        ql9Var.a0(z);
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(zsb.Fi));
-        hashSet.add(Integer.valueOf(zsb.G6));
-        hashSet.add(Integer.valueOf(zsb.i6));
-        hashSet.add(Integer.valueOf(this.f));
-    }
-
-    public final void b() {
-        if (!this.s) {
-            return;
-        }
-        this.s = false;
-        updateColors();
-    }
-
-    public final void c(int i) {
-        if (this.f == i) {
-            return;
-        }
-        this.f = i;
-        updateColors();
-    }
-
-    public final void d() {
-        this.c = true;
-        ll9 ll9Var = new ll9(getContext(), this.b);
-        ll9Var.d = this.f;
-        ll9Var.a(this.d);
-        setImageDrawable(ll9Var);
-    }
-
-    public final void e(int i) {
-        if (this.b == i) {
-            return;
-        }
-        this.b = i;
-        if (this.c) {
-            ll9 ll9Var = new ll9(getContext(), i);
-            ll9Var.d = this.f;
-            ll9Var.a(this.d);
-            gl.N3(this, ll9Var);
-            return;
-        }
-        gl.M3(this, i);
+    public final boolean k() {
+        return false;
     }
 
     @Override
-    public void setEnabled(boolean z) {
-        float f;
-        if (this.n == z) {
-            return;
+    public final boolean l() {
+        wk9 s0 = this.a.s0();
+        if (s0 == null || s0.length() == 0) {
+            return false;
         }
-        setClickable(z);
-        ViewPropertyAnimator animate = animate();
-        this.n = z;
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.5f;
-        }
-        animate.alpha(f).setDuration(320L).setInterpolator(q53.h).start();
-    }
-
-    public void setPremiumLocked(boolean z) {
-        this.d = z;
-        if (getDrawable() instanceof ll9) {
-            ((ll9) getDrawable()).a(z);
-        }
+        s0.dispatchKeyEvent(new KeyEvent(0, 67));
+        return true;
     }
 
     @Override
-    public void setSelected(boolean z) {
-        if (this.r == z) {
-            return;
-        }
-        this.r = z;
-        updateColors();
-    }
-
-    @Override
-    public final void updateColors() {
-        int i;
-        boolean z = this.r;
-        vsb vsbVar = this.h;
-        if (z) {
-            if (this.s) {
-                i = zsb.Fi;
-            } else {
-                i = zsb.G6;
+    public final void m(String str) {
+        ql9 ql9Var = this.a;
+        wk9 s0 = ql9Var.s0();
+        if (s0 != null) {
+            int t0 = ql9Var.t0(s0);
+            try {
+                CharSequence m = zw3.m(str, s0.getPaint().getFontMetricsInt(), false, null, 0);
+                s0.setText(s0.getText().insert(t0, m));
+                int length = t0 + m.length();
+                s0.setSelection(length, length);
+                if (s0 == ql9Var.S0) {
+                    ql9Var.T0 = length;
+                }
+            } catch (Exception unused) {
             }
-            int w0 = zsb.w0(null, i, false);
-            setBackground(zsb.Z(zsb.v(zsb.v0(this.f, vsbVar), zsb.p1(0.1f, w0)), zsb.p1(0.1f, w0), gl.M(this.e), gl.M(this.e)));
-            setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.SRC_IN));
-            return;
         }
-        setBackground(zsb.Z(zsb.v0(this.f, vsbVar), zsb.v0(zsb.i6, vsbVar), gl.M(this.e), gl.M(this.e)));
-        setColorFilter(new PorterDuffColorFilter(zsb.v0(zsb.G6, vsbVar), PorterDuff.Mode.SRC_IN));
+    }
+
+    @Override
+    public final float o() {
+        return 0.0f;
+    }
+
+    @Override
+    public final void s(ArrayList arrayList) {
+        this.a.presentFragment(new StickersActivity(5, arrayList));
+    }
+
+    @Override
+    public final void v() {
+        this.a.presentFragment(new StickersActivity(0, null));
+    }
+
+    @Override
+    public final void w(long j, TLRPC.Document document, String str, boolean z) {
+        gm gmVar;
+        ql9 ql9Var = this.a;
+        wk9 s0 = ql9Var.s0();
+        if (s0 != null) {
+            int t0 = ql9Var.t0(s0);
+            try {
+                if (str == null) {
+                    str = "😀";
+                }
+                SpannableString spannableString = new SpannableString(str);
+                if (document != null) {
+                    gmVar = new gm(document, s0.getPaint().getFontMetricsInt());
+                } else {
+                    gmVar = new gm(j, s0.getPaint().getFontMetricsInt());
+                }
+                gmVar.cacheType = vl.f();
+                spannableString.setSpan(gmVar, 0, spannableString.length(), 33);
+                s0.setText(s0.getText().insert(t0, spannableString));
+                int length = t0 + spannableString.length();
+                s0.setSelection(length, length);
+                if (s0 == ql9Var.S0) {
+                    ql9Var.T0 = length;
+                }
+            } catch (Exception unused) {
+            }
+        }
+    }
+
+    @Override
+    public final boolean z() {
+        return this.a.D0;
+    }
+
+    @Override
+    public final void n() {
+    }
+
+    @Override
+    public final void p() {
+    }
+
+    @Override
+    public final void t() {
+    }
+
+    @Override
+    public final void g(fbc fbcVar) {
+    }
+
+    @Override
+    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
+    }
+
+    @Override
+    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
+    }
+
+    @Override
+    public final void r(int i) {
+    }
+
+    @Override
+    public final void y(long j) {
+    }
+
+    @Override
+    public final void e(Object obj, Object obj2) {
+    }
+
+    @Override
+    public final void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
+    }
+
+    @Override
+    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
+    }
+
+    @Override
+    public final void x(View view, TLRPC.Document document, String str, Object obj, w77 w77Var, boolean z, int i) {
     }
 }

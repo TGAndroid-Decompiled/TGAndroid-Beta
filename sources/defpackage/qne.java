@@ -1,17 +1,12 @@
 package defpackage;
-public final class qne implements dv7 {
-    public static final qne a = new Object();
 
-    static {
-        ksb.z(ksb.q(nsd.class, new hqd(1)));
+import java.util.Date;
+public abstract class qne {
+    public static long a(Date date) {
+        return (date.getTime() / 1000) + 2082844800;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static Date b(long j) {
+        return new Date((j - 2082844800) * 1000);
     }
 }

@@ -39,7 +39,7 @@ public final class mm1 implements Predicate {
                 return ((ov1) obj2).m8((TLRPC.MessageEntity) obj);
             case 1:
                 TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) obj2;
-                TLRPC.Peer peer = ((z77) obj).k.from_id;
+                TLRPC.Peer peer = ((a87) obj).k.from_id;
                 if (inputPeer == null) {
                     if (peer != null) {
                         return false;
@@ -62,23 +62,23 @@ public final class mm1 implements Predicate {
                 return true;
             case 2:
                 TLObject tLObject = (TLObject) obj2;
-                z77 z77Var = (z77) obj;
+                a87 a87Var = (a87) obj;
                 if (tLObject instanceof TLRPC.User) {
-                    if (z77Var.k.from_id.user_id != ((TLRPC.User) tLObject).id) {
+                    if (a87Var.k.from_id.user_id != ((TLRPC.User) tLObject).id) {
                         return false;
                     }
-                } else if (!(tLObject instanceof TLRPC.Chat) || z77Var.k.from_id.user_id != ((TLRPC.Chat) tLObject).id) {
+                } else if (!(tLObject instanceof TLRPC.Chat) || a87Var.k.from_id.user_id != ((TLRPC.Chat) tLObject).id) {
                     return false;
                 }
                 return true;
             default:
-                m05 m05Var = (m05) obj2;
+                n05 n05Var = (n05) obj2;
                 TL_stars.StarGift starGift = (TL_stars.StarGift) obj;
                 if (starGift instanceof TL_stars.TL_starGiftUnique) {
-                    z = m05Var.R1.disallow_unique_stargifts;
+                    z = n05Var.R1.disallow_unique_stargifts;
                 } else {
                     boolean z2 = starGift.limited;
-                    TLRPC.DisallowedGiftsSettings disallowedGiftsSettings = m05Var.R1;
+                    TLRPC.DisallowedGiftsSettings disallowedGiftsSettings = n05Var.R1;
                     if (z2) {
                         if (disallowedGiftsSettings.disallow_limited_stargifts && (!starGift.can_upgrade || disallowedGiftsSettings.disallow_unique_stargifts)) {
                             return false;

@@ -21,7 +21,7 @@ public final class kr1 implements Runnable {
                     ov1Var.ga = -1;
                 }
                 if (r11.a) {
-                    zd4.b("chatItemAnimator enable notifications");
+                    ae4.b("chatItemAnimator enable notifications");
                     return;
                 }
                 return;
@@ -33,7 +33,7 @@ public final class kr1 implements Runnable {
                     ov1Var2.ga = -1;
                 }
                 if (r11.a) {
-                    zd4.b("chatItemAnimator enable notifications");
+                    ae4.b("chatItemAnimator enable notifications");
                     return;
                 }
                 return;

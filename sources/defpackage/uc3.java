@@ -4,7 +4,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-public final class uc3 extends use implements Map {
+public final class uc3 extends xse implements Map {
     public final Map b;
 
     public uc3(Map map) {
@@ -26,17 +26,17 @@ public final class uc3 extends use implements Map {
 
     @Override
     public final boolean containsValue(Object obj) {
-        x7c x7cVar = new x7c(entrySet().iterator());
+        a8c a8cVar = new a8c(entrySet().iterator());
         if (obj == null) {
-            while (x7cVar.hasNext()) {
-                if (x7cVar.next() == null) {
+            while (a8cVar.hasNext()) {
+                if (a8cVar.next() == null) {
                     return true;
                 }
             }
             return false;
         }
-        while (x7cVar.hasNext()) {
-            if (obj.equals(x7cVar.next())) {
+        while (a8cVar.hasNext()) {
+            if (obj.equals(a8cVar.next())) {
                 return true;
             }
         }
@@ -50,12 +50,12 @@ public final class uc3 extends use implements Map {
 
     @Override
     public final Set entrySet() {
-        return k4f.b(this.b.entrySet(), new tc3((byte) 0));
+        return n4f.b(this.b.entrySet(), new tc3((byte) 0));
     }
 
     @Override
     public final boolean equals(Object obj) {
-        if (obj != null && sye.b(this, obj)) {
+        if (obj != null && vye.b(this, obj)) {
             return true;
         }
         return false;
@@ -71,7 +71,7 @@ public final class uc3 extends use implements Map {
 
     @Override
     public final int hashCode() {
-        return k4f.c(entrySet());
+        return n4f.c(entrySet());
     }
 
     @Override
@@ -85,7 +85,7 @@ public final class uc3 extends use implements Map {
 
     @Override
     public final Set keySet() {
-        return k4f.b(this.b.keySet(), new tc3((byte) 1));
+        return n4f.b(this.b.keySet(), new tc3((byte) 1));
     }
 
     @Override

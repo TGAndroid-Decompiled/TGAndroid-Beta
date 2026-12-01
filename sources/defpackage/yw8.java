@@ -1,95 +1,94 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.Path;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import java.math.BigDecimal;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.util.Locale;
-import org.telegram.ui.Wallet.c;
-public final class yw8 extends iz8 {
-    public final Drawable R;
-    public final Drawable S;
-    public final ppb T;
-    public ppb U;
-    public final Paint V;
-    private final Path W;
-    public float a0;
-    public final DecimalFormat b0;
+public final class yw8 extends Drawable {
+    public final gn a;
+    public final Paint b;
+    public int c;
+    public float d;
+    public float e;
+    public final yj1 f;
+    public rl1 g;
 
-    public yw8(Context context) {
-        super(context);
+    public yw8(String str) {
         Paint paint = new Paint(1);
-        this.V = paint;
-        Path path = new Path();
-        this.W = path;
-        this.b0 = new DecimalFormat("#,##0.#########", new DecimalFormatSymbols(Locale.US));
-        this.R = m00.e(context, 2131232599);
-        this.S = m00.e(context, 2131232600);
-        this.T = new ppb(ue6.M0(2131744804, null).concat(":"), 11.0f, null);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeWidth(gl.O(1.16f));
-        path.moveTo(0.0f, -gl.O(3.33f));
-        path.lineTo(gl.O(3.16f), 0.0f);
-        path.lineTo(0.0f, gl.O(3.33f));
-        setBalance(0L);
+        this.b = paint;
+        this.d = 1.0f;
+        this.e = 1.0f;
+        this.f = new yj1(this);
+        gn gnVar = new gn(false, false, false);
+        this.a = gnVar;
+        gnVar.setCallback(new in(this, (byte) 7));
+        gnVar.t(str, true, true);
+        gnVar.w(gl.M(11.0f));
+        gnVar.b = 17;
+        paint.setColor(520093696);
     }
 
-    @Override
-    public final void b(Canvas canvas, float f) {
-        Drawable drawable;
-        float height = getHeight() / 2.0f;
-        canvas.translate(0.0f, (-gl.M(20.0f)) * this.a0);
-        float f2 = f * 0.85f;
-        this.T.c(0.0f, height, f2, this.F, canvas);
-        canvas.translate(this.T.j() + gl.M(4.0f), 0.0f);
-        if (!this.G && this.H < 0.8f) {
-            drawable = this.R;
-        } else {
-            drawable = this.S;
+    public final void a(int i) {
+        Paint paint = this.b;
+        if (paint.getColor() != i) {
+            paint.setColor(i);
+            invalidateSelf();
         }
-        int M = gl.M(13.0f);
-        int i = ((int) height) - (M / 2);
-        drawable.setBounds(0, i, M, i + M);
-        drawable.setAlpha((int) (255.0f * f));
-        drawable.draw(canvas);
-        canvas.translate(gl.M(2.0f) + M, 0.0f);
-        this.U.c(0.0f, height, f, this.F, canvas);
-        canvas.translate(gl.O(4.8f) + this.U.j(), height);
-        int p1 = zsb.p1(f2, this.F);
-        Paint paint = this.V;
-        paint.setColor(p1);
-        canvas.drawPath(this.W, paint);
     }
 
     @Override
-    public final float c(float f) {
-        ppb ppbVar = this.T;
-        ppbVar.p = -1.0f;
-        this.U.p = -1.0f;
-        float max = Math.max(0.0f, f - gl.M(43.0f));
-        ppbVar.p = Math.max(0.0f, max - this.U.j());
-        this.U.p = Math.max(0.0f, max - ppbVar.j());
-        return this.U.j() + ppbVar.j() + gl.M(27.0f);
-    }
-
-    public void setBalance(long j) {
-        String format = this.b0.format(new BigDecimal(c.t(j, false)));
-        this.U = new ppb(format, 11.0f, gl.o());
-        setContentDescription(ue6.M0(2131744804, null) + ": " + format);
-        invalidate();
-    }
-
-    public void setEjectProgress(float f) {
-        if (this.a0 == f) {
+    public final void draw(Canvas canvas) {
+        float f = this.d * this.e;
+        if (f <= 0.0f) {
             return;
         }
-        this.a0 = f;
-        invalidate();
+        RectF rectF = gl.P;
+        rectF.set(getBounds());
+        canvas.save();
+        float a = this.f.a(0.1f);
+        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
+        Paint paint = this.b;
+        int alpha = paint.getAlpha();
+        paint.setAlpha((int) (alpha * f));
+        canvas.drawRoundRect(rectF, gl.M(20.0f), gl.M(20.0f), paint);
+        paint.setAlpha(alpha);
+        int i = this.c;
+        gn gnVar = this.a;
+        gnVar.u(i);
+        gnVar.C = (int) (f * 255.0f);
+        gnVar.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+        gnVar.draw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final int getAlpha() {
+        return (int) (this.d * 255.0f);
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return gl.M(17.33f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return (int) (this.a.d + gl.M(11.0f));
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.d = i / 255.0f;
+        invalidateSelf();
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

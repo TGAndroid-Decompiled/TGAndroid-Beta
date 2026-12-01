@@ -33,7 +33,7 @@ public final class mt implements RequestDelegate {
         Object obj4 = this.d;
         switch (b) {
             case 0:
-                gl.d3(new ct((o) obj4, tLObject, this.b, (TLRPC.WebPage) obj3, (z77) obj2, this.c, (String) obj));
+                gl.d3(new ct((o) obj4, tLObject, this.b, (TLRPC.WebPage) obj3, (a87) obj2, this.c, (String) obj));
                 return;
             default:
                 gl.d3(new ct((x01) obj4, (hd[]) obj3, tLObject, this.b, (Uri) obj2, (Context) obj, this.c));
@@ -41,11 +41,11 @@ public final class mt implements RequestDelegate {
         }
     }
 
-    public mt(o oVar, int i, TLRPC.WebPage webPage, z77 z77Var, boolean z, String str) {
+    public mt(o oVar, int i, TLRPC.WebPage webPage, a87 a87Var, boolean z, String str) {
         this.d = oVar;
         this.b = i;
         this.e = webPage;
-        this.f = z77Var;
+        this.f = a87Var;
         this.c = z;
         this.g = str;
     }

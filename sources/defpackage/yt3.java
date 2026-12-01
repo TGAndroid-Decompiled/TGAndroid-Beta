@@ -1,4 +1,4 @@
 package defpackage;
 public interface yt3 {
-    void a(qua quaVar, float f, float f2);
+    void a(tua tuaVar, boolean z, float f, float f2);
 }

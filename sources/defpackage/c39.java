@@ -1,123 +1,167 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PointF;
-import android.graphics.RectF;
-public final class c39 {
-    public final jm2 a;
-    public boolean b;
-    public b39 c;
-    public final lm d;
-    public final lm e;
-    public final lm f;
-    public final lm[] g;
-    public final lm[] h;
-    public final Paint i;
-    private final Path j;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Color;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import java.util.HashMap;
+public class c39 extends yx0 {
+    public final Bitmap h1;
+    public final TextView i1;
+    public final TextView j1;
+    public final TextView k1;
+    public final int l1;
+    public final u69 m1;
+    public boolean n1;
+    public int o1;
 
-    public c39(jm2 jm2Var) {
-        Paint paint = new Paint(1);
-        this.i = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setColor(-8697);
-        paint.setStrokeWidth(gl.M(6.0f));
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setShadowLayer(1.0804527E9f, 0.0f, gl.M(3.0f), gl.M(6.0f));
-        this.j = new Path();
-        this.a = jm2Var;
-        q53 q53Var = q53.g;
-        this.d = new lm(0.0f, jm2Var, 0L, 320L, q53Var);
-        this.e = new lm(0.0f, jm2Var, 0L, 160L, q53Var);
-        this.f = new lm(0.0f, jm2Var, 0L, 160L, q53Var);
-        this.g = new lm[]{new lm(0.0f, jm2Var, 0L, 160L, q53Var), new lm(0.0f, jm2Var, 0L, 160L, q53Var), new lm(0.0f, jm2Var, 0L, 160L, q53Var), new lm(0.0f, jm2Var, 0L, 160L, q53Var)};
-        this.h = new lm[]{new lm(0.0f, jm2Var, 0L, 160L, q53Var), new lm(0.0f, jm2Var, 0L, 160L, q53Var), new lm(0.0f, jm2Var, 0L, 160L, q53Var), new lm(0.0f, jm2Var, 0L, 160L, q53Var)};
+    public c39(Context context, String str, String str2, String str3, boolean z) {
+        super(1, (ysb) null, context, false);
+        Bitmap bitmap;
+        G();
+        this.O = str;
+        this.P = true;
+        p41 p41Var = new p41(context, (byte) 4);
+        p41Var.setScaleType(ImageView.ScaleType.FIT_XY);
+        p41Var.setOutlineProvider(new xi((byte) 12));
+        p41Var.setClipToOutline(true);
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        linearLayout.setPadding(0, gl.M(16.0f), 0, 0);
+        Bitmap bitmap2 = this.h1;
+        try {
+            HashMap hashMap = new HashMap();
+            hashMap.put(r44.a, z54.M);
+            hashMap.put(r44.c, 0);
+            hpb hpbVar = new hpb((byte) 0);
+            bitmap = hpbVar.a(str2, 768, 768, hashMap, bitmap2, 1.0f, -1, -16777216);
+            this.l1 = hpbVar.e;
+        } catch (Exception e) {
+            ae4.g(e, true);
+            bitmap = null;
+        }
+        this.h1 = bitmap;
+        p41Var.setImageBitmap(bitmap);
+        ?? imageView = new ImageView(context);
+        this.m1 = imageView;
+        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        imageView.setBackgroundColor(-1);
+        j48 j48Var = new j48(this, context, p41Var);
+        j48Var.addView(p41Var, uxe.c(-1.0f, -1));
+        j48Var.addView((View) imageView, uxe.e(60, 60, 17));
+        linearLayout.addView(j48Var, uxe.t(220, 220, 1, 30, 0, 30, 0));
+        TextView textView = new TextView(context);
+        this.i1 = textView;
+        textView.setTextSize(1, 14.0f);
+        textView.setText(str3);
+        textView.setGravity(1);
+        linearLayout.addView(textView, uxe.d(-1, -2.0f, 0, 40.0f, 8.0f, 40.0f, 8.0f));
+        TextView textView2 = new TextView(context);
+        this.j1 = textView2;
+        textView2.setPadding(gl.M(34.0f), 0, gl.M(34.0f), 0);
+        textView2.setGravity(17);
+        textView2.setTextSize(1, 14.0f);
+        textView2.setTypeface(gl.o());
+        textView2.setText(ve6.M0(2131745168, null));
+        textView2.setOnClickListener(new e29(this, context, (byte) 1));
+        linearLayout.addView(textView2, uxe.t(-1, 48, 80, 16, 15, 16, 3));
+        if (z) {
+            TextView textView3 = new TextView(context);
+            this.k1 = textView3;
+            textView3.setPadding(gl.M(34.0f), 0, gl.M(34.0f), 0);
+            textView3.setGravity(17);
+            textView3.setTextSize(1, 14.0f);
+            textView3.setText(ve6.M0(2131745178, null));
+            textView3.setOnClickListener(new e29(str2, context, (byte) 2));
+            linearLayout.addView(textView3, uxe.t(-1, 48, 80, 16, 3, 16, 16));
+        }
+        updateColors();
+        ScrollView scrollView = new ScrollView(context);
+        scrollView.addView(linearLayout);
+        this.N = scrollView;
     }
 
-    public final void a(Canvas canvas, RectF rectF) {
-        int i;
-        b39 b39Var = this.c;
-        if (b39Var != null && b39Var.b.length > 0) {
-            float d = this.d.d(this.b);
-            int i2 = 0;
-            float e = this.e.e(false, this.c.c);
-            float width = (rectF.width() * e) + rectF.left;
-            float e2 = this.f.e(false, this.c.d);
-            float height = (rectF.height() * e2) + rectF.top;
-            float S1 = gl.S1(0.5f, 1.1f, d);
-            canvas.save();
-            canvas.scale(S1, S1, width, height);
-            if (d > 0.0f) {
-                this.j.rewind();
-                int min = Math.min(4, this.c.b.length);
-                int i3 = 0;
-                while (i3 < min) {
-                    int i4 = i3 - 1;
-                    if (i4 < 0) {
-                        i4 = min - 1;
-                    }
-                    int i5 = i3 + 1;
-                    if (i5 >= min) {
-                        i = i2;
-                    } else {
-                        i = i5;
-                    }
-                    b39 b39Var2 = this.c;
-                    PointF[] pointFArr = b39Var2.b;
-                    PointF pointF = pointFArr[i4];
-                    PointF pointF2 = pointFArr[i3];
-                    PointF pointF3 = pointFArr[i];
-                    float f = rectF.left;
-                    float f2 = d;
-                    lm[] lmVarArr = this.g;
-                    float f3 = e;
-                    float width2 = (rectF.width() * (lmVarArr[i4].e(false, pointF.x - b39Var2.c) + f3)) + f;
-                    float f4 = rectF.top;
-                    lm[] lmVarArr2 = this.h;
-                    float height2 = (rectF.height() * (lmVarArr2[i4].e(false, pointF.y - this.c.d) + e2)) + f4;
-                    float width3 = (rectF.width() * (lmVarArr[i3].e(false, pointF2.x - this.c.c) + f3)) + rectF.left;
-                    float height3 = (rectF.height() * (lmVarArr2[i3].e(false, pointF2.y - this.c.d) + e2)) + rectF.top;
-                    float width4 = (rectF.width() * (lmVarArr[i].e(false, pointF3.x - this.c.c) + f3)) + rectF.left;
-                    float height4 = (rectF.height() * (lmVarArr2[i].e(false, pointF3.y - this.c.d) + e2)) + rectF.top;
-                    this.j.moveTo(((width2 - width3) * 0.18f) + width3, ((height2 - height3) * 0.18f) + height3);
-                    this.j.lineTo(width3, height3);
-                    this.j.lineTo(((width4 - width3) * 0.18f) + width3, ((height4 - height3) * 0.18f) + height3);
-                    i2 = 0;
-                    i3 = i5;
-                    d = f2;
-                    e = f3;
-                }
-                int i6 = (int) (d * 255.0f);
-                Paint paint = this.i;
-                paint.setAlpha(i6);
-                canvas.drawPath(this.j, paint);
+    @Override
+    public final void l0() {
+        super.l0();
+        try {
+            int i = ctb.Ji;
+            int i2 = ctb.Fi;
+            int v0 = (ctb.v0(i2, this.H0) * 17) + (ctb.v0(i, this.H0) * 31);
+            int i3 = ctb.Hi;
+            int v02 = (ctb.v0(i3, this.H0) * 13) + v0;
+            int i4 = ctb.i6;
+            int v03 = (ctb.v0(i4, this.H0) * 7) + v02;
+            int i5 = ctb.y6;
+            int v04 = (ctb.v0(i5, this.H0) * 5) + v03;
+            int i6 = ctb.G6;
+            int v05 = (ctb.v0(i6, this.H0) * 3) + v04;
+            int i7 = ctb.h5;
+            int v06 = v05 + ctb.v0(i7, this.H0);
+            if (this.n1 && v06 == this.o1) {
+                return;
             }
-            canvas.restore();
+            this.n1 = true;
+            this.o1 = v06;
+            TextView textView = this.j1;
+            if (textView != null) {
+                textView.setTextColor(ctb.v0(i, this.H0));
+                ctb.F1(textView.getBackground(), ctb.v0(i2, this.H0), false);
+                ctb.F1(textView.getBackground(), ctb.v0(i3, this.H0), true);
+            }
+            TextView textView2 = this.k1;
+            if (textView2 != null) {
+                textView2.setTextColor(ctb.v0(i2, this.H0));
+                ctb.F1(textView2.getBackground(), yn2.o(ctb.v0(i2, this.H0), Math.min(255, Color.alpha(ctb.v0(i4, this.H0)) << 1)), true);
+            }
+            TextView textView3 = this.i1;
+            if (textView3 != null) {
+                textView3.setTextColor(ctb.v0(i5, this.H0));
+            }
+            qx0 qx0Var = this.k0;
+            if (qx0Var != null) {
+                qx0Var.setTextColor(ctb.v0(i6, this.H0));
+            }
+            o0(ctb.v0(i7, this.H0));
+        } catch (Exception e) {
+            ae4.g(e, true);
         }
     }
 
-    public final void b(b39 b39Var) {
-        boolean z = false;
-        if (b39Var != null) {
-            this.c = b39Var;
-            float f = b39Var.d;
-            float f2 = b39Var.c;
-            PointF[] pointFArr = b39Var.b;
-            if (!this.b) {
-                this.e.e(true, f2);
-                this.f.e(true, f);
-                for (int i = 0; i < Math.min(4, pointFArr.length); i++) {
-                    this.g[i].e(true, pointFArr[i].x - f2);
-                    this.h[i].e(true, pointFArr[i].y - f);
-                }
-            }
+    public final void updateColors() {
+        int v0 = ctb.v0(ctb.Ji, this.H0);
+        TextView textView = this.j1;
+        textView.setTextColor(v0);
+        int M = gl.M(24.0f);
+        int i = ctb.Fi;
+        int v02 = ctb.v0(i, this.H0);
+        int v03 = ctb.v0(ctb.Hi, this.H0);
+        textView.setBackground(ctb.i0(M, M, M, M, v02, v03, v03));
+        TextView textView2 = this.k1;
+        if (textView2 != null) {
+            textView2.setTextColor(ctb.v0(i, this.H0));
+            textView2.setBackground(ctb.f0(yn2.o(ctb.v0(i, this.H0), Math.min(255, Color.alpha(ctb.v0(ctb.i6, this.H0)) << 1)), 7, -1));
         }
-        if (b39Var != null) {
-            z = true;
+        int i2 = ctb.y6;
+        int v04 = ctb.v0(i2, this.H0);
+        TextView textView3 = this.i1;
+        textView3.setTextColor(v04);
+        textView3.setTextColor(ctb.v0(i2, this.H0));
+        qx0 qx0Var = this.k0;
+        if (qx0Var != null) {
+            qx0Var.setTextColor(ctb.v0(ctb.G6, this.H0));
         }
-        this.b = z;
-        this.a.run();
+        o0(ctb.v0(ctb.h5, this.H0));
+    }
+
+    public final void y0() {
+        u69 u69Var = this.m1;
+        u69Var.setAutoRepeat(true);
+        u69Var.f(2131624169, 60, 60, null);
+        u69Var.d();
     }
 }

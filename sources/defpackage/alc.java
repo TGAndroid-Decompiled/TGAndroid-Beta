@@ -1,58 +1,41 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.PhotoViewer;
-public final class alc implements Runnable {
-    public final byte a;
-    public final dlc b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+public final class alc extends hx {
+    private final Path h;
+    public final clc n;
 
-    public alc(dlc dlcVar, byte b) {
-        this.a = b;
-        this.b = dlcVar;
+    public alc(clc clcVar, Context context) {
+        super(context);
+        this.n = clcVar;
+        this.h = new Path();
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        dlc dlcVar = this.b;
-        switch (b) {
-            case 0:
-                dlcVar.h = 0.0f;
-                km kmVar = dlcVar.b;
-                if (kmVar != null) {
-                    kmVar.u();
-                    dlcVar.b = null;
-                    return;
-                }
-                return;
-            case 1:
-                dlcVar.a = true;
-                dlcVar.e = null;
-                if (dlcVar.b != null) {
-                    dlcVar.s = true;
-                    PhotoViewer photoViewer = dlcVar.N.a;
-                    Drawable[] drawableArr = PhotoViewer.e9;
-                    if (photoViewer.u3) {
-                        photoViewer.l2(true);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                dlcVar.a = true;
-                dlcVar.e = null;
-                if (dlcVar.b != null) {
-                    dlcVar.s = true;
-                    PhotoViewer photoViewer2 = dlcVar.N.a;
-                    Drawable[] drawableArr2 = PhotoViewer.e9;
-                    if (photoViewer2.u3) {
-                        photoViewer2.l2(true);
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.h);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        RectF rectF;
+        super.onMeasure(i, i2);
+        this.h.reset();
+        clc clcVar = this.n;
+        if (clcVar.d) {
+            rectF = gl.P;
+            rectF.set(0.0f, -clcVar.N, getMeasuredWidth(), getMeasuredHeight());
+        } else {
+            rectF = gl.P;
+            rectF.set(0.0f, 0.0f, getMeasuredWidth(), (int) (getMeasuredHeight() + clcVar.N));
         }
+        float M = clcVar.N - gl.M(3.0f);
+        this.h.addRoundRect(rectF, M, M, Path.Direction.CW);
     }
 }

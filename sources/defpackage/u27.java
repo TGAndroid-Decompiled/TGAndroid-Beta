@@ -1,93 +1,89 @@
 package defpackage;
-public final class u27 extends zwb {
-    public final zwb e;
-    public final er5 f;
-    public final er5 g;
 
-    public u27(zwb zwbVar, er5 er5Var, er5 er5Var2) {
-        this.e = zwbVar;
-        this.f = er5Var;
-        this.g = er5Var2;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.view.Surface;
+import android.view.SurfaceHolder;
+public final class u27 implements SurfaceHolder {
+    public final Surface a;
+    public final Rect b;
+    public SurfaceHolder.Callback c;
+
+    public u27(Surface surface, int i, int i2) {
+        Rect rect = new Rect();
+        this.b = rect;
+        this.a = surface;
+        rect.set(0, 0, i, i2);
     }
 
     @Override
-    public final int a(boolean z) {
-        return this.e.a(z);
+    public final void addCallback(SurfaceHolder.Callback callback) {
+        this.c = callback;
     }
 
     @Override
-    public final int b(Object obj) {
-        Object obj2;
-        boolean z = obj instanceof String;
-        zwb zwbVar = this.e;
-        if (z && (obj2 = ((yd9) this.g).n.get(obj)) != null) {
-            return zwbVar.b(obj2);
+    public final Surface getSurface() {
+        return this.a;
+    }
+
+    @Override
+    public final Rect getSurfaceFrame() {
+        return this.b;
+    }
+
+    @Override
+    public final boolean isCreating() {
+        return false;
+    }
+
+    @Override
+    public final Canvas lockCanvas() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void removeCallback(SurfaceHolder.Callback callback) {
+        if (this.c == callback) {
+            this.c = null;
         }
-        return zwbVar.b(obj);
     }
 
     @Override
-    public final int c(boolean z) {
-        return this.e.c(z);
-    }
-
-    @Override
-    public final int e(int i, int i2, boolean z) {
-        return this.e.e(i, i2, z);
-    }
-
-    @Override
-    public final wwb f(int i, wwb wwbVar, boolean z) {
-        String str;
-        String str2;
-        this.e.f(i, wwbVar, z);
-        if (z) {
-            Object obj = wwbVar.a;
-            er5 er5Var = this.g;
-            if (obj != null && (str2 = (String) er5Var.get(obj)) != null) {
-                wwbVar.a = str2;
-            }
-            Object obj2 = wwbVar.b;
-            if (obj2 != null && (str = (String) er5Var.get(obj2)) != null) {
-                wwbVar.b = str;
-            }
+    public final void setFixedSize(int i, int i2) {
+        this.b.set(0, 0, i, i2);
+        SurfaceHolder.Callback callback = this.c;
+        if (callback != null) {
+            callback.surfaceChanged(this, 1, i, i2);
         }
-        return wwbVar;
     }
 
     @Override
-    public final int h() {
-        return this.e.h();
+    public final Canvas lockCanvas(Rect rect) {
+        throw new UnsupportedOperationException();
+    }
+
+    public u27(Surface surface) {
+        this.b = new Rect();
+        this.a = surface;
     }
 
     @Override
-    public final int k(int i, int i2, boolean z) {
-        return this.e.k(i, i2, z);
+    public final void setSizeFromLayout() {
     }
 
     @Override
-    public final Object l(int i) {
-        Object l = this.e.l(i);
-        String str = (String) this.g.get(l);
-        if (str == null) {
-            return l;
-        }
-        return str;
+    public final void setFormat(int i) {
     }
 
     @Override
-    public final ywb m(int i, ywb ywbVar, long j) {
-        String str;
-        this.e.m(i, ywbVar, j);
-        Object obj = ywbVar.a;
-        if (obj != null && (str = (String) this.f.get(obj)) != null) {
-            ywbVar.a = str;
-        }
-        return ywbVar;
+    public final void setKeepScreenOn(boolean z) {
     }
 
     @Override
-    public final int o() {
-        return this.e.o();
+    public final void setType(int i) {
+    }
+
+    @Override
+    public final void unlockCanvasAndPost(Canvas canvas) {
     }
 }

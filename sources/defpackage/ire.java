@@ -1,17 +1,11 @@
 package defpackage;
-public final class ire implements dv7 {
-    public static final ire a = new Object();
+public final class ire {
+    public static final z6a a;
 
     static {
-        ksb.z(ksb.r(rud.class, ksb.v(ksb.r(rud.class, ksb.v(ksb.r(rud.class, new jtd(3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        int i = wsd.r;
+        Object[] objArr = ewd.F;
+        new ixd("FIDO");
+        a = new z6a(Boolean.FALSE);
     }
 }

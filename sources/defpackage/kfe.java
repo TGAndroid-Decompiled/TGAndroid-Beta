@@ -1,17 +1,8 @@
 package defpackage;
-public final class kfe implements dv7 {
-    public static final kfe a = new Object();
+public abstract class kfe {
+    public static final int a = 0;
 
     static {
-        ksb.z(ksb.r(rud.class, ksb.v(ksb.r(rud.class, ksb.v(ksb.r(rud.class, ksb.v(ksb.r(rud.class, ksb.v(ksb.r(rud.class, ksb.v(ksb.r(rud.class, new jtd(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        System.currentTimeMillis();
     }
 }

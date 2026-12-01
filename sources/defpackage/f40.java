@@ -2,6 +2,6 @@ package defpackage;
 public class f40 extends Exception {
     public f40(String str) {
         super(str);
-        t1f.g(str, "Detail message must not be empty");
+        w1f.g(str, "Detail message must not be empty");
     }
 }

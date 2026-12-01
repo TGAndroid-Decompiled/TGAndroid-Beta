@@ -30,16 +30,16 @@ public final class ab7 implements Runnable {
                 ArrayList arrayList2 = this.c;
                 long j2 = this.d;
                 gl.d3(new za7(fg7Var2, arrayList2, j2, (byte) 1));
-                ui7 messagesStorage = fg7Var2.getMessagesStorage();
+                vi7 messagesStorage = fg7Var2.getMessagesStorage();
                 long j3 = this.e;
                 messagesStorage.F(arrayList2, j3);
                 fg7Var2.getMessagesStorage().T1(j3, j2, arrayList2, fg7Var2.getMessagesStorage().P0(j3, arrayList2, false, true, 0, 0));
                 return;
             default:
-                s3c s3cVar = fg7Var.getMessagesController().h4;
+                v3c v3cVar = fg7Var.getMessagesController().h4;
                 long j4 = this.d;
                 long j5 = this.e;
-                s3cVar.B(0, j4, j5, false);
+                v3cVar.B(0, j4, j5, false);
                 fg7Var.getMessagesStorage().j2(0, j4, j5, false);
                 fg7Var.getNotificationCenter().k(306, Long.valueOf(j4), Long.valueOf(j5), 0, this.c);
                 return;

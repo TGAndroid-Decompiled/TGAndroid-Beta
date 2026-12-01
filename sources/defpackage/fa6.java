@@ -7,7 +7,7 @@ import java.util.Iterator;
 import java.util.List;
 public final class fa6 implements Iterable {
     public final ba6 a;
-    public final z94 c;
+    public final aa4 c;
     public final ea6 d;
     public boolean f;
     public final ArrayList b = new ArrayList();
@@ -17,7 +17,7 @@ public final class fa6 implements Iterable {
         this.a = ba6Var;
         this.d = new ea6(this, ba6Var);
         if (interpolator != null && j > 0) {
-            this.c = new z94(0, new li4(this, (byte) 11), interpolator, j);
+            this.c = new aa4(0, new mi4(this, (byte) 11), interpolator, j);
         } else {
             this.c = null;
         }
@@ -89,8 +89,8 @@ public final class fa6 implements Iterable {
                 z9 = true;
             }
             Object obj2 = ca6Var.a;
-            if (obj2 instanceof bic) {
-                if (!((bic) obj2).a(f) && !z9) {
+            if (obj2 instanceof eic) {
+                if (!((eic) obj2).a(f) && !z9) {
                     z9 = false;
                 } else {
                     z9 = true;
@@ -134,8 +134,8 @@ public final class fa6 implements Iterable {
             i5++;
             ca6 ca6Var = (ca6) obj;
             Object obj2 = ca6Var.a;
-            aic aicVar = ca6Var.f;
-            bic bicVar = ca6Var.e;
+            dic dicVar = ca6Var.f;
+            eic eicVar = ca6Var.e;
             if (obj2 instanceof da6) {
                 da6 da6Var = (da6) obj2;
                 if (ca6Var.b == 0) {
@@ -155,19 +155,19 @@ public final class fa6 implements Iterable {
                     float f3 = i6;
                     arrayList = arrayList2;
                     float f4 = i7;
-                    if (bicVar.b(f, f2, f3, f4)) {
+                    if (eicVar.b(f, f2, f3, f4)) {
                         k();
-                        bicVar.e(f, f2, f3, f4);
+                        eicVar.e(f, f2, f3, f4);
                     }
                     float f5 = b;
-                    if (aicVar.b(f5)) {
+                    if (dicVar.b(f5)) {
                         k();
-                        aicVar.c = f5;
+                        dicVar.c = f5;
                     }
                 } else {
                     arrayList = arrayList2;
-                    bicVar.d(i, i2, i6, i7);
-                    aicVar.d(b);
+                    eicVar.d(i, i2, i6, i7);
+                    dicVar.d(b);
                 }
                 i3 = Math.max(i3, width);
                 i4 = Math.max(i4, height);
@@ -197,30 +197,30 @@ public final class fa6 implements Iterable {
         }
         ea6 ea6Var = this.d;
         if (z) {
-            aic aicVar2 = ea6Var.f;
+            dic dicVar2 = ea6Var.f;
             ba6 ba6Var = ea6Var.a;
-            aic aicVar3 = ea6Var.e;
-            aic aicVar4 = ea6Var.d;
-            aic aicVar5 = ea6Var.g;
+            dic dicVar3 = ea6Var.e;
+            dic dicVar4 = ea6Var.d;
+            dic dicVar5 = ea6Var.g;
             float f6 = i;
-            if (aicVar2.b(f6)) {
+            if (dicVar2.b(f6)) {
                 k();
                 ea6Var.f.c = f6;
             }
             float f7 = i2;
-            if (aicVar5.b(f7)) {
+            if (dicVar5.b(f7)) {
                 k();
-                aicVar5.c = f7;
+                dicVar5.c = f7;
             }
             float f8 = i3;
-            if (aicVar4.b(f8)) {
+            if (dicVar4.b(f8)) {
                 k();
-                aicVar4.c = f8;
+                dicVar4.c = f8;
             }
             float f9 = i4;
-            if (aicVar3.b(f9)) {
+            if (dicVar3.b(f9)) {
                 k();
-                aicVar3.c = f9;
+                dicVar3.c = f9;
             }
             if (ba6Var.p()) {
                 k();
@@ -239,11 +239,11 @@ public final class fa6 implements Iterable {
     public final void k() {
         if (!this.f) {
             this.f = true;
-            z94 z94Var = this.c;
-            if (z94Var != null) {
-                z94Var.b();
+            aa4 aa4Var = this.c;
+            if (aa4Var != null) {
+                aa4Var.b();
                 l(false);
-                z94Var.c(0.0f);
+                aa4Var.c(0.0f);
                 return;
             }
             l(false);
@@ -285,15 +285,15 @@ public final class fa6 implements Iterable {
         int i;
         boolean z4;
         int i2;
-        z94 z94Var = this.c;
+        aa4 aa4Var = this.c;
         ea6 ea6Var = this.d;
         ArrayList arrayList = this.e;
         ArrayList arrayList2 = this.b;
         if (!z) {
-            if (z94Var != null) {
-                z94Var.b();
+            if (aa4Var != null) {
+                aa4Var.b();
                 l(false);
-                z94Var.c(0.0f);
+                aa4Var.c(0.0f);
             } else {
                 l(false);
             }
@@ -347,15 +347,15 @@ public final class fa6 implements Iterable {
                 for (int i5 = 0; i5 < arrayList2.size(); i5++) {
                     ca6 ca6Var2 = (ca6) arrayList2.get(i5);
                     Object obj3 = ca6Var2.a;
-                    aic aicVar = ca6Var2.d;
-                    aic aicVar2 = ca6Var2.c;
+                    dic dicVar = ca6Var2.d;
+                    dic dicVar2 = ca6Var2.c;
                     int indexOf = list.indexOf(obj3);
                     if (indexOf != -1) {
                         i4++;
                         float f = indexOf;
-                        if (aicVar2.b(f)) {
+                        if (dicVar2.b(f)) {
                             k();
-                            aicVar2.c = f;
+                            dicVar2.c = f;
                         }
                         if (ca6Var2.b != indexOf) {
                             ca6Var2.b = indexOf;
@@ -366,17 +366,17 @@ public final class fa6 implements Iterable {
                             }
                             z6 = true;
                         }
-                        if (aicVar.b(1.0f)) {
+                        if (dicVar.b(1.0f)) {
                             k();
-                            aicVar.c = 1.0f;
+                            dicVar.c = 1.0f;
                             ca6Var2.h = false;
                             arrayList.add(ca6Var2);
                             ea6Var.a(arrayList.size(), true);
                             z5 = true;
                         }
-                    } else if (aicVar.b(0.0f)) {
+                    } else if (dicVar.b(0.0f)) {
                         k();
-                        aicVar.c = 0.0f;
+                        dicVar.c = 0.0f;
                         ca6Var2.h = true;
                         if (z5) {
                             z4 = arrayList.remove(ca6Var2);
@@ -392,7 +392,7 @@ public final class fa6 implements Iterable {
                         if (z4) {
                             ea6Var.a(arrayList.size(), true);
                         } else {
-                            we8.d();
+                            ze8.d();
                             return;
                         }
                     } else {
@@ -447,7 +447,7 @@ public final class fa6 implements Iterable {
                                 arrayList.add((-binarySearch2) - 1, ca6Var3);
                                 ea6Var.a(arrayList.size(), true);
                             } else {
-                                te6.j("Element already exists in list");
+                                ue6.j("Element already exists in list");
                                 return;
                             }
                         }
@@ -500,20 +500,20 @@ public final class fa6 implements Iterable {
             j(z2);
             if (this.f) {
                 this.f = false;
-                if (z94Var != null) {
-                    z94Var.a(1.0f);
+                if (aa4Var != null) {
+                    aa4Var.a(1.0f);
                 }
-            } else if (z94Var == null) {
+            } else if (aa4Var == null) {
                 int size6 = arrayList2.size();
                 int i11 = 0;
                 while (i11 < size6) {
                     Object obj9 = arrayList2.get(i11);
                     i11++;
                     ca6 ca6Var5 = (ca6) obj9;
-                    aic aicVar3 = ca6Var5.d;
-                    aicVar3.b = aicVar3.a;
-                    aic aicVar4 = ca6Var5.c;
-                    aicVar4.b = aicVar4.a;
+                    dic dicVar3 = ca6Var5.d;
+                    dicVar3.b = dicVar3.a;
+                    dic dicVar4 = ca6Var5.c;
+                    dicVar4.b = dicVar4.a;
                 }
             }
         }

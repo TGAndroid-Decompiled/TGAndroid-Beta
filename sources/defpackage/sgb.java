@@ -1,71 +1,52 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
+import android.view.ScaleGestureDetector;
 import org.telegram.messenger.Utilities;
-public final class sgb implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final khb b;
+public final class sgb extends ScaleGestureDetector.SimpleOnScaleGestureListener {
+    public final tgb a;
 
-    public sgb(khb khbVar, byte b) {
-        this.a = b;
-        this.b = khbVar;
+    public sgb(tgb tgbVar) {
+        this.a = tgbVar;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        ua8 currentPeerView;
-        byte b = this.a;
-        khb khbVar = this.b;
-        switch (b) {
-            case 0:
-                khbVar.V = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                khbVar.l();
-                ygb ygbVar = khbVar.s;
-                if (ygbVar != null) {
-                    ygbVar.invalidate();
-                }
-                cd6 cd6Var = khbVar.B0;
-                if (cd6Var != null) {
-                    cd6Var.F((1.0f - khbVar.W) * khbVar.V);
-                    return;
-                }
-                return;
-            case 1:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                khbVar.V = floatValue;
-                zgb zgbVar = khbVar.w;
-                if (zgbVar != null && floatValue > 0.6f && sl5.c && zgbVar.a) {
-                    zgbVar.a(false);
-                }
-                cd6 cd6Var2 = khbVar.B0;
-                if (cd6Var2 != null) {
-                    cd6Var2.F((1.0f - khbVar.W) * khbVar.V);
-                }
-                khbVar.l();
-                ygb ygbVar2 = khbVar.s;
-                if (ygbVar2 != null) {
-                    ygbVar2.invalidate();
-                    return;
-                }
-                return;
-            case 2:
-                khbVar.a0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                khbVar.e0 = Utilities.i(khbVar.a0 / gl.M(200.0f), 1.0f, 0.0f);
-                ahb ahbVar = khbVar.o0;
-                if (ahbVar == null) {
-                    currentPeerView = null;
-                } else {
-                    currentPeerView = ahbVar.getCurrentPeerView();
-                }
-                if (currentPeerView != null) {
-                    currentPeerView.invalidate();
-                    return;
-                }
-                return;
-            default:
-                khbVar.f0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                khbVar.w.invalidate();
-                return;
+    public final boolean onScale(ScaleGestureDetector scaleGestureDetector) {
+        zfb zfbVar;
+        tgb tgbVar = this.a;
+        ugb ugbVar = tgbVar.u0;
+        if (!tgbVar.q0 || (zfbVar = ugbVar.C0) == null || ugbVar.g0 != 0 || zfbVar.s || ugbVar.B0.getFilledProgress() >= 1.0f) {
+            return false;
         }
+        float scaleFactor = ugbVar.U1 + ((scaleGestureDetector.getScaleFactor() - 1.0f) * 0.75f);
+        ugbVar.U1 = scaleFactor;
+        ugbVar.U1 = Utilities.i(scaleFactor, 1.0f, 0.0f);
+        ugbVar.C0.setZoom(ugbVar.U1);
+        j9d j9dVar = ugbVar.W0;
+        if (j9dVar != null) {
+            j9dVar.b(false, ugbVar.U1);
+        }
+        ugbVar.j0(true);
+        return true;
+    }
+
+    @Override
+    public final boolean onScaleBegin(ScaleGestureDetector scaleGestureDetector) {
+        tgb tgbVar = this.a;
+        ugb ugbVar = tgbVar.u0;
+        if (ugbVar.C0 != null && ugbVar.g0 == 0 && !ugbVar.L0) {
+            tgbVar.q0 = true;
+            return super.onScaleBegin(scaleGestureDetector);
+        }
+        return false;
+    }
+
+    @Override
+    public final void onScaleEnd(ScaleGestureDetector scaleGestureDetector) {
+        tgb tgbVar = this.a;
+        tgbVar.q0 = false;
+        ugb ugbVar = tgbVar.u0;
+        ugbVar.d(false);
+        ugbVar.c();
+        super.onScaleEnd(scaleGestureDetector);
     }
 }

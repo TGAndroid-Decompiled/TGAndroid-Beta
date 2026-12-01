@@ -1,7 +1,6 @@
 package defpackage;
+public @interface rhd {
+    int zza();
 
-import java.io.Serializable;
-public final class rhd extends phd implements Serializable, yod {
-    public transient oq2 c;
-    public transient int d;
+    jhd zzb() default jhd.a;
 }

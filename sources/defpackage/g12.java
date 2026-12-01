@@ -8,15 +8,15 @@ import android.view.ActionMode;
 import android.view.Menu;
 import android.view.MotionEvent;
 import org.telegram.ui.ActionBar.e;
-public final class g12 extends tv3 {
+public final class g12 extends uv3 {
     public boolean d0;
     public int e0;
     public int f0;
     public ValueAnimator g0;
     public final j22 h0;
 
-    public g12(j22 j22Var, Context context, s12 s12Var, vsb vsbVar) {
-        super(context, s12Var, null, 1, true, vsbVar);
+    public g12(j22 j22Var, Context context, s12 s12Var, ysb ysbVar) {
+        super(context, s12Var, null, 1, true, ysbVar);
         this.h0 = j22Var;
     }
 
@@ -28,7 +28,7 @@ public final class g12 extends tv3 {
     @Override
     public final void dispatchDraw(Canvas canvas) {
         if (this.d0) {
-            fv3 editText = this.h0.N1.getEditText();
+            gv3 editText = this.h0.N1.getEditText();
             editText.setOffsetY(editText.getOffsetY() - ((this.f0 - editText.getScrollY()) + (this.e0 - editText.getMeasuredHeight())));
             ValueAnimator ofFloat = ValueAnimator.ofFloat(editText.getOffsetY(), 0.0f);
             ofFloat.addUpdateListener(new kk(this, editText, (byte) 8));
@@ -53,7 +53,7 @@ public final class g12 extends tv3 {
     @Override
     public final void g() {
         super.g();
-        w34 emojiView = getEmojiView();
+        x34 emojiView = getEmojiView();
         if (emojiView != null) {
             emojiView.x0 = false;
             emojiView.x2 = false;

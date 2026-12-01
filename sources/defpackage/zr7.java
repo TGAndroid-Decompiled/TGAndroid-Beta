@@ -1,16 +1,24 @@
 package defpackage;
 
-import android.app.Notification;
+import android.media.AudioAttributes;
 public abstract class zr7 {
-    public static Notification.MessagingStyle a(Notification.MessagingStyle messagingStyle, Notification.MessagingStyle.Message message) {
-        return messagingStyle.addMessage(message);
+    public static AudioAttributes a(AudioAttributes.Builder builder) {
+        return builder.build();
     }
 
-    public static Notification.MessagingStyle b(CharSequence charSequence) {
-        return new Notification.MessagingStyle(charSequence);
+    public static AudioAttributes.Builder b() {
+        return new AudioAttributes.Builder();
     }
 
-    public static Notification.MessagingStyle c(Notification.MessagingStyle messagingStyle, CharSequence charSequence) {
-        return messagingStyle.setConversationTitle(charSequence);
+    public static AudioAttributes.Builder c(AudioAttributes.Builder builder, int i) {
+        return builder.setContentType(i);
+    }
+
+    public static AudioAttributes.Builder d(AudioAttributes.Builder builder, int i) {
+        return builder.setLegacyStreamType(i);
+    }
+
+    public static AudioAttributes.Builder e(AudioAttributes.Builder builder, int i) {
+        return builder.setUsage(i);
     }
 }

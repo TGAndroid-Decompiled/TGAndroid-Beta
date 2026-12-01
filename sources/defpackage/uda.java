@@ -1,18 +1,19 @@
 package defpackage;
 
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
 public final class uda implements View.OnClickListener {
-    public final TLRPC.TL_authorization a;
-    public final zda b;
+    public final cea a;
 
-    public uda(zda zdaVar, TLRPC.TL_authorization tL_authorization) {
-        this.b = zdaVar;
-        this.a = tL_authorization;
+    public uda(cea ceaVar) {
+        this.a = ceaVar;
     }
 
     @Override
     public final void onClick(View view) {
-        this.b.y0(this.a.ip);
+        u69 u69Var = this.a.j1;
+        if (!u69Var.b() && u69Var.getAnimatedDrawable() != null) {
+            u69Var.getAnimatedDrawable().H(40);
+            u69Var.d();
+        }
     }
 }

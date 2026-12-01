@@ -1,156 +1,61 @@
 package defpackage;
 
 import android.content.Context;
-import android.net.ConnectivityManager;
-import android.net.NetworkInfo;
-import android.os.PowerManager;
-import android.util.Log;
-import java.io.IOException;
-public final class s5c implements Runnable {
-    public static final Object f = new Object();
-    public static Boolean h;
-    public static Boolean n;
-    public final Context a;
-    public final ej7 b;
-    public final PowerManager.WakeLock c;
-    public final q5c d;
-    public final long e;
+import com.google.firebase.messaging.FirebaseMessaging;
+import java.lang.ref.WeakReference;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.ui.Wallet.WalletEngine2;
+public final class s5c implements Callable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object g;
 
-    public s5c(q5c q5cVar, Context context, ej7 ej7Var, long j) {
-        this.d = q5cVar;
-        this.a = context;
-        this.e = j;
-        this.b = ej7Var;
-        this.c = ((PowerManager) context.getSystemService("power")).newWakeLock(1, "wake:com.google.firebase.messaging");
-    }
-
-    public static boolean a(Context context) {
-        boolean booleanValue;
-        boolean booleanValue2;
-        synchronized (f) {
-            Boolean bool = n;
-            if (bool == null) {
-                booleanValue = b(context, "android.permission.ACCESS_NETWORK_STATE", bool);
-            } else {
-                booleanValue = bool.booleanValue();
-            }
-            Boolean valueOf = Boolean.valueOf(booleanValue);
-            n = valueOf;
-            booleanValue2 = valueOf.booleanValue();
-        }
-        return booleanValue2;
-    }
-
-    public static boolean b(Context context, String str, Boolean bool) {
-        boolean z;
-        if (bool != null) {
-            return bool.booleanValue();
-        }
-        if (context.checkCallingOrSelfPermission(str) == 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (!z && Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "Missing Permission: " + str + ". This permission should normally be included by the manifest merger, but may needed to be manually added to your manifest");
-        }
-        return z;
-    }
-
-    public static boolean c(Context context) {
-        boolean booleanValue;
-        boolean booleanValue2;
-        synchronized (f) {
-            Boolean bool = h;
-            if (bool == null) {
-                booleanValue = b(context, "android.permission.WAKE_LOCK", bool);
-            } else {
-                booleanValue = bool.booleanValue();
-            }
-            Boolean valueOf = Boolean.valueOf(booleanValue);
-            h = valueOf;
-            booleanValue2 = valueOf.booleanValue();
-        }
-        return booleanValue2;
-    }
-
-    public final synchronized boolean d() {
-        NetworkInfo networkInfo;
-        boolean z;
-        ConnectivityManager connectivityManager = (ConnectivityManager) this.a.getSystemService("connectivity");
-        if (connectivityManager != null) {
-            networkInfo = connectivityManager.getActiveNetworkInfo();
-        } else {
-            networkInfo = null;
-        }
-        if (networkInfo != null) {
-            if (networkInfo.isConnected()) {
-                z = true;
-            }
-        }
-        z = false;
-        return z;
+    public s5c(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
+        this.f = obj5;
+        this.g = obj6;
     }
 
     @Override
-    public final void run() {
-        q5c q5cVar = this.d;
-        Context context = this.a;
-        boolean c = c(context);
-        PowerManager.WakeLock wakeLock = this.c;
-        if (c) {
-            wakeLock.acquire(180000L);
-        }
-        try {
-            try {
-                try {
-                    q5cVar.c(true);
-                    if (!this.b.e()) {
-                        q5cVar.c(false);
-                        if (!c(context)) {
-                            return;
-                        }
-                    } else if (a(context) && !d()) {
-                        new r5c(this, this).a();
-                        if (!c(context)) {
-                            return;
-                        }
+    public final Object call() {
+        r5c r5cVar;
+        Void lambda$emulateSendNFT$23;
+        switch (this.a) {
+            case 0:
+                Context context = (Context) this.b;
+                ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = (ScheduledThreadPoolExecutor) this.c;
+                fj7 fj7Var = (fj7) this.d;
+                ik4 ik4Var = (ik4) this.e;
+                FirebaseMessaging firebaseMessaging = (FirebaseMessaging) this.f;
+                rk4 rk4Var = (rk4) this.g;
+                synchronized (r5c.class) {
+                    WeakReference weakReference = r5c.d;
+                    if (weakReference != null) {
+                        r5cVar = (r5c) weakReference.get();
                     } else {
-                        if (q5cVar.d()) {
-                            q5cVar.c(false);
-                        } else {
-                            q5cVar.e(this.e);
-                        }
-                        if (c(context)) {
-                            wakeLock.release();
-                            return;
-                        }
-                        return;
+                        r5cVar = null;
                     }
-                    try {
-                        wakeLock.release();
-                    } catch (RuntimeException unused) {
-                        Log.i("FirebaseMessaging", "TopicsSyncTask's wakelock was already released due to timeout.");
-                    }
-                } catch (IOException e) {
-                    Log.e("FirebaseMessaging", "Failed to sync topics. Won't retry sync. " + e.getMessage());
-                    q5cVar.c(false);
-                    if (c(context)) {
-                        wakeLock.release();
+                    if (r5cVar == null) {
+                        r5c r5cVar2 = new r5c(context.getSharedPreferences("com.google.android.gms.appid", 0), scheduledThreadPoolExecutor);
+                        r5cVar2.b();
+                        r5c.d = new WeakReference(r5cVar2);
+                        r5cVar = r5cVar2;
                     }
                 }
-            } catch (Throwable th) {
-                if (c(context)) {
-                    try {
-                        wakeLock.release();
-                    } catch (RuntimeException unused2) {
-                        Log.i("FirebaseMessaging", "TopicsSyncTask's wakelock was already released due to timeout.");
-                    }
-                }
-                throw th;
-            }
-        } catch (RuntimeException unused3) {
-            Log.i("FirebaseMessaging", "TopicsSyncTask's wakelock was already released due to timeout.");
+                return new t5c(fj7Var, r5cVar, new gs9(ik4Var, firebaseMessaging, rk4Var), context, scheduledThreadPoolExecutor);
+            default:
+                lambda$emulateSendNFT$23 = ((WalletEngine2) this.b).lambda$emulateSendNFT$23((AtomicBoolean) this.c, (String) this.d, (String) this.e, (String) this.f, (lhc) this.g);
+                return lambda$emulateSendNFT$23;
         }
     }
 }

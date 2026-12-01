@@ -1,19 +1,27 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
+import android.content.SharedPreferences;
 public abstract class r4f {
-    public final fj7 a(hj7 hj7Var) {
-        boolean z;
-        ByteBuffer byteBuffer = hj7Var.c;
-        byteBuffer.getClass();
-        if (byteBuffer.position() == 0 && byteBuffer.hasArray() && byteBuffer.arrayOffset() == 0) {
-            z = true;
-        } else {
-            z = false;
+    public static SharedPreferences a;
+
+    public static void a(int i) {
+        SharedPreferences sharedPreferences = a;
+        if (sharedPreferences != null) {
+            SharedPreferences.Editor edit = sharedPreferences.edit();
+            for (String str : a.getAll().keySet()) {
+                if (str.startsWith("confirm_shown_" + i + "_")) {
+                    edit.remove(str);
+                }
+            }
+            edit.apply();
         }
-        u1f.f(z);
-        return b(hj7Var, byteBuffer);
     }
 
-    public abstract fj7 b(hj7 hj7Var, ByteBuffer byteBuffer);
+    public static boolean b(int i, long j) {
+        return a.getBoolean(String.format("confirm_shown_%d_%d", Integer.valueOf(i), Long.valueOf(j)), false);
+    }
+
+    public static void c(int i, long j) {
+        a.edit().putBoolean(String.format("confirm_shown_%d_%d", Integer.valueOf(i), Long.valueOf(j)), true).apply();
+    }
 }

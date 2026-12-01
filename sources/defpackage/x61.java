@@ -38,8 +38,8 @@ public final class x61 extends i81 {
         }
     }
 
-    public x61(l71 l71Var, Context context, l71 l71Var2, j15 j15Var, tpa tpaVar) {
-        super(context, l71Var2, j15Var, tpaVar);
+    public x61(l71 l71Var, Context context, l71 l71Var2, k15 k15Var, wpa wpaVar) {
+        super(context, l71Var2, k15Var, wpaVar);
         this.J = l71Var;
     }
 }

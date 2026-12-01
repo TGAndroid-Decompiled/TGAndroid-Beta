@@ -1,39 +1,15 @@
 package defpackage;
-
-import java.util.concurrent.TimeUnit;
 public abstract class knd {
-    public static final int[] a;
-
-    static {
-        int[] iArr = new int[TimeUnit.values().length];
-        a = iArr;
-        try {
-            iArr[TimeUnit.NANOSECONDS.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
-        }
-        try {
-            a[TimeUnit.MICROSECONDS.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            a[TimeUnit.MILLISECONDS.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        try {
-            a[TimeUnit.SECONDS.ordinal()] = 4;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            a[TimeUnit.MINUTES.ordinal()] = 5;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            a[TimeUnit.HOURS.ordinal()] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            a[TimeUnit.DAYS.ordinal()] = 7;
-        } catch (NoSuchFieldError unused7) {
-        }
-    }
+    public static final tm0 a = new tm0("experimental_settings_allowed", true);
+    public static final tm0 b = new tm0("audio_recorder_v2_enabled", true);
+    public static final s54 c = new s54("audio_recorder_noise_suppression", o30.a);
+    public static final s54 d = new s54("round_video_output_resolution", au9.P480);
+    public static final s54 e = new s54("round_video_camera_resolution", wt9.a);
+    public static final s54 f = new s54("round_video_frame_rate", xt9.FPS_30);
+    public static final lu5 g = new Object();
+    public static final tm0 h = new tm0("round_video_composition", true);
+    public static final s54 i = new s54("round_video_last_camera", vt9.a);
+    public static final s54 j = new s54("header_done_button_style", mqa.a);
+    public static final s54 k = new s54("header_done_button_shape", lqa.b);
+    public static final tm0 l = new tm0("mtproto_rust_engine", false);
 }

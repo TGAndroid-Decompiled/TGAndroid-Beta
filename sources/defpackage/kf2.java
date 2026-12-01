@@ -48,18 +48,18 @@ public final class kf2 implements d22 {
         try {
             HashMap<Object, Object> selectedPhotos = rf2Var.N1.p1.getSelectedPhotos();
             if (!selectedPhotos.isEmpty()) {
-                rr6 rr6Var = (rr6) selectedPhotos.values().iterator().next();
-                String str = rr6Var.h;
+                sr6 sr6Var = (sr6) selectedPhotos.values().iterator().next();
+                String str = sr6Var.h;
                 if (str == null) {
-                    str = rr6Var.I;
+                    str = sr6Var.I;
                 }
                 if (str != null) {
-                    File A = ud4.A(4);
+                    File A = vd4.A(4);
                     File file = new File(A, Utilities.b.nextInt() + ".jpg");
                     Point c1 = gl.c1();
-                    Bitmap G = hq5.G(str, null, (float) c1.x, (float) c1.y, true);
+                    Bitmap G = iq5.G(str, null, (float) c1.x, (float) c1.y, true);
                     G.compress(Bitmap.CompressFormat.JPEG, 87, new FileOutputStream(file));
-                    hf2 hf2Var = new hf2(new m1d(file, file, ""), G, false, (byte) 2);
+                    hf2 hf2Var = new hf2(new p1d(file, file, ""), G, false, (byte) 2);
                     hf2Var.X1 = rf2Var.U1;
                     hf2Var.H1 = false;
                     hf2Var.G1 = false;
@@ -70,7 +70,7 @@ public final class kf2 implements d22 {
                 }
             }
         } catch (Throwable th) {
-            zd4.g(th, true);
+            ae4.g(th, true);
         }
     }
 

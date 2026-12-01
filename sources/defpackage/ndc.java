@@ -1,3 +1,3 @@
 package defpackage;
-public @interface ndc {
+public final class ndc extends q83 {
 }

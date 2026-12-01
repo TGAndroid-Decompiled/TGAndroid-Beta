@@ -63,10 +63,10 @@ public final class on {
                 this.e++;
                 return;
             }
-            te6.j("Pixel distance must be non-negative");
+            ue6.j("Pixel distance must be non-negative");
             return;
         }
-        te6.j("Layout positions must be non-negative");
+        ue6.j("Layout positions must be non-negative");
     }
 
     public final void c(RecyclerView recyclerView, boolean z) {
@@ -78,19 +78,19 @@ public final class on {
         if (iArr != null) {
             Arrays.fill(iArr, -1);
         }
-        gc9 gc9Var = recyclerView.y;
-        if (recyclerView.x != null && gc9Var != null && gc9Var.h) {
+        jc9 jc9Var = recyclerView.y;
+        if (recyclerView.x != null && jc9Var != null && jc9Var.h) {
             if (z) {
                 if (!recyclerView.d.g()) {
                     int b = recyclerView.x.b();
-                    a86 a86Var = (a86) gc9Var;
-                    z76 z76Var = a86Var.B;
-                    if (z76Var != null && (i = z76Var.a) >= 0) {
-                        z2 = z76Var.c;
+                    b86 b86Var = (b86) jc9Var;
+                    a86 a86Var = b86Var.B;
+                    if (a86Var != null && (i = a86Var.a) >= 0) {
+                        z2 = a86Var.c;
                     } else {
-                        a86Var.e1();
-                        z2 = a86Var.v;
-                        i = a86Var.y;
+                        b86Var.e1();
+                        z2 = b86Var.v;
+                        i = b86Var.y;
                         if (i == -1) {
                             i = z2 ? b - 1 : 0;
                         }
@@ -98,7 +98,7 @@ public final class on {
                     if (!z2) {
                         i2 = 1;
                     }
-                    for (int i3 = 0; i3 < a86Var.E && i >= 0 && i < b; i3++) {
+                    for (int i3 = 0; i3 < b86Var.E && i >= 0 && i < b; i3++) {
                         b(i, 0);
                         i += i2;
                     }
@@ -106,24 +106,24 @@ public final class on {
             } else if (!recyclerView.b0()) {
                 int i4 = this.c;
                 int i5 = this.d;
-                sc9 sc9Var = recyclerView.v0;
-                a86 a86Var2 = (a86) gc9Var;
-                if (a86Var2.o) {
+                vc9 vc9Var = recyclerView.v0;
+                b86 b86Var2 = (b86) jc9Var;
+                if (b86Var2.o) {
                     i4 = i5;
                 }
-                if (a86Var2.r() != 0 && i4 != 0) {
-                    a86Var2.F0();
+                if (b86Var2.r() != 0 && i4 != 0) {
+                    b86Var2.F0();
                     if (i4 > 0) {
                         i2 = 1;
                     }
-                    a86Var2.l1(i2, Math.abs(i4), true, sc9Var);
-                    a86Var2.z0(sc9Var, a86Var2.p, this);
+                    b86Var2.l1(i2, Math.abs(i4), true, vc9Var);
+                    b86Var2.z0(vc9Var, b86Var2.p, this);
                 }
             }
             int i6 = this.e;
-            if (i6 > gc9Var.i) {
-                gc9Var.i = i6;
-                gc9Var.j = z;
+            if (i6 > jc9Var.i) {
+                jc9Var.i = i6;
+                jc9Var.j = z;
                 recyclerView.b.m();
             }
         }
@@ -131,19 +131,19 @@ public final class on {
 
     public final void d() {
         int[] iArr = this.b;
-        int i = yfc.t0;
+        int i = bgc.t0;
         if (this.c != i) {
-            kr7.f(i).j(this.d);
+            nr7.f(i).j(this.d);
             this.d = -1;
             this.c = i;
         }
-        this.d = kr7.f(i).p(iArr, this.d, true);
-        this.e = kr7.e().p(iArr, this.e, true);
+        this.d = nr7.f(i).p(iArr, this.d, true);
+        this.e = nr7.e().p(iArr, this.e, true);
     }
 
     public final void e() {
-        kr7.f(this.c).j(this.d);
-        kr7.e().j(this.e);
+        nr7.f(this.c).j(this.d);
+        nr7.e().j(this.e);
     }
 
     public final String toString() {
@@ -178,7 +178,7 @@ public final class on {
 
     public on(int[] iArr) {
         this.a = (byte) 0;
-        this.c = yfc.t0;
+        this.c = bgc.t0;
         this.d = -1;
         this.e = -1;
         this.b = iArr;

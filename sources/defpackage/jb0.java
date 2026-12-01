@@ -58,7 +58,7 @@ public final class jb0 implements ed, kn2 {
             }
             yb0Var.Z.c = i;
         }
-        kr7.e().k(kr7.u4, new Object[0]);
+        nr7.e().k(nr7.u4, new Object[0]);
         yb0Var.a.invalidate();
     }
 
@@ -82,10 +82,10 @@ public final class jb0 implements ed, kn2 {
     }
 
     @Override
-    public final void b() {
+    public final void a(boolean z) {
     }
 
     @Override
-    public final void a(boolean z) {
+    public final void b() {
     }
 }

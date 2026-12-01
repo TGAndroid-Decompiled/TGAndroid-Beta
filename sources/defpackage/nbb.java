@@ -1,26 +1,31 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
-public final class nbb extends ImageReceiver {
-    public final Runnable[] K1;
-    public final aw0 L1;
+import org.telegram.tgnet.tl.TL_stories;
+public final class nbb implements Runnable {
+    public final byte a;
+    public final obb b;
+    public final TL_stories.PeerStories c;
 
-    public nbb(Runnable[] runnableArr, aw0 aw0Var) {
-        super(null);
-        this.K1 = runnableArr;
-        this.L1 = aw0Var;
+    public nbb(obb obbVar, TL_stories.PeerStories peerStories, byte b) {
+        this.a = b;
+        this.b = obbVar;
+        this.c = peerStories;
     }
 
     @Override
-    public final boolean h0(Drawable drawable, String str, int i, boolean z, int i2) {
-        boolean h0 = super.h0(drawable, str, i, z, i2);
-        Runnable runnable = this.K1[0];
-        if (runnable != null) {
-            gl.r(runnable);
-            ((v1b) this.L1.d).run();
+    public final void run() {
+        byte b = this.a;
+        TL_stories.PeerStories peerStories = this.c;
+        obb obbVar = this.b;
+        switch (b) {
+            case 0:
+                for (int i = 0; i < peerStories.stories.size(); i++) {
+                    obbVar.l(bh3.n(peerStories.peer), peerStories.stories.get(i));
+                }
+                return;
+            default:
+                obbVar.g(bh3.n(peerStories.peer), peerStories);
+                return;
         }
-        gl.d3(new lbb(this, (byte) 1));
-        return h0;
     }
 }

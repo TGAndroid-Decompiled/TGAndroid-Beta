@@ -1,3 +1,20 @@
 package defpackage;
-public final class aua extends xta {
+public abstract class aua implements ej7 {
+    @Override
+    public final kq4 a() {
+        return null;
+    }
+
+    @Override
+    public final byte[] c() {
+        return null;
+    }
+
+    public String toString() {
+        return "SCTE-35 splice command: type=".concat(getClass().getSimpleName());
+    }
+
+    @Override
+    public final void b(pw6 pw6Var) {
+    }
 }

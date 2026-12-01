@@ -1,68 +1,40 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
+import android.graphics.Paint;
 import org.telegram.tgnet.TLRPC;
-public final class s98 extends fja {
-    public final ua8 Q2;
+public final class s98 implements d57 {
+    public final xa8 a;
 
-    public s98(ua8 ua8Var, Context context, String str, String str2, boolean z, bv0 bv0Var) {
-        super(context, null, null, str, null, false, str2, null, false, false, z, null, bv0Var);
-        this.Q2 = ua8Var;
+    public s98(xa8 xa8Var) {
+        this.a = xa8Var;
     }
 
     @Override
-    public final void F() {
-        super.F();
-        this.Q2.P2 = null;
+    public final void E0(String str) {
+        p98 p98Var = this.a.R1;
+        p98Var.a0();
+        p98Var.V0.d(str);
     }
 
     @Override
-    public final void G0(fl6 fl6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        String str;
-        if (!z) {
-            return;
-        }
-        ua8 ua8Var = this.Q2;
-        p31 p31Var = new p31(ua8Var.S0, this.H0);
-        if (fl6Var.m() == 1) {
-            long j = fl6Var.j(0);
-            if (j == yfc.h(this.a).n) {
-                h31 G = p31Var.G(2131624187, 5000, gl.T2(ue6.a0(null, null, 2131744109, new Object[0])));
-                G.s = false;
-                G.j();
-            } else {
-                int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-                int i3 = this.a;
-                if (i2 < 0) {
-                    TLRPC.Chat M0 = fg7.s1(i3).M0(Long.valueOf(-j));
-                    if (tL_forumTopic != null) {
-                        str = tL_forumTopic.title;
-                    } else {
-                        str = M0.title;
-                    }
-                    h31 G2 = p31Var.G(2131624029, 5000, gl.T2(ue6.a0(null, null, 2131744122, str)));
-                    G2.s = false;
-                    G2.j();
-                } else {
-                    h31 G3 = p31Var.G(2131624029, 5000, gl.T2(ue6.a0(null, null, 2131744122, fg7.s1(i3).X1(Long.valueOf(j)).first_name)));
-                    G3.s = false;
-                    G3.j();
-                }
-            }
-        } else {
-            h31 Q = p31Var.Q(2131624029, 36, gl.T2(ue6.G(fl6Var.m(), "StorySharedToManyChats", Integer.valueOf(fl6Var.m()))));
-            Q.s = false;
-            Q.j();
-        }
-        try {
-            ua8Var.performHapticFeedback(3);
-        } catch (Exception unused) {
-        }
+    public final Paint.FontMetricsInt X() {
+        return this.a.R1.getEditField().getPaint().getFontMetricsInt();
     }
 
     @Override
-    public final void H0(View view) {
-        this.Q2.b1();
+    public final void l0(TLRPC.TL_document tL_document, String str, Object obj) {
+        xa8 xa8Var = this.a;
+        ij.X(xa8Var.s2, xa8Var.r1, 1, new wu0(this, tL_document, str, obj, (byte) 13));
+    }
+
+    @Override
+    public final void z(TLRPC.BotInlineResult botInlineResult, boolean z, int i) {
+        xa8 xa8Var = this.a;
+        ij.X(xa8Var.s2, xa8Var.r1, 1, new b42(this, botInlineResult, z, i, (byte) 1));
+    }
+
+    @Override
+    public final void z0(int i, int i2, CharSequence charSequence, boolean z) {
+        this.a.R1.y1(i, i2, charSequence, z);
     }
 }

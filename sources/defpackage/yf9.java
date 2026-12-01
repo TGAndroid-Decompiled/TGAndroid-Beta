@@ -1,33 +1,42 @@
 package defpackage;
 
 import android.content.Context;
-public final class yf9 implements ag9 {
-    public final Runnable a;
-    public final p31 b;
+import org.telegram.ui.ActionBar.e;
+public final class yf9 implements Runnable {
+    public final byte a;
+    public final e b;
     public final Context c;
-    public final vsb d;
-    public final Runnable e;
+    public final ysb d;
+    public final iq9 e;
 
-    public yf9(Runnable runnable, p31 p31Var, Context context, vsb vsbVar, Runnable runnable2) {
-        this.a = runnable;
-        this.b = p31Var;
+    public yf9(e eVar, Context context, ysb ysbVar, iq9 iq9Var, byte b) {
+        this.a = b;
+        this.b = eVar;
         this.c = context;
-        this.d = vsbVar;
-        this.e = runnable2;
+        this.d = ysbVar;
+        this.e = iq9Var;
     }
 
     @Override
-    public final void e() {
-        gl.e3(new wf9(this.a, this.b, this.c, this.d, (byte) 2), 200L);
-    }
-
-    @Override
-    public final void g() {
-        gl.e3(new c49(this.a, this.b, (byte) 17), 200L);
-    }
-
-    @Override
-    public final void m() {
-        this.e.run();
+    public final void run() {
+        byte b = this.a;
+        iq9 iq9Var = this.e;
+        ysb ysbVar = this.d;
+        Context context = this.c;
+        e eVar = this.b;
+        switch (b) {
+            case 0:
+                p31.b0(eVar).c(gl.O2(ve6.M0(2131754480, null), -1, 2, new lg1(context, (byte) 11), ysbVar)).j();
+                gl.d3(iq9Var);
+                return;
+            case 1:
+                p31.b0(eVar).c(gl.O2(ve6.M0(2131754480, null), -1, 2, new lg1(context, (byte) 9), ysbVar)).j();
+                gl.d3(iq9Var);
+                return;
+            default:
+                p31.b0(eVar).c(gl.O2(ve6.M0(2131754480, null), -1, 2, new lg1(context, (byte) 14), ysbVar)).j();
+                gl.d3(iq9Var);
+                return;
+        }
     }
 }

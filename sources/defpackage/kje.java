@@ -1,17 +1,26 @@
 package defpackage;
-public final class kje implements dv7 {
-    public static final kje a = new Object();
-
-    static {
-        ksb.z(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, new hqd(1)), 2)), 3)), 4)), 5)));
+public abstract class kje {
+    public static oy2 a(oy2 oy2Var, py2 py2Var) {
+        py2Var.getClass();
+        if (vu5.a(oy2Var.getKey(), py2Var)) {
+            return oy2Var;
+        }
+        return null;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
+    public static qy2 b(oy2 oy2Var, py2 py2Var) {
+        py2Var.getClass();
+        if (vu5.a(oy2Var.getKey(), py2Var)) {
+            return d44.a;
         }
-        throw new ClassCastException();
+        return oy2Var;
+    }
+
+    public static qy2 c(oy2 oy2Var, qy2 qy2Var) {
+        qy2Var.getClass();
+        if (qy2Var == d44.a) {
+            return oy2Var;
+        }
+        return (qy2) qy2Var.fold(oy2Var, new ao2((byte) 1));
     }
 }

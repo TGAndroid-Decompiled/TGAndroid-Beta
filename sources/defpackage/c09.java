@@ -1,29 +1,73 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class c09 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final h09 b;
+import j$.util.Objects;
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+public final class c09 {
+    public final int a;
+    public final int b;
+    public final long c;
+    public final long d;
 
-    public c09(h09 h09Var, byte b) {
-        this.a = b;
-        this.b = h09Var;
+    public c09(int i, int i2, long j, long j2) {
+        this.a = i;
+        this.b = i2;
+        this.c = j;
+        this.d = j2;
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        h09 h09Var = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                h09Var.R = floatValue;
-                h09Var.r.setUseGyroscope(floatValue);
-                return;
-            default:
-                h09Var.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                h09Var.e();
-                return;
+    public static c09 a(File file) {
+        DataInputStream dataInputStream = new DataInputStream(new FileInputStream(file));
+        try {
+            c09 c09Var = new c09(dataInputStream.readInt(), dataInputStream.readInt(), dataInputStream.readLong(), dataInputStream.readLong());
+            dataInputStream.close();
+            return c09Var;
+        } catch (Throwable th) {
+            try {
+                dataInputStream.close();
+            } catch (Throwable th2) {
+                th.addSuppressed(th2);
+            }
+            throw th;
         }
+    }
+
+    public final void b(File file) {
+        file.delete();
+        DataOutputStream dataOutputStream = new DataOutputStream(new FileOutputStream(file));
+        try {
+            dataOutputStream.writeInt(this.a);
+            dataOutputStream.writeInt(this.b);
+            dataOutputStream.writeLong(this.c);
+            dataOutputStream.writeLong(this.d);
+            dataOutputStream.close();
+        } catch (Throwable th) {
+            try {
+                dataOutputStream.close();
+            } catch (Throwable th2) {
+                th.addSuppressed(th2);
+            }
+            throw th;
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && (obj instanceof c09)) {
+            c09 c09Var = (c09) obj;
+            if (this.b == c09Var.b && this.c == c09Var.c && this.a == c09Var.a && this.d == c09Var.d) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.b), Long.valueOf(this.c), Integer.valueOf(this.a), Long.valueOf(this.d));
     }
 }

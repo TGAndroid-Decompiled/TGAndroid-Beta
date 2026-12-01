@@ -8,14 +8,14 @@ import android.widget.FrameLayout;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ProfileActivity;
-public final class rp2 implements ihc {
+public final class rp2 implements lhc {
     public final byte a;
     public final boolean b;
-    public final gr7 c;
+    public final jr7 c;
 
-    public rp2(gr7 gr7Var, boolean z, byte b) {
+    public rp2(jr7 jr7Var, boolean z, byte b) {
         this.a = b;
-        this.c = gr7Var;
+        this.c = jr7Var;
         this.b = z;
     }
 
@@ -23,15 +23,15 @@ public final class rp2 implements ihc {
     public final void a(Object obj, Object obj2) {
         boolean z;
         float f;
-        mra mraVar;
+        pra praVar;
         TLRPC.PhotoSize x;
         byte b = this.a;
         int i = 0;
         boolean z2 = this.b;
-        gr7 gr7Var = this.c;
+        jr7 jr7Var = this.c;
         switch (b) {
             case 0:
-                aq2 aq2Var = (aq2) gr7Var;
+                aq2 aq2Var = (aq2) jr7Var;
                 TLRPC.Bool bool = (TLRPC.Bool) obj;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
                 if (tL_error != null) {
@@ -42,14 +42,14 @@ public final class rp2 implements ihc {
                         aq2Var.j1.E(0);
                         return;
                     }
-                    vo8.u((FrameLayout) viewGroup, aq2Var.H0, tL_error, false);
+                    yo8.u((FrameLayout) viewGroup, aq2Var.H0, tL_error, false);
                     return;
                 }
                 jq2.f(new p31((FrameLayout) aq2Var.b, aq2Var.H0), 1, z2);
                 aq2Var.j1.E(0);
                 return;
             case 1:
-                ProfileActivity profileActivity = (ProfileActivity) gr7Var;
+                ProfileActivity profileActivity = (ProfileActivity) jr7Var;
                 Integer num = (Integer) obj;
                 TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
                 RectF rectF = ProfileActivity.Z6;
@@ -63,120 +63,120 @@ public final class rp2 implements ihc {
                             p31.e0(tL_error2);
                         }
                     }
-                    k44 k44Var = profileActivity.Y1;
-                    if (k44Var != null) {
-                        k44Var.i();
+                    l44 l44Var = profileActivity.Y1;
+                    if (l44Var != null) {
+                        l44Var.i();
                         return;
                     }
                     return;
                 }
                 return;
             default:
-                rgb rgbVar = (rgb) gr7Var;
+                ugb ugbVar = (ugb) jr7Var;
                 Bitmap bitmap = (Bitmap) obj2;
-                int i2 = rgbVar.c;
-                if (obj != null && rgbVar.q2 == null && !rgbVar.X && rgbVar.I()) {
+                int i2 = ugbVar.c;
+                if (obj != null && ugbVar.q2 == null && !ugbVar.X && ugbVar.I()) {
                     if (z2) {
-                        if (rgbVar.L1 != null) {
-                            rgbVar.t();
-                            rgbVar.L1.j = true;
-                            if (obj instanceof rr6) {
-                                vfb vfbVar = rgbVar.w1;
-                                vfbVar.a0(vfbVar.h0(((rr6) obj).I, false));
+                        if (ugbVar.L1 != null) {
+                            ugbVar.t();
+                            ugbVar.L1.j = true;
+                            if (obj instanceof sr6) {
+                                yfb yfbVar = ugbVar.w1;
+                                yfbVar.a0(yfbVar.h0(((sr6) obj).I, false));
                             } else if (obj instanceof TLObject) {
-                                vfb vfbVar2 = rgbVar.w1;
+                                yfb yfbVar2 = ugbVar.w1;
                                 TLObject tLObject = (TLObject) obj;
-                                vfbVar2.f2 = true;
-                                d18 d18Var = vfbVar2.H0;
-                                if ((tLObject instanceof TLRPC.Photo) && (x = ud4.x(((TLRPC.Photo) tLObject).sizes, 1000, false, null, false)) != null) {
+                                yfbVar2.f2 = true;
+                                g18 g18Var = yfbVar2.H0;
+                                if ((tLObject instanceof TLRPC.Photo) && (x = vd4.x(((TLRPC.Photo) tLObject).sizes, 1000, false, null, false)) != null) {
                                     f = x.w / x.h;
                                 } else {
                                     f = 1.0f;
                                 }
                                 if (f > 1.0f) {
-                                    float floor = (float) Math.floor(Math.max(vfbVar2.H1, d18Var.getMeasuredWidth()) * 0.5d);
-                                    mraVar = new mra(floor, floor / f);
+                                    float floor = (float) Math.floor(Math.max(yfbVar2.H1, g18Var.getMeasuredWidth()) * 0.5d);
+                                    praVar = new pra(floor, floor / f);
                                 } else {
-                                    float floor2 = (float) Math.floor(Math.max(vfbVar2.I1, d18Var.getMeasuredHeight()) * 0.5d);
-                                    mraVar = new mra(f * floor2, floor2);
+                                    float floor2 = (float) Math.floor(Math.max(yfbVar2.I1, g18Var.getMeasuredHeight()) * 0.5d);
+                                    praVar = new pra(f * floor2, floor2);
                                 }
-                                ce8 ce8Var = new ce8(vfbVar2.getContext(), vfbVar2.b0(), mraVar, tLObject);
-                                ce8Var.setDelegate(vfbVar2);
-                                d18Var.addView(ce8Var);
-                                vfbVar2.c0();
-                                vfbVar2.a0(ce8Var);
+                                fe8 fe8Var = new fe8(yfbVar2.getContext(), yfbVar2.b0(), praVar, tLObject);
+                                fe8Var.setDelegate(yfbVar2);
+                                g18Var.addView(fe8Var);
+                                yfbVar2.c0();
+                                yfbVar2.a0(fe8Var);
                             }
-                            rgbVar.d(false);
+                            ugbVar.d(false);
                         } else {
                             return;
                         }
                     } else {
-                        rgbVar.i0(false, true);
-                        rgbVar.R0.a(rgbVar.P1);
-                        ia9 ia9Var = rgbVar.P0;
-                        if (rgbVar.P1 == 1) {
+                        ugbVar.i0(false, true);
+                        ugbVar.R0.a(ugbVar.P1);
+                        la9 la9Var = ugbVar.P0;
+                        if (ugbVar.P1 == 1) {
                             z = true;
                         } else {
                             z = false;
                         }
-                        ia9Var.o0 = -1.0f;
-                        ia9Var.p0 = z;
-                        ia9Var.invalidate();
-                        rgbVar.d(false);
-                        boolean z3 = obj instanceof rr6;
+                        la9Var.o0 = -1.0f;
+                        la9Var.p0 = z;
+                        la9Var.invalidate();
+                        ugbVar.d(false);
+                        boolean z3 = obj instanceof sr6;
                         if (z3) {
-                            rr6 rr6Var = (rr6) obj;
-                            if (rr6Var.b && !rr6Var.d()) {
+                            sr6 sr6Var = (sr6) obj;
+                            if (sr6Var.b && !sr6Var.d()) {
                                 i = 1;
                             }
-                            rgbVar.P1 = i;
-                            zcb l = zcb.l(rr6Var);
+                            ugbVar.P1 = i;
+                            cdb l = cdb.l(sr6Var);
                             l.M0 = bitmap;
-                            l.J0 = rgbVar.w0;
-                            l.K0 = rgbVar.x0;
+                            l.J0 = ugbVar.w0;
+                            l.K0 = ugbVar.x0;
                             l.z();
-                            rgbVar.M1 = true;
-                            if (rgbVar.B0.i()) {
-                                rgbVar.H1 = null;
+                            ugbVar.M1 = true;
+                            if (ugbVar.B0.i()) {
+                                ugbVar.H1 = null;
                                 l.P = 1.0f;
-                                if (rgbVar.B0.l(l)) {
-                                    rgbVar.L1 = zcb.a(rgbVar.B0.getLayout(), rgbVar.B0.getContent());
+                                if (ugbVar.B0.l(l)) {
+                                    ugbVar.L1 = cdb.a(ugbVar.B0.getLayout(), ugbVar.B0.getContent());
                                 }
-                                rgbVar.m0(true);
+                                ugbVar.m0(true);
                             } else {
                                 l.A();
-                                rgbVar.L1 = l;
+                                ugbVar.L1 = l;
                                 if (z3) {
-                                    xeb.a(i2, l);
+                                    afb.a(i2, l);
                                 }
-                                rgbVar.J(1, true);
+                                ugbVar.J(1, true);
                             }
-                        } else if (obj instanceof zcb) {
-                            zcb zcbVar = (zcb) obj;
-                            if (zcbVar.L == null && !zcbVar.v()) {
-                                rgbVar.f1.c("Failed to load draft");
-                                fg7.s1(i2).O1().w.b(zcbVar);
+                        } else if (obj instanceof cdb) {
+                            cdb cdbVar = (cdb) obj;
+                            if (cdbVar.L == null && !cdbVar.v()) {
+                                ugbVar.f1.c("Failed to load draft");
+                                fg7.s1(i2).O1().w.b(cdbVar);
                                 return;
                             }
-                            zcbVar.J0 = rgbVar.w0;
-                            zcbVar.K0 = rgbVar.x0;
-                            rgbVar.P1 = zcbVar.K ? 1 : 0;
-                            zcbVar.M0 = bitmap;
-                            rgbVar.M1 = false;
-                            rgbVar.B0.n(zcbVar);
-                            rgbVar.L1 = zcbVar;
+                            cdbVar.J0 = ugbVar.w0;
+                            cdbVar.K0 = ugbVar.x0;
+                            ugbVar.P1 = cdbVar.K ? 1 : 0;
+                            cdbVar.M0 = bitmap;
+                            ugbVar.M1 = false;
+                            ugbVar.B0.n(cdbVar);
+                            ugbVar.L1 = cdbVar;
                             if (z3) {
-                                xeb.a(i2, zcbVar);
+                                afb.a(i2, cdbVar);
                             }
-                            rgbVar.J(1, true);
+                            ugbVar.J(1, true);
                         } else {
                             return;
                         }
                     }
-                    fw4 fw4Var = rgbVar.N0;
-                    if (fw4Var != null) {
-                        rgbVar.m2 = fw4Var.e.d0();
-                        rgbVar.n2 = rgbVar.N0.getSelectedAlbum();
+                    gw4 gw4Var = ugbVar.N0;
+                    if (gw4Var != null) {
+                        ugbVar.m2 = gw4Var.e.d0();
+                        ugbVar.n2 = ugbVar.N0.getSelectedAlbum();
                         return;
                     }
                     return;

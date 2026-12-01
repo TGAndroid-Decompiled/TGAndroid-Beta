@@ -1,8 +1,8 @@
 package defpackage;
-public final class an9 implements tn9 {
-    public final en9 a;
+public final class an9 {
+    public final hn9 a;
 
-    public an9(en9 en9Var) {
-        this.a = en9Var;
+    public an9(hn9 hn9Var) {
+        this.a = hn9Var;
     }
 }

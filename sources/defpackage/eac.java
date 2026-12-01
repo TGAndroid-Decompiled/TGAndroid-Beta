@@ -1,3 +1,3 @@
 package defpackage;
-public interface eac {
+public final class eac extends Exception {
 }

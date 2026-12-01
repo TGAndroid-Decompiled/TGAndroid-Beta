@@ -3,7 +3,7 @@ package defpackage;
 import android.view.View;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
-public final class qb6 extends j3a {
+public final class qb6 extends m3a {
     public final byte d;
     public final View e;
 
@@ -46,29 +46,29 @@ public final class qb6 extends j3a {
         int min = Math.min(h(), Math.max(0, i() + i));
         switch (this.d) {
             case 0:
-                l3a l3aVar = ((sb6) this.e).h;
+                o3a o3aVar = ((sb6) this.e).h;
                 float f = min / 100.0f;
-                l3aVar.y.n(true, f);
-                l3aVar.setProgress(f);
+                o3aVar.y.n(true, f);
+                o3aVar.setProgress(f);
                 return;
             case 1:
-                if (((ph8) this.e).s.f8 > 0 && (max = Math.max(0, Math.min(((ph8) this.e).s.f8 - 1, min))) != ((ph8) this.e).s.e8) {
-                    ph8 ph8Var = (ph8) this.e;
-                    ph8Var.r = ph8Var.s.e8;
-                    ((ph8) this.e).s.e8 = max;
-                    ((ph8) this.e).s.O();
-                    ((ph8) this.e).invalidate();
-                    int i2 = ((ph8) this.e).s.e8;
-                    ph8 ph8Var2 = (ph8) this.e;
-                    if (i2 != ph8Var2.r) {
-                        ph8Var2.s.x1(1);
+                if (((sh8) this.e).s.f8 > 0 && (max = Math.max(0, Math.min(((sh8) this.e).s.f8 - 1, min))) != ((sh8) this.e).s.e8) {
+                    sh8 sh8Var = (sh8) this.e;
+                    sh8Var.r = sh8Var.s.e8;
+                    ((sh8) this.e).s.e8 = max;
+                    ((sh8) this.e).s.O();
+                    ((sh8) this.e).invalidate();
+                    int i2 = ((sh8) this.e).s.e8;
+                    sh8 sh8Var2 = (sh8) this.e;
+                    if (i2 != sh8Var2.r) {
+                        sh8Var2.s.x1(1);
                         return;
                     }
                     return;
                 }
                 return;
             default:
-                ((vra) this.e).setOption(min);
+                ((yra) this.e).setOption(min);
                 return;
         }
     }
@@ -77,22 +77,22 @@ public final class qb6 extends j3a {
     public final CharSequence d() {
         switch (this.d) {
             case 1:
-                StringBuilder sb = new StringBuilder(ue6.M0(2131754730, "AccDescrVideoQuality"));
-                if (((ph8) this.e).s.f8 > 0) {
+                StringBuilder sb = new StringBuilder(ve6.M0(2131754730, "AccDescrVideoQuality"));
+                if (((sh8) this.e).s.f8 > 0) {
                     sb.append(", ");
-                    sb.append(((ph8) this.e).s.e8 + 1);
+                    sb.append(((sh8) this.e).s.e8 + 1);
                     sb.append(" / ");
-                    sb.append(((ph8) this.e).s.f8);
+                    sb.append(((sh8) this.e).s.f8);
                 }
                 sb.append(", ");
-                sb.append(((ph8) this.e).h);
+                sb.append(((sh8) this.e).h);
                 sb.append(" – ");
-                sb.append(((ph8) this.e).n);
+                sb.append(((sh8) this.e).n);
                 return sb.toString();
             case 2:
-                vra vraVar = (vra) this.e;
-                int i = vraVar.J;
-                String[] strArr = vraVar.G;
+                yra yraVar = (yra) this.e;
+                int i = yraVar.J;
+                String[] strArr = yraVar.G;
                 if (i < strArr.length) {
                     return strArr[i];
                 }
@@ -120,9 +120,9 @@ public final class qb6 extends j3a {
             case 0:
                 return 100;
             case 1:
-                return Math.max(0, ((ph8) this.e).s.f8 - 1);
+                return Math.max(0, ((sh8) this.e).s.f8 - 1);
             default:
-                return ((vra) this.e).G.length - 1;
+                return ((yra) this.e).G.length - 1;
         }
     }
 
@@ -131,9 +131,9 @@ public final class qb6 extends j3a {
             case 0:
                 return mb6.c();
             case 1:
-                return ((ph8) this.e).s.e8;
+                return ((sh8) this.e).s.e8;
             default:
-                return ((vra) this.e).J;
+                return ((yra) this.e).J;
         }
     }
 
@@ -142,15 +142,15 @@ public final class qb6 extends j3a {
         switch (this.d) {
             case 0:
                 super.onPopulateAccessibilityEvent(view, accessibilityEvent);
-                StringBuilder sb = new StringBuilder(ue6.M0(2131748614, null));
+                StringBuilder sb = new StringBuilder(ve6.M0(2131748614, null));
                 sb.append(", ");
                 int c = mb6.c();
                 if (c <= 0) {
-                    sb.append(ue6.M0(2131748622, null));
+                    sb.append(ve6.M0(2131748622, null));
                 } else if (c >= 100) {
-                    sb.append(ue6.M0(2131748621, null));
+                    sb.append(ve6.M0(2131748621, null));
                 } else {
-                    sb.append(ue6.a0(null, null, 2131754844, Integer.valueOf(Math.round(c))));
+                    sb.append(ve6.a0(null, null, 2131754844, Integer.valueOf(Math.round(c))));
                 }
                 accessibilityEvent.setContentDescription(sb);
                 ((sb6) this.e).setContentDescription(sb);

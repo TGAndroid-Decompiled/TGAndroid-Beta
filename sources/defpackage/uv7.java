@@ -1,24 +1,6 @@
 package defpackage;
 
-import android.window.OnBackInvokedCallback;
-import android.window.OnBackInvokedDispatcher;
-public final class uv7 {
-    public static final uv7 a = new Object();
-
-    public final OnBackInvokedCallback a(qt4 qt4Var) {
-        qt4Var.getClass();
-        return new to(qt4Var, (byte) 1);
-    }
-
-    public final void b(Object obj, int i, Object obj2) {
-        obj.getClass();
-        obj2.getClass();
-        ((OnBackInvokedDispatcher) obj).registerOnBackInvokedCallback(i, (OnBackInvokedCallback) obj2);
-    }
-
-    public final void c(Object obj, Object obj2) {
-        obj.getClass();
-        obj2.getClass();
-        ((OnBackInvokedDispatcher) obj).unregisterOnBackInvokedCallback((OnBackInvokedCallback) obj2);
-    }
+import android.view.View;
+public interface uv7 {
+    e8d q0(View view, e8d e8dVar);
 }

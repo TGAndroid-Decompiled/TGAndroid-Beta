@@ -1,17 +1,13 @@
 package defpackage;
-public final class svd implements dv7 {
-    public static final svd a = new Object();
-
-    static {
-        ksb.z(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, new jhd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
+public abstract class svd {
+    public static void a(int i, int i2, int i3) {
+        if (i >= 0 && i2 <= i3) {
+            if (i <= i2) {
+                return;
+            }
+            ue6.j(m00.h(i, i2, "fromIndex: ", " > toIndex: "));
+            return;
         }
-        throw new ClassCastException();
+        ue6.g(i3, et2.o("fromIndex: ", i, ", toIndex: ", i2, ", size: "));
     }
 }

@@ -1,74 +1,75 @@
 package defpackage;
 
-import android.os.SystemClock;
-import android.util.Pair;
-import org.telegram.tgnet.ResultCallback;
-import org.telegram.tgnet.TLRPC;
-public final class k04 implements phc {
-    public final byte a;
-    public final long b;
-    public final Object c;
+import android.text.Editable;
+import android.text.Selection;
+import android.text.Spannable;
+import android.text.TextWatcher;
+import android.widget.EditText;
+public final class k04 implements TextWatcher {
+    public final EditText a;
+    public j04 b;
+    public boolean c = true;
 
-    public k04(Object obj, long j, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = j;
+    public k04(EditText editText) {
+        this.a = editText;
+    }
+
+    public static void a(EditText editText, int i) {
+        int length;
+        if (i == 1 && editText != null && editText.isAttachedToWindow()) {
+            Editable editableText = editText.getEditableText();
+            int selectionStart = Selection.getSelectionStart(editableText);
+            int selectionEnd = Selection.getSelectionEnd(editableText);
+            qy3 a = qy3.a();
+            if (editableText == null) {
+                length = 0;
+            } else {
+                a.getClass();
+                length = editableText.length();
+            }
+            a.e(0, length, editableText);
+            if (selectionStart >= 0) {
+                if (selectionEnd >= 0) {
+                    Selection.setSelection(editableText, selectionStart, selectionEnd);
+                } else {
+                    Selection.setSelection(editableText, selectionStart);
+                }
+            } else if (selectionEnd >= 0) {
+                Selection.setSelection(editableText, selectionEnd);
+            }
+        }
     }
 
     @Override
-    public final void a(Object obj) {
-        long j;
-        byte b = this.a;
-        long j2 = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                ResultCallback resultCallback = (ResultCallback) obj2;
-                n0d n0dVar = (n0d) obj;
-                if (resultCallback != null) {
-                    resultCallback.onComplete(new Pair(Long.valueOf(j2), n0dVar));
-                    return;
-                }
-                return;
-            case 1:
-                q7b q7bVar = (q7b) obj2;
-                TLRPC.TL_messages_emojiGroups tL_messages_emojiGroups = (TLRPC.TL_messages_emojiGroups) obj;
-                if (tL_messages_emojiGroups != null) {
-                    kr7.f(yfc.t0).d(new ft6(q7bVar, tL_messages_emojiGroups, this.b, (byte) 29));
-                    return;
-                }
-                return;
-            case 2:
-                qeb qebVar = (qeb) obj2;
-                TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants = (TLRPC.TL_channels_channelParticipants) obj;
-                hd hdVar = qebVar.H;
-                if (hdVar != null) {
-                    hdVar.b(350L);
-                    qebVar.H = null;
-                }
-                if (tL_channels_channelParticipants != null && !tL_channels_channelParticipants.participants.isEmpty()) {
-                    TLRPC.TL_chatParticipants tL_chatParticipants = new TLRPC.TL_chatParticipants();
-                    for (int i = 0; i < tL_channels_channelParticipants.participants.size(); i++) {
-                        TLRPC.ChannelParticipant channelParticipant = tL_channels_channelParticipants.participants.get(i);
-                        TLRPC.TL_chatParticipant tL_chatParticipant = new TLRPC.TL_chatParticipant();
-                        TLRPC.Peer peer = channelParticipant.peer;
-                        if (peer != null) {
-                            j = bh3.n(peer);
-                            if (j < 0) {
-                            }
-                        } else {
-                            j = channelParticipant.user_id;
-                        }
-                        tL_chatParticipant.user_id = j;
-                        tL_chatParticipants.participants.add(tL_chatParticipant);
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        EditText editText = this.a;
+        if (!editText.isInEditMode() && this.c && qy3.j != null && i2 <= i3 && (charSequence instanceof Spannable)) {
+            int b = qy3.a().b();
+            if (b != 0) {
+                if (b != 1) {
+                    if (b != 3) {
+                        return;
                     }
-                    qebVar.e(j2, tL_chatParticipants);
+                } else {
+                    qy3.a().e(i, i3 + i, (Spannable) charSequence);
                     return;
                 }
-                return;
-            default:
-                gl.e3(new ooc((wsc) obj2, (String) obj, (byte) 10), Math.max(0L, (j2 + 1200) - SystemClock.uptimeMillis()));
-                return;
+            }
+            qy3 a = qy3.a();
+            j04 j04Var = this.b;
+            if (j04Var == null) {
+                j04Var = new j04(editText);
+                this.b = j04Var;
+            }
+            a.f(j04Var);
         }
+    }
+
+    @Override
+    public final void afterTextChanged(Editable editable) {
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

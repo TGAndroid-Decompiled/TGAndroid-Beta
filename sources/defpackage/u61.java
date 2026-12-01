@@ -7,7 +7,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
-public final class u61 implements phc {
+public final class u61 implements shc {
     public final byte a;
     public final int b;
     public final Object c;
@@ -25,7 +25,7 @@ public final class u61 implements phc {
         switch (this.a) {
             case 0:
                 float f = this.b;
-                ((p) this.c).a(Float.valueOf((xye.a(((Float) obj).floatValue(), 0.0f, 1.0f) * (1.0f / f)) + (((int[]) this.d)[0] / f)), Boolean.FALSE);
+                ((p) this.c).a(Float.valueOf((aze.a(((Float) obj).floatValue(), 0.0f, 1.0f) * (1.0f / f)) + (((int[]) this.d)[0] / f)), Boolean.FALSE);
                 return;
             case 1:
                 e eVar = (e) this.c;
@@ -34,32 +34,32 @@ public final class u61 implements phc {
                 eVar.showDialog(new mo2(eVar.getContext(), chat, -chat2.id, new cq2(eVar, this.b, chat2, chat, (byte) 0)));
                 return;
             case 2:
-                op4 op4Var = (op4) this.c;
+                pp4 pp4Var = (pp4) this.c;
                 int i = this.b;
-                op4Var.r2 = ((Boolean) obj).booleanValue();
-                op4Var.dismiss();
-                ((phc) this.d).a(Integer.valueOf(i));
+                pp4Var.r2 = ((Boolean) obj).booleanValue();
+                pp4Var.dismiss();
+                ((shc) this.d).a(Integer.valueOf(i));
                 return;
             case 3:
-                ty8 ty8Var = (ty8) this.c;
+                wy8 wy8Var = (wy8) this.c;
                 int i2 = this.b;
                 ArrayList arrayList = (ArrayList) obj;
-                e eVar2 = ty8Var.a;
-                u1b u1bVar = ty8Var.e;
-                u1bVar.a(i2, arrayList);
-                ((py8) this.d).f(true);
-                ty8Var.f(true);
-                ty8Var.o();
-                TL_stars.TL_starGiftCollection c = u1bVar.c(i2);
+                e eVar2 = wy8Var.a;
+                x1b x1bVar = wy8Var.e;
+                x1bVar.a(i2, arrayList);
+                ((sy8) this.d).f(true);
+                wy8Var.f(true);
+                wy8Var.o();
+                TL_stars.TL_starGiftCollection c = x1bVar.c(i2);
                 if (c != null) {
                     if (arrayList.size() > 1) {
-                        h31 R = p31.b0(eVar2).R(((TL_stars.SavedStarGift) arrayList.get(0)).gift.getDocument(), gl.T2(ue6.K("Gift2AddedToCollectionMany", arrayList.size(), ',', c.title)));
+                        h31 R = p31.b0(eVar2).R(((TL_stars.SavedStarGift) arrayList.get(0)).gift.getDocument(), gl.T2(ve6.K("Gift2AddedToCollectionMany", arrayList.size(), ',', c.title)));
                         R.s = false;
                         R.j();
                         return;
                     } else if (arrayList.size() == 1) {
                         TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) arrayList.get(0);
-                        h31 R2 = p31.b0(eVar2).R(savedStarGift.gift.getDocument(), gl.T2(ue6.a0(null, null, 2131750346, tza.o1(savedStarGift.gift), c.title)));
+                        h31 R2 = p31.b0(eVar2).R(savedStarGift.gift.getDocument(), gl.T2(ve6.a0(null, null, 2131750346, wza.o1(savedStarGift.gift), c.title)));
                         R2.s = false;
                         R2.j();
                         return;
@@ -69,13 +69,13 @@ public final class u61 implements phc {
                 }
                 return;
             case 4:
-                gl.d3(new a76((TLRPC.UserFull) obj, (ku0) this.c, this.b, (TLRPC.User) this.d, (byte) 26));
+                gl.d3(new b76((TLRPC.UserFull) obj, (ku0) this.c, this.b, (TLRPC.User) this.d, (byte) 26));
                 return;
             case 5:
-                Utilities.i.c(new va7((i8b) this.c, this.b, (List) obj, new ArrayList(), (le8) this.d, (byte) 28));
+                Utilities.i.c(new va7((l8b) this.c, this.b, (List) obj, new ArrayList(), (oe8) this.d, (byte) 28));
                 return;
             case 6:
-                gl.d3(new nka(this.b, (c1) this.c, (SparseIntArray) obj, (we7) this.d, (byte) 8));
+                gl.d3(new qka(this.b, (c1) this.c, (SparseIntArray) obj, (we7) this.d, (byte) 8));
                 return;
             default:
                 ((boolean[]) this.c)[this.b] = ((Boolean) obj).booleanValue();

@@ -1,280 +1,344 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.view.View;
 import java.util.ArrayList;
+import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-public final class web extends View {
-    public int a;
-    public int b;
-    public final Matrix c;
-    public final Paint[] d;
-    public final lm e;
-    public boolean f;
-    public int h;
-    public final Drawable[] n;
-    public final float[] r;
-    public boolean s;
-    public final Paint w;
-    private final Path x;
-    public final h51 y;
+public final class web {
+    public final int a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public final HashMap d;
+    public final ArrayList e;
+    public final ArrayList f;
 
-    public web(Context context) {
-        super(context);
-        this.c = new Matrix();
-        this.d = r0;
-        this.e = new lm(this, 0L, 260L, q53.h);
-        this.n = new Drawable[2];
-        this.r = new float[2];
-        Paint paint = new Paint(1);
-        this.w = paint;
-        this.x = new Path();
-        this.y = new h51(this, 0.6f, 5.0f);
-        Paint[] paintArr = {new Paint(1), new Paint(1)};
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setColor(-1);
-    }
-
-    public final void a(boolean z, zab zabVar, boolean z2) {
-        teb tebVar;
-        this.s = z;
-        this.f = true;
-        int i = 0;
-        if (zabVar != null && (tebVar = zabVar.c.E0) != null) {
-            int i2 = tebVar.a;
-            lm lmVar = this.e;
-            if (i2 == 1) {
-                c(15.0f, 2131232394);
-                d(-7808710, -13781445);
-                lmVar.f(z2, !z2);
-            } else if (i2 == 2) {
-                c(17.33f, 2131232170);
-                d(-3905294, -6923014);
-                lmVar.f(z2, !z2);
-            } else if (i2 == 3) {
-                c(17.33f, 2131232168);
-                d(-18621, -618956);
-                lmVar.f(z2, !z2);
-            } else if (z) {
-                c(17.33f, 2131232167);
-                d(-15292942, -15630089);
-                lmVar.f(z2, !z2);
-            } else {
-                this.f = false;
+    public web(int i, ArrayList arrayList) {
+        ArrayList arrayList2 = new ArrayList();
+        this.b = arrayList2;
+        this.c = new ArrayList();
+        this.d = new HashMap();
+        this.e = new ArrayList();
+        this.f = new ArrayList();
+        int i2 = 0;
+        if (a(arrayList, TLRPC.TL_privacyValueAllowAll.class) != null) {
+            this.a = 4;
+            arrayList2.add(new TLRPC.TL_inputPrivacyValueAllowAll());
+            TLRPC.TL_privacyValueDisallowUsers tL_privacyValueDisallowUsers = (TLRPC.TL_privacyValueDisallowUsers) a(arrayList, TLRPC.TL_privacyValueDisallowUsers.class);
+            if (tL_privacyValueDisallowUsers != null) {
+                TLRPC.TL_inputPrivacyValueDisallowUsers tL_inputPrivacyValueDisallowUsers = new TLRPC.TL_inputPrivacyValueDisallowUsers();
+                fg7 s1 = fg7.s1(i);
+                while (i2 < tL_privacyValueDisallowUsers.users.size()) {
+                    Long l = tL_privacyValueDisallowUsers.users.get(i2);
+                    l.getClass();
+                    TLRPC.InputUser q1 = s1.q1(s1.X1(l));
+                    if (!(q1 instanceof TLRPC.TL_inputUserEmpty)) {
+                        tL_inputPrivacyValueDisallowUsers.users.add(q1);
+                        this.c.add(l);
+                        this.e.add(q1);
+                    }
+                    i2++;
+                }
+                this.b.add(tL_inputPrivacyValueDisallowUsers);
             }
+        } else if (a(arrayList, TLRPC.TL_privacyValueAllowCloseFriends.class) != null) {
+            this.a = 1;
+            arrayList2.add(new TLRPC.TL_inputPrivacyValueAllowCloseFriends());
         } else {
-            this.f = false;
+            TLRPC.TL_privacyValueAllowUsers tL_privacyValueAllowUsers = (TLRPC.TL_privacyValueAllowUsers) a(arrayList, TLRPC.TL_privacyValueAllowUsers.class);
+            if (tL_privacyValueAllowUsers != null) {
+                this.a = 3;
+                TLRPC.TL_inputPrivacyValueAllowUsers tL_inputPrivacyValueAllowUsers = new TLRPC.TL_inputPrivacyValueAllowUsers();
+                fg7 s12 = fg7.s1(i);
+                while (i2 < tL_privacyValueAllowUsers.users.size()) {
+                    Long l2 = tL_privacyValueAllowUsers.users.get(i2);
+                    l2.getClass();
+                    TLRPC.InputUser q12 = s12.q1(s12.X1(l2));
+                    if (!(q12 instanceof TLRPC.TL_inputUserEmpty)) {
+                        tL_inputPrivacyValueAllowUsers.users.add(q12);
+                        this.c.add(l2);
+                        this.e.add(q12);
+                    }
+                    i2++;
+                }
+                this.b.add(tL_inputPrivacyValueAllowUsers);
+            } else if (a(arrayList, TLRPC.TL_privacyValueAllowContacts.class) != null) {
+                this.a = 2;
+                arrayList2.add(new TLRPC.TL_inputPrivacyValueAllowContacts());
+                TLRPC.TL_privacyValueDisallowUsers tL_privacyValueDisallowUsers2 = (TLRPC.TL_privacyValueDisallowUsers) a(arrayList, TLRPC.TL_privacyValueDisallowUsers.class);
+                if (tL_privacyValueDisallowUsers2 != null) {
+                    TLRPC.TL_inputPrivacyValueDisallowUsers tL_inputPrivacyValueDisallowUsers2 = new TLRPC.TL_inputPrivacyValueDisallowUsers();
+                    fg7 s13 = fg7.s1(i);
+                    while (i2 < tL_privacyValueDisallowUsers2.users.size()) {
+                        Long l3 = tL_privacyValueDisallowUsers2.users.get(i2);
+                        l3.getClass();
+                        TLRPC.InputUser q13 = s13.q1(s13.X1(l3));
+                        if (!(q13 instanceof TLRPC.TL_inputUserEmpty)) {
+                            tL_inputPrivacyValueDisallowUsers2.users.add(q13);
+                            this.c.add(l3);
+                            this.e.add(q13);
+                        }
+                        i2++;
+                    }
+                    this.b.add(tL_inputPrivacyValueDisallowUsers2);
+                }
+            } else {
+                this.a = 4;
+            }
         }
-        if (!this.f) {
-            i = 8;
-        }
-        setVisibility(i);
-        invalidate();
     }
 
-    public final void b(boolean z, TL_stories.StoryItem storyItem, boolean z2) {
-        this.s = z;
-        this.f = true;
-        int i = 0;
-        if (storyItem == null) {
-            this.f = false;
+    public static TLRPC.PrivacyRule a(ArrayList arrayList, Class cls) {
+        for (int i = 0; i < arrayList.size(); i++) {
+            TLRPC.PrivacyRule privacyRule = (TLRPC.PrivacyRule) arrayList.get(i);
+            if (cls.isInstance(privacyRule)) {
+                return privacyRule;
+            }
+        }
+        return null;
+    }
+
+    public final boolean b(TLRPC.User user) {
+        if (user == null) {
+            return false;
+        }
+        ArrayList arrayList = this.c;
+        int i = this.a;
+        if (i == 4) {
+            return !arrayList.contains(Long.valueOf(user.id));
+        }
+        if (i == 2) {
+            if (arrayList.contains(Long.valueOf(user.id)) || !user.contact) {
+                return false;
+            }
+            return true;
+        } else if (i == 1) {
+            return user.close_friend;
         } else {
-            boolean z3 = storyItem.close_friends;
-            lm lmVar = this.e;
-            if (z3) {
-                c(15.0f, 2131232394);
-                d(-7808710, -13781445);
-                lmVar.f(z2, true);
-            } else if (storyItem.contacts) {
-                c(17.33f, 2131232170);
-                d(-3905294, -6923014);
-                lmVar.f(z2, true);
-            } else {
-                if (!storyItem.selected_contacts) {
-                    if (z) {
-                        ArrayList<TLRPC.PrivacyRule> arrayList = storyItem.privacy;
-                        if (arrayList != null && !arrayList.isEmpty()) {
-                            c(17.33f, 2131232167);
-                            d(-15292942, -15630089);
-                            lmVar.f(z2, true);
-                        }
-                    } else {
-                        this.f = false;
+            if (i == 3) {
+                if (arrayList.contains(Long.valueOf(user.id))) {
+                    return true;
+                }
+                for (ArrayList arrayList2 : this.d.values()) {
+                    if (arrayList2.contains(Long.valueOf(user.id))) {
+                        return true;
                     }
                 }
-                c(17.33f, 2131232168);
-                d(-18621, -618956);
-                lmVar.f(z2, true);
+            }
+            return false;
+        }
+    }
+
+    public final String toString() {
+        TLRPC.InputPrivacyRule inputPrivacyRule;
+        TLRPC.InputPrivacyRule inputPrivacyRule2;
+        int size;
+        ArrayList arrayList = this.f;
+        if (!arrayList.isEmpty()) {
+            return ve6.G(arrayList.size(), "StoryPrivacyRecipients", new Object[0]);
+        }
+        ArrayList arrayList2 = this.b;
+        if (arrayList2.isEmpty()) {
+            return ve6.M0(2131744179, null);
+        }
+        TLRPC.InputPrivacyRule inputPrivacyRule3 = (TLRPC.InputPrivacyRule) arrayList2.get(0);
+        int i = this.a;
+        if (i == 4) {
+            if (arrayList2.size() >= 2) {
+                inputPrivacyRule2 = (TLRPC.InputPrivacyRule) arrayList2.get(1);
+            } else {
+                inputPrivacyRule2 = null;
+            }
+            if ((inputPrivacyRule2 instanceof TLRPC.TL_inputPrivacyValueDisallowUsers) && (size = ((TLRPC.TL_inputPrivacyValueDisallowUsers) inputPrivacyRule2).users.size()) > 0) {
+                return ve6.G(size, "StoryPrivacyEveryoneExclude", new Object[0]);
+            }
+            return ve6.M0(2131744191, null);
+        } else if (i == 1) {
+            return ve6.M0(2131744198, null);
+        } else {
+            if (i == 3 && (inputPrivacyRule3 instanceof TLRPC.TL_inputPrivacyValueAllowUsers)) {
+                return ve6.G(((TLRPC.TL_inputPrivacyValueAllowUsers) inputPrivacyRule3).users.size(), "StoryPrivacyContacts", new Object[0]);
+            }
+            if (i == 2) {
+                if (arrayList2.size() >= 2) {
+                    inputPrivacyRule = (TLRPC.InputPrivacyRule) arrayList2.get(1);
+                } else {
+                    inputPrivacyRule = null;
+                }
+                if (inputPrivacyRule instanceof TLRPC.TL_inputPrivacyValueDisallowUsers) {
+                    int size2 = ((TLRPC.TL_inputPrivacyValueDisallowUsers) inputPrivacyRule).users.size();
+                    if (size2 > 0) {
+                        return ve6.G(size2, "StoryPrivacyContactsExclude", new Object[0]);
+                    }
+                    return ve6.M0(2131744206, null);
+                }
+                return ve6.M0(2131744206, null);
+            } else if (i == 0) {
+                if (inputPrivacyRule3 instanceof TLRPC.TL_inputPrivacyValueAllowUsers) {
+                    int size3 = ((TLRPC.TL_inputPrivacyValueAllowUsers) inputPrivacyRule3).users.size();
+                    if (size3 <= 0) {
+                        return ve6.M0(2131744179, null);
+                    }
+                    return ve6.G(size3, "StoryPrivacyContacts", new Object[0]);
+                }
+                return ve6.M0(2131744179, null);
+            } else {
+                return ve6.M0(2131744179, null);
             }
         }
-        if (!this.f) {
-            i = 8;
-        }
-        setVisibility(i);
-        invalidate();
     }
 
-    public final void c(float f, int i) {
-        if (i == 2131232394) {
-            setContentDescription(ue6.M0(2131744178, null));
-        } else if (i == 2131232170) {
-            setContentDescription(ue6.M0(2131744176, null));
-        } else if (i == 2131232168) {
-            setContentDescription(ue6.M0(2131744166, null));
-        } else if (i == 2131232167) {
-            setContentDescription(ue6.M0(2131744174, null));
-        }
-        Drawable[] drawableArr = this.n;
-        Drawable drawable = drawableArr[0];
-        drawableArr[1] = drawable;
-        float[] fArr = this.r;
-        fArr[1] = fArr[0];
-        if (drawable != null && i == this.h) {
-            return;
-        }
-        Resources resources = getContext().getResources();
-        this.h = i;
-        drawableArr[0] = resources.getDrawable(i).mutate();
-        drawableArr[0].setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        fArr[0] = gl.O(f);
-        invalidate();
+    public web() {
+        ArrayList arrayList = new ArrayList();
+        this.b = arrayList;
+        this.c = new ArrayList();
+        this.d = new HashMap();
+        this.e = new ArrayList();
+        this.f = new ArrayList();
+        this.a = 4;
+        arrayList.add(new TLRPC.TL_inputPrivacyValueAllowAll());
     }
 
-    public final void d(int i, int i2) {
-        Paint[] paintArr = this.d;
-        paintArr[1].setShader(paintArr[0].getShader());
-        if (this.a == i && this.b == i2) {
-            return;
-        }
+    public web(int i, int i2, ArrayList arrayList) {
+        ArrayList arrayList2 = new ArrayList();
+        this.b = arrayList2;
+        this.c = new ArrayList();
+        this.d = new HashMap();
+        this.e = new ArrayList();
+        ArrayList arrayList3 = new ArrayList();
+        this.f = arrayList3;
         this.a = i;
-        this.b = i2;
-        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, gl.M(23.0f), new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-        Matrix matrix = this.c;
-        matrix.reset();
-        matrix.postTranslate(0.0f, gl.M(8.0f));
-        linearGradient.setLocalMatrix(matrix);
-        paintArr[0].setShader(linearGradient);
-        invalidate();
-    }
-
-    public float getCenterX() {
-        int M;
-        float width = (getWidth() / 2.0f) + getX();
-        if (this.s) {
-            M = 0;
-        } else {
-            M = gl.M(14.0f);
-        }
-        return width + M;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float O;
-        float O2;
-        float f;
-        char c;
-        float f2;
-        float centerX;
-        float centerX2;
-        if (!this.f) {
-            return;
-        }
-        if (this.s) {
-            O = 0.0f;
-        } else {
-            O = gl.O(7.0f);
-        }
-        if (this.s) {
-            O2 = gl.O(43.0f);
-        } else {
-            O2 = gl.O(23.66f);
-        }
-        float O3 = gl.O(23.66f);
-        RectF rectF = gl.P;
-        rectF.set(pp1.z(getWidth(), O2, 2.0f, O), (getHeight() - O3) / 2.0f, nf4.e(getWidth(), O2, 2.0f, O), (getHeight() + O3) / 2.0f);
-        float a = this.y.a(0.075f);
-        canvas.save();
-        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-        float e = this.e.e(false, 0.0f);
-        int i = (e > 0.0f ? 1 : (e == 0.0f ? 0 : -1));
-        Paint[] paintArr = this.d;
-        if (i > 0) {
-            paintArr[1].setAlpha(255);
-            canvas.drawRoundRect(rectF, gl.M(12.0f), gl.M(12.0f), paintArr[1]);
-        }
-        if (e < 1.0f) {
-            paintArr[0].setAlpha((int) ((1.0f - e) * 255.0f));
-            canvas.drawRoundRect(rectF, gl.M(12.0f), gl.M(12.0f), paintArr[0]);
-        }
-        float abs = Math.abs(e - 0.5f) + 0.5f;
-        Drawable[] drawableArr = this.n;
-        Drawable drawable = drawableArr[1];
-        float[] fArr = this.r;
-        if (drawable != null && e > 0.5f) {
-            if (this.s) {
-                centerX2 = gl.O(14.66f) + rectF.left;
-            } else {
-                centerX2 = rectF.centerX();
+        int i3 = 0;
+        if (i == 4) {
+            arrayList2.add(new TLRPC.TL_inputPrivacyValueAllowAll());
+            if (i2 < 0 || arrayList == null || arrayList.isEmpty()) {
+                return;
             }
-            float centerY = rectF.centerY();
-            float f3 = (fArr[1] / 2.0f) * abs;
-            f = 0.5f;
-            c = 0;
-            f2 = 12.0f;
-            drawableArr[1].setBounds((int) jm9.x(fArr[1], 2.0f, abs, centerX2), (int) (centerY - f3), (int) (f3 + centerX2), (int) m00.B(fArr[1], 2.0f, abs, rectF.centerY()));
-            drawableArr[1].draw(canvas);
-        } else {
-            f = 0.5f;
-            c = 0;
-            f2 = 12.0f;
-        }
-        if (drawableArr[c] != null && e <= f) {
-            if (this.s) {
-                centerX = gl.O(14.66f) + rectF.left;
-            } else {
-                centerX = rectF.centerX();
+            TLRPC.TL_inputPrivacyValueDisallowUsers tL_inputPrivacyValueDisallowUsers = new TLRPC.TL_inputPrivacyValueDisallowUsers();
+            while (i3 < arrayList.size()) {
+                Long l = (Long) arrayList.get(i3);
+                l.longValue();
+                this.c.add(l);
+                fg7 s1 = fg7.s1(i2);
+                TLRPC.InputUser q1 = s1.q1(s1.X1(l));
+                if (!(q1 instanceof TLRPC.TL_inputUserEmpty)) {
+                    tL_inputPrivacyValueDisallowUsers.users.add(q1);
+                    this.e.add(q1);
+                }
+                i3++;
             }
-            float centerY2 = rectF.centerY();
-            float f4 = (fArr[c] / 2.0f) * abs;
-            drawableArr[c].setBounds((int) jm9.x(fArr[c], 2.0f, abs, centerX), (int) (centerY2 - f4), (int) (f4 + centerX), (int) m00.B(fArr[c], 2.0f, abs, rectF.centerY()));
-            drawableArr[c].draw(canvas);
+            this.b.add(tL_inputPrivacyValueDisallowUsers);
+        } else if (i == 1) {
+            arrayList2.add(new TLRPC.TL_inputPrivacyValueAllowCloseFriends());
+        } else if (i == 2) {
+            arrayList2.add(new TLRPC.TL_inputPrivacyValueAllowContacts());
+            if (i2 < 0 || arrayList == null || arrayList.isEmpty()) {
+                return;
+            }
+            TLRPC.TL_inputPrivacyValueDisallowUsers tL_inputPrivacyValueDisallowUsers2 = new TLRPC.TL_inputPrivacyValueDisallowUsers();
+            while (i3 < arrayList.size()) {
+                Long l2 = (Long) arrayList.get(i3);
+                l2.longValue();
+                this.c.add(l2);
+                fg7 s12 = fg7.s1(i2);
+                TLRPC.InputUser q12 = s12.q1(s12.X1(l2));
+                if (!(q12 instanceof TLRPC.TL_inputUserEmpty)) {
+                    tL_inputPrivacyValueDisallowUsers2.users.add(q12);
+                    this.e.add(q12);
+                }
+                i3++;
+            }
+            this.b.add(tL_inputPrivacyValueDisallowUsers2);
+        } else if (i != 3) {
+            if (i != 5 || arrayList == null) {
+                return;
+            }
+            arrayList3.addAll(arrayList);
+        } else {
+            TLRPC.TL_inputPrivacyValueAllowUsers tL_inputPrivacyValueAllowUsers = new TLRPC.TL_inputPrivacyValueAllowUsers();
+            if (i2 >= 0 && arrayList != null && !arrayList.isEmpty()) {
+                while (i3 < arrayList.size()) {
+                    Long l3 = (Long) arrayList.get(i3);
+                    l3.longValue();
+                    this.c.add(l3);
+                    fg7 s13 = fg7.s1(i2);
+                    TLRPC.InputUser q13 = s13.q1(s13.X1(l3));
+                    if (!(q13 instanceof TLRPC.TL_inputUserEmpty)) {
+                        tL_inputPrivacyValueAllowUsers.users.add(q13);
+                        this.e.add(q13);
+                    }
+                    i3++;
+                }
+            }
+            this.b.add(tL_inputPrivacyValueAllowUsers);
         }
-        if (this.s) {
-            this.x.rewind();
-            this.x.moveTo(rectF.right - gl.O(15.66f), rectF.centerY() - gl.O(1.33f));
-            this.x.lineTo(rectF.right - gl.O(f2), gl.O(2.33f) + rectF.centerY());
-            this.x.lineTo(rectF.right - gl.O(8.16f), rectF.centerY() - gl.O(1.33f));
-            float O4 = gl.O(1.33f);
-            Paint paint = this.w;
-            paint.setStrokeWidth(O4);
-            canvas.drawPath(this.x, paint);
-        }
-        canvas.restore();
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(gl.M(60.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(40.0f), 1073741824));
-    }
-
-    @Override
-    public void setPressed(boolean z) {
-        super.setPressed(z);
-        this.y.c(z);
+    public web(int i, ArrayList arrayList, int i2) {
+        ArrayList arrayList2 = new ArrayList();
+        this.b = arrayList2;
+        this.c = new ArrayList();
+        this.d = new HashMap();
+        this.e = new ArrayList();
+        this.f = new ArrayList();
+        this.a = i;
+        int i3 = 0;
+        if (i == 4) {
+            arrayList2.add(new TLRPC.TL_inputPrivacyValueAllowAll());
+            if (arrayList.isEmpty()) {
+                return;
+            }
+            TLRPC.TL_inputPrivacyValueDisallowUsers tL_inputPrivacyValueDisallowUsers = new TLRPC.TL_inputPrivacyValueDisallowUsers();
+            while (i3 < arrayList.size()) {
+                TLRPC.InputUser inputUser = (TLRPC.InputUser) arrayList.get(i3);
+                if (inputUser != null) {
+                    tL_inputPrivacyValueDisallowUsers.users.add(inputUser);
+                    this.c.add(Long.valueOf(inputUser.user_id));
+                    this.e.add(inputUser);
+                }
+                i3++;
+            }
+            this.b.add(tL_inputPrivacyValueDisallowUsers);
+        } else if (i == 1) {
+            arrayList2.add(new TLRPC.TL_inputPrivacyValueAllowCloseFriends());
+        } else if (i == 2) {
+            arrayList2.add(new TLRPC.TL_inputPrivacyValueAllowContacts());
+            if (arrayList.isEmpty()) {
+                return;
+            }
+            TLRPC.TL_inputPrivacyValueDisallowUsers tL_inputPrivacyValueDisallowUsers2 = new TLRPC.TL_inputPrivacyValueDisallowUsers();
+            while (i3 < arrayList.size()) {
+                TLRPC.InputUser inputUser2 = (TLRPC.InputUser) arrayList.get(i3);
+                if (inputUser2 != null) {
+                    tL_inputPrivacyValueDisallowUsers2.users.add(inputUser2);
+                    this.c.add(Long.valueOf(inputUser2.user_id));
+                    this.e.add(inputUser2);
+                }
+                i3++;
+            }
+            this.b.add(tL_inputPrivacyValueDisallowUsers2);
+        } else if (i != 3) {
+            if (i == 5) {
+                while (i3 < arrayList.size()) {
+                    TLRPC.InputUser inputUser3 = (TLRPC.InputUser) arrayList.get(i3);
+                    if (inputUser3 != null) {
+                        this.f.add(Long.valueOf(inputUser3.user_id));
+                    }
+                    i3++;
+                }
+            }
+        } else {
+            TLRPC.TL_inputPrivacyValueAllowUsers tL_inputPrivacyValueAllowUsers = new TLRPC.TL_inputPrivacyValueAllowUsers();
+            if (!arrayList.isEmpty()) {
+                while (i3 < arrayList.size()) {
+                    TLRPC.InputUser inputUser4 = (TLRPC.InputUser) arrayList.get(i3);
+                    if (inputUser4 != null) {
+                        tL_inputPrivacyValueAllowUsers.users.add(inputUser4);
+                        this.c.add(Long.valueOf(inputUser4.user_id));
+                        this.e.add(inputUser4);
+                    }
+                    i3++;
+                }
+            }
+            this.b.add(tL_inputPrivacyValueAllowUsers);
+        }
     }
 }

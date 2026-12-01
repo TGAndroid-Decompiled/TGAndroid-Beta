@@ -1,28 +1,35 @@
 package defpackage;
 
+import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.SessionsActivity;
-public final class jfa implements Runnable {
+public final class jfa implements shc {
     public final byte a;
     public final SessionsActivity b;
-    public final boolean c;
 
-    public jfa(SessionsActivity sessionsActivity, boolean z, byte b) {
+    public jfa(SessionsActivity sessionsActivity, byte b) {
         this.a = b;
         this.b = sessionsActivity;
-        this.c = z;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj) {
         byte b = this.a;
-        boolean z = this.c;
         SessionsActivity sessionsActivity = this.b;
         switch (b) {
             case 0:
-                sessionsActivity.o0(z);
+                TL_account.connectedBots connectedbots = (TL_account.connectedBots) obj;
+                if (connectedbots != null) {
+                    sessionsActivity.f = connectedbots.connected_bots;
+                    if (sessionsActivity.a != null) {
+                        sessionsActivity.q0();
+                        sessionsActivity.a.f();
+                        return;
+                    }
+                    return;
+                }
                 return;
             default:
-                sessionsActivity.o0(z);
+                sessionsActivity.m0((Boolean) obj);
                 return;
         }
     }

@@ -1,13 +1,20 @@
 package defpackage;
 public final class to4 extends ey2 {
-    public fd9 a;
-    public Object b;
-    public int c;
+    public Object a;
+    public int b;
+    public final u07 c;
+    public u07 d;
+    public no4 e;
+
+    public to4(u07 u07Var, dy2 dy2Var) {
+        super(dy2Var);
+        this.c = u07Var;
+    }
 
     @Override
     public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.c |= Integer.MIN_VALUE;
-        return nse.a(null, null, this);
+        this.a = obj;
+        this.b |= Integer.MIN_VALUE;
+        return this.c.k(null, this);
     }
 }

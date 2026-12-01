@@ -9,17 +9,17 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class vu extends View implements arb, cw {
-    public final xl5 a;
+public final class vu extends View implements drb, cw {
+    public final yl5 a;
     public final cx b;
     public aw c;
     public TL_iv.pageBlockKicker d;
     public int e;
     public int f;
 
-    public vu(Activity activity, xl5 xl5Var, cx cxVar) {
+    public vu(Activity activity, yl5 yl5Var, cx cxVar) {
         super(activity);
-        this.a = xl5Var;
+        this.a = yl5Var;
         this.b = cxVar;
     }
 
@@ -30,7 +30,7 @@ public final class vu extends View implements arb, cw {
             return -1;
         }
         int i = awVar.s;
-        return vo8.h(this.a, 18.0f, awVar.m() + i);
+        return yo8.h(this.a, 18.0f, awVar.m() + i);
     }
 
     @Override
@@ -40,7 +40,7 @@ public final class vu extends View implements arb, cw {
             return -1;
         }
         int i = awVar.s;
-        return vo8.C(this.a, 18.0f, awVar.n() + i);
+        return yo8.C(this.a, 18.0f, awVar.n() + i);
     }
 
     @Override
@@ -50,11 +50,11 @@ public final class vu extends View implements arb, cw {
             return -1;
         }
         int i = awVar.s;
-        return vo8.C(this.a, 18.0f, awVar.o() + i);
+        return yo8.C(this.a, 18.0f, awVar.o() + i);
     }
 
     public int getMinWidth() {
-        return vo8.a(this);
+        return yo8.a(this);
     }
 
     @Override
@@ -114,8 +114,8 @@ public final class vu extends View implements arb, cw {
         int i3;
         Layout.Alignment alignment;
         int size = View.MeasureSpec.getSize(i);
-        xl5 xl5Var = this.a;
-        xl5Var.getClass();
+        yl5 yl5Var = this.a;
+        yl5Var.getClass();
         this.e = gl.M(18.0f);
         TL_iv.pageBlockKicker pageblockkicker = this.d;
         if (pageblockkicker != null) {
@@ -127,21 +127,21 @@ public final class vu extends View implements arb, cw {
                 i3 = 0;
             }
             TL_iv.RichText richText = this.d.text;
-            xl5 xl5Var2 = this.a;
-            int h = vo8.h(xl5Var2, 36.0f, size);
+            yl5 yl5Var2 = this.a;
+            int h = yo8.h(yl5Var2, 36.0f, size);
             int i4 = this.f;
             TL_iv.pageBlockKicker pageblockkicker2 = this.d;
             cx cxVar = this.b;
             if (cxVar != null && cxVar.H) {
-                alignment = j5b.a();
+                alignment = m5b.a();
             } else {
                 alignment = Layout.Alignment.ALIGN_NORMAL;
             }
             vuVar = this;
-            aw n = o.n(xl5Var2, vuVar, null, richText, h, i4, pageblockkicker2, alignment, 0, this.b);
+            aw n = o.n(yl5Var2, vuVar, null, richText, h, i4, pageblockkicker2, alignment, 0, this.b);
             vuVar.c = n;
             if (n != null) {
-                xl5Var.getClass();
+                yl5Var.getClass();
                 i3 += vuVar.c.d.getHeight() + gl.M(16.0f);
                 aw awVar = vuVar.c;
                 awVar.s = vuVar.e;

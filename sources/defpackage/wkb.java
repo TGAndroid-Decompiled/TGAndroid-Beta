@@ -1,32 +1,49 @@
 package defpackage;
 
-import org.webrtc.SurfaceTextureHelper;
-public final class wkb implements Runnable {
-    public final byte a;
-    public final SurfaceTextureHelper b;
+import android.content.res.ColorStateList;
+import android.graphics.PorterDuff;
+import android.view.MenuItem;
+public interface wkb extends MenuItem {
+    wkb a(p57 p57Var);
 
-    public wkb(SurfaceTextureHelper surfaceTextureHelper, byte b) {
-        this.a = b;
-        this.b = surfaceTextureHelper;
-    }
+    p57 b();
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        SurfaceTextureHelper surfaceTextureHelper = this.b;
-        switch (b) {
-            case 0:
-                surfaceTextureHelper.lambda$stopListening$1();
-                return;
-            case 1:
-                surfaceTextureHelper.lambda$dispose$6();
-                return;
-            case 2:
-                surfaceTextureHelper.lambda$returnTextureFrame$5();
-                return;
-            default:
-                surfaceTextureHelper.lambda$forceFrame$3();
-                return;
-        }
-    }
+    int getAlphabeticModifiers();
+
+    @Override
+    CharSequence getContentDescription();
+
+    @Override
+    ColorStateList getIconTintList();
+
+    @Override
+    PorterDuff.Mode getIconTintMode();
+
+    @Override
+    int getNumericModifiers();
+
+    @Override
+    CharSequence getTooltipText();
+
+    @Override
+    MenuItem setAlphabeticShortcut(char c, int i);
+
+    @Override
+    wkb setContentDescription(CharSequence charSequence);
+
+    @Override
+    MenuItem setIconTintList(ColorStateList colorStateList);
+
+    @Override
+    MenuItem setIconTintMode(PorterDuff.Mode mode);
+
+    @Override
+    MenuItem setNumericShortcut(char c, int i);
+
+    @Override
+    MenuItem setShortcut(char c, char c2, int i, int i2);
+
+    @Override
+    wkb setTooltipText(CharSequence charSequence);
 }

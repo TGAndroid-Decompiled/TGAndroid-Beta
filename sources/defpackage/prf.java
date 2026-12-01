@@ -1,88 +1,94 @@
 package defpackage;
+public abstract class prf {
+    public static final wld a;
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import android.os.RemoteException;
-import com.google.android.gms.cast.CastDevice;
-public final class prf extends s25 {
-    public static final oh6 I = new oh6("CastClientImplCxless", null);
-    public final CastDevice F;
-    public final Bundle G;
-    public final String H;
-
-    public prf(Context context, Looper looper, df4 df4Var, CastDevice castDevice, Bundle bundle, String str, z25 z25Var, a35 a35Var) {
-        super(10, df4Var, z25Var, a35Var, context, looper);
-        this.F = castDevice;
-        this.G = bundle;
-        this.H = str;
+    static {
+        if (nrf.e && nrf.d) {
+            int i = unf.a;
+        }
+        a = new wld((byte) 4);
     }
 
-    @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cast.internal.ICastDeviceController");
-        if (queryLocalInterface instanceof fhd) {
-            return (fhd) queryLocalInterface;
-        }
-        return new fhd(iBinder);
-    }
-
-    @Override
-    public final void c() {
-        try {
-            try {
-                ((fhd) k()).Z();
-            } finally {
-                super.c();
+    public static int a(byte[] bArr, int i, int i2) {
+        int i3;
+        int i4 = i2 - i;
+        int i5 = bArr[i - 1];
+        if (i4 != 0) {
+            if (i4 != 1) {
+                if (i4 == 2) {
+                    int i6 = bArr[i];
+                    int i7 = bArr[i + 1];
+                    if (i5 <= -12 && i6 <= -65 && i7 <= -65) {
+                        i3 = i7 << 16;
+                        i5 ^= i6 << 8;
+                    } else {
+                        return -1;
+                    }
+                } else {
+                    b95.g();
+                    return 0;
+                }
+            } else {
+                int i8 = bArr[i];
+                if (i5 <= -12 && i8 <= -65) {
+                    i3 = i8 << 8;
+                } else {
+                    return -1;
+                }
             }
-        } catch (RemoteException | IllegalStateException e) {
-            I.a(e, "Error while disconnecting the controller interface", new Object[0]);
+            return i5 ^ i3;
+        } else if (i5 <= -12) {
+            return i5;
+        } else {
+            return -1;
         }
     }
 
-    @Override
-    public final ga4[] f() {
-        return sod.e;
+    public static int b(java.lang.String r9, byte[] r10, int r11, int r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.prf.b(java.lang.String, byte[], int, int):int");
     }
 
-    @Override
-    public final Bundle h() {
-        Bundle bundle = new Bundle();
-        I.b("getRemoteService()", new Object[0]);
-        CastDevice castDevice = this.F;
-        castDevice.getClass();
-        bundle.putParcelable("com.google.android.gms.cast.EXTRA_CAST_DEVICE", castDevice);
-        bundle.putLong("com.google.android.gms.cast.EXTRA_CAST_FLAGS", 0L);
-        bundle.putString("connectionless_client_record_id", this.H);
-        Bundle bundle2 = this.G;
-        if (bundle2 != null) {
-            bundle.putAll(bundle2);
+    public static int c(String str) {
+        int length = str.length();
+        int i = 0;
+        while (i < length && str.charAt(i) < 128) {
+            i++;
         }
-        return bundle;
-    }
-
-    @Override
-    public final int i() {
-        return 19390000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.cast.internal.ICastDeviceController";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.cast.service.BIND_CAST_DEVICE_CONTROLLER_SERVICE";
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
+        int i2 = length;
+        while (true) {
+            if (i >= length) {
+                break;
+            }
+            char charAt = str.charAt(i);
+            if (charAt < 2048) {
+                i2 += (127 - charAt) >>> 31;
+                i++;
+            } else {
+                int length2 = str.length();
+                int i3 = 0;
+                while (i < length2) {
+                    char charAt2 = str.charAt(i);
+                    if (charAt2 < 2048) {
+                        i3 += (127 - charAt2) >>> 31;
+                    } else {
+                        i3 += 2;
+                        if (charAt2 >= 55296 && charAt2 <= 57343) {
+                            if (Character.codePointAt(str, i) >= 65536) {
+                                i++;
+                            } else {
+                                throw new orf(i, length2);
+                            }
+                        }
+                    }
+                    i++;
+                }
+                i2 += i3;
+            }
+        }
+        if (i2 >= length) {
+            return i2;
+        }
+        s5d.i(i2 + 4294967296L);
+        return 0;
     }
 }

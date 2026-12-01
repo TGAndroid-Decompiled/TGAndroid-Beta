@@ -31,10 +31,10 @@ public final class qn0 implements RequestDelegate {
         Object obj3 = this.c;
         switch (b) {
             case 0:
-                gl.d3(new wd7(tL_error, (phc) obj3, tLObject, (fg7) obj, (phc) obj2, (byte) 3));
+                gl.d3(new wd7(tL_error, (shc) obj3, tLObject, (fg7) obj, (shc) obj2, (byte) 3));
                 return;
             case 1:
-                gl.d3(new wd7(tL_error, (phc) ((y0) obj3), tLObject, (fg7) obj, (phc) ((et) obj2), (byte) 2));
+                gl.d3(new wd7(tL_error, (shc) ((y0) obj3), tLObject, (fg7) obj, (shc) ((et) obj2), (byte) 2));
                 return;
             case 2:
                 eo0 eo0Var = (eo0) obj3;
@@ -92,7 +92,7 @@ public final class qn0 implements RequestDelegate {
                                     try {
                                         hdVar2.dismiss();
                                     } catch (Exception e) {
-                                        zd4.g(e, true);
+                                        ae4.g(e, true);
                                     }
                                     jf1Var2.finishFragment();
                                     return;
@@ -100,7 +100,7 @@ public final class qn0 implements RequestDelegate {
                                     try {
                                         hdVar2.dismiss();
                                     } catch (Exception e2) {
-                                        zd4.g(e2, true);
+                                        ae4.g(e2, true);
                                     }
                                     jf1Var2.l0();
                                     return;
@@ -124,7 +124,7 @@ public final class qn0 implements RequestDelegate {
                                     try {
                                         hdVar2.dismiss();
                                     } catch (Exception e) {
-                                        zd4.g(e, true);
+                                        ae4.g(e, true);
                                     }
                                     jf1Var2.finishFragment();
                                     return;
@@ -132,7 +132,7 @@ public final class qn0 implements RequestDelegate {
                                     try {
                                         hdVar2.dismiss();
                                     } catch (Exception e2) {
-                                        zd4.g(e2, true);
+                                        ae4.g(e2, true);
                                     }
                                     jf1Var2.l0();
                                     return;
@@ -172,8 +172,8 @@ public final class qn0 implements RequestDelegate {
                 long[] jArr = (long[]) obj;
                 gl.r((po1) obj2);
                 ov1Var2.v5.k.voiceTranscriptionRated = true;
-                ui7 messagesStorage = ov1Var2.getMessagesStorage();
-                messagesStorage.a.c(new bb7(messagesStorage, ov1Var2.v5.e1(), z77.B0(ov1Var2.v5.k), ov1Var2.v5.k, (byte) 11));
+                vi7 messagesStorage = ov1Var2.getMessagesStorage();
+                messagesStorage.a.c(new bb7(messagesStorage, ov1Var2.v5.e1(), a87.B0(ov1Var2.v5.k), ov1Var2.v5.k, (byte) 11));
                 un1 un1Var = new un1(ov1Var2, (byte) 21);
                 long j = 0;
                 if (jArr[0] > 0) {
@@ -199,19 +199,19 @@ public final class qn0 implements RequestDelegate {
                 gl.d3(new ai3((yk3) obj3, (TLRPC.TL_attachMenuBot) obj2, (LaunchActivity) obj, (byte) 1));
                 return;
             case 23:
-                gl.d3(new po1((t24) obj3, (hd[]) obj2, tLObject, (oed) obj, false, (byte) 15));
+                gl.d3(new po1((u24) obj3, (hd[]) obj2, tLObject, (red) obj, false, (byte) 15));
                 return;
             case 24:
-                gl.d3(new po1((q34) obj3, (TLRPC.TL_messages_getStickers) obj2, tLObject, (Runnable) obj, false, (byte) 16));
+                gl.d3(new po1((r34) obj3, (TLRPC.TL_messages_getStickers) obj2, tLObject, (Runnable) obj, false, (byte) 16));
                 return;
             case 25:
-                gl.d3(new tg4((ij4) obj3, (hd) obj2, (lf7) obj, (byte) 3));
+                gl.d3(new ug4((jj4) obj3, (hd) obj2, (lf7) obj, (byte) 3));
                 return;
             case 26:
-                gl.d3(new tg4((op4) obj3, (e) obj2, (ArrayList) obj, (byte) 4));
+                gl.d3(new ug4((pp4) obj3, (e) obj2, (ArrayList) obj, (byte) 4));
                 return;
             case 27:
-                gl.d3(new hz4((Object) ((pz4) obj3), (Object) tLObject, (Object) ((TLRPC.UserFull) obj2), (Object) ((TL_account.TL_birthday) obj), (Object) tL_error, (byte) 0));
+                gl.d3(new iz4((Object) ((qz4) obj3), (Object) tLObject, (Object) ((TLRPC.UserFull) obj2), (Object) ((TL_account.TL_birthday) obj), (Object) tL_error, (byte) 0));
                 return;
             default:
                 jc5 jc5Var = (jc5) obj3;
@@ -224,7 +224,7 @@ public final class qn0 implements RequestDelegate {
                         if (i < updates.updates.size()) {
                             TLRPC.Update update = updates.updates.get(i);
                             if (update instanceof TL_update.TL_updateGroupCall) {
-                                gl.d3(new e95(jc5Var, chat, inputPeer, (TL_update.TL_updateGroupCall) update, (byte) 0));
+                                gl.d3(new f95(jc5Var, chat, inputPeer, (TL_update.TL_updateGroupCall) update, (byte) 0));
                             } else {
                                 i++;
                             }
@@ -233,16 +233,16 @@ public final class qn0 implements RequestDelegate {
                     fg7.s1(jc5Var.j1.a).Y3(updates, false);
                     return;
                 }
-                gl.d3(new nh4(jc5Var, tL_error, (byte) 21));
+                gl.d3(new oh4(jc5Var, tL_error, (byte) 21));
                 return;
         }
     }
 
-    public qn0(phc phcVar, fg7 fg7Var, phc phcVar2, byte b) {
+    public qn0(shc shcVar, fg7 fg7Var, shc shcVar2, byte b) {
         this.a = b;
-        this.c = phcVar;
+        this.c = shcVar;
         this.b = fg7Var;
-        this.d = phcVar2;
+        this.d = shcVar2;
     }
 
     public qn0(Object obj, Object obj2, Object obj3, byte b) {

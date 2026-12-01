@@ -1,13 +1,6 @@
 package defpackage;
 public abstract class abf {
-    public static void a(Object obj, Object obj2) {
-        if (obj != null) {
-            if (obj2 != null) {
-                return;
-            }
-            p5d.j(rw6.o("null value in entry: ", obj.toString(), "=null"));
-            return;
-        }
-        p5d.j("null key in entry: null=".concat(String.valueOf(obj2)));
+    public static int a(int i) {
+        return (int) (Integer.rotateLeft((int) (i * (-862048943)), 15) * 461845907);
     }
 }

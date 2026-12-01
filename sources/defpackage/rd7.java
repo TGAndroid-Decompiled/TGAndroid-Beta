@@ -13,14 +13,14 @@ public final class rd7 implements Runnable {
     public final Object h;
     public final Object n;
 
-    public rd7(hx5 hx5Var, int i, long j, long j2, hx5 hx5Var2, ov1 ov1Var, vsb vsbVar) {
-        this.e = hx5Var;
+    public rd7(ix5 ix5Var, int i, long j, long j2, ix5 ix5Var2, ov1 ov1Var, ysb ysbVar) {
+        this.e = ix5Var;
         this.b = i;
         this.c = j;
         this.d = j2;
-        this.f = hx5Var2;
+        this.f = ix5Var2;
         this.h = ov1Var;
-        this.n = vsbVar;
+        this.n = ysbVar;
     }
 
     @Override
@@ -28,24 +28,24 @@ public final class rd7 implements Runnable {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.rd7.run():void");
     }
 
-    public rd7(fg7 fg7Var, TLRPC.updates_ChannelDifference updates_channeldifference, long j, TLRPC.Chat chat, fl6 fl6Var, int i, long j2) {
+    public rd7(fg7 fg7Var, TLRPC.updates_ChannelDifference updates_channeldifference, long j, TLRPC.Chat chat, gl6 gl6Var, int i, long j2) {
         this.e = fg7Var;
         this.f = updates_channeldifference;
         this.c = j;
         this.h = chat;
-        this.n = fl6Var;
+        this.n = gl6Var;
         this.b = i;
         this.d = j2;
     }
 
-    public rd7(kca kcaVar, long j, long j2, int i, TLRPC.Message message, ArrayList arrayList, z77 z77Var) {
-        this.e = kcaVar;
+    public rd7(nca ncaVar, long j, long j2, int i, TLRPC.Message message, ArrayList arrayList, a87 a87Var) {
+        this.e = ncaVar;
         this.c = j;
         this.d = j2;
         this.b = i;
         this.f = message;
         this.h = arrayList;
-        this.n = z77Var;
+        this.n = a87Var;
     }
 
     public rd7(WearReplyReceiver wearReplyReceiver, k5 k5Var, TLRPC.Chat chat, CharSequence charSequence, long j, long j2, int i, int[] iArr) {

@@ -22,9 +22,9 @@ public final class bd2 {
     public int n;
     public int o = 45;
     public LinearGradient p;
-    public sk7 q;
+    public tk7 q;
     public int r;
-    public ae6 s;
+    public be6 s;
     private Path t;
     public Paint u;
     public boolean v;

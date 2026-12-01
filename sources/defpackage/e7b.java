@@ -1,35 +1,26 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.HashMap;
-public final class e7b {
-    public final String a;
-    public final sr5 b;
-    public final sr5 c;
-    public final sr5 d;
+import android.content.Context;
+import android.widget.FrameLayout;
+public final class e7b extends FrameLayout {
+    public final float a;
+    public final f7b b;
 
-    public e7b(String str, HashMap hashMap, HashMap hashMap2, HashMap hashMap3) {
-        this.a = str;
-        this.b = sr5.b(hashMap);
-        this.c = sr5.b(hashMap2);
-        this.d = sr5.b(hashMap3);
+    public e7b(f7b f7bVar, Context context, float f) {
+        super(context);
+        this.b = f7bVar;
+        this.a = f;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof e7b) {
-                e7b e7bVar = (e7b) obj;
-                if (Objects.equals(this.a, e7bVar.a) && this.b.equals(e7bVar.b) && this.c.equals(e7bVar.c) && this.d.equals(e7bVar.d)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        h31.a(this.b.c, new fy(this, (byte) 19));
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b, this.c, this.d);
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        h31.h(this.b.c);
     }
 }

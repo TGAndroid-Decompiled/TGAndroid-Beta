@@ -1,62 +1,21 @@
 package defpackage;
+
+import android.os.Bundle;
+import java.util.ArrayList;
 public abstract class j9f {
-    public static c9f a;
-
-    public static void a(int i, int i2) {
-        String a2;
-        if (i >= 0 && i < i2) {
-            return;
+    public static final ArrayList a(ArrayList arrayList) {
+        ArrayList arrayList2 = new ArrayList();
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            iad iadVar = (iad) obj;
+            Bundle bundle = new Bundle();
+            bundle.putInt("event_type", iadVar.a);
+            bundle.putLong("event_timestamp", iadVar.b);
+            arrayList2.add(bundle);
         }
-        if (i >= 0) {
-            if (i2 < 0) {
-                te6.j(jm9.j(i2, "negative size: "));
-                return;
-            }
-            a2 = k9f.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-        } else {
-            a2 = k9f.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-        }
-        throw new IndexOutOfBoundsException(a2);
-    }
-
-    public static void b(int i, int i2, int i3) {
-        String c;
-        if (i >= 0 && i2 >= i && i2 <= i3) {
-            return;
-        }
-        if (i >= 0 && i <= i3) {
-            if (i2 >= 0 && i2 <= i3) {
-                c = k9f.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
-            } else {
-                c = c(i2, i3, "end index");
-            }
-        } else {
-            c = c(i, i3, "start index");
-        }
-        throw new IndexOutOfBoundsException(c);
-    }
-
-    public static String c(int i, int i2, String str) {
-        if (i < 0) {
-            return k9f.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return k9f.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        te6.j(jm9.j(i2, "negative size: "));
-        return null;
-    }
-
-    public static synchronized y7f d(m6f m6fVar) {
-        y7f y7fVar;
-        synchronized (j9f.class) {
-            c9f c9fVar = a;
-            if (c9fVar == null) {
-                c9fVar = new c9f((byte) 0);
-                a = c9fVar;
-            }
-            y7fVar = (y7f) c9fVar.c(m6fVar);
-        }
-        return y7fVar;
+        return arrayList2;
     }
 }

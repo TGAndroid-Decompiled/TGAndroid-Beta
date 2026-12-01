@@ -1,33 +1,38 @@
 package defpackage;
-public final class rwe extends ice {
-    private static final rwe zzb;
-    private int zzd;
-    private int zze;
+public abstract class rwe {
+    public static final int[] a;
+    public static final int[] b;
 
     static {
-        ?? iceVar = new ice();
-        zzb = iceVar;
-        ice.k(rwe.class, iceVar);
-    }
-
-    @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new kae(zzb);
-                }
-                return new ice();
-            }
-            return new ale(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", d1e.g});
+        int[] iArr = new int[yze.values().length];
+        b = iArr;
+        try {
+            iArr[yze.BYTE_STRING.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
         }
-        return (byte) 1;
+        try {
+            b[yze.MESSAGE.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            int[] iArr2 = b;
+            yze yzeVar = yze.VOID;
+            iArr2[6] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        int[] iArr3 = new int[yo8.G(4).length];
+        a = iArr3;
+        try {
+            iArr3[3] = 1;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            a[1] = 2;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            a[0] = 3;
+        } catch (NoSuchFieldError unused6) {
+        }
     }
 }

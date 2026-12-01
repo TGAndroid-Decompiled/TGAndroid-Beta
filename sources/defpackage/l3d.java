@@ -1,111 +1,187 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.os.Build;
 import android.text.TextUtils;
-import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-public final class l3d extends TLObject {
-    public long a = System.currentTimeMillis();
-    public String b;
-    public String c;
-    public String d;
-    public int e;
-    public int f;
-    public Bitmap i;
-    public byte[] j;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.SerializedData;
+public final class l3d implements Runnable {
+    public final byte a;
+    public final q94 b;
 
-    public static l3d a(yv0 yv0Var) {
-        l3d l3dVar = new l3d();
-        String K0 = gl.K0(yv0Var.getUrl(), true);
-        l3dVar.b = K0;
-        if (TextUtils.isEmpty(K0)) {
-            return null;
-        }
-        if (yv0Var.K) {
-            l3dVar.c = yv0Var.L;
-        }
-        l3dVar.d = yv0Var.r;
-        if (yv0Var.s) {
-            l3dVar.e = yv0Var.x;
-        }
-        if (yv0Var.w) {
-            l3dVar.f = yv0Var.y;
-        }
-        if (yv0Var.N) {
-            l3dVar.i = yv0Var.P;
-        }
-        return l3dVar;
+    public l3d(q94 q94Var, byte b) {
+        this.a = b;
+        this.b = q94Var;
     }
 
     @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.a = inputSerializedData.readInt64(z);
-        this.b = inputSerializedData.readString(z);
-        this.c = inputSerializedData.readString(z);
-        this.d = inputSerializedData.readString(z);
-        this.e = inputSerializedData.readInt32(z);
-        this.f = inputSerializedData.readInt32(z);
-        if (inputSerializedData.readInt32(z) == 1450380236) {
-            this.i = null;
-            return;
-        }
-        this.j = inputSerializedData.readByteArray(z);
-        this.i = BitmapFactory.decodeStream(new ByteArrayInputStream(this.j));
-    }
-
-    @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        Bitmap.CompressFormat compressFormat;
-        outputSerializedData.writeInt64(this.a);
-        String str = this.b;
-        String str2 = "";
-        if (str == null) {
-            str = "";
-        }
-        outputSerializedData.writeString(str);
-        String str3 = this.c;
-        if (str3 == null) {
-            str3 = "";
-        }
-        outputSerializedData.writeString(str3);
-        String str4 = this.d;
-        if (str4 != null) {
-            str2 = str4;
-        }
-        outputSerializedData.writeString(str2);
-        outputSerializedData.writeInt32(this.e);
-        outputSerializedData.writeInt32(this.f);
-        if (this.i == null) {
-            outputSerializedData.writeInt32(1450380236);
-            return;
-        }
-        outputSerializedData.writeInt32(953850003);
-        byte[] bArr = this.j;
-        if (bArr != null) {
-            outputSerializedData.writeByteArray(bArr);
-            return;
-        }
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        int i = Build.VERSION.SDK_INT;
-        Bitmap bitmap = this.i;
-        if (i >= 30) {
-            compressFormat = Bitmap.CompressFormat.WEBP_LOSSY;
-            bitmap.compress(compressFormat, 80, byteArrayOutputStream);
-        } else {
-            bitmap.compress(Bitmap.CompressFormat.WEBP, 80, byteArrayOutputStream);
-        }
-        byte[] byteArray = byteArrayOutputStream.toByteArray();
-        this.j = byteArray;
-        outputSerializedData.writeByteArray(byteArray);
-        try {
-            byteArrayOutputStream.close();
-        } catch (Exception e) {
-            zd4.g(e, true);
+    public final void run() {
+        byte b = this.a;
+        final q94 q94Var = this.b;
+        switch (b) {
+            case 0:
+                if (!q94Var.c) {
+                    q94Var.c = true;
+                    long currentTimeMillis = System.currentTimeMillis();
+                    final ArrayList arrayList = new ArrayList();
+                    for (o3d o3dVar : ((HashMap) q94Var.d).values()) {
+                        if (!TextUtils.isEmpty(o3dVar.b) && currentTimeMillis - o3dVar.a <= 604800000) {
+                            arrayList.add(0, o3dVar);
+                            if (arrayList.size() >= 100) {
+                                Utilities.e.c(new Runnable() {
+                                    @Override
+                                    public final void run() {
+                                        byte b2 = r3;
+                                        ArrayList arrayList2 = arrayList;
+                                        q94 q94Var2 = q94Var;
+                                        switch (b2) {
+                                            case 0:
+                                                for (int i = 0; i < arrayList2.size(); i++) {
+                                                    o3d o3dVar2 = (o3d) arrayList2.get(i);
+                                                    ((HashMap) q94Var2.d).put(o3dVar2.b, o3dVar2);
+                                                }
+                                                q94Var2.a = true;
+                                                q94Var2.b = false;
+                                                return;
+                                            default:
+                                                File file = new File(vd4.A(4), "webmetacache.dat");
+                                                if (!file.exists()) {
+                                                    try {
+                                                        file.createNewFile();
+                                                    } catch (Exception e) {
+                                                        ae4.g(e, true);
+                                                        q94Var2.c = false;
+                                                        return;
+                                                    }
+                                                }
+                                                n3d n3dVar = new n3d();
+                                                n3dVar.a.addAll(arrayList2);
+                                                SerializedData serializedData = new SerializedData(n3dVar.getObjectSize());
+                                                n3dVar.serializeToStream(serializedData);
+                                                try {
+                                                    FileOutputStream fileOutputStream = new FileOutputStream(file);
+                                                    fileOutputStream.write(serializedData.toByteArray());
+                                                    fileOutputStream.close();
+                                                } catch (Exception e2) {
+                                                    ae4.g(e2, true);
+                                                }
+                                                gl.d3(new l3d(q94Var2, (byte) 2));
+                                                return;
+                                        }
+                                    }
+                                });
+                                return;
+                            }
+                        }
+                    }
+                    Utilities.e.c(new Runnable() {
+                        @Override
+                        public final void run() {
+                            byte b2 = r3;
+                            ArrayList arrayList2 = arrayList;
+                            q94 q94Var2 = q94Var;
+                            switch (b2) {
+                                case 0:
+                                    for (int i = 0; i < arrayList2.size(); i++) {
+                                        o3d o3dVar2 = (o3d) arrayList2.get(i);
+                                        ((HashMap) q94Var2.d).put(o3dVar2.b, o3dVar2);
+                                    }
+                                    q94Var2.a = true;
+                                    q94Var2.b = false;
+                                    return;
+                                default:
+                                    File file = new File(vd4.A(4), "webmetacache.dat");
+                                    if (!file.exists()) {
+                                        try {
+                                            file.createNewFile();
+                                        } catch (Exception e) {
+                                            ae4.g(e, true);
+                                            q94Var2.c = false;
+                                            return;
+                                        }
+                                    }
+                                    n3d n3dVar = new n3d();
+                                    n3dVar.a.addAll(arrayList2);
+                                    SerializedData serializedData = new SerializedData(n3dVar.getObjectSize());
+                                    n3dVar.serializeToStream(serializedData);
+                                    try {
+                                        FileOutputStream fileOutputStream = new FileOutputStream(file);
+                                        fileOutputStream.write(serializedData.toByteArray());
+                                        fileOutputStream.close();
+                                    } catch (Exception e2) {
+                                        ae4.g(e2, true);
+                                    }
+                                    gl.d3(new l3d(q94Var2, (byte) 2));
+                                    return;
+                            }
+                        }
+                    });
+                    return;
+                }
+                return;
+            case 1:
+                File file = new File(vd4.A(4), "webmetacache.dat");
+                if (!file.exists()) {
+                    q94Var.a = true;
+                    return;
+                }
+                final ArrayList arrayList2 = new ArrayList();
+                try {
+                    SerializedData serializedData = new SerializedData(file);
+                    n3d n3dVar = new n3d();
+                    n3dVar.readParams(serializedData, true);
+                    arrayList2.addAll(n3dVar.a);
+                } catch (Exception e) {
+                    ae4.g(e, true);
+                }
+                gl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        ArrayList arrayList22 = arrayList2;
+                        q94 q94Var2 = q94Var;
+                        switch (b2) {
+                            case 0:
+                                for (int i = 0; i < arrayList22.size(); i++) {
+                                    o3d o3dVar2 = (o3d) arrayList22.get(i);
+                                    ((HashMap) q94Var2.d).put(o3dVar2.b, o3dVar2);
+                                }
+                                q94Var2.a = true;
+                                q94Var2.b = false;
+                                return;
+                            default:
+                                File file2 = new File(vd4.A(4), "webmetacache.dat");
+                                if (!file2.exists()) {
+                                    try {
+                                        file2.createNewFile();
+                                    } catch (Exception e2) {
+                                        ae4.g(e2, true);
+                                        q94Var2.c = false;
+                                        return;
+                                    }
+                                }
+                                n3d n3dVar2 = new n3d();
+                                n3dVar2.a.addAll(arrayList22);
+                                SerializedData serializedData2 = new SerializedData(n3dVar2.getObjectSize());
+                                n3dVar2.serializeToStream(serializedData2);
+                                try {
+                                    FileOutputStream fileOutputStream = new FileOutputStream(file2);
+                                    fileOutputStream.write(serializedData2.toByteArray());
+                                    fileOutputStream.close();
+                                } catch (Exception e22) {
+                                    ae4.g(e22, true);
+                                }
+                                gl.d3(new l3d(q94Var2, (byte) 2));
+                                return;
+                        }
+                    }
+                });
+                return;
+            default:
+                q94Var.c = false;
+                return;
         }
     }
 }

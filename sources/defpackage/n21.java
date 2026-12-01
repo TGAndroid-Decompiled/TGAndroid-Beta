@@ -7,8 +7,8 @@ import android.widget.TextView;
 public final class n21 extends t96 {
     public final byte M;
 
-    public n21(Context context, vsb vsbVar, byte b) {
-        super(context, vsbVar);
+    public n21(Context context, ysb ysbVar, byte b) {
+        super(context, ysbVar);
         this.M = b;
     }
 
@@ -62,13 +62,13 @@ public final class n21 extends t96 {
     public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
         switch (this.M) {
             case 0:
-                super.setText(yw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                super.setText(zw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
                 return;
             case 1:
-                super.setText(yw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                super.setText(zw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
                 return;
             case 2:
-                super.setText(yw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                super.setText(zw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
                 return;
             default:
                 super.setText(charSequence, bufferType);

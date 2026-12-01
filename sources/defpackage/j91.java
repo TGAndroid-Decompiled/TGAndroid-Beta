@@ -2,7 +2,7 @@ package defpackage;
 
 import android.view.View;
 import java.io.Serializable;
-public final class j91 implements nhc, ohc, rv7 {
+public final class j91 implements qhc, rhc, uv7 {
     public final w91 a;
 
     public j91(w91 w91Var) {
@@ -10,9 +10,9 @@ public final class j91 implements nhc, ohc, rv7 {
     }
 
     @Override
-    public final Boolean e(cdc cdcVar, View view, Integer num, Float f, Float f2) {
+    public final Boolean e(fdc fdcVar, View view, Integer num, Float f, Float f2) {
         boolean z;
-        Object obj = cdcVar.H;
+        Object obj = fdcVar.H;
         if (obj instanceof t91) {
             this.a.Z(((t91) obj).c, (s91) view);
             z = true;
@@ -27,11 +27,11 @@ public final class j91 implements nhc, ohc, rv7 {
         Integer num = (Integer) number;
         Float f = (Float) serializable;
         Float f2 = (Float) serializable2;
-        this.a.i0((cdc) obj, (View) obj2);
+        this.a.i0((fdc) obj, (View) obj2);
     }
 
     @Override
-    public final b8d q0(View view, b8d b8dVar) {
-        return this.a.onInsetsInternal(view, b8dVar);
+    public final e8d q0(View view, e8d e8dVar) {
+        return this.a.onInsetsInternal(view, e8dVar);
     }
 }

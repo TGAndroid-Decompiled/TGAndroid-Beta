@@ -17,7 +17,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
-public class ki1 extends e implements gr7 {
+public class ki1 extends e implements jr7 {
     public TLRPC.EmojiStatus E;
     public TLRPC.WallPaper F;
     public TLRPC.WallPaper G;
@@ -25,9 +25,9 @@ public class ki1 extends e implements gr7 {
     public Drawable I;
     public SpannableStringBuilder J;
     public boolean K;
-    public o69 L;
+    public r69 L;
     public r7 M;
-    public qb9 N;
+    public tb9 N;
     public xh1 O;
     public FrameLayout P;
     public o51 Q;
@@ -66,14 +66,14 @@ public class ki1 extends e implements gr7 {
     public ValueAnimator p0;
     public boolean q0;
     public int r;
-    public vsb r0;
+    public ysb r0;
     public int s;
     public final SparseIntArray s0;
-    public final y67 t0;
-    public final y67 u0;
-    public final y67 v0;
+    public final z67 t0;
+    public final z67 u0;
+    public final z67 v0;
     public long w;
-    public final y67 w0;
+    public final z67 w0;
     public long x;
     public final Drawable x0;
     public TLRPC.EmojiStatus y;
@@ -82,7 +82,7 @@ public class ki1 extends e implements gr7 {
 
     public ki1(long j) {
         super(null);
-        boolean o = zsb.I.o();
+        boolean o = ctb.I.o();
         this.K = o;
         this.S = 0;
         this.q0 = o;
@@ -90,7 +90,7 @@ public class ki1 extends e implements gr7 {
         Paint paint = new Paint(1);
         this.z0 = paint;
         paint.setStrokeWidth(1.0f);
-        paint.setColor(zsb.v0(zsb.d7, this.resourceProvider));
+        paint.setColor(ctb.v0(ctb.d7, this.resourceProvider));
         this.x0 = a.b.getDrawable(2131232099).mutate();
         this.y0 = a.b.getDrawable(2131232185).mutate();
         this.a = j;
@@ -100,17 +100,17 @@ public class ki1 extends e implements gr7 {
         }
         fg7.s1(this.currentAccount).G0().a(j, new y0(this, M0, (byte) 14));
         this.resourceProvider = new ji1(this);
-        this.t0 = new y67(0, false, false, this.resourceProvider);
-        this.u0 = new y67(0, false, true, this.resourceProvider);
-        this.v0 = new y67(0, true, false, this.resourceProvider);
-        this.w0 = new y67(0, true, true, this.resourceProvider);
+        this.t0 = new z67(0, false, false, this.resourceProvider);
+        this.u0 = new z67(0, false, true, this.resourceProvider);
+        this.v0 = new z67(0, true, false, this.resourceProvider);
+        this.w0 = new z67(0, true, true, this.resourceProvider);
     }
 
     public static void e1(View view) {
         if (view instanceof yh1) {
             ((yh1) view).updateColors();
-        } else if (view instanceof spb) {
-            ((spb) view).updateColors();
+        } else if (view instanceof vpb) {
+            ((vpb) view).updateColors();
         } else if (view instanceof bi1) {
             ((bi1) view).updateColors();
         } else if (view instanceof ii1) {
@@ -119,9 +119,9 @@ public class ki1 extends e implements gr7 {
     }
 
     public void A0() {
-        qb9 qb9Var = new qb9(getParentActivity(), this.resourceProvider);
-        this.N = qb9Var;
-        qb9Var.setSections(false);
+        tb9 tb9Var = new tb9(getParentActivity(), this.resourceProvider);
+        this.N = tb9Var;
+        tb9Var.setSections(false);
     }
 
     public final View B0(int i) {
@@ -239,9 +239,9 @@ public class ki1 extends e implements gr7 {
     }
 
     public final void X0() {
-        vsb vsbVar = this.resourceProvider;
-        if (vsbVar instanceof ji1) {
-            ki1 ki1Var = ((ji1) vsbVar).a;
+        ysb ysbVar = this.resourceProvider;
+        if (ysbVar instanceof ji1) {
+            ki1 ki1Var = ((ji1) ysbVar).a;
             ki1Var.K = !ki1Var.K;
             ki1Var.j1();
             ki1Var.f1(false);
@@ -251,7 +251,7 @@ public class ki1 extends e implements gr7 {
         }
         a1(this.K, true);
         f1(false);
-        zsb.Em++;
+        ctb.Em++;
     }
 
     public final int Y0() {
@@ -299,14 +299,14 @@ public class ki1 extends e implements gr7 {
             this.q0 = z;
             int i2 = 0;
             if (z2) {
-                o69 o69Var = this.L;
+                r69 r69Var = this.L;
                 if (z) {
-                    i2 = o69Var.e[0];
+                    i2 = r69Var.e[0];
                 }
-                o69Var.K(i2);
-                o69 o69Var2 = this.L;
-                if (o69Var2 != null) {
-                    o69Var2.start();
+                r69Var.K(i2);
+                r69 r69Var2 = this.L;
+                if (r69Var2 != null) {
+                    r69Var2.start();
                     return;
                 }
                 return;
@@ -330,11 +330,11 @@ public class ki1 extends e implements gr7 {
             return;
         }
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, getResourceProvider(), getParentActivity());
-        String M0 = ue6.M0(2131752392, null);
+        String M0 = ve6.M0(2131752392, null);
         hd hdVar = alertDialog$Builder.a;
         hdVar.S = M0;
-        hdVar.U = ue6.M0(2131752391, null);
-        alertDialog$Builder.g(ue6.M0(2131751326, null), new ed(this) {
+        hdVar.U = ve6.M0(2131752391, null);
+        alertDialog$Builder.g(ve6.M0(2131751326, null), new ed(this) {
             public final ki1 b;
 
             {
@@ -355,7 +355,7 @@ public class ki1 extends e implements gr7 {
                 }
             }
         });
-        alertDialog$Builder.j(ue6.M0(2131754201, null), new ed(this) {
+        alertDialog$Builder.j(ve6.M0(2131754201, null), new ed(this) {
             public final ki1 b;
 
             {
@@ -377,7 +377,7 @@ public class ki1 extends e implements gr7 {
             }
         });
         showDialog(hdVar);
-        xtb.X((TextView) hdVar.c(-2), zsb.q7, getResourceProvider());
+        aub.X((TextView) hdVar.c(-2), ctb.q7, getResourceProvider());
     }
 
     public final void c1(TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus) {
@@ -432,38 +432,38 @@ public class ki1 extends e implements gr7 {
             }
         }
         r8 r8Var = new r8(this, (byte) 21);
-        hqa hqaVar = this.simpleActionBar;
-        if (hqaVar != null) {
-            hqaVar.setBackButtonImage(2131231246);
-            this.simpleActionBar.setTitle(ue6.M0(2131752393, null));
+        kqa kqaVar = this.simpleActionBar;
+        if (kqaVar != null) {
+            kqaVar.setBackButtonImage(2131231246);
+            this.simpleActionBar.setTitle(ve6.M0(2131752393, null));
             this.simpleActionBar.setActionBarMenuOnItemClick(r8Var);
         } else {
             this.actionBar.setBackButtonImage(2131231246);
-            this.actionBar.setTitle(ue6.M0(2131752393, null));
+            this.actionBar.setTitle(ve6.M0(2131752393, null));
             this.actionBar.setActionBarMenuOnItemClick(r8Var);
         }
-        o69 o69Var = new o69(2131624237, gl.M(28.0f), gl.M(28.0f), true, null);
-        this.L = o69Var;
-        o69Var.h = true;
+        r69 r69Var = new r69(2131624237, gl.M(28.0f), gl.M(28.0f), true, null);
+        this.L = r69Var;
+        r69Var.h = true;
         if (!this.K) {
-            o69Var.K(0);
+            r69Var.K(0);
             this.L.H(0);
         } else {
-            o69Var.H(35);
+            r69Var.H(35);
             this.L.K(36);
         }
         this.L.a0 = true;
-        int v0 = zsb.v0(zsb.J9, this.resourceProvider);
+        int v0 = ctb.v0(ctb.J9, this.resourceProvider);
         this.L.L(v0, "Sunny");
         this.L.L(v0, "Path 6");
         this.L.L(v0, "Path");
         this.L.L(v0, "Path 5");
-        hqa hqaVar2 = this.simpleActionBar;
-        if (hqaVar2 != null) {
-            nqa F2 = hqaVar2.F();
-            o69 o69Var2 = this.L;
+        kqa kqaVar2 = this.simpleActionBar;
+        if (kqaVar2 != null) {
+            qqa F2 = kqaVar2.F();
+            r69 r69Var2 = this.L;
             F2.getClass();
-            d = F2.b(1, 0, null, o69Var2, gl.M(48.0f), null);
+            d = F2.b(1, 0, null, r69Var2, gl.M(48.0f), null);
         } else {
             d = this.actionBar.x().d(1, this.L);
         }
@@ -475,21 +475,21 @@ public class ki1 extends e implements gr7 {
             setHasOwnBackground(true);
             this.N.setSectionsDrawBackground(true);
         } else {
-            this.N.setBackgroundColor(getThemedColor(zsb.a7));
+            this.N.setBackgroundColor(getThemedColor(ctb.a7));
         }
-        qb9 qb9Var = this.N;
+        tb9 tb9Var = this.N;
         xh1 xh1Var = new xh1(this);
         this.O = xh1Var;
-        qb9Var.setAdapter(xh1Var);
-        new r85(3);
-        this.N.setLayoutManager(new a86());
-        qb9 qb9Var2 = this.N;
+        tb9Var.setAdapter(xh1Var);
+        new s85(3);
+        this.N.setLayoutManager(new b86());
+        tb9 tb9Var2 = this.N;
         if (this.d) {
             f = 68.0f;
         } else {
             f = 0.0f;
         }
-        frameLayout.addView(qb9Var2, rxe.d(-1, -1.0f, 119, 0.0f, 0.0f, 0.0f, f));
+        frameLayout.addView(tb9Var2, uxe.d(-1, -1.0f, 119, 0.0f, 0.0f, 0.0f, f));
         this.N.setOnItemClickListener(new l0(this, N0, (byte) 5));
         fd3 fd3Var = new fd3();
         fd3Var.n(350L);
@@ -500,18 +500,18 @@ public class ki1 extends e implements gr7 {
         o51 o51Var = new o51(this.resourceProvider, context, true);
         o51Var.setRoundRadius(24);
         this.Q = o51Var;
-        o51Var.i(ue6.M0(2131754203, null), false, true);
+        o51Var.i(ve6.M0(2131754203, null), false, true);
         this.Q.setOnClickListener(new f91(this, (byte) 7));
         d1(false);
         FrameLayout frameLayout2 = new FrameLayout(context);
         this.P = frameLayout2;
         if (this.d) {
-            xtb.h(zsb.a7, getResourceProvider(), frameLayout2);
+            aub.h(ctb.a7, getResourceProvider(), frameLayout2);
         } else {
             frameLayout2.setBackground(getBaseSimpleGlass().d(this.P));
         }
-        this.P.addView(this.Q, rxe.d(-1, 48.0f, 80, 10.0f, 10.0f, 10.0f, 10.0f));
-        frameLayout.addView(this.P, rxe.e(-1, 68, 80));
+        this.P.addView(this.Q, uxe.d(-1, 48.0f, 80, 10.0f, 10.0f, 10.0f, 10.0f));
+        frameLayout.addView(this.P, uxe.e(-1, 68, 80));
         setBulletinDelegate(new fy(this, (byte) 5));
         this.fragmentView = frameLayout;
         return frameLayout;
@@ -531,25 +531,25 @@ public class ki1 extends e implements gr7 {
                 this.J.setSpan(zn2Var, 0, 1, 33);
             }
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-            spannableStringBuilder.append((CharSequence) this.J).append((CharSequence) ue6.G(Y0, "BoostLevelRequired", new Object[0]));
+            spannableStringBuilder.append((CharSequence) this.J).append((CharSequence) ve6.G(Y0, "BoostLevelRequired", new Object[0]));
             this.Q.g(spannableStringBuilder, z);
         }
     }
 
     public void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = kr7.q3;
+        int i3 = nr7.q3;
         long j = this.a;
         if (i == i3) {
             if (j == ((Long) objArr[2]).longValue()) {
                 c1((TL_stories.TL_premium_boostsStatus) objArr[0]);
             }
-        } else if (i == kr7.W2) {
+        } else if (i == nr7.W2) {
             if (!((Boolean) objArr[1]).booleanValue()) {
                 getMessagesController().G0().a(j, new oh1(this, (byte) 2));
             }
-        } else if (i == kr7.y1 && j == ((Long) objArr[0]).longValue()) {
-            wn5 wn5Var = this.parentLayout;
-            if (wn5Var != null && wn5Var.getLastFragment() == this) {
+        } else if (i == nr7.y1 && j == ((Long) objArr[0]).longValue()) {
+            xn5 xn5Var = this.parentLayout;
+            if (xn5Var != null && xn5Var.getLastFragment() == this) {
                 finishFragment();
             } else {
                 removeSelfFromStack();
@@ -559,30 +559,30 @@ public class ki1 extends e implements gr7 {
 
     public void f1(boolean z) {
         int themedColor;
-        hqa hqaVar = this.simpleActionBar;
-        if (hqaVar != null) {
-            hqaVar.updateColors();
+        kqa kqaVar = this.simpleActionBar;
+        if (kqaVar != null) {
+            kqaVar.updateColors();
         } else {
             org.telegram.ui.ActionBar.a aVar = this.actionBar;
             int i = -1;
             if (this.d && this.s != -1) {
                 themedColor = -1;
             } else {
-                themedColor = getThemedColor(zsb.A8);
+                themedColor = getThemedColor(ctb.A8);
             }
             aVar.setTitleColor(themedColor);
             org.telegram.ui.ActionBar.a aVar2 = this.actionBar;
             if (!this.d || this.s == -1) {
-                i = getThemedColor(zsb.v8);
+                i = getThemedColor(ctb.v8);
             }
             aVar2.L(i, false);
-            this.actionBar.K(getThemedColor(zsb.t8), false);
+            this.actionBar.K(getThemedColor(ctb.t8), false);
         }
         if (!z) {
             this.O.f();
             gl.e0(this.N, new mm0(this));
             if (this.d) {
-                this.P.setBackgroundColor(getThemedColor(zsb.a7));
+                this.P.setBackgroundColor(getThemedColor(ctb.a7));
             }
             this.Q.updateColors();
             setNavigationBarColor(getNavigationBarColor());
@@ -590,14 +590,14 @@ public class ki1 extends e implements gr7 {
     }
 
     public final void g1(boolean z) {
-        z77 messageObject;
+        a87 messageObject;
         View B0 = B0(this.T);
         View B02 = B0(this.U ? 1 : 0);
         View B03 = B0(this.V);
         View B04 = B0(this.X);
-        if (B0 instanceof svb) {
-            svb svbVar = (svb) B0;
-            yc2[] cells = svbVar.getCells();
+        if (B0 instanceof vvb) {
+            vvb vvbVar = (vvb) B0;
+            yc2[] cells = vvbVar.getCells();
             for (int i = 0; i < cells.length; i++) {
                 yc2 yc2Var = cells[i];
                 if (yc2Var != null && (messageObject = yc2Var.getMessageObject()) != null) {
@@ -607,12 +607,12 @@ public class ki1 extends e implements gr7 {
                     cells[i].invalidate();
                 }
             }
-            Drawable e = ar8.e(this.I, this.currentAccount, this.G, this.K);
+            Drawable e = dr8.e(this.I, this.currentAccount, this.G, this.K);
             this.I = e;
-            svbVar.setOverrideBackground(e);
+            vvbVar.setOverrideBackground(e);
         }
-        if (B02 instanceof j88) {
-            ((j88) B02).a(this.f, z);
+        if (B02 instanceof m88) {
+            ((m88) B02).a(this.f, z);
         } else if (B02 instanceof bi1) {
             ((bi1) B02).a(this.f, z);
         }
@@ -633,7 +633,7 @@ public class ki1 extends e implements gr7 {
     }
 
     @Override
-    public final qb9 getListViewForSimpleGlass() {
+    public final tb9 getListViewForSimpleGlass() {
         if (!this.d) {
             return this.N;
         }
@@ -672,8 +672,8 @@ public class ki1 extends e implements gr7 {
             ci1Var3.a(this.f);
             di1Var3.updateColors();
         }
-        if (B02 instanceof j88) {
-            ((j88) B02).a(this.s, true);
+        if (B02 instanceof m88) {
+            ((m88) B02).a(this.s, true);
         } else if (B02 instanceof bi1) {
             ((bi1) B02).a(this.f, true);
         }
@@ -786,18 +786,18 @@ public class ki1 extends e implements gr7 {
     @Override
     public boolean onFragmentCreate() {
         getMediaDataController().a1();
-        getNotificationCenter().b(this, kr7.W2);
-        getNotificationCenter().b(this, kr7.q3);
-        getNotificationCenter().b(this, kr7.y1);
+        getNotificationCenter().b(this, nr7.W2);
+        getNotificationCenter().b(this, nr7.q3);
+        getNotificationCenter().b(this, nr7.y1);
         return super.onFragmentCreate();
     }
 
     @Override
     public void onFragmentDestroy() {
         super.onFragmentDestroy();
-        getNotificationCenter().n(this, kr7.W2);
-        getNotificationCenter().n(this, kr7.q3);
-        getNotificationCenter().n(this, kr7.y1);
+        getNotificationCenter().n(this, nr7.W2);
+        getNotificationCenter().n(this, nr7.q3);
+        getNotificationCenter().n(this, nr7.y1);
     }
 
     @Override
@@ -822,20 +822,20 @@ public class ki1 extends e implements gr7 {
         try {
             y0();
         } catch (Exception e) {
-            zd4.g(e, true);
+            ae4.g(e, true);
         }
     }
 
     @Override
     public final void onViewCreated(View view) {
         super.onViewCreated(view);
-        kt5 kt5Var = this.mSystemInsets;
-        onInsets(kt5Var.a, kt5Var.b, kt5Var.c, kt5Var.d);
+        lt5 lt5Var = this.mSystemInsets;
+        onInsets(lt5Var.a, lt5Var.b, lt5Var.c, lt5Var.d);
     }
 
     @Override
-    public final void setResourceProvider(vsb vsbVar) {
-        this.r0 = vsbVar;
+    public final void setResourceProvider(ysb ysbVar) {
+        this.r0 = ysbVar;
     }
 
     @Override
@@ -853,12 +853,12 @@ public class ki1 extends e implements gr7 {
         if (this.d && this.s != -1) {
             themedColor = -1;
         } else {
-            themedColor = getThemedColor(zsb.A8);
+            themedColor = getThemedColor(ctb.A8);
         }
         aVar.setTitleColor(themedColor);
         org.telegram.ui.ActionBar.a aVar2 = this.actionBar;
         if (!this.d || this.s == -1) {
-            i = getThemedColor(zsb.v8);
+            i = getThemedColor(ctb.v8);
         }
         aVar2.L(i, false);
     }
@@ -867,15 +867,15 @@ public class ki1 extends e implements gr7 {
         x0();
         org.telegram.ui.ActionBar.a aVar = this.actionBar;
         if (aVar != null) {
-            aVar.setBackgroundColor(getThemedColor(zsb.s8));
+            aVar.setBackgroundColor(getThemedColor(ctb.s8));
         }
-        qb9 qb9Var = this.N;
-        if (qb9Var != null && this.d) {
-            qb9Var.setBackgroundColor(getThemedColor(zsb.a7));
+        tb9 tb9Var = this.N;
+        if (tb9Var != null && this.d) {
+            tb9Var.setBackgroundColor(getThemedColor(ctb.a7));
         }
         FrameLayout frameLayout = this.P;
         if (frameLayout != null) {
-            frameLayout.setBackgroundColor(getThemedColor(zsb.a7));
+            frameLayout.setBackgroundColor(getThemedColor(ctb.a7));
         }
     }
 

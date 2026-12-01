@@ -1,31 +1,15 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-public final class gc8 extends FrameLayout {
-    public final byte a;
-    public RectF b;
-
-    public gc8(Context context, byte b) {
-        super(context);
-        this.a = b;
-    }
+import android.view.View;
+public final class gc8 extends View {
+    public int a;
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                RectF rectF = this.b;
-                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                canvas.drawRoundRect(rectF, gl.M(4.0f), gl.M(4.0f), zsb.i2);
-                return;
-            default:
-                RectF rectF2 = this.b;
-                rectF2.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                canvas.drawRoundRect(rectF2, gl.M(4.0f), gl.M(4.0f), zsb.i2);
-                return;
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(yo8.E(2.0f, this.a, 1073741824), yo8.E(2.0f, this.a, 1073741824));
+    }
+
+    public void setItemSize(int i) {
+        this.a = i;
     }
 }

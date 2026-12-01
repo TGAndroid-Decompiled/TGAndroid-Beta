@@ -1,10 +1,10 @@
 package defpackage;
 public interface mp6 {
-    void c(ak8 ak8Var);
+    public static final qcf z = new qcf((byte) 21);
 
-    ak8 i();
+    long a();
 
-    long j();
+    long i();
 
-    boolean k();
+    boolean next();
 }

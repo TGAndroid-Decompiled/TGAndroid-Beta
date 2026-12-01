@@ -1,60 +1,33 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class f6c extends bdc {
-    public static final int b = 0;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class f6c extends Drawable {
+    public Paint a;
+    public RectF b;
 
-    static {
-        bdc.h(new bdc());
+    @Override
+    public final void draw(Canvas canvas) {
+        RectF rectF = this.b;
+        rectF.set(getBounds());
+        rectF.inset(gl.M(1.0f), (rectF.height() - gl.M(28.0f)) / 2.0f);
+        canvas.drawRoundRect(rectF, gl.M(14.0f), gl.M(14.0f), this.a);
     }
 
     @Override
-    public final void b(View view, cdc cdcVar, boolean z, lec lecVar, qec qecVar) {
-        boolean z2;
-        int i;
-        g6c g6cVar = (g6c) view;
-        boolean z3 = false;
-        if (cdcVar.s) {
-            g6cVar.f();
-        } else {
-            Object obj = cdcVar.H;
-            if (obj == null) {
-                if (cdcVar.d == -2) {
-                    g6cVar.c();
-                } else {
-                    if ((cdcVar.z & 1) != 0) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    g6cVar.d(z2, cdcVar.r, cdcVar.e);
-                }
-            } else if (obj instanceof TLRPC.TL_forumTopic) {
-                boolean z4 = cdcVar.J;
-                long j = cdcVar.y;
-                if (!z4) {
-                    g6cVar.g(j, (TLRPC.TL_forumTopic) obj, cdcVar.e);
-                } else {
-                    g6cVar.b(j, (TLRPC.TL_forumTopic) obj, cdcVar.e);
-                }
-            }
-        }
-        if (xyd.a(cdcVar.z, 8)) {
-            i = gl.M(10.0f);
-        } else {
-            i = 0;
-        }
-        g6cVar.M = i;
-        if (qecVar != null && qecVar.k3 && g6cVar.s) {
-            z3 = true;
-        }
-        g6cVar.setReorder(z3);
+    public final int getOpacity() {
+        return -2;
     }
 
     @Override
-    public final View d(Context context, qb9 qb9Var, int i, vsb vsbVar) {
-        return new g6c(i, vsbVar, context);
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

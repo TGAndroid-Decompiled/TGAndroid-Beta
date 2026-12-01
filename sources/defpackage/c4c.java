@@ -1,24 +1,22 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class c4c extends mw5 {
-    public final long q2;
-    public final e4c r2;
+import android.view.View;
+public final class c4c implements View.OnClickListener {
+    public final w4c a;
 
-    public c4c(e4c e4cVar, Context context, int i, fl6 fl6Var, long j, e eVar, long j2) {
-        super(context, i, fl6Var, j, eVar, null);
-        this.r2 = e4cVar;
-        this.q2 = j2;
+    public c4c(w4c w4cVar) {
+        this.a = w4cVar;
     }
 
     @Override
-    public final boolean H0() {
-        TLRPC.Chat M0 = this.r2.b.getMessagesController().M0(Long.valueOf(this.q2));
-        if (M0 != null && ae2.y(3, M0)) {
-            return true;
+    public final void onClick(View view) {
+        w4c w4cVar = this.a;
+        if (w4cVar.N) {
+            ij.g0(w4cVar, -w4cVar.a, null, w4cVar.f(), null, false, w4cVar.K, new nf1(this, (byte) 7), w4cVar.getResourceProvider());
+            return;
         }
-        return false;
+        w4cVar.getMessagesController().k(w4cVar.a, w4cVar.getUserConfig().f(), null, w4cVar, false, new pq4(w4cVar, (byte) 3), new x3c(w4cVar));
+        nr7.e().k(nr7.L4, new Object[0]);
+        w4cVar.R0(false);
     }
 }

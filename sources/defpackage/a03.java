@@ -13,8 +13,8 @@ public final class a03 implements Callable {
 
     @Override
     public final Object call() {
-        rw6.j(1, "fatal").putLong("timestamp", this.a);
-        ((pi5) this.b.k.a.a).getClass();
+        sw6.j(1, "fatal").putLong("timestamp", this.a);
+        ((qi5) this.b.k.a.a).getClass();
         if (Log.isLoggable("FirebaseCrashlytics", 3)) {
             Log.d("FirebaseCrashlytics", "Skipping logging Crashlytics event to Firebase, no Firebase Analytics", null);
         }

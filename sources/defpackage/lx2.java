@@ -42,7 +42,7 @@ public final class lx2 implements View.OnClickListener {
                     } else if (intValue == 4) {
                         vx2Var.l.o(vx2Var.W);
                     } else if (intValue == 5) {
-                        nv6.d0(vx2Var.r).d(2, vx2Var.b0, vx2Var.W, (int) (System.currentTimeMillis() / 1000), this.b);
+                        ov6.d0(vx2Var.r).d(2, vx2Var.b0, vx2Var.W, (int) (System.currentTimeMillis() / 1000), this.b);
                     }
                     vx2Var.d();
                     return;
@@ -76,19 +76,19 @@ public final class lx2 implements View.OnClickListener {
                 runnable2.run();
                 return;
             default:
-                tm8 tm8Var = (tm8) obj2;
+                wm8 wm8Var = (wm8) obj2;
                 Runnable runnable4 = (Runnable) obj;
                 if (z) {
-                    ((coa) tm8Var.b).J.p();
+                    ((eoa) wm8Var.b).J.p();
                 }
                 runnable4.run();
                 return;
         }
     }
 
-    public lx2(tm8 tm8Var, boolean z, Runnable runnable) {
+    public lx2(wm8 wm8Var, boolean z, Runnable runnable) {
         this.a = (byte) 3;
-        this.c = tm8Var;
+        this.c = wm8Var;
         this.b = z;
         this.d = runnable;
     }

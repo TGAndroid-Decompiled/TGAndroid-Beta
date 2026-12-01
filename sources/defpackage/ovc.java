@@ -2,35 +2,30 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-import android.widget.FrameLayout;
-public final class ovc extends FrameLayout {
-    public View a;
-    public float b;
-    public int c;
-    public final rs1 d;
-    public final zvc e;
+public final class ovc extends View {
+    public final byte a;
+    public final cwc b;
 
-    public ovc(zvc zvcVar, Context context) {
+    public ovc(cwc cwcVar, Context context, byte b) {
         super(context);
-        this.e = zvcVar;
-        this.d = new rs1(this, (byte) 9);
+        this.a = b;
+        this.b = cwcVar;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        getViewTreeObserver().addOnPreDrawListener(this.d);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        getViewTreeObserver().removeOnPreDrawListener(this.d);
-        super.onDetachedFromWindow();
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.e.a1();
+    public final void onMeasure(int i, int i2) {
+        byte b = this.a;
+        cwc cwcVar = this.b;
+        switch (b) {
+            case 0:
+                int size = View.MeasureSpec.getSize(i);
+                cwcVar.f0.measure(View.MeasureSpec.makeMeasureSpec(Math.max(0, size - gl.M(24.0f)), 1073741824), 0);
+                setMeasuredDimension(size, gl.M(36.0f) + cwcVar.f0.getMeasuredHeight());
+                return;
+            default:
+                cwcVar.e.measure(i, 0);
+                setMeasuredDimension(View.MeasureSpec.getSize(i), cwcVar.e.getMeasuredHeight());
+                return;
+        }
     }
 }

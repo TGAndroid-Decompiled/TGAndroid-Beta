@@ -53,8 +53,8 @@ public final class fc7 implements Runnable {
                         TLRPC.UserProfilePhoto userProfilePhoto = X1.photo;
                         TLRPC.Photo photo = tL_photos_photo.photo;
                         userProfilePhoto.photo_id = photo.id;
-                        userProfilePhoto.photo_small = ud4.x(photo.sizes, 150, false, null, false).location;
-                        X1.photo.photo_big = ud4.x(tL_photos_photo.photo.sizes, 800, false, null, false).location;
+                        userProfilePhoto.photo_small = vd4.x(photo.sizes, 150, false, null, false).location;
+                        X1.photo.photo_big = vd4.x(tL_photos_photo.photo.sizes, 800, false, null, false).location;
                         X1.photo.dc_id = tL_photos_photo.photo.dc_id;
                     } else {
                         X1.photo = new TLRPC.TL_userProfilePhotoEmpty();
@@ -67,7 +67,7 @@ public final class fc7 implements Runnable {
                     fg7Var.getUserConfig().f().photo = X1.photo;
                     fg7Var.i4(X1, false, false);
                     fg7Var.getNotificationCenter().k(47, new Object[0]);
-                    kr7 notificationCenter = fg7Var.getNotificationCenter();
+                    nr7 notificationCenter = fg7Var.getNotificationCenter();
                     int i = fg7.s5;
                     notificationCenter.k(2, 1050111);
                     fg7Var.getNotificationCenter().k(2, 2);

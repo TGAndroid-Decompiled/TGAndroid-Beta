@@ -35,6 +35,6 @@ public final class yo extends ContentFrameLayout {
 
     @Override
     public final void setBackgroundResource(int i) {
-        setBackgroundDrawable(swd.a(getContext(), i));
+        setBackgroundDrawable(vwd.a(getContext(), i));
     }
 }

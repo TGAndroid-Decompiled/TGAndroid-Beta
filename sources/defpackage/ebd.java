@@ -1,6 +1,5 @@
 package defpackage;
 
-import android.os.IBinder;
-public interface ebd {
-    Object a(IBinder iBinder);
+import android.os.IInterface;
+public interface ebd extends IInterface {
 }

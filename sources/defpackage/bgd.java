@@ -1,29 +1,37 @@
 package defpackage;
-public final class bgd extends mq2 {
-    public final byte f;
-    public final oq2 h;
 
-    public bgd(oq2 oq2Var, byte b) {
-        super(oq2Var, (byte) 0);
-        this.f = b;
-        this.h = oq2Var;
+import java.util.Iterator;
+public final class bgd extends qrf {
+    public final transient ngd h;
+    public final transient dgd n;
+
+    public bgd(ngd ngdVar, dgd dgdVar) {
+        super((byte) 3);
+        this.h = ngdVar;
+        this.n = dgdVar;
     }
 
     @Override
-    public final Object b(int i) {
-        byte b = this.f;
-        oq2 oq2Var = this.h;
-        switch (b) {
-            case 0:
-                Object[] objArr = oq2Var.d;
-                objArr.getClass();
-                return objArr[i];
-            case 1:
-                return new shd(oq2Var, i);
-            default:
-                Object[] objArr2 = oq2Var.e;
-                objArr2.getClass();
-                return objArr2[i];
+    public final boolean contains(Object obj) {
+        if (this.h.get(obj) != null) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final int h(Object[] objArr) {
+        return this.n.h(objArr);
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return this.n.listIterator(0);
+    }
+
+    @Override
+    public final int size() {
+        this.h.getClass();
+        return 1;
     }
 }

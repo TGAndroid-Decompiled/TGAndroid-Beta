@@ -1,26 +1,17 @@
 package defpackage;
 
-import android.view.View;
-public final class jdb implements View.OnClickListener {
-    public final byte a;
-    public final odb b;
+import android.content.Context;
+public final class jdb extends l96 {
+    public final ldb u0;
 
-    public jdb(odb odbVar, byte b) {
-        this.a = b;
-        this.b = odbVar;
+    public jdb(ldb ldbVar, Context context, float f) {
+        super(context, f);
+        this.u0 = ldbVar;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        odb odbVar = this.b;
-        switch (b) {
-            case 0:
-                odbVar.U0();
-                return;
-            default:
-                odbVar.X0();
-                return;
-        }
+    public final void invalidate() {
+        this.u0.d.invalidate();
+        super.invalidate();
     }
 }

@@ -13,8 +13,8 @@ import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.e;
 public final class ub6 extends e {
     public FrameLayout a;
-    public qb9 b;
-    public a86 c;
+    public tb9 b;
+    public b86 c;
     public ba3 d;
     public h31 e;
     public int f;
@@ -79,57 +79,57 @@ public final class ub6 extends e {
         arrayList2.clear();
         arrayList2.add(new ob6(1, 0, 0, 0, null));
         if (mb6.c() <= 0) {
-            a0 = ue6.M0(2131748617, null);
+            a0 = ve6.M0(2131748617, null);
         } else if (mb6.c() >= 100) {
-            a0 = ue6.M0(2131748616, null);
+            a0 = ve6.M0(2131748616, null);
         } else {
-            a0 = ue6.a0(null, null, 2131748618, String.format("%d%%", Integer.valueOf(mb6.c())));
+            a0 = ve6.a0(null, null, 2131748618, String.format("%d%%", Integer.valueOf(mb6.c())));
         }
         arrayList2.add(new ob6(2, 0, 0, 0, a0));
-        arrayList2.add(new ob6(0, 0, 0, 0, ue6.M0(2131748594, null)));
-        arrayList2.add(ob6.c(2131232046, 3, ue6.M0(2131748596, null)));
+        arrayList2.add(new ob6(0, 0, 0, 0, ve6.M0(2131748594, null)));
+        arrayList2.add(ob6.c(2131232046, 3, ve6.M0(2131748596, null)));
         boolean[] zArr = this.n;
         if (zArr[0]) {
-            arrayList2.add(ob6.b(1, ue6.M0(2131748608, null)));
-            arrayList2.add(ob6.b(2, ue6.M0(2131748610, null)));
+            arrayList2.add(ob6.b(1, ve6.M0(2131748608, null)));
+            arrayList2.add(ob6.b(2, ve6.M0(2131748610, null)));
         }
-        arrayList2.add(ob6.c(2131232044, 28700, ue6.M0(2131748601, null)));
+        arrayList2.add(ob6.c(2131232044, 28700, ve6.M0(2131748601, null)));
         if (zArr[1]) {
-            arrayList2.add(ob6.b(16388, ue6.M0(2131748608, null)));
-            arrayList2.add(ob6.b(8200, ue6.M0(2131748607, null)));
-            arrayList2.add(ob6.b(4112, ue6.M0(2131748610, null)));
+            arrayList2.add(ob6.b(16388, ve6.M0(2131748608, null)));
+            arrayList2.add(ob6.b(8200, ve6.M0(2131748607, null)));
+            arrayList2.add(ob6.b(4112, ve6.M0(2131748610, null)));
         }
-        arrayList2.add(ob6.c(2131232024, this.f, ue6.M0(2131748602, null)));
+        arrayList2.add(ob6.c(2131232024, this.f, ve6.M0(2131748602, null)));
         if (zArr[2]) {
-            arrayList2.add(ob6.b(32, ue6.N0("LiteOptionsBackground")));
+            arrayList2.add(ob6.b(32, ve6.N0("LiteOptionsBackground")));
             if (!gl.P1()) {
-                arrayList2.add(ob6.b(64, ue6.N0("LiteOptionsTopics")));
+                arrayList2.add(ob6.b(64, ve6.N0("LiteOptionsTopics")));
             }
-            arrayList2.add(ob6.b(128, ue6.N0("LiteOptionsSpoiler")));
-            if (sja.o() < 1) {
+            arrayList2.add(ob6.b(128, ve6.N0("LiteOptionsSpoiler")));
+            if (vja.o() < 1) {
                 boolean z = r11.a;
             } else {
-                arrayList2.add(ob6.b(256, ue6.N0("LiteOptionsBlur2")));
+                arrayList2.add(ob6.b(256, ve6.N0("LiteOptionsBlur2")));
             }
             if (Build.VERSION.SDK_INT >= 33) {
-                if (sja.o() < 1) {
+                if (vja.o() < 1) {
                     boolean z2 = r11.a;
                 } else {
-                    arrayList2.add(ob6.b(262144, ue6.N0("LiteOptionsLiquidGlass")));
+                    arrayList2.add(ob6.b(262144, ve6.N0("LiteOptionsLiquidGlass")));
                 }
             }
-            arrayList2.add(ob6.b(32768, ue6.N0("LiteOptionsScale")));
-            if (hsb.c()) {
-                arrayList2.add(ob6.b(65536, ue6.N0("LiteOptionsThanos")));
+            arrayList2.add(ob6.b(32768, ve6.N0("LiteOptionsScale")));
+            if (ksb.c()) {
+                arrayList2.add(ob6.b(65536, ve6.N0("LiteOptionsThanos")));
             }
         }
-        arrayList2.add(ob6.c(2131232028, 512, ue6.M0(2131748603, null)));
-        arrayList2.add(ob6.c(2131232048, 1024, ue6.M0(2131748606, null)));
-        arrayList2.add(ob6.c(2131232035, 2048, ue6.M0(2131748609, null)));
-        arrayList2.add(ob6.c(2131232546, 131072, ue6.M0(2131748599, null)));
+        arrayList2.add(ob6.c(2131232028, 512, ve6.M0(2131748603, null)));
+        arrayList2.add(ob6.c(2131232048, 1024, ve6.M0(2131748606, null)));
+        arrayList2.add(ob6.c(2131232035, 2048, ve6.M0(2131748609, null)));
+        arrayList2.add(ob6.c(2131232546, 131072, ve6.M0(2131748599, null)));
         arrayList2.add(new ob6(2, 0, 0, 0, ""));
-        arrayList2.add(new ob6(5, 0, 0, 1, ue6.M0(2131748592, null)));
-        arrayList2.add(new ob6(2, 0, 0, 0, ue6.N0("LiteSmoothTransitionsInfo")));
+        arrayList2.add(new ob6(5, 0, 0, 1, ve6.M0(2131748592, null)));
+        arrayList2.add(new ob6(2, 0, 0, 0, ve6.N0("LiteSmoothTransitionsInfo")));
         this.d.E(arrayList, arrayList2);
     }
 
@@ -173,7 +173,7 @@ public final class ub6 extends e {
                                         } else {
                                             f = 0.0f;
                                         }
-                                        vo8.t(animate.rotation(f), q53.h, 240L);
+                                        yo8.t(animate.rotation(f), q53.h, 240L);
                                     }
                                     tb6Var.f.c(mb6.e(i3), true);
                                 } else {
@@ -197,24 +197,24 @@ public final class ub6 extends e {
         int i;
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(2131231246);
-        this.simpleActionBar.setTitle(ue6.M0(2131746787, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new dv5(this, (byte) 3));
-        wn5 wn5Var = this.parentLayout;
-        if (wn5Var != null && ((ActionBarLayout) wn5Var).U0) {
+        this.simpleActionBar.setTitle(ve6.M0(2131746787, null));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new ev5(this, (byte) 3));
+        xn5 xn5Var = this.parentLayout;
+        if (xn5Var != null && ((ActionBarLayout) xn5Var).U0) {
             this.simpleActionBar.setBackButtonImage(2131231247);
         }
         this.a = new FrameLayout(context);
-        qb9 qb9Var = new qb9(context, null);
-        this.b = qb9Var;
-        qb9Var.x1();
-        qb9 qb9Var2 = this.b;
-        a86 a86Var = new a86();
-        this.c = a86Var;
-        qb9Var2.setLayoutManager(a86Var);
-        qb9 qb9Var3 = this.b;
+        tb9 tb9Var = new tb9(context, null);
+        this.b = tb9Var;
+        tb9Var.x1();
+        tb9 tb9Var2 = this.b;
+        b86 b86Var = new b86();
+        this.c = b86Var;
+        tb9Var2.setLayoutManager(b86Var);
+        tb9 tb9Var3 = this.b;
         ba3 ba3Var = new ba3(this, (byte) 1);
         this.d = ba3Var;
-        qb9Var3.setAdapter(ba3Var);
+        tb9Var3.setAdapter(ba3Var);
         this.b.setSectionsDrawBackground(true);
         fd3 fd3Var = new fd3();
         fd3Var.n(350L);
@@ -222,8 +222,8 @@ public final class ub6 extends e {
         fd3Var.C = false;
         fd3Var.m = false;
         this.b.setItemAnimator(fd3Var);
-        this.a.addView(this.b, rxe.c(-1.0f, -1));
-        this.b.setOnItemClickListener(new t25(this, (byte) 25));
+        this.a.addView(this.b, uxe.c(-1.0f, -1));
+        this.b.setOnItemClickListener(new u25(this, (byte) 25));
         this.fragmentView = this.a;
         if (gl.P1()) {
             i = 360864;
@@ -236,7 +236,7 @@ public final class ub6 extends e {
     }
 
     @Override
-    public final qb9 getListViewForSimpleGlass() {
+    public final tb9 getListViewForSimpleGlass() {
         return this.b;
     }
 
@@ -265,7 +265,7 @@ public final class ub6 extends e {
         super.onFragmentDestroy();
         mb6.k();
         vl.t();
-        zsb.s1(true);
+        ctb.s1(true);
     }
 
     @Override

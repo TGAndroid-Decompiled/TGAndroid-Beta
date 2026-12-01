@@ -36,7 +36,7 @@ public final class cf7 implements RequestDelegate {
                     if (tL_error != null) {
                         str = tL_error.code + " " + tL_error.text;
                     }
-                    zd4.d("getting appconfig error ".concat(str));
+                    ae4.d("getting appconfig error ".concat(str));
                     Boolean bool2 = Boolean.FALSE;
                     if (tL_error != null && ((i = tL_error.code) == -2000 || i == -2001)) {
                         z = false;
@@ -56,7 +56,7 @@ public final class cf7 implements RequestDelegate {
                     if (tL_error != null) {
                         str = tL_error.code + " " + tL_error.text;
                     }
-                    zd4.d("getting available effects error ".concat(str));
+                    ae4.d("getting available effects error ".concat(str));
                     Boolean bool4 = Boolean.FALSE;
                     if (tL_error != null && ((i2 = tL_error.code) == -2000 || i2 == -2001)) {
                         z = false;

@@ -1,31 +1,33 @@
 package defpackage;
-public final class bg9 implements Runnable {
-    public final byte a;
-    public final eg9 b;
 
-    public bg9(eg9 eg9Var, byte b) {
-        this.a = b;
-        this.b = eg9Var;
+import android.content.Context;
+public final class bg9 implements dg9 {
+    public final Runnable a;
+    public final p31 b;
+    public final Context c;
+    public final ysb d;
+    public final Runnable e;
+
+    public bg9(Runnable runnable, p31 p31Var, Context context, ysb ysbVar, Runnable runnable2) {
+        this.a = runnable;
+        this.b = p31Var;
+        this.c = context;
+        this.d = ysbVar;
+        this.e = runnable2;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        eg9 eg9Var = this.b;
-        switch (b) {
-            case 0:
-                int i = eg9Var.a;
-                fg9 fg9Var = eg9Var.w;
-                if (i == 0) {
-                    fg9Var.dismiss();
-                    return;
-                } else {
-                    fg9Var.onBackPressed();
-                    return;
-                }
-            default:
-                gl.F3(eg9Var.n.d);
-                return;
-        }
+    public final void e() {
+        gl.e3(new zf9(this.a, this.b, this.c, this.d, (byte) 2), 200L);
+    }
+
+    @Override
+    public final void h() {
+        gl.e3(new f49(this.a, this.b, (byte) 17), 200L);
+    }
+
+    @Override
+    public final void m() {
+        this.e.run();
     }
 }

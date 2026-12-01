@@ -15,7 +15,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.Components.RadialProgress2;
 import org.telegram.ui.o;
-public final class au extends View implements qr3, arb {
+public final class au extends View implements rr3, drb {
     public int E;
     public int F;
     public int G;
@@ -25,13 +25,13 @@ public final class au extends View implements qr3, arb {
     public final int K;
     public TL_iv.pageBlockAudio L;
     public TLRPC.Document M;
-    public z77 N;
-    public final xl5 a;
+    public a87 N;
+    public final yl5 a;
     public final cx b;
     public aw c;
     public aw d;
     public final RadialProgress2 e;
-    public final i3a f;
+    public final l3a f;
     public boolean h;
     public int n;
     public final int r;
@@ -40,18 +40,18 @@ public final class au extends View implements qr3, arb {
     public aw x;
     public StaticLayout y;
 
-    public au(Activity activity, xl5 xl5Var, cx cxVar) {
+    public au(Activity activity, yl5 yl5Var, cx cxVar) {
         super(activity);
         this.r = gl.M(58.0f);
-        this.a = xl5Var;
+        this.a = yl5Var;
         this.b = cxVar;
         RadialProgress2 radialProgress2 = new RadialProgress2(this, null);
         this.e = radialProgress2;
         radialProgress2.setCircleRadius(gl.M(24.0f));
-        this.K = sr3.q(((o) xl5Var).Y).k();
-        i3a i3aVar = new i3a(this);
-        this.f = i3aVar;
-        i3aVar.h = new m0(this, (byte) 19);
+        this.K = tr3.q(((o) yl5Var).Y).k();
+        l3a l3aVar = new l3a(this);
+        this.f = l3aVar;
+        l3aVar.h = new m0(this, (byte) 19);
     }
 
     private int getIconForCurrentState() {
@@ -81,9 +81,9 @@ public final class au extends View implements qr3, arb {
 
     public final void a(boolean z) {
         int i = ((o) this.a).Y;
-        String s = ud4.s(null, this.M);
-        ud4.H(i);
-        boolean exists = ud4.L(this.M, null, true, true).exists();
+        String s = vd4.s(null, this.M);
+        vd4.H(i);
+        boolean exists = vd4.L(this.M, null, true, true).exists();
         boolean isEmpty = TextUtils.isEmpty(s);
         RadialProgress2 radialProgress2 = this.e;
         if (isEmpty) {
@@ -91,7 +91,7 @@ public final class au extends View implements qr3, arb {
             return;
         }
         if (exists) {
-            sr3.q(i).v(this);
+            tr3.q(i).v(this);
             boolean H = MediaController.z().H(this.N);
             if (H && (!H || !MediaController.z().G())) {
                 this.I = (byte) 1;
@@ -100,14 +100,14 @@ public final class au extends View implements qr3, arb {
             }
             radialProgress2.setIcon(getIconForCurrentState(), false, z);
         } else {
-            sr3.q(i).a(s, null, this);
-            if (!ud4.H(i).U(s)) {
+            tr3.q(i).a(s, null, this);
+            if (!vd4.H(i).U(s)) {
                 this.I = (byte) 2;
                 radialProgress2.o(z, 0.0f);
                 radialProgress2.setIcon(getIconForCurrentState(), false, z);
             } else {
                 this.I = (byte) 3;
-                Float s2 = hq5.z().s(s);
+                Float s2 = iq5.z().s(s);
                 if (s2 != null) {
                     radialProgress2.o(z, s2.floatValue());
                 } else {
@@ -120,12 +120,12 @@ public final class au extends View implements qr3, arb {
     }
 
     public final void b() {
-        z77 z77Var;
+        a87 a87Var;
         int i;
-        if (this.M != null && (z77Var = this.N) != null) {
-            i3a i3aVar = this.f;
-            if (!i3aVar.e) {
-                i3aVar.g(z77Var.b0);
+        if (this.M != null && (a87Var = this.N) != null) {
+            l3a l3aVar = this.f;
+            if (!l3aVar.e) {
+                l3aVar.g(a87Var.b0);
             }
             if (MediaController.z().H(this.N)) {
                 i = this.N.i0;
@@ -155,12 +155,12 @@ public final class au extends View implements qr3, arb {
             }
             TextPaint textPaint2 = o.g1;
             ((o) this.a).getClass();
-            textPaint2.setColor(zsb.w0(null, zsb.G6, false));
+            textPaint2.setColor(ctb.w0(null, ctb.G6, false));
             invalidate();
         }
     }
 
-    public z77 getMessageObject() {
+    public a87 getMessageObject() {
         return this.N;
     }
 
@@ -214,7 +214,7 @@ public final class au extends View implements qr3, arb {
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        sr3.q(((o) this.a).Y).v(this);
+        tr3.q(((o) this.a).Y).v(this);
         aw awVar = this.x;
         if (awVar != null) {
             awVar.h(this);
@@ -234,36 +234,36 @@ public final class au extends View implements qr3, arb {
         if (this.L == null) {
             return;
         }
-        int i = zsb.Ze;
-        int i2 = zsb.af;
-        int i3 = zsb.ld;
-        int i4 = zsb.md;
+        int i = ctb.Ze;
+        int i2 = ctb.af;
+        int i3 = ctb.ld;
+        int i4 = ctb.md;
         RadialProgress2 radialProgress2 = this.e;
         radialProgress2.g(i, i2, i3, i4);
-        int i5 = zsb.se;
-        xl5 xl5Var = this.a;
-        ((o) xl5Var).getClass();
-        radialProgress2.d = zsb.u0(i5);
+        int i5 = ctb.se;
+        yl5 yl5Var = this.a;
+        ((o) yl5Var).getClass();
+        radialProgress2.d = ctb.u0(i5);
         radialProgress2.draw(canvas);
         canvas.save();
         canvas.translate(this.E, this.F);
-        int i6 = zsb.le;
-        ((o) xl5Var).getClass();
-        int u0 = zsb.u0(i6);
-        int i7 = zsb.me;
-        ((o) xl5Var).getClass();
-        int u02 = zsb.u0(i7);
-        int i8 = zsb.oe;
-        ((o) xl5Var).getClass();
-        int u03 = zsb.u0(i8);
-        ((o) xl5Var).getClass();
-        int u04 = zsb.u0(i8);
-        int i9 = zsb.ne;
-        ((o) xl5Var).getClass();
-        int u05 = zsb.u0(i9);
-        i3a i3aVar = this.f;
-        i3aVar.f(u0, u02, u03, u04, u05);
-        i3aVar.b(canvas);
+        int i6 = ctb.le;
+        ((o) yl5Var).getClass();
+        int u0 = ctb.u0(i6);
+        int i7 = ctb.me;
+        ((o) yl5Var).getClass();
+        int u02 = ctb.u0(i7);
+        int i8 = ctb.oe;
+        ((o) yl5Var).getClass();
+        int u03 = ctb.u0(i8);
+        ((o) yl5Var).getClass();
+        int u04 = ctb.u0(i8);
+        int i9 = ctb.ne;
+        ((o) yl5Var).getClass();
+        int u05 = ctb.u0(i9);
+        l3a l3aVar = this.f;
+        l3aVar.f(u0, u02, u03, u04, u05);
+        l3aVar.b(canvas);
         canvas.restore();
         if (this.y != null) {
             canvas.save();
@@ -278,7 +278,7 @@ public final class au extends View implements qr3, arb {
             this.x.w = this.F - gl.M(16.0f);
             aw awVar = this.x;
             canvas.translate(awVar.s, awVar.w);
-            o.s(xl5Var, canvas, this, 0);
+            o.s(yl5Var, canvas, this, 0);
             this.x.d(canvas, this);
             canvas.restore();
             i10 = 1;
@@ -292,7 +292,7 @@ public final class au extends View implements qr3, arb {
             awVar3.s = i12;
             awVar3.w = i11;
             canvas.translate(i12, i11);
-            o.s(xl5Var, canvas, this, i10);
+            o.s(yl5Var, canvas, this, i10);
             this.c.d(canvas, this);
             canvas.restore();
             i10++;
@@ -305,18 +305,18 @@ public final class au extends View implements qr3, arb {
             int i14 = this.s;
             awVar4.w = i11 + i14;
             canvas.translate(i13, i11 + i14);
-            o.s(xl5Var, canvas, this, i10);
+            o.s(yl5Var, canvas, this, i10);
             this.d.d(canvas, this);
             canvas.restore();
         }
-        o.r(canvas, xl5Var, this.L, getMeasuredHeight());
+        o.r(canvas, yl5Var, this.L, getMeasuredHeight());
     }
 
     @Override
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(ue6.M0(2131754869, null));
+        StringBuilder sb = new StringBuilder(ve6.M0(2131754869, null));
         if (this.x != null) {
             sb.append(", ");
             sb.append(this.x.d.getText());
@@ -363,14 +363,14 @@ public final class au extends View implements qr3, arb {
             if (m != null) {
                 int height = this.c.d.getHeight() + gl.M(8.0f);
                 this.s = height;
-                M2 = jm9.v(8.0f, height, M2);
+                M2 = mm9.v(8.0f, height, M2);
             }
             i3 = M2;
             TL_iv.pageBlockAudio pageblockaudio3 = this.L;
             TL_iv.RichText richText = pageblockaudio3.caption.credit;
             int i6 = this.r + this.s;
             if (this.b.H) {
-                alignment = j5b.a();
+                alignment = m5b.a();
             } else {
                 alignment = Layout.Alignment.ALIGN_NORMAL;
             }
@@ -385,7 +385,7 @@ public final class au extends View implements qr3, arb {
             }
             String w1 = this.N.w1(false);
             String y1 = this.N.y1(false);
-            int v = jm9.v(50.0f, this.G, M4);
+            int v = mm9.v(50.0f, this.G, M4);
             this.E = v;
             int M6 = (size - v) - gl.M(18.0f);
             if (TextUtils.isEmpty(y1) && TextUtils.isEmpty(w1)) {
@@ -393,16 +393,16 @@ public final class au extends View implements qr3, arb {
                 this.F = ((M4 - gl.M(30.0f)) / 2) + this.H;
             } else {
                 if (!TextUtils.isEmpty(y1) && !TextUtils.isEmpty(w1)) {
-                    spannableStringBuilder = new SpannableStringBuilder(nf4.q(w1, " - ", y1));
+                    spannableStringBuilder = new SpannableStringBuilder(of4.q(w1, " - ", y1));
                 } else if (!TextUtils.isEmpty(y1)) {
                     spannableStringBuilder = new SpannableStringBuilder(y1);
                 } else {
                     spannableStringBuilder = new SpannableStringBuilder(w1);
                 }
                 if (!TextUtils.isEmpty(w1)) {
-                    spannableStringBuilder.setSpan(new zcc(gl.o()), 0, w1.length(), 18);
+                    spannableStringBuilder.setSpan(new cdc(gl.o()), 0, w1.length(), 18);
                 }
-                CharSequence ellipsize = TextUtils.ellipsize(spannableStringBuilder, zsb.O2, M6, TextUtils.TruncateAt.END);
+                CharSequence ellipsize = TextUtils.ellipsize(spannableStringBuilder, ctb.O2, M6, TextUtils.TruncateAt.END);
                 aw awVar = new aw(this.a);
                 this.x = awVar;
                 awVar.d = new StaticLayout(ellipsize, o.g1, M6, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);

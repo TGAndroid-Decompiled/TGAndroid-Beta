@@ -1,52 +1,48 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.List;
+import android.text.TextUtils;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-public final class fz4 implements phc {
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PrivacyControlActivity;
+public final class fz4 implements Runnable {
     public final byte a;
-    public final pz4 b;
+    public final qz4 b;
 
-    public fz4(pz4 pz4Var, byte b) {
+    public fz4(qz4 qz4Var, byte b) {
         this.a = b;
-        this.b = pz4Var;
+        this.b = qz4Var;
     }
 
     @Override
-    public final void a(Object obj) {
-        TL_account.TL_birthday tL_birthday;
+    public final void run() {
         byte b = this.a;
-        pz4 pz4Var = this.b;
+        qz4 qz4Var = this.b;
         switch (b) {
             case 0:
-                ((Boolean) obj).getClass();
-                pz4Var.dismiss();
+                String str = qz4Var.g2;
+                if (!TextUtils.isEmpty(str)) {
+                    TLRPC.TL_contacts_search tL_contacts_search = new TLRPC.TL_contacts_search();
+                    tL_contacts_search.q = str;
+                    tL_contacts_search.limit = 50;
+                    qz4Var.h2 = ConnectionsManager.getInstance(qz4Var.a).sendRequest(tL_contacts_search, new wx3(qz4Var, str, (byte) 8));
+                    return;
+                }
                 return;
             case 1:
-                ArrayList arrayList = pz4Var.d2;
-                arrayList.clear();
-                arrayList.addAll((List) obj);
+                qz4Var.dismiss();
+                return;
+            case 2:
+                qz4Var.e2.O(false);
                 return;
             default:
-                TL_account.TL_birthday tL_birthday2 = (TL_account.TL_birthday) obj;
-                TL_account.updateBirthday updatebirthday = new TL_account.updateBirthday();
-                updatebirthday.flags |= 1;
-                updatebirthday.birthday = tL_birthday2;
-                TLRPC.UserFull Y1 = fg7.s1(pz4Var.a).Y1(yfc.h(pz4Var.a).e());
-                if (Y1 != null) {
-                    tL_birthday = Y1.birthday;
-                    Y1.flags2 |= 32;
-                    Y1.birthday = tL_birthday2;
-                } else {
-                    tL_birthday = null;
+                e eVar = qz4Var.n1;
+                if (eVar != 0) {
+                    ?? obj = new Object();
+                    obj.a = true;
+                    eVar.showAsSheet(new PrivacyControlActivity(11, false), obj);
+                    return;
                 }
-                ConnectionsManager.getInstance(pz4Var.a).sendRequest(updatebirthday, new qn0(pz4Var, Y1, tL_birthday, (byte) 27), 1024);
-                fg7.s1(pz4Var.a).j2();
-                fg7.s1(pz4Var.a).v4(0L, "BIRTHDAY_SETUP");
-                kr7.f(pz4Var.a).k(108, new Object[0]);
-                pz4Var.e2.O(true);
                 return;
         }
     }

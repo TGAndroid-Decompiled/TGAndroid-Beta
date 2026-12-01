@@ -1,12 +1,17 @@
 package defpackage;
+public final class y0e implements gv7 {
+    public static final y0e a = new Object();
 
-import java.util.List;
-public abstract class y0e {
-    public static String a(String str) {
-        if (str != null) {
-            return thb.s(new thb(str, (List) null));
+    static {
+        nsb.z(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, new mhd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
         }
-        te6.j("applicationId cannot be null");
-        return null;
+        throw new ClassCastException();
     }
 }

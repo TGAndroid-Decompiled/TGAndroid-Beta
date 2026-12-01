@@ -1,11 +1,11 @@
 package defpackage;
-public final class wy0 extends ac9 {
-    public final ac9 a;
+public final class wy0 extends dc9 {
+    public final dc9 a;
     public final xy0 b;
 
-    public wy0(xy0 xy0Var, ac9 ac9Var) {
+    public wy0(xy0 xy0Var, dc9 dc9Var) {
         this.b = xy0Var;
-        this.a = ac9Var;
+        this.a = dc9Var;
     }
 
     @Override

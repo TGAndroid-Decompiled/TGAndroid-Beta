@@ -42,12 +42,12 @@ public final class r42 implements Runnable {
                 if (!c52Var.W) {
                     float f = c52Var.y0;
                     if (f < 1.0f && c52Var.x0 == null) {
-                        qua quaVar = new qua(new vm4(f));
-                        c52Var.x0 = quaVar;
-                        rua ruaVar = new rua(1.0f);
-                        ruaVar.a(0.55f);
-                        ruaVar.b(65.0f);
-                        quaVar.m = ruaVar;
+                        tua tuaVar = new tua(new wm4(f));
+                        c52Var.x0 = tuaVar;
+                        uua uuaVar = new uua(1.0f);
+                        uuaVar.a(0.55f);
+                        uuaVar.b(65.0f);
+                        tuaVar.m = uuaVar;
                         c52Var.x0.f(0.001f);
                         c52Var.x0.b(new s10(c52Var, (byte) 3));
                         c52Var.x0.a(new tw0(c52Var, (byte) 5));

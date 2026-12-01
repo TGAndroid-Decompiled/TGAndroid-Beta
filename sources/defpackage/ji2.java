@@ -4,7 +4,7 @@ import android.graphics.Canvas;
 import android.graphics.ColorFilter;
 import android.graphics.Paint;
 import android.graphics.RectF;
-public final class ji2 extends z6b {
+public final class ji2 extends c7b {
     public final byte a;
     public boolean b;
     public long c;
@@ -109,7 +109,7 @@ public final class ji2 extends z6b {
                 }
                 float interpolation2 = q53Var2.getInterpolation(f2);
                 if (this.d) {
-                    M = nf4.A(1.0f, interpolation, gl.M(7.0f) - gl.M(2.1f), gl.M(2.1f) * interpolation);
+                    M = of4.A(1.0f, interpolation, gl.M(7.0f) - gl.M(2.1f), gl.M(2.1f) * interpolation);
                     O = (1.0f - q53Var2.getInterpolation(this.e / 2.0f)) * gl.O(1.5f);
                 } else {
                     M = ((gl.M(7.0f) - gl.M(2.1f)) * interpolation) + ((1.0f - interpolation) * gl.M(2.1f));
@@ -119,11 +119,11 @@ public final class ji2 extends z6b {
                 float O2 = gl.O(2.0f);
                 float O3 = (gl.O(0.5f) * interpolation) - (gl.O(0.5f) * interpolation2);
                 if (paint == null) {
-                    paint = zsb.d2;
+                    paint = ctb.d2;
                 }
                 Paint paint2 = (Paint) obj;
                 if (paint2 == null) {
-                    paint2 = zsb.c2;
+                    paint2 = ctb.c2;
                 }
                 if (paint.getStrokeWidth() != gl.M(0.8f)) {
                     paint.setStrokeWidth(gl.M(0.8f));
@@ -161,7 +161,7 @@ public final class ji2 extends z6b {
             default:
                 RectF rectF2 = (RectF) obj;
                 if (paint == null) {
-                    paint = zsb.d2;
+                    paint = ctb.d2;
                 }
                 if (paint.getStrokeWidth() != gl.M(2.0f)) {
                     paint.setStrokeWidth(gl.M(2.0f));

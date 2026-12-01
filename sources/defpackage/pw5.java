@@ -1,18 +1,22 @@
 package defpackage;
-public final class pw5 extends ky5 {
-    public final st4 e;
+public final class pw5 extends ly5 {
+    public static final long f = dx.a.objectFieldOffset(pw5.class.getDeclaredField("_invoked$volatile"));
+    private volatile int _invoked$volatile = 0;
+    public final tt4 e;
 
-    public pw5(st4 st4Var) {
-        this.e = st4Var;
+    public pw5(tt4 tt4Var) {
+        this.e = tt4Var;
     }
 
     @Override
     public final boolean k() {
-        return false;
+        return true;
     }
 
     @Override
     public final void l(Throwable th) {
-        this.e.invoke(th);
+        if (dx.a.compareAndSwapInt(this, f, 0, 1)) {
+            this.e.invoke(th);
+        }
     }
 }

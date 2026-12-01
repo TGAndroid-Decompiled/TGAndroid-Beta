@@ -8,7 +8,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 public final class z9 extends c4 {
-    public static final Parcelable.Creator<z9> CREATOR = new rjd((byte) 19);
+    public static final Parcelable.Creator<z9> CREATOR = new ujd((byte) 19);
     public final long a;
     public final String b;
     public final long c;
@@ -71,19 +71,19 @@ public final class z9 extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = u3f.r(parcel, 20293);
-        u3f.q(parcel, 2, 8);
+        int r = x3f.r(parcel, 20293);
+        x3f.q(parcel, 2, 8);
         parcel.writeLong(this.a);
-        u3f.l(parcel, 3, this.b);
-        u3f.q(parcel, 4, 8);
+        x3f.l(parcel, 3, this.b);
+        x3f.q(parcel, 4, 8);
         parcel.writeLong(this.c);
-        u3f.q(parcel, 5, 4);
+        x3f.q(parcel, 5, 4);
         parcel.writeInt(this.d ? 1 : 0);
-        u3f.m(parcel, 6, this.e);
-        u3f.q(parcel, 7, 4);
+        x3f.m(parcel, 6, this.e);
+        x3f.q(parcel, 7, 4);
         parcel.writeInt(this.f ? 1 : 0);
-        u3f.q(parcel, 8, 4);
+        x3f.q(parcel, 8, 4);
         parcel.writeInt(this.h ? 1 : 0);
-        u3f.s(parcel, r);
+        x3f.s(parcel, r);
     }
 }

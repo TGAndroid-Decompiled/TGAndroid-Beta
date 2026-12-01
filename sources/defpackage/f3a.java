@@ -1,21 +1,6 @@
 package defpackage;
+public interface f3a {
+    void b(m28 m28Var);
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class f3a extends TLObject {
-    public final g3a a;
-    public final TLRPC.TL_secureFile b;
-    public final String c;
-    public TLRPC.TL_inputFile d;
-    public final byte[] e;
-    public final byte[] f;
-    public byte i;
-
-    public f3a(g3a g3aVar, TLRPC.TL_secureFile tL_secureFile, String str, byte[] bArr, byte[] bArr2) {
-        this.a = g3aVar;
-        this.b = tL_secureFile;
-        this.c = str;
-        this.f = bArr;
-        this.e = bArr2;
-    }
+    void c(xxb xxbVar, n94 n94Var, nbc nbcVar);
 }

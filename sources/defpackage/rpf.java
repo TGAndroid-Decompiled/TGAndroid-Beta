@@ -1,30 +1,48 @@
 package defpackage;
+public final class rpf extends nhf {
+    public static final rpf r = new rpf(0, new Object[0]);
+    public final transient Object[] h;
+    public final transient int n;
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-public final class rpf extends k9d implements tpf {
-    public final ppf Z(fv7 fv7Var, zpf zpfVar) {
-        ppf k9dVar;
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken(this.c);
-        int i = crd.a;
-        obtain.writeStrongBinder(fv7Var);
-        obtain.writeInt(1);
-        zpfVar.writeToParcel(obtain, 0);
-        Parcel T = T(obtain, 1);
-        IBinder readStrongBinder = T.readStrongBinder();
-        if (readStrongBinder == null) {
-            k9dVar = 0;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.mlkit.vision.segmentation.subject.aidls.ISubjectSegmenter");
-            if (queryLocalInterface instanceof ppf) {
-                k9dVar = (ppf) queryLocalInterface;
-            } else {
-                k9dVar = new k9d(readStrongBinder, "com.google.mlkit.vision.segmentation.subject.aidls.ISubjectSegmenter", (byte) 8);
-            }
-        }
-        T.recycle();
-        return k9dVar;
+    public rpf(int i, Object[] objArr) {
+        super((byte) 2);
+        this.h = objArr;
+        this.n = i;
+    }
+
+    @Override
+    public final Object get(int i) {
+        dcf.a(i, this.n);
+        Object obj = this.h[i];
+        obj.getClass();
+        return obj;
+    }
+
+    @Override
+    public final int h(Object[] objArr) {
+        Object[] objArr2 = this.h;
+        int i = this.n;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override
+    public final int i() {
+        return this.n;
+    }
+
+    @Override
+    public final int j() {
+        return 0;
+    }
+
+    @Override
+    public final Object[] k() {
+        return this.h;
+    }
+
+    @Override
+    public final int size() {
+        return this.n;
     }
 }

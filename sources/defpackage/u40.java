@@ -13,7 +13,7 @@ public final class u40 {
     public static int u;
     public final AudioTrack a;
     public final c10 b;
-    public final xl6 c;
+    public final yl6 c;
     public p40 d;
     public final x40 e;
     public final boolean f;
@@ -30,25 +30,25 @@ public final class u40 {
     public int q;
     public boolean r;
 
-    public u40(AudioTrack audioTrack, c10 c10Var, xl6 xl6Var, ulb ulbVar) {
+    public u40(AudioTrack audioTrack, c10 c10Var, yl6 yl6Var, xlb xlbVar) {
         int i;
         t40 t40Var;
         this.a = audioTrack;
         this.b = c10Var;
-        this.c = xl6Var;
+        this.c = yl6Var;
         int i2 = c10Var.a;
-        boolean N = ghc.N(i2);
+        boolean N = jhc.N(i2);
         this.f = N;
         if (N) {
-            i = ghc.u(i2) * Integer.bitCount(c10Var.c);
+            i = jhc.u(i2) * Integer.bitCount(c10Var.c);
             this.g = i;
         } else {
             i = -1;
             this.g = -1;
         }
-        this.e = new x40(new l25(this), ulbVar, audioTrack, c10Var.a, i, c10Var.f);
-        if (Build.VERSION.SDK_INT >= 24 && xl6Var != null) {
-            this.d = new p40(audioTrack, xl6Var);
+        this.e = new x40(new m25(this), xlbVar, audioTrack, c10Var.a, i, c10Var.f);
+        if (Build.VERSION.SDK_INT >= 24 && yl6Var != null) {
+            this.d = new p40(audioTrack, yl6Var);
         }
         if (c()) {
             t40Var = new t40(this);
@@ -66,7 +66,7 @@ public final class u40 {
         if (this.f) {
             long j = this.k;
             long j2 = this.g;
-            String str = ghc.a;
+            String str = jhc.a;
             return ((j + j2) - 1) / j2;
         }
         return this.l;
@@ -99,10 +99,10 @@ public final class u40 {
         }
     }
 
-    public final void f(uk8 uk8Var) {
+    public final void f(wk8 wk8Var) {
         LogSessionId logSessionId;
         if (Build.VERSION.SDK_INT >= 31) {
-            LogSessionId a = uk8Var.a();
+            LogSessionId a = wk8Var.a();
             logSessionId = LogSessionId.LOG_SESSION_ID_NONE;
             if (!a.equals(logSessionId)) {
                 this.a.setLogSessionId(a);
@@ -113,7 +113,7 @@ public final class u40 {
     public final boolean g(long j, int i, ByteBuffer byteBuffer) {
         AudioTrack audioTrack;
         int write;
-        xl6 xl6Var;
+        yl6 yl6Var;
         w40 w40Var;
         g00 g00Var;
         boolean z;
@@ -139,7 +139,7 @@ public final class u40 {
             } else {
                 boolean z5 = this.r;
                 audioTrack = audioTrack2;
-                if (b > ghc.b0(a(), audioTrack2.getSampleRate(), 1000000L, RoundingMode.UP)) {
+                if (b > jhc.b0(a(), audioTrack2.getSampleRate(), 1000000L, RoundingMode.UP)) {
                     z = true;
                 } else {
                     z = false;
@@ -211,7 +211,7 @@ public final class u40 {
             if ((Build.VERSION.SDK_INT >= 24 && write == -6) || write == -32) {
                 z4 = true;
             }
-            if (z4 && (xl6Var = this.c) != null && (g00Var = (w40Var = (w40) xl6Var.b).h) != null) {
+            if (z4 && (yl6Var = this.c) != null && (g00Var = (w40Var = (w40) yl6Var.b).h) != null) {
                 d00 d00Var = d00.f;
                 w40Var.g = d00Var;
                 g00Var.n(d00Var);

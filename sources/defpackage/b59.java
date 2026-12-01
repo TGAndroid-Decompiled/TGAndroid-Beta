@@ -1,4 +1,10 @@
 package defpackage;
-public interface b59 {
-    void a(a59 a59Var, int i);
+public final class b59 {
+    public final String a;
+    public final String b;
+
+    public b59(j5 j5Var) {
+        this.a = j5Var.a;
+        this.b = j5Var.b;
+    }
 }

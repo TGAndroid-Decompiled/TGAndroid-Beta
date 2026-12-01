@@ -1,25 +1,43 @@
 package defpackage;
-public final class d2f extends f1f {
-    @Override
-    public final void a(txe txeVar, txe txeVar2, long j) {
-        qze qzeVar = (qze) oaf.l(txeVar, j);
-        qze qzeVar2 = (qze) oaf.l(txeVar2, j);
-        int size = qzeVar.size();
-        int size2 = qzeVar2.size();
-        if (size > 0 && size2 > 0) {
-            if (!qzeVar.zza()) {
-                qzeVar = qzeVar.zza(size2 + size);
+public abstract class d2f {
+    public static final int a(int i, int i2, int i3) {
+        if (i3 > 0) {
+            if (i < i2) {
+                int i4 = i2 % i3;
+                if (i4 < 0) {
+                    i4 += i3;
+                }
+                int i5 = i % i3;
+                if (i5 < 0) {
+                    i5 += i3;
+                }
+                int i6 = (i4 - i5) % i3;
+                if (i6 < 0) {
+                    i6 += i3;
+                }
+                return i2 - i6;
             }
-            qzeVar.addAll(qzeVar2);
+        } else if (i3 < 0) {
+            if (i > i2) {
+                int i7 = -i3;
+                int i8 = i % i7;
+                if (i8 < 0) {
+                    i8 += i7;
+                }
+                int i9 = i2 % i7;
+                if (i9 < 0) {
+                    i9 += i7;
+                }
+                int i10 = (i8 - i9) % i7;
+                if (i10 < 0) {
+                    i10 += i7;
+                }
+                return i10 + i2;
+            }
+        } else {
+            ue6.j("Step is zero.");
+            return 0;
         }
-        if (size > 0) {
-            qzeVar2 = qzeVar;
-        }
-        oaf.d(j, txeVar, qzeVar2);
-    }
-
-    @Override
-    public final void b(long j, Object obj) {
-        ((qze) oaf.l(obj, j)).zzb();
+        return i2;
     }
 }

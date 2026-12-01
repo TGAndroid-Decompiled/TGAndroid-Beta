@@ -1,58 +1,105 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class xxa extends AnimatorListenerAdapter {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class xxa implements RequestDelegate {
     public final byte a;
-    public final x78 b;
-    public final tza c;
+    public final wza b;
 
-    public xxa(tza tzaVar, int i, x78 x78Var) {
-        this.c = tzaVar;
-        this.a = i;
-        this.b = x78Var;
+    public xxa(wza wzaVar, byte b) {
+        this.a = b;
+        this.b = wzaVar;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        int i;
-        int i2;
-        int i3;
-        tza tzaVar = this.c;
-        tzaVar.J1();
-        dya dyaVar = tzaVar.X1;
-        int i4 = 8;
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
         byte b = this.a;
-        if (b == 0) {
-            i = 0;
-        } else {
-            i = 8;
-        }
-        dyaVar.setVisibility(i);
-        dya dyaVar2 = tzaVar.j2;
-        if (b == 1) {
-            i2 = 0;
-        } else {
-            i2 = 8;
-        }
-        dyaVar2.setVisibility(i2);
-        dya dyaVar3 = tzaVar.s2;
-        if (b == 2) {
-            i3 = 0;
-        } else {
-            i3 = 8;
-        }
-        dyaVar3.setVisibility(i3);
-        dya dyaVar4 = tzaVar.u2;
-        if (b == 3) {
-            i4 = 0;
-        }
-        dyaVar4.setVisibility(i4);
-        tzaVar.w2();
-        tzaVar.T2 = null;
-        x78 x78Var = this.b;
-        if (x78Var != null) {
-            x78Var.run();
+        final wza wzaVar = this.b;
+        switch (b) {
+            case 0:
+                wzaVar.getClass();
+                gl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        TLObject tLObject2 = tLObject;
+                        wza wzaVar2 = wzaVar;
+                        switch (b2) {
+                            case 0:
+                                hwa hwaVar = wzaVar2.o3;
+                                wzaVar2.l3 = false;
+                                if (tLObject2 instanceof TLRPC.PaymentForm) {
+                                    TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) tLObject2;
+                                    fg7.s1(wzaVar2.a).j4(paymentForm.users, false);
+                                    wzaVar2.m3 = paymentForm;
+                                    gl.r(hwaVar);
+                                    gl.d3(hwaVar);
+                                    return;
+                                }
+                                h31 Z = wzaVar2.j().Z(tL_error2);
+                                Z.u = true;
+                                Z.j();
+                                return;
+                            default:
+                                wzaVar2.l3 = false;
+                                if (tLObject2 instanceof TLRPC.PaymentForm) {
+                                    TLRPC.PaymentForm paymentForm2 = (TLRPC.PaymentForm) tLObject2;
+                                    fg7.s1(wzaVar2.a).j4(paymentForm2.users, false);
+                                    wzaVar2.m3 = paymentForm2;
+                                    wzaVar2.Z1();
+                                    return;
+                                }
+                                h31 Z2 = wzaVar2.j().Z(tL_error2);
+                                Z2.u = true;
+                                Z2.j();
+                                return;
+                        }
+                    }
+                });
+                return;
+            default:
+                gl.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        TLObject tLObject2 = tLObject;
+                        wza wzaVar2 = wzaVar;
+                        switch (b2) {
+                            case 0:
+                                hwa hwaVar = wzaVar2.o3;
+                                wzaVar2.l3 = false;
+                                if (tLObject2 instanceof TLRPC.PaymentForm) {
+                                    TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) tLObject2;
+                                    fg7.s1(wzaVar2.a).j4(paymentForm.users, false);
+                                    wzaVar2.m3 = paymentForm;
+                                    gl.r(hwaVar);
+                                    gl.d3(hwaVar);
+                                    return;
+                                }
+                                h31 Z = wzaVar2.j().Z(tL_error2);
+                                Z.u = true;
+                                Z.j();
+                                return;
+                            default:
+                                wzaVar2.l3 = false;
+                                if (tLObject2 instanceof TLRPC.PaymentForm) {
+                                    TLRPC.PaymentForm paymentForm2 = (TLRPC.PaymentForm) tLObject2;
+                                    fg7.s1(wzaVar2.a).j4(paymentForm2.users, false);
+                                    wzaVar2.m3 = paymentForm2;
+                                    wzaVar2.Z1();
+                                    return;
+                                }
+                                h31 Z2 = wzaVar2.j().Z(tL_error2);
+                                Z2.u = true;
+                                Z2.j();
+                                return;
+                        }
+                    }
+                });
+                return;
         }
     }
 }

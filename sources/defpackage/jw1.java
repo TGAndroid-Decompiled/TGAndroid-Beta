@@ -16,8 +16,8 @@ public final class jw1 implements Runnable {
     public final Object f;
     public final Object h;
 
-    public jw1(ui7 ui7Var, long j, ArrayList arrayList, boolean z, int i, int i2) {
-        this.f = ui7Var;
+    public jw1(vi7 vi7Var, long j, ArrayList arrayList, boolean z, int i, int i2) {
+        this.f = vi7Var;
         this.b = j;
         this.h = arrayList;
         this.c = z;
@@ -50,7 +50,7 @@ public final class jw1 implements Runnable {
                 }
                 return;
             case 1:
-                ((ui7) obj2).Q0(this.d, this.e, this.b, (ArrayList) obj, this.c);
+                ((vi7) obj2).Q0(this.d, this.e, this.b, (ArrayList) obj, this.c);
                 return;
             default:
                 TLObject tLObject = (TLObject) obj2;
@@ -68,19 +68,19 @@ public final class jw1 implements Runnable {
                 }
                 boolean z2 = this.c;
                 long j = this.b;
-                if (tL_starGiftUnique == null || mx7.n(tL_starGiftUnique) != z2 || (z2 && j != 0 && tL_starGiftUnique.getResellAmount(oj.b).b != j)) {
+                if (tL_starGiftUnique == null || px7.n(tL_starGiftUnique) != z2 || (z2 && j != 0 && tL_starGiftUnique.getResellAmount(oj.b).b != j)) {
                     int i3 = this.e + 1;
-                    if (i3 < mx7.b.length) {
+                    if (i3 < px7.b.length) {
                         gl.e3(new iw1(i2, i3, j, str, z2), iArr[i3]);
                         return;
                     }
                 }
                 if (tL_starGiftUnique != null) {
                     c.D(i2).B().i(tL_starGiftUnique);
-                    f2b.v(i2, false).b0(tL_starGiftUnique);
-                    ArrayList arrayList = fi9.c0;
+                    i2b.v(i2, false).b0(tL_starGiftUnique);
+                    ArrayList arrayList = ii9.c0;
                     if (!TextUtils.isEmpty(tL_starGiftUnique.slug)) {
-                        boolean n = mx7.n(tL_starGiftUnique);
+                        boolean n = px7.n(tL_starGiftUnique);
                         ArrayList arrayList2 = new ArrayList(arrayList);
                         int size = arrayList2.size();
                         int i4 = 0;
@@ -88,27 +88,27 @@ public final class jw1 implements Runnable {
                             Object obj3 = arrayList2.get(i4);
                             i4++;
                             WeakReference weakReference = (WeakReference) obj3;
-                            wh9 wh9Var = (wh9) weakReference.get();
-                            if (wh9Var == null) {
+                            zh9 zh9Var = (zh9) weakReference.get();
+                            if (zh9Var == null) {
                                 arrayList.remove(weakReference);
                             } else {
-                                ArrayList arrayList3 = wh9Var.e;
-                                if (wh9Var.a == i2) {
-                                    if (wh9Var.b.contains(Long.valueOf(tL_starGiftUnique.gift_id))) {
+                                ArrayList arrayList3 = zh9Var.e;
+                                if (zh9Var.a == i2) {
+                                    if (zh9Var.b.contains(Long.valueOf(tL_starGiftUnique.gift_id))) {
                                         int i5 = 0;
                                         while (true) {
                                             if (i5 < arrayList3.size()) {
                                                 TL_stars.TL_starGiftUnique tL_starGiftUnique2 = (TL_stars.TL_starGiftUnique) arrayList3.get(i5);
                                                 if (!tL_starGiftUnique.slug.equals(tL_starGiftUnique2.slug)) {
                                                     i5++;
-                                                } else if (mx7.n(tL_starGiftUnique2)) {
+                                                } else if (px7.n(tL_starGiftUnique2)) {
                                                     if (!n) {
-                                                        wh9Var.q(tL_starGiftUnique2);
+                                                        zh9Var.q(tL_starGiftUnique2);
                                                     } else {
                                                         arrayList3.set(i5, tL_starGiftUnique);
-                                                        phc phcVar = wh9Var.d;
-                                                        if (phcVar != null) {
-                                                            phcVar.a(Boolean.FALSE);
+                                                        shc shcVar = zh9Var.d;
+                                                        if (shcVar != null) {
+                                                            shcVar.a(Boolean.FALSE);
                                                         }
                                                     }
                                                 }

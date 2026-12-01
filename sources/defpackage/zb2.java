@@ -68,10 +68,10 @@ public final class zb2 extends AnimatorListenerAdapter {
     public final void onAnimationStart(Animator animator) {
         switch (this.a) {
             case 0:
-                vc9 vc9Var = this.b.a;
+                yc9 yc9Var = this.b.a;
                 return;
             default:
-                vc9 vc9Var2 = this.b.b;
+                yc9 yc9Var2 = this.b.b;
                 return;
         }
     }

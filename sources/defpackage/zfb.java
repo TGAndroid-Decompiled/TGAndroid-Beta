@@ -1,32 +1,43 @@
 package defpackage;
-public final class zfb implements om4 {
-    public final rgb a;
 
-    public zfb(rgb rgbVar) {
-        this.a = rgbVar;
+import android.content.Context;
+import org.telegram.messenger.Utilities;
+public final class zfb extends jt3 {
+    public final ugb c0;
+
+    public zfb(ugb ugbVar, Context context, boolean z) {
+        super(context, z);
+        this.c0 = ugbVar;
     }
 
     @Override
-    public final void setInvert(float f) {
-        boolean z;
-        rgb rgbVar = this.a;
-        qgb qgbVar = rgbVar.n;
-        int i = (f > 0.5f ? 1 : (f == 0.5f ? 0 : -1));
-        boolean z2 = false;
-        if (i > 0) {
-            z = true;
+    public final void k0(boolean z) {
+        ugb ugbVar = this.c0;
+        ugbVar.p1.b(ugbVar.d1.getText());
+        ugbVar.p1.a(false, z, ugbVar.l0);
+    }
+
+    @Override
+    public final void receivedAmplitude(double d) {
+        la9 la9Var = this.c0.P0;
+        if (la9Var != null) {
+            la9Var.h0 = Utilities.i((float) (d / 1800.0d), 1.0f, 0.0f);
+        }
+    }
+
+    @Override
+    public final void toggleDual() {
+        int i;
+        super.toggleDual();
+        ugb ugbVar = this.c0;
+        ugbVar.G0.setValue(isDual());
+        syb sybVar = ugbVar.G0;
+        if (isDual()) {
+            i = 2131754882;
         } else {
-            z = false;
+            i = 2131754883;
         }
-        gl.k3(qgbVar, z);
-        qgb qgbVar2 = rgbVar.n;
-        if (i > 0) {
-            z2 = true;
-        }
-        gl.n3(qgbVar2, z2);
-    }
-
-    @Override
-    public final void invalidate() {
+        sybVar.setContentDescription(ve6.M0(i, null));
+        ugbVar.e0(ugbVar.B());
     }
 }

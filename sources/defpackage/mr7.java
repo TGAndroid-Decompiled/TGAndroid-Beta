@@ -1,42 +1,39 @@
 package defpackage;
 
-import android.app.PendingIntent;
-import android.os.Bundle;
-import androidx.core.graphics.drawable.IconCompat;
-public final class mr7 {
-    public final Bundle a;
-    public IconCompat b;
-    public final je9[] c;
-    public final boolean d;
-    public final boolean e;
-    public final byte f;
-    public final int g;
-    public final CharSequence h;
-    public final PendingIntent i;
+import java.lang.ref.WeakReference;
+public final class mr7 implements jr7 {
+    public final nr7 a;
+    public final WeakReference b;
+    public final int c;
 
-    public mr7(IconCompat iconCompat, CharSequence charSequence, PendingIntent pendingIntent, Bundle bundle, je9[] je9VarArr, boolean z, int i, boolean z2) {
-        this.e = true;
-        this.b = iconCompat;
-        if (iconCompat != null && iconCompat.i() == 2) {
-            this.g = iconCompat.g();
-        }
-        this.h = xr7.c(charSequence);
-        this.i = pendingIntent;
-        this.a = bundle;
-        this.c = je9VarArr;
-        this.d = z;
-        this.f = i;
-        this.e = z2;
+    public mr7(nr7 nr7Var, jr7 jr7Var) {
+        this.a = nr7Var;
+        this.b = new WeakReference(jr7Var);
+        this.c = System.identityHashCode(jr7Var);
     }
 
-    public final IconCompat a() {
-        int i;
-        IconCompat iconCompat = this.b;
-        if (iconCompat == null && (i = this.g) != 0) {
-            IconCompat e = IconCompat.e(null, "", i);
-            this.b = e;
-            return e;
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        jr7 jr7Var = (jr7) this.b.get();
+        if (jr7Var != null) {
+            jr7Var.didReceivedNotification(i, i2, objArr);
+        } else {
+            this.a.n(this, i);
         }
-        return iconCompat;
+    }
+
+    public final boolean equals(Object obj) {
+        jr7 jr7Var;
+        if (this != obj) {
+            if ((obj instanceof mr7) && (jr7Var = (jr7) this.b.get()) != null && jr7Var == ((mr7) obj).b.get()) {
+                return true;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return this.c;
     }
 }

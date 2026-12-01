@@ -8,7 +8,7 @@ public final class ka0 {
         if (str2 != null) {
             this.b = str2;
         } else {
-            p5d.j("Null version");
+            s5d.j("Null version");
             throw null;
         }
     }

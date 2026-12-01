@@ -1,5 +1,5 @@
 package defpackage;
-public final class pf1 implements ta9, f15 {
+public final class pf1 implements wa9, g15 {
     public final kg1 a;
 
     @Override

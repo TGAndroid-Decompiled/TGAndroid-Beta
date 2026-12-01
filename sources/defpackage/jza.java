@@ -1,36 +1,41 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-public final class jza extends k51 {
-    public final vsb Q;
-    public String R;
-    public int S;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class jza extends Drawable {
+    public final float a;
+    public final Paint b;
 
-    public jza(Context context, vsb vsbVar) {
-        super(context);
-        this.Q = vsbVar;
-        xtb.X(this, zsb.G6, vsbVar);
-        setTextSize(1, 14.0f);
-        setPadding(0, gl.M(4.0f), 0, gl.M(4.0f));
+    public jza(float f, int i) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.a = f;
+        paint.setColor(i);
     }
 
-    public final void e(String str, int i, jwa jwaVar) {
-        n79 n79Var;
-        if (str == this.R && this.S == i) {
-            return;
-        }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(yw3.m(str, getPaint().getFontMetricsInt(), false, null, 0));
-        SpannableStringBuilder append = spannableStringBuilder.append((CharSequence) " ");
-        String I0 = bc.I0(i);
-        if (jwaVar != null) {
-            n79Var = new n79(this, jwaVar, i, (byte) 13);
-        } else {
-            n79Var = null;
-        }
-        append.append((CharSequence) l51.b(I0, n79Var, this.Q, null));
-        setText(spannableStringBuilder);
-        this.R = str;
-        this.S = i;
+    @Override
+    public final void draw(Canvas canvas) {
+        RectF rectF = gl.P;
+        rectF.set(getBounds());
+        Paint paint = this.b;
+        float f = this.a;
+        canvas.drawRoundRect(rectF, f, f, paint);
+        gl.Q(canvas, rectF, f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

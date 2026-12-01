@@ -1,44 +1,48 @@
 package defpackage;
+public final class ps8 implements fnc {
+    public int a = 0;
+    public byte b;
+    public final rs8 c;
 
-import android.animation.ValueAnimator;
-public final class ps8 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final us8 b;
-
-    public ps8(us8 us8Var, byte b) {
-        this.a = b;
-        this.b = us8Var;
+    public ps8(rs8 rs8Var) {
+        this.c = rs8Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        us8 us8Var = this.b;
-        switch (b) {
-            case 0:
-                us8Var.G = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                us8Var.invalidate();
-                return;
-            case 1:
-                us8Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float M = us8Var.J + gl.M(28.0f);
-                float M2 = us8Var.K + gl.M(52.0f);
-                float f = us8Var.E;
-                us8Var.H = M - (M * f);
-                us8Var.I = M2 - (f * M2);
-                us8Var.invalidate();
-                return;
-            case 2:
-                us8Var.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                int M3 = (gl.q.x - gl.M(36.0f)) - gl.M(52.0f);
-                ss8 ss8Var = us8Var.c;
-                ss8Var.getLayoutParams().width = gl.M(52.0f) + ((int) (M3 * us8Var.F));
-                ss8Var.requestLayout();
-                return;
-            default:
-                us8Var.s = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                us8Var.e();
-                return;
+    public final void a(int i) {
+        int i2 = this.a;
+        rs8 rs8Var = this.c;
+        ?? r2 = rs8Var.E;
+        if (i2 == 0) {
+            if (i <= r2) {
+                rs8Var.n = (byte) 1;
+            } else {
+                rs8Var.n = (byte) 2;
+            }
+            rs8Var.b();
+        } else if (i <= r2) {
+            this.b = (byte) 1;
+        } else {
+            this.b = (byte) 2;
+        }
+    }
+
+    @Override
+    public final void b(float f, int i, int i2) {
+        rs8 rs8Var = this.c;
+        rs8Var.y = i;
+        rs8Var.x = f;
+        rs8Var.d();
+    }
+
+    @Override
+    public final void c(int i) {
+        this.a = i;
+        if (i == 0) {
+            byte b = this.b;
+            rs8 rs8Var = this.c;
+            rs8Var.n = b;
+            rs8Var.b();
         }
     }
 }

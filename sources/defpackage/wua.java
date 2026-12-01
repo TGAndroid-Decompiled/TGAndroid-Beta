@@ -1,94 +1,95 @@
 package defpackage;
 
-import android.graphics.Color;
-public final class wua {
-    public final String a;
-    public final int b;
-    public final Integer c;
-    public final Integer d;
-    public final float e;
-    public final boolean f;
-    public final boolean g;
-    public final boolean h;
-    public final boolean i;
-    public final int j;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public final class wua implements ujb {
+    public static final Pattern h = Pattern.compile("(?:(\\d+):)?(\\d+):(\\d+)[:.](\\d+)");
+    public final boolean a;
+    public final qt3 b;
+    public LinkedHashMap d;
+    public float e = -3.4028235E38f;
+    public float f = -3.4028235E38f;
+    public final m28 c = new m28();
 
-    public wua(String str, int i, Integer num, Integer num2, float f, boolean z, boolean z2, boolean z3, boolean z4, int i2) {
-        this.a = str;
-        this.b = i;
-        this.c = num;
-        this.d = num2;
-        this.e = f;
-        this.f = z;
-        this.g = z2;
-        this.h = z3;
-        this.i = z4;
-        this.j = i2;
+    public wua(List list) {
+        if (list != null && !list.isEmpty()) {
+            this.a = true;
+            String r = jhc.r((byte[]) list.get(0));
+            x1f.f(r.startsWith("Format:"));
+            qt3 a = qt3.a(r);
+            a.getClass();
+            this.b = a;
+            b(new m28((byte[]) list.get(1)), StandardCharsets.UTF_8);
+            return;
+        }
+        this.a = false;
+        this.b = null;
     }
 
-    public static int a(String str) {
-        boolean z;
-        try {
-            int parseInt = Integer.parseInt(str.trim());
-            switch (parseInt) {
-                case 1:
-                case 2:
-                case 3:
-                case 4:
-                case 5:
-                case 6:
-                case 7:
-                case 8:
-                case 9:
-                    z = true;
+    public static int a(long j, ArrayList arrayList, ArrayList arrayList2) {
+        int i;
+        ArrayList arrayList3;
+        int size = arrayList.size() - 1;
+        while (true) {
+            if (size >= 0) {
+                if (((Long) arrayList.get(size)).longValue() == j) {
+                    return size;
+                }
+                if (((Long) arrayList.get(size)).longValue() < j) {
+                    i = size + 1;
                     break;
-                default:
-                    z = false;
-                    break;
+                }
+                size--;
+            } else {
+                i = 0;
+                break;
             }
-            if (z) {
-                return parseInt;
-            }
-        } catch (NumberFormatException unused) {
         }
-        pp1.s("Ignoring unknown alignment: ", str, "SsaStyle");
-        return -1;
+        arrayList.add(i, Long.valueOf(j));
+        if (i == 0) {
+            arrayList3 = new ArrayList();
+        } else {
+            arrayList3 = new ArrayList((Collection) arrayList2.get(i - 1));
+        }
+        arrayList2.add(i, arrayList3);
+        return i;
     }
 
-    public static boolean b(String str) {
-        try {
-            int parseInt = Integer.parseInt(str);
-            if (parseInt != 1 && parseInt != -1) {
-                return false;
-            }
-            return true;
-        } catch (NumberFormatException e) {
-            xkd.g("SsaStyle", "Failed to parse boolean value: '" + str + "'", e);
-            return false;
+    public static long c(String str) {
+        Matcher matcher = h.matcher(str.trim());
+        if (!matcher.matches()) {
+            return -9223372036854775807L;
         }
+        String group = matcher.group(1);
+        String str2 = jhc.a;
+        return (Long.parseLong(matcher.group(4)) * 10000) + (Long.parseLong(matcher.group(3)) * 1000000) + (Long.parseLong(matcher.group(2)) * 60000000) + (Long.parseLong(group) * 3600000000L);
     }
 
-    public static Integer c(String str) {
-        long parseLong;
-        boolean z;
-        try {
-            if (str.startsWith("&H")) {
-                parseLong = Long.parseLong(str.substring(2), 16);
-            } else {
-                parseLong = Long.parseLong(str);
-            }
-            if (parseLong <= 4294967295L) {
-                z = true;
-            } else {
-                z = false;
-            }
-            u1f.f(z);
-            int b = sve.b(((parseLong >> 24) & 255) ^ 255);
-            int b2 = sve.b((parseLong >> 16) & 255);
-            return Integer.valueOf(Color.argb(b, sve.b(parseLong & 255), sve.b((parseLong >> 8) & 255), b2));
-        } catch (IllegalArgumentException e) {
-            xkd.g("SsaStyle", "Failed to parse color expression: '" + str + "'", e);
-            return null;
-        }
+    @Override
+    public final void B(byte[] r44, int r45, int r46, defpackage.tjb r47, defpackage.ru2 r48) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wua.B(byte[], int, int, tjb, ru2):void");
+    }
+
+    @Override
+    public final int L() {
+        return 1;
+    }
+
+    public final void b(defpackage.m28 r39, java.nio.charset.Charset r40) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wua.b(m28, java.nio.charset.Charset):void");
+    }
+
+    @Override
+    public final kjb s(int i, int i2, byte[] bArr) {
+        return mm9.c(this, bArr, i2);
+    }
+
+    @Override
+    public final void reset() {
     }
 }

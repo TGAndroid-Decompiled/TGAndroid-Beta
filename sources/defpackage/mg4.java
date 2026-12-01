@@ -1,23 +1,31 @@
 package defpackage;
-public final class mg4 implements Runnable {
-    public final byte a;
-    public final lh4 b;
 
-    public mg4(lh4 lh4Var, byte b) {
+import org.telegram.tgnet.tl.TL_chatlists;
+public final class mg4 implements shc {
+    public final byte a;
+    public final mh4 b;
+
+    public mg4(mh4 mh4Var, byte b) {
         this.a = b;
-        this.b = lh4Var;
+        this.b = mh4Var;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj) {
         byte b = this.a;
-        lh4 lh4Var = this.b;
+        mh4 mh4Var = this.b;
         switch (b) {
             case 0:
-                lh4Var.o0();
+                Boolean bool = (Boolean) obj;
+                mh4Var.finishFragment();
                 return;
+            case 1:
+            case 3:
+                mh4Var.r0((TL_chatlists.TL_exportedChatlistInvite) obj);
+                return;
+            case 2:
             default:
-                lh4Var.n0();
+                mh4Var.q0((TL_chatlists.TL_exportedChatlistInvite) obj);
                 return;
         }
     }

@@ -1,70 +1,70 @@
 package defpackage;
 
 import java.util.List;
-public final class fd0 implements k94 {
+public final class fd0 implements l94 {
     public final byte a;
-    public final j28 b;
-    public final hra c;
+    public final m28 b;
+    public final kra c;
 
     public fd0(byte b) {
         this.a = b;
         switch (b) {
             case 1:
-                this.b = new j28(4);
-                this.c = new hra(-1, -1, "image/webp");
+                this.b = new m28(4);
+                this.c = new kra(-1, -1, "image/webp");
                 return;
             default:
-                this.b = new j28(4);
-                this.c = new hra(-1, -1, "image/avif");
+                this.b = new m28(4);
+                this.c = new kra(-1, -1, "image/avif");
                 return;
         }
     }
 
     @Override
-    public final k94 a() {
+    public final l94 a() {
         byte b = this.a;
         return this;
     }
 
     @Override
-    public final int b(l94 l94Var, h21 h21Var) {
+    public final int b(m94 m94Var, h21 h21Var) {
         byte b = this.a;
-        hra hraVar = this.c;
+        kra kraVar = this.c;
         switch (b) {
             case 0:
-                return hraVar.b(l94Var, h21Var);
+                return kraVar.b(m94Var, h21Var);
             default:
-                return hraVar.b(l94Var, h21Var);
+                return kraVar.b(m94Var, h21Var);
         }
     }
 
     @Override
-    public final boolean c(l94 l94Var) {
+    public final boolean c(m94 m94Var) {
         byte b = this.a;
-        j28 j28Var = this.b;
+        m28 m28Var = this.b;
         switch (b) {
             case 0:
-                ic3 ic3Var = (ic3) l94Var;
+                ic3 ic3Var = (ic3) m94Var;
                 ic3Var.a(4, false);
-                j28Var.K(4);
-                ic3Var.d(j28Var.a, 0, 4, false);
-                if (j28Var.C() == 1718909296) {
-                    j28Var.K(4);
-                    ic3Var.d(j28Var.a, 0, 4, false);
-                    if (j28Var.C() == 1635150182) {
+                m28Var.K(4);
+                ic3Var.d(m28Var.a, 0, 4, false);
+                if (m28Var.C() == 1718909296) {
+                    m28Var.K(4);
+                    ic3Var.d(m28Var.a, 0, 4, false);
+                    if (m28Var.C() == 1635150182) {
                         return true;
                     }
                 }
                 return false;
             default:
-                j28Var.K(4);
-                ic3 ic3Var2 = (ic3) l94Var;
-                ic3Var2.d(j28Var.a, 0, 4, false);
-                if (j28Var.C() == 1380533830) {
+                m28Var.K(4);
+                ic3 ic3Var2 = (ic3) m94Var;
+                ic3Var2.d(m28Var.a, 0, 4, false);
+                if (m28Var.C() == 1380533830) {
                     ic3Var2.a(4, false);
-                    j28Var.K(4);
-                    ic3Var2.d(j28Var.a, 0, 4, false);
-                    if (j28Var.C() == 1464156752) {
+                    m28Var.K(4);
+                    ic3Var2.d(m28Var.a, 0, 4, false);
+                    if (m28Var.C() == 1464156752) {
                         return true;
                     }
                 }
@@ -75,13 +75,13 @@ public final class fd0 implements k94 {
     @Override
     public final void d(long j, long j2) {
         byte b = this.a;
-        hra hraVar = this.c;
+        kra kraVar = this.c;
         switch (b) {
             case 0:
-                hraVar.d(j, j2);
+                kraVar.d(j, j2);
                 return;
             default:
-                hraVar.d(j, j2);
+                kraVar.d(j, j2);
                 return;
         }
     }
@@ -89,20 +89,20 @@ public final class fd0 implements k94 {
     @Override
     public final List e() {
         byte b = this.a;
-        mr5 mr5Var = or5.b;
-        return zd9.e;
+        nr5 nr5Var = pr5.b;
+        return ce9.e;
     }
 
     @Override
-    public final void f(m94 m94Var) {
+    public final void f(n94 n94Var) {
         byte b = this.a;
-        hra hraVar = this.c;
+        kra kraVar = this.c;
         switch (b) {
             case 0:
-                hraVar.f(m94Var);
+                kraVar.f(n94Var);
                 return;
             default:
-                hraVar.f(m94Var);
+                kraVar.f(n94Var);
                 return;
         }
     }

@@ -1,24 +1,55 @@
 package defpackage;
-public final class fqa implements Runnable {
-    public final byte a;
-    public final ara b;
 
-    public fqa(ara araVar, byte b) {
+import android.view.View;
+public final class fqa implements View.OnClickListener {
+    public final byte a;
+    public final kqa b;
+
+    public fqa(kqa kqaVar, byte b) {
         this.a = b;
-        this.b = araVar;
+        this.b = kqaVar;
     }
 
     @Override
-    public final void run() {
+    public final void onClick(View view) {
         byte b = this.a;
-        ara araVar = this.b;
+        kqa kqaVar = this.b;
         switch (b) {
             case 0:
-                araVar.setVisibility(8);
+                if (!kqaVar.O && kqaVar.N) {
+                    kqaVar.x(true);
+                    return;
+                }
+                d6 d6Var = kqaVar.k0;
+                if (d6Var != null) {
+                    d6Var.b(-1);
+                    return;
+                }
+                return;
+            case 1:
+                if (kqaVar.s.length() != 0) {
+                    kqaVar.s.setText("");
+                } else if (kqaVar.L()) {
+                    while (kqaVar.L()) {
+                        kqaVar.W();
+                    }
+                } else if (kqaVar.Q()) {
+                    kqaVar.t();
+                }
+                kqaVar.s.requestFocus();
+                gl.F3(kqaVar.s);
                 return;
             default:
-                araVar.setVisibility(8);
-                return;
+                if (kqaVar.s.length() != 0) {
+                    kqaVar.s.setText("");
+                    return;
+                } else if (kqaVar.Q()) {
+                    kqaVar.t();
+                    return;
+                } else {
+                    kqaVar.x(true);
+                    return;
+                }
         }
     }
 }

@@ -3,13 +3,13 @@ package defpackage;
 import android.content.Context;
 import android.view.ViewPropertyAnimator;
 import android.widget.TextView;
-public final class c42 extends w7b {
+public final class c42 extends z7b {
     public final byte L = 1;
     public final Object M;
 
-    public c42(t4c t4cVar, Context context, rm4 rm4Var) {
-        super(context, rm4Var, 0, null);
-        this.M = t4cVar;
+    public c42(w4c w4cVar, Context context, sm4 sm4Var) {
+        super(context, sm4Var, 0, null);
+        this.M = w4cVar;
     }
 
     @Override
@@ -17,19 +17,19 @@ public final class c42 extends w7b {
         switch (this.L) {
             case 2:
                 super.e(z, z2);
-                t4c t4cVar = (t4c) this.M;
-                w2c w2cVar = t4cVar.n;
+                w4c w4cVar = (w4c) this.M;
+                z2c z2cVar = w4cVar.n;
                 float f = 1.0f;
                 if (z2) {
-                    ViewPropertyAnimator animate = ((TextView) w2cVar.d).animate();
+                    ViewPropertyAnimator animate = ((TextView) z2cVar.d).animate();
                     if (z) {
                         f = 0.0f;
                     }
                     animate.alpha(f).start();
                     return;
                 }
-                ((TextView) w2cVar.d).animate().cancel();
-                TextView textView = (TextView) t4cVar.n.d;
+                ((TextView) z2cVar.d).animate().cancel();
+                TextView textView = (TextView) w4cVar.n.d;
                 if (z) {
                     f = 0.0f;
                 }
@@ -55,8 +55,8 @@ public final class c42 extends w7b {
     public final void onMeasure(int i, int i2) {
         switch (this.L) {
             case 1:
-                r8a r8aVar = ((n8a) this.M).d;
-                super.onMeasure(i, vo8.f(r8aVar.e, r8aVar.n - r8aVar.r.getPaddingTop(), 1073741824));
+                u8a u8aVar = ((q8a) this.M).d;
+                super.onMeasure(i, yo8.f(u8aVar.e, u8aVar.n - u8aVar.r.getPaddingTop(), 1073741824));
                 return;
             default:
                 super.onMeasure(i, i2);
@@ -76,13 +76,13 @@ public final class c42 extends w7b {
         }
     }
 
-    public c42(int i, d73 d73Var, n8a n8aVar, Context context) {
+    public c42(int i, d73 d73Var, q8a q8aVar, Context context) {
         super(context, null, i, d73Var);
-        this.M = n8aVar;
+        this.M = q8aVar;
     }
 
-    public c42(p42 p42Var, Context context, rm4 rm4Var, vsb vsbVar) {
-        super(context, rm4Var, 1, vsbVar);
+    public c42(p42 p42Var, Context context, sm4 sm4Var, ysb ysbVar) {
+        super(context, sm4Var, 1, ysbVar);
         this.M = p42Var;
     }
 }

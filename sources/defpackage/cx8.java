@@ -1,185 +1,110 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.PointF;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import j$.time.LocalDate;
+import j$.time.Period;
 import java.util.ArrayList;
+import java.util.HashSet;
 import org.telegram.messenger.Utilities;
-import org.telegram.ui.ProfileActivity;
-public final class cx8 extends View {
-    public static final String[] s = {"🎉", "🎆", "🎈"};
-    public final ProfileActivity a;
-    public zw8 b;
-    public zw8 c;
-    public final PointF d;
-    public boolean e;
-    public boolean f;
-    public float h;
-    public long n;
-    public boolean r;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+public final class cx8 {
+    public final int a;
+    public boolean b;
+    public ex8 c;
+    public final boolean[] g;
+    public boolean i;
+    public final ArrayList d = new ArrayList();
+    public final ArrayList e = new ArrayList();
+    public final ArrayList f = new ArrayList();
+    public final ArrayList h = new ArrayList();
+    public final ArrayList j = new ArrayList();
 
-    public cx8(ProfileActivity profileActivity, zw8 zw8Var) {
-        super(profileActivity.getParentActivity());
-        this.d = new PointF();
-        this.h = 1.0f;
-        this.r = false;
-        this.a = profileActivity;
-        this.b = zw8Var;
+    public cx8(int i, int i2) {
+        boolean[] zArr = new boolean[2];
+        this.g = zArr;
+        this.a = i2;
+        if (i2 <= 0) {
+            zArr[0] = true;
+        } else {
+            ArrayList arrayList = new ArrayList();
+            HashSet hashSet = new HashSet();
+            String valueOf = String.valueOf(i2);
+            for (int i3 = 0; i3 < valueOf.length(); i3++) {
+                int charAt = valueOf.charAt(i3) - '0';
+                if (charAt >= 0 && charAt <= 9) {
+                    arrayList.add(Integer.valueOf(charAt));
+                    hashSet.add(Integer.valueOf(charAt));
+                }
+            }
+            TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName = new TLRPC.TL_inputStickerSetShortName();
+            String[] strArr = fx8.s;
+            tL_inputStickerSetShortName.short_name = "FestiveFontEmoji";
+            ov6.d0(i).m0(tL_inputStickerSetShortName, 0, false, false, new lq7(this, hashSet, arrayList, (byte) 5));
+        }
+        String str = fx8.s[Utilities.b.nextInt(3)];
+        TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName2 = new TLRPC.TL_inputStickerSetShortName();
+        tL_inputStickerSetShortName2.short_name = "EmojiAnimations";
+        ov6.d0(i).m0(tL_inputStickerSetShortName2, 0, false, false, new a65(this, str, (byte) 23));
     }
 
-    public final boolean a() {
-        zw8 zw8Var = this.b;
-        if (!zw8Var.b || this.h < 1.0f) {
-            return false;
+    public static cx8 c(int i, TLRPC.UserFull userFull, cx8 cx8Var) {
+        int i2;
+        TL_account.TL_birthday tL_birthday;
+        if (mb6.e(2) && ak0.d(userFull)) {
+            if (userFull != null && (tL_birthday = userFull.birthday) != null && (tL_birthday.flags & 1) != 0) {
+                i2 = Period.between(LocalDate.of(tL_birthday.year, tL_birthday.month, tL_birthday.day), LocalDate.now()).getYears();
+            } else {
+                i2 = 0;
+            }
+            if (cx8Var != null) {
+                if (cx8Var.a == i2) {
+                    return cx8Var;
+                }
+                cx8Var.b(false);
+            }
+            return new cx8(i, i2);
+        } else if (cx8Var != null) {
+            cx8Var.b(false);
+            return null;
+        } else {
+            return null;
         }
-        if (zw8Var.c.y() != null) {
-            this.b.c.y().I(0, false, false);
-            this.b.c.y().C(true);
-        }
-        this.r = true;
-        this.h = 0.0f;
-        invalidate();
-        return true;
     }
 
-    public final void b(zw8 zw8Var) {
-        if (this.b != zw8Var && zw8Var != null) {
-            ArrayList arrayList = zw8Var.e;
-            if (this.r) {
-                this.c = zw8Var;
+    public final void a() {
+        if (!this.b && this.f.size() >= this.e.size()) {
+            boolean[] zArr = this.g;
+            int i = 0;
+            if (zArr[0] && zArr[1]) {
+                this.b = true;
+                ArrayList arrayList = this.h;
+                int size = arrayList.size();
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    ((Runnable) obj).run();
+                }
+                arrayList.clear();
+            }
+        }
+    }
+
+    public final void b(boolean z) {
+        if (!z && !this.j.isEmpty()) {
+            this.i = true;
+            return;
+        }
+        this.h.clear();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.e;
+            if (i < arrayList.size()) {
+                ((ex8) arrayList.get(i)).K();
+                i++;
+            } else {
+                arrayList.clear();
                 return;
             }
-            if (this.f) {
-                for (int i = 0; i < this.b.e.size(); i++) {
-                    ((bx8) this.b.e.get(i)).p0(null);
-                }
-                this.f = false;
-            }
-            zw8 zw8Var2 = this.b;
-            ArrayList arrayList2 = zw8Var2.j;
-            arrayList2.remove(this);
-            if (arrayList2.isEmpty() && zw8Var2.i) {
-                zw8Var2.b(true);
-                zw8Var2.i = false;
-            }
-            this.b = zw8Var;
-            if (!this.f) {
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    ((bx8) arrayList.get(i2)).p0(this);
-                }
-                this.f = true;
-            }
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.b.j.add(this);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        if (this.f) {
-            for (int i = 0; i < this.b.e.size(); i++) {
-                ((bx8) this.b.e.get(i)).p0(null);
-            }
-            this.f = false;
-        }
-        zw8 zw8Var = this.b;
-        ArrayList arrayList = zw8Var.j;
-        arrayList.remove(this);
-        if (arrayList.isEmpty() && zw8Var.i) {
-            zw8Var.b(true);
-            zw8Var.i = false;
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        if (this.b.b) {
-            boolean z = true;
-            if (!this.f) {
-                for (int i = 0; i < this.b.e.size(); i++) {
-                    ((bx8) this.b.e.get(i)).p0(this);
-                }
-                this.f = true;
-                if (!this.e) {
-                    this.e = true;
-                    post(new xi8(this, (byte) 16));
-                }
-            }
-            if (!this.r) {
-                return;
-            }
-            long currentTimeMillis = System.currentTimeMillis();
-            this.h = Utilities.i(this.h + (((float) Utilities.k(currentTimeMillis - this.n, 20L, 0L)) / 4200.0f), 1.0f, 0.0f);
-            this.n = currentTimeMillis;
-            ProfileActivity profileActivity = this.a;
-            ou8 ou8Var = profileActivity.a;
-            int i2 = profileActivity.V2;
-            PointF pointF = this.d;
-            float f = 2.0f;
-            if (i2 >= 0) {
-                int i3 = 0;
-                while (true) {
-                    if (i3 >= ou8Var.getChildCount()) {
-                        break;
-                    }
-                    View childAt = ou8Var.getChildAt(i3);
-                    if (i2 == RecyclerView.S(childAt) && (childAt instanceof cqb)) {
-                        oua ouaVar = ((cqb) childAt).a;
-                        pointF.set(ouaVar.getX() + childAt.getX() + ou8Var.getX() + gl.M(12.0f), (ouaVar.getMeasuredHeight() / 2.0f) + ouaVar.getY() + childAt.getY() + ou8Var.getY());
-                        break;
-                    }
-                    i3++;
-                }
-            }
-            float f2 = dx3.f();
-            this.b.c.i0((getWidth() - gl.M(f2)) / 2.0f, Math.max(0.0f, pointF.y - (gl.M(f2) * 0.5f)), gl.M(f2), gl.M(f2));
-            canvas.save();
-            canvas.scale(-1.0f, 1.0f, getWidth() / 2.0f, 0.0f);
-            zw8 zw8Var = null;
-            this.b.c.h(canvas, null);
-            this.b.c.setAlpha(1.0f - ((this.h - 0.9f) / 0.1f));
-            canvas.restore();
-            int M = gl.M(110.0f);
-            int size = this.b.d.size() - 1;
-            while (size >= 0) {
-                bx8 bx8Var = (bx8) this.b.d.get(size);
-                float f3 = size;
-                float s2 = gl.s(this.h, f3, this.b.d.size(), 1.8f);
-                float f4 = M;
-                boolean z2 = z;
-                float f5 = f4 * 0.88f;
-                float c = m00.c(f5, this.b.d.size() - 1, getWidth(), f);
-                float f6 = pointF.x;
-                float f7 = f;
-                float f8 = pointF.y;
-                float f9 = ((c - f6) * s2) + (f5 * f3) + f6;
-                double d = this.h;
-                PointF pointF2 = pointF;
-                float interpolation = q53.h.getInterpolation(Utilities.i(s2 / 0.4f, 1.0f, 0.0f));
-                float f10 = (f4 / f7) * interpolation;
-                float f11 = f4 * interpolation;
-                bx8Var.i0(f9 - f10, (f8 - ((f8 + f4) * ((float) Math.pow(d, 2.0d)))) - f10, f11, f11);
-                bx8Var.h(canvas, null);
-                size--;
-                zw8Var = null;
-                pointF = pointF2;
-                z = z2;
-                f = f7;
-            }
-            zw8 zw8Var2 = zw8Var;
-            if (this.h >= 1.0f) {
-                this.r = false;
-                b(this.c);
-                this.c = zw8Var2;
-                return;
-            }
-            invalidate();
         }
     }
 }

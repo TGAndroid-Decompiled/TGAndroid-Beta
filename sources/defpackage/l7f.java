@@ -1,67 +1,53 @@
 package defpackage;
 
-import android.content.Context;
 import android.content.res.Resources;
-import android.graphics.Typeface;
-import java.io.File;
-import java.util.List;
+import android.content.res.TypedArray;
+import android.content.res.XmlResourceParser;
+import android.util.AttributeSet;
+import android.util.Log;
+import android.util.TypedValue;
+import org.xmlpull.v1.XmlPullParser;
 public abstract class l7f {
-    public static fq4 e(fq4[] fq4VarArr, int i) {
-        int i2;
-        boolean z;
-        int i3;
-        if ((i & 1) == 0) {
-            i2 = 400;
-        } else {
-            i2 = 700;
-        }
-        if ((i & 2) != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        fq4 fq4Var = null;
-        int i4 = Integer.MAX_VALUE;
-        for (fq4 fq4Var2 : fq4VarArr) {
-            int abs = Math.abs(fq4Var2.c - i2) << 1;
-            if (fq4Var2.d == z) {
-                i3 = 0;
-            } else {
-                i3 = 1;
+    public static jp a(TypedArray typedArray, XmlPullParser xmlPullParser, Resources.Theme theme, String str, int i) {
+        jp jpVar;
+        if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", str) != null) {
+            TypedValue typedValue = new TypedValue();
+            typedArray.getValue(i, typedValue);
+            int i2 = typedValue.type;
+            if (i2 >= 28 && i2 <= 31) {
+                return new jp((Object) null, (Object) null, typedValue.data, (byte) 3);
             }
-            int i5 = abs + i3;
-            if (fq4Var == null || i4 > i5) {
-                fq4Var = fq4Var2;
-                i4 = i5;
+            try {
+                jpVar = jp.g(typedArray.getResources(), typedArray.getResourceId(i, 0), theme);
+            } catch (Exception e) {
+                Log.e("ComplexColorCompat", "Failed to inflate ComplexColor.", e);
+                jpVar = null;
+            }
+            if (jpVar != null) {
+                return jpVar;
             }
         }
-        return fq4Var;
+        return new jp((Object) null, (Object) null, 0, (byte) 3);
     }
 
-    public abstract Typeface a(Context context, bq4 bq4Var, Resources resources, int i);
-
-    public abstract Typeface b(Context context, fq4[] fq4VarArr, int i);
-
-    public Typeface c(Context context, List list, int i) {
-        throw new IllegalStateException("createFromFontInfoWithFallback must only be called on API 29+");
+    public static String b(TypedArray typedArray, XmlResourceParser xmlResourceParser, String str, int i) {
+        if (xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", str) != null) {
+            return typedArray.getString(i);
+        }
+        return null;
     }
 
-    public Typeface d(Context context, Resources resources, int i, String str, int i2) {
-        File c = o7f.c(context);
-        Typeface typeface = null;
-        if (c == null) {
-            return null;
+    public static boolean c(XmlPullParser xmlPullParser, String str) {
+        if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", str) != null) {
+            return true;
         }
-        try {
-            if (o7f.a(c, resources, i)) {
-                typeface = Typeface.createFromFile(c.getPath());
-            }
-        } catch (RuntimeException unused) {
-        } catch (Throwable th) {
-            c.delete();
-            throw th;
+        return false;
+    }
+
+    public static TypedArray d(Resources resources, Resources.Theme theme, AttributeSet attributeSet, int[] iArr) {
+        if (theme == null) {
+            return resources.obtainAttributes(attributeSet, iArr);
         }
-        c.delete();
-        return typeface;
+        return theme.obtainStyledAttributes(attributeSet, iArr, 0, 0);
     }
 }

@@ -1,21 +1,15 @@
 package defpackage;
 
-import j$.util.function.IntUnaryOperator$CC;
-import java.util.function.IntUnaryOperator;
-public final class c4d implements IntUnaryOperator {
-    public final IntUnaryOperator andThen(IntUnaryOperator intUnaryOperator) {
-        return IntUnaryOperator$CC.$default$andThen(this, intUnaryOperator);
-    }
+import org.telegram.tgnet.RequestTimeDelegate;
+public final class c4d {
+    public final ku2 a;
+    public final b29 b;
+    public final RequestTimeDelegate c;
+    public int d;
 
-    @Override
-    public final int applyAsInt(int i) {
-        if (i >= 16777215) {
-            return 1;
-        }
-        return i + 1;
-    }
-
-    public final IntUnaryOperator compose(IntUnaryOperator intUnaryOperator) {
-        return IntUnaryOperator$CC.$default$compose(this, intUnaryOperator);
+    public c4d(ku2 ku2Var, b29 b29Var, RequestTimeDelegate requestTimeDelegate) {
+        this.a = ku2Var;
+        this.b = b29Var;
+        this.c = requestTimeDelegate;
     }
 }

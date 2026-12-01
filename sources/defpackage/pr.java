@@ -5,23 +5,23 @@ import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
-public final class pr extends r4f {
+public final class pr extends u4f {
     public final byte a;
 
     public pr(byte b) {
         this.a = b;
     }
 
-    public static l64 c(j28 j28Var) {
-        String v = j28Var.v();
+    public static m64 c(m28 m28Var) {
+        String v = m28Var.v();
         v.getClass();
-        String v2 = j28Var.v();
+        String v2 = m28Var.v();
         v2.getClass();
-        return new l64(v, v2, j28Var.u(), j28Var.u(), Arrays.copyOfRange(j28Var.a, j28Var.b, j28Var.c));
+        return new m64(v, v2, m28Var.u(), m28Var.u(), Arrays.copyOfRange(m28Var.a, m28Var.b, m28Var.c));
     }
 
     @Override
-    public final fj7 b(hj7 hj7Var, ByteBuffer byteBuffer) {
+    public final gj7 b(ij7 ij7Var, ByteBuffer byteBuffer) {
         switch (this.a) {
             case 0:
                 if (byteBuffer.get() != 116) {
@@ -78,9 +78,9 @@ public final class pr extends r4f {
                 if (arrayList.isEmpty()) {
                     return null;
                 }
-                return new fj7(arrayList);
+                return new gj7(arrayList);
             default:
-                return new fj7(c(new j28(byteBuffer.limit(), byteBuffer.array())));
+                return new gj7(c(new m28(byteBuffer.limit(), byteBuffer.array())));
         }
     }
 }

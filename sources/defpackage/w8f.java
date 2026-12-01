@@ -1,37 +1,37 @@
 package defpackage;
 public abstract class w8f {
-    public static final ida a(ida idaVar, gpf gpfVar) {
-        idaVar.getClass();
-        gpfVar.getClass();
-        if (uu5.a(idaVar.e(), kda.b)) {
-            w9e.a(idaVar);
-            return idaVar;
-        } else if (idaVar.isInline()) {
-            return a(idaVar.i(0), gpfVar);
-        } else {
-            return idaVar;
-        }
-    }
-
-    public static final a9d b(rz5 rz5Var, ida idaVar) {
-        idaVar.getClass();
-        g4f e = idaVar.e();
-        if (e instanceof jn8) {
-            return a9d.f;
-        }
-        if (uu5.a(e, tib.c)) {
-            return a9d.d;
-        }
-        if (uu5.a(e, tib.d)) {
-            ida a = a(idaVar.i(0), rz5Var.b);
-            g4f e2 = a.e();
-            if (!(e2 instanceof br8) && !uu5.a(e2, kda.c)) {
-                String a2 = a.a();
-                g4f e3 = a.e();
-                throw new IllegalArgumentException("Value of type '" + a2 + "' can't be used in JSON as a key in the map. It should have either primitive or enum kind, but its kind is '" + e3 + "'.\nUse 'allowStructuredMapKeys = true' in 'Json {}' builder to convert such maps to [key1, value1, key2, value2,...] arrays.");
+    public static int a(int i) {
+        if (i != 1) {
+            if (i == 2) {
+                return 1;
             }
-            return a9d.e;
+            if (i == 4) {
+                return 2;
+            }
+            if (i != 8) {
+                if (i == 16) {
+                    return 4;
+                }
+                if (i != 32) {
+                    if (i != 64) {
+                        if (i != 128) {
+                            if (i == 256) {
+                                return 8;
+                            }
+                            if (i == 512) {
+                                return 9;
+                            }
+                            ue6.j(mm9.j(i, "type needs to be >= FIRST and <= LAST, type="));
+                            return 0;
+                        }
+                        return 7;
+                    }
+                    return 6;
+                }
+                return 5;
+            }
+            return 3;
         }
-        return a9d.c;
+        return 0;
     }
 }

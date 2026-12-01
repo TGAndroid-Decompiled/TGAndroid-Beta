@@ -1,65 +1,105 @@
 package defpackage;
-public final class rz5 {
-    public static final rz5 d = new rz5();
-    public final un3 a = new un3((byte) 14);
-    public final gpf b = fnd.a;
-    public final xl6 c = new xl6((byte) 26);
 
-    public final Object a(i06 i06Var, String str) {
-        byte b;
-        i06Var.getClass();
-        d7c d7cVar = new d7c(str);
-        Object l = new mqf(this, a9d.c, d7cVar, i06Var.d()).l(i06Var);
-        String str2 = (String) d7cVar.f;
-        int i = d7cVar.b;
-        while (i != -1 && i < str2.length()) {
-            int i2 = i + 1;
-            char charAt = str2.charAt(i);
-            if (charAt != ' ' && charAt != '\n' && charAt != '\r' && charAt != '\t') {
-                d7cVar.b = i2;
-                b = mvd.a(charAt);
-                break;
-            }
-            i = i2;
-        }
-        d7cVar.b = str2.length();
-        b = 10;
-        if (b == 10) {
-            return l;
-        }
-        d7c.m(d7cVar, "Expected EOF after parsing, but had " + str.charAt(d7cVar.b - 1) + " instead", 0, 6);
-        throw null;
+import j$.util.Objects;
+import java.util.List;
+public final class rz5 implements l94 {
+    public n94 b;
+    public byte c;
+    public int d;
+    public int e;
+    public al7 g;
+    public ic3 h;
+    public bi2 i;
+    public ll7 j;
+    public final m28 a = new m28(2);
+    public long f = -1;
+
+    @Override
+    public final int b(defpackage.m94 r26, defpackage.h21 r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rz5.b(m94, h21):int");
     }
 
-    public final String b(i06 i06Var, Object obj) {
-        char[] cArr;
-        Object removeLast;
-        i06Var.getClass();
-        kk1 kk1Var = new kk1((byte) 1);
-        jk1 jk1Var = jk1.c;
-        synchronized (jk1Var) {
-            js jsVar = jk1Var.a;
-            cArr = null;
-            if (jsVar.isEmpty()) {
-                removeLast = null;
-            } else {
-                removeLast = jsVar.removeLast();
+    @Override
+    public final boolean c(m94 m94Var) {
+        String v;
+        m28 m28Var = this.a;
+        m28Var.K(2);
+        ((ic3) m94Var).d(m28Var.a, 0, 2, false);
+        if (m28Var.H() == 65496) {
+            while (true) {
+                ic3 ic3Var = (ic3) m94Var;
+                m28Var.K(2);
+                ic3Var.d(m28Var.a, 0, 2, false);
+                int H = m28Var.H();
+                this.d = H;
+                if (H == 65498) {
+                    break;
+                }
+                m28Var.K(2);
+                ic3Var.d(m28Var.a, 0, 2, false);
+                int H2 = m28Var.H() - 2;
+                if (H2 < 0) {
+                    break;
+                } else if (this.d != 65505) {
+                    ic3Var.a(H2, false);
+                } else {
+                    m28Var.K(H2);
+                    ic3Var.d(m28Var.a, 0, H2, false);
+                    if (Objects.equals(m28Var.v(), "http://ns.adobe.com/xap/1.0/") && (v = m28Var.v()) != null) {
+                        for (int i = 0; i < 4; i++) {
+                            if (v.contains(fod.a[i] + "=\"1\"")) {
+                                return true;
+                            }
+                        }
+                        continue;
+                    }
+                }
             }
-            char[] cArr2 = (char[]) removeLast;
-            if (cArr2 != null) {
-                jk1Var.b -= cArr2.length;
-                cArr = cArr2;
-            }
         }
-        if (cArr == null) {
-            cArr = new char[128];
+        return false;
+    }
+
+    @Override
+    public final void d(long j, long j2) {
+        if (j == 0) {
+            this.c = (byte) 0;
+            this.j = null;
+        } else if (this.c == 5) {
+            ll7 ll7Var = this.j;
+            ll7Var.getClass();
+            ll7Var.d(j, j2);
         }
-        kk1Var.b = cArr;
-        try {
-            new m30(new z31(kk1Var, (byte) 3), this, a9d.c, new m30[a9d.n.h()]).j(i06Var, obj);
-            return kk1Var.toString();
-        } finally {
-            kk1Var.b();
+    }
+
+    @Override
+    public final List e() {
+        nr5 nr5Var = pr5.b;
+        return ce9.e;
+    }
+
+    @Override
+    public final void f(n94 n94Var) {
+        this.b = n94Var;
+    }
+
+    public final void g() {
+        n94 n94Var = this.b;
+        n94Var.getClass();
+        n94Var.B();
+        this.b.f0(new ad0(-9223372036854775807L));
+        this.c = (byte) 6;
+    }
+
+    @Override
+    public final void release() {
+        ll7 ll7Var = this.j;
+        if (ll7Var != null) {
+            ll7Var.getClass();
         }
+    }
+
+    @Override
+    public final l94 a() {
+        return this;
     }
 }

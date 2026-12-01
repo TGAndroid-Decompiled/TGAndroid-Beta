@@ -1,31 +1,156 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class ru8 implements RequestDelegate {
-    public final byte a;
-    public final tu8 b;
+import android.content.Context;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
+import android.view.View;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class ru8 extends tb9 implements jbb {
+    public final ProfileActivity f3;
+    public VelocityTracker g3;
+    public final ProfileActivity h3;
 
-    public ru8(tu8 tu8Var, byte b) {
-        this.a = b;
-        this.b = tu8Var;
+    public ru8(ProfileActivity profileActivity, Context context, ysb ysbVar) {
+        super(context, ysbVar);
+        this.h3 = profileActivity;
+        this.f3 = profileActivity;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        tu8 tu8Var = this.b;
-        switch (b) {
-            case 0:
-                TLRPC.TL_help_dismissSuggestion tL_help_dismissSuggestion = new TLRPC.TL_help_dismissSuggestion();
-                tL_help_dismissSuggestion.suggestion = "VALIDATE_PASSWORD";
-                tL_help_dismissSuggestion.peer = new TLRPC.TL_inputPeerEmpty();
-                tu8Var.c.getConnectionsManager().sendRequest(tL_help_dismissSuggestion, new ru8(tu8Var, (byte) 1));
-                return;
-            default:
-                tu8Var.c.getMessagesController().a3(true);
-                return;
+    public final boolean J0(View view) {
+        if (view != this.h3.O) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final boolean L0(View view, float f, float f2) {
+        return !(view instanceof t1);
+    }
+
+    @Override
+    public final void b(int[] iArr) {
+        a aVar;
+        aVar = ((e) this.f3).actionBar;
+        iArr[0] = aVar.getMeasuredHeight();
+        iArr[1] = getMeasuredHeight() - getPaddingBottom();
+    }
+
+    @Override
+    public final void invalidate() {
+        super.invalidate();
+        View view = this.h3.fragmentView;
+        if (view != null) {
+            view.invalidate();
+        }
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        ProfileActivity profileActivity = this.h3;
+        yv8 yv8Var = profileActivity.O;
+        if (yv8Var != null) {
+            if (yv8Var.p()) {
+                yv8 yv8Var2 = profileActivity.O;
+                if (yv8Var2.F1 && yv8Var2.getClosestTab() == 13) {
+                    return false;
+                }
+            }
+            if (profileActivity.O.p()) {
+                yv8 yv8Var3 = profileActivity.O;
+                if (yv8Var3.F1 && (yv8Var3.getClosestTab() == 8 || eoa.t0(profileActivity.O.getClosestTab()))) {
+                    return false;
+                }
+            }
+            bla blaVar = profileActivity.O.b0;
+            if (blaVar == null || !blaVar.g()) {
+                fla flaVar = profileActivity.O.c0;
+                if (flaVar != null && flaVar.f) {
+                    return false;
+                }
+            } else {
+                return false;
+            }
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        RectF rectF = ProfileActivity.Z6;
+        this.h3.I3();
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        VelocityTracker velocityTracker;
+        View m;
+        a aVar;
+        int i;
+        int W1;
+        int action = motionEvent.getAction();
+        ProfileActivity profileActivity = this.h3;
+        if (action == 0) {
+            VelocityTracker velocityTracker2 = this.g3;
+            if (velocityTracker2 == null) {
+                this.g3 = VelocityTracker.obtain();
+            } else {
+                velocityTracker2.clear();
+            }
+            this.g3.addMovement(motionEvent);
+        } else if (action == 2) {
+            VelocityTracker velocityTracker3 = this.g3;
+            if (velocityTracker3 != null) {
+                velocityTracker3.addMovement(motionEvent);
+                this.g3.computeCurrentVelocity(1000);
+                profileActivity.j2 = this.g3.getYVelocity(motionEvent.getPointerId(motionEvent.getActionIndex()));
+            }
+        } else if ((action == 1 || action == 3) && (velocityTracker = this.g3) != null) {
+            if (action == 1) {
+                velocityTracker.addMovement(motionEvent);
+                this.g3.computeCurrentVelocity(1000);
+                profileActivity.j2 = this.g3.getYVelocity(motionEvent.getPointerId(motionEvent.getActionIndex()));
+            }
+            this.g3.recycle();
+            this.g3 = null;
+        }
+        boolean onTouchEvent = super.onTouchEvent(motionEvent);
+        if (action == 2) {
+            int currentActionBarHeight = a.getCurrentActionBarHeight();
+            aVar = ((e) profileActivity).actionBar;
+            if (aVar.getOccupyStatusBar()) {
+                i = gl.m;
+            } else {
+                i = 0;
+            }
+            int i2 = currentActionBarHeight + i;
+            if (profileActivity.o2 && !profileActivity.J0) {
+                W1 = profileActivity.c2();
+            } else {
+                i2 = profileActivity.a.getMeasuredWidth();
+                W1 = profileActivity.W1();
+            }
+            if (profileActivity.Q1 >= (W1 + i2) - 1.0f) {
+                profileActivity.Z2(true);
+                onTouchEvent = false;
+            }
+        }
+        if ((action == 1 || action == 3) && (m = profileActivity.c.m(0)) != null) {
+            if (profileActivity.O1) {
+                profileActivity.O1 = false;
+                profileActivity.a.P0 = true;
+            }
+            profileActivity.z3(m, profileActivity.j2);
+        }
+        return onTouchEvent;
+    }
+
+    @Override
+    public final void v0(View view, View view2) {
     }
 }

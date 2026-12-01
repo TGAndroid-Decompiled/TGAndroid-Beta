@@ -1,17 +1,6 @@
 package defpackage;
-public final class moe implements dv7 {
-    public static final moe a = new Object();
-
-    static {
-        ksb.z(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, new hqd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public abstract class moe {
+    public static int a(android.content.Context r15, java.lang.String r16, java.lang.String r17) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.moe.a(android.content.Context, java.lang.String, java.lang.String):int");
     }
 }

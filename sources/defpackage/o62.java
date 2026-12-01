@@ -4,7 +4,7 @@ import android.view.View;
 import java.util.ArrayList;
 import java.util.HashMap;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public abstract class o62 extends hh8 {
+public abstract class o62 extends kh8 {
     public final ChatAttachAlertPhotoLayout a;
 
     public o62(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout) {
@@ -12,7 +12,7 @@ public abstract class o62 extends hh8 {
     }
 
     @Override
-    public final int D(int i, pjc pjcVar) {
+    public final int D(int i, sjc sjcVar) {
         boolean z;
         ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.a;
         f62 f62Var = chatAttachAlertPhotoLayout.K;
@@ -20,7 +20,7 @@ public abstract class o62 extends hh8 {
         j22 j22Var = chatAttachAlertPhotoLayout.d;
         if (j22Var.W2 < 0 || ChatAttachAlertPhotoLayout.L1.size() < j22Var.W2 || w(i)) {
             boolean z2 = ChatAttachAlertPhotoLayout.J1;
-            rr6 t0 = chatAttachAlertPhotoLayout.t0(i);
+            sr6 t0 = chatAttachAlertPhotoLayout.t0(i);
             if (t0 != null && !chatAttachAlertPhotoLayout.m0(t0)) {
                 int i2 = 1;
                 if (ChatAttachAlertPhotoLayout.L1.size() + 1 <= chatAttachAlertPhotoLayout.y0()) {
@@ -32,7 +32,7 @@ public abstract class o62 extends hh8 {
                         t0.s = null;
                         z = false;
                     }
-                    t0.s = pjcVar;
+                    t0.s = sjcVar;
                     int childCount = f62Var2.getChildCount();
                     int i3 = 0;
                     while (true) {
@@ -40,11 +40,11 @@ public abstract class o62 extends hh8 {
                             break;
                         }
                         View childAt = f62Var2.getChildAt(i3);
-                        if ((childAt instanceof jc8) && ((Integer) childAt.getTag()).intValue() == i) {
+                        if ((childAt instanceof mc8) && ((Integer) childAt.getTag()).intValue() == i) {
                             if ((j22Var.k1 instanceof ov1) && j22Var.X2) {
-                                ((jc8) childAt).c(e0, z, false);
+                                ((mc8) childAt).c(e0, z, false);
                             } else {
-                                ((jc8) childAt).c(-1, z, false);
+                                ((mc8) childAt).c(-1, z, false);
                             }
                         } else {
                             i3++;
@@ -57,11 +57,11 @@ public abstract class o62 extends hh8 {
                             break;
                         }
                         View childAt2 = f62Var.getChildAt(i4);
-                        if ((childAt2 instanceof jc8) && ((Integer) childAt2.getTag()).intValue() == i) {
+                        if ((childAt2 instanceof mc8) && ((Integer) childAt2.getTag()).intValue() == i) {
                             if ((j22Var.k1 instanceof ov1) && j22Var.X2) {
-                                ((jc8) childAt2).c(e0, z, false);
+                                ((mc8) childAt2).c(e0, z, false);
                             } else {
-                                ((jc8) childAt2).c(-1, z, false);
+                                ((mc8) childAt2).c(-1, z, false);
                             }
                         } else {
                             i4++;
@@ -95,7 +95,7 @@ public abstract class o62 extends hh8 {
     @Override
     public final int S(int i) {
         boolean z = ChatAttachAlertPhotoLayout.J1;
-        rr6 t0 = this.a.t0(i);
+        sr6 t0 = this.a.t0(i);
         if (t0 == null) {
             return -1;
         }
@@ -121,7 +121,7 @@ public abstract class o62 extends hh8 {
     @Override
     public final boolean w(int i) {
         boolean z = ChatAttachAlertPhotoLayout.J1;
-        rr6 t0 = this.a.t0(i);
+        sr6 t0 = this.a.t0(i);
         if (t0 != null && ChatAttachAlertPhotoLayout.L1.containsKey(Integer.valueOf(t0.C))) {
             return true;
         }

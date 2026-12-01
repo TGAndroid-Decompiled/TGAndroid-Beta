@@ -1,13 +1,13 @@
 package defpackage;
 
 import java.util.List;
-public final class cd0 implements k94 {
-    public final j28 a;
+public final class cd0 implements l94 {
+    public final m28 a;
     public final bd0 b;
     public final boolean c;
-    public final iof d;
+    public final lof d;
     public byte e;
-    public m94 f;
+    public n94 f;
     public dd0 g;
     public long h;
     public wi2[] i;
@@ -19,12 +19,12 @@ public final class cd0 implements k94 {
     public int o;
     public boolean p;
 
-    public cd0(int i, iof iofVar) {
-        this.d = iofVar;
+    public cd0(int i, lof lofVar) {
+        this.d = lofVar;
         this.c = (i & 1) == 0;
-        this.a = new j28(12);
+        this.a = new m28(12);
         this.b = new Object();
-        this.f = new tff((byte) 22);
+        this.f = new wff((byte) 22);
         this.i = new wi2[0];
         this.m = -1L;
         this.n = -1L;
@@ -33,18 +33,18 @@ public final class cd0 implements k94 {
     }
 
     @Override
-    public final int b(defpackage.l94 r26, defpackage.h21 r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cd0.b(l94, h21):int");
+    public final int b(defpackage.m94 r26, defpackage.h21 r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cd0.b(m94, h21):int");
     }
 
     @Override
-    public final boolean c(l94 l94Var) {
-        j28 j28Var = this.a;
-        ((ic3) l94Var).d(j28Var.a, 0, 12, false);
-        j28Var.N(0);
-        if (j28Var.o() == 1179011410) {
-            j28Var.O(4);
-            if (j28Var.o() == 541677121) {
+    public final boolean c(m94 m94Var) {
+        m28 m28Var = this.a;
+        ((ic3) m94Var).d(m28Var.a, 0, 12, false);
+        m28Var.N(0);
+        if (m28Var.o() == 1179011410) {
+            m28Var.O(4);
+            if (m28Var.o() == 541677121) {
                 return true;
             }
         }
@@ -60,7 +60,7 @@ public final class cd0 implements k94 {
             if (wi2Var.l == 0) {
                 wi2Var.j = 0;
             } else {
-                wi2Var.j = wi2Var.o[ghc.f(wi2Var.n, j, true)];
+                wi2Var.j = wi2Var.o[jhc.f(wi2Var.n, j, true)];
             }
         }
         if (j == 0) {
@@ -77,22 +77,22 @@ public final class cd0 implements k94 {
 
     @Override
     public final List e() {
-        mr5 mr5Var = or5.b;
-        return zd9.e;
+        nr5 nr5Var = pr5.b;
+        return ce9.e;
     }
 
     @Override
-    public final void f(m94 m94Var) {
+    public final void f(n94 n94Var) {
         this.e = (byte) 0;
         if (this.c) {
-            m94Var = new wj4(m94Var, this.d);
+            n94Var = new wj4(n94Var, this.d);
         }
-        this.f = m94Var;
+        this.f = n94Var;
         this.j = -1L;
     }
 
     @Override
-    public final k94 a() {
+    public final l94 a() {
         return this;
     }
 

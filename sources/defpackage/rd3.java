@@ -1,9 +1,9 @@
 package defpackage;
-public final class rd3 implements pv7 {
-    public final ov7 a;
+public final class rd3 implements sv7 {
+    public final rv7 a;
     public final long b;
     public final long c;
-    public final uhb d;
+    public final xhb d;
     public byte e;
     public long f;
     public long h;
@@ -13,15 +13,15 @@ public final class rd3 implements pv7 {
     public long w;
     public long x;
 
-    public rd3(uhb uhbVar, long j, long j2, long j3, long j4, boolean z) {
+    public rd3(xhb xhbVar, long j, long j2, long j3, long j4, boolean z) {
         boolean z2;
         if (j >= 0 && j2 > j) {
             z2 = true;
         } else {
             z2 = false;
         }
-        u1f.f(z2);
-        this.d = uhbVar;
+        x1f.f(z2);
+        this.d = xhbVar;
         this.b = j;
         this.c = j2;
         if (j3 != j2 - j && !z) {
@@ -30,11 +30,11 @@ public final class rd3 implements pv7 {
             this.f = j4;
             this.e = (byte) 4;
         }
-        this.a = new ov7();
+        this.a = new rv7();
     }
 
     @Override
-    public final q3a D() {
+    public final t3a D() {
         if (this.f != 0) {
             return new qd3(this);
         }
@@ -43,7 +43,7 @@ public final class rd3 implements pv7 {
 
     @Override
     public final void n0(long j) {
-        this.n = ghc.j(j, 0L, this.f - 1);
+        this.n = jhc.j(j, 0L, this.f - 1);
         this.e = (byte) 2;
         this.r = this.b;
         this.s = this.c;

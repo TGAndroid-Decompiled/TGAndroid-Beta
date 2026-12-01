@@ -1,64 +1,51 @@
 package defpackage;
 
-import org.telegram.messenger.MediaController;
-public final class w2a implements Runnable {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import org.telegram.ui.SecretMediaViewer;
+public final class w2a extends AnimatorListenerAdapter {
     public final byte a;
-    public final b3a b;
+    public final SecretMediaViewer b;
 
-    public w2a(b3a b3aVar, byte b) {
+    public w2a(SecretMediaViewer secretMediaViewer, byte b) {
         this.a = b;
-        this.b = b3aVar;
+        this.b = secretMediaViewer;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        b3a b3aVar = this.b;
+        SecretMediaViewer secretMediaViewer = this.b;
         switch (b) {
             case 0:
-                w2a w2aVar = b3aVar.a0;
-                lkc lkcVar = b3aVar.x;
-                if (lkcVar != null) {
-                    b3aVar.b0 = ((float) lkcVar.S()) / ((float) b3aVar.x.U());
-                    a3a a3aVar = b3aVar.O;
-                    if (a3aVar != null) {
-                        a3aVar.Cc = (b3aVar.x.U() - b3aVar.x.S()) / 1000;
-                        b3aVar.O.W3();
-                        o3a seekBarWaveform = b3aVar.O.getSeekBarWaveform();
-                        if (seekBarWaveform != null) {
-                            float f = b3aVar.b0;
-                            seekBarWaveform.J = true;
-                            seekBarWaveform.K = f;
-                            yc2 yc2Var = seekBarWaveform.n;
-                            if (yc2Var != null) {
-                                yc2Var.invalidate();
-                            }
-                        }
-                    }
-                    if (b3aVar.x.c0()) {
-                        gl.r(w2aVar);
-                        gl.e3(w2aVar, 16L);
-                        return;
-                    }
+                Runnable runnable = secretMediaViewer.n0;
+                if (runnable != null) {
+                    runnable.run();
+                    secretMediaViewer.n0 = null;
                     return;
                 }
                 return;
             case 1:
-                b3aVar.c();
+                AnimatorSet animatorSet = secretMediaViewer.H;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    secretMediaViewer.G.setVisibility(8);
+                    secretMediaViewer.H = null;
+                    secretMediaViewer.Z.scrollTo(0, 0);
+                    return;
+                }
                 return;
             case 2:
-                b3aVar.b();
+                Runnable runnable2 = secretMediaViewer.n0;
+                if (runnable2 != null) {
+                    runnable2.run();
+                    secretMediaViewer.n0 = null;
+                    return;
+                }
                 return;
             default:
-                if (b3aVar.d == null) {
-                    gl.d3(new w2a(b3aVar, (byte) 2));
-                    yc2 yc2Var2 = b3aVar.P;
-                    if (yc2Var2 != null) {
-                        yc2Var2.setVisibility(0);
-                        b3aVar.P.invalidate();
-                    }
-                }
-                MediaController.z().J0();
+                secretMediaViewer.J0 = null;
+                secretMediaViewer.e.invalidate();
                 return;
         }
     }

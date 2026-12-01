@@ -3,8 +3,8 @@ public final class lr1 extends cc2 {
     public Runnable W;
     public final ov1 X;
 
-    public lr1(ov1 ov1Var, ov1 ov1Var2, jr1 jr1Var, vsb vsbVar) {
-        super(ov1Var2, jr1Var, vsbVar);
+    public lr1(ov1 ov1Var, ov1 ov1Var2, jr1 jr1Var, ysb ysbVar) {
+        super(ov1Var2, jr1Var, ysbVar);
         this.X = ov1Var;
     }
 
@@ -39,7 +39,7 @@ public final class lr1 extends cc2 {
             this.W = null;
         }
         if (r11.a) {
-            zd4.b("chatItemAnimator disable notifications");
+            ae4.b("chatItemAnimator disable notifications");
         }
         p1 p1Var = ov1Var.a0.getAdjustPanLayoutHelper().h;
         gl.r(p1Var);

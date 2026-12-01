@@ -1,17 +1,23 @@
 package defpackage;
-public final class ele implements dv7 {
-    public static final ele a = new Object();
 
-    static {
-        ksb.z(ksb.r(rud.class, ksb.v(ksb.r(rud.class, new jtd(1)), 2)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class ele extends c4 {
+    public static final Parcelable.Creator<ele> CREATOR = new z8e((byte) 17);
+    public final int a;
+    public final szd b;
+
+    public ele(int i, szd szdVar) {
+        this.a = i;
+        this.b = szdVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        x3f.k(parcel, 3, this.b, i);
+        x3f.s(parcel, r);
     }
 }

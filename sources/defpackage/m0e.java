@@ -1,18 +1,15 @@
 package defpackage;
-
-import android.content.Intent;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.Parcelable;
 public abstract class m0e {
-    public static Object a(Bundle bundle) {
-        if (Build.VERSION.SDK_INT >= 34) {
-            return t4.g(bundle);
+    public static final g0e a;
+    public static final g0e b;
+
+    static {
+        g0e g0eVar = null;
+        try {
+            g0eVar = (g0e) Class.forName("com.google.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        Parcelable parcelable = bundle.getParcelable("RESULT_DATA");
-        if (Intent.class.isInstance(parcelable)) {
-            return parcelable;
-        }
-        return null;
+        a = g0eVar;
+        b = new Object();
     }
 }

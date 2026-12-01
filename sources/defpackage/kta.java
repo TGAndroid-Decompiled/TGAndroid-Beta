@@ -1,12 +1,19 @@
 package defpackage;
 
-import android.view.ViewGroup;
-public abstract class kta {
-    public boolean a;
+import android.media.Spatializer;
+import android.media.Spatializer$OnSpatializerStateChangedListener;
+public final class kta implements Spatializer$OnSpatializerStateChangedListener {
+    public final Runnable a;
 
-    public abstract void a(ViewGroup viewGroup);
+    public kta(Runnable runnable) {
+        this.a = runnable;
+    }
 
-    public abstract void b(rd0 rd0Var, ViewGroup viewGroup);
+    public final void onSpatializerAvailableChanged(Spatializer spatializer, boolean z) {
+        this.a.run();
+    }
 
-    public abstract void c(ViewGroup viewGroup);
+    public final void onSpatializerEnabledChanged(Spatializer spatializer, boolean z) {
+        this.a.run();
+    }
 }

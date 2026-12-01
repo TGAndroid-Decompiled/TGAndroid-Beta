@@ -1,18 +1,58 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.ui.Components.ClippingImageView;
-public final class pla extends ClippingImageView {
-    public final gla S;
+import android.os.Bundle;
+import java.util.ArrayList;
+public final class pla extends ov1 {
+    public boolean Nd;
+    public final int Od;
+    public final eoa Pd;
 
-    public pla(Context context, gla glaVar) {
-        super(context);
-        this.S = glaVar;
+    public pla(eoa eoaVar, Bundle bundle, int i) {
+        super(bundle);
+        this.Pd = eoaVar;
+        this.Od = i;
+        this.Nd = true;
     }
 
     @Override
-    public final void invalidate() {
-        super.invalidate();
-        this.S.invalidate();
+    public final void onTransitionAnimationStart(boolean z, boolean z2) {
+        eoa eoaVar = this.Pd;
+        qna qnaVar = eoaVar.V;
+        if (this.Nd) {
+            if (this.k0 != null) {
+                Aa("");
+                this.k0.P(qnaVar.x, false);
+            }
+            ms1 ms1Var = this.D1;
+            if (ms1Var != null) {
+                ms1Var.e(qnaVar.y, false);
+            }
+            ov6 mediaDataController = eoaVar.y1.getMediaDataController();
+            int classGuid = getClassGuid();
+            m99 m99Var = qnaVar.y;
+            String str = qnaVar.x;
+            ArrayList arrayList = qnaVar.n;
+            ArrayList arrayList2 = qnaVar.h;
+            int i = qnaVar.w;
+            boolean z3 = qnaVar.s;
+            mediaDataController.R0 = m99Var;
+            mediaDataController.e1 = str;
+            boolean[] zArr = mediaDataController.Y0;
+            zArr[0] = z3;
+            zArr[1] = true;
+            ArrayList arrayList3 = mediaDataController.a1;
+            arrayList3.clear();
+            arrayList3.addAll(arrayList2);
+            mediaDataController.b1.clear();
+            mediaDataController.b1.addAll(arrayList);
+            mediaDataController.n2();
+            int[] iArr = mediaDataController.X0;
+            iArr[0] = i;
+            iArr[1] = 0;
+            mediaDataController.f1 = this.Od;
+            mediaDataController.getNotificationCenter().k(nr7.H0, Integer.valueOf(classGuid), 0, Integer.valueOf(mediaDataController.e0()), Long.valueOf(mediaDataController.getUserConfig().e()), Integer.valueOf(mediaDataController.f1), Integer.valueOf(mediaDataController.k0()), Boolean.TRUE);
+            this.Nd = false;
+        }
+        super.onTransitionAnimationStart(z, z2);
     }
 }

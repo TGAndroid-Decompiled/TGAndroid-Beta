@@ -23,16 +23,16 @@ public final class lw extends FrameLayout {
         } else {
             i = 2131746638;
         }
-        nf4.v(12.0f, i, 1, textView, null);
+        of4.v(12.0f, i, 1, textView, null);
         textView.setGravity(17);
         textView.setPadding(gl.M(18.0f), 0, gl.M(18.0f), 0);
-        addView(textView, rxe.d(-1, 34.0f, 51, 0.0f, 10.0f, 0.0f, 0.0f));
+        addView(textView, uxe.d(-1, 34.0f, 51, 0.0f, 10.0f, 0.0f, 0.0f));
         TextView textView2 = new TextView(activity);
         this.b = textView2;
         textView2.setTextSize(1, 12.0f);
         textView2.setGravity(19);
         textView2.setPadding(gl.M(18.0f), 0, gl.M(18.0f), 0);
-        addView(textView2, rxe.d(-1, 34.0f, 51, 0.0f, 10.0f, 0.0f, 0.0f));
+        addView(textView2, uxe.d(-1, 34.0f, 51, 0.0f, 10.0f, 0.0f, 0.0f));
     }
 
     @Override

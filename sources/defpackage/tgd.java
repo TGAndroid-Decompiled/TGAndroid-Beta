@@ -1,163 +1,37 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-public abstract class tgd extends j9d {
-    public final byte b;
-
-    public tgd(byte b) {
-        super("com.google.android.gms.cast.internal.IBundleCallback", (byte) 4);
-        this.b = b;
-        switch (b) {
-            case 1:
-                super("com.google.android.gms.cast.internal.ICastDeviceControllerListener", (byte) 4);
-                return;
-            default:
-                return;
+import android.os.IBinder;
+import android.os.IInterface;
+public final class tgd extends t25 {
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
+        if (queryLocalInterface instanceof sfd) {
+            return (sfd) queryLocalInterface;
+        }
+        return new sfd(iBinder);
     }
-
-    public abstract void T(vr vrVar, String str, String str2, boolean z);
-
-    public abstract void U(Bundle bundle);
-
-    public abstract void V(int i);
-
-    public abstract void W(int i);
-
-    public abstract void X(int i);
-
-    public abstract void Y(ifd ifdVar);
-
-    public abstract void Z(int i);
-
-    public void a0(String str, byte[] bArr) {
-        hpd.H.b("IGNORING: Receive (type=binary, ns=%s) <%d bytes>", str, Integer.valueOf(bArr.length));
-    }
-
-    public abstract void c0(ufd ufdVar);
 
     @Override
-    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        boolean z = false;
-        switch (this.b) {
-            case 0:
-                if (i != 1) {
-                    return false;
-                }
-                pqd.b(parcel);
-                U((Bundle) pqd.a(parcel, Bundle.CREATOR));
-                return true;
-            default:
-                switch (i) {
-                    case 1:
-                        int readInt = parcel.readInt();
-                        pqd.b(parcel);
-                        d0(readInt);
-                        break;
-                    case 2:
-                        vr vrVar = (vr) pqd.a(parcel, vr.CREATOR);
-                        String readString = parcel.readString();
-                        String readString2 = parcel.readString();
-                        if (parcel.readInt() != 0) {
-                            z = true;
-                        }
-                        pqd.b(parcel);
-                        T(vrVar, readString, readString2, z);
-                        break;
-                    case 3:
-                        int readInt2 = parcel.readInt();
-                        pqd.b(parcel);
-                        V(readInt2);
-                        break;
-                    case 4:
-                        parcel.readString();
-                        parcel.readDouble();
-                        int i2 = pqd.a;
-                        parcel.readInt();
-                        pqd.b(parcel);
-                        g0();
-                        break;
-                    case 5:
-                        String readString3 = parcel.readString();
-                        String readString4 = parcel.readString();
-                        pqd.b(parcel);
-                        i0(readString3, readString4);
-                        break;
-                    case 6:
-                        String readString5 = parcel.readString();
-                        byte[] createByteArray = parcel.createByteArray();
-                        pqd.b(parcel);
-                        a0(readString5, createByteArray);
-                        break;
-                    case 7:
-                        int readInt3 = parcel.readInt();
-                        pqd.b(parcel);
-                        X(readInt3);
-                        break;
-                    case 8:
-                        int readInt4 = parcel.readInt();
-                        pqd.b(parcel);
-                        Z(readInt4);
-                        break;
-                    case 9:
-                        int readInt5 = parcel.readInt();
-                        pqd.b(parcel);
-                        W(readInt5);
-                        break;
-                    case 10:
-                        parcel.readString();
-                        long readLong = parcel.readLong();
-                        int readInt6 = parcel.readInt();
-                        pqd.b(parcel);
-                        f0(readInt6, readLong);
-                        break;
-                    case 11:
-                        parcel.readString();
-                        long readLong2 = parcel.readLong();
-                        pqd.b(parcel);
-                        e0(readLong2);
-                        break;
-                    case 12:
-                        pqd.b(parcel);
-                        Y((ifd) pqd.a(parcel, ifd.CREATOR));
-                        break;
-                    case 13:
-                        pqd.b(parcel);
-                        c0((ufd) pqd.a(parcel, ufd.CREATOR));
-                        break;
-                    case 14:
-                        int readInt7 = parcel.readInt();
-                        pqd.b(parcel);
-                        b0(readInt7);
-                        break;
-                    case 15:
-                        int readInt8 = parcel.readInt();
-                        pqd.b(parcel);
-                        h0(readInt8);
-                        break;
-                    default:
-                        return false;
-                }
-                return true;
-        }
+    public final int i() {
+        return 12600000;
     }
 
-    public abstract void d0(int i);
-
-    public abstract void e0(long j);
-
-    public abstract void f0(int i, long j);
-
-    public void g0() {
-        hpd.H.b("Deprecated callback: \"onStatusReceived\"", new Object[0]);
+    @Override
+    public final String l() {
+        return "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch";
     }
 
-    public abstract void i0(String str, String str2);
-
-    public void b0(int i) {
+    @Override
+    public final String n() {
+        return "com.google.android.gms.icing.LIGHTWEIGHT_INDEX_SERVICE";
     }
 
-    public void h0(int i) {
+    @Override
+    public final boolean x() {
+        return true;
     }
 }

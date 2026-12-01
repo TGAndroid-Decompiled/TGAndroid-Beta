@@ -1,68 +1,33 @@
 package defpackage;
 
 import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-public final class g58 extends FrameLayout {
-    public TextView a;
-    public TextView b;
-    public ImageView c;
-    public boolean d;
-
-    public final void a(String str, boolean z) {
-        this.a.setText(str);
-        this.b.setText("");
-        this.d = z;
-        setWillNotDraw(!z);
-    }
+import java.util.HashSet;
+public final class g58 extends View implements vsb {
+    public Paint a;
+    public Paint b;
+    public float c;
 
     @Override
     public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        if (this.d) {
-            if (ue6.a0) {
-                M = 0.0f;
-            } else {
-                M = gl.M(20.0f);
-            }
-            float f = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (ue6.a0) {
-                i = gl.M(20.0f);
-            } else {
-                i = 0;
-            }
-            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, zsb.j0);
+        float measuredWidth = (int) (getMeasuredWidth() * this.c);
+        canvas.drawRect(0.0f, 0.0f, measuredWidth, getMeasuredHeight(), this.b);
+        canvas.drawRect(measuredWidth, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.a);
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            this.a.setColor(ctb.w0(null, ctb.Xi, false));
+            this.b.setColor(ctb.w0(null, ctb.Yi, false));
+            invalidate();
+        } catch (Exception e) {
+            ae4.g(e, true);
         }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(64.0f) + (this.d ? 1 : 0), 1073741824));
-    }
-
-    public void setChecked(boolean z) {
-        int i;
-        ImageView imageView = this.c;
-        if (z) {
-            i = 0;
-        } else {
-            i = 4;
-        }
-        imageView.setVisibility(i);
-    }
-
-    public void setNeedDivider(boolean z) {
-        this.d = z;
-        setWillNotDraw(!z);
-        invalidate();
-    }
-
-    public void setValue(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

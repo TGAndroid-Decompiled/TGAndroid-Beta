@@ -1,30 +1,19 @@
 package defpackage;
+public final class d74 {
+    public final long a;
+    public final long b;
 
-import java.io.InputStream;
-public final class d74 extends z64 {
-    public d74(InputStream inputStream) {
-        super(inputStream);
-        if (inputStream.markSupported()) {
-            this.a.mark(Integer.MAX_VALUE);
-        } else {
-            te6.j("Cannot create SeekableByteOrderedDataInputStream with stream that does not support mark/reset");
-            throw null;
+    public d74(long j, long j2) {
+        if (j2 == 0) {
+            this.a = 0L;
+            this.b = 1L;
+            return;
         }
+        this.a = j;
+        this.b = j2;
     }
 
-    public final void b(long j) {
-        int i = this.c;
-        if (i > j) {
-            this.c = 0;
-            this.a.reset();
-        } else {
-            j -= i;
-        }
-        a((int) j);
-    }
-
-    public d74(byte[] bArr) {
-        super(bArr);
-        this.a.mark(Integer.MAX_VALUE);
+    public final String toString() {
+        return this.a + "/" + this.b;
     }
 }

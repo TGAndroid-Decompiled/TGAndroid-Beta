@@ -3,7 +3,7 @@ package defpackage;
 import android.text.TextUtils;
 import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
-public final class cb implements gr7 {
+public final class cb implements jr7 {
     public final int b;
     public final Runnable c;
     public final String d;
@@ -23,8 +23,8 @@ public final class cb implements gr7 {
         if (!this.h) {
             this.h = true;
             int i = this.b;
-            kr7.f(i).b(this, kr7.V);
-            kr7.f(i).b(this, kr7.H1);
+            nr7.f(i).b(this, nr7.V);
+            nr7.f(i).b(this, nr7.H1);
             if (TextUtils.isEmpty(this.d)) {
                 d();
             }
@@ -36,7 +36,7 @@ public final class cb implements gr7 {
         while (true) {
             ArrayList arrayList2 = this.a;
             if (i < arrayList2.size()) {
-                if (arrayList.contains(Integer.valueOf(((z77) arrayList2.get(i)).e1()))) {
+                if (arrayList.contains(Integer.valueOf(((a87) arrayList2.get(i)).e1()))) {
                     arrayList2.remove(i);
                     i--;
                 }
@@ -53,8 +53,8 @@ public final class cb implements gr7 {
         }
         this.h = false;
         int i = this.b;
-        kr7.f(i).n(this, kr7.V);
-        kr7.f(i).n(this, kr7.H1);
+        nr7.f(i).n(this, nr7.V);
+        nr7.f(i).n(this, nr7.H1);
         ConnectionsManager.getInstance(i).cancelRequestsForGuid(this.e);
         this.n = false;
     }
@@ -65,7 +65,7 @@ public final class cb implements gr7 {
         if (!this.n && !this.f) {
             this.n = true;
             int i2 = this.b;
-            long e = yfc.h(i2).e();
+            long e = bgc.h(i2).e();
             int i3 = 0;
             int i4 = Integer.MAX_VALUE;
             while (true) {
@@ -73,10 +73,10 @@ public final class cb implements gr7 {
                 if (i3 >= arrayList.size()) {
                     break;
                 }
-                i4 = Math.min(i4, ((z77) arrayList.get(i3)).e1());
+                i4 = Math.min(i4, ((a87) arrayList.get(i3)).e1());
                 i3++;
             }
-            nv6 d0 = nv6.d0(i2);
+            ov6 d0 = ov6.d0(i2);
             if (arrayList.isEmpty()) {
                 i = 30;
             } else {
@@ -91,7 +91,7 @@ public final class cb implements gr7 {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = kr7.V;
+        int i3 = nr7.V;
         ArrayList arrayList = this.a;
         if (i == i3) {
             if (((Integer) objArr[3]).intValue() == this.e) {
@@ -100,8 +100,8 @@ public final class cb implements gr7 {
                 arrayList.addAll((ArrayList) objArr[2]);
                 this.c.run();
             }
-        } else if (i == kr7.H1) {
-            arrayList.add(0, (z77) objArr[0]);
+        } else if (i == nr7.H1) {
+            arrayList.add(0, (a87) objArr[0]);
         }
     }
 }

@@ -20,16 +20,16 @@ public final class za0 {
                         this.f = ni2Var;
                         return;
                     }
-                    p5d.j("Null installUuid");
+                    s5d.j("Null installUuid");
                     throw null;
                 }
-                p5d.j("Null versionName");
+                s5d.j("Null versionName");
                 throw null;
             }
-            p5d.j("Null versionCode");
+            s5d.j("Null versionCode");
             throw null;
         }
-        p5d.j("Null appIdentifier");
+        s5d.j("Null appIdentifier");
         throw null;
     }
 

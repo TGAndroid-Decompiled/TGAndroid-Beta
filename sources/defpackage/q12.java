@@ -18,7 +18,7 @@ public final class q12 implements n32 {
     public final void b(TLRPC.TL_userContact_old2 tL_userContact_old2, boolean z, int i, long j) {
         ov1 ov1Var = (ov1) this.a.k1;
         if (ov1Var.q5()) {
-            ica g = ica.g(tL_userContact_old2, ov1Var.l6, ov1Var.F5, ov1Var.m4, null, null, z, i, 0);
+            lca g = lca.g(tL_userContact_old2, ov1Var.l6, ov1Var.F5, ov1Var.m4, null, null, z, i, 0);
             g.K = ov1Var.W6();
             g.O = 0L;
             g.L = false;

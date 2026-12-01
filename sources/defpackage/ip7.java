@@ -1,26 +1,34 @@
 package defpackage;
-
-import android.animation.ValueAnimator;
-public final class ip7 implements ValueAnimator.AnimatorUpdateListener {
+public final class ip7 implements Runnable {
     public final byte a;
-    public final dq7 b;
+    public final gq7 b;
+    public final int c;
 
-    public ip7(dq7 dq7Var, byte b) {
+    public ip7(gq7 gq7Var, int i, byte b) {
         this.a = b;
-        this.b = dq7Var;
+        this.b = gq7Var;
+        this.c = i;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
+        cq7 cq7Var;
         byte b = this.a;
-        dq7 dq7Var = this.b;
+        int i = this.c;
+        gq7 gq7Var = this.b;
         switch (b) {
             case 0:
-                dq7Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                dq7Var.e1();
+                if (!gq7Var.h && (cq7Var = gq7Var.b[i].f) != null) {
+                    cq7Var.post(new ip7(gq7Var, i, (byte) 2));
+                    return;
+                }
+                return;
+            case 1:
+                gq7Var.Q0(i);
+                gq7Var.O0(i);
                 return;
             default:
-                dq7Var.G0();
+                gq7Var.O0(i);
                 return;
         }
     }

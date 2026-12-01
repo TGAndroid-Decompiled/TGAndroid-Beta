@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.Arrays;
-public final class ui2 implements q3a {
+public final class ui2 implements t3a {
     public final int a;
     public final int[] b;
     public final long[] c;
@@ -35,17 +35,17 @@ public final class ui2 implements q3a {
     }
 
     @Override
-    public final p3a e(long j) {
+    public final s3a e(long j) {
         long[] jArr = this.e;
-        int f = ghc.f(jArr, j, true);
+        int f = jhc.f(jArr, j, true);
         long j2 = jArr[f];
         long[] jArr2 = this.c;
-        s3a s3aVar = new s3a(j2, jArr2[f]);
+        v3a v3aVar = new v3a(j2, jArr2[f]);
         if (j2 < j && f != this.a - 1) {
             int i = f + 1;
-            return new p3a(s3aVar, new s3a(jArr[i], jArr2[i]));
+            return new s3a(v3aVar, new v3a(jArr[i], jArr2[i]));
         }
-        return new p3a(s3aVar, s3aVar);
+        return new s3a(v3aVar, v3aVar);
     }
 
     @Override

@@ -1,8 +1,7 @@
 package defpackage;
-public final class mvb {
-    public final nvb a;
-
-    public mvb(nvb nvbVar) {
-        this.a = nvbVar;
+public final class mvb extends a87 {
+    @Override
+    public final boolean j5() {
+        return false;
     }
 }

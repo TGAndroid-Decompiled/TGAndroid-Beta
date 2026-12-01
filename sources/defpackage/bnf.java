@@ -1,56 +1,17 @@
 package defpackage;
+public final class bnf extends gff {
+    public final pof n;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-import java.util.Arrays;
-public final class bnf extends c4 {
-    public static final Parcelable.Creator<bnf> CREATOR = new haf((byte) 24);
-    public final boolean a;
-    public final ArrayList b;
-
-    public bnf(ArrayList arrayList, boolean z) {
-        this.a = z;
-        this.b = arrayList;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && bnf.class == obj.getClass()) {
-                bnf bnfVar = (bnf) obj;
-                if (this.a == bnfVar.a) {
-                    ArrayList arrayList = bnfVar.b;
-                    ArrayList arrayList2 = this.b;
-                    if (arrayList2 != arrayList) {
-                        if (arrayList2 != null && arrayList2.equals(arrayList)) {
-                            return true;
-                        }
-                        return false;
-                    }
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b});
-    }
-
-    public final String toString() {
-        String valueOf = String.valueOf(this.b);
-        return "AppWearDetailsParcelable{isWatchface=" + this.a + ", watchfaceCategories=" + valueOf + "}";
+    public bnf(pof pofVar) {
+        this.n = pofVar;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u3f.r(parcel, 20293);
-        u3f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        u3f.n(parcel, 2, this.b);
-        u3f.s(parcel, r);
+    public final String a() {
+        phf phfVar = (phf) this.n.a.get();
+        if (phfVar == null) {
+            return "Completer object has been garbage collected, future will fail soon";
+        }
+        return sw6.o("tag=[", String.valueOf(phfVar.a), "]");
     }
 }

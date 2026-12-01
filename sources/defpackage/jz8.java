@@ -1,15 +1,20 @@
 package defpackage;
-public final class jz8 implements ed {
-    public final oz8 a;
-    public final String b;
 
-    public jz8(oz8 oz8Var, String str) {
-        this.a = oz8Var;
-        this.b = str;
-    }
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+public final class jz8 {
+    public Canvas a;
+    public Bitmap b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
 
-    @Override
-    public final void r(hd hdVar, int i) {
-        this.a.l0(this.b);
+    public final void a() {
+        this.c = true;
+        if (!this.e) {
+            this.d = true;
+            this.b.recycle();
+        }
     }
 }

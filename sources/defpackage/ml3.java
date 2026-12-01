@@ -32,7 +32,7 @@ public final class ml3 implements RequestDelegate {
                 gl.d3(new kl3((sl3) obj2, this.b, (TLRPC.TL_messages_searchGlobal) obj, this.d, tLObject, (byte) 1));
                 return;
             case 2:
-                gl.d3(new kl3((kca) obj2, tLObject, (vba) obj, this.d, this.b));
+                gl.d3(new kl3((nca) obj2, tLObject, (yba) obj, this.d, this.b));
                 return;
             default:
                 ((VoIPService) obj2).lambda$startConferenceGroupCall$57(this.b, this.d, (String) obj, tLObject, tL_error);
@@ -40,17 +40,17 @@ public final class ml3 implements RequestDelegate {
         }
     }
 
-    public ml3(kca kcaVar, vba vbaVar, boolean z, int i) {
+    public ml3(nca ncaVar, yba ybaVar, boolean z, int i) {
         this.a = (byte) 2;
-        this.e = kcaVar;
-        this.c = vbaVar;
+        this.e = ncaVar;
+        this.c = ybaVar;
         this.d = z;
         this.b = i;
     }
 
-    public ml3(lec lecVar, int i, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, boolean z, byte b) {
+    public ml3(oec oecVar, int i, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, boolean z, byte b) {
         this.a = b;
-        this.e = lecVar;
+        this.e = oecVar;
         this.b = i;
         this.c = tL_messages_searchGlobal;
         this.d = z;

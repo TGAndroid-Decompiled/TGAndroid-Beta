@@ -2,7 +2,7 @@ package defpackage;
 
 import android.view.View;
 import java.io.Serializable;
-public final class lh2 implements ed, nhc {
+public final class lh2 implements ed, qhc {
     public final byte a;
     public final oh2 b;
 
@@ -16,7 +16,7 @@ public final class lh2 implements ed, nhc {
         Integer num = (Integer) number;
         Float f = (Float) serializable;
         Float f2 = (Float) serializable2;
-        this.b.d0((cdc) obj, (View) obj2);
+        this.b.d0((fdc) obj, (View) obj2);
     }
 
     @Override

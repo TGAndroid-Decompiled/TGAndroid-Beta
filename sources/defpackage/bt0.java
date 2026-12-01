@@ -17,7 +17,7 @@ import org.telegram.ui.TwoStepVerificationActivity;
 import org.webrtc.AudioTrack;
 import org.webrtc.MediaStream;
 import org.webrtc.NativeLifecycleLock;
-public final class bt0 implements bcc, xe3, ed, NativeLifecycleLock.NativePointerCallable, fb9, tf7, rw9, rlb {
+public final class bt0 implements ecc, xe3, ed, NativeLifecycleLock.NativePointerCallable, ib9, tf7, uw9, ulb {
     public final byte a;
     public final long b;
     public final Object c;
@@ -32,7 +32,7 @@ public final class bt0 implements bcc, xe3, ed, NativeLifecycleLock.NativePointe
 
     @Override
     public final void a(boolean z, TLRPC.TL_chatAdminRights tL_chatAdminRights, String str) {
-        gl.d3(new gt0((rv8) this.c, this.b, tL_chatAdminRights, str, z, (yk3) this.d));
+        gl.d3(new gt0((uv8) this.c, this.b, tL_chatAdminRights, str, z, (yk3) this.d));
     }
 
     @Override
@@ -40,7 +40,7 @@ public final class bt0 implements bcc, xe3, ed, NativeLifecycleLock.NativePointe
         boolean z;
         String str = (String) this.c;
         SQLiteDatabase sQLiteDatabase = (SQLiteDatabase) obj;
-        byte b = ((ih6) this.d).a;
+        byte b = ((jh6) this.d).a;
         Cursor rawQuery = sQLiteDatabase.rawQuery("SELECT 1 FROM log_event_dropped WHERE log_source = ? AND reason = ?", new String[]{str, Integer.toString(b)});
         try {
             if (rawQuery.getCount() > 0) {
@@ -58,7 +58,7 @@ public final class bt0 implements bcc, xe3, ed, NativeLifecycleLock.NativePointe
                 sQLiteDatabase.insert("log_event_dropped", null, contentValues);
                 return null;
             }
-            sQLiteDatabase.execSQL(vo8.n(j, "UPDATE log_event_dropped SET events_dropped_count = events_dropped_count + ", " WHERE log_source = ? AND reason = ?"), new String[]{str, Integer.toString(b)});
+            sQLiteDatabase.execSQL(yo8.n(j, "UPDATE log_event_dropped SET events_dropped_count = events_dropped_count + ", " WHERE log_source = ? AND reason = ?"), new String[]{str, Integer.toString(b)});
             return null;
         } catch (Throwable th) {
             rawQuery.close();
@@ -74,8 +74,8 @@ public final class bt0 implements bcc, xe3, ed, NativeLifecycleLock.NativePointe
     }
 
     @Override
-    public final void f(k19 k19Var) {
-        ((d03) k19Var.get()).d((String) this.c, this.b, (ya0) this.d);
+    public final void f(n19 n19Var) {
+        ((d03) n19Var.get()).d((String) this.c, this.b, (ya0) this.d);
     }
 
     @Override
@@ -99,10 +99,10 @@ public final class bt0 implements bcc, xe3, ed, NativeLifecycleLock.NativePointe
     @Override
     public final Object n() {
         la0 la0Var = (la0) this.c;
-        tw9 tw9Var = (tw9) la0Var.c;
+        ww9 ww9Var = (ww9) la0Var.c;
         long e = ((rk2) la0Var.g).e() + this.b;
-        tw9Var.getClass();
-        tw9Var.c(new u02(e, (db0) this.d));
+        ww9Var.getClass();
+        ww9Var.c(new u02(e, (db0) this.d));
         return null;
     }
 
@@ -132,7 +132,7 @@ public final class bt0 implements bcc, xe3, ed, NativeLifecycleLock.NativePointe
                 xn1 xn1Var = new xn1(eVar, this.b, twoStepVerificationActivity, (ct0) obj, (byte) 3);
                 twoStepVerificationActivity.a0 = (byte) 1;
                 twoStepVerificationActivity.c0 = xn1Var;
-                twoStepVerificationActivity.w0(new e45(eVar, twoStepVerificationActivity, (byte) 0));
+                twoStepVerificationActivity.w0(new f45(eVar, twoStepVerificationActivity, (byte) 0));
                 return;
             case 4:
                 jc5 jc5Var = (jc5) obj2;
@@ -140,28 +140,28 @@ public final class bt0 implements bcc, xe3, ed, NativeLifecycleLock.NativePointe
                 fg7.s1(jc5Var.j1.a).k(jc5Var.U0(), (TLRPC.User) obj, null, eVar2, false, new ht(jc5Var, j, (byte) 16), null);
                 return;
             case 9:
-                tza tzaVar = (tza) obj2;
+                wza wzaVar = (wza) obj2;
                 x01 g = hdVar.g(-1, true, true);
                 g.d();
                 TL_stars.deleteStarGift deletestargift = new TL_stars.deleteStarGift();
                 deletestargift.stargift = (TL_stars.InputSavedStarGift) obj;
-                ConnectionsManager.getInstance(tzaVar.a).sendRequest(deletestargift, new zb7(tzaVar, g, this.b, (byte) 16));
+                ConnectionsManager.getInstance(wzaVar.a).sendRequest(deletestargift, new zb7(wzaVar, g, this.b, (byte) 16));
                 return;
             default:
-                qeb qebVar = (qeb) obj2;
+                teb tebVar = (teb) obj2;
                 ArrayList arrayList = (ArrayList) obj;
-                qebVar.d.put(Long.valueOf(j), arrayList);
+                tebVar.d.put(Long.valueOf(j), arrayList);
                 int size = arrayList.size();
                 while (i2 < size) {
                     Object obj3 = arrayList.get(i2);
                     i2++;
-                    qebVar.b.k(((Long) obj3).longValue(), Boolean.TRUE);
+                    tebVar.b.k(((Long) obj3).longValue(), Boolean.TRUE);
                 }
-                qebVar.j(true);
-                qebVar.f(true);
-                qebVar.g(true);
+                tebVar.j(true);
+                tebVar.f(true);
+                tebVar.g(true);
                 hdVar.dismiss();
-                qebVar.y.M = true;
+                tebVar.y.M = true;
                 return;
         }
     }

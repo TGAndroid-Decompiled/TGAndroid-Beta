@@ -1,17 +1,12 @@
 package defpackage;
-public final class fvd implements dv7 {
-    public static final fvd a = new Object();
 
-    static {
-        ksb.z(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, new lgd(1)), 2)), 3)), 4)));
+import java.io.IOException;
+public final class fvd extends IOException {
+    public static fvd a() {
+        return new IOException("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static fvd b() {
+        return new IOException("Failed to parse the message.");
     }
 }

@@ -7,8 +7,8 @@ public final class ax0 extends cw0 {
     public final byte U0;
     public final Object V0;
 
-    public ax0(Object obj, Context context, vsb vsbVar, int i, byte b) {
-        super(i, vsbVar, context, true);
+    public ax0(Object obj, Context context, ysb ysbVar, int i, byte b) {
+        super(i, ysbVar, context, true);
         this.U0 = b;
         this.V0 = obj;
     }
@@ -27,7 +27,7 @@ public final class ax0 extends cw0 {
                     if (ix0Var.o()) {
                         r = ix0Var.x0.e;
                     } else {
-                        r = lgc.r(fg7.s1(ix0Var.I).X1(Long.valueOf(ix0Var.J)));
+                        r = ogc.r(fg7.s1(ix0Var.I).X1(Long.valueOf(ix0Var.J)));
                     }
                     bwVar.a(r, str);
                     bw bwVar2 = ix0Var.Z0;

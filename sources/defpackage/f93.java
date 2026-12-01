@@ -1,5 +1,5 @@
 package defpackage;
-public final class f93 implements mo4 {
+public final class f93 implements no4 {
     public final byte a;
     public final Object b;
 

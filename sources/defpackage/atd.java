@@ -1,50 +1,28 @@
 package defpackage;
-public abstract class atd implements Cloneable {
-    public final ctd a;
-    public ctd b;
-    public boolean c = false;
+public final class atd extends qhd {
+    public static final atd n = new atd(null, new Object[0], 0);
+    public final transient Object e;
+    public final transient Object[] f;
+    public final transient int h;
 
-    public atd(ctd ctdVar) {
-        this.a = ctdVar;
-        this.b = (ctd) ctdVar.a(4);
+    public atd(Object obj, Object[] objArr, int i) {
+        super((byte) 3);
+        this.e = obj;
+        this.f = objArr;
+        this.h = i;
     }
 
-    public final void a(ctd ctdVar) {
-        b();
-        ctd ctdVar2 = this.b;
-        z3e z3eVar = z3e.c;
-        z3eVar.getClass();
-        z3eVar.a(ctdVar2.getClass()).d(ctdVar2, ctdVar);
+    public static defpackage.atd c(int r19, java.lang.Object[] r20, defpackage.jp r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.atd.c(int, java.lang.Object[], jp):atd");
     }
 
-    public final void b() {
-        if (this.c) {
-            ctd ctdVar = (ctd) this.b.a(4);
-            ctd ctdVar2 = this.b;
-            z3e z3eVar = z3e.c;
-            z3eVar.getClass();
-            z3eVar.a(ctdVar.getClass()).d(ctdVar, ctdVar2);
-            this.b = ctdVar;
-            this.c = false;
-        }
+    @Override
+    public final java.lang.Object get(java.lang.Object r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.atd.get(java.lang.Object):java.lang.Object");
     }
 
-    public final ctd c() {
-        boolean z = this.c;
-        ctd ctdVar = this.b;
-        if (z) {
-            return ctdVar;
-        }
-        z3e z3eVar = z3e.c;
-        z3eVar.getClass();
-        z3eVar.a(ctdVar.getClass()).b(ctdVar);
-        this.c = true;
-        return this.b;
-    }
-
-    public final Object clone() {
-        atd atdVar = (atd) this.a.a(5);
-        atdVar.a(c());
-        return atdVar;
+    @Override
+    public final int size() {
+        return this.h;
     }
 }

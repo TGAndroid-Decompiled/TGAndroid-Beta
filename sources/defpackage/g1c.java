@@ -1,37 +1,35 @@
 package defpackage;
-public enum g1c extends s1c {
+public enum g1c extends v1c {
     public g1c() {
-        super("BetweenDoctypePublicAndSystemIdentifiers", 59);
+        super("DoctypePublicIdentifier_singleQuoted", 57);
     }
 
     @Override
-    public final void c(czb czbVar, wk1 wk1Var) {
+    public final void c(fzb fzbVar, wk1 wk1Var) {
+        wyb wybVar = fzbVar.m;
         char d = wk1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '\"') {
-                if (d != '\'') {
-                    nzb nzbVar = s1c.a;
-                    if (d != '>') {
-                        if (d != 65535) {
-                            czbVar.m(this);
-                            czbVar.c = s1c.D0;
-                            return;
-                        }
-                        czbVar.l(this);
-                        czbVar.j();
-                        czbVar.c = nzbVar;
+        if (d != 0) {
+            if (d != '\'') {
+                qzb qzbVar = v1c.a;
+                if (d != '>') {
+                    if (d != 65535) {
+                        wybVar.f.append(d);
                         return;
                     }
-                    czbVar.j();
-                    czbVar.c = nzbVar;
+                    fzbVar.l(this);
+                    fzbVar.j();
+                    fzbVar.c = qzbVar;
                     return;
                 }
-                czbVar.m(this);
-                czbVar.c = s1c.B0;
+                fzbVar.m(this);
+                fzbVar.j();
+                fzbVar.c = qzbVar;
                 return;
             }
-            czbVar.m(this);
-            czbVar.c = s1c.A0;
+            fzbVar.c = v1c.w0;
+            return;
         }
+        fzbVar.m(this);
+        wybVar.f.append((char) 65533);
     }
 }

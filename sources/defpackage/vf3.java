@@ -1,6 +1,6 @@
 package defpackage;
 public interface vf3 {
-    void a(qpb qpbVar, qpb qpbVar2, int i);
+    void a(tpb tpbVar, tpb tpbVar2, int i);
 
     char b();
 

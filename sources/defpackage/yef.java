@@ -1,54 +1,31 @@
 package defpackage;
-public abstract class yef {
-    public static void a(int i, int i2) {
-        String a;
-        if (i >= 0 && i < i2) {
-            return;
+
+import android.content.Context;
+public final class yef implements fef {
+    public final l56 a;
+    public final pdf b;
+
+    public yef(Context context, pdf pdfVar) {
+        this.b = pdfVar;
+        c61 c61Var = c61.e;
+        kac.b(context);
+        iac c = kac.a().c(c61Var);
+        if (c61.d.contains(new w44("json"))) {
+            new l56(new r8f(c, (byte) 4));
         }
-        if (i >= 0) {
-            if (i2 < 0) {
-                te6.j(jm9.j(i2, "negative size: "));
-                return;
-            }
-            a = bgf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+        this.a = new l56(new r8f(c, (byte) 5));
+    }
+
+    @Override
+    public final void a(px pxVar) {
+        z90 z90Var;
+        this.b.getClass();
+        jac jacVar = (jac) this.a.get();
+        if (pxVar.b) {
+            z90Var = z90.a(pxVar.k());
         } else {
-            a = bgf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            z90Var = new z90(null, pxVar.k(), gr8.b, null);
         }
-        throw new IndexOutOfBoundsException(a);
-    }
-
-    public static void b(int i, int i2) {
-        if (i >= 0 && i <= i2) {
-            return;
-        }
-        dt3.g(d(i, i2, "index"));
-    }
-
-    public static void c(int i, int i2, int i3) {
-        String d;
-        if (i >= 0 && i2 >= i && i2 <= i3) {
-            return;
-        }
-        if (i >= 0 && i <= i3) {
-            if (i2 >= 0 && i2 <= i3) {
-                d = bgf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
-            } else {
-                d = d(i2, i3, "end index");
-            }
-        } else {
-            d = d(i, i3, "start index");
-        }
-        throw new IndexOutOfBoundsException(d);
-    }
-
-    public static String d(int i, int i2, String str) {
-        if (i < 0) {
-            return bgf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return bgf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        te6.j(jm9.j(i2, "negative size: "));
-        return null;
+        jacVar.a(z90Var, new qmb((byte) 21));
     }
 }

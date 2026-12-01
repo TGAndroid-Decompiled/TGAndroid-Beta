@@ -1,50 +1,81 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.tgnet.tl.TL_wallet;
-public final class gvc implements View.OnAttachStateChangeListener {
-    public final bj5 a;
-    public final TL_wallet.walletTransaction[] b;
-    public final fvc c;
-    public final int d;
-    public final ihc e;
-    public final vo7[] f;
-    public final String[] h;
-    public final boolean[] n;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import java.nio.charset.StandardCharsets;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class gvc extends EditTextBoldCursor {
+    public int N1;
+    public final kl O1;
+    public final gn P1;
+    public final ysb Q1;
 
-    public gvc(bj5 bj5Var, TL_wallet.walletTransaction[] wallettransactionArr, fvc fvcVar, int i, ihc ihcVar, vo7[] vo7VarArr, String[] strArr, boolean[] zArr) {
-        this.a = bj5Var;
-        this.b = wallettransactionArr;
-        this.c = fvcVar;
-        this.d = i;
-        this.e = ihcVar;
-        this.f = vo7VarArr;
-        this.h = strArr;
-        this.n = zArr;
+    public gvc(Context context, ysb ysbVar) {
+        super(context);
+        this.Q1 = ysbVar;
+        this.N1 = 960;
+        this.O1 = new kl(this);
+        gn gnVar = new gn(false, true, true);
+        this.P1 = gnVar;
+        gnVar.n(0.2f, 160L, q53.h);
+        gnVar.w(gl.M(15.33f));
+        gnVar.b = 5;
+        gnVar.setCallback(this);
     }
 
     @Override
-    public final void onViewAttachedToWindow(View view) {
-        this.a.a(this.b[0]);
-        fvc fvcVar = this.c;
-        if (fvcVar != null) {
-            int i = this.d;
-            kr7.f(i).b(fvcVar, kr7.c4);
-            kr7.f(i).b(fvcVar, kr7.d4);
+    public final void dispatchDraw(Canvas canvas) {
+        int i;
+        super.dispatchDraw(canvas);
+        if (this.N1 <= 0) {
+            i = ctb.p7;
+        } else {
+            i = ctb.P5;
         }
-        ihc ihcVar = this.e;
-        if (ihcVar != null) {
-            this.f[0].n(new gyb(ihcVar, this.h, this.n, (byte) 26));
-        }
+        int a = this.O1.a(ctb.v0(i, this.Q1), false);
+        gn gnVar = this.P1;
+        gnVar.u(a);
+        int scrollX = getScrollX();
+        int M = gl.M(48.0f) + ((getWidth() + scrollX) - getPaddingRight());
+        int height = getHeight() + getScrollY();
+        gnVar.setBounds(M - gl.M(48.0f), height - Math.min(gl.M(44.0f), getHeight()), M, height);
+        gnVar.draw(canvas);
     }
 
     @Override
-    public final void onViewDetachedFromWindow(View view) {
-        fvc fvcVar = this.c;
-        if (fvcVar != null) {
-            int i = this.d;
-            kr7.f(i).n(fvcVar, kr7.c4);
-            kr7.f(i).n(fvcVar, kr7.d4);
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipRect(getPaddingLeft() + getScrollX(), getScrollY(), (getWidth() + getScrollX()) - getPaddingRight(), getHeight() + getScrollY());
+        super.onDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        String str;
+        super.onTextChanged(charSequence, i, i2, i3);
+        gn gnVar = this.P1;
+        if (gnVar == null) {
+            return;
         }
+        this.N1 = 960 - charSequence.toString().getBytes(StandardCharsets.UTF_8).length;
+        gnVar.a();
+        int i4 = this.N1;
+        if (i4 <= 100) {
+            str = Integer.toString(i4);
+        } else {
+            str = "";
+        }
+        gnVar.t(str, isAttachedToWindow(), true);
+        invalidate();
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.P1 && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
     }
 }

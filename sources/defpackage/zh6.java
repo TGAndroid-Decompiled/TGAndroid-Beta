@@ -1,45 +1,45 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class zh6 extends AnimatorListenerAdapter {
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class zh6 implements Runnable {
     public final byte a;
-    public final xk6 b;
+    public final kj6 b;
 
-    public zh6(xk6 xk6Var, byte b) {
+    public zh6(kj6 kj6Var, byte b) {
         this.a = b;
-        this.b = xk6Var;
+        this.b = kj6Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void run() {
         byte b = this.a;
-        xk6 xk6Var = this.b;
+        kj6 kj6Var = this.b;
         switch (b) {
             case 0:
-                if (xk6Var.d == animator) {
-                    xk6Var.d = null;
-                    return;
-                }
+                kj6Var.N.m();
+                return;
+            case 1:
+                kj6Var.O = null;
+                kj6Var.P = null;
+                kj6Var.o(true);
+                kj6Var.e.n(null, null, kj6Var.f, null);
+                ri1 ri1Var = kj6Var.n;
+                r69 r69Var = kj6Var.K;
+                ri1Var.setAnimation(r69Var);
+                r69Var.H(0);
+                kj6Var.M = true;
+                return;
+            case 2:
+                kj6Var.M = true;
                 return;
             default:
-                xk6Var.c.setVisibility(8);
-                if (xk6Var.d == animator) {
-                    xk6Var.d = null;
+                EditTextBoldCursor editTextBoldCursor = kj6Var.c;
+                if (editTextBoldCursor != null) {
+                    editTextBoldCursor.requestFocus();
+                    editTextBoldCursor.setSelection(editTextBoldCursor.length());
+                    gl.F3(editTextBoldCursor);
                     return;
                 }
-                return;
-        }
-    }
-
-    @Override
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                this.b.c.setVisibility(0);
-                return;
-            default:
-                super.onAnimationStart(animator);
                 return;
         }
     }

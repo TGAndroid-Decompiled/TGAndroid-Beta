@@ -1,36 +1,27 @@
 package defpackage;
+public final class gfa {
+    public final String a;
 
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.SessionsActivity;
-public final class gfa implements phc {
-    public final byte a;
-    public final SessionsActivity b;
-
-    public gfa(SessionsActivity sessionsActivity, byte b) {
-        this.a = b;
-        this.b = sessionsActivity;
+    public gfa(String str) {
+        str.getClass();
+        this.a = str;
     }
 
-    @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        SessionsActivity sessionsActivity = this.b;
-        switch (b) {
-            case 0:
-                TL_account.connectedBots connectedbots = (TL_account.connectedBots) obj;
-                if (connectedbots != null) {
-                    sessionsActivity.f = connectedbots.connected_bots;
-                    if (sessionsActivity.a != null) {
-                        sessionsActivity.q0();
-                        sessionsActivity.a.f();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                sessionsActivity.m0((Boolean) obj);
-                return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if ((obj instanceof gfa) && vu5.a(this.a, ((gfa) obj).a)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return "SessionDetails(sessionId=" + this.a + ')';
     }
 }

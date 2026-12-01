@@ -1,5 +1,5 @@
 package defpackage;
-public final class b41 implements cu4 {
+public final class b41 implements du4 {
     public final byte a;
 
     public b41(byte b) {

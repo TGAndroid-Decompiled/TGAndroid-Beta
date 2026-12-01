@@ -11,9 +11,9 @@ public final class gw1 implements ValueAnimator.AnimatorUpdateListener {
     public final Object d;
     public final Object e;
 
-    public gw1(at5 at5Var, hl8 hl8Var, h11 h11Var, float f) {
-        this.c = at5Var;
-        this.d = hl8Var;
+    public gw1(bt5 bt5Var, kl8 kl8Var, h11 h11Var, float f) {
+        this.c = bt5Var;
+        this.d = kl8Var;
         this.e = h11Var;
         this.b = f;
     }
@@ -64,21 +64,21 @@ public final class gw1 implements ValueAnimator.AnimatorUpdateListener {
                 return;
             default:
                 h11 h11Var = (h11) obj;
-                ff9 ff9Var = ((at5) obj3).a;
+                if9 if9Var = ((bt5) obj3).a;
                 float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                p58 p58Var = new p58(new hl8[]{(hl8) obj2});
+                r58 r58Var = new r58(new kl8[]{(kl8) obj2});
                 h11Var.getClass();
                 if (h11Var instanceof d11) {
                     currentColor = -1;
                 } else {
-                    currentColor = ff9Var.getCurrentColor();
+                    currentColor = if9Var.getCurrentColor();
                 }
-                p58Var.c = currentColor;
-                p58Var.d = floatValue2 * f2;
-                p58Var.e = h11Var;
-                s18 painting = ff9Var.getPainting();
+                r58Var.c = currentColor;
+                r58Var.d = floatValue2 * f2;
+                r58Var.e = h11Var;
+                v18 painting = if9Var.getPainting();
                 if (painting.L == null) {
-                    painting.f.f(new p17(painting, p58Var, true, true, null, (byte) 1));
+                    painting.f.f(new q17(painting, r58Var, true, true, null, (byte) 1));
                     return;
                 }
                 return;

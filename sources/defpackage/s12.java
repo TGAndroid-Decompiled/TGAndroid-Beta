@@ -8,7 +8,7 @@ import android.graphics.Rect;
 import android.graphics.RectF;
 import android.view.MotionEvent;
 import android.view.View;
-public final class s12 extends sra {
+public final class s12 extends vra {
     public int m0;
     public boolean n0;
     public float o0;
@@ -38,13 +38,13 @@ public final class s12 extends sra {
     public final void dispatchDraw(Canvas canvas) {
         Canvas canvas2;
         j22 j22Var;
-        vsb vsbVar;
+        ysb ysbVar;
         float f;
-        tv3 tv3Var;
-        w34 w34Var;
-        vsb vsbVar2;
+        uv3 uv3Var;
+        x34 x34Var;
+        ysb ysbVar2;
         int max;
-        w34 w34Var2;
+        x34 x34Var2;
         int measuredHeight;
         RectF rectF;
         int i;
@@ -56,7 +56,7 @@ public final class s12 extends sra {
         j22 j22Var2 = this.q0;
         int i6 = j22Var2.w;
         ul0 ul0Var = j22Var2.J1;
-        vsb vsbVar3 = j22Var2.a;
+        ysb ysbVar3 = j22Var2.a;
         if (j22Var2.H1 != null) {
             ky kyVar = j22Var2.f3;
             if (kyVar.x) {
@@ -78,7 +78,7 @@ public final class s12 extends sra {
             xx xxVar = j22Var.b4;
             ky kyVar2 = j22Var.f3;
             int measuredWidth = getMeasuredWidth();
-            int v0 = zsb.v0(zsb.zj, vsbVar3);
+            int v0 = ctb.v0(ctb.zj, ysbVar3);
             if (j22Var.q4) {
                 rectF = j22Var.o4;
             } else {
@@ -94,20 +94,20 @@ public final class s12 extends sra {
                 i2 = v0;
                 i3 = round;
                 i = i7;
-                vsbVar = vsbVar3;
+                ysbVar = ysbVar3;
                 rectF2 = rectF3;
             } else {
                 float f4 = round - i7;
                 float f5 = measuredWidth;
                 i = i7;
                 RectF rectF4 = rectF;
-                vsbVar = vsbVar3;
+                ysbVar = ysbVar3;
                 rectF2 = rectF3;
                 i2 = v0;
                 i3 = round;
                 xxVar.c(canvas2, kyVar2, measuredWidth, i3, 0.0f, f4, f5, rectF.top);
                 canvas2 = canvas;
-                xxVar.c(canvas2, kyVar2, measuredWidth, i3, 0.0f, rectF4.bottom, f5, jm9.v(45.0f, kyVar2.e, i7));
+                xxVar.c(canvas2, kyVar2, measuredWidth, i3, 0.0f, rectF4.bottom, f5, mm9.v(45.0f, kyVar2.e, i7));
                 xxVar.c(canvas2, kyVar2, measuredWidth, i3, 0.0f, rectF4.top, rectF4.left, rectF4.bottom);
                 xxVar.c(canvas2, kyVar2, measuredWidth, i3, rectF4.right, rectF4.top, f5, rectF4.bottom);
             }
@@ -123,18 +123,18 @@ public final class s12 extends sra {
         } else {
             canvas2 = canvas;
             j22Var = j22Var2;
-            vsbVar = vsbVar3;
+            ysbVar = ysbVar3;
             f = 0.0f;
         }
         super.dispatchDraw(canvas);
         if (ul0Var != null && j22Var.H.w > 0) {
-            tv3 j0 = j22Var.j0();
+            uv3 j0 = j22Var.j0();
             if (j0 != null && j0.e) {
-                w34Var2 = j0.getEmojiView();
+                x34Var2 = j0.getEmojiView();
             } else {
-                w34Var2 = null;
+                x34Var2 = null;
             }
-            if (w34Var2 != null && ((!w34Var2.isLaidOut() || w34Var2.getHeight() <= 0) && (measuredHeight = (int) (getMeasuredHeight() - j22Var.a0)) < getMeasuredHeight())) {
+            if (x34Var2 != null && ((!x34Var2.isLaidOut() || x34Var2.getHeight() <= 0) && (measuredHeight = (int) (getMeasuredHeight() - j22Var.a0)) < getMeasuredHeight())) {
                 canvas2.save();
                 ul0Var.setBounds(i6, measuredHeight, getMeasuredWidth() - i6, getMeasuredHeight());
                 canvas2.clipPath(ul0Var.m());
@@ -147,31 +147,31 @@ public final class s12 extends sra {
             int i9 = 0;
             while (i9 < 2) {
                 if (i9 == 0) {
-                    tv3Var = j22Var.N1;
+                    uv3Var = j22Var.N1;
                 } else {
-                    tv3Var = j22Var.Y1;
+                    uv3Var = j22Var.Y1;
                 }
-                if (tv3Var != null) {
-                    w34Var = tv3Var.getEmojiView();
+                if (uv3Var != null) {
+                    x34Var = uv3Var.getEmojiView();
                 } else {
-                    w34Var = null;
+                    x34Var = null;
                 }
-                if (w34Var != null && w34Var.getVisibility() == 0 && (max = Math.max(getMeasuredHeight() - i8, (int) w34Var.getY())) < getMeasuredHeight()) {
-                    vsbVar2 = vsbVar;
-                    int p1 = zsb.p1(gl.R0(i8), zsb.v0(zsb.zf, vsbVar2));
+                if (x34Var != null && x34Var.getVisibility() == 0 && (max = Math.max(getMeasuredHeight() - i8, (int) x34Var.getY())) < getMeasuredHeight()) {
+                    ysbVar2 = ysbVar;
+                    int p1 = ctb.p1(gl.R0(i8), ctb.v0(ctb.zf, ysbVar2));
                     Paint paint2 = this.p0;
                     paint2.setColor(p1);
                     canvas2.save();
-                    ul0Var.setBounds(i6, (int) w34Var.getY(), getMeasuredWidth() - i6, getMeasuredHeight());
+                    ul0Var.setBounds(i6, (int) x34Var.getY(), getMeasuredWidth() - i6, getMeasuredHeight());
                     canvas2.clipPath(ul0Var.m());
                     canvas.drawRect(i6, max, getMeasuredWidth() - i6, getMeasuredHeight(), paint2);
                     canvas.restore();
                 } else {
-                    vsbVar2 = vsbVar;
+                    ysbVar2 = ysbVar;
                 }
                 i9++;
                 canvas2 = canvas;
-                vsbVar = vsbVar2;
+                ysbVar = ysbVar2;
             }
         }
     }
@@ -180,7 +180,7 @@ public final class s12 extends sra {
     public final boolean drawChild(Canvas canvas, View view, long j) {
         j22 j22Var = this.q0;
         int i = j22Var.w;
-        hqa hqaVar = j22Var.h2;
+        kqa kqaVar = j22Var.h2;
         ky kyVar = j22Var.f3;
         ul0 ul0Var = j22Var.J1;
         if (view instanceof x12) {
@@ -195,8 +195,8 @@ public final class s12 extends sra {
                 return super.drawChild(canvas, view, j);
             }
             return false;
-        } else if (view != j22Var.g2 && view != hqaVar) {
-            if ((view instanceof w34) && ul0Var != null) {
+        } else if (view != j22Var.g2 && view != kqaVar) {
+            if ((view instanceof x34) && ul0Var != null) {
                 canvas.save();
                 ul0Var.setBounds(i, (int) view.getY(), getMeasuredWidth() - i, getMeasuredHeight());
                 canvas.clipPath(ul0Var.m());
@@ -211,7 +211,7 @@ public final class s12 extends sra {
             if (alpha <= 0.0f) {
                 return false;
             }
-            if (alpha < 1.0f && view != hqaVar) {
+            if (alpha < 1.0f && view != kqaVar) {
                 canvas.save();
                 canvas.clipRect(view.getX(), (kyVar.u - j22Var.s) + gl.M(20.0f), view.getX() + view.getWidth(), view.getY() + view.getHeight());
                 boolean drawChild3 = super.drawChild(canvas, view, j);

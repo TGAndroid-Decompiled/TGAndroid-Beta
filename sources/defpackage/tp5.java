@@ -1,24 +1,26 @@
 package defpackage;
-public final class tp5 implements Runnable {
-    public final byte a;
-    public final up5 b;
 
-    public tp5(up5 up5Var, byte b) {
-        this.a = b;
-        this.b = up5Var;
-    }
+import android.graphics.Bitmap;
+public abstract class tp5 {
+    public static final int[] a;
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        up5 up5Var = this.b;
-        switch (b) {
-            case 0:
-                up5Var.e.P(true);
-                return;
-            default:
-                up5Var.e.P(true);
-                return;
+    static {
+        Bitmap.CompressFormat compressFormat;
+        int[] iArr = new int[Bitmap.CompressFormat.values().length];
+        a = iArr;
+        try {
+            iArr[Bitmap.CompressFormat.WEBP.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            int[] iArr2 = a;
+            compressFormat = Bitmap.CompressFormat.WEBP_LOSSY;
+            iArr2[compressFormat.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            a[Bitmap.CompressFormat.WEBP_LOSSLESS.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
         }
     }
 }

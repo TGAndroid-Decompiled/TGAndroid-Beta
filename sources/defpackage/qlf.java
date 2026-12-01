@@ -1,12 +1,16 @@
 package defpackage;
 public final class qlf {
-    public final rff a;
-    public final Long b;
-    public final smf c;
+    public final ief a;
+    public final ydf b;
+    public final vmf c;
+    public final eod d;
+    public final eod e;
 
-    public qlf(jxd jxdVar) {
-        this.a = (rff) jxdVar.b;
-        this.b = (Long) jxdVar.c;
-        this.c = (smf) jxdVar.d;
+    public qlf(dn2 dn2Var) {
+        this.a = (ief) dn2Var.b;
+        this.b = (ydf) dn2Var.c;
+        this.c = (vmf) dn2Var.d;
+        this.d = (eod) dn2Var.e;
+        this.e = (eod) dn2Var.f;
     }
 }

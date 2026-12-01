@@ -44,7 +44,7 @@ public final class rp0 extends AsyncTask {
             httpURLConnection.getInputStream().close();
             return null;
         } catch (Exception e) {
-            zd4.g(e, true);
+            ae4.g(e, true);
             return null;
         }
     }

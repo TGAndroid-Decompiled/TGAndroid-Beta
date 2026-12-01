@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.app.Activity;
-public final class ii3 implements phc {
+public final class ii3 implements shc {
     public final byte a;
     public final Activity b;
 
@@ -18,8 +18,8 @@ public final class ii3 implements phc {
         switch (b) {
             case 0:
                 if (bool.booleanValue()) {
-                    if (!g1f.a()) {
-                        g1f.f();
+                    if (!j1f.a()) {
+                        j1f.f();
                         return;
                     } else {
                         activity.requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
@@ -29,8 +29,8 @@ public final class ii3 implements phc {
                 return;
             default:
                 if (bool.booleanValue()) {
-                    if (!g1f.a()) {
-                        g1f.f();
+                    if (!j1f.a()) {
+                        j1f.f();
                         return;
                     } else {
                         activity.requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);

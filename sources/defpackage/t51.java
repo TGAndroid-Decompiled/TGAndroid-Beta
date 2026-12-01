@@ -9,7 +9,7 @@ public final class t51 extends OutputStream {
     @Override
     public final void write(byte[] bArr, int i, int i2) {
         bArr.getClass();
-        u1f.n(i, i2 + i, bArr.length);
+        x1f.n(i, i2 + i, bArr.length);
     }
 
     @Override

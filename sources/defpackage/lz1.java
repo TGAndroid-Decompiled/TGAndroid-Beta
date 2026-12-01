@@ -18,12 +18,12 @@ import java.util.ArrayList;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.PhotoViewer;
-public abstract class lz1 extends fv3 {
+public abstract class lz1 extends gv3 {
     public nb1 f2;
     public final ChatActivityEnterView g2;
 
-    public lz1(ChatActivityEnterView chatActivityEnterView, Context context, vsb vsbVar) {
-        super(context, vsbVar);
+    public lz1(ChatActivityEnterView chatActivityEnterView, Context context, ysb ysbVar) {
+        super(context, ysbVar);
         this.g2 = chatActivityEnterView;
     }
 
@@ -58,26 +58,26 @@ public abstract class lz1 extends fv3 {
         ChatActivityEnterView chatActivityEnterView = this.g2;
         ov1 ov1Var = chatActivityEnterView.E3;
         if (ov1Var != null && ov1Var.getParentActivity() != null) {
-            rr6 rr6Var = (rr6) arrayList.get(0);
+            sr6 sr6Var = (sr6) arrayList.get(0);
             if (chatActivityEnterView.o3) {
                 gl.u1(this);
                 gl.e3(new jz1(this, arrayList, file, (byte) 0), 100L);
                 return;
             }
             PhotoViewer.r0().T1(null, ov1Var, chatActivityEnterView.K4);
-            PhotoViewer.r0().o1(arrayList, 0, 2, false, new kz1(this, rr6Var, file), chatActivityEnterView.E3);
+            PhotoViewer.r0().o1(arrayList, 0, 2, false, new kz1(this, sr6Var, file), chatActivityEnterView.E3);
         }
     }
 
-    public final void L(th4 th4Var, boolean z, int i, int i2) {
-        z77 threadMessage;
-        z77 threadMessage2;
+    public final void L(uh4 uh4Var, boolean z, int i, int i2) {
+        a87 threadMessage;
+        a87 threadMessage2;
         ChatActivityEnterView chatActivityEnterView = this.g2;
         ov1 ov1Var = chatActivityEnterView.E3;
-        z97 z97Var = chatActivityEnterView.M0;
-        u9a u9aVar = null;
-        if (z97Var != null) {
-            z97Var.f(true);
+        aa7 aa7Var = chatActivityEnterView.M0;
+        x9a x9aVar = null;
+        if (aa7Var != null) {
+            aa7Var.f(true);
             chatActivityEnterView.M0 = null;
         }
         dv1 dv1Var = chatActivityEnterView.K3;
@@ -85,28 +85,28 @@ public abstract class lz1 extends fv3 {
             ov1Var.sc();
             return;
         }
-        ht5 ht5Var = (ht5) th4Var.b;
-        boolean hasMimeType = ht5Var.getDescription().hasMimeType("image/gif");
+        it5 it5Var = (it5) uh4Var.b;
+        boolean hasMimeType = it5Var.getDescription().hasMimeType("image/gif");
         k5 k5Var = chatActivityEnterView.S;
         if (hasMimeType) {
-            Uri f = ht5Var.f();
+            Uri g = it5Var.g();
             long j = chatActivityEnterView.F3;
-            z77 z77Var = chatActivityEnterView.I3;
+            a87 a87Var = chatActivityEnterView.I3;
             threadMessage2 = chatActivityEnterView.getThreadMessage();
             dv1 dv1Var2 = chatActivityEnterView.K3;
             if (ov1Var != null) {
-                u9aVar = ov1Var.W6();
+                x9aVar = ov1Var.W6();
             }
-            kca.S(k5Var, null, null, f, null, "image/gif", j, z77Var, threadMessage2, null, dv1Var2, z, th4Var, u9aVar);
+            nca.S(k5Var, null, null, g, null, "image/gif", j, a87Var, threadMessage2, null, dv1Var2, z, uh4Var, x9aVar);
         } else {
-            Uri f2 = ht5Var.f();
+            Uri g2 = it5Var.g();
             long j2 = chatActivityEnterView.F3;
-            z77 z77Var2 = chatActivityEnterView.I3;
+            a87 a87Var2 = chatActivityEnterView.I3;
             threadMessage = chatActivityEnterView.getThreadMessage();
             if (ov1Var != null) {
-                u9aVar = ov1Var.W6();
+                x9aVar = ov1Var.W6();
             }
-            kca.X(k5Var, f2, j2, z77Var2, threadMessage, th4Var, null, z, 0, u9aVar);
+            nca.X(k5Var, g2, j2, a87Var2, threadMessage, uh4Var, null, z, 0, x9aVar);
         }
         mz1 mz1Var = chatActivityEnterView.O3;
         if (mz1Var != null) {
@@ -120,7 +120,7 @@ public abstract class lz1 extends fv3 {
     }
 
     @Override
-    public final vsb getResourcesProvider() {
+    public final ysb getResourcesProvider() {
         return this.g2.K4;
     }
 
@@ -151,13 +151,13 @@ public abstract class lz1 extends fv3 {
                 z = false;
             }
             if (!z && !chatActivityEnterView.T7) {
-                cw3.b(editorInfo, new String[]{"image/gif", "image/*", "image/jpg", "image/png", "image/webp"});
+                dw3.b(editorInfo, new String[]{"image/gif", "image/*", "image/jpg", "image/png", "image/webp"});
             } else {
-                cw3.b(editorInfo, null);
+                dw3.b(editorInfo, null);
             }
-            return nve.a(onCreateInputConnection, editorInfo, new fe1(this, (byte) 14));
+            return qve.a(onCreateInputConnection, editorInfo, new fe1(this, (byte) 14));
         } catch (Throwable th) {
-            zd4.g(th, true);
+            ae4.g(th, true);
             return onCreateInputConnection;
         }
     }
@@ -204,7 +204,7 @@ public abstract class lz1 extends fv3 {
     @Override
     public final void onSelectionChanged(int i, int i2) {
         boolean z;
-        hx5 hx5Var;
+        ix5 ix5Var;
         iy1 iy1Var;
         super.onSelectionChanged(i, i2);
         ChatActivityEnterView chatActivityEnterView = this.g2;
@@ -223,8 +223,8 @@ public abstract class lz1 extends fv3 {
                 ix1Var.x = z;
                 ix1Var.invalidate();
             }
-            if (!z && (hx5Var = chatActivityEnterView.x7) != null) {
-                hx5Var.v();
+            if (!z && (ix5Var = chatActivityEnterView.x7) != null) {
+                ix5Var.v();
                 chatActivityEnterView.x7 = null;
             }
         }
@@ -335,7 +335,7 @@ public abstract class lz1 extends fv3 {
                 try {
                     return super.onTouchEvent(motionEvent);
                 } catch (Exception e) {
-                    zd4.g(e, true);
+                    ae4.g(e, true);
                 }
             }
         }
@@ -360,9 +360,9 @@ public abstract class lz1 extends fv3 {
     @Override
     public void setOffsetY(float f) {
         super.setOffsetY(f);
-        sra sraVar = this.g2.b2;
-        if (sraVar.getForeground() != null) {
-            sraVar.invalidateDrawable(sraVar.getForeground());
+        vra vraVar = this.g2.b2;
+        if (vraVar.getForeground() != null) {
+            vraVar.invalidateDrawable(vraVar.getForeground());
         }
     }
 }

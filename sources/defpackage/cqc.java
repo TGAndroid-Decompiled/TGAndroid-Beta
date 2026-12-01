@@ -1,88 +1,39 @@
 package defpackage;
 
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import android.transition.TransitionSet;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class cqc extends LinearLayout {
-    public HashMap a;
-    public ArrayList b;
-    public ArrayList c;
-    public TransitionSet d;
-    public boolean e;
-    public boolean f;
-    public Runnable h;
-    public koc n;
-    public TextPaint r;
+import android.app.Activity;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class cqc extends gz5 {
+    public final TLRPC.User i1;
+    public final TLRPC.Chat j1;
+    public final String k1;
+    public final TLRPC.InputPeer l1;
+    public final boolean m1;
+    public final boolean n1;
+    public final boolean o1;
+    public final Activity p1;
+    public final e q1;
+    public final k5 r1;
+    public final boolean s1;
 
-    public final void a(int i, String str, String str2) {
-        HashMap hashMap = this.a;
-        if (hashMap.get(str2) != null) {
-            return;
-        }
-        bqc bqcVar = new bqc(getContext(), this.n, i);
-        bqcVar.a = str2;
-        int M = gl.q.x - gl.M(120.0f);
-        TextView textView = bqcVar.c;
-        StaticLayout c = j5b.c(str, textView.getPaint(), M, Layout.Alignment.ALIGN_NORMAL, 0.0f, TextUtils.TruncateAt.END, M, 10, true);
-        if (c != null) {
-            M = 0;
-            for (int i2 = 0; i2 < c.getLineCount(); i2++) {
-                M = (int) Math.max(M, Math.ceil(c.getLineWidth(i2)));
-            }
-        }
-        textView.setMaxWidth(M);
-        textView.setText(str);
-        bqcVar.b.setImageResource(i);
-        hashMap.put(str2, bqcVar);
-        if (this.e) {
-            this.b.add(bqcVar);
-            return;
-        }
-        this.f = true;
-        addView(bqcVar, rxe.t(-2, -2, 1, 4, 0, 0, 4));
+    public cqc(Context context, TLRPC.Chat chat, TLRPC.User user, TLRPC.Chat chat2, String str, TLRPC.InputPeer inputPeer, boolean z, boolean z2, boolean z3, Activity activity, e eVar, k5 k5Var, boolean z4) {
+        super(context, chat);
+        this.i1 = user;
+        this.j1 = chat2;
+        this.k1 = str;
+        this.l1 = inputPeer;
+        this.m1 = z;
+        this.n1 = z2;
+        this.o1 = z3;
+        this.p1 = activity;
+        this.q1 = eVar;
+        this.r1 = k5Var;
+        this.s1 = z4;
     }
 
-    public final CharSequence b(String str) {
-        if (str == null) {
-            return "";
-        }
-        return TextUtils.ellipsize(str, this.r, gl.M(300.0f), TextUtils.TruncateAt.END);
-    }
-
-    public final void c(String str) {
-        bqc bqcVar = (bqc) this.a.remove(str);
-        this.n.m.remove(bqcVar);
-        if (bqcVar != null) {
-            if (this.e) {
-                if (!this.b.remove(bqcVar)) {
-                    this.c.add(bqcVar);
-                    return;
-                }
-                return;
-            }
-            this.f = true;
-            removeView(bqcVar);
-        }
-    }
-
-    public int getChildsHight() {
-        int i;
-        int childCount = getChildCount();
-        if (childCount > 0) {
-            i = gl.M(16.0f);
-        } else {
-            i = 0;
-        }
-        return jm9.y(32.0f, childCount, i);
-    }
-
-    public void setOnViewsUpdated(Runnable runnable) {
-        this.h = runnable;
+    @Override
+    public final void y0() {
+        dqc.b(this.i1, this.j1, this.k1, this.l1, false, this.m1, this.n1, this.o1, this.p1, this.q1, this.r1, false, true, this.s1);
     }
 }

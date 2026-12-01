@@ -1,13 +1,46 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-public interface f78 {
-    void a(TL_account.Password password);
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import org.telegram.ui.p;
+public final class f78 implements TextWatcher {
+    public int a = -1;
+    public boolean b;
+    public int c;
+    public final p d;
 
-    void b();
+    public f78(p pVar) {
+        this.d = pVar;
+    }
 
-    boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard);
+    @Override
+    public final void afterTextChanged(android.text.Editable r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.f78.afterTextChanged(android.text.Editable):void");
+    }
 
-    void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo);
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        boolean z = false;
+        if (i2 == 0 && i3 == 1) {
+            if (TextUtils.indexOf((CharSequence) this.d.f[1].getText(), '/') != -1) {
+                z = true;
+            }
+            this.b = z;
+            this.a = 1;
+        } else if (i2 == 1 && i3 == 0) {
+            if (charSequence.charAt(i) == '/' && i > 0) {
+                this.b = false;
+                this.a = 3;
+                this.c = i - 1;
+                return;
+            }
+            this.a = 2;
+        } else {
+            this.a = -1;
+        }
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
 }

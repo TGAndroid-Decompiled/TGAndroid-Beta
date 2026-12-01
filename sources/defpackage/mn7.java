@@ -1,18 +1,18 @@
 package defpackage;
 public final class mn7 {
-    public final or5 a;
-    public final int[] b;
+    public final int a;
+    public final boolean b;
+    public final int c;
+    public final int d;
+    public final int[] e;
+    public final int f;
 
-    public mn7(zd9 zd9Var, int[] iArr, byte b) {
-        switch (b) {
-            case 1:
-                this.a = or5.q(zd9Var);
-                this.b = iArr;
-                return;
-            default:
-                this.a = or5.q(zd9Var);
-                this.b = iArr;
-                return;
-        }
+    public mn7(int i, int i2, int i3, int i4, boolean z, int[] iArr) {
+        this.a = i;
+        this.b = z;
+        this.c = i2;
+        this.d = i3;
+        this.e = iArr;
+        this.f = i4;
     }
 }

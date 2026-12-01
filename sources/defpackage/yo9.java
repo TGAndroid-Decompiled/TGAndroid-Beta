@@ -2,295 +2,133 @@ package defpackage;
 
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Rect;
-import android.text.SpannableStringBuilder;
-import android.text.StaticLayout;
-import android.text.TextUtils;
-import android.text.style.CharacterStyle;
-import android.view.MotionEvent;
+import android.graphics.RectF;
+import android.text.Spanned;
+import android.text.style.ReplacementSpan;
 import android.view.View;
 import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.Components.AnimatedArrowDrawable;
-public final class yo9 extends so9 {
-    public final TL_iv.pageBlockDetails Z;
-    public final vp9 a0;
-    public final vp9[] b0;
-    public final AnimatedArrowDrawable c0;
-    public final Paint d0;
-    public h51 e0;
-    public boolean f0;
-    public float g0;
-    public float h0;
+public final class yo9 extends ReplacementSpan {
+    public final wo9 a;
+    public final TL_iv.textButton b;
+    public final RectF c = new RectF();
+    public float d;
+    public boolean e;
+    public int f;
+    public View h;
 
-    public yo9(wp9 wp9Var, Rect rect, int i, TL_iv.pageBlockDetails pageblockdetails, SpannableStringBuilder spannableStringBuilder) {
-        super(wp9Var, rect, i);
-        int i2;
-        float f;
-        this.d0 = new Paint(1);
-        this.Z = pageblockdetails;
-        vp9 vp9Var = new vp9(wp9Var, spannableStringBuilder, m00.d(16.0f, this.c - gl.M(53.0f), 0));
-        this.a0 = vp9Var;
-        this.b0 = new vp9[]{vp9Var};
-        if (wp9Var.D()) {
-            i2 = zsb.vl;
+    public yo9(defpackage.zp9 r21, int r22, org.telegram.tgnet.tl.TL_iv.textButton r23, java.lang.Boolean r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yo9.<init>(zp9, int, org.telegram.tgnet.tl.TL_iv$textButton, java.lang.Boolean):void");
+    }
+
+    @Override
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        int i6;
+        float f2;
+        wo9 wo9Var = this.a;
+        int i7 = wo9Var.a.s;
+        int i8 = 0;
+        if (i7 > 0 && this.f > 0) {
+            i6 = 1;
         } else {
-            i2 = zsb.ul;
+            i6 = 0;
         }
-        AnimatedArrowDrawable animatedArrowDrawable = new AnimatedArrowDrawable(zsb.v0(i2, wp9Var.D));
-        this.c0 = animatedArrowDrawable;
-        if (pageblockdetails.open) {
-            f = 0.0f;
-        } else {
-            f = 1.0f;
-        }
-        animatedArrowDrawable.setAnimationProgress(f);
-    }
-
-    @Override
-    public final void C(int i, Rect rect) {
-        Rect rect2 = this.b;
-        int i2 = ((int) this.P) + rect2.top;
-        int i3 = rect2.left;
-        wp9 wp9Var = this.a;
-        rect.set(i3 - wp9Var.S, i2, (wp9Var.C + wp9Var.T) - rect2.right, j0() + i2);
-    }
-
-    @Override
-    public final int D() {
-        return 1;
-    }
-
-    @Override
-    public final CharSequence E() {
-        int i;
-        if (this.Z.open) {
-            i = 2131754878;
-        } else {
-            i = 2131754888;
-        }
-        return ue6.M0(i, null);
-    }
-
-    @Override
-    public final CharSequence F(int i) {
-        CharSequence charSequence;
-        int i2;
-        CharSequence concat;
-        StaticLayout staticLayout = this.a0.b;
-        if (staticLayout != null) {
-            charSequence = so9.i0(staticLayout.getText());
-        } else {
-            charSequence = null;
-        }
-        String M0 = ue6.M0(2131753972, null);
-        if (this.Z.open) {
-            i2 = 2131754878;
-        } else {
-            i2 = 2131754888;
-        }
-        String M02 = ue6.M0(i2, null);
-        if (TextUtils.isEmpty(charSequence)) {
-            concat = "";
-        } else {
-            concat = TextUtils.concat(", ", charSequence);
-        }
-        return TextUtils.concat(M0, ", ", M02, concat);
-    }
-
-    @Override
-    public final int J() {
-        Rect rect = this.b;
-        return j0() + rect.top + rect.bottom;
-    }
-
-    @Override
-    public final int K() {
-        return L();
-    }
-
-    @Override
-    public final int L() {
-        Rect rect = this.b;
-        int i = rect.left;
-        int r = this.a0.r();
-        return gl.M(16.0f) + r + gl.M(53.0f) + i + rect.right;
-    }
-
-    @Override
-    public final lrb[] M() {
-        return this.b0;
-    }
-
-    @Override
-    public final void U() {
-        this.a0.k(this.Y);
-    }
-
-    @Override
-    public final boolean V(int i, View view) {
-        k0();
-        return true;
-    }
-
-    @Override
-    public final void W() {
-        this.a0.h(this.Y);
-    }
-
-    @Override
-    public final void X(Canvas canvas) {
-        float f;
-        int i;
-        int i2;
-        h51 h51Var = this.e0;
-        if (h51Var != null) {
-            f = h51Var.a(0.02f);
-        } else {
-            f = 1.0f;
-        }
-        wp9 wp9Var = this.a;
-        float f2 = -wp9Var.S;
-        int i3 = wp9Var.C + wp9Var.T;
-        Rect rect = this.b;
-        float f3 = (i3 - rect.left) - rect.right;
-        int i4 = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
-        if (i4 != 0) {
-            canvas.save();
-            canvas.scale(f, f, (f2 + f3) / 2.0f, j0() / 2.0f);
-        }
-        if (wp9Var.D()) {
-            i = zsb.vl;
-        } else {
-            i = zsb.ul;
-        }
-        int v0 = zsb.v0(i, wp9Var.D);
-        AnimatedArrowDrawable animatedArrowDrawable = this.c0;
-        animatedArrowDrawable.a.setColor(v0);
-        animatedArrowDrawable.invalidateSelf();
-        canvas.save();
-        canvas.translate(gl.O(22.6f) + f2, gl.O(21.66f));
-        animatedArrowDrawable.draw(canvas);
-        canvas.restore();
-        canvas.save();
-        canvas.translate(gl.M(53.0f) + f2, gl.M(14.0f));
-        vp9 vp9Var = this.a0;
-        vp9Var.d(canvas, vp9Var.T);
-        canvas.restore();
-        if (i4 != 0) {
-            canvas.restore();
-        }
-        if (!this.Z.open && !wp9Var.s) {
-            if (wp9Var.D()) {
-                i2 = zsb.xl;
-            } else {
-                i2 = zsb.wl;
-            }
-            int v02 = zsb.v0(i2, wp9Var.D);
-            Paint paint = this.d0;
-            paint.setColor(v02);
-            canvas.drawRect(f2, j0() - 1.0f, f3, j0(), paint);
-        }
-    }
-
-    @Override
-    public final boolean Z(MotionEvent motionEvent) {
-        View view;
-        int actionMasked = motionEvent.getActionMasked();
-        wp9 wp9Var = this.a;
-        if (actionMasked == 0) {
-            this.f0 = true;
-            h51 h51Var = this.e0;
-            if (h51Var == null && (view = wp9Var.Q) != null) {
-                h51Var = new h51(view);
-                this.e0 = h51Var;
-            }
-            if (h51Var != null) {
-                h51Var.c(true);
-            }
-            return true;
-        } else if (actionMasked == 1) {
-            if (!this.f0) {
-                return false;
-            }
-            this.f0 = false;
-            h51 h51Var2 = this.e0;
-            if (h51Var2 != null) {
-                h51Var2.c(false);
-            }
-            View view2 = wp9Var.Q;
-            if (view2 != null) {
-                view2.playSoundEffect(0);
-            }
-            k0();
-            return true;
-        } else {
-            if (actionMasked == 3) {
-                this.f0 = false;
-                h51 h51Var3 = this.e0;
-                if (h51Var3 != null) {
-                    h51Var3.c(false);
+        if (i6 == 0 && i7 > 0 && (charSequence instanceof Spanned)) {
+            wp9[] wp9VarArr = (wp9[]) ((Spanned) charSequence).getSpans(i, i2, wp9.class);
+            int length = wp9VarArr.length;
+            int i9 = 0;
+            while (true) {
+                if (i9 >= length) {
+                    break;
+                } else if ((wp9VarArr[i9].b & 15) == 14) {
+                    i6 = 1;
+                    break;
+                } else {
+                    i9++;
                 }
             }
-            return this.f0;
         }
-    }
-
-    @Override
-    public final void a0(int i, int i2, int i3) {
-        this.V = i;
-        this.W = i2;
-        this.X = i3;
-        int i4 = i - this.a.S;
-        vp9 vp9Var = this.a0;
-        vp9Var.c = (gl.M(53.0f) + i4) - vp9Var.f;
-        vp9Var.d = gl.M(14.0f) + i2;
-        vp9Var.e = i3;
-    }
-
-    public final int j0() {
-        return rw6.e(12.66f, this.a0.b.getHeight() + gl.M(14.0f), gl.M(27.82f));
-    }
-
-    public final void k0() {
-        float f;
-        wp9 wp9Var = this.a;
-        wp9Var.W();
-        TL_iv.pageBlockDetails pageblockdetails = this.Z;
-        boolean z = pageblockdetails.open;
-        pageblockdetails.open = !z;
-        if (!z) {
-            f = 0.0f;
+        if (i6 != 0) {
+            f2 = (i3 + i5) / 2.0f;
         } else {
-            f = 1.0f;
+            Paint.FontMetricsInt fontMetricsInt = paint.getFontMetricsInt();
+            f2 = ((fontMetricsInt.ascent + fontMetricsInt.descent) / 2.0f) + i4;
         }
-        this.c0.a(f);
-        wp9Var.s = true;
-        wp9Var.P();
-        View view = wp9Var.Q;
-        if (view != null) {
-            view.invalidate();
+        canvas.save();
+        if (!wo9Var.s) {
+            i8 = gl.M(1.0f);
         }
-        yc2 yc2Var = wp9Var.E;
-        sc2 sc2Var = wp9Var.F;
-        if (yc2Var != null && sc2Var != null) {
-            sc2Var.u1(yc2Var, true, true);
-        }
+        int round = Math.round(f + i8);
+        int ceil = (int) Math.ceil((f2 - (wo9Var.d() / 2.0f)) + (i6 ^ 1));
+        float f3 = round;
+        float f4 = ceil;
+        this.c.set(f3, f4, round + wo9Var.e, wo9Var.d() + ceil);
+        canvas.translate(f3, f4);
+        wo9Var.b(canvas);
+        canvas.restore();
     }
 
     @Override
-    public final void m(SpannableStringBuilder spannableStringBuilder) {
-        so9.n(spannableStringBuilder, this.a0, this.b0);
-    }
-
-    @Override
-    public final boolean v(CharacterStyle characterStyle, int i, ko9 ko9Var) {
-        vp9 vp9Var = this.a0;
-        if (vp9Var.o(characterStyle, ko9Var)) {
-            Rect rect = this.b;
-            ko9Var.e = (gl.M(53.0f) + (rect.left - this.a.S)) - vp9Var.f;
-            ko9Var.f = gl.M(14.0f) + i + rect.top;
-            return true;
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        boolean z;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int i8 = 0;
+        if (this.e && fontMetricsInt != null) {
+            z = true;
+        } else {
+            z = false;
         }
-        return false;
+        if (z) {
+            i3 = fontMetricsInt.top;
+            i4 = fontMetricsInt.ascent;
+            i5 = fontMetricsInt.descent;
+            i6 = fontMetricsInt.bottom;
+            i7 = fontMetricsInt.leading;
+        } else {
+            i3 = 0;
+            i4 = 0;
+            i5 = 0;
+            i6 = 0;
+            i7 = 0;
+        }
+        int M = gl.M(8.0f);
+        int M2 = gl.M(10.0f);
+        wo9 wo9Var = this.a;
+        if (fontMetricsInt != null && wo9Var.s) {
+            float f = this.d;
+            int i9 = (int) (((-M2) - M) * f);
+            fontMetricsInt.top = i9;
+            int i10 = (int) ((M2 - M) * f);
+            fontMetricsInt.bottom = i10;
+            fontMetricsInt.ascent = i9;
+            fontMetricsInt.descent = i10;
+            fontMetricsInt.leading = 0;
+        }
+        if (z) {
+            fontMetricsInt.top = i3;
+            fontMetricsInt.ascent = i4;
+            fontMetricsInt.descent = i5;
+            fontMetricsInt.bottom = i6;
+            fontMetricsInt.leading = i7;
+            int i11 = this.f;
+            int i12 = i5 - i4;
+            if (i11 > i12) {
+                int i13 = i11 - i12;
+                int i14 = (i13 + 1) / 2;
+                int i15 = i4 - i14;
+                fontMetricsInt.ascent = i15;
+                fontMetricsInt.descent = i5 + (i13 - i14);
+                fontMetricsInt.top = Math.min(i3, i15);
+                fontMetricsInt.bottom = Math.max(fontMetricsInt.bottom, fontMetricsInt.descent);
+            }
+        }
+        int i16 = wo9Var.e;
+        if (!wo9Var.s) {
+            i8 = gl.M(1.0f) << 1;
+        }
+        return i16 + i8;
     }
 }

@@ -1,26 +1,12 @@
 package defpackage;
+public final class ye9 {
+    public final ch6 a;
 
-import org.webrtc.RenderSynchronizer;
-public final class ye9 implements Runnable {
-    public final byte a;
-    public final RenderSynchronizer b;
-
-    public ye9(RenderSynchronizer renderSynchronizer, byte b) {
-        this.a = b;
-        this.b = renderSynchronizer;
+    public ye9(ch6 ch6Var) {
+        this.a = ch6Var;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        RenderSynchronizer renderSynchronizer = this.b;
-        switch (b) {
-            case 0:
-                RenderSynchronizer.a(renderSynchronizer);
-                return;
-            default:
-                RenderSynchronizer.c(renderSynchronizer);
-                return;
-        }
+    public final String toString() {
+        return "Removed[" + this.a + ']';
     }
 }

@@ -1,31 +1,27 @@
 package defpackage;
+public final class fl8 extends xq4 {
+    public final bxb f;
 
-import java.util.ArrayList;
-public final class fl8 implements qt4 {
-    public final byte a = 1;
-
-    public fl8() {
+    public fl8(cxb cxbVar) {
+        super(cxbVar);
+        this.f = new bxb();
     }
 
     @Override
-    public final Object invoke() {
-        ida[] idaVarArr;
-        switch (this.a) {
-            case 0:
-                ArrayList arrayList = new ArrayList(0);
-                if (arrayList.isEmpty()) {
-                    arrayList = null;
-                }
-                if (arrayList == null || (idaVarArr = (ida[]) arrayList.toArray(new ida[0])) == null) {
-                    return jmd.a;
-                }
-                return idaVarArr;
-            default:
-                aib aibVar = aib.a;
-                return new y96(vs8.a);
+    public final zwb f(int i, zwb zwbVar, boolean z) {
+        cxb cxbVar = this.e;
+        zwb f = cxbVar.f(i, zwbVar, z);
+        if (cxbVar.m(f.c, this.f, 0L).a()) {
+            Object obj = zwbVar.a;
+            Object obj2 = zwbVar.b;
+            int i2 = zwbVar.c;
+            long j = zwbVar.d;
+            long j2 = zwbVar.e;
+            da daVar = da.c;
+            f.h(obj, obj2, i2, j, j2, true);
+            return f;
         }
-    }
-
-    public fl8(gl8 gl8Var) {
+        f.f = true;
+        return f;
     }
 }

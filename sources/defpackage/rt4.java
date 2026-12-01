@@ -1,3 +1,4 @@
 package defpackage;
-public interface rt4 extends hu4 {
+public interface rt4 extends iu4 {
+    Object invoke();
 }

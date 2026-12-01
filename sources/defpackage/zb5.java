@@ -38,7 +38,7 @@ public final class zb5 extends fd3 {
             this.F = 0.0f;
             ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
             this.G = ofFloat;
-            ofFloat.addUpdateListener(new ch4(this, (byte) 10));
+            ofFloat.addUpdateListener(new dh4(this, (byte) 10));
             this.G.addListener(new rh2(this, (byte) 29));
             this.G.setDuration(350L);
             this.G.setInterpolator(q53.f);

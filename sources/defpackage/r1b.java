@@ -2,61 +2,75 @@ package defpackage;
 
 import android.content.Context;
 import org.telegram.tgnet.TLRPC;
-public final class r1b implements phc {
-    public final f2b a;
+public final class r1b implements shc {
+    public final i2b a;
     public final long b;
-    public final int c;
-    public final boolean[] d;
-    public final ihc e;
-    public final Context f;
-    public final vsb g;
-    public final TLRPC.ChatInvite h;
-    public final String i;
+    public final boolean[] c;
+    public final shc d;
+    public final Context e;
+    public final ysb f;
+    public final boolean g;
+    public final String h;
+    public final a87 i;
+    public final TLRPC.InputInvoice j;
+    public final TLRPC.TL_payments_paymentFormStars k;
+    public final int l;
+    public final long m;
 
-    public r1b(f2b f2bVar, long j, int i, boolean[] zArr, ihc ihcVar, Context context, vsb vsbVar, TLRPC.ChatInvite chatInvite, String str) {
-        this.a = f2bVar;
+    public r1b(i2b i2bVar, long j, boolean[] zArr, shc shcVar, Context context, ysb ysbVar, boolean z, String str, a87 a87Var, TLRPC.InputInvoice inputInvoice, TLRPC.TL_payments_paymentFormStars tL_payments_paymentFormStars, int i, long j2) {
+        this.a = i2bVar;
         this.b = j;
-        this.c = i;
-        this.d = zArr;
-        this.e = ihcVar;
-        this.f = context;
-        this.g = vsbVar;
-        this.h = chatInvite;
-        this.i = str;
+        this.c = zArr;
+        this.d = shcVar;
+        this.e = context;
+        this.f = ysbVar;
+        this.g = z;
+        this.h = str;
+        this.i = a87Var;
+        this.j = inputInvoice;
+        this.k = tL_payments_paymentFormStars;
+        this.l = i;
+        this.m = j2;
     }
 
     @Override
     public final void a(Object obj) {
-        phc phcVar = (phc) obj;
-        f2b f2bVar = this.a;
-        long j = f2bVar.f.amount;
+        shc shcVar = (shc) obj;
+        i2b i2bVar = this.a;
+        long j = i2bVar.f.amount;
         long j2 = this.b;
         int i = (j > j2 ? 1 : (j == j2 ? 0 : -1));
-        boolean[] zArr = this.d;
-        ihc ihcVar = this.e;
-        TLRPC.ChatInvite chatInvite = this.h;
-        String str = this.i;
+        boolean[] zArr = this.c;
+        shc shcVar2 = this.d;
+        a87 a87Var = this.i;
+        TLRPC.InputInvoice inputInvoice = this.j;
+        TLRPC.TL_payments_paymentFormStars tL_payments_paymentFormStars = this.k;
+        int i2 = this.l;
         if (i < 0) {
-            boolean i5 = fg7.s1(this.c).i5();
-            Context context = this.f;
-            vsb vsbVar = this.g;
+            boolean i5 = fg7.s1(i2bVar.a).i5();
+            Context context = this.e;
+            ysb ysbVar = this.f;
+            int i3 = 0;
             if (!i5) {
-                if (phcVar != null) {
-                    phcVar.a(Boolean.FALSE);
+                if (shcVar != null) {
+                    shcVar.a(Boolean.FALSE);
                 }
-                if (!zArr[0]) {
-                    ihcVar.a("cancelled", 0L);
+                if (!zArr[0] && shcVar2 != null) {
+                    shcVar2.a("cancelled");
                     zArr[0] = true;
                 }
-                f2b.d0(context, vsbVar);
+                i2b.d0(context, ysbVar);
                 return;
             }
             boolean[] zArr2 = {false};
-            y3b y3bVar = new y3b(context, vsbVar, j2, 1, chatInvite.title, new ce7(f2bVar, zArr2, str, chatInvite, zArr, ihcVar, phcVar, (byte) 18), 0L);
-            y3bVar.setOnDismissListener(new yu0(f2bVar, phcVar, zArr2, zArr, ihcVar, (byte) 2));
-            y3bVar.show();
+            if (this.g) {
+                i3 = 9;
+            }
+            b4b b4bVar = new b4b(context, ysbVar, j2, i3, this.h, new oy1(i2bVar, zArr2, a87Var, inputInvoice, tL_payments_paymentFormStars, zArr, i2, shcVar2, shcVar), this.m);
+            b4bVar.setOnDismissListener(new yu0(i2bVar, shcVar, zArr2, zArr, shcVar2, (byte) 3));
+            b4bVar.show();
             return;
         }
-        f2bVar.Z(str, chatInvite, new j0b(phcVar, zArr, ihcVar));
+        i2bVar.Y(a87Var, inputInvoice, tL_payments_paymentFormStars, new r0b(i2bVar, i2, shcVar, zArr, shcVar2));
     }
 }

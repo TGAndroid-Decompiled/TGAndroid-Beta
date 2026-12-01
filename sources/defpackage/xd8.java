@@ -1,29 +1,44 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
 import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.a;
 public final class xd8 extends FrameLayout {
-    public qd8 a;
-    public FrameLayout b;
-    public a c;
-    public qb9 d;
-    public int e;
-    public final yd8 f;
+    private Path a;
+    public final float[] b;
+    public final RectF c;
+    public final Paint d;
 
-    public xd8(yd8 yd8Var, Context context) {
+    public xd8(Context context) {
         super(context);
-        this.f = yd8Var;
+        this.a = new Path();
+        this.b = new float[8];
+        this.c = new RectF();
+        this.d = new Paint(1);
     }
 
     @Override
-    public final void setTranslationX(float f) {
-        xd8 xd8Var;
-        super.setTranslationX(f);
-        yd8 yd8Var = this.f;
-        xd8[] xd8VarArr = yd8Var.n;
-        if (yd8Var.s && (xd8Var = xd8VarArr[0]) == this) {
-            yd8Var.h.i(Math.abs(xd8Var.getTranslationX()) / xd8VarArr[0].getMeasuredWidth(), xd8VarArr[1].e);
-        }
+    public final void onDraw(Canvas canvas) {
+        RectF rectF = this.c;
+        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        float[] fArr = this.b;
+        fArr[3] = 0.0f;
+        fArr[2] = 0.0f;
+        fArr[1] = 0.0f;
+        fArr[0] = 0.0f;
+        float M = gl.M(4.0f);
+        fArr[7] = M;
+        fArr[6] = M;
+        fArr[5] = M;
+        fArr[4] = M;
+        this.a.reset();
+        this.a.addRoundRect(rectF, fArr, Path.Direction.CW);
+        this.a.close();
+        Paint paint = this.d;
+        paint.setColor(2130706432);
+        canvas.drawPath(this.a, paint);
     }
 }

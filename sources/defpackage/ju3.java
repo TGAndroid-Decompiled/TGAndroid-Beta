@@ -1,46 +1,174 @@
 package defpackage;
 
+import java.io.UnsupportedEncodingException;
 import java.nio.ByteBuffer;
-public final class ju3 extends f2 {
-    public static final li4 n;
-    public static final li4 r;
+import java.util.ArrayList;
+import java.util.logging.Logger;
+public final class ju3 extends dg0 {
+    public static final Logger p = Logger.getLogger(ju3.class.getName());
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public String j;
+    public int k;
+    public int l;
+    public ua3 m;
+    public sw9 n;
+    public ArrayList o;
 
-    static {
-        aa4 aa4Var = new aa4(ju3.class, "ESDescriptorBox.java");
-        aa4Var.e(aa4Var.d("getEsDescriptor", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "", "", "com.googlecode.mp4parser.boxes.mp4.objectdescriptors.ESDescriptor"));
-        aa4Var.e(aa4Var.d("setEsDescriptor", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "com.googlecode.mp4parser.boxes.mp4.objectdescriptors.ESDescriptor", "esDescriptor", "void"));
-        n = aa4Var.e(aa4Var.d("equals", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "java.lang.Object", "o", "boolean"));
-        r = aa4Var.e(aa4Var.d("hashCode", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "", "", "int"));
+    @Override
+    public final void b(ByteBuffer byteBuffer) {
+        int i;
+        int i2;
+        this.d = wve.f(byteBuffer);
+        int a = wve.a(byteBuffer.get());
+        int i3 = a >>> 7;
+        this.e = i3;
+        this.f = (a >>> 6) & 1;
+        this.g = (a >>> 5) & 1;
+        this.h = a & 31;
+        if (i3 == 1) {
+            this.k = wve.f(byteBuffer);
+        }
+        if (this.f == 1) {
+            int a2 = wve.a(byteBuffer.get());
+            this.i = a2;
+            byte[] bArr = new byte[a2];
+            byteBuffer.get(bArr);
+            try {
+                this.j = new String(bArr, "UTF-8");
+            } catch (UnsupportedEncodingException e) {
+                throw new Error(e);
+            }
+        }
+        if (this.g == 1) {
+            this.l = wve.f(byteBuffer);
+        }
+        int i4 = this.c + 4;
+        int i5 = 0;
+        if (this.e == 1) {
+            i = 2;
+        } else {
+            i = 0;
+        }
+        int i6 = i4 + i;
+        if (this.f == 1) {
+            i2 = this.i + 1;
+        } else {
+            i2 = 0;
+        }
+        int i7 = i6 + i2;
+        if (this.g == 1) {
+            i5 = 2;
+        }
+        int i8 = i7 + i5;
+        int position = byteBuffer.position();
+        int a3 = a();
+        int i9 = i8 + 2;
+        Logger logger = p;
+        if (a3 > i9) {
+            dg0 a4 = fv7.a(-1, byteBuffer);
+            logger.finer(a4 + " - ESDescriptor1 read: " + (byteBuffer.position() - position) + ", size: " + Integer.valueOf(a4.a()));
+            int a5 = a4.a();
+            byteBuffer.position(position + a5);
+            i8 += a5;
+            if (a4 instanceof ua3) {
+                this.m = (ua3) a4;
+            }
+        }
+        int position2 = byteBuffer.position();
+        if (a() > i8 + 2) {
+            dg0 a6 = fv7.a(-1, byteBuffer);
+            logger.finer(a6 + " - ESDescriptor2 read: " + (byteBuffer.position() - position2) + ", size: " + Integer.valueOf(a6.a()));
+            int a7 = a6.a();
+            byteBuffer.position(position2 + a7);
+            i8 += a7;
+            if (a6 instanceof sw9) {
+                this.n = (sw9) a6;
+            }
+        } else {
+            logger.warning("SLConfigDescriptor is missing!");
+        }
+        while (a() - i8 > 2) {
+            int position3 = byteBuffer.position();
+            dg0 a8 = fv7.a(-1, byteBuffer);
+            logger.finer(a8 + " - ESDescriptor3 read: " + (byteBuffer.position() - position3) + ", size: " + Integer.valueOf(a8.a()));
+            int a9 = a8.a();
+            byteBuffer.position(position3 + a9);
+            i8 += a9;
+            this.o.add(a8);
+        }
     }
 
-    public final boolean equals(Object obj) {
-        pp1.r(aa4.c(n, this, this, obj));
-        if (this != obj) {
-            if (obj != null && ju3.class == obj.getClass()) {
-                ByteBuffer byteBuffer = this.e;
-                ByteBuffer byteBuffer2 = ((ju3) obj).e;
-                if (byteBuffer != null) {
-                    if (byteBuffer.equals(byteBuffer2)) {
-                        return true;
-                    }
-                    return false;
-                } else if (byteBuffer2 == null) {
-                    return true;
-                } else {
-                    return false;
-                }
-            }
-            return false;
+    public final int c() {
+        int i;
+        if (this.e > 0) {
+            i = 7;
+        } else {
+            i = 5;
         }
-        return true;
+        if (this.f > 0) {
+            i += this.i + 1;
+        }
+        if (this.g > 0) {
+            i += 2;
+        }
+        i40 i40Var = this.m.j;
+        int i2 = 0;
+        if (i40Var != null) {
+            if (i40Var.e == 2) {
+                i2 = 4;
+            } else {
+                kic.f("can't serialize that yet");
+                return 0;
+            }
+        }
+        this.n.getClass();
+        return i2 + 15 + i + 3;
+    }
+
+    public final boolean equals(java.lang.Object r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ju3.equals(java.lang.Object):boolean");
     }
 
     public final int hashCode() {
-        pp1.r(aa4.b(r, this, this));
-        ByteBuffer byteBuffer = this.e;
-        if (byteBuffer != null) {
-            return byteBuffer.hashCode();
+        int i;
+        int i2;
+        int i3;
+        int i4 = ((((((((((this.d * 31) + this.e) * 31) + this.f) * 31) + this.g) * 31) + this.h) * 31) + this.i) * 31;
+        String str = this.j;
+        int i5 = 0;
+        if (str != null) {
+            i = str.hashCode();
+        } else {
+            i = 0;
         }
-        return 0;
+        int i6 = (((((i4 + i) * 961) + this.k) * 31) + this.l) * 31;
+        ua3 ua3Var = this.m;
+        if (ua3Var != null) {
+            i2 = ua3Var.hashCode();
+        } else {
+            i2 = 0;
+        }
+        int i7 = (i6 + i2) * 31;
+        sw9 sw9Var = this.n;
+        if (sw9Var != null) {
+            i3 = sw9Var.d;
+        } else {
+            i3 = 0;
+        }
+        int i8 = (i7 + i3) * 31;
+        ArrayList arrayList = this.o;
+        if (arrayList != null) {
+            i5 = arrayList.hashCode();
+        }
+        return i8 + i5;
+    }
+
+    public final String toString() {
+        return "ESDescriptor{esId=" + this.d + ", streamDependenceFlag=" + this.e + ", URLFlag=" + this.f + ", oCRstreamFlag=" + this.g + ", streamPriority=" + this.h + ", URLLength=" + this.i + ", URLString='" + this.j + "', remoteODFlag=0, dependsOnEsId=" + this.k + ", oCREsId=" + this.l + ", decoderConfigDescriptor=" + this.m + ", slConfigDescriptor=" + this.n + '}';
     }
 }

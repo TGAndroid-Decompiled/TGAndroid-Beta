@@ -1,81 +1,45 @@
 package defpackage;
 
-import android.graphics.Typeface;
-import android.text.TextPaint;
-import org.telegram.tgnet.TLRPC;
-public final class rrb {
-    public int a;
-    public int b;
-    public int c;
-    public TLRPC.MessageEntity d;
-    public boolean e;
+import android.animation.ValueAnimator;
+public final class rrb implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final srb b;
 
-    public rrb(rrb rrbVar) {
-        this.a = rrbVar.a;
-        this.b = rrbVar.b;
-        this.c = rrbVar.c;
-        this.d = rrbVar.d;
-        this.e = rrbVar.e;
+    public rrb(srb srbVar, byte b) {
+        this.a = b;
+        this.b = srbVar;
     }
 
-    public final void a(TextPaint textPaint) {
-        Typeface b = b();
-        if (b != null) {
-            textPaint.setTypeface(b);
-        }
-        if ((this.a & 16) != 0) {
-            textPaint.setFlags(textPaint.getFlags() | 8);
-        } else {
-            textPaint.setFlags(textPaint.getFlags() & (-9));
-        }
-        int i = this.a;
-        if ((i & 8) == 0 && (i & 8192) == 0) {
-            textPaint.setFlags(textPaint.getFlags() & (-17));
-        } else {
-            textPaint.setFlags(textPaint.getFlags() | 16);
-        }
-        if ((this.a & 512) != 0) {
-            textPaint.bgColor = zsb.w0(null, zsb.R9, false);
-        }
-        int i2 = this.a;
-        if ((i2 & 8192) != 0) {
-            textPaint.setColor(zsb.w0(null, zsb.q7, false));
-        } else if ((i2 & 4096) != 0) {
-            textPaint.setColor(zsb.w0(null, zsb.Fi, false));
-        }
-    }
-
-    public final Typeface b() {
-        boolean z = this.e;
-        int i = this.a;
-        if (z) {
-            if ((i & 2) != 0) {
-                return gl.o1("fonts/mw_bolditalic.ttf");
-            }
-            return gl.o1("fonts/mw_bold.ttf");
-        } else if ((i & 4) == 0 && (i & 2048) == 0) {
-            int i2 = i & 1;
-            int i3 = i & 2;
-            if (i2 != 0) {
-                if (i3 != 0) {
-                    return gl.o1("fonts/rmediumitalic.ttf");
-                }
-                return gl.o();
-            } else if (i3 != 0) {
-                return gl.o1("fonts/ritalic.ttf");
-            } else {
-                return null;
-            }
-        } else {
-            return Typeface.MONOSPACE;
-        }
-    }
-
-    public final void c(rrb rrbVar) {
-        TLRPC.MessageEntity messageEntity;
-        this.a |= rrbVar.a;
-        if (this.d == null && (messageEntity = rrbVar.d) != null) {
-            this.d = messageEntity;
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        srb srbVar = this.b;
+        switch (b) {
+            case 0:
+                srbVar.G = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                srbVar.invalidate();
+                return;
+            case 1:
+                srbVar.G = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                srbVar.invalidate();
+                return;
+            case 2:
+                srbVar.f = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                srbVar.invalidate();
+                return;
+            case 3:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                srbVar.s = floatValue;
+                srbVar.x = (int) ((srbVar.h * floatValue) + 0.0f);
+                srbVar.invalidate();
+                return;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                srbVar.w = floatValue2;
+                int i = srbVar.r;
+                srbVar.y = i + ((int) Math.ceil((srbVar.n - i) * floatValue2));
+                srbVar.invalidate();
+                return;
         }
     }
 }

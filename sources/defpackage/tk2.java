@@ -20,7 +20,7 @@ import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.tgnet.tl.TL_keyboard;
 import org.telegram.tgnet.tl.TL_stories;
 import org.xml.sax.Attributes;
-public final class tk2 implements py2, t4d, wr2, x9e, y7c, n30, mz1, s30, i19, sc2, ts5, bz8, ml0, sga, h33 {
+public final class tk2 implements py2, w4d, wr2, aae, b8c, n30, mz1, s30, l19, sc2, us5, ez8, ml0, vga, h33 {
     public final byte a;
     public static final tk2 b = new tk2((byte) 1);
     public static final String[] c = new String[0];
@@ -255,7 +255,7 @@ public final class tk2 implements py2, t4d, wr2, x9e, y7c, n30, mz1, s30, i19, s
     }
 
     @Override
-    public final oi8 M1() {
+    public final ri8 M1() {
         return null;
     }
 
@@ -300,7 +300,7 @@ public final class tk2 implements py2, t4d, wr2, x9e, y7c, n30, mz1, s30, i19, s
     }
 
     @Override
-    public final boolean U1(z77 z77Var) {
+    public final boolean U1(a87 a87Var) {
         return true;
     }
 
@@ -311,7 +311,7 @@ public final class tk2 implements py2, t4d, wr2, x9e, y7c, n30, mz1, s30, i19, s
 
     @Override
     public final Object X(dn2 dn2Var) {
-        return new mrd((q3e) dn2Var.a(q3e.class), (w64) dn2Var.a(w64.class));
+        return new prd((t3e) dn2Var.a(t3e.class), (x64) dn2Var.a(x64.class));
     }
 
     @Override
@@ -411,8 +411,8 @@ public final class tk2 implements py2, t4d, wr2, x9e, y7c, n30, mz1, s30, i19, s
     }
 
     @Override
-    public final ss5 f1(zo4 zo4Var) {
-        return new us5(zo4Var);
+    public final ts5 f1(ap4 ap4Var) {
+        return new vs5(ap4Var);
     }
 
     @Override
@@ -431,8 +431,8 @@ public final class tk2 implements py2, t4d, wr2, x9e, y7c, n30, mz1, s30, i19, s
     }
 
     @Override
-    public final Object mo14get() {
-        return vhc.a;
+    public final Object mo15get() {
+        return yhc.a;
     }
 
     @Override
@@ -473,7 +473,7 @@ public final class tk2 implements py2, t4d, wr2, x9e, y7c, n30, mz1, s30, i19, s
                 return;
             default:
                 if (i2 != 1 && i2 != 2) {
-                    te6.j("Output must be 2 or 1 channels");
+                    ue6.j("Output must be 2 or 1 channels");
                     return;
                 }
                 int min = Math.min(shortBuffer.remaining() / i, shortBuffer2.remaining() / i2);
@@ -485,7 +485,7 @@ public final class tk2 implements py2, t4d, wr2, x9e, y7c, n30, mz1, s30, i19, s
                         shortBuffer2.put(s2);
                         shortBuffer2.put(s3);
                     } else if (i2 == 1) {
-                        shortBuffer2.put(ncf.z3(s2, s3));
+                        shortBuffer2.put(qcf.z3(s2, s3));
                     }
                 }
                 return;
@@ -508,8 +508,8 @@ public final class tk2 implements py2, t4d, wr2, x9e, y7c, n30, mz1, s30, i19, s
     }
 
     @Override
-    public final boolean m1(z77 z77Var) {
-        return pp1.a(z77Var);
+    public final boolean m1(a87 a87Var) {
+        return pp1.a(a87Var);
     }
 
     @Override
@@ -523,7 +523,7 @@ public final class tk2 implements py2, t4d, wr2, x9e, y7c, n30, mz1, s30, i19, s
     }
 
     @Override
-    public final boolean n2(yc2 yc2Var, z77 z77Var) {
+    public final boolean n2(yc2 yc2Var, a87 a87Var) {
         return false;
     }
 
@@ -553,12 +553,12 @@ public final class tk2 implements py2, t4d, wr2, x9e, y7c, n30, mz1, s30, i19, s
     }
 
     @Override
-    public final crb p2() {
+    public final frb p2() {
         return null;
     }
 
     @Override
-    public final bga q0(n9f n9fVar, JSONObject jSONObject) {
+    public final ega q0(q9f q9fVar, JSONObject jSONObject) {
         q30 q30Var;
         long currentTimeMillis;
         jSONObject.optInt("settings_version", 0);
@@ -580,7 +580,7 @@ public final class tk2 implements py2, t4d, wr2, x9e, y7c, n30, mz1, s30, i19, s
         } else {
             currentTimeMillis = (j * 1000) + System.currentTimeMillis();
         }
-        return new bga(currentTimeMillis, q30Var2, u00Var, optDouble, optDouble2, optInt2);
+        return new ega(currentTimeMillis, q30Var2, u00Var, optDouble, optDouble2, optInt2);
     }
 
     @Override
@@ -811,7 +811,7 @@ public final class tk2 implements py2, t4d, wr2, x9e, y7c, n30, mz1, s30, i19, s
     }
 
     @Override
-    public final void T(z77 z77Var) {
+    public final void T(a87 a87Var) {
     }
 
     @Override
@@ -839,7 +839,7 @@ public final class tk2 implements py2, t4d, wr2, x9e, y7c, n30, mz1, s30, i19, s
     }
 
     @Override
-    public final void e0(z77 z77Var) {
+    public final void e0(a87 a87Var) {
     }
 
     @Override
@@ -871,7 +871,7 @@ public final class tk2 implements py2, t4d, wr2, x9e, y7c, n30, mz1, s30, i19, s
     }
 
     @Override
-    public final void q1(w77 w77Var) {
+    public final void q1(x77 x77Var) {
     }
 
     @Override
@@ -907,7 +907,7 @@ public final class tk2 implements py2, t4d, wr2, x9e, y7c, n30, mz1, s30, i19, s
     }
 
     @Override
-    public final void P1(yc2 yc2Var, x78 x78Var) {
+    public final void P1(yc2 yc2Var, a88 a88Var) {
     }
 
     @Override
@@ -1035,6 +1035,6 @@ public final class tk2 implements py2, t4d, wr2, x9e, y7c, n30, mz1, s30, i19, s
     }
 
     @Override
-    public final void w1(z77 z77Var, String str, String str2, String str3, String str4, int i, int i2) {
+    public final void w1(a87 a87Var, String str, String str2, String str3, String str4, int i, int i2) {
     }
 }

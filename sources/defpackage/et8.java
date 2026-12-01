@@ -1,82 +1,43 @@
 package defpackage;
+public final class et8 {
+    public final String a;
+    public final int b;
+    public final int c;
+    public final boolean d;
 
-import android.app.Activity;
-import android.app.Fragment;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.Handler;
-public final class et8 extends z34 {
-    final ft8 this$0;
+    public et8(int i, int i2, String str, boolean z) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
+        this.d = z;
+    }
 
-    public static final class a extends z34 {
-        final ft8 this$0;
-
-        public a(ft8 ft8Var) {
-            this.this$0 = ft8Var;
-        }
-
-        @Override
-        public void onActivityPostResumed(Activity activity) {
-            activity.getClass();
-            this.this$0.a();
-        }
-
-        @Override
-        public void onActivityPostStarted(Activity activity) {
-            activity.getClass();
-            ft8 ft8Var = this.this$0;
-            int i = ft8Var.a + 1;
-            ft8Var.a = i;
-            if (i == 1 && ft8Var.d) {
-                ft8Var.f.e(a66.ON_START);
-                ft8Var.d = false;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof et8) {
+                et8 et8Var = (et8) obj;
+                if (!this.a.equals(et8Var.a) || this.b != et8Var.b || this.c != et8Var.c || this.d != et8Var.d) {
+                    return false;
+                }
+                return true;
             }
+            return false;
         }
+        return true;
     }
 
-    public et8(ft8 ft8Var) {
-        this.this$0 = ft8Var;
-    }
-
-    @Override
-    public void onActivityCreated(Activity activity, Bundle bundle) {
-        activity.getClass();
-        if (Build.VERSION.SDK_INT < 29) {
-            int i = ig9.b;
-            Fragment findFragmentByTag = activity.getFragmentManager().findFragmentByTag("androidx.lifecycle.LifecycleDispatcher.report_fragment_tag");
-            findFragmentByTag.getClass();
-            ((ig9) findFragmentByTag).a = this.this$0.n;
+    public final int hashCode() {
+        int i;
+        int hashCode = ((((this.a.hashCode() * 31) + this.b) * 31) + this.c) * 31;
+        if (this.d) {
+            i = 1231;
+        } else {
+            i = 1237;
         }
+        return hashCode + i;
     }
 
-    @Override
-    public void onActivityPaused(Activity activity) {
-        activity.getClass();
-        ft8 ft8Var = this.this$0;
-        int i = ft8Var.b - 1;
-        ft8Var.b = i;
-        if (i == 0) {
-            Handler handler = ft8Var.e;
-            handler.getClass();
-            handler.postDelayed(ft8Var.h, 700L);
-        }
-    }
-
-    @Override
-    public void onActivityPreCreated(Activity activity, Bundle bundle) {
-        activity.getClass();
-        dt8.a(activity, new a(this.this$0));
-    }
-
-    @Override
-    public void onActivityStopped(Activity activity) {
-        activity.getClass();
-        ft8 ft8Var = this.this$0;
-        int i = ft8Var.a - 1;
-        ft8Var.a = i;
-        if (i == 0 && ft8Var.c) {
-            ft8Var.f.e(a66.ON_STOP);
-            ft8Var.d = true;
-        }
+    public final String toString() {
+        return "ProcessDetails(processName=" + this.a + ", pid=" + this.b + ", importance=" + this.c + ", isDefaultProcess=" + this.d + ')';
     }
 }

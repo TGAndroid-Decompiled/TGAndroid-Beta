@@ -1,17 +1,17 @@
 package defpackage;
 
 import java.util.concurrent.Executor;
-public final class wc3 extends u64 implements Executor {
+public final class wc3 extends v64 implements Executor {
     public static final wc3 c = new ty2();
     public static final ty2 d;
 
     static {
-        uec uecVar = uec.c;
-        int i = bmb.a;
+        xec xecVar = xec.c;
+        int i = emb.a;
         if (64 >= i) {
             i = 64;
         }
-        d = uecVar.e(j5f.b(i, 12, "kotlinx.coroutines.io.parallelism"));
+        d = xecVar.e(m5f.b(i, 12, "kotlinx.coroutines.io.parallelism"));
     }
 
     @Override
@@ -21,7 +21,7 @@ public final class wc3 extends u64 implements Executor {
 
     @Override
     public final void execute(Runnable runnable) {
-        c(c44.a, runnable);
+        c(d44.a, runnable);
     }
 
     @Override

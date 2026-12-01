@@ -1,38 +1,123 @@
 package defpackage;
-public final class xke implements dv7 {
-    public static final xke a = new Object();
-    public static final pc4 b = new pc4("appId", m00.n(ksb.o(ohd.class, new lgd(1))));
-    public static final pc4 c = new pc4("appVersion", m00.n(ksb.o(ohd.class, new lgd(2))));
-    public static final pc4 d = new pc4("firebaseProjectId", m00.n(ksb.o(ohd.class, new lgd(3))));
-    public static final pc4 e = new pc4("mlSdkVersion", m00.n(ksb.o(ohd.class, new lgd(4))));
-    public static final pc4 f = new pc4("tfliteSchemaVersion", m00.n(ksb.o(ohd.class, new lgd(5))));
-    public static final pc4 g = new pc4("gcmSenderId", m00.n(ksb.o(ohd.class, new lgd(6))));
-    public static final pc4 h = new pc4("apiKey", m00.n(ksb.o(ohd.class, new lgd(7))));
-    public static final pc4 i = new pc4("languages", m00.n(ksb.o(ohd.class, new lgd(8))));
-    public static final pc4 j = new pc4("mlSdkInstanceId", m00.n(ksb.o(ohd.class, new lgd(9))));
-    public static final pc4 k = new pc4("isClearcutClient", m00.n(ksb.o(ohd.class, new lgd(10))));
-    public static final pc4 l = new pc4("isStandaloneMlkit", m00.n(ksb.o(ohd.class, new lgd(11))));
-    public static final pc4 m = new pc4("isJsonLogging", m00.n(ksb.o(ohd.class, new lgd(12))));
-    public static final pc4 n = new pc4("buildLevel", m00.n(ksb.o(ohd.class, new lgd(13))));
-    public static final pc4 o = new pc4("optionalModuleVersion", m00.n(ksb.o(ohd.class, new lgd(14))));
+
+import java.util.AbstractList;
+import java.util.Arrays;
+import java.util.RandomAccess;
+public final class xke extends k2e implements RandomAccess {
+    public static final Object[] d;
+    public static final xke e;
+    public Object[] b;
+    public int c;
+
+    static {
+        Object[] objArr = new Object[0];
+        d = objArr;
+        e = new xke(objArr, 0, false);
+    }
+
+    public xke(Object[] objArr, int i, boolean z) {
+        super(z);
+        this.b = objArr;
+        this.c = i;
+    }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        u6f u6fVar = (u6f) obj;
-        ev7 ev7Var = (ev7) obj2;
-        ev7Var.a(b, u6fVar.a);
-        ev7Var.a(c, u6fVar.b);
-        ev7Var.a(d, null);
-        ev7Var.a(e, u6fVar.c);
-        ev7Var.a(f, u6fVar.d);
-        ev7Var.a(g, null);
-        ev7Var.a(h, null);
-        ev7Var.a(i, u6fVar.e);
-        ev7Var.a(j, u6fVar.f);
-        ev7Var.a(k, u6fVar.g);
-        ev7Var.a(l, u6fVar.h);
-        ev7Var.a(m, u6fVar.i);
-        ev7Var.a(n, u6fVar.j);
-        ev7Var.a(o, u6fVar.k);
+    public final void add(int i, Object obj) {
+        int i2;
+        h();
+        if (i >= 0 && i <= (i2 = this.c)) {
+            int i3 = i + 1;
+            Object[] objArr = this.b;
+            int length = objArr.length;
+            if (i2 < length) {
+                System.arraycopy(objArr, i, objArr, i3, i2 - i);
+            } else {
+                Object[] objArr2 = new Object[Math.max(((length * 3) / 2) + 1, 10)];
+                System.arraycopy(this.b, 0, objArr2, 0, i);
+                System.arraycopy(this.b, i, objArr2, i3, this.c - i);
+                this.b = objArr2;
+            }
+            this.b[i] = obj;
+            this.c++;
+            ((AbstractList) this).modCount++;
+            return;
+        }
+        et3.g(m00.h(i, this.c, "Index:", ", Size:"));
+    }
+
+    @Override
+    public final Object get(int i) {
+        i(i);
+        return this.b[i];
+    }
+
+    public final void i(int i) {
+        if (i >= 0 && i < this.c) {
+            return;
+        }
+        et3.g(m00.h(i, this.c, "Index:", ", Size:"));
+    }
+
+    @Override
+    public final Object remove(int i) {
+        int i2;
+        h();
+        i(i);
+        Object[] objArr = this.b;
+        Object obj = objArr[i];
+        if (i < this.c - 1) {
+            System.arraycopy(objArr, i + 1, objArr, i, (i2 - i) - 1);
+        }
+        this.c--;
+        ((AbstractList) this).modCount++;
+        return obj;
+    }
+
+    @Override
+    public final Object set(int i, Object obj) {
+        h();
+        i(i);
+        Object[] objArr = this.b;
+        Object obj2 = objArr[i];
+        objArr[i] = obj;
+        ((AbstractList) this).modCount++;
+        return obj2;
+    }
+
+    @Override
+    public final int size() {
+        return this.c;
+    }
+
+    @Override
+    public final jde zzd(int i) {
+        Object[] copyOf;
+        if (i >= this.c) {
+            if (i == 0) {
+                copyOf = d;
+            } else {
+                copyOf = Arrays.copyOf(this.b, i);
+            }
+            return new xke(copyOf, this.c, true);
+        }
+        ze8.d();
+        return null;
+    }
+
+    @Override
+    public final boolean add(Object obj) {
+        h();
+        int i = this.c;
+        Object[] objArr = this.b;
+        int length = objArr.length;
+        if (i == length) {
+            objArr = Arrays.copyOf(this.b, Math.max(((length * 3) / 2) + 1, 10));
+            this.b = objArr;
+        }
+        int i2 = this.c;
+        this.c = i2 + 1;
+        objArr[i2] = obj;
+        ((AbstractList) this).modCount++;
+        return true;
     }
 }

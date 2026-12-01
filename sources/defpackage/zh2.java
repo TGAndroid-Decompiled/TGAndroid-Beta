@@ -1,6 +1,6 @@
 package defpackage;
-public interface zh2 extends kq3 {
+public interface zh2 extends lq3 {
     boolean a(Throwable th);
 
-    gy5 getParent();
+    hy5 getParent();
 }

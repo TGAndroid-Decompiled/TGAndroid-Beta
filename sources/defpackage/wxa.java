@@ -1,101 +1,76 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.LaunchActivity;
-public final class wxa extends fja {
-    public final tza Q2;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class wxa implements Runnable {
+    public final byte a = 0;
+    public final wza b;
+    public final TLRPC.TL_error c;
+    public final TwoStepVerificationActivity d;
+    public final TLObject e;
+    public final boolean f;
 
-    public wxa(tza tzaVar, Context context, String str, String str2, vsb vsbVar) {
-        super(context, null, null, str, null, false, str2, null, false, false, true, null, vsbVar);
-        this.Q2 = tzaVar;
-        this.R1 = true;
+    public wxa(wza wzaVar, TLObject tLObject, TwoStepVerificationActivity twoStepVerificationActivity, boolean z, TLRPC.TL_error tL_error) {
+        this.b = wzaVar;
+        this.e = tLObject;
+        this.d = twoStepVerificationActivity;
+        this.f = z;
+        this.c = tL_error;
     }
 
     @Override
-    public final void G0(fl6 fl6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+    public final void run() {
         String str;
-        if (z) {
-            p31 j = j();
-            if (fl6Var.m() == 1) {
-                long j2 = fl6Var.j(0);
-                if (j2 == yfc.h(this.a).n) {
-                    h31 G = j.G(2131624187, 5000, gl.T2(ue6.a0(null, null, 2131748632, new Object[0])));
-                    G.s = false;
-                    G.u = true;
-                    G.j();
-                } else {
-                    int i2 = (j2 > 0L ? 1 : (j2 == 0L ? 0 : -1));
-                    int i3 = this.a;
-                    if (i2 < 0) {
-                        TLRPC.Chat M0 = fg7.s1(i3).M0(Long.valueOf(-j2));
-                        if (tL_forumTopic != null) {
-                            str = tL_forumTopic.title;
-                        } else {
-                            str = M0.title;
-                        }
-                        h31 G2 = j.G(2131624029, 5000, gl.T2(ue6.a0(null, null, 2131748636, str)));
-                        G2.s = false;
-                        G2.u = true;
-                        G2.j();
-                    } else {
-                        h31 G3 = j.G(2131624029, 5000, gl.T2(ue6.a0(null, null, 2131748636, fg7.s1(i3).X1(Long.valueOf(j2)).first_name)));
-                        G3.s = false;
-                        G3.u = true;
-                        G3.j();
-                    }
+        byte b = this.a;
+        boolean z = this.f;
+        TLObject tLObject = this.e;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
+        TLRPC.TL_error tL_error = this.c;
+        wza wzaVar = this.b;
+        switch (b) {
+            case 0:
+                if (tLObject instanceof TL_account.tmpPassword) {
+                    TL_account.tmpPassword tmppassword = (TL_account.tmpPassword) tLObject;
+                    bgc.h(wzaVar.a).y = tmppassword;
+                    bgc.h(wzaVar.a).u(false);
+                    wzaVar.x1(tmppassword.tmp_password, twoStepVerificationActivity, z, null);
+                    return;
                 }
-            } else {
-                h31 Q = j.Q(2131624029, 36, gl.T2(ue6.G(fl6Var.m(), "LinkSharedToManyChats", Integer.valueOf(fl6Var.m()))));
-                Q.s = false;
-                Q.u = true;
-                Q.j();
-            }
-            try {
-                this.c.performHapticFeedback(3);
-            } catch (Exception unused) {
-            }
+                wzaVar.K1(tL_error, twoStepVerificationActivity, z);
+                return;
+            default:
+                if (tL_error == null && twoStepVerificationActivity != null) {
+                    TL_account.Password password = (TL_account.Password) tLObject;
+                    twoStepVerificationActivity.J = password;
+                    TwoStepVerificationActivity.e0(password);
+                    TLRPC.TL_inputCheckPasswordSRP d0 = twoStepVerificationActivity.d0();
+                    TL_account.getTmpPassword gettmppassword = new TL_account.getTmpPassword();
+                    gettmppassword.password = d0;
+                    gettmppassword.period = 600;
+                    ConnectionsManager.getInstance(wzaVar.a).sendRequest(gettmppassword, new qxa(wzaVar, twoStepVerificationActivity, z, (byte) 0));
+                    return;
+                }
+                if (twoStepVerificationActivity != null) {
+                    twoStepVerificationActivity.s0();
+                }
+                if (tL_error != null) {
+                    str = tL_error.text;
+                } else {
+                    str = "NULL_ERROR";
+                }
+                p31.c0(str);
+                return;
         }
     }
 
-    @Override
-    public final void H0(View view) {
-        kgb kgbVar;
-        LaunchActivity launchActivity = LaunchActivity.H1;
-        if (launchActivity != null) {
-            if (view instanceof ija) {
-                kgbVar = mgb.b((ija) view);
-            } else {
-                kgbVar = null;
-            }
-            ArrayList arrayList = new ArrayList();
-            tza tzaVar = this.Q2;
-            z77 z77Var = tzaVar.y2;
-            if (z77Var != null) {
-                arrayList.add(z77Var);
-            } else if (tzaVar.m1() instanceof TL_stars.TL_starGiftUnique) {
-                long e = yfc.h(tzaVar.a).e();
-                TLRPC.TL_messageService tL_messageService = new TLRPC.TL_messageService();
-                tL_messageService.peer_id = fg7.s1(tzaVar.a).y1(e);
-                tL_messageService.from_id = fg7.s1(tzaVar.a).y1(e);
-                tL_messageService.date = ConnectionsManager.getInstance(tzaVar.a).getCurrentTime();
-                TLRPC.TL_messageActionStarGiftUnique tL_messageActionStarGiftUnique = new TLRPC.TL_messageActionStarGiftUnique();
-                tL_messageActionStarGiftUnique.gift = (TL_stars.TL_starGiftUnique) tzaVar.m1();
-                tL_messageActionStarGiftUnique.upgrade = true;
-                tL_messageService.action = tL_messageActionStarGiftUnique;
-                z77 z77Var2 = new z77(tzaVar.a, tL_messageService, false, false);
-                z77Var2.K5();
-                arrayList.add(z77Var2);
-            } else {
-                return;
-            }
-            rgb D = rgb.D(launchActivity, tzaVar.a);
-            D.S = new nu1(tzaVar, D, view, (byte) 1);
-            D.U(kgbVar, zcb.x(arrayList));
-        }
+    public wxa(wza wzaVar, TLRPC.TL_error tL_error, TwoStepVerificationActivity twoStepVerificationActivity, TLObject tLObject, boolean z) {
+        this.b = wzaVar;
+        this.c = tL_error;
+        this.d = twoStepVerificationActivity;
+        this.e = tLObject;
+        this.f = z;
     }
 }

@@ -1,28 +1,60 @@
 package defpackage;
 
-import android.content.Context;
-import j$.util.Objects;
-public final class lnf {
-    public static final djd b = djd.c(1, new Object[]{"optional-module-barcode", "com.google.android.gms.vision.barcode"}, null);
-    public final String a;
+import java.util.concurrent.Callable;
+import java.util.concurrent.RunnableFuture;
+import java.util.concurrent.locks.LockSupport;
+public final class lnf extends cmf implements RunnableFuture {
+    public volatile jbc n;
 
-    public lnf(Context context, hoa hoaVar) {
-        context.getPackageName();
-        ko2.a(context);
-        synchronized (iof.class) {
-            if (iof.b == null) {
-                iof.b = new iof((byte) 0);
+    public lnf(Callable callable) {
+        this.n = new jbc(this, callable);
+    }
+
+    @Override
+    public final String a() {
+        jbc jbcVar = this.n;
+        if (jbcVar != null) {
+            return sw6.o("task=[", jbcVar.toString(), "]");
+        }
+        return super.a();
+    }
+
+    @Override
+    public final void d() {
+        jbc jbcVar;
+        Object obj = this.a;
+        if ((obj instanceof ulf) && ((ulf) obj).a && (jbcVar = this.n) != null) {
+            rv rvVar = jbc.h;
+            rv rvVar2 = jbc.f;
+            Runnable runnable = (Runnable) jbcVar.get();
+            if (runnable instanceof Thread) {
+                qmf qmfVar = new qmf(jbcVar);
+                qmf.a(qmfVar, Thread.currentThread());
+                if (jbcVar.compareAndSet(runnable, qmfVar)) {
+                    try {
+                        Thread thread = (Thread) runnable;
+                        thread.interrupt();
+                        if (((Runnable) jbcVar.getAndSet(rvVar2)) == rvVar) {
+                            LockSupport.unpark(thread);
+                        }
+                    } catch (Throwable th) {
+                        if (((Runnable) jbcVar.getAndSet(rvVar2)) == rvVar) {
+                            LockSupport.unpark((Thread) runnable);
+                        }
+                        throw th;
+                    }
+                }
             }
         }
-        this.a = "common";
-        xl6.I0();
-        xl6.O0(new ek7(this, (byte) 8));
-        xl6.I0();
-        Objects.requireNonNull(hoaVar);
-        xl6.O0(new n7f(hoaVar, (byte) 3));
-        djd djdVar = b;
-        if (djdVar.containsKey("common")) {
-            du3.d(context, (String) djdVar.get("common"), false);
+        this.n = null;
+    }
+
+    @Override
+    public final void run() {
+        jbc jbcVar = this.n;
+        if (jbcVar != null) {
+            jbcVar.run();
         }
+        this.n = null;
     }
 }

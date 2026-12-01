@@ -7,10 +7,10 @@ public abstract class o11 {
 
     static {
         if (Build.VERSION.SDK_INT >= 30) {
-            jpa.f(30);
-            jpa.f(31);
-            jpa.f(33);
-            jpa.f(1000000);
+            mpa.f(30);
+            mpa.f(31);
+            mpa.f(33);
+            mpa.f(1000000);
         }
     }
 

@@ -1,137 +1,196 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import org.telegram.messenger.Utilities;
+import android.app.Activity;
+import android.graphics.Typeface;
+import android.os.Bundle;
+import android.text.TextUtils;
+import android.util.LongSparseArray;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-public final class l1d {
-    public String a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public int f;
-    public TLRPC.TL_wallPaper g;
-    public float h;
-    public final boolean i;
-    public final boolean j;
-    public TLRPC.WallPaper k;
-    public Bitmap l;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.WallpapersListActivity;
+public final class l1d implements ed, sk3 {
+    public final m1d a;
 
-    public l1d(String str, int i, int i2, int i3, int i4, int i5, float f, boolean z) {
+    public l1d(m1d m1dVar) {
+        this.a = m1dVar;
+    }
+
+    @Override
+    public final boolean F() {
+        return false;
+    }
+
+    @Override
+    public final boolean q(yk3 yk3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, w4c w4cVar) {
+        kqa kqaVar;
+        kqa kqaVar2;
+        int i3;
+        int i4;
+        int i5;
         int i6;
         int i7;
-        this.a = str;
-        this.b = i | (-16777216);
-        if (i2 == 0) {
-            i6 = 0;
-        } else {
-            i6 = i2 | (-16777216);
-        }
-        this.c = i6;
-        if (i3 == 0) {
-            i7 = 0;
-        } else {
-            i7 = i3 | (-16777216);
-        }
-        this.d = i7;
-        this.e = i4 != 0 ? i4 | (-16777216) : 0;
-        this.f = i6 == 0 ? 45 : i5;
-        this.h = f;
-        this.i = z;
-    }
-
-    public final String a() {
+        int i8;
+        String b;
+        WallpapersListActivity wallpapersListActivity = this.a.a;
+        LongSparseArray longSparseArray = wallpapersListActivity.f0;
         StringBuilder sb = new StringBuilder();
-        sb.append(String.valueOf(this.b));
-        sb.append(this.c);
-        sb.append(this.d);
-        sb.append(this.e);
-        sb.append(this.f);
-        sb.append(this.h);
-        String str = this.a;
-        if (str == null) {
-            str = "";
+        for (int i9 = 0; i9 < longSparseArray.size(); i9++) {
+            Object valueAt = longSparseArray.valueAt(i9);
+            if (valueAt instanceof TLRPC.TL_wallPaper) {
+                Typeface typeface = gl.a;
+                TLRPC.TL_wallPaper tL_wallPaper = (TLRPC.TL_wallPaper) valueAt;
+                b = "https://" + fg7.s1(bgc.t0).N2 + "/bg/" + tL_wallPaper.slug;
+                StringBuilder sb2 = new StringBuilder();
+                TLRPC.WallPaperSettings wallPaperSettings = tL_wallPaper.settings;
+                if (wallPaperSettings != null) {
+                    if (wallPaperSettings.blur) {
+                        sb2.append("blur");
+                    }
+                    if (tL_wallPaper.settings.motion) {
+                        if (sb2.length() > 0) {
+                            sb2.append("+");
+                        }
+                        sb2.append("motion");
+                    }
+                }
+                if (sb2.length() > 0) {
+                    StringBuilder l = m00.l(b, "?mode=");
+                    l.append(sb2.toString());
+                    b = l.toString();
+                }
+            } else if (valueAt instanceof o1d) {
+                b = ((o1d) valueAt).b();
+            }
+            if (!TextUtils.isEmpty(b)) {
+                if (sb.length() > 0) {
+                    sb.append('\n');
+                }
+                sb.append(b);
+            }
         }
-        sb.append(str);
-        return Utilities.a(sb.toString());
+        longSparseArray.clear();
+        kqaVar = ((e) wallpapersListActivity).simpleActionBar;
+        kqaVar.M();
+        kqaVar2 = ((e) wallpapersListActivity).simpleActionBar;
+        kqaVar2.x(true);
+        if (arrayList.size() <= 1) {
+            long j = ((ui7) arrayList.get(0)).a;
+            i5 = ((e) wallpapersListActivity).currentAccount;
+            if (j != bgc.h(i5).e() && charSequence == null) {
+                long j2 = ((ui7) arrayList.get(0)).a;
+                Bundle l2 = et2.l("scrollToTopOnResume", true);
+                if (bh3.B(j2)) {
+                    l2.putInt("enc_id", (int) (4294967295L & j2));
+                } else {
+                    if (bh3.D(j2)) {
+                        l2.putLong("user_id", j2);
+                    } else if (bh3.y(j2)) {
+                        l2.putLong("chat_id", -j2);
+                    }
+                    i6 = ((e) wallpapersListActivity).currentAccount;
+                    if (!fg7.s1(i6).C(l2, yk3Var, null, null)) {
+                        return true;
+                    }
+                }
+                i7 = ((e) wallpapersListActivity).currentAccount;
+                nr7.f(i7).k(nr7.s, new Object[0]);
+                wallpapersListActivity.presentFragment(new ov1(l2), true);
+                i8 = ((e) wallpapersListActivity).currentAccount;
+                nca.B(i8).q0(lca.b(sb.toString(), j2, null, null, null, true, null, null, null, true, 0, 0, null, false));
+                return true;
+            }
+        }
+        wallpapersListActivity.H0();
+        for (int i10 = 0; i10 < arrayList.size(); i10++) {
+            long j3 = ((ui7) arrayList.get(i10)).a;
+            if (charSequence != null) {
+                i4 = ((e) wallpapersListActivity).currentAccount;
+                nca.B(i4).q0(lca.b(charSequence.toString(), j3, null, null, null, true, null, null, null, true, 0, 0, null, false));
+            }
+            if (!TextUtils.isEmpty(sb)) {
+                i3 = ((e) wallpapersListActivity).currentAccount;
+                nca.B(i3).q0(lca.b(sb.toString(), j3, null, null, null, true, null, null, null, true, 0, 0, null, false));
+            }
+        }
+        yk3Var.finishFragment();
+        return true;
     }
 
-    public final String b() {
+    @Override
+    public final void r(hd hdVar, int i) {
+        kqa kqaVar;
+        kqa kqaVar2;
+        int i2;
         String str;
-        String str2;
-        String str3 = null;
-        int i = this.c;
-        if (i != 0) {
-            str = String.format("%02x%02x%02x", Integer.valueOf(((byte) (i >> 16)) & 255), Integer.valueOf(((byte) (i >> 8)) & 255), Byte.valueOf((byte) (i & 255))).toLowerCase();
-        } else {
-            str = null;
-        }
-        int i2 = this.b;
-        String lowerCase = String.format("%02x%02x%02x", Integer.valueOf(((byte) (i2 >> 16)) & 255), Integer.valueOf(((byte) (i2 >> 8)) & 255), Byte.valueOf((byte) (i2 & 255))).toLowerCase();
-        int i3 = this.d;
-        if (i3 != 0) {
-            str2 = String.format("%02x%02x%02x", Integer.valueOf(((byte) (i3 >> 16)) & 255), Integer.valueOf(((byte) (i3 >> 8)) & 255), Byte.valueOf((byte) (i3 & 255))).toLowerCase();
-        } else {
-            str2 = null;
-        }
-        int i4 = this.e;
-        if (i4 != 0) {
-            str3 = String.format("%02x%02x%02x", Integer.valueOf(((byte) (i4 >> 16)) & 255), Integer.valueOf(((byte) (i4 >> 8)) & 255), Byte.valueOf((byte) (i4 & 255))).toLowerCase();
-        }
-        if (str != null) {
-            if (str2 != null) {
-                if (str3 != null) {
-                    StringBuilder sb = new StringBuilder();
-                    sb.append(lowerCase);
-                    sb.append("~");
-                    sb.append(str);
-                    sb.append("~");
-                    sb.append(str2);
-                    lowerCase = m00.k(sb, "~", str3);
+        m1d m1dVar = this.a;
+        WallpapersListActivity wallpapersListActivity = m1dVar.a;
+        Activity parentActivity = wallpapersListActivity.getParentActivity();
+        LongSparseArray longSparseArray = wallpapersListActivity.f0;
+        hd hdVar2 = new hd(3, null, parentActivity);
+        wallpapersListActivity.M = hdVar2;
+        hdVar2.j0 = false;
+        hdVar2.show();
+        int[] iArr = {0};
+        for (int i3 = 0; i3 < longSparseArray.size(); i3++) {
+            Object valueAt = longSparseArray.valueAt(i3);
+            if (valueAt instanceof o1d) {
+                o1d o1dVar = (o1d) valueAt;
+                TLRPC.WallPaper wallPaper = o1dVar.k;
+                if (wallPaper != null && wallPaper.id < 0) {
+                    vi7 messagesStorage = wallpapersListActivity.getMessagesStorage();
+                    messagesStorage.a.c(new xh7(messagesStorage, o1dVar.k.id, (byte) 3));
+                    wallpapersListActivity.c0.remove(o1dVar);
+                    wallpapersListActivity.a0.remove(o1dVar.a());
                 } else {
-                    lowerCase = lowerCase + "~" + str + "~" + str2;
-                }
-            } else {
-                String q = nf4.q(lowerCase, "-", str);
-                if (this.g != null) {
-                    StringBuilder l = m00.l(q, "&rotation=");
-                    l.append(gl.r1(this.f, true));
-                    lowerCase = l.toString();
-                } else {
-                    StringBuilder l2 = m00.l(q, "?rotation=");
-                    l2.append(gl.r1(this.f, true));
-                    lowerCase = l2.toString();
+                    valueAt = wallPaper;
                 }
             }
-        }
-        TLRPC.TL_wallPaper tL_wallPaper = this.g;
-        int i5 = yfc.t0;
-        if (tL_wallPaper != null) {
-            String str4 = "https://" + fg7.s1(i5).N2 + "/bg/" + this.g.slug + "?intensity=" + ((int) (this.h * 100.0f)) + "&bg_color=" + lowerCase;
-            if (this.i) {
-                return str4.concat("&mode=motion");
+            if (valueAt instanceof TLRPC.WallPaper) {
+                iArr[0] = iArr[0] + 1;
+                TLRPC.WallPaper wallPaper2 = (TLRPC.WallPaper) valueAt;
+                TL_account.saveWallPaper savewallpaper = new TL_account.saveWallPaper();
+                savewallpaper.settings = new TLRPC.TL_wallPaperSettings();
+                savewallpaper.unsave = true;
+                if (valueAt instanceof TLRPC.TL_wallPaperNoFile) {
+                    TLRPC.TL_inputWallPaperNoFile tL_inputWallPaperNoFile = new TLRPC.TL_inputWallPaperNoFile();
+                    tL_inputWallPaperNoFile.id = wallPaper2.id;
+                    savewallpaper.wallpaper = tL_inputWallPaperNoFile;
+                } else {
+                    TLRPC.TL_inputWallPaper tL_inputWallPaper = new TLRPC.TL_inputWallPaper();
+                    tL_inputWallPaper.id = wallPaper2.id;
+                    tL_inputWallPaper.access_hash = wallPaper2.access_hash;
+                    savewallpaper.wallpaper = tL_inputWallPaper;
+                }
+                String str2 = wallPaper2.slug;
+                if (str2 != null && str2.equals(wallpapersListActivity.P)) {
+                    if (ctb.e1()) {
+                        str = "t";
+                    } else {
+                        str = "d";
+                    }
+                    wallpapersListActivity.P = str;
+                    ctb.I.v(null);
+                    ctb.s1(true);
+                }
+                i2 = ((e) wallpapersListActivity).currentAccount;
+                ConnectionsManager.getInstance(i2).sendRequest(savewallpaper, new fxa(m1dVar, iArr, (byte) 28));
             }
-            return str4;
         }
-        return rw6.p(fg7.s1(i5).N2, "/bg/", lowerCase, new StringBuilder("https://"));
+        if (iArr[0] == 0) {
+            wallpapersListActivity.D0(true);
+        }
+        longSparseArray.clear();
+        kqaVar = ((e) wallpapersListActivity).simpleActionBar;
+        kqaVar.M();
+        kqaVar2 = ((e) wallpapersListActivity).simpleActionBar;
+        kqaVar2.x(true);
     }
 
-    public l1d(int i, int i2, int i3, int i4, String str) {
-        this.a = str;
-        this.b = i | (-16777216);
-        this.c = i2 == 0 ? 0 : i2 | (-16777216);
-        this.d = i3 == 0 ? 0 : i3 | (-16777216);
-        this.e = i4 != 0 ? i4 | (-16777216) : 0;
-        this.h = 1.0f;
-        this.j = true;
-    }
-
-    public l1d(int i, int i2, int i3, String str) {
-        this.a = str;
-        this.b = i | (-16777216);
-        int i4 = i2 == 0 ? 0 : i2 | (-16777216);
-        this.c = i4;
-        this.f = i4 == 0 ? 0 : i3;
-        this.h = 1.0f;
+    @Override
+    public final boolean s(yk3 yk3Var) {
+        return false;
     }
 }

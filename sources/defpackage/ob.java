@@ -26,13 +26,13 @@ public final class ob implements Runnable {
                 } else {
                     i = 2131754299;
                 }
-                y01.u(parentActivity, ue6.M0(i, null));
+                y01.u(parentActivity, ve6.M0(i, null));
                 return;
             case 1:
                 tb tbVar = bcVar.W;
                 int i2 = bcVar.b0.end_date;
                 if (i2 != 0) {
-                    str = w7a.f((i2 - bcVar.getConnectionsManager().getCurrentTime()) * 1000);
+                    str = z7a.f((i2 - bcVar.getConnectionsManager().getCurrentTime()) * 1000);
                 }
                 tbVar.g(str, true);
                 if (bcVar.b0.end_date != 0 && bcVar.e0) {

@@ -66,18 +66,18 @@ public final class u extends FrameLayout {
         int i9 = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
         RectF rectF = this.b;
         if (i9 != 0) {
-            zsb.s0.setColor(-1);
+            ctb.s0.setColor(-1);
             rectF.set(editorAlert.s0, editorAlert.r0 + M2, getMeasuredWidth() - editorAlert.s0, gl.M(24.0f) + editorAlert.r0 + M2);
-            canvas.drawRoundRect(rectF, gl.M(12.0f) * f, gl.M(12.0f) * f, zsb.s0);
+            canvas.drawRoundRect(rectF, gl.M(12.0f) * f, gl.M(12.0f) * f, ctb.s0);
         }
         int M4 = gl.M(36.0f);
         rectF.set((getMeasuredWidth() - M4) / 2, M, (getMeasuredWidth() + M4) / 2, gl.M(4.0f) + M);
-        zsb.s0.setColor(-1973016);
-        zsb.s0.setAlpha((int) (editorAlert.i1.getAlpha() * 255.0f));
-        canvas.drawRoundRect(rectF, gl.M(2.0f), gl.M(2.0f), zsb.s0);
+        ctb.s0.setColor(-1973016);
+        ctb.s0.setAlpha((int) (editorAlert.i1.getAlpha() * 255.0f));
+        canvas.drawRoundRect(rectF, gl.M(2.0f), gl.M(2.0f), ctb.s0);
         if (i > 0) {
-            zsb.s0.setColor(zsb.w0(null, zsb.h5, false));
-            canvas.drawRect(editorAlert.s0, gl.m - i, getMeasuredWidth() - editorAlert.s0, gl.m, zsb.s0);
+            ctb.s0.setColor(ctb.w0(null, ctb.h5, false));
+            canvas.drawRect(editorAlert.s0, gl.m - i, getMeasuredWidth() - editorAlert.s0, gl.m, ctb.s0);
         }
         if (i > gl.m / 2) {
             z = true;
@@ -88,14 +88,14 @@ public final class u extends FrameLayout {
         if (bool != null && bool.booleanValue() == z) {
             return;
         }
-        int i10 = zsb.h5;
+        int i10 = ctb.h5;
         int i11 = ThemeEditorView.EditorAlert.C1;
-        if (gl.B(zsb.v0(i10, editorAlert.H0)) > 0.721f) {
+        if (gl.B(ctb.v0(i10, editorAlert.H0)) > 0.721f) {
             z2 = true;
         } else {
             z2 = false;
         }
-        if (gl.B(zsb.v(zsb.v0(zsb.s8, editorAlert.H0), 855638016)) <= 0.721f) {
+        if (gl.B(ctb.v(ctb.v0(ctb.s8, editorAlert.H0), 855638016)) <= 0.721f) {
             z3 = false;
         }
         this.c = Boolean.valueOf(z);

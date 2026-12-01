@@ -12,7 +12,7 @@ import java.io.FileNotFoundException;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
-public class NotificationImageProvider extends ContentProvider implements gr7 {
+public class NotificationImageProvider extends ContentProvider implements jr7 {
     public static String d;
     public static UriMatcher e;
     public final HashSet a = new HashSet();
@@ -26,7 +26,7 @@ public class NotificationImageProvider extends ContentProvider implements gr7 {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == kr7.Y1) {
+        if (i == nr7.Y1) {
             synchronized (this.b) {
                 String str = (String) objArr[0];
                 if (this.a.remove(str)) {
@@ -57,8 +57,8 @@ public class NotificationImageProvider extends ContentProvider implements gr7 {
 
     @Override
     public final boolean onCreate() {
-        for (int i = 0; i < yfc.c(); i++) {
-            kr7.f(i).a(this, kr7.Y1);
+        for (int i = 0; i < bgc.c(); i++) {
+            nr7.f(i).a(this, nr7.Y1);
         }
         return true;
     }
@@ -100,7 +100,7 @@ public class NotificationImageProvider extends ContentProvider implements gr7 {
                         while (!file.exists()) {
                             if (System.currentTimeMillis() - currentTimeMillis >= 3000) {
                                 if (r11.a) {
-                                    zd4.l("Waiting for " + str3 + " to download timed out");
+                                    ae4.l("Waiting for " + str3 + " to download timed out");
                                 }
                                 if (!TextUtils.isEmpty(queryParameter2)) {
                                     File file2 = new File(queryParameter2);
@@ -139,8 +139,8 @@ public class NotificationImageProvider extends ContentProvider implements gr7 {
 
     @Override
     public final void shutdown() {
-        for (int i = 0; i < yfc.c(); i++) {
-            kr7.f(i).n(this, kr7.Y1);
+        for (int i = 0; i < bgc.c(); i++) {
+            nr7.f(i).n(this, nr7.Y1);
         }
     }
 

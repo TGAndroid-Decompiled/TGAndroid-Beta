@@ -10,10 +10,10 @@ public final class o63 extends ImageView {
     public Object b;
     public final ViewGroup c;
 
-    public o63(q63 q63Var, Context context, sq3 sq3Var) {
+    public o63(q63 q63Var, Context context, tq3 tq3Var) {
         super(context);
         this.c = q63Var;
-        this.b = sq3Var;
+        this.b = tq3Var;
     }
 
     @Override
@@ -28,14 +28,14 @@ public final class o63 extends ImageView {
                     removeCallbacks(q63Var.h);
                 }
                 super.onTouchEvent(motionEvent);
-                return ((GestureDetector) ((sq3) this.b).a).onTouchEvent(motionEvent);
+                return ((GestureDetector) ((tq3) this.b).a).onTouchEvent(motionEvent);
             default:
                 return super.onTouchEvent(motionEvent);
         }
     }
 
-    public o63(w89 w89Var, Context context) {
+    public o63(y89 y89Var, Context context) {
         super(context);
-        this.c = w89Var;
+        this.c = y89Var;
     }
 }

@@ -1,157 +1,91 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Bitmap;
-import android.graphics.Paint;
-import android.view.View;
-import android.view.animation.LinearInterpolator;
 import java.util.ArrayList;
-public final class koc {
-    public final dp a;
-    public final dp b;
-    public dp c;
-    public dp d;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stories;
+public class koc {
+    public static long g;
+    public final dbb a;
+    public final int b;
+    public final long c;
+    public int d;
     public boolean e;
-    public int f;
-    public int g;
-    public int h;
-    public boolean i;
-    public final Paint j;
-    public final Paint k;
-    public final Paint l;
-    public final ArrayList m;
+    public final ixb f = new ixb(this, (byte) 26);
 
-    public koc() {
-        dp dpVar = new dp(80, 80);
-        this.a = dpVar;
-        dp dpVar2 = new dp(80, 80);
-        this.b = dpVar2;
-        this.f = 0;
-        this.g = 0;
-        Paint paint = new Paint(1);
-        this.j = paint;
-        Paint paint2 = new Paint(1);
-        this.k = paint2;
-        Paint paint3 = new Paint(1);
-        this.l = paint3;
-        this.m = new ArrayList();
-        dpVar2.j(0.0f, 0.0f, 80.0f, 80.0f);
-        dpVar.j(0.0f, 0.0f, 80.0f, 80.0f);
-        paint.setColor(-1);
-        paint.setAlpha(35);
-        paint2.setColor(-16777216);
-        paint2.setAlpha(102);
-        paint3.setColor(-16777216);
-        paint3.setAlpha(35);
-        ((Paint) dpVar2.a).setAlpha(180);
+    public koc(int i, long j, dbb dbbVar) {
+        this.b = i;
+        this.a = dbbVar;
+        this.c = j;
     }
 
-    public final void a(View view) {
-        this.m.add(view);
-    }
-
-    public final Paint b() {
-        if (this.i) {
-            return this.k;
+    public void a(ArrayList arrayList) {
+        TL_stories.PeerStories x = this.a.x(this.c);
+        if (x != null && x.stories != null) {
+            int i = 0;
+            while (i < x.stories.size()) {
+                i = of4.g(x.stories.get(i).id, i, 1, arrayList);
+            }
         }
-        return (Paint) this.b.a;
+    }
+
+    public final void b(boolean z) {
+        if (this.e == z) {
+            return;
+        }
+        if (z) {
+            this.e = true;
+            c();
+            return;
+        }
+        this.e = false;
+        gl.r(this.f);
+        ConnectionsManager.getInstance(this.b).cancelRequest(this.d, false);
+        this.d = 0;
     }
 
     public final void c() {
-        ArrayList arrayList = this.m;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((View) obj).invalidate();
+        if (!this.e) {
+            return;
         }
+        long currentTimeMillis = 10000 - (System.currentTimeMillis() - g);
+        if (currentTimeMillis > 0) {
+            ixb ixbVar = this.f;
+            gl.r(ixbVar);
+            gl.e3(ixbVar, currentTimeMillis);
+            return;
+        }
+        if (this.d == 0) {
+            TL_stories.TL_stories_getStoriesViews tL_stories_getStoriesViews = new TL_stories.TL_stories_getStoriesViews();
+            a(tL_stories_getStoriesViews.id);
+            if (!tL_stories_getStoriesViews.id.isEmpty()) {
+                int i = this.b;
+                tL_stories_getStoriesViews.peer = fg7.s1(i).j1(this.c);
+                this.d = ConnectionsManager.getInstance(i).sendRequest(tL_stories_getStoriesViews, new fxa(this, tL_stories_getStoriesViews, (byte) 22));
+                return;
+            }
+        }
+        this.d = 0;
+        this.e = false;
     }
 
-    public final void d(float f, float f2) {
-        float f3 = this.g * 1.12f;
-        dp dpVar = this.b;
-        float f4 = -f;
-        float f5 = -f2;
-        dpVar.l(f4 - ((f3 - this.f) / 2.0f), f5 - ((f3 - this.g) / 2.0f), f3 / ((Bitmap) dpVar.c).getHeight(), this.h);
-        this.d.j(f4, f5, this.f - f, this.g - f2);
-    }
-
-    public final void e(boolean z) {
-        if (this.i && !z) {
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(1.0f, 0.0f);
-            ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
-                public final koc b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                    byte b = r2;
-                    koc kocVar = this.b;
-                    kocVar.getClass();
-                    switch (b) {
-                        case 0:
-                            float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                            int i = (int) (35.0f * floatValue);
-                            kocVar.l.setAlpha(i);
-                            kocVar.k.setAlpha((int) (floatValue * 102.0f));
-                            kocVar.j.setAlpha(i);
-                            kocVar.c();
-                            return;
-                        default:
-                            float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                            ((Paint) kocVar.b.a).setAlpha((int) (180.0f * floatValue2));
-                            ((Paint) kocVar.a.a).setAlpha((int) (floatValue2 * 255.0f));
-                            kocVar.c();
-                            return;
+    public boolean d(ArrayList arrayList, TL_stories.TL_stories_storyViews tL_stories_storyViews) {
+        if (tL_stories_storyViews != null && tL_stories_storyViews.views != null) {
+            long j = this.c;
+            dbb dbbVar = this.a;
+            TL_stories.PeerStories x = dbbVar.x(j);
+            if (x != null && !x.stories.isEmpty()) {
+                for (int i = 0; i < tL_stories_storyViews.views.size(); i++) {
+                    for (int i2 = 0; i2 < x.stories.size(); i2++) {
+                        if (x.stories.get(i2).id == ((Integer) arrayList.get(i)).intValue()) {
+                            x.stories.get(i2).views = tL_stories_storyViews.views.get(i);
+                        }
                     }
                 }
-            });
-            ofFloat.setInterpolator(new LinearInterpolator());
-            ofFloat.setDuration(80L);
-            ofFloat.addListener(new neb(this, (byte) 19));
-            ofFloat.start();
-            ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
-            ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
-                public final koc b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                    byte b = r2;
-                    koc kocVar = this.b;
-                    kocVar.getClass();
-                    switch (b) {
-                        case 0:
-                            float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                            int i = (int) (35.0f * floatValue);
-                            kocVar.l.setAlpha(i);
-                            kocVar.k.setAlpha((int) (floatValue * 102.0f));
-                            kocVar.j.setAlpha(i);
-                            kocVar.c();
-                            return;
-                        default:
-                            float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                            ((Paint) kocVar.b.a).setAlpha((int) (180.0f * floatValue2));
-                            ((Paint) kocVar.a.a).setAlpha((int) (floatValue2 * 255.0f));
-                            kocVar.c();
-                            return;
-                    }
-                }
-            });
-            ofFloat2.setInterpolator(new LinearInterpolator());
-            ofFloat2.setStartDelay(80L);
-            ofFloat2.setDuration(80L);
-            ofFloat2.start();
-        } else {
-            this.i = z;
+                obb obbVar = dbbVar.k;
+                obbVar.b.a.c(new nbb(obbVar, x, (byte) 0));
+                return true;
+            }
         }
-        c();
+        return false;
     }
 }

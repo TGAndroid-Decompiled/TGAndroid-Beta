@@ -17,7 +17,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.Components.FragmentContextView;
 import org.telegram.ui.LaunchActivity;
-public final class u02 implements gj, ed, fn3, nq5, wf6, s27, rw9, si7, lf5, mi7, l83 {
+public final class u02 implements gj, ed, gn3, oq5, xf6, t27, uw9, ti7, mf5, ni7, l83 {
     public final byte a;
     public final long b;
     public final Object c;
@@ -40,8 +40,8 @@ public final class u02 implements gj, ed, fn3, nq5, wf6, s27, rw9, si7, lf5, mi7
 
     @Override
     public final void a(String str) {
-        qeb qebVar = (qeb) this.c;
-        fg7.s1(qebVar.a0.a).O1().q(this.b, str, new heb(qebVar, (byte) 2));
+        teb tebVar = (teb) this.c;
+        fg7.s1(tebVar.a0.a).O1().q(this.b, str, new keb(tebVar, (byte) 2));
     }
 
     @Override
@@ -51,10 +51,10 @@ public final class u02 implements gj, ed, fn3, nq5, wf6, s27, rw9, si7, lf5, mi7
         ContentValues contentValues = new ContentValues();
         contentValues.put("next_request_ms", Long.valueOf(this.b));
         String str = db0Var.a;
-        dr8 dr8Var = db0Var.c;
-        if (sQLiteDatabase.update("transport_contexts", contentValues, "backend_name = ? and priority = ?", new String[]{str, String.valueOf(er8.a(dr8Var))}) < 1) {
+        gr8 gr8Var = db0Var.c;
+        if (sQLiteDatabase.update("transport_contexts", contentValues, "backend_name = ? and priority = ?", new String[]{str, String.valueOf(hr8.a(gr8Var))}) < 1) {
             contentValues.put("backend_name", str);
-            contentValues.put("priority", Integer.valueOf(er8.a(dr8Var)));
+            contentValues.put("priority", Integer.valueOf(hr8.a(gr8Var)));
             sQLiteDatabase.insert("transport_contexts", null, contentValues);
         }
         return null;
@@ -67,11 +67,11 @@ public final class u02 implements gj, ed, fn3, nq5, wf6, s27, rw9, si7, lf5, mi7
         switch (b) {
             case 6:
                 float[] fArr = FragmentContextView.W0;
-                kca.B(((ng6) obj).h.K1).q0(ica.d(messageMedia, this.b, null, null, null, null, true, 0));
+                nca.B(((og6) obj).h.K1).q0(lca.d(messageMedia, this.b, null, null, null, null, true, 0));
                 return;
             default:
                 String str = LaunchActivity.C1;
-                kca.B(((int[]) obj)[0]).q0(ica.d(messageMedia, this.b, null, null, null, null, true, 0));
+                nca.B(((int[]) obj)[0]).q0(lca.d(messageMedia, this.b, null, null, null, null, true, 0));
                 return;
         }
     }
@@ -82,7 +82,7 @@ public final class u02 implements gj, ed, fn3, nq5, wf6, s27, rw9, si7, lf5, mi7
             case 4:
                 t01 t01Var = (t01) this.c;
                 long j = this.b;
-                lq5 p = imageReceiver.p();
+                mq5 p = imageReceiver.p();
                 if (z && p != null) {
                     Bitmap bitmap = p.c;
                     if (bitmap == null) {
@@ -98,7 +98,7 @@ public final class u02 implements gj, ed, fn3, nq5, wf6, s27, rw9, si7, lf5, mi7
             default:
                 ResultCallback resultCallback = (ResultCallback) this.c;
                 long j2 = this.b;
-                lq5 p2 = imageReceiver.p();
+                mq5 p2 = imageReceiver.p();
                 if (z && p2 != null && !p2.c.isRecycled()) {
                     Bitmap bitmap2 = p2.c;
                     if (bitmap2 == null) {
@@ -126,22 +126,22 @@ public final class u02 implements gj, ed, fn3, nq5, wf6, s27, rw9, si7, lf5, mi7
 
     @Override
     public final void c(TLRPC.TL_error tL_error, String str) {
-        phc phcVar = (phc) this.c;
+        shc shcVar = (shc) this.c;
         if (str == null) {
-            ho3.K(tL_error);
+            io3.K(tL_error);
         }
-        gl.e3(new do3(phcVar, str), Math.max(0L, (this.b + 1200) - SystemClock.uptimeMillis()));
+        gl.e3(new eo3(shcVar, str), Math.max(0L, (this.b + 1200) - SystemClock.uptimeMillis()));
     }
 
     @Override
     public final n83 createDataSource() {
-        return new hkc(((lkc) this.c).h.createDataSource(), this.b);
+        return new kkc(((okc) this.c).h.createDataSource(), this.b);
     }
 
     @Override
     public final void g(int i, ArrayList arrayList) {
-        e4c e4cVar = (e4c) this.c;
-        e eVar = e4cVar.b;
+        h4c h4cVar = (h4c) this.c;
+        e eVar = h4cVar.b;
         int size = arrayList.size();
         int[] iArr = new int[1];
         TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers = new TLRPC.TL_messages_invitedUsers();
@@ -151,7 +151,7 @@ public final class u02 implements gj, ed, fn3, nq5, wf6, s27, rw9, si7, lf5, mi7
             fg7 messagesController = eVar.getMessagesController();
             jc jcVar = new jc((byte) 10);
             long j = this.b;
-            messagesController.j(j, (TLRPC.User) arrayList.get(i2), i, null, eVar, false, jcVar, null, new rg1(e4cVar, tL_messages_invitedUsers, iArr, size, arrayList, j), false);
+            messagesController.j(j, (TLRPC.User) arrayList.get(i2), i, null, eVar, false, jcVar, null, new rg1(h4cVar, tL_messages_invitedUsers, iArr, size, arrayList, j), false);
             i2++;
             size = size;
             iArr = iArr;
@@ -161,19 +161,19 @@ public final class u02 implements gj, ed, fn3, nq5, wf6, s27, rw9, si7, lf5, mi7
 
     @Override
     public final void i(boolean z) {
-        ov1 ov1Var = ((l6c) this.c).s;
-        if (vo8.A(ov1Var)) {
+        ov1 ov1Var = ((o6c) this.c).s;
+        if (yo8.A(ov1Var)) {
             ov1Var.Ga(this.b, false);
         }
     }
 
     @Override
-    public final Object n(b17 b17Var, a07 a07Var, int i) {
+    public final Object n(c17 c17Var, b07 b07Var, int i) {
         try {
-            return b17Var.o(a07Var, or5.u(iw6.a(a07Var.c, (Bundle) this.c)), 0, this.b);
+            return c17Var.o(b07Var, pr5.u(jw6.a(b07Var.c, (Bundle) this.c)), 0, this.b);
         } catch (RuntimeException e) {
-            xkd.g("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e);
-            return bte.b(e);
+            ald.g("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e);
+            return ete.b(e);
         }
     }
 
@@ -184,15 +184,15 @@ public final class u02 implements gj, ed, fn3, nq5, wf6, s27, rw9, si7, lf5, mi7
         Object obj = this.c;
         switch (b) {
             case 1:
-                y1a y1aVar = ((yk3) obj).D0.e0;
-                wm3 wm3Var = (wm3) y1aVar.y0.f(j);
-                if (wm3Var != null) {
-                    y1aVar.y0.l(j);
-                    y1aVar.u0.remove(wm3Var);
-                    y1aVar.w0.remove(wm3Var);
-                    y1aVar.v0.remove(wm3Var);
-                    y1aVar.f();
-                    ui7.a0(y1aVar.t0).a.c(new ht(y1aVar, j, (byte) 15));
+                b2a b2aVar = ((yk3) obj).D0.e0;
+                xm3 xm3Var = (xm3) b2aVar.y0.f(j);
+                if (xm3Var != null) {
+                    b2aVar.y0.l(j);
+                    b2aVar.u0.remove(xm3Var);
+                    b2aVar.w0.remove(xm3Var);
+                    b2aVar.v0.remove(xm3Var);
+                    b2aVar.f();
+                    vi7.a0(b2aVar.t0).a.c(new ht(b2aVar, j, (byte) 15));
                     return;
                 }
                 return;
@@ -225,10 +225,10 @@ public final class u02 implements gj, ed, fn3, nq5, wf6, s27, rw9, si7, lf5, mi7
         }
     }
 
-    public u02(ho3 ho3Var, long j, phc phcVar) {
+    public u02(io3 io3Var, long j, shc shcVar) {
         this.a = (byte) 3;
         this.b = j;
-        this.c = phcVar;
+        this.c = shcVar;
     }
 
     public u02(Object obj, long j, byte b) {

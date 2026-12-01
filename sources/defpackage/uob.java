@@ -1,74 +1,58 @@
 package defpackage;
-public final class uob {
-    public static final uob d;
-    public static final uob e;
-    public static final uob f;
-    public static final uob g;
-    public static final uob h;
-    public static final uob i;
-    public final float[] a;
-    public final float[] b;
-    public final float[] c;
 
-    static {
-        uob uobVar = new uob();
-        d = uobVar;
-        float[] fArr = uobVar.b;
-        fArr[0] = 0.55f;
-        fArr[1] = 0.74f;
-        float[] fArr2 = uobVar.a;
-        fArr2[0] = 0.35f;
-        fArr2[1] = 1.0f;
-        uob uobVar2 = new uob();
-        e = uobVar2;
-        float[] fArr3 = uobVar2.b;
-        fArr3[0] = 0.3f;
-        fArr3[1] = 0.5f;
-        fArr3[2] = 0.7f;
-        float[] fArr4 = uobVar2.a;
-        fArr4[0] = 0.35f;
-        fArr4[1] = 1.0f;
-        uob uobVar3 = new uob();
-        f = uobVar3;
-        float[] fArr5 = uobVar3.b;
-        fArr5[1] = 0.26f;
-        fArr5[2] = 0.45f;
-        float[] fArr6 = uobVar3.a;
-        fArr6[0] = 0.35f;
-        fArr6[1] = 1.0f;
-        uob uobVar4 = new uob();
-        g = uobVar4;
-        float[] fArr7 = uobVar4.b;
-        fArr7[0] = 0.55f;
-        fArr7[1] = 0.74f;
-        float[] fArr8 = uobVar4.a;
-        fArr8[1] = 0.3f;
-        fArr8[2] = 0.4f;
-        uob uobVar5 = new uob();
-        h = uobVar5;
-        float[] fArr9 = uobVar5.b;
-        fArr9[0] = 0.3f;
-        fArr9[1] = 0.5f;
-        fArr9[2] = 0.7f;
-        float[] fArr10 = uobVar5.a;
-        fArr10[1] = 0.3f;
-        fArr10[2] = 0.4f;
-        uob uobVar6 = new uob();
-        i = uobVar6;
-        float[] fArr11 = uobVar6.b;
-        fArr11[1] = 0.26f;
-        fArr11[2] = 0.45f;
-        float[] fArr12 = uobVar6.a;
-        fArr12[1] = 0.3f;
-        fArr12[2] = 0.4f;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
+public final class uob extends vra {
+    public final vn3 m0;
+    public final ysb n0;
+    public final sob o0;
+
+    public uob(Context context, ysb ysbVar, sob sobVar) {
+        super(context, null);
+        this.n0 = ysbVar;
+        this.o0 = sobVar;
+        this.m0 = new vn3((byte) 8);
     }
 
-    public uob() {
-        this.a = r1;
-        this.b = r2;
-        this.c = r0;
-        float[] fArr = {0.0f, 0.5f, 1.0f};
-        float[] fArr2 = {0.0f, 0.5f, 1.0f};
-        float[] fArr3 = {0.24f, 0.52f, 0.24f};
+    @Override
+    public final boolean O() {
+        return false;
+    }
+
+    @Override
+    public final boolean P() {
+        return false;
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view == this.o0) {
+            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+            boolean drawChild = super.drawChild(canvas, view, j);
+            canvas.save();
+            RectF rectF = gl.P;
+            rectF.set(0.0f, 0.0f, gl.M(45.0f), getHeight());
+            this.m0.s(canvas, rectF, 0, 1.0f);
+            canvas.restore();
+            canvas.restore();
+            return drawChild;
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override
+    public final ysb getResourceProvider() {
+        return this.n0;
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(gl.q.x, 1073741824);
+        sob sobVar = this.o0;
+        sobVar.measure(makeMeasureSpec, i2);
+        setMeasuredDimension(View.MeasureSpec.getSize(i), sobVar.getMeasuredHeight() + gl.M(24.0f));
     }
 }

@@ -1,38 +1,93 @@
 package defpackage;
 
+import android.graphics.Canvas;
 import android.os.Build;
 import android.widget.EdgeEffect;
 import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-public final class qu3 extends cc9 {
-    public final pu3[] a = new pu3[4];
-    public final ArrayList b = new ArrayList();
+public final class qu3 extends EdgeEffect {
+    public final byte a;
+    public final pu3 b;
+    public final RecyclerView c;
+    public final ie3 d;
+    public boolean e;
+    public boolean f;
 
-    @Override
-    public final EdgeEffect a(RecyclerView recyclerView, int i) {
-        pu3[] pu3VarArr = this.a;
-        pu3 pu3Var = pu3VarArr[i];
-        if (pu3Var != null) {
-            pu3Var.c.removeCallbacks(pu3Var.d);
-            if (pu3Var.e) {
-                pu3Var.e = false;
-                ou3 ou3Var = pu3Var.b;
-                if (ou3Var != null) {
-                    ou3Var.a(pu3Var.a, false);
-                }
-            }
-            pu3Var.f = true;
-        }
-        pu3 pu3Var2 = new pu3(recyclerView, i, new ou3(this, (byte) 0));
-        pu3VarArr[i] = pu3Var2;
-        return pu3Var2;
+    public qu3(RecyclerView recyclerView, int i, pu3 pu3Var) {
+        super(recyclerView.getContext());
+        this.d = new ie3(this, (byte) 18);
+        this.c = recyclerView;
+        this.a = i;
+        this.b = pu3Var;
     }
 
-    public final float b(int i) {
-        pu3 pu3Var = this.a[i];
-        if (Build.VERSION.SDK_INT >= 31 && pu3Var != null && !pu3Var.isFinished()) {
-            return pu3Var.getDistance();
+    public final void a() {
+        boolean b;
+        if (!this.f && this.e != (b = b())) {
+            this.e = b;
+            pu3 pu3Var = this.b;
+            if (pu3Var != null) {
+                pu3Var.a(this.a, b);
+            }
         }
-        return 0.0f;
+    }
+
+    public final boolean b() {
+        if (!isFinished()) {
+            if (Build.VERSION.SDK_INT < 31 || getDistance() != 0.0f) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean draw(Canvas canvas) {
+        boolean draw = super.draw(canvas);
+        this.c.postOnAnimation(this.d);
+        return draw;
+    }
+
+    @Override
+    public final void finish() {
+        super.finish();
+        a();
+    }
+
+    @Override
+    public final void onAbsorb(int i) {
+        super.onAbsorb(i);
+        a();
+    }
+
+    @Override
+    public final void onPull(float f) {
+        super.onPull(f);
+        a();
+    }
+
+    @Override
+    public final float onPullDistance(float f, float f2) {
+        float onPullDistance = super.onPullDistance(f, f2);
+        a();
+        return onPullDistance;
+    }
+
+    @Override
+    public final void onRelease() {
+        super.onRelease();
+        a();
+    }
+
+    @Override
+    public final void setSize(int i, int i2) {
+        super.setSize(i, i2);
+        a();
+    }
+
+    @Override
+    public final void onPull(float f, float f2) {
+        super.onPull(f, f2);
+        a();
     }
 }

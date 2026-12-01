@@ -1,8 +1,66 @@
 package defpackage;
 
-import android.media.MediaRouter2;
-public abstract class zlb {
-    public static boolean a(MediaRouter2 mediaRouter2) {
-        return mediaRouter2.showSystemOutputSwitcher();
+import android.os.Handler;
+import java.util.ArrayList;
+public final class zlb {
+    public static final ArrayList b = new ArrayList(50);
+    public final Handler a;
+
+    public zlb(Handler handler) {
+        this.a = handler;
+    }
+
+    public static ylb d() {
+        ylb ylbVar;
+        ArrayList arrayList = b;
+        synchronized (arrayList) {
+            if (arrayList.isEmpty()) {
+                ylbVar = new Object();
+            } else {
+                ylbVar = (ylb) arrayList.remove(arrayList.size() - 1);
+            }
+        }
+        return ylbVar;
+    }
+
+    public final ylb a(int i) {
+        ylb d = d();
+        d.a = this.a.obtainMessage(i);
+        return d;
+    }
+
+    public final ylb b(int i, int i2, int i3) {
+        ylb d = d();
+        d.a = this.a.obtainMessage(i, i2, i3);
+        return d;
+    }
+
+    public final ylb c(int i, Object obj) {
+        ylb d = d();
+        d.a = this.a.obtainMessage(i, obj);
+        return d;
+    }
+
+    public final void e(Runnable runnable) {
+        this.a.post(runnable);
+    }
+
+    public final void f() {
+        this.a.removeCallbacksAndMessages(null);
+    }
+
+    public final void g(int i) {
+        boolean z;
+        if (i != 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        x1f.f(z);
+        this.a.removeMessages(i);
+    }
+
+    public final void h(int i) {
+        this.a.sendEmptyMessage(i);
     }
 }

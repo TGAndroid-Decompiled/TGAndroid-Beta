@@ -1,4 +1,9 @@
 package defpackage;
+
+import android.content.Context;
+import java.util.List;
 public interface ss5 {
-    void a(String str, em6 em6Var);
+    List a();
+
+    Object b(Context context);
 }

@@ -1,5 +1,5 @@
 package defpackage;
-public final class zj2 implements ura {
+public final class zj2 implements xra {
     public final xj2 a;
     public final bk2 b;
 

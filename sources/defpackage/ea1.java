@@ -12,7 +12,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
 import org.webrtc.RendererCommon;
 public final class ea1 extends FrameLayout {
-    public final krc a;
+    public final nrc a;
     public final z91 b;
     public final TextView c;
     public final TextView d;
@@ -27,23 +27,23 @@ public final class ea1 extends FrameLayout {
         this.n = false;
         this.r = SystemClock.elapsedRealtime();
         setBackgroundColor(-14999773);
-        krc krcVar = new krc(launchActivity, false, true, false, false);
-        this.a = krcVar;
+        nrc nrcVar = new nrc(launchActivity, false, true, false, false);
+        this.a = nrcVar;
         RendererCommon.ScalingType scalingType = RendererCommon.ScalingType.SCALE_ASPECT_FIT;
-        jrc jrcVar = krcVar.d;
-        jrcVar.setScalingType(scalingType);
-        jrcVar.setEnableHardwareScaler(true);
-        jrcVar.setRotateTextureWithScreen(true);
-        krcVar.b0 = (byte) 1;
-        jrcVar.b(VideoCapturerDevice.getEglBase().getEglBaseContext(), null);
-        View view = krcVar.h;
+        mrc mrcVar = nrcVar.d;
+        mrcVar.setScalingType(scalingType);
+        mrcVar.setEnableHardwareScaler(true);
+        mrcVar.setRotateTextureWithScreen(true);
+        nrcVar.b0 = (byte) 1;
+        mrcVar.b(VideoCapturerDevice.getEglBase().getEglBaseContext(), null);
+        View view = nrcVar.h;
         if (view != null) {
             view.setVisibility(8);
         }
-        addView(krcVar, rxe.c(-1.0f, -1));
+        addView(nrcVar, uxe.c(-1.0f, -1));
         z91 z91Var = new z91(launchActivity);
         this.b = z91Var;
-        addView(z91Var, rxe.c(-1.0f, -1));
+        addView(z91Var, uxe.c(-1.0f, -1));
         TextView textView = new TextView(launchActivity);
         this.c = textView;
         textView.setTextColor(-1);
@@ -52,7 +52,7 @@ public final class ea1 extends FrameLayout {
         textView.setEllipsize(TextUtils.TruncateAt.END);
         textView.setGravity(1);
         textView.setShadowLayer(gl.M(2.0f), 0.0f, 0.0f, Integer.MIN_VALUE);
-        addView(textView, rxe.d(-1, -2.0f, 81, 12.0f, 0.0f, 12.0f, 8.0f));
+        addView(textView, uxe.d(-1, -2.0f, 81, 12.0f, 0.0f, 12.0f, 8.0f));
         TextView textView2 = new TextView(launchActivity);
         this.d = textView2;
         textView2.setTextColor(-1275068417);
@@ -61,17 +61,17 @@ public final class ea1 extends FrameLayout {
         textView2.setGravity(1);
         textView2.setShadowLayer(gl.M(2.0f), 0.0f, 0.0f, Integer.MIN_VALUE);
         textView2.setVisibility(8);
-        addView(textView2, rxe.d(-1, -2.0f, 49, 32.0f, 8.0f, 32.0f, 0.0f));
+        addView(textView2, uxe.d(-1, -2.0f, 49, 32.0f, 8.0f, 32.0f, 0.0f));
         ca1 ca1Var = new ca1(launchActivity);
         this.f = ca1Var;
-        addView(ca1Var, rxe.c(-1.0f, -1));
+        addView(ca1Var, uxe.c(-1.0f, -1));
         ca1Var.a();
         ImageView imageView = new ImageView(launchActivity);
         this.e = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setColorFilter(-1);
-        imageView.setBackground(zsb.K(gl.M(28.0f), 1711276032));
-        addView(imageView, rxe.d(28, 28.0f, 51, 6.0f, 6.0f, 0.0f, 0.0f));
+        imageView.setBackground(ctb.K(gl.M(28.0f), 1711276032));
+        addView(imageView, uxe.d(28, 28.0f, 51, 6.0f, 6.0f, 0.0f, 0.0f));
     }
 
     public static boolean a(VoIPService voIPService) {
@@ -97,17 +97,17 @@ public final class ea1 extends FrameLayout {
             this.h = user;
             sharedInstance.getAccount();
             z91Var.a(user);
-            textView.setText(lgc.r(user));
+            textView.setText(ogc.r(user));
         }
         boolean a = a(sharedInstance);
         boolean z2 = true;
-        krc krcVar = this.a;
-        if (a && !krcVar.d.c.P && SystemClock.elapsedRealtime() - this.r < 1200) {
+        nrc nrcVar = this.a;
+        if (a && !nrcVar.d.c.P && SystemClock.elapsedRealtime() - this.r < 1200) {
             z = true;
         } else {
             z = false;
         }
-        if (!a || (!krcVar.d.c.P && !z)) {
+        if (!a || (!nrcVar.d.c.P && !z)) {
             z2 = false;
         }
         if (this.n != z2) {
@@ -135,10 +135,10 @@ public final class ea1 extends FrameLayout {
         int callState = sharedInstance.getCallState();
         TextView textView2 = this.d;
         if (callState == 5) {
-            textView2.setText(ue6.M0(2131742897, null));
+            textView2.setText(ve6.M0(2131742897, null));
             textView2.setVisibility(0);
         } else if (callState != 3) {
-            textView2.setText(ue6.M0(2131743063, null));
+            textView2.setText(ve6.M0(2131743063, null));
             textView2.setVisibility(0);
         } else {
             textView2.setVisibility(8);

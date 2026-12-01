@@ -17,7 +17,7 @@ import android.widget.SpinnerAdapter;
 import android.widget.ThemedSpinnerAdapter;
 public final class eq extends Spinner {
     public static final int[] r = {16843505};
-    public final ow4 a;
+    public final pw4 a;
     public final Context b;
     public final sp c;
     public SpinnerAdapter d;
@@ -65,9 +65,9 @@ public final class eq extends Spinner {
     @Override
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        ow4 ow4Var = this.a;
-        if (ow4Var != null) {
-            ow4Var.b();
+        pw4 pw4Var = this.a;
+        if (pw4Var != null) {
+            pw4Var.b();
         }
     }
 
@@ -125,17 +125,17 @@ public final class eq extends Spinner {
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        ow4 ow4Var = this.a;
-        if (ow4Var != null) {
-            return ow4Var.f();
+        pw4 pw4Var = this.a;
+        if (pw4Var != null) {
+            return pw4Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        ow4 ow4Var = this.a;
-        if (ow4Var != null) {
-            return ow4Var.g();
+        pw4 pw4Var = this.a;
+        if (pw4Var != null) {
+            return pw4Var.g();
         }
         return null;
     }
@@ -232,18 +232,18 @@ public final class eq extends Spinner {
     @Override
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        ow4 ow4Var = this.a;
-        if (ow4Var != null) {
-            ow4Var.i();
+        pw4 pw4Var = this.a;
+        if (pw4Var != null) {
+            pw4Var.i();
         }
     }
 
     @Override
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        ow4 ow4Var = this.a;
-        if (ow4Var != null) {
-            ow4Var.j(i);
+        pw4 pw4Var = this.a;
+        if (pw4Var != null) {
+            pw4Var.j(i);
         }
     }
 
@@ -289,7 +289,7 @@ public final class eq extends Spinner {
 
     @Override
     public void setPopupBackgroundResource(int i) {
-        setPopupBackgroundDrawable(swd.a(getPopupContext(), i));
+        setPopupBackgroundDrawable(vwd.a(getPopupContext(), i));
     }
 
     @Override
@@ -303,16 +303,16 @@ public final class eq extends Spinner {
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        ow4 ow4Var = this.a;
-        if (ow4Var != null) {
-            ow4Var.p(colorStateList);
+        pw4 pw4Var = this.a;
+        if (pw4Var != null) {
+            pw4Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        ow4 ow4Var = this.a;
-        if (ow4Var != null) {
-            ow4Var.q(mode);
+        pw4 pw4Var = this.a;
+        if (pw4Var != null) {
+            pw4Var.q(mode);
         }
     }
 }

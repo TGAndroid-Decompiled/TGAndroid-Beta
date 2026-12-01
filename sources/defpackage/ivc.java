@@ -1,15 +1,50 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_stars;
+import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_wallet;
-public final class ivc {
-    public final TL_stars.TL_starGiftUnique a;
-    public final TL_wallet.nftItem b;
-    public final zvc c;
+import org.telegram.ui.Wallet.c;
+public final class ivc implements jr7 {
+    public final int a;
+    public final TL_wallet.walletTransaction[] b;
+    public final cj5 c;
 
-    public ivc(zvc zvcVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, TL_wallet.nftItem nftitem) {
-        this.c = zvcVar;
-        this.a = tL_starGiftUnique;
-        this.b = nftitem;
+    public ivc(int i, TL_wallet.walletTransaction[] wallettransactionArr, cj5 cj5Var) {
+        this.a = i;
+        this.b = wallettransactionArr;
+        this.c = cj5Var;
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        TL_wallet.walletTransaction[] wallettransactionArr;
+        TL_wallet.walletTransaction wallettransaction;
+        if (i == nr7.c4 || i == nr7.d4) {
+            ArrayList arrayList = c.D(this.a).H().c;
+            int size = arrayList.size();
+            int i3 = 0;
+            while (true) {
+                wallettransactionArr = this.b;
+                if (i3 < size) {
+                    Object obj = arrayList.get(i3);
+                    i3++;
+                    wallettransaction = (TL_wallet.walletTransaction) obj;
+                    TL_wallet.walletTransaction wallettransaction2 = wallettransactionArr[0];
+                    if (wallettransaction != wallettransaction2) {
+                        if (c.z0(wallettransaction2, wallettransaction)) {
+                            break;
+                        }
+                    } else {
+                        break;
+                    }
+                } else {
+                    wallettransaction = null;
+                    break;
+                }
+            }
+            if (wallettransaction != null) {
+                wallettransactionArr[0] = wallettransaction;
+                this.c.a(wallettransaction);
+            }
+        }
     }
 }

@@ -1,46 +1,24 @@
 package defpackage;
+public final class or9 implements Runnable {
+    public final byte a;
+    public final qr9 b;
 
-import java.io.File;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-public final class or9 implements gr7 {
-    public final int a;
-    public final String b;
-    public boolean c;
-
-    public or9(String str, int i) {
-        this.a = i;
-        this.b = str;
-        kr7.f(i).a(this, kr7.U1);
-        kr7.f(i).a(this, kr7.V1);
-        ud4.H(i).j0(false, 50331648, str, true);
-    }
-
-    public final void a() {
-        int i = this.a;
-        kr7.f(i).n(this, kr7.U1);
-        kr7.f(i).n(this, kr7.V1);
+    public or9(qr9 qr9Var, byte b) {
+        this.a = b;
+        this.b = qr9Var;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == kr7.U1) {
-            String str = (String) objArr[0];
-            if (!this.c && str.equals(this.b)) {
-                TLRPC.InputFile inputFile = (TLRPC.InputFile) objArr[1];
-                TL_account.uploadRingtone uploadringtone = new TL_account.uploadRingtone();
-                uploadringtone.file = inputFile;
-                uploadringtone.file_name = inputFile.name;
-                String E = ud4.E(new File(inputFile.name));
-                uploadringtone.mime_type = E;
-                if ("ogg".equals(E)) {
-                    uploadringtone.mime_type = "audio/ogg";
-                } else {
-                    uploadringtone.mime_type = "audio/mpeg";
-                }
-                ConnectionsManager.getInstance(this.a).sendRequest(uploadringtone, new l45(this, (byte) 29));
-            }
+    public final void run() {
+        byte b = this.a;
+        qr9 qr9Var = this.b;
+        switch (b) {
+            case 0:
+                qr9Var.g(false);
+                return;
+            default:
+                nr7.f(qr9Var.c).k(311, new Object[0]);
+                return;
         }
     }
 }

@@ -1,118 +1,187 @@
 package defpackage;
 
-import android.content.ContentResolver;
+import android.content.ComponentName;
 import android.content.Context;
-import android.net.Uri;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-import java.util.HashMap;
-public final class thf {
-    public static final Charset b = Charset.forName("UTF-8");
-    public static final ds9 c;
-    public static final ds9 d;
-    public static final ConcurrentHashMap e;
-    public static final HashMap f;
-    public static Boolean g;
-    public static Long h;
-    public static final xhd i;
-    public final Context a;
+import android.content.Intent;
+import android.content.ServiceConnection;
+import android.os.Handler;
+import android.os.IBinder;
+import android.os.Looper;
+import android.os.Messenger;
+import android.util.Log;
+import android.util.SparseArray;
+import java.util.ArrayDeque;
+import java.util.Iterator;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
+public final class thf implements ServiceConnection {
+    public byte a = 0;
+    public final Messenger b;
+    public pob c;
+    public final ArrayDeque d;
+    public final SparseArray e;
+    public final pqf f;
 
-    static {
-        ds9 ds9Var = new ds9(Uri.parse("content://com.google.android.gms.phenotype/com.google.android.gms.clearcut.public"), "gms:playlog:service:samplingrules_", "LogSamplingRules__", (byte) 21);
-        c = ds9Var;
-        d = new ds9(Uri.parse("content://com.google.android.gms.phenotype/com.google.android.gms.clearcut.public"), "gms:playlog:service:sampling_", "LogSampling__", (byte) 21);
-        e = new ConcurrentHashMap();
-        f = new HashMap();
-        g = null;
-        h = null;
-        i = new xhd(ds9Var, "enable_log_sampling_rules", Boolean.FALSE, (byte) 0);
+    public thf(pqf pqfVar) {
+        this.f = pqfVar;
+        Handler handler = new Handler(Looper.getMainLooper(), new nff(this, (byte) 0));
+        Looper.getMainLooper();
+        this.b = new Messenger(handler);
+        this.d = new ArrayDeque();
+        this.e = new SparseArray();
     }
 
-    public thf(Context context) {
-        this.a = context;
-        if (context != null) {
-            ogd.b(context);
-        }
-    }
-
-    public static long a(long j, String str) {
-        if (str != null && !str.isEmpty()) {
-            byte[] bytes = str.getBytes(b);
-            ByteBuffer allocate = ByteBuffer.allocate(bytes.length + 8);
-            allocate.put(bytes);
-            allocate.putLong(j);
-            return ndf.c(allocate.array());
-        }
-        return ndf.c(ByteBuffer.allocate(8).putLong(j).array());
-    }
-
-    public static boolean b(long j, long j2, long j3) {
-        if (j2 >= 0 && j3 > 0) {
-            if (j < 0) {
-                j = ((j & Long.MAX_VALUE) % j3) + (Long.MAX_VALUE % j3) + 1;
-            }
-            if (j % j3 >= j2) {
-                return false;
-            }
-            return true;
-        }
-        return true;
-    }
-
-    public static boolean c(Context context) {
+    public final synchronized boolean a(llf llfVar) {
+        Throwable th;
+        thf thfVar;
         boolean z;
-        Boolean bool = g;
-        if (bool == null) {
-            if (x8d.a(context).a.checkCallingOrSelfPermission("com.google.android.providers.gsf.permission.READ_GSERVICES") == 0) {
-                z = true;
-            } else {
-                z = false;
+        m25 N;
+        pqf pqfVar;
+        Context context;
+        try {
+            try {
+                byte b = this.a;
+                try {
+                    if (b != 0) {
+                        if (b != 1) {
+                            if (b != 2) {
+                                return false;
+                            }
+                            this.d.add(llfVar);
+                            ((ScheduledExecutorService) this.f.c).execute(new cxe(this, (byte) 1));
+                            return true;
+                        }
+                        this.d.add(llfVar);
+                        return true;
+                    }
+                    this.d.add(llfVar);
+                    if (this.a == 0) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    w1f.k(z);
+                    if (Log.isLoggable("MessengerIpcClient", 2)) {
+                        Log.v("MessengerIpcClient", "Starting bind to GmsCore");
+                    }
+                    this.a = (byte) 1;
+                    Intent intent = new Intent("com.google.android.c2dm.intent.REGISTER");
+                    intent.setPackage("com.google.android.gms");
+                    try {
+                        N = m25.N();
+                        pqfVar = this.f;
+                        try {
+                            context = (Context) pqfVar.b;
+                            thfVar = this;
+                        } catch (Throwable th2) {
+                            th = th2;
+                            thfVar = this;
+                        }
+                    } catch (SecurityException e) {
+                        e = e;
+                        thfVar = this;
+                    }
+                    try {
+                        try {
+                            if (!N.S(context, context.getClass().getName(), intent, thfVar, 1)) {
+                                thfVar.b("Unable to bind to service");
+                            } else {
+                                ((ScheduledExecutorService) pqfVar.c).schedule(new cxe(thfVar, (byte) 0), 30L, TimeUnit.SECONDS);
+                            }
+                        } catch (SecurityException e2) {
+                            e = e2;
+                            thfVar.c("Unable to bind to service", e);
+                            return true;
+                        }
+                        return true;
+                    } catch (Throwable th3) {
+                        th = th3;
+                        th = th;
+                        throw th;
+                    }
+                } catch (Throwable th4) {
+                    th = th4;
+                    thfVar = this;
+                }
+            } catch (Throwable th5) {
+                th = th5;
+                thfVar = this;
+                th = th;
+                throw th;
             }
-            bool = Boolean.valueOf(z);
-            g = bool;
+        } catch (Throwable th6) {
+            th = th6;
         }
-        return bool.booleanValue();
     }
 
-    public static long d(Context context) {
-        Object obj;
-        long j = 0;
-        Long l = 0L;
-        Long l2 = h;
-        if (l2 == null) {
-            if (context == null) {
-                return 0L;
-            }
-            if (c(context)) {
-                ContentResolver contentResolver = context.getContentResolver();
-                Uri uri = urf.a;
-                synchronized (urf.class) {
-                    urf.c(contentResolver);
-                    obj = urf.k;
-                }
-                HashMap hashMap = urf.i;
-                Long l3 = (Long) urf.a(hashMap, "android_id", l);
-                if (l3 != null) {
-                    j = l3.longValue();
-                } else {
-                    String b2 = urf.b(contentResolver, "android_id");
-                    if (b2 != null) {
-                        try {
-                            long parseLong = Long.parseLong(b2);
-                            l3 = Long.valueOf(parseLong);
-                            j = parseLong;
-                        } catch (NumberFormatException unused) {
-                        }
-                    }
-                    urf.e(obj, hashMap, "android_id", l3);
-                }
-                l = Long.valueOf(j);
-            }
-            h = l;
-        } else {
-            l = l2;
+    public final synchronized void b(String str) {
+        c(str, null);
+    }
+
+    public final synchronized void c(String str, SecurityException securityException) {
+        if (Log.isLoggable("MessengerIpcClient", 3)) {
+            Log.d("MessengerIpcClient", "Disconnected: ".concat(String.valueOf(str)));
         }
-        return l.longValue();
+        byte b = this.a;
+        if (b != 0) {
+            if (b != 1 && b != 2) {
+                if (b != 3) {
+                    return;
+                }
+                this.a = (byte) 4;
+                return;
+            }
+            if (Log.isLoggable("MessengerIpcClient", 2)) {
+                Log.v("MessengerIpcClient", "Unbinding service");
+            }
+            this.a = (byte) 4;
+            m25.N().Q((Context) this.f.b, this);
+            ?? exc = new Exception(str, securityException);
+            ArrayDeque arrayDeque = this.d;
+            Iterator it = arrayDeque.iterator();
+            while (it.hasNext()) {
+                ((llf) it.next()).c(exc);
+            }
+            arrayDeque.clear();
+            int i = 0;
+            while (true) {
+                SparseArray sparseArray = this.e;
+                if (i < sparseArray.size()) {
+                    ((llf) sparseArray.valueAt(i)).c(exc);
+                    i++;
+                } else {
+                    sparseArray.clear();
+                    return;
+                }
+            }
+        } else {
+            throw new IllegalStateException();
+        }
+    }
+
+    public final synchronized void d() {
+        if (this.a == 2 && this.d.isEmpty() && this.e.size() == 0) {
+            if (Log.isLoggable("MessengerIpcClient", 2)) {
+                Log.v("MessengerIpcClient", "Finished handling requests, unbinding");
+            }
+            this.a = (byte) 3;
+            m25.N().Q((Context) this.f.b, this);
+        }
+    }
+
+    @Override
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        if (Log.isLoggable("MessengerIpcClient", 2)) {
+            Log.v("MessengerIpcClient", "Service connected");
+        }
+        ((ScheduledExecutorService) this.f.c).execute(new wu4(this, iBinder, (byte) 21));
+    }
+
+    @Override
+    public final void onServiceDisconnected(ComponentName componentName) {
+        if (Log.isLoggable("MessengerIpcClient", 2)) {
+            Log.v("MessengerIpcClient", "Service disconnected");
+        }
+        ((ScheduledExecutorService) this.f.c).execute(new cxe(this, (byte) 2));
     }
 }

@@ -16,19 +16,19 @@ public final class oa3 implements DialogInterface.OnClickListener {
             case 0:
                 int i2 = 2 - i;
                 if (i2 == this.b) {
-                    sja.v(-1);
+                    vja.v(-1);
                     return;
                 } else {
-                    sja.v(i2);
+                    vja.v(i2);
                     return;
                 }
             default:
                 int i3 = 2 - i;
                 if (i3 == this.b) {
-                    sja.v(-1);
+                    vja.v(-1);
                     return;
                 } else {
-                    sja.v(i3);
+                    vja.v(i3);
                     return;
                 }
         }

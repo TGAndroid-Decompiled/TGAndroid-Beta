@@ -13,7 +13,7 @@ import android.graphics.drawable.Drawable;
 import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.HashSet;
-public class Switch extends View implements ssb {
+public class Switch extends View implements vsb {
     public int E;
     public int F;
     public Drawable G;
@@ -32,7 +32,7 @@ public class Switch extends View implements ssb {
     public float T;
     public Paint U;
     public Paint V;
-    public final vsb W;
+    public final ysb W;
     public final qm0 a;
     public int a0;
     public final RectF b;
@@ -48,17 +48,17 @@ public class Switch extends View implements ssb {
     public int x;
     public int y;
 
-    public Switch(Context context, vsb vsbVar) {
+    public Switch(Context context, ysb ysbVar) {
         super(context);
         this.a = new qm0(0, new ng0(this, (byte) 3), q53.h, 380L, true);
         this.w = 1.0f;
-        this.x = zsb.r7;
-        this.y = zsb.V6;
-        int i = zsb.d6;
+        this.x = ctb.r7;
+        this.y = ctb.V6;
+        int i = ctb.d6;
         this.E = i;
         this.F = i;
         this.K = new int[]{16842910, 16842919};
-        this.W = vsbVar;
+        this.W = ysbVar;
         this.b = new RectF();
         this.n = new Paint(1);
         Paint paint = new Paint(1);
@@ -85,7 +85,7 @@ public class Switch extends View implements ssb {
                 ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this, "progress", f2);
                 this.d = ofFloat;
                 ofFloat.setDuration(200L);
-                this.d.addListener(new llb(this, (byte) 0));
+                this.d.addListener(new olb(this, (byte) 0));
                 this.d.start();
             } else {
                 ObjectAnimator objectAnimator = this.d;
@@ -115,7 +115,7 @@ public class Switch extends View implements ssb {
                 ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(this, "iconProgress", f3);
                 this.e = ofFloat2;
                 ofFloat2.setDuration(200L);
-                this.e.addListener(new llb(this, (byte) 1));
+                this.e.addListener(new olb(this, (byte) 1));
                 this.e.start();
                 return;
             }
@@ -194,7 +194,7 @@ public class Switch extends View implements ssb {
                 } else {
                     i2 = this.x;
                 }
-                int v0 = zsb.v0(i2, this.W);
+                int v0 = ctb.v0(i2, this.W);
                 this.H = v0;
                 mutate.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.MULTIPLY));
             }
@@ -279,6 +279,6 @@ public class Switch extends View implements ssb {
     public final void addColorKeys(HashSet hashSet) {
     }
 
-    public void setOnCheckedChangeListener(mlb mlbVar) {
+    public void setOnCheckedChangeListener(plb plbVar) {
     }
 }

@@ -15,8 +15,8 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_wallet;
-public final class sm2 extends FrameLayout implements ssb {
-    public final vsb a;
+public final class sm2 extends FrameLayout implements vsb {
+    public final ysb a;
     public final ne0 b;
     public final TextView c;
     public final TextView d;
@@ -26,18 +26,18 @@ public final class sm2 extends FrameLayout implements ssb {
     public ShapeDrawable n;
     public int r;
 
-    public sm2(Context context, vsb vsbVar) {
+    public sm2(Context context, ysb ysbVar) {
         super(context);
-        this.a = vsbVar;
+        this.a = ysbVar;
         setWillNotDraw(false);
         ne0 ne0Var = new ne0(context);
         this.b = ne0Var;
         ne0Var.setRoundRadius(gl.M(8.0f));
-        addView(ne0Var, rxe.d(46, 46.0f, 19, 15.0f, 0.0f, 0.0f, 0.0f));
+        addView(ne0Var, uxe.d(46, 46.0f, 19, 15.0f, 0.0f, 0.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
         linearLayout.setGravity(16);
-        addView(linearLayout, rxe.d(-1, -1.0f, 119, 71.0f, 0.0f, 20.0f, 0.0f));
+        addView(linearLayout, uxe.d(-1, -1.0f, 119, 71.0f, 0.0f, 20.0f, 0.0f));
         TextView textView = new TextView(context);
         this.c = textView;
         textView.setSingleLine(true);
@@ -47,7 +47,7 @@ public final class sm2 extends FrameLayout implements ssb {
         textView.setGravity(16);
         textView.setTextSize(1, 16.0f);
         textView.setTypeface(gl.o1("fonts/rmedium.ttf"));
-        linearLayout.addView(textView, rxe.o(-1, 20));
+        linearLayout.addView(textView, uxe.o(-1, 20));
         TextView textView2 = new TextView(context);
         this.d = textView2;
         textView2.setSingleLine(true);
@@ -55,7 +55,7 @@ public final class sm2 extends FrameLayout implements ssb {
         textView2.setIncludeFontPadding(false);
         textView2.setGravity(16);
         textView2.setTextSize(1, 14.0f);
-        linearLayout.addView(textView2, rxe.k(0.0f, 2.0f, 0.0f, 0.0f, -1, 18));
+        linearLayout.addView(textView2, uxe.k(0.0f, 2.0f, 0.0f, 0.0f, -1, 18));
         updateColors();
     }
 
@@ -74,7 +74,7 @@ public final class sm2 extends FrameLayout implements ssb {
         return null;
     }
 
-    public static iq5 c(TL_wallet.nftItem nftitem, boolean z) {
+    public static jq5 c(TL_wallet.nftItem nftitem, boolean z) {
         TLRPC.WebDocument webDocument;
         if ((!z || (webDocument = nftitem.image_small) == null) && (webDocument = nftitem.image) == null) {
             webDocument = nftitem.image_small;
@@ -82,7 +82,7 @@ public final class sm2 extends FrameLayout implements ssb {
         if (webDocument == null) {
             return null;
         }
-        return iq5.p(y2d.c(webDocument));
+        return jq5.p(b3d.c(webDocument));
     }
 
     public void setGrid(boolean z) {
@@ -94,9 +94,9 @@ public final class sm2 extends FrameLayout implements ssb {
         }
         this.f = z;
         if (z) {
-            d = rxe.d(-1, -1.0f, 119, 3.33f, 4.0f, 3.33f, 4.0f);
+            d = uxe.d(-1, -1.0f, 119, 3.33f, 4.0f, 3.33f, 4.0f);
         } else {
-            d = rxe.d(46, 46.0f, 19, 15.0f, 0.0f, 0.0f, 0.0f);
+            d = uxe.d(46, 46.0f, 19, 15.0f, 0.0f, 0.0f, 0.0f);
         }
         ne0 ne0Var = this.b;
         ne0Var.setLayoutParams(d);
@@ -117,8 +117,8 @@ public final class sm2 extends FrameLayout implements ssb {
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(zsb.G6));
-        hashSet.add(Integer.valueOf(zsb.z6));
+        hashSet.add(Integer.valueOf(ctb.G6));
+        hashSet.add(Integer.valueOf(ctb.z6));
     }
 
     @Override
@@ -127,17 +127,17 @@ public final class sm2 extends FrameLayout implements ssb {
         int i;
         int v0;
         super.onDraw(canvas);
-        if (this.h != null && this.n != null && (v0 = zsb.v0(zsb.y6, this.a)) != this.r) {
+        if (this.h != null && this.n != null && (v0 = ctb.v0(ctb.y6, this.a)) != this.r) {
             this.r = v0;
             this.h.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
-            zsb.A1(zsb.p1(0.1f, v0), this.n);
+            ctb.A1(ctb.p1(0.1f, v0), this.n);
             ne0 ne0Var = this.b;
             if (ne0Var != null) {
                 ne0Var.invalidate();
             }
         }
         if (this.e) {
-            if (ue6.a0) {
+            if (ve6.a0) {
                 M = 0.0f;
             } else {
                 M = gl.M(71.0f);
@@ -145,12 +145,12 @@ public final class sm2 extends FrameLayout implements ssb {
             float f = M;
             float height = getHeight() - 1;
             int width = getWidth();
-            if (ue6.a0) {
+            if (ve6.a0) {
                 i = gl.M(71.0f);
             } else {
                 i = 0;
             }
-            canvas.drawRect(f, height, width - i, getHeight(), zsb.j0);
+            canvas.drawRect(f, height, width - i, getHeight(), ctb.j0);
         }
     }
 
@@ -169,9 +169,9 @@ public final class sm2 extends FrameLayout implements ssb {
     @Override
     public final void updateColors() {
         setBackgroundColor(0);
-        int i = zsb.G6;
-        vsb vsbVar = this.a;
-        this.c.setTextColor(zsb.v0(i, vsbVar));
-        this.d.setTextColor(zsb.v0(zsb.z6, vsbVar));
+        int i = ctb.G6;
+        ysb ysbVar = this.a;
+        this.c.setTextColor(ctb.v0(i, ysbVar));
+        this.d.setTextColor(ctb.v0(ctb.z6, ysbVar));
     }
 }

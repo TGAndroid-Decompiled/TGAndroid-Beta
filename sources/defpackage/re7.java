@@ -24,7 +24,7 @@ public final class re7 implements Runnable {
                         hdVar.dismiss();
                         return;
                     } catch (Exception e) {
-                        zd4.g(e, true);
+                        ae4.g(e, true);
                         return;
                     }
                 }
@@ -37,7 +37,7 @@ public final class re7 implements Runnable {
                     }
                     return;
                 } catch (Exception e2) {
-                    zd4.g(e2, true);
+                    ae4.g(e2, true);
                     return;
                 }
         }

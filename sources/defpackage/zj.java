@@ -48,18 +48,18 @@ public final class zj extends BroadcastReceiver {
                     return;
                 }
             case 4:
-                ((sr3) this.b).g();
+                ((tr3) this.b).g();
                 return;
             case 5:
                 if (r11.a) {
-                    zd4.b("file system changed");
+                    ae4.b("file system changed");
                 }
-                tb5 tb5Var = new tb5(this, (byte) 15);
+                kc5 kc5Var = new kc5(this, (byte) 13);
                 if ("android.intent.action.MEDIA_UNMOUNTED".equals(intent.getAction())) {
-                    gl.e3(tb5Var, 1000L);
+                    gl.e3(kc5Var, 1000L);
                     return;
                 } else {
-                    tb5Var.run();
+                    kc5Var.run();
                     return;
                 }
             case 6:
@@ -73,20 +73,20 @@ public final class zj extends BroadcastReceiver {
                 } else {
                     str2 = "reveal";
                 }
-                gl.d3(new uv5(this, str, str2, (byte) 10));
+                gl.d3(new vv5(this, str, str2, (byte) 10));
                 return;
             case 7:
-                a.d.post(new f96(this, (byte) 6));
+                a.d.post(new ac6(this, (byte) 4));
                 return;
             case 8:
                 if ("android.intent.action.SCREEN_OFF".equals(intent.getAction())) {
-                    ((sx6) this.b).dismiss();
+                    ((tx6) this.b).dismiss();
                     return;
                 }
                 return;
             case 9:
-                if (Objects.equals(intent.getAction(), "android.intent.action.MEDIA_BUTTON") && (a = rne.a(intent)) != null) {
-                    ((bs6) ((th4) ((t17) this.b).p.c).b).a.dispatchMediaButtonEvent(a);
+                if (Objects.equals(intent.getAction(), "android.intent.action.MEDIA_BUTTON") && (a = une.a(intent)) != null) {
+                    ((cs6) ((uh4) ((u17) this.b).p.c).b).a.dispatchMediaButtonEvent(a);
                     return;
                 }
                 return;
@@ -105,13 +105,13 @@ public final class zj extends BroadcastReceiver {
                 }
             default:
                 if ("org.telegram.utils.pip.ACTION".equals(intent.getAction())) {
-                    xlb xlbVar = (xlb) this.b;
-                    yi8 yi8Var = xlbVar.f;
-                    if (yi8Var == null) {
-                        yi8Var = xlbVar.e;
+                    amb ambVar = (amb) this.b;
+                    aj8 aj8Var = ambVar.f;
+                    if (aj8Var == null) {
+                        aj8Var = ambVar.e;
                     }
-                    if (yi8Var != null) {
-                        yi8Var.a.D0(intent.getIntExtra("action_id", -1));
+                    if (aj8Var != null) {
+                        aj8Var.a.D0(intent.getIntExtra("action_id", -1));
                         return;
                     }
                     return;

@@ -2,35 +2,22 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class w4a extends View {
-    public final byte a;
-    public final Integer b;
+import org.telegram.tgnet.tl.TL_stars;
+public final class w4a extends d6a {
+    public final View R;
+    public final TL_stars.TL_starGiftUnique S;
+    public final x4a T;
 
-    public w4a(Context context, Integer num, byte b) {
-        super(context);
-        this.a = b;
-        this.b = num;
+    public w4a(x4a x4aVar, Context context, w5a w5aVar, View view, q5a q5aVar, ysb ysbVar, View view2, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
+        super(x4aVar.e, context, w5aVar, view, q5aVar, ysbVar);
+        this.T = x4aVar;
+        this.R = view2;
+        this.S = tL_starGiftUnique;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        byte b = this.a;
-        Integer num = this.b;
-        switch (b) {
-            case 0:
-                super.onMeasure(i, i2);
-                if (num != null) {
-                    setPivotX(num.intValue());
-                    return;
-                }
-                return;
-            default:
-                super.onMeasure(i, i2);
-                if (num != null) {
-                    setPivotX(num.intValue());
-                    return;
-                }
-                return;
-        }
+    public final void dismiss() {
+        super.dismiss();
+        this.T.e.Y0 = null;
     }
 }

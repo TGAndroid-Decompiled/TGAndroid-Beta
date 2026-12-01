@@ -1,46 +1,6 @@
 package defpackage;
 
-import android.content.ClipDescription;
-import android.net.Uri;
-import android.view.inputmethod.InputContentInfo;
-public final class gt5 implements ht5 {
-    public final InputContentInfo a;
-
-    public gt5(Uri uri, ClipDescription clipDescription, Uri uri2) {
-        this.a = new InputContentInfo(uri, clipDescription, uri2);
-    }
-
-    @Override
-    public final Uri f() {
-        return this.a.getContentUri();
-    }
-
-    @Override
-    public final ClipDescription getDescription() {
-        return this.a.getDescription();
-    }
-
-    @Override
-    public final void h() {
-        this.a.requestPermission();
-    }
-
-    @Override
-    public final Uri i() {
-        return this.a.getLinkUri();
-    }
-
-    @Override
-    public final Object k() {
-        return this.a;
-    }
-
-    @Override
-    public final void n() {
-        this.a.releasePermission();
-    }
-
-    public gt5(Object obj) {
-        this.a = (InputContentInfo) obj;
-    }
+import android.os.Bundle;
+public interface gt5 {
+    boolean b(uh4 uh4Var, int i, Bundle bundle);
 }

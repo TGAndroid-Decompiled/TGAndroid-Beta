@@ -1,44 +1,51 @@
 package defpackage;
 
-import android.util.Log;
-import j$.util.Objects;
-import java.util.regex.Pattern;
-public final class a3c {
-    public static final Pattern d = Pattern.compile("[a-zA-Z0-9-_.~%]{1,900}");
-    public final String a;
-    public final String b;
-    public final String c;
+import android.app.Activity;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
+public final class a3c extends h6a {
+    public boolean f2;
+    public final b3c g2;
 
-    public a3c(String str, String str2) {
-        String str3;
-        if (str2 != null && str2.startsWith("/topics/")) {
-            Log.w("FirebaseMessaging", "Format /topics/topic-name is deprecated. Only 'topic-name' should be used in " + str + ".");
-            str3 = str2.substring(8);
-        } else {
-            str3 = str2;
-        }
-        if (str3 != null && d.matcher(str3).matches()) {
-            this.a = str3;
-            this.b = str;
-            this.c = nf4.q(str, "!", str2);
-            return;
-        }
-        te6.j(rw6.o("Invalid topic name: ", str3, " does not match the allowed format [a-zA-Z0-9-_.~%]{1,900}."));
-        throw null;
+    public a3c(b3c b3cVar, b3c b3cVar2, Activity activity) {
+        super(b3cVar2, activity, false, null, 3, null);
+        this.g2 = b3cVar;
+        this.f2 = true;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof a3c) {
-            a3c a3cVar = (a3c) obj;
-            if (this.a.equals(a3cVar.a) && this.b.equals(a3cVar.b)) {
-                return true;
+    @Override
+    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+        int i;
+        int i2;
+        long j;
+        b3c b3cVar = this.g2;
+        i = ((e) b3cVar).currentAccount;
+        boolean z = false;
+        if (!TextUtils.isEmpty(bgc.h(i).f0)) {
+            ov6 mediaDataController = b3cVar.getMediaDataController();
+            i2 = ((e) b3cVar).currentAccount;
+            TLRPC.TL_messages_stickerSet o0 = mediaDataController.o0(bgc.h(i2).f0);
+            if (o0 == null) {
+                j = 0;
+            } else {
+                j = o0.set.id;
             }
-            return false;
+            if (j == ov6.r0(document)) {
+                z = true;
+            }
         }
-        return false;
+        b3cVar.f0(l, z);
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.b, this.a);
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (this.f2) {
+            this.f2 = false;
+            this.g2.f.r(null);
+        }
     }
 }

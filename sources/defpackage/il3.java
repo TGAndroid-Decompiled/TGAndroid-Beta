@@ -63,7 +63,7 @@ public final class il3 extends FrameLayout {
                     size2 = (gl.q.y - a.getCurrentActionBarHeight()) - gl.m;
                 }
                 int i10 = size2 - i3;
-                if (sja.l1) {
+                if (vja.l1) {
                     f = 76.0f;
                 } else {
                     f = 70.0f;
@@ -75,7 +75,7 @@ public final class il3 extends FrameLayout {
                     ArrayList arrayList = jl3Var.N;
                     if (i13 == 0) {
                         if (((hl3) arrayList.get(i12)).f && !z2) {
-                            if (sja.l1) {
+                            if (vja.l1) {
                                 f2 = 86.0f;
                             } else {
                                 f2 = 91.0f;
@@ -92,7 +92,7 @@ public final class il3 extends FrameLayout {
                 int i14 = (size - 1) + i11;
                 ArrayList arrayList2 = jl3Var.d;
                 if (arrayList2 != null) {
-                    i14 = jm9.v(52.0f, (jl3Var.d.size() - 1) + (gl.M(58.0f) * arrayList2.size()), i14);
+                    i14 = mm9.v(52.0f, (jl3Var.d.size() - 1) + (gl.M(58.0f) * arrayList2.size()), i14);
                 }
                 if (z) {
                     i5 = M + 1;

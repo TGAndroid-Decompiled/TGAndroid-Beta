@@ -1,57 +1,26 @@
 package defpackage;
-public abstract class wdf {
-    public static String a(xse xseVar) {
-        StringBuilder sb = new StringBuilder(xseVar.i());
-        for (int i = 0; i < xseVar.i(); i++) {
-            byte h = xseVar.h(i);
-            if (h != 34) {
-                if (h != 39) {
-                    if (h != 92) {
-                        switch (h) {
-                            case 7:
-                                sb.append("\\a");
-                                continue;
-                            case 8:
-                                sb.append("\\b");
-                                continue;
-                            case 9:
-                                sb.append("\\t");
-                                continue;
-                            case 10:
-                                sb.append("\\n");
-                                continue;
-                            case 11:
-                                sb.append("\\v");
-                                continue;
-                            case 12:
-                                sb.append("\\f");
-                                continue;
-                            case 13:
-                                sb.append("\\r");
-                                continue;
-                            default:
-                                if (h >= 32 && h <= 126) {
-                                    sb.append((char) h);
-                                    continue;
-                                } else {
-                                    sb.append('\\');
-                                    sb.append((char) (((h >>> 6) & 3) + 48));
-                                    sb.append((char) (((h >>> 3) & 7) + 48));
-                                    sb.append((char) ((h & 7) + 48));
-                                    break;
-                                }
-                                break;
-                        }
-                    } else {
-                        sb.append("\\\\");
-                    }
-                } else {
-                    sb.append("\\'");
-                }
-            } else {
-                sb.append("\\\"");
-            }
+
+import android.content.Context;
+import java.util.ArrayList;
+public final class wdf implements fef {
+    public final ArrayList a;
+
+    public wdf(Context context, pdf pdfVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        pdfVar.getClass();
+        arrayList.add(new yef(context, pdfVar));
+    }
+
+    @Override
+    public final void a(px pxVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((fef) obj).a(pxVar);
         }
-        return sb.toString();
     }
 }

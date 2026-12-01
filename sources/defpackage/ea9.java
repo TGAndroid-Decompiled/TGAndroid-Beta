@@ -1,46 +1,42 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-public final class ea9 {
-    public final int a;
-    public final TLRPC.InputPeer b;
-    public final int c;
-    public final byte[] d;
-    public final r89 e;
-    public final phc f;
-    public String g;
-    public boolean h;
-    public boolean i;
-    public final ArrayList j = new ArrayList();
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
+public final class ea9 extends edc {
+    public static final int b = 0;
 
-    public ea9(int i, TLRPC.InputPeer inputPeer, int i2, byte[] bArr, r89 r89Var, phc phcVar) {
-        this.a = i;
-        this.b = inputPeer;
-        this.c = i2;
-        this.d = bArr;
-        this.e = r89Var;
-        this.f = phcVar;
+    static {
+        edc.h(new edc());
     }
 
-    public final void a() {
-        int i;
-        if (!this.h && !this.i) {
-            this.i = true;
-            TLRPC.TL_messages_getPollVotes tL_messages_getPollVotes = new TLRPC.TL_messages_getPollVotes();
-            String str = this.g;
-            if (str != null) {
-                i = 10;
-            } else {
-                i = 15;
-            }
-            tL_messages_getPollVotes.limit = i;
-            tL_messages_getPollVotes.peer = this.b;
-            tL_messages_getPollVotes.id = this.c;
-            tL_messages_getPollVotes.option = this.d;
-            tL_messages_getPollVotes.offset = str;
-            ConnectionsManager.getInstance(this.a).sendRequestTyped(tL_messages_getPollVotes, new hc((byte) 0), new z99(this, (byte) 1));
+    @Override
+    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
+        j97 j97Var = (j97) view;
+        j97Var.a((TLObject) fdcVar.H, fdcVar.A, true);
+        j97Var.setOnClickListener(fdcVar.E);
+    }
+
+    @Override
+    public final boolean c(fdc fdcVar, fdc fdcVar2) {
+        if (fdcVar.C == fdcVar2.C) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
+        j97 j97Var = new j97(context);
+        j97Var.setBackground(ctb.L0(false));
+        return j97Var;
+    }
+
+    @Override
+    public final boolean e(fdc fdcVar, fdc fdcVar2) {
+        if (fdcVar.C == fdcVar2.C) {
+            return true;
+        }
+        return false;
     }
 }

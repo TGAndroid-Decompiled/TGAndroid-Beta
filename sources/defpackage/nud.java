@@ -1,30 +1,17 @@
 package defpackage;
-public final class nud extends vec {
-    public static final Object c = new Object();
-    public Object b;
+public final class nud implements gv7 {
+    public static final nud a = new Object();
 
-    public nud(Object obj) {
-        super((byte) 10);
-        this.b = obj;
+    static {
+        nsb.z(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, new ogd(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final boolean hasNext() {
-        if (this.b != c) {
-            return true;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        Object obj = this.b;
-        Object obj2 = c;
-        if (obj != obj2) {
-            this.b = obj2;
-            return obj;
-        }
-        a95.m();
-        return null;
+        throw new ClassCastException();
     }
 }

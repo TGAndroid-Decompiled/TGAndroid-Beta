@@ -6,7 +6,7 @@ import java.util.Iterator;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_keyboard;
-public final class xu0 implements zl7, sk3 {
+public final class xu0 implements am7, sk3 {
     public final cw0 a;
     public final boolean[] b;
     public final String c;
@@ -49,7 +49,7 @@ public final class xu0 implements zl7, sk3 {
     }
 
     @Override
-    public final boolean q(yk3 yk3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, t4c t4cVar) {
+    public final boolean q(yk3 yk3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, w4c w4cVar) {
         if (!arrayList.isEmpty()) {
             this.b[0] = true;
             TLRPC.TL_messages_sendBotRequestedPeer tL_messages_sendBotRequestedPeer = new TLRPC.TL_messages_sendBotRequestedPeer();
@@ -65,7 +65,7 @@ public final class xu0 implements zl7, sk3 {
             while (i3 < size) {
                 Object obj = arrayList.get(i3);
                 i3++;
-                hashSet.add(Long.valueOf(((ti7) obj).a));
+                hashSet.add(Long.valueOf(((ui7) obj).a));
             }
             Iterator it = hashSet.iterator();
             while (it.hasNext()) {

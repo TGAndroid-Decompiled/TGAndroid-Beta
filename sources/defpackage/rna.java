@@ -1,151 +1,261 @@
 package defpackage;
 
+import android.content.Context;
 import android.util.SparseArray;
+import android.view.View;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-import java.util.HashMap;
-public final class rna {
-    public boolean g;
-    public boolean h;
-    public int k;
-    public int m;
-    public int n;
-    public boolean o;
-    public int p;
-    public boolean r;
-    public int t;
-    public int u;
-    public boolean v;
-    public boolean w;
-    public final ArrayList a = new ArrayList();
-    public final SparseArray[] b = {new SparseArray(), new SparseArray()};
-    public final ArrayList c = new ArrayList();
-    public final HashMap d = new HashMap();
-    public final ArrayList e = new ArrayList();
-    public final int[] f = {0, 0};
-    public final boolean[] i = {false, true};
-    public final int[] j = {0, 0};
-    public boolean l = true;
-    public byte q = 0;
-    public final ArrayList s = new ArrayList();
-    public final nc9 x = new nc9();
+public final class rna extends bb9 {
+    public final Context c;
+    public final byte d;
+    public boolean e;
+    public final eoa f;
 
-    public final boolean a(z77 z77Var, int i, boolean z, boolean z2) {
-        SparseArray[] sparseArrayArr = this.b;
-        SparseArray sparseArray = sparseArrayArr[i];
-        int e1 = z77Var.e1();
-        String str = z77Var.Y;
-        if (sparseArray.indexOfKey(e1) >= 0) {
-            return false;
-        }
-        HashMap hashMap = this.d;
-        ArrayList arrayList = (ArrayList) hashMap.get(str);
-        if (arrayList == null) {
-            arrayList = new ArrayList();
-            hashMap.put(str, arrayList);
-            ArrayList arrayList2 = this.c;
-            if (z) {
-                arrayList2.add(0, str);
-            } else {
-                arrayList2.add(str);
-            }
-        }
-        ArrayList arrayList3 = this.a;
-        if (z) {
-            arrayList.add(0, z77Var);
-            arrayList3.add(0, z77Var);
-        } else {
-            arrayList.add(z77Var);
-            arrayList3.add(z77Var);
-        }
-        sparseArrayArr[i].put(z77Var.e1(), z77Var);
-        int[] iArr = this.j;
-        if (!z2) {
-            if (z77Var.e1() > 0) {
-                iArr[i] = Math.min(z77Var.e1(), iArr[i]);
-                this.k = Math.max(z77Var.e1(), this.k);
-            }
-        } else {
-            iArr[i] = Math.max(z77Var.e1(), iArr[i]);
-            this.k = Math.min(z77Var.e1(), this.k);
-        }
-        if (!this.v && z77.K4(z77Var.k)) {
-            this.v = true;
-        }
-        if (!this.w && z77.R3(z77Var.k)) {
-            this.w = true;
-        }
+    public rna(eoa eoaVar, Context context, int i) {
+        this.f = eoaVar;
+        this.c = context;
+        this.d = i;
+    }
+
+    @Override
+    public final boolean D(yc9 yc9Var) {
         return true;
     }
 
-    public final z77 b(int i, int i2) {
-        SparseArray[] sparseArrayArr = this.b;
-        z77 z77Var = (z77) sparseArrayArr[i2].get(i);
-        if (z77Var != null) {
-            String str = z77Var.Y;
-            HashMap hashMap = this.d;
-            ArrayList arrayList = (ArrayList) hashMap.get(str);
-            if (arrayList == null) {
-                return null;
+    @Override
+    public final String F(int i) {
+        ArrayList arrayList = this.f.w1[this.d].e;
+        if (!arrayList.isEmpty()) {
+            for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                if (i <= ((ena) arrayList.get(i2)).b) {
+                    return ((ena) arrayList.get(i2)).a;
+                }
             }
-            arrayList.remove(z77Var);
-            this.a.remove(z77Var);
-            sparseArrayArr[i2].remove(z77Var.e1());
-            if (arrayList.isEmpty()) {
-                hashMap.remove(str);
-                this.c.remove(str);
-            }
-            int[] iArr = this.f;
-            int i3 = iArr[i2] - 1;
-            iArr[i2] = i3;
-            if (i3 < 0) {
-                iArr[i2] = 0;
-            }
-            return z77Var;
+            return ((ena) m00.g(1, arrayList)).a;
         }
-        return null;
+        return "";
     }
 
-    public final ArrayList c() {
-        if (this.r) {
-            return this.s;
-        }
-        return this.a;
+    @Override
+    public final void G(tb9 tb9Var, float f, int[] iArr) {
+        int measuredHeight = tb9Var.getChildAt(0).getMeasuredHeight();
+        float e = f * ((e() * measuredHeight) - (tb9Var.getMeasuredHeight() - tb9Var.getPaddingTop()));
+        iArr[0] = (int) (e / measuredHeight);
+        iArr[1] = ((int) e) % measuredHeight;
     }
 
-    public final int d() {
-        if (this.r) {
-            return this.t;
+    @Override
+    public final void J(tb9 tb9Var) {
+        if (this.e) {
+            this.e = false;
+            int i = 0;
+            for (int i2 = 0; i2 < tb9Var.getChildCount() && (i = eoa.Q(tb9Var.getChildAt(i2))) == 0; i2++) {
+            }
+            if (i == 0) {
+                this.f.L(this.d, tb9Var, true);
+            }
         }
-        return this.m;
     }
 
+    @Override
+    public final void K() {
+        this.e = true;
+        zma P = this.f.P(this.d);
+        if (P != null) {
+            eoa.m1(P, null, false);
+        }
+    }
+
+    @Override
+    public final int b() {
+        int i;
+        int i2;
+        tna[] tnaVarArr = this.f.w1;
+        byte b = this.d;
+        tna tnaVar = tnaVarArr[b];
+        if (tnaVar.o) {
+            return tnaVar.e();
+        }
+        if (tnaVar.a.size() == 0 && !tnaVarArr[b].g) {
+            return 1;
+        }
+        if (tnaVarArr[b].a.size() == 0) {
+            tna tnaVar2 = tnaVarArr[b];
+            boolean[] zArr = tnaVar2.i;
+            if ((!zArr[0] || !zArr[1]) && tnaVar2.l) {
+                return 0;
+            }
+        }
+        if (tnaVarArr[b].e() == 0) {
+            int size = tnaVarArr[b].c().size() + tnaVarArr[b].d();
+            if (size != 0) {
+                tna tnaVar3 = tnaVarArr[b];
+                boolean[] zArr2 = tnaVar3.i;
+                if (!zArr2[0] || !zArr2[1]) {
+                    boolean z = tnaVar3.r;
+                    if (z) {
+                        i = tnaVar3.u;
+                    } else {
+                        i = tnaVar3.n;
+                    }
+                    if (i != 0) {
+                        if (z) {
+                            i2 = tnaVar3.u;
+                        } else {
+                            i2 = tnaVar3.n;
+                        }
+                        return i2 + size;
+                    }
+                    return size + 1;
+                }
+                return size;
+            }
+            return size;
+        }
+        return Math.max(tnaVarArr[b].e(), tnaVarArr[b].c().size() + tnaVarArr[b].d());
+    }
+
+    @Override
+    public final int d(int i) {
+        tna[] tnaVarArr = this.f.w1;
+        byte b = this.d;
+        if (tnaVarArr[b].c.size() == 0 && !tnaVarArr[b].g) {
+            return 9;
+        }
+        tna tnaVar = tnaVarArr[b];
+        int i2 = tnaVar.m;
+        if (i >= i2 && i < tnaVar.a.size() + i2) {
+            if (b != 2 && b != 4) {
+                return 7;
+            }
+            return 10;
+        }
+        return 8;
+    }
+
+    @Override
     public final int e() {
-        int[] iArr = this.f;
-        return iArr[0] + iArr[1];
+        return this.f.w1[this.d].e();
     }
 
-    public final void f(int i, int i2, int i3) {
-        SparseArray[] sparseArrayArr = this.b;
-        z77 z77Var = (z77) sparseArrayArr[i].get(i2);
-        if (z77Var != null) {
-            sparseArrayArr[i].remove(i2);
-            sparseArrayArr[i].put(i3, z77Var);
-            z77Var.k.id = i3;
-            int[] iArr = this.j;
-            iArr[i] = Math.min(i3, iArr[i]);
-        }
-    }
-
-    public final void g(boolean z) {
-        if (this.r != z) {
-            this.r = z;
-            if (z) {
-                this.t = this.m;
-                this.u = this.n;
-                ArrayList arrayList = this.s;
-                arrayList.clear();
-                arrayList.addAll(this.a);
+    @Override
+    public final void t(yc9 yc9Var, int i) {
+        boolean z;
+        char c;
+        boolean z2;
+        char c2;
+        eoa eoaVar = this.f;
+        long j = eoaVar.m1;
+        SparseArray[] sparseArrayArr = eoaVar.c1;
+        tna tnaVar = eoaVar.w1[this.d];
+        ArrayList arrayList = tnaVar.a;
+        int i2 = yc9Var.f;
+        View view = yc9Var.a;
+        boolean z3 = false;
+        if (i2 != 7) {
+            if (i2 == 10 && (view instanceof tja)) {
+                tja tjaVar = (tja) view;
+                a87 a87Var = (a87) arrayList.get(i - tnaVar.m);
+                if (i != arrayList.size() - 1) {
+                    z2 = true;
+                } else {
+                    z2 = false;
+                }
+                tjaVar.f(a87Var, z2);
+                if (eoaVar.F1) {
+                    if (a87.B0(a87Var.k) == j) {
+                        c2 = 0;
+                    } else {
+                        c2 = 1;
+                    }
+                    if (sparseArrayArr[c2].indexOfKey(a87Var.e1()) >= 0) {
+                        z3 = true;
+                    }
+                    tjaVar.e(z3, !eoaVar.e1);
+                    return;
+                }
+                tjaVar.e(false, !eoaVar.e1);
             }
+        } else if (!(view instanceof xja)) {
+        } else {
+            xja xjaVar = (xja) view;
+            a87 a87Var2 = (a87) arrayList.get(i - tnaVar.m);
+            if (i != arrayList.size() - 1) {
+                z = true;
+            } else {
+                z = false;
+            }
+            xjaVar.c(a87Var2, z);
+            if (eoaVar.F1) {
+                if (a87.B0(a87Var2.k) == j) {
+                    c = 0;
+                } else {
+                    c = 1;
+                }
+                if (sparseArrayArr[c].indexOfKey(a87Var2.e1()) >= 0) {
+                    z3 = true;
+                }
+                xjaVar.b(z3, !eoaVar.e1);
+                return;
+            }
+            xjaVar.b(false, !eoaVar.e1);
         }
+    }
+
+    @Override
+    public final yc9 x(ViewGroup viewGroup, int i) {
+        View view;
+        View ui4Var;
+        eoa eoaVar = this.f;
+        sm4 sm4Var = eoaVar.E;
+        ArrayList arrayList = eoaVar.J0;
+        ysb ysbVar = eoaVar.I1;
+        Context context = this.c;
+        if (i != 7) {
+            byte b = this.d;
+            if (i != 8) {
+                if (i != 9) {
+                    if (b == 4 && !arrayList.isEmpty()) {
+                        View view2 = (View) arrayList.get(0);
+                        arrayList.remove(0);
+                        ViewGroup viewGroup2 = (ViewGroup) view2.getParent();
+                        ui4Var = view2;
+                        if (viewGroup2 != null) {
+                            viewGroup2.removeView(view2);
+                            ui4Var = view2;
+                        }
+                    } else {
+                        ui4Var = new ui4(this, context, ysbVar, (byte) 2);
+                    }
+                    tja tjaVar = (tja) ui4Var;
+                    tjaVar.setGlobalGradientView(sm4Var);
+                    view = ui4Var;
+                    if (b == 4) {
+                        eoaVar.K0.add(tjaVar);
+                        view = ui4Var;
+                    }
+                } else {
+                    bi G = eoa.G(b, eoaVar.m1, ysbVar, context);
+                    G.setLayoutParams(new kc9(-1, -1));
+                    return new yc9(G);
+                }
+            } else {
+                sm4 sm4Var2 = new sm4(context, ysbVar);
+                if (b == 2) {
+                    sm4Var2.setViewType(4);
+                } else {
+                    sm4Var2.setViewType(3);
+                }
+                sm4Var2.x = false;
+                sm4Var2.setIsSingleCell(true);
+                sm4Var2.setGlobalGradientView(sm4Var);
+                view = sm4Var2;
+            }
+        } else {
+            xja xjaVar = new xja(0, ysbVar, context);
+            xjaVar.setGlobalGradientView(sm4Var);
+            view = xjaVar;
+        }
+        return sw6.h(view, view, -1, -2);
     }
 }

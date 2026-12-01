@@ -1,36 +1,17 @@
 package defpackage;
+public final class tge implements gv7 {
+    public static final tge a = new Object();
 
-import java.util.Iterator;
-public final class tge extends wee {
-    public final transient fhe s;
-    public final transient zge w;
-
-    public tge(fhe fheVar, zge zgeVar) {
-        super((byte) 5);
-        this.s = fheVar;
-        this.w = zgeVar;
+    static {
+        nsb.z(nsb.r(uud.class, nsb.v(nsb.r(uud.class, nsb.v(nsb.r(uud.class, new mtd(1)), 2)), 3)));
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (this.s.get(obj) != null) {
-            return true;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return this.w.listIterator(0);
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        return this.w.p(objArr);
-    }
-
-    @Override
-    public final int size() {
-        return this.s.h;
+        throw new ClassCastException();
     }
 }

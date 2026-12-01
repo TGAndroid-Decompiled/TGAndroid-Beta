@@ -14,7 +14,7 @@ public class ContextUtils {
         if (context != null) {
             applicationContext = context;
         } else {
-            te6.j("Application context cannot be null for ContextUtils.initialize.");
+            ue6.j("Application context cannot be null for ContextUtils.initialize.");
         }
     }
 }

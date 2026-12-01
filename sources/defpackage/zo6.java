@@ -1,69 +1,90 @@
 package defpackage;
-public final class zo6 {
-    public int A;
-    public int B;
-    public int C;
-    public int D;
-    public int E;
-    public float F;
-    public float G;
-    public float H;
-    public float I;
-    public float J;
-    public float K;
-    public float L;
-    public float M;
-    public float N;
-    public float O;
-    public byte[] P;
-    public int Q;
-    public int R;
-    public int S;
-    public int T;
-    public long U;
-    public long V;
-    public fbc W;
-    public boolean X;
-    public boolean Y;
-    public boolean Z;
-    public boolean a;
-    public boolean a0;
-    public String b;
-    public boolean b0;
-    public String c;
-    public String c0;
-    public int d;
-    public x6c d0;
-    public long e;
-    public jq4 e0;
-    public int f;
-    public int f0;
-    public int g;
-    public int h;
-    public int i;
-    public boolean j;
-    public byte[] k;
-    public w6c l;
-    public byte[] m;
-    public os3 n;
-    public int o;
-    public int p;
-    public int q;
-    public int r;
-    public int s;
-    public int t;
-    public int u;
-    public float v;
-    public float w;
-    public float x;
-    public byte[] y;
-    public int z;
 
-    public final byte[] a(String str) {
-        byte[] bArr = this.m;
-        if (bArr != null) {
-            return bArr;
+import android.util.SparseArray;
+import java.util.Arrays;
+import java.util.List;
+public final class zo6 implements t3a {
+    public final ui2 a;
+    public final SparseArray b;
+    public final long c;
+    public final int d;
+
+    public zo6(SparseArray sparseArray, long j, int i, long j2, long j3) {
+        ui2 ui2Var;
+        int i2;
+        this.b = sparseArray;
+        this.c = j;
+        this.d = i;
+        List list = (List) sparseArray.get(i);
+        if (list != null && !list.isEmpty()) {
+            int size = list.size();
+            int[] iArr = new int[size];
+            long[] jArr = new long[size];
+            long[] jArr2 = new long[size];
+            long[] jArr3 = new long[size];
+            int i3 = 0;
+            for (int i4 = 0; i4 < size; i4++) {
+                yo6 yo6Var = (yo6) list.get(i4);
+                jArr3[i4] = yo6Var.a;
+                jArr[i4] = yo6Var.b;
+            }
+            while (true) {
+                i2 = size - 1;
+                if (i3 >= i2) {
+                    break;
+                }
+                int i5 = i3 + 1;
+                iArr[i3] = (int) (jArr[i5] - jArr[i3]);
+                jArr2[i3] = jArr3[i5] - jArr3[i3];
+                i3 = i5;
+            }
+            int i6 = i2;
+            while (i6 > 0 && jArr3[i6] >= j) {
+                i6--;
+            }
+            iArr[i6] = (int) ((j2 + j3) - jArr[i6]);
+            jArr2[i6] = j - jArr3[i6];
+            if (i6 < i2) {
+                ald.f("MatroskaExtractor", "Discarding trailing cue points with timestamps greater than total duration.");
+                int i7 = i6 + 1;
+                iArr = Arrays.copyOf(iArr, i7);
+                jArr = Arrays.copyOf(jArr, i7);
+                jArr2 = Arrays.copyOf(jArr2, i7);
+                jArr3 = Arrays.copyOf(jArr3, i7);
+            }
+            ui2Var = new ui2(iArr, jArr, jArr2, jArr3);
+        } else {
+            ui2Var = null;
         }
-        throw m28.a("Missing CodecPrivate for codec " + str, null);
+        this.a = ui2Var;
+    }
+
+    @Override
+    public final boolean c() {
+        List list = (List) this.b.get(this.d);
+        if (list != null && !list.isEmpty()) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean d() {
+        return false;
+    }
+
+    @Override
+    public final s3a e(long j) {
+        ui2 ui2Var = this.a;
+        if (ui2Var != null) {
+            return ui2Var.e(j);
+        }
+        v3a v3aVar = v3a.c;
+        return new s3a(v3aVar, v3aVar);
+    }
+
+    @Override
+    public final long h() {
+        return this.c;
     }
 }

@@ -22,8 +22,8 @@ public final class i13 implements Comparator {
         long j;
         long j2;
         long j3;
-        iy7 iy7Var;
-        iy7 a;
+        ly7 ly7Var;
+        ly7 a;
         int i;
         int i2;
         int i3;
@@ -36,15 +36,15 @@ public final class i13 implements Comparator {
                 byte b = j13.f;
                 return name.substring(0, b).compareTo(((File) obj2).getName().substring(0, b));
             case 2:
-                rr3 rr3Var = (rr3) obj;
-                rr3 rr3Var2 = (rr3) obj2;
-                int x = sr3.x(8);
+                sr3 sr3Var = (sr3) obj;
+                sr3 sr3Var2 = (sr3) obj2;
+                int x = tr3.x(8);
                 int i5 = 0;
                 boolean z = false;
                 boolean z2 = false;
                 while (true) {
-                    int[] iArr = rr3Var.a;
-                    jArr = rr3Var.b;
+                    int[] iArr = sr3Var.a;
+                    jArr = sr3Var.b;
                     if (i5 < iArr.length) {
                         int i6 = iArr[i5];
                         z = z;
@@ -66,8 +66,8 @@ public final class i13 implements Comparator {
                 boolean z3 = false;
                 boolean z4 = false;
                 while (true) {
-                    int[] iArr2 = rr3Var2.a;
-                    jArr2 = rr3Var2.b;
+                    int[] iArr2 = sr3Var2.a;
+                    jArr2 = sr3Var2.b;
                     if (i7 < iArr2.length) {
                         int i8 = iArr2[i7];
                         z3 = z3;
@@ -96,7 +96,7 @@ public final class i13 implements Comparator {
                 } else {
                     j2 = 0;
                 }
-                long j5 = j + j2 + (rr3Var.e ? 1L : 0L);
+                long j5 = j + j2 + (sr3Var.e ? 1L : 0L);
                 if (z3) {
                     j3 = jArr2[1];
                 } else {
@@ -105,7 +105,7 @@ public final class i13 implements Comparator {
                 if (z4) {
                     j4 = jArr2[x];
                 }
-                int i9 = (j5 > (j3 + j4 + (rr3Var2.e ? 1L : 0L)) ? 1 : (j5 == (j3 + j4 + (rr3Var2.e ? 1L : 0L)) ? 0 : -1));
+                int i9 = (j5 > (j3 + j4 + (sr3Var2.e ? 1L : 0L)) ? 1 : (j5 == (j3 + j4 + (sr3Var2.e ? 1L : 0L)) ? 0 : -1));
                 if (i9 > 0) {
                     return 1;
                 }
@@ -147,16 +147,16 @@ public final class i13 implements Comparator {
                 int i10 = re3Var.s;
                 if (z5 && re3Var.n) {
                     a = se3.l;
-                    iy7Var = a;
+                    ly7Var = a;
                 } else {
-                    iy7 iy7Var2 = se3.l;
-                    iy7Var = iy7Var2;
-                    a = iy7Var2.a();
+                    ly7 ly7Var2 = se3.l;
+                    ly7Var = ly7Var2;
+                    a = ly7Var2.a();
                 }
                 boolean z6 = re3Var.f.F;
                 sq2 sq2Var = sq2.a;
                 if (z6) {
-                    sq2Var = sq2Var.b(Integer.valueOf(i10), Integer.valueOf(re3Var2.s), iy7Var.a());
+                    sq2Var = sq2Var.b(Integer.valueOf(i10), Integer.valueOf(re3Var2.s), ly7Var.a());
                 }
                 sq2 b2 = sq2Var.c(re3Var.P, re3Var2.P).b(Integer.valueOf(re3Var.w), Integer.valueOf(re3Var2.w), a);
                 if (re3Var.L && re3Var.N) {
@@ -168,7 +168,7 @@ public final class i13 implements Comparator {
                 i2 = ((th3) obj).b;
                 break;
             case 12:
-                int i11 = (yfc.h(((Integer) obj).intValue()).Z > yfc.h(((Integer) obj2).intValue()).Z ? 1 : (yfc.h(((Integer) obj).intValue()).Z == yfc.h(((Integer) obj2).intValue()).Z ? 0 : -1));
+                int i11 = (bgc.h(((Integer) obj).intValue()).Z > bgc.h(((Integer) obj2).intValue()).Z ? 1 : (bgc.h(((Integer) obj).intValue()).Z == bgc.h(((Integer) obj2).intValue()).Z ? 0 : -1));
                 if (i11 > 0) {
                     return 1;
                 }
@@ -177,8 +177,8 @@ public final class i13 implements Comparator {
                 }
                 return 0;
             case 13:
-                int i12 = ((wm3) obj).b;
-                int i13 = ((wm3) obj2).b;
+                int i12 = ((xm3) obj).b;
+                int i13 = ((xm3) obj2).b;
                 if (i12 < i13) {
                     return 1;
                 }
@@ -188,7 +188,7 @@ public final class i13 implements Comparator {
                 return 0;
             case 14:
                 Integer num3 = 0;
-                HashMap hashMap = yw3.h;
+                HashMap hashMap = zw3.h;
                 Integer num4 = (Integer) hashMap.get((String) obj);
                 Integer num5 = (Integer) hashMap.get((String) obj2);
                 if (num4 == null) {
@@ -205,19 +205,19 @@ public final class i13 implements Comparator {
                 }
                 return 0;
             case 15:
-                k99 k99Var = (k99) obj2;
-                String str = ((k99) obj).f;
+                m99 m99Var = (m99) obj2;
+                String str = ((m99) obj).f;
                 if (str != null && str.equals("❤")) {
                     i3 = -1;
                 } else {
                     i3 = 0;
                 }
-                String str2 = k99Var.f;
+                String str2 = m99Var.f;
                 return i3 - ((str2 == null || !str2.equals("❤")) ? 0 : 0);
             case 16:
                 return Float.compare(((float[]) obj)[0], ((float[]) obj2)[0]);
             case 17:
-                int i14 = (((cd4) obj).a > ((cd4) obj2).a ? 1 : (((cd4) obj).a == ((cd4) obj2).a ? 0 : -1));
+                int i14 = (((dd4) obj).a > ((dd4) obj2).a ? 1 : (((dd4) obj).a == ((dd4) obj2).a ? 0 : -1));
                 if (i14 > 0) {
                     return 1;
                 }
@@ -228,7 +228,7 @@ public final class i13 implements Comparator {
             case 18:
                 return ((MenuItem) obj).getOrder() - ((MenuItem) obj2).getOrder();
             case 19:
-                List list3 = ko4.r;
+                List list3 = lo4.r;
                 return (list3.contains(Integer.valueOf(((MenuItem) obj).getItemId())) ? 1 : 0) - (list3.contains(Integer.valueOf(((MenuItem) obj2).getItemId())) ? 1 : 0);
             case 20:
                 byte[] bArr = (byte[]) obj;
@@ -245,15 +245,15 @@ public final class i13 implements Comparator {
                 }
                 return 0;
             case 21:
-                return kv4.a((kv4) obj, (kv4) obj2);
+                return lv4.a((lv4) obj, (lv4) obj2);
             case 22:
-                return Long.compare(((kv4) obj).b(), ((kv4) obj2).b());
+                return Long.compare(((lv4) obj).b(), ((lv4) obj2).b());
             case 23:
-                return Integer.compare(((q55) obj2).b, ((q55) obj).b);
+                return Integer.compare(((r55) obj2).b, ((r55) obj).b);
             case 24:
                 return Integer.compare(((TL_wallet.walletTransaction) obj2).date, ((TL_wallet.walletTransaction) obj).date);
             case 25:
-                return ((xj5) obj).a.compareTo(((xj5) obj2).a);
+                return ((yj5) obj).a.compareTo(((yj5) obj2).a);
             case 26:
                 int i16 = ((mw2) obj).l;
                 int i17 = ((mw2) obj2).l;
@@ -266,8 +266,8 @@ public final class i13 implements Comparator {
                 return 0;
             case 27:
             default:
-                i = ((tc6) obj2).c;
-                i2 = ((tc6) obj).c;
+                i = ((uc6) obj2).c;
+                i2 = ((uc6) obj).c;
                 break;
             case 28:
                 return (int) (((TL_phone.groupCallDonor) obj2).stars - ((TL_phone.groupCallDonor) obj).stars);
@@ -275,7 +275,7 @@ public final class i13 implements Comparator {
         return i - i2;
     }
 
-    public i13(uc6 uc6Var, byte b) {
+    public i13(vc6 vc6Var, byte b) {
         this.a = b;
     }
 }

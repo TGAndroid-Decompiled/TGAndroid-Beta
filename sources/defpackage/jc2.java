@@ -24,17 +24,17 @@ public final class jc2 implements Runnable {
                 yc2Var.s2();
                 return;
             case 2:
-                oe9 oe9Var = yc2Var.x;
-                oe9Var.a(yc2Var.lc);
-                oe9Var.a(yc2Var.mc);
+                re9 re9Var = yc2Var.x;
+                re9Var.a(yc2Var.lc);
+                re9Var.a(yc2Var.mc);
                 yc2Var.k3();
-                z77 z77Var = yc2Var.Q5;
-                if (z77Var != null) {
-                    z77Var.n0(null);
-                    z77 z77Var2 = yc2Var.Q5;
-                    if (z77Var2.z != null) {
-                        z77Var2.z = null;
-                        z77Var2.k0();
+                a87 a87Var = yc2Var.Q5;
+                if (a87Var != null) {
+                    a87Var.n0(null);
+                    a87 a87Var2 = yc2Var.Q5;
+                    if (a87Var2.z != null) {
+                        a87Var2.z = null;
+                        a87Var2.k0();
                     }
                     sc2 sc2Var = yc2Var.fb;
                     if (sc2Var != null) {
@@ -58,25 +58,25 @@ public final class jc2 implements Runnable {
             case 5:
                 yc2Var.P5 = false;
                 yc2Var.getMessageObject().N0 = true;
-                x77 x77Var = yc2Var.q3;
-                if (x77Var != null) {
-                    ArrayList arrayList = x77Var.e;
+                y77 y77Var = yc2Var.q3;
+                if (y77Var != null) {
+                    ArrayList arrayList = y77Var.e;
                     int size = arrayList.size();
                     int i2 = 0;
                     while (i2 < size) {
                         Object obj = arrayList.get(i2);
                         i2++;
-                        ((w77) obj).y.clear();
+                        ((x77) obj).y.clear();
                     }
                 }
-                x77 x77Var2 = yc2Var.m3;
-                if (x77Var2 != null) {
-                    ArrayList arrayList2 = x77Var2.e;
+                y77 y77Var2 = yc2Var.m3;
+                if (y77Var2 != null) {
+                    ArrayList arrayList2 = y77Var2.e;
                     int size2 = arrayList2.size();
                     while (i < size2) {
                         Object obj2 = arrayList2.get(i);
                         i++;
-                        ((w77) obj2).y.clear();
+                        ((x77) obj2).y.clear();
                     }
                 } else {
                     ArrayList arrayList3 = yc2Var.Q5.B2;
@@ -85,7 +85,7 @@ public final class jc2 implements Runnable {
                         while (i < size3) {
                             Object obj3 = arrayList3.get(i);
                             i++;
-                            ((w77) obj3).y.clear();
+                            ((x77) obj3).y.clear();
                         }
                     }
                 }
@@ -121,7 +121,7 @@ public final class jc2 implements Runnable {
                 yc2Var.k3();
                 return;
             case 12:
-                int i3 = z59.v;
+                int i3 = c69.v;
                 if (yc2Var != null) {
                     yc2Var.invalidate();
                 }
@@ -131,7 +131,7 @@ public final class jc2 implements Runnable {
                 }
                 return;
             default:
-                int i4 = z59.v;
+                int i4 = c69.v;
                 if (yc2Var != null) {
                     yc2Var.invalidate();
                 }

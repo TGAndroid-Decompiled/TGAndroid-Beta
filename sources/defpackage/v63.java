@@ -13,7 +13,7 @@ public final class v63 extends Binder implements IInterface {
     public final byte a = 1;
     public final Object b;
 
-    public v63(n9f n9fVar) {
+    public v63(q9f q9fVar) {
         attachInterface(this, "android.support.customtabs.ICustomTabsCallback");
         this.b = new Handler(Looper.getMainLooper());
     }
@@ -87,20 +87,20 @@ public final class v63 extends Binder implements IInterface {
                         if (i != 4) {
                             return false;
                         }
-                        bff bffVar = (bff) vqd.a(parcel, bff.CREATOR);
+                        eff effVar = (eff) yqd.a(parcel, eff.CREATOR);
                         return true;
                     }
-                    Status status = (Status) vqd.a(parcel, Status.CREATOR);
-                    ParcelFileDescriptor parcelFileDescriptor = (ParcelFileDescriptor) vqd.a(parcel, ParcelFileDescriptor.CREATOR);
+                    Status status = (Status) yqd.a(parcel, Status.CREATOR);
+                    ParcelFileDescriptor parcelFileDescriptor = (ParcelFileDescriptor) yqd.a(parcel, ParcelFileDescriptor.CREATOR);
                     return true;
                 }
-                ((mjf) this.b).a((Status) vqd.a(parcel, Status.CREATOR));
+                ((pjf) this.b).a((Status) yqd.a(parcel, Status.CREATOR));
                 return true;
         }
     }
 
-    public v63(mjf mjfVar) {
+    public v63(pjf pjfVar) {
         attachInterface(this, "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearchCallbacks");
-        this.b = mjfVar;
+        this.b = pjfVar;
     }
 }

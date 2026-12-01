@@ -105,13 +105,13 @@ public final class wt0 {
         return ut0Var;
     }
 
-    public final void f(Context context, long j, long j2, phc phcVar) {
+    public final void f(Context context, long j, long j2, shc shcVar) {
         tt0 tt0Var = (tt0) this.g.get(Long.valueOf(j));
         if (tt0Var != null) {
             ArrayList arrayList = tt0Var.e;
             for (int i = 0; i < arrayList.size(); i++) {
                 if (!((TL_payments.connectedBotStarRef) arrayList.get(i)).revoked && ((TL_payments.connectedBotStarRef) arrayList.get(i)).bot_id == j2) {
-                    phcVar.a((TL_payments.connectedBotStarRef) arrayList.get(i));
+                    shcVar.a((TL_payments.connectedBotStarRef) arrayList.get(i));
                     return;
                 }
             }
@@ -121,7 +121,7 @@ public final class wt0 {
         int i2 = this.a;
         getconnectedstarrefbot.peer = fg7.s1(i2).j1(j);
         getconnectedstarrefbot.bot = fg7.s1(i2).o1(j2);
-        int sendRequest = ConnectionsManager.getInstance(i2).sendRequest(getconnectedstarrefbot, new rt0(this, hdVar, j2, phcVar, (byte) 0));
+        int sendRequest = ConnectionsManager.getInstance(i2).sendRequest(getconnectedstarrefbot, new rt0(this, hdVar, j2, shcVar, (byte) 0));
         hdVar.j0 = true;
         hdVar.setOnCancelListener(new st0(this, sendRequest, (byte) 0));
         hdVar.q(200L);
@@ -134,7 +134,7 @@ public final class wt0 {
             return tL_payments_starsRevenueStats;
         }
         TLRPC.TL_payments_getStarsRevenueStats tL_payments_getStarsRevenueStats = new TLRPC.TL_payments_getStarsRevenueStats();
-        tL_payments_getStarsRevenueStats.dark = zsb.I.o();
+        tL_payments_getStarsRevenueStats.dark = ctb.I.o();
         int i = this.a;
         tL_payments_getStarsRevenueStats.peer = fg7.s1(i).j1(j);
         ConnectionsManager.getInstance(i).sendRequest(tL_payments_getStarsRevenueStats, new nt0(this, j, (byte) 0));
@@ -160,7 +160,7 @@ public final class wt0 {
         }
         TLRPC.TL_payments_getStarsRevenueStats tL_payments_getStarsRevenueStats = new TLRPC.TL_payments_getStarsRevenueStats();
         tL_payments_getStarsRevenueStats.ton = true;
-        tL_payments_getStarsRevenueStats.dark = zsb.I.o();
+        tL_payments_getStarsRevenueStats.dark = ctb.I.o();
         int i2 = this.a;
         tL_payments_getStarsRevenueStats.peer = fg7.s1(i2).j1(j);
         TLRPC.ChatFull N0 = fg7.s1(i2).N0(-j);
@@ -266,7 +266,7 @@ public final class wt0 {
         TLRPC.TL_payments_starsRevenueStats h = h(n2, true);
         if (h != null) {
             h.status = tL_updateStarsRevenueStatus.status;
-            kr7.f(this.a).k(kr7.D3, Long.valueOf(n2));
+            nr7.f(this.a).k(nr7.D3, Long.valueOf(n2));
         }
         l(n2);
     }

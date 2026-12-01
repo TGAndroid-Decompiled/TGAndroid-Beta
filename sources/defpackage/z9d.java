@@ -1,30 +1,39 @@
 package defpackage;
+public final class z9d implements dad {
+    public static final Object c = new Object();
+    public volatile aad a;
+    public volatile Object b;
 
-import android.os.Binder;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-public abstract class z9d extends Binder implements IInterface {
-    public z9d(String str) {
-        attachInterface(this, str);
-    }
-
-    public abstract boolean a(int i, Parcel parcel, Parcel parcel2, int i2);
-
-    @Override
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i > 16777215) {
-            if (super.onTransact(i, parcel, parcel2, i2)) {
-                return true;
-            }
-        } else {
-            parcel.enforceInterface(getInterfaceDescriptor());
+    public static z9d b(aad aadVar) {
+        if (aadVar instanceof z9d) {
+            return (z9d) aadVar;
         }
-        return a(i, parcel, parcel2, i2);
+        ?? obj = new Object();
+        obj.b = c;
+        obj.a = aadVar;
+        return obj;
     }
 
     @Override
-    public final IBinder asBinder() {
-        return this;
+    public final Object a() {
+        Object obj;
+        Object obj2 = this.b;
+        Object obj3 = c;
+        if (obj2 == obj3) {
+            synchronized (this) {
+                obj = this.b;
+                if (obj == obj3) {
+                    obj = this.a.a();
+                    Object obj4 = this.b;
+                    if (obj4 != obj3 && obj4 != obj) {
+                        throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");
+                    }
+                    this.b = obj;
+                    this.a = null;
+                }
+            }
+            return obj;
+        }
+        return obj2;
     }
 }

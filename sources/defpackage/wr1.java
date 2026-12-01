@@ -6,8 +6,8 @@ public final class wr1 extends wv1 {
     public final byte f;
     public boolean h;
 
-    public wr1(Context context, wn5 wn5Var, Bundle bundle, byte b) {
-        super(context, wn5Var, bundle);
+    public wr1(Context context, xn5 xn5Var, Bundle bundle, byte b) {
+        super(context, xn5Var, bundle);
         this.f = b;
     }
 

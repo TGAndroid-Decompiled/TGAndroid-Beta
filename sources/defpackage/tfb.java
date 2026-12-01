@@ -1,50 +1,50 @@
 package defpackage;
+public final class tfb implements Runnable {
+    public final byte a = 1;
+    public final ufb b;
+    public final Runnable c;
+    public final boolean d;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewGroup;
-public final class tfb extends AnimatorListenerAdapter {
-    public final byte a;
-    public final rgb b;
-
-    public tfb(rgb rgbVar, byte b) {
-        this.a = b;
-        this.b = rgbVar;
+    public tfb(ufb ufbVar, Runnable runnable, boolean z) {
+        this.b = ufbVar;
+        this.c = runnable;
+        this.d = z;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void run() {
+        int i;
         byte b = this.a;
-        rgb rgbVar = this.b;
+        boolean z = this.d;
+        Runnable runnable = this.c;
+        ufb ufbVar = this.b;
         switch (b) {
             case 0:
-                rgbVar.k2 = null;
-                rgbVar.r.setTranslationY(0.0f);
-                rgbVar.r.b(0.0f);
-                return;
-            case 1:
-                rgbVar.n.removeView(rgbVar.N0);
-                rgbVar.N0 = null;
-                rgbVar.o2 = null;
-                rgbVar.q2 = null;
-                s06 s06Var = rgbVar.d1.M;
-                boolean z = true;
-                if (rgbVar.g0 == 1) {
-                    z = false;
-                }
-                s06Var.b(z);
+                ufbVar.g(runnable, z);
                 return;
             default:
-                bgb bgbVar = rgbVar.E2;
-                if (bgbVar != null) {
-                    if (bgbVar.getParent() != null) {
-                        ((ViewGroup) rgbVar.E2.getParent()).removeView(rgbVar.E2);
-                    }
-                    rgbVar.E2 = null;
+                runnable.run();
+                ugb ugbVar = ufbVar.a;
+                hj5 hj5Var = ugbVar.U0;
+                if (z) {
+                    i = 2131744306;
+                } else {
+                    i = 2131744307;
                 }
-                rgbVar.G2 = null;
-                super.onAnimationEnd(animator);
+                hj5Var.a.t(ve6.M0(i, null), false, true);
+                hj5Var.invalidate();
+                ugbVar.f(true, true);
+                ugbVar.d0(true);
+                ugbVar.J0.a(false, true);
+                ugbVar.K0.b(true, true);
+                ugbVar.i0(true, true);
                 return;
         }
+    }
+
+    public tfb(ufb ufbVar, boolean z, Runnable runnable) {
+        this.b = ufbVar;
+        this.d = z;
+        this.c = runnable;
     }
 }

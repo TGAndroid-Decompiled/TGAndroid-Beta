@@ -1,12 +1,23 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class lb4 {
-    public final iq5 a;
-    public final TLRPC.PhotoSize b;
+import android.graphics.Paint;
+import android.text.style.LineHeightSpan;
+public final class lb4 implements LineHeightSpan {
+    public final int a;
+    public final int b;
 
-    public lb4(iq5 iq5Var, TLRPC.PhotoSize photoSize) {
-        this.a = iq5Var;
-        this.b = photoSize;
+    public lb4(Paint.FontMetricsInt fontMetricsInt, int i) {
+        this.a = fontMetricsInt.ascent - i;
+        this.b = fontMetricsInt.top - i;
+    }
+
+    @Override
+    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
+        if (i4 == i3) {
+            return;
+        }
+        int i5 = this.a;
+        fontMetricsInt.ascent = i5;
+        fontMetricsInt.top = Math.min(this.b, i5);
     }
 }

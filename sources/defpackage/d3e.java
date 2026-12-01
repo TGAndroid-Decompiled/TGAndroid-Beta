@@ -1,17 +1,15 @@
 package defpackage;
-public final class d3e implements dv7 {
-    public static final d3e a = new Object();
+public abstract class d3e {
+    public static final w2e a;
+    public static final w2e b;
 
     static {
-        ksb.z(ksb.r(rud.class, ksb.v(ksb.r(rud.class, ksb.v(ksb.r(rud.class, ksb.v(ksb.r(rud.class, new jtd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
+        w2e w2eVar = null;
+        try {
+            w2eVar = (w2e) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        throw new ClassCastException();
+        a = w2eVar;
+        b = new Object();
     }
 }

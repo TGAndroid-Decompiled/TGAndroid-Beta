@@ -1,176 +1,118 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.os.Looper;
-import java.util.HashSet;
-import java.util.Iterator;
-public final class nff {
-    public static final oh6 i = new oh6("FeatureUsageAnalytics", null);
-    public static final String j = "21.4.0";
-    public static nff k;
-    public final mge a;
-    public final SharedPreferences b;
-    public final String c;
-    public long h;
-    public final HashSet f = new HashSet();
-    public final HashSet g = new HashSet();
-    public final rd9 e = new rd9(Looper.getMainLooper(), (byte) 3);
-    public final wmd d = new wmd(this, (byte) 4);
+import android.content.ComponentName;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Message;
+import android.util.Log;
+import android.util.SparseArray;
+public final class nff implements Handler.Callback {
+    public final byte a;
+    public final Object b;
 
-    public nff(SharedPreferences sharedPreferences, mge mgeVar, String str) {
-        this.b = sharedPreferences;
-        this.a = mgeVar;
-        this.c = str;
+    public nff(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public static void a(pbf pbfVar) {
-        nff nffVar;
-        if (mge.j && (nffVar = k) != null) {
-            SharedPreferences sharedPreferences = nffVar.b;
-            String num = Integer.toString(pbfVar.a);
-            SharedPreferences.Editor edit = sharedPreferences.edit();
-            String i2 = m00.i("feature_usage_timestamp_reported_feature_", num);
-            if (!sharedPreferences.contains(i2)) {
-                i2 = m00.i("feature_usage_timestamp_detected_feature_", num);
-            }
-            edit.putLong(i2, System.currentTimeMillis()).apply();
-            nffVar.f.add(pbfVar);
-            nffVar.e.post(nffVar.d);
+    private final boolean a(Message message) {
+        int i = message.arg1;
+        if (Log.isLoggable("MessengerIpcClient", 3)) {
+            StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 30);
+            sb.append("Received response to request: ");
+            sb.append(i);
+            Log.d("MessengerIpcClient", sb.toString());
         }
-    }
-
-    public static pbf b(String str) {
-        try {
-            switch (Integer.parseInt(str)) {
+        thf thfVar = (thf) this.b;
+        synchronized (thfVar) {
+            SparseArray sparseArray = thfVar.e;
+            llf llfVar = (llf) sparseArray.get(i);
+            if (llfVar == 0) {
+                StringBuilder sb2 = new StringBuilder(String.valueOf(i).length() + 39);
+                sb2.append("Received response for unknown request: ");
+                sb2.append(i);
+                Log.w("MessengerIpcClient", sb2.toString());
+                return true;
+            }
+            sparseArray.remove(i);
+            thfVar.d();
+            Bundle data = message.getData();
+            if (data.getBoolean("unsupported", false)) {
+                llfVar.c(new Exception("Not supported by GmsCore", null));
+                return true;
+            }
+            switch (llfVar.e) {
                 case 0:
-                    break;
-                case 1:
-                    return pbf.CAF_CAST_BUTTON;
-                case 2:
-                    return pbf.CAF_EXPANDED_CONTROLLER;
-                case 3:
-                    return pbf.CAF_MINI_CONTROLLER;
-                case 4:
-                    return pbf.CAF_CONTAINER_CONTROLLER;
-                case 5:
-                    return pbf.CAST_CONTEXT;
-                case 6:
-                    return pbf.IMAGE_CACHE;
-                case 7:
-                    return pbf.IMAGE_PICKER;
-                case 8:
-                    return pbf.AD_BREAK_PARSER;
-                case 9:
-                    return pbf.UI_STYLE;
-                case 10:
-                    return pbf.HARDWARE_VOLUME_BUTTON;
-                case 11:
-                    return pbf.NON_CAST_DEVICE_PROVIDER;
-                case 12:
-                    return pbf.PAUSE_CONTROLLER;
-                case 13:
-                    return pbf.SEEK_CONTROLLER;
-                case 14:
-                    return pbf.STREAM_VOLUME;
-                case 15:
-                    return pbf.UI_MEDIA_CONTROLLER;
-                case 16:
-                    return pbf.PLAYBACK_RATE_CONTROLLER;
-                case 17:
-                    return pbf.PRECACHE;
-                case 18:
-                    return pbf.INSTRUCTIONS_VIEW;
-                case 19:
-                    return pbf.OPTION_SUSPEND_SESSIONS_WHEN_BACKGROUNDED;
-                case 20:
-                    return pbf.OPTION_STOP_RECEIVER_APPLICATION_WHEN_ENDING_SESSION;
-                case 21:
-                    return pbf.OPTION_DISABLE_DISCOVERY_AUTOSTART;
-                case 22:
-                    return pbf.OPTION_DISABLE_ANALYTICS_LOGGING;
-                case 23:
-                    return pbf.OPTION_PHYSICAL_VOLUME_BUTTONS_WILL_CONTROL_DEVICE_VOLUME;
-                case 24:
-                    return pbf.CAF_EXPANDED_CONTROLLER_HIDE_STREAM_POSITION_CONTROLS_FOR_LIVE_CONTENT;
-                case 25:
-                    return pbf.CAF_EXPANDED_CONTROLLER_WITH_LIVE_CONTENT;
-                case 26:
-                    return pbf.REMOTE_MEDIA_CLIENT_LOAD_MEDIA_WITH_OPTIONS;
-                case 27:
-                    return pbf.REMOTE_MEDIA_CLIENT_QUEUE_LOAD_ITEMS_WITH_OPTIONS;
-                case 28:
-                    return pbf.REMOTE_MEDIA_CLIENT_LOAD_MEDIA_WITH_LOAD_REQUEST_DATA;
-                case 29:
-                    return pbf.LAUNCH_OPTION_ANDROID_RECEIVER_COMPATIBLE;
-                case 30:
-                    return pbf.CAST_CONTEXT_SET_LAUNCH_CREDENTIALS_DATA;
-                case 31:
-                    return pbf.START_DISCOVERY_AFTER_FIRST_TAP_ON_CAST_BUTTON;
-                case 32:
-                    return pbf.CAST_UNAVAILABLE_BUTTON_VISIBLE;
-                case 33:
-                    return pbf.CAST_DEFAULT_MEDIA_ROUTER_DIALOG;
-                case 34:
-                    return pbf.CAST_CUSTOM_MEDIA_ROUTER_DIALOG;
-                case 35:
-                    return pbf.CAST_OUTPUT_SWITCHER_ENABLED;
-                case 36:
-                    return pbf.CAST_TRANSFER_TO_LOCAL_ENABLED;
-                case 37:
-                    return pbf.CAST_BUTTON_IS_TRIGGERED_DEFAULT_CAST_DIALOG_FALSE;
-                case 38:
-                    return pbf.CAST_BUTTON_DELEGATE;
-                case 39:
-                    return pbf.CAST_BUTTON_DELEGATE_PRESENT_LNA_PERMISSION_CUSTOM_DIALOG;
-                case 40:
-                    return pbf.CAST_BUTTON_DELEGATE_PRESENT_CAST_STATE_CUSTOM_DIALOG;
-                case 41:
-                    return pbf.CAST_TRANSFER_TO_LOCAL_USED;
-                case 42:
-                    return pbf.MEDIA_REQUEST_ITEM_MAP_HLS_SEGMENT_FORMAT_TO_STRING;
-                case 43:
-                    return pbf.MEDIA_REQUEST_ITEM_MAP_HLS_SEGMENT_FORMAT_STRING_TO_ENUM;
-                case 44:
-                    return pbf.HLS_SEGMENT_MAP_HLS_SEGMENT_FORMAT_TO_STRING;
-                case 45:
-                    return pbf.HLS_SEGMENT_MAP_HLS_SEGMENT_FORMAT_STRING_TO_ENUM;
-                case 46:
-                    return pbf.HLS_VIDEO_SEGMENT_MAP_HLS_VIDEO_SEGMENT_FORMAT_TO_STRING;
-                case 47:
-                    return pbf.HLS_VIDEO_SEGMENT_MAP_HLS_VIDEO_SEGMENT_FORMAT_STRING_TO_ENUM;
-                case 48:
-                    return pbf.CAST_SLIDER_SET_AD_BLOCK_POSITIONS;
-                case 49:
-                    return pbf.CAF_NOTIFICATION_SERVICE;
-                case 50:
-                    return pbf.HARDWARE_VOLUME_BUTTON_PRESS;
-                case 51:
-                    return pbf.CAST_SDK_DEFAULT_DEVICE_DIALOG;
-                case 52:
-                    return pbf.CAST_SDK_CUSTOM_DEVICE_DIALOG;
-                case 53:
-                    return pbf.PERSISTENT_CAST_BUTTON_DISCOVERY_DISABLED_WITH_CONFLICT_TYPES;
-                case 54:
-                    return pbf.CAST_DEVICE_DIALOG_FACTORY_INSTANTIATED;
-                case 55:
-                    return pbf.CAF_MEDIA_NOTIFICATION_PROXY;
+                    if (data.getBoolean("ack", false)) {
+                        llfVar.b(null);
+                        return true;
+                    }
+                    llfVar.c(new Exception("Invalid response to one way request", null));
+                    return true;
                 default:
-                    return null;
+                    Bundle bundle = data.getBundle("data");
+                    if (bundle == null) {
+                        bundle = Bundle.EMPTY;
+                    }
+                    llfVar.b(bundle);
+                    return true;
             }
-        } catch (NumberFormatException unused) {
         }
-        return pbf.DEVELOPER_FEATURE_FLAG_UNKNOWN;
     }
 
-    public final void c(HashSet hashSet) {
-        if (hashSet.isEmpty()) {
-            return;
+    @Override
+    public final boolean handleMessage(Message message) {
+        switch (this.a) {
+            case 0:
+                return a(message);
+            default:
+                int i = message.what;
+                if (i != 0) {
+                    if (i != 1) {
+                        return false;
+                    }
+                    rjf rjfVar = (rjf) this.b;
+                    synchronized (rjfVar.a) {
+                        fdf fdfVar = (fdf) message.obj;
+                        pff pffVar = (pff) rjfVar.a.get(fdfVar);
+                        if (pffVar != null && pffVar.b == 3) {
+                            String valueOf = String.valueOf(fdfVar);
+                            StringBuilder sb = new StringBuilder(valueOf.length() + 47);
+                            sb.append("Timeout waiting for ServiceConnection callback ");
+                            sb.append(valueOf);
+                            Log.e("GmsClientSupervisor", sb.toString(), new Exception());
+                            ComponentName componentName = pffVar.f;
+                            if (componentName == null) {
+                                fdfVar.getClass();
+                                componentName = null;
+                            }
+                            if (componentName == null) {
+                                String str = fdfVar.b;
+                                w1f.h(str);
+                                componentName = new ComponentName(str, "unknown");
+                            }
+                            pffVar.onServiceDisconnected(componentName);
+                        }
+                    }
+                } else {
+                    rjf rjfVar2 = (rjf) this.b;
+                    synchronized (rjfVar2.a) {
+                        fdf fdfVar2 = (fdf) message.obj;
+                        pff pffVar2 = (pff) rjfVar2.a.get(fdfVar2);
+                        if (pffVar2 != null && pffVar2.a.isEmpty()) {
+                            if (pffVar2.c) {
+                                fdf fdfVar3 = pffVar2.e;
+                                rjf rjfVar3 = pffVar2.h;
+                                rjfVar3.c.removeMessages(1, fdfVar3);
+                                rjfVar3.d.Q(rjfVar3.b, pffVar2);
+                                pffVar2.c = false;
+                                pffVar2.b = (byte) 2;
+                            }
+                            rjfVar2.a.remove(fdfVar2);
+                        }
+                    }
+                }
+                return true;
         }
-        SharedPreferences.Editor edit = this.b.edit();
-        Iterator it = hashSet.iterator();
-        while (it.hasNext()) {
-            edit.remove((String) it.next());
-        }
-        edit.apply();
     }
 }

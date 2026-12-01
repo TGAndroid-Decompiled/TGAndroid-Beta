@@ -1,87 +1,92 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.tgnet.tl.TL_stars;
-public final class yva extends bdc {
-    static {
-        bdc.h(new bdc());
-    }
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Path;
+import android.graphics.drawable.Drawable;
+import android.widget.ImageView;
+public final class yva extends sza {
+    public final float[] H0;
+    Path I0;
+    public final float[] J0;
+    public final ewa K0;
 
-    public static cdc i(int i, xva xvaVar) {
-        cdc K = cdc.K(yva.class);
-        K.v = 1;
-        K.A = i;
-        K.H = xvaVar;
-        return K;
-    }
-
-    @Override
-    public final void b(View view, cdc cdcVar, boolean z, lec lecVar, qec qecVar) {
-        boolean z2;
-        String str;
-        zva zvaVar = (zva) view;
-        xva xvaVar = (xva) cdcVar.H;
-        int i = cdcVar.A;
-        Integer[] numArr = new Integer[1];
-        if (i == 0) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        zvaVar.s = z2;
-        ne0 ne0Var = zvaVar.d;
-        TextView textView = zvaVar.e;
-        d05 d05Var = zvaVar.c;
-        zvaVar.w = xvaVar;
-        if (i == 0) {
-            d05Var.d(null);
-            d05Var.e(null);
-            TL_stars.starGiftAttributeModel stargiftattributemodel = xvaVar.c;
-            textView.setText(stargiftattributemodel.name);
-            zvaVar.b(80, cdcVar.H, stargiftattributemodel.document, true);
-            ne0Var.setColorFilter(null);
-            d05Var.z = zsb.Fi;
-            str = tza.u1(stargiftattributemodel.rarity, numArr);
-        } else if (i == 1) {
-            TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = xvaVar.a;
-            TL_stars.starGiftAttributePattern stargiftattributepattern = xvaVar.b;
-            d05Var.d(stargiftattributebackdrop);
-            d05Var.e(stargiftattributepattern);
-            d05Var.z = zsb.d6;
-            textView.setText(stargiftattributebackdrop.name);
-            zvaVar.b(48, cdcVar.H, stargiftattributepattern.document, false);
-            ne0Var.setColorFilter(new PorterDuffColorFilter(yn2.o(stargiftattributebackdrop.pattern_color, 64), PorterDuff.Mode.SRC_IN));
-            str = tza.u1(stargiftattributebackdrop.rarity, numArr);
-        } else if (i == 2) {
-            TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop2 = xvaVar.a;
-            TL_stars.starGiftAttributePattern stargiftattributepattern2 = xvaVar.b;
-            d05Var.d(stargiftattributebackdrop2);
-            d05Var.e(stargiftattributepattern2);
-            d05Var.z = zsb.d6;
-            textView.setText(stargiftattributepattern2.name);
-            zvaVar.b(64, cdcVar.H, stargiftattributepattern2.document, false);
-            ne0Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-            str = tza.u1(stargiftattributepattern2.rarity, numArr);
-        } else {
-            str = "";
-        }
-        if (i == 0) {
-            xtb.X(textView, zsb.j5, zvaVar.a);
-        } else {
-            xtb.q(textView);
-            textView.setTextColor(-1);
-        }
-        zvaVar.f.setText(str);
-        zvaVar.h = numArr[0];
-        zvaVar.a();
+    public yva(ewa ewaVar, Context context, ysb ysbVar, hoa hoaVar, i10 i10Var, i10 i10Var2, i10 i10Var3, i10 i10Var4, i10 i10Var5, i10 i10Var6) {
+        super(context, ysbVar, hoaVar, i10Var, null, i10Var2, i10Var3, i10Var4, i10Var5, i10Var6);
+        this.K0 = ewaVar;
+        this.H0 = new float[3];
+        this.I0 = new Path();
+        this.J0 = new float[8];
     }
 
     @Override
-    public final View d(Context context, qb9 qb9Var, int i, vsb vsbVar) {
-        return new zva(context, vsbVar);
+    public final void d(yya yyaVar) {
+        super.d(yyaVar);
+        this.K0.X0(true);
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.I0);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final int getFinalHeight() {
+        return gl.M(315.0f);
+    }
+
+    @Override
+    public final float getRealHeight() {
+        return gl.M(315.0f);
+    }
+
+    @Override
+    public final void k(int i) {
+        o81[] o81VarArr;
+        ewa ewaVar = this.K0;
+        ImageView imageView = ewaVar.e2;
+        ImageView imageView2 = ewaVar.d2;
+        if (imageView2 != null && ctb.F1(imageView2.getBackground(), i, false)) {
+            imageView2.invalidate();
+        }
+        if (imageView != null && ctb.F1(imageView.getBackground(), i, false)) {
+            imageView.invalidate();
+        }
+        for (o81 o81Var : ewaVar.Q1) {
+            Drawable background = o81Var.getBackground();
+            hn hnVar = (hn) o81Var.d;
+            if (ctb.F1(background, i, false)) {
+                o81Var.invalidate();
+            }
+            int f = yn2.f(0.33f, i, -1);
+            float[] fArr = this.H0;
+            Color.colorToHSV(f, fArr);
+            fArr[1] = Math.min(1.0f, fArr[1] * 1.1f);
+            fArr[2] = Math.min(1.0f, fArr[2] * 1.1f);
+            int HSVToColor = Color.HSVToColor(fArr);
+            if (hnVar.getSizeableBackground() instanceof jza) {
+                ((jza) hnVar.getSizeableBackground()).b.setColor(HSVToColor);
+                hnVar.invalidate();
+            } else if (ctb.F1(hnVar.getSizeableBackground(), HSVToColor, false)) {
+                hnVar.invalidate();
+            }
+        }
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        float M = gl.M(12.0f);
+        float[] fArr = this.J0;
+        fArr[3] = M;
+        fArr[2] = M;
+        fArr[1] = M;
+        fArr[0] = M;
+        this.I0.rewind();
+        this.I0.addRoundRect(0.0f, 0.0f, i, i2, this.J0, Path.Direction.CW);
     }
 }

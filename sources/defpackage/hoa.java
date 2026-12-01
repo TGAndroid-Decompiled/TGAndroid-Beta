@@ -1,30 +1,20 @@
 package defpackage;
+public final class hoa implements Runnable {
+    public final byte a;
+    public final Object b;
 
-import android.content.Context;
-import java.util.UUID;
-public final class hoa {
-    public static final ir2 b;
-    public final Context a;
-
-    static {
-        hr2 b2 = ir2.b(hoa.class);
-        b2.a(wf3.b(uj7.class));
-        b2.a(wf3.b(Context.class));
-        b2.f = new ngd((byte) 4);
-        b = b2.b();
+    public hoa(by3 by3Var, int i) {
+        this.a = (byte) 21;
+        this.b = by3Var;
     }
 
-    public hoa(Context context) {
-        this.a = context;
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hoa.run():void");
     }
 
-    public final synchronized String a() {
-        String string = this.a.getSharedPreferences("com.google.mlkit.internal", 0).getString("ml_sdk_instance_id", null);
-        if (string != null) {
-            return string;
-        }
-        String uuid = UUID.randomUUID().toString();
-        this.a.getSharedPreferences("com.google.mlkit.internal", 0).edit().putString("ml_sdk_instance_id", uuid).apply();
-        return uuid;
+    public hoa(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

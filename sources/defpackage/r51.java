@@ -13,7 +13,7 @@ public final class r51 extends cg0 {
         super(false);
         q51 q51Var = new q51(bArr);
         this.a = q51Var;
-        u1f.f(bArr.length > 0);
+        x1f.f(bArr.length > 0);
     }
 
     @Override

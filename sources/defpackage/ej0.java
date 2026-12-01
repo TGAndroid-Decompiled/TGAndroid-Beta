@@ -1,5 +1,5 @@
 package defpackage;
-public final class ej0 implements gv7 {
+public final class ej0 implements jv7 {
     public final byte a;
     public final mj0 b;
 
@@ -19,12 +19,12 @@ public final class ej0 implements gv7 {
                 if (rj0Var != null) {
                     mj0Var.W(rj0Var);
                     xj0 xj0Var = mj0Var.m0;
-                    bn7 bn7Var = xj0Var.p;
-                    if (bn7Var == null) {
-                        bn7Var = new bn7();
-                        xj0Var.p = bn7Var;
+                    cn7 cn7Var = xj0Var.p;
+                    if (cn7Var == null) {
+                        cn7Var = new cn7();
+                        xj0Var.p = cn7Var;
                     }
-                    xj0.f(bn7Var, null);
+                    xj0.f(cn7Var, null);
                     return;
                 }
                 return;

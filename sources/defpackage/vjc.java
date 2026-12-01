@@ -1,149 +1,314 @@
 package defpackage;
 
-import android.content.Context;
-import android.hardware.display.DisplayManager;
-import android.os.Build;
-import android.os.SystemClock;
-import android.view.Choreographer;
-import android.view.Surface;
-public final class vjc {
-    public final gq6 a;
-    public final akc b;
-    public final short c;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+public final class vjc extends Drawable {
+    public static final int[] r = {10, 7, 26, 16, 10, 25};
+    public final Paint a;
+    public final TextPaint b;
+    private Path c;
     public boolean d;
-    public long g;
-    public boolean i;
+    public final boolean e;
+    private Path f;
+    public int g;
+    public float h;
+    public float i;
+    public boolean j;
+    public boolean k;
     public boolean l;
-    public boolean m;
-    public int e = 0;
-    public long f = -9223372036854775807L;
-    public long h = -9223372036854775807L;
-    public float j = 1.0f;
-    public ulb k = ulb.a;
+    public long m;
+    public ujc n;
+    public long o;
+    public String p;
+    public float q;
 
-    public vjc(Context context, gq6 gq6Var, long j) {
-        this.a = gq6Var;
-        this.c = (int) j;
-        this.b = new akc(context);
-    }
-
-    public final int a(long r29, long r31, long r33, long r35, boolean r37, boolean r38, long r39, long r41, defpackage.dz0 r43) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vjc.a(long, long, long, long, boolean, boolean, long, long, dz0):int");
-    }
-
-    public final boolean b(boolean z) {
-        if (z && (this.e == 3 || (this.m && !this.l))) {
-            this.h = -9223372036854775807L;
-            return true;
-        } else if (this.h == -9223372036854775807L) {
-            return false;
-        } else {
-            this.k.getClass();
-            if (SystemClock.elapsedRealtime() < this.h) {
-                return true;
+    public vjc(boolean z) {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        TextPaint textPaint = new TextPaint(1);
+        this.b = textPaint;
+        this.c = new Path();
+        this.q = 1.0f;
+        this.e = z;
+        paint.setColor(-1);
+        textPaint.setColor(-1);
+        textPaint.setTextSize(gl.M(12.0f));
+        textPaint.setTextAlign(Paint.Align.CENTER);
+        this.c.reset();
+        int i = 0;
+        while (true) {
+            Path path = this.c;
+            if (i < 3) {
+                int[] iArr = r;
+                int i2 = i << 1;
+                if (i == 0) {
+                    path.moveTo(gl.M(iArr[i2]), gl.M(iArr[i2 + 1]));
+                } else {
+                    path.lineTo(gl.M(iArr[i2]), gl.M(iArr[i2 + 1]));
+                }
+                i++;
+            } else {
+                path.close();
+                return;
             }
-            this.h = -9223372036854775807L;
-            return false;
         }
+    }
+
+    public final void a() {
+        ujc ujcVar = this.n;
+        if (ujcVar != null) {
+            ujcVar.invalidate();
+        } else {
+            invalidateSelf();
+        }
+    }
+
+    public final void b(boolean z) {
+        boolean z2 = this.d;
+        if (z2 == z && this.h >= 1.0f && this.k) {
+            return;
+        }
+        if (z2 != z) {
+            this.o = 0L;
+            this.p = null;
+        }
+        this.d = z;
+        this.j = true;
+        this.h = 0.0f;
+        invalidateSelf();
     }
 
     public final void c(boolean z) {
-        long j;
-        this.i = z;
-        long j2 = this.c;
-        if (j2 > 0) {
-            this.k.getClass();
-            j = SystemClock.elapsedRealtime() + j2;
-        } else {
-            j = -9223372036854775807L;
+        if (this.k != z) {
+            this.k = z;
+            this.p = null;
+            this.o = 0L;
+            this.h = 0.0f;
         }
-        this.h = j;
     }
 
-    public final void d() {
-        xjc xjcVar;
-        this.d = true;
-        this.k.getClass();
-        this.g = ghc.T(SystemClock.elapsedRealtime());
-        akc akcVar = this.b;
-        akcVar.d = true;
-        akcVar.b();
-        if (!akcVar.b) {
-            DisplayManager displayManager = (DisplayManager) akcVar.a.getSystemService("display");
-            xjc xjcVar2 = null;
-            if (displayManager != null) {
-                try {
-                    Choreographer choreographer = Choreographer.getInstance();
-                    if (Build.VERSION.SDK_INT >= 33) {
-                        xjcVar = new zjc(choreographer, displayManager);
-                    } else {
-                        xjcVar = new xjc(choreographer, displayManager);
-                    }
-                    xjcVar2 = xjcVar;
-                } catch (RuntimeException e) {
-                    xkd.g("VideoFrameReleaseHelper", "Vsync sampling disabled due to platform error", e);
-                }
-            }
-            akcVar.c = xjcVar2;
-            akcVar.b = true;
-        }
-        xjc xjcVar3 = akcVar.c;
-        if (xjcVar3 != null) {
-            xjcVar3.a();
-        }
-        akcVar.c(false);
-    }
-
-    public final void e(int i) {
-        if (i != 0) {
-            if (i != 1) {
-                if (i == 2) {
-                    this.e = Math.min(this.e, 2);
-                } else {
-                    nmb.c();
-                    return;
-                }
-            } else {
-                this.e = 0;
-            }
-        } else {
-            this.e = 1;
-        }
-        this.b.b();
-    }
-
-    public final void f(Surface surface) {
-        boolean z;
-        if (surface != null) {
-            z = true;
-        } else {
-            z = false;
-        }
+    public final void d(boolean z) {
         this.l = z;
-        this.m = false;
-        akc akcVar = this.b;
-        if (akcVar.e != surface) {
-            akcVar.a();
-            akcVar.e = surface;
-            akcVar.c(true);
-        }
-        this.e = Math.min(this.e, 1);
+        a();
     }
 
-    public final void g(float f) {
-        boolean z;
-        if (f > 0.0f) {
-            z = true;
+    @Override
+    public final void draw(Canvas canvas) {
+        int v;
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        Rect bounds = getBounds();
+        int width = ((bounds.width() - gl.M(32.0f)) / 2) + bounds.left;
+        int height = ((bounds.height() - gl.M(32.0f)) / 2) + bounds.top;
+        if (this.d) {
+            v = mm9.f(16.0f, bounds.width() / 4, width);
         } else {
-            z = false;
+            v = mm9.v(16.0f, bounds.width() / 4, width);
         }
-        u1f.f(z);
-        if (f == this.j) {
-            return;
+        canvas.save();
+        if (this.e) {
+            Path path = this.f;
+            if (path == null) {
+                path = new Path();
+                this.f = path;
+            }
+            int i5 = bounds.left + (bounds.top << 8) + (bounds.bottom << 16) + (bounds.right << 24);
+            if (this.g != i5) {
+                path.reset();
+                RectF rectF = gl.P;
+                rectF.set(bounds);
+                this.f.addOval(rectF, Path.Direction.CCW);
+                this.g = i5;
+            }
+            canvas.clipPath(this.f);
+        } else {
+            canvas.clipRect(bounds.left, bounds.top, bounds.right, bounds.bottom);
         }
-        this.j = f;
-        akc akcVar = this.b;
-        akcVar.h = f;
-        akcVar.c(false);
+        boolean z = this.k;
+        TextPaint textPaint = this.b;
+        Paint paint = this.a;
+        if (!z) {
+            paint.setAlpha((int) (this.i * 80.0f));
+            textPaint.setAlpha((int) (this.i * 255.0f));
+        } else {
+            float f = this.h;
+            if (f <= 0.7f) {
+                paint.setAlpha((int) (Math.min(1.0f, f / 0.3f) * 80.0f));
+                textPaint.setAlpha((int) (Math.min(1.0f, this.h / 0.3f) * 255.0f));
+            } else {
+                paint.setAlpha((int) ((1.0f - ((f - 0.7f) / 0.3f)) * 80.0f));
+                textPaint.setAlpha((int) ((1.0f - ((this.h - 0.7f) / 0.3f)) * 255.0f));
+            }
+        }
+        int max = Math.max(bounds.width(), bounds.height()) / 4;
+        int i6 = 1;
+        if (this.d) {
+            i = -1;
+        } else {
+            i = 1;
+        }
+        canvas.drawCircle((max * i) + v, gl.M(16.0f) + height, Math.max(bounds.width(), bounds.height()) / 2, paint);
+        canvas.restore();
+        String str = this.p;
+        if (str != null) {
+            int M = gl.M(32.0f);
+            if (this.d) {
+                i6 = -1;
+            }
+            canvas.drawText(str, (M * i6) + v, gl.M(15.0f) + gl.M(32.0f) + height, textPaint);
+        }
+        canvas.save();
+        float f2 = this.q;
+        float f3 = v;
+        float f4 = height;
+        canvas.scale(f2, f2, f3, (gl.M(32.0f) / 2.0f) + f4);
+        if (this.d) {
+            canvas.rotate(180.0f, f3, (gl.M(32.0f) / 2) + height);
+        }
+        canvas.translate(f3, f4);
+        float f5 = this.h;
+        if (f5 <= 0.6f) {
+            if (f5 < 0.4f) {
+                i4 = Math.min(255, (int) ((f5 * 255.0f) / 0.2f));
+            } else {
+                i4 = (int) ((1.0f - ((f5 - 0.4f) / 0.2f)) * 255.0f);
+            }
+            if (!this.k) {
+                i4 = (int) (i4 * this.i);
+            }
+            paint.setAlpha(i4);
+            canvas.drawPath(this.c, paint);
+        }
+        canvas.translate(gl.M(18.0f), 0.0f);
+        float f6 = this.h;
+        if (f6 >= 0.2f && f6 <= 0.8f) {
+            float f7 = f6 - 0.2f;
+            if (f7 < 0.4f) {
+                i3 = Math.min(255, (int) ((f7 * 255.0f) / 0.2f));
+            } else {
+                i3 = (int) ((1.0f - ((f7 - 0.4f) / 0.2f)) * 255.0f);
+            }
+            if (!this.k) {
+                i3 = (int) (i3 * this.i);
+            }
+            paint.setAlpha(i3);
+            canvas.drawPath(this.c, paint);
+        }
+        canvas.translate(gl.M(18.0f), 0.0f);
+        float f8 = this.h;
+        if (f8 >= 0.4f && f8 <= 1.0f) {
+            float f9 = f8 - 0.4f;
+            if (f9 < 0.4f) {
+                i2 = Math.min(255, (int) ((f9 * 255.0f) / 0.2f));
+            } else {
+                i2 = (int) ((1.0f - ((f9 - 0.4f) / 0.2f)) * 255.0f);
+            }
+            if (!this.k) {
+                i2 = (int) (i2 * this.i);
+            }
+            paint.setAlpha(i2);
+            canvas.drawPath(this.c, paint);
+        }
+        canvas.restore();
+        if (this.j) {
+            long currentTimeMillis = System.currentTimeMillis();
+            long j = currentTimeMillis - this.m;
+            if (j > 17) {
+                j = 17;
+            }
+            this.m = currentTimeMillis;
+            float f10 = this.h;
+            if (f10 < 1.0f) {
+                float f11 = (((float) j) / 800.0f) + f10;
+                this.h = f11;
+                if (!this.k) {
+                    if (f11 >= 1.0f) {
+                        if (this.l) {
+                            this.h = 0.0f;
+                        } else {
+                            this.h = 1.0f;
+                        }
+                    }
+                } else if (f11 >= 1.0f) {
+                    this.h = 0.0f;
+                    this.j = false;
+                    this.o = 0L;
+                    this.p = null;
+                }
+                a();
+            }
+            if (!this.k) {
+                boolean z2 = this.l;
+                float f12 = this.i;
+                if (z2) {
+                    if (f12 != 1.0f) {
+                        this.i = f12 + 0.10666667f;
+                        a();
+                    }
+                } else if (f12 != 0.0f) {
+                    this.i = f12 - 0.10666667f;
+                    a();
+                }
+                float f13 = this.i;
+                if (f13 < 0.0f) {
+                    this.i = 0.0f;
+                } else if (f13 > 1.0f) {
+                    this.i = 1.0f;
+                }
+            }
+        }
+    }
+
+    public final void e(long j) {
+        this.o = j;
+        if (j >= 1000) {
+            this.p = ve6.G((int) (j / 1000), "Seconds", new Object[0]);
+        } else {
+            this.p = null;
+        }
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return gl.M(32.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return gl.M(32.0f);
+    }
+
+    @Override
+    public final int getMinimumHeight() {
+        return gl.M(32.0f);
+    }
+
+    @Override
+    public final int getMinimumWidth() {
+        return gl.M(32.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+        this.b.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

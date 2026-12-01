@@ -25,15 +25,15 @@ public final class ox0 implements ValueAnimator.AnimatorUpdateListener {
                 ((yx0) obj).s0(i2, intValue, intValue);
                 return;
             case 1:
-                tv3 tv3Var = (tv3) obj;
+                uv3 uv3Var = (uv3) obj;
                 float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                tv3Var.d.setTranslationY(floatValue);
+                uv3Var.d.setTranslationY(floatValue);
                 float f = 1.0f - (floatValue / i2);
-                tv3Var.V = f;
-                if (i2 > 0 && ((i = tv3Var.L) == 2 || i == 3)) {
-                    tv3Var.d.setAlpha(f);
+                uv3Var.V = f;
+                if (i2 > 0 && ((i = uv3Var.L) == 2 || i == 3)) {
+                    uv3Var.d.setAlpha(f);
                 }
-                tv3Var.c();
+                uv3Var.c();
                 return;
             case 2:
                 r rVar = (r) obj;
@@ -47,18 +47,18 @@ public final class ox0 implements ValueAnimator.AnimatorUpdateListener {
                 }
                 return;
             case 3:
-                ua9 ua9Var = (ua9) ((m42) obj).d;
-                ua9Var.b.put(i2, (Float) valueAnimator.getAnimatedValue());
-                ua9Var.d = true;
-                ua9Var.a.invalidate();
+                xa9 xa9Var = (xa9) ((m42) obj).d;
+                xa9Var.b.put(i2, (Float) valueAnimator.getAnimatedValue());
+                xa9Var.d = true;
+                xa9Var.a.invalidate();
                 return;
             case 4:
-                iua iuaVar = (iua) obj;
+                lua luaVar = (lua) obj;
                 float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                iuaVar.n = floatValue3;
-                iuaVar.setAlpha((int) ((1.0f - floatValue3) * i2));
-                iuaVar.p = true;
-                iuaVar.invalidateSelf();
+                luaVar.n = floatValue3;
+                luaVar.setAlpha((int) ((1.0f - floatValue3) * i2));
+                luaVar.p = true;
+                luaVar.invalidateSelf();
                 return;
             default:
                 yc2 yc2Var = (yc2) obj;

@@ -1,17 +1,32 @@
 package defpackage;
-public final class fzd implements dv7 {
-    public static final fzd a = new Object();
+public final class fzd implements x0e {
+    public x0e[] a;
 
-    static {
-        ksb.z(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, new jhd(1)), 2)), 3)));
+    @Override
+    public final boolean zza(Class cls) {
+        for (x0e x0eVar : this.a) {
+            if (x0eVar.zza(cls)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
+    public final o4e zzb(Class cls) {
+        x0e[] x0eVarArr;
+        String str;
+        for (x0e x0eVar : this.a) {
+            if (x0eVar.zza(cls)) {
+                return x0eVar.zzb(cls);
+            }
         }
-        throw new ClassCastException();
+        String name = cls.getName();
+        if (name.length() != 0) {
+            str = "No factory is available for message type: ".concat(name);
+        } else {
+            str = new String("No factory is available for message type: ");
+        }
+        throw new UnsupportedOperationException(str);
     }
 }

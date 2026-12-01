@@ -1,23 +1,30 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-public final class b5c implements phc {
-    public final byte a;
+import org.telegram.tgnet.TLRPC;
+public final class b5c extends ja {
+    public final TLRPC.TL_forumTopic c;
 
-    @Override
-    public final void a(Object obj) {
-        switch (this.a) {
-            case 0:
-                View view = (View) obj;
-                if (view instanceof l5c) {
-                    ((l5c) view).a(true);
-                    return;
-                }
-                return;
-            default:
-                ArrayList arrayList = (ArrayList) obj;
-                return;
+    public b5c(int i, TLRPC.TL_forumTopic tL_forumTopic) {
+        super(i, false);
+        this.c = tL_forumTopic;
+    }
+
+    public final boolean equals(Object obj) {
+        TLRPC.TL_forumTopic tL_forumTopic;
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || b5c.class != obj.getClass()) {
+            return false;
+        }
+        b5c b5cVar = (b5c) obj;
+        if (this.a != b5cVar.a) {
+            return false;
+        }
+        TLRPC.TL_forumTopic tL_forumTopic2 = this.c;
+        if (tL_forumTopic2 == null || (tL_forumTopic = b5cVar.c) == null || tL_forumTopic2.id == tL_forumTopic.id) {
+            return true;
+        }
+        return false;
     }
 }

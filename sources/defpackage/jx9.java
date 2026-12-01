@@ -1,3 +1,6 @@
 package defpackage;
-public final class jx9 extends i33 {
+
+import android.os.Parcelable;
+public interface jx9 extends Parcelable {
+    public static final String NULL = "SAFE_PARCELABLE_NULL_STRING";
 }

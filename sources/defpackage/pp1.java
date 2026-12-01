@@ -13,8 +13,8 @@ public abstract class pp1 {
         return i2 - (drawable.getIntrinsicWidth() / i);
     }
 
-    public static boolean a(z77 z77Var) {
-        if (z77Var != null && z77.B0(z77Var.k) == 1271266957) {
+    public static boolean a(a87 a87Var) {
+        if (a87Var != null && a87.B0(a87Var.k) == 1271266957) {
             return true;
         }
         return false;
@@ -55,11 +55,11 @@ public abstract class pp1 {
         return (drawable.getIntrinsicHeight() / i) + i2;
     }
 
-    public static rua j(float f, float f2, float f3) {
-        rua ruaVar = new rua(f);
-        ruaVar.b(f2);
-        ruaVar.a(f3);
-        return ruaVar;
+    public static uua j(float f, float f2, float f3) {
+        uua uuaVar = new uua(f);
+        uuaVar.b(f2);
+        uuaVar.a(f3);
+        return uuaVar;
     }
 
     public static SharedPreferences k(StringBuilder sb, int i, Context context, int i2) {
@@ -68,7 +68,7 @@ public abstract class pp1 {
     }
 
     public static Integer l(int i, ArrayList arrayList, int i2, ArrayList arrayList2, int i3) {
-        arrayList.add(ue6.M0(i, null));
+        arrayList.add(ve6.M0(i, null));
         arrayList2.add(Integer.valueOf(i2));
         return Integer.valueOf(i3);
     }
@@ -82,11 +82,11 @@ public abstract class pp1 {
     }
 
     public static void o(int i, String str, ArrayList arrayList) {
-        arrayList.add(cdc.u(ue6.M0(i, str)));
+        arrayList.add(fdc.v(ve6.M0(i, str)));
     }
 
     public static void p(int i, ArrayList arrayList, ArrayList arrayList2, Integer num) {
-        arrayList.add(ue6.M0(i, null));
+        arrayList.add(ve6.M0(i, null));
         arrayList2.add(num);
     }
 
@@ -95,13 +95,13 @@ public abstract class pp1 {
         hashMap.put(str2, Integer.valueOf(i2));
     }
 
-    public static void r(a4d a4dVar) {
-        rg9.a().getClass();
-        rg9.b(a4dVar);
+    public static void r(d4d d4dVar) {
+        ug9.a().getClass();
+        ug9.b(d4dVar);
     }
 
     public static void s(String str, String str2, String str3) {
-        xkd.f(str3, str + str2);
+        ald.f(str3, str + str2);
     }
 
     public static boolean t(String str) {

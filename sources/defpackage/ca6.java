@@ -4,10 +4,10 @@ import android.graphics.RectF;
 public final class ca6 implements Comparable {
     public final Object a;
     public int b;
-    public final aic c;
-    public final aic d;
-    public final bic e;
-    public final aic f;
+    public final dic c;
+    public final dic d;
+    public final eic e;
+    public final dic f;
     public boolean h = false;
 
     public ca6(int i, Object obj, boolean z) {
@@ -19,10 +19,10 @@ public final class ca6 implements Comparable {
         } else {
             f = 0.0f;
         }
-        this.d = new aic(f);
-        this.c = new aic(i);
-        this.e = new bic();
-        this.f = new aic(0.0f);
+        this.d = new dic(f);
+        this.c = new dic(i);
+        this.e = new eic();
+        this.f = new dic(0.0f);
         a(false);
     }
 
@@ -32,20 +32,20 @@ public final class ca6 implements Comparable {
         this.e.c(z);
         this.f.c(z);
         Object obj = this.a;
-        if (obj instanceof bic) {
-            ((bic) obj).c(z);
+        if (obj instanceof eic) {
+            ((eic) obj).c(z);
         }
     }
 
     public final RectF b() {
-        bic bicVar = this.e;
-        RectF rectF = bicVar.e;
-        rectF.set(bicVar.a.a, bicVar.b.a, bicVar.c.a, bicVar.d.a);
+        eic eicVar = this.e;
+        RectF rectF = eicVar.e;
+        rectF.set(eicVar.a.a, eicVar.b.a, eicVar.c.a, eicVar.d.a);
         return rectF;
     }
 
     public final float c() {
-        return xye.a(this.d.a, 0.0f, 1.0f);
+        return aze.a(this.d.a, 0.0f, 1.0f);
     }
 
     @Override

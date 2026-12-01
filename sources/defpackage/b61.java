@@ -64,7 +64,7 @@ public final class b61 {
             }
             return j;
         }
-        te6.j("Can not readByte more then 64 bit");
+        ue6.j("Can not readByte more then 64 bit");
         return 0L;
     }
 

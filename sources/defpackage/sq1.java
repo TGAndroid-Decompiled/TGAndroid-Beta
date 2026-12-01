@@ -14,10 +14,10 @@ public final class sq1 extends AnimatorListenerAdapter {
     public final Object d;
     public final Object e;
 
-    public sq1(cc2 cc2Var, vc9 vc9Var, int i, View view) {
+    public sq1(cc2 cc2Var, yc9 yc9Var, int i, View view) {
         this.a = (byte) 1;
         this.e = cc2Var;
-        this.c = vc9Var;
+        this.c = yc9Var;
         this.b = i;
         this.d = view;
     }
@@ -79,73 +79,73 @@ public final class sq1 extends AnimatorListenerAdapter {
             case 1:
                 animator.removeAllListeners();
                 cc2 cc2Var = (cc2) obj3;
-                vc9 vc9Var = (vc9) obj2;
-                cc2Var.W(vc9Var.a);
-                View view = vc9Var.a;
+                yc9 yc9Var = (yc9) obj2;
+                cc2Var.W(yc9Var.a);
+                View view = yc9Var.a;
                 if (view instanceof yc2) {
                     yc2 yc2Var = (yc2) view;
                     if (yc2Var.Bb) {
                         yc2Var.Bb = false;
                         yc2Var.setVisibility(0);
                     }
-                    u77 currentMessagesGroup = yc2Var.getCurrentMessagesGroup();
+                    v77 currentMessagesGroup = yc2Var.getCurrentMessagesGroup();
                     if (currentMessagesGroup != null) {
-                        t77 t77Var = currentMessagesGroup.m;
-                        t77Var.n = 1.0f;
-                        t77Var.h = 0.0f;
-                        t77Var.f = 0.0f;
-                        t77Var.g = 0.0f;
-                        t77Var.e = 0.0f;
-                        t77Var.j = false;
+                        u77 u77Var = currentMessagesGroup.m;
+                        u77Var.n = 1.0f;
+                        u77Var.h = 0.0f;
+                        u77Var.f = 0.0f;
+                        u77Var.g = 0.0f;
+                        u77Var.e = 0.0f;
+                        u77Var.j = false;
                     }
                 }
-                if (cc2Var.z.remove(vc9Var)) {
-                    cc2Var.v(vc9Var);
+                if (cc2Var.z.remove(yc9Var)) {
+                    cc2Var.v(yc9Var);
                     cc2Var.G();
                     return;
                 }
                 return;
             case 2:
-                ny4 ny4Var = (ny4) obj3;
-                ny4Var.d0 = null;
+                oy4 oy4Var = (oy4) obj3;
+                oy4Var.d0 = null;
                 LinearLayout linearLayout = (LinearLayout) obj2;
-                ny4Var.f.removeView(linearLayout);
+                oy4Var.f.removeView(linearLayout);
                 linearLayout.setTranslationX(0.0f);
                 linearLayout.setAlpha(1.0f);
                 LinearLayout linearLayout2 = (LinearLayout) obj;
                 linearLayout2.setTranslationX(0.0f);
                 linearLayout2.setTranslationY(0.0f);
                 linearLayout2.setAlpha(1.0f);
-                ny4Var.h.scrollTo(0, this.b);
-                ny4Var.E.set(ny4Var.f0);
-                ny4Var.requestLayout();
-                ny4Var.invalidate();
+                oy4Var.h.scrollTo(0, this.b);
+                oy4Var.E.set(oy4Var.f0);
+                oy4Var.requestLayout();
+                oy4Var.invalidate();
                 return;
             case 3:
-                y16 y16Var = (y16) obj3;
-                y16Var.W0 = y16Var.X0;
-                y16Var.X0 = -1;
-                y16Var.V0.invalidate();
+                z16 z16Var = (z16) obj3;
+                z16Var.W0 = z16Var.X0;
+                z16Var.X0 = -1;
+                z16Var.V0.invalidate();
                 ViewGroup viewGroup = (ViewGroup) obj2;
                 if (viewGroup != null && ((ViewGroup) obj) != null) {
                     viewGroup.setVisibility(8);
                 }
-                if (animator == y16Var.Z0) {
-                    y16Var.Z0 = null;
+                if (animator == z16Var.Z0) {
+                    z16Var.Z0 = null;
                     return;
                 }
                 return;
             default:
-                i18 i18Var = (i18) obj3;
-                i18Var.O0 = i18Var.P0;
-                i18Var.P0 = -1;
-                i18Var.M0.invalidate();
+                l18 l18Var = (l18) obj3;
+                l18Var.O0 = l18Var.P0;
+                l18Var.P0 = -1;
+                l18Var.M0.invalidate();
                 ViewGroup viewGroup2 = (ViewGroup) obj2;
                 if (viewGroup2 != null && ((ViewGroup) obj) != null) {
                     viewGroup2.setVisibility(8);
                 }
-                if (animator == i18Var.R0) {
-                    i18Var.R0 = null;
+                if (animator == l18Var.R0) {
+                    l18Var.R0 = null;
                     return;
                 }
                 return;
@@ -165,7 +165,7 @@ public final class sq1 extends AnimatorListenerAdapter {
             case 0:
                 super.onAnimationStart(animator);
                 i = ((e) ((ov1) obj3)).currentAccount;
-                this.b = kr7.f(i).p(null, this.b, true);
+                this.b = nr7.f(i).p(null, this.b, true);
                 return;
             case 1:
                 return;
@@ -174,39 +174,39 @@ public final class sq1 extends AnimatorListenerAdapter {
                 super.onAnimationStart(animator);
                 return;
             case 3:
-                y16 y16Var = (y16) obj2;
-                l18 l18Var = y16Var.b1;
+                z16 z16Var = (z16) obj2;
+                o18 o18Var = z16Var.b1;
                 if (((ViewGroup) obj) != null && (viewGroup = (ViewGroup) obj3) != null) {
                     viewGroup.setVisibility(0);
                 }
                 if (this.b == 2) {
-                    y16Var.setTextWeightRange(y16Var.I0);
+                    z16Var.setTextWeightRange(z16Var.I0);
                     return;
                 }
-                h11 currentBrush = y16Var.M0.getCurrentBrush();
+                h11 currentBrush = z16Var.M0.getCurrentBrush();
                 if (!(currentBrush instanceof b11) && !(currentBrush instanceof d11)) {
-                    l18Var.b(0.05f, 1.0f);
+                    o18Var.b(0.05f, 1.0f);
                     return;
                 } else {
-                    l18Var.b(0.4f, 1.75f);
+                    o18Var.b(0.4f, 1.75f);
                     return;
                 }
             case 4:
-                i18 i18Var = (i18) obj2;
-                l18 l18Var2 = i18Var.T0;
+                l18 l18Var = (l18) obj2;
+                o18 o18Var2 = l18Var.T0;
                 if (((ViewGroup) obj) != null && (viewGroup2 = (ViewGroup) obj3) != null) {
                     viewGroup2.setVisibility(0);
                 }
                 if (this.b == 2) {
-                    i18Var.setTextWeightRange(i18Var.z0);
+                    l18Var.setTextWeightRange(l18Var.z0);
                     return;
                 }
-                h11 currentBrush2 = i18Var.E0.getCurrentBrush();
+                h11 currentBrush2 = l18Var.E0.getCurrentBrush();
                 if (!(currentBrush2 instanceof b11) && !(currentBrush2 instanceof d11)) {
-                    l18Var2.b(0.05f, 1.0f);
+                    o18Var2.b(0.05f, 1.0f);
                     return;
                 } else {
-                    l18Var2.b(0.4f, 1.75f);
+                    o18Var2.b(0.4f, 1.75f);
                     return;
                 }
         }

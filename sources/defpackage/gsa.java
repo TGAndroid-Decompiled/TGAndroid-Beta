@@ -1,40 +1,84 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class gsa implements Runnable {
-    public final byte a;
-    public final TLRPC.Document b;
-    public final int c;
-    public final z77 d;
-    public final yc2 e;
-    public final TLRPC.TL_messages_stickerSet f;
+import java.util.ArrayList;
+import java.util.Collections;
+public final class gsa {
+    public static final esa g = new esa((byte) 0);
+    public static final esa h = new esa((byte) 1);
+    public int d;
+    public int e;
+    public int f;
+    public final fsa[] b = new fsa[5];
+    public final ArrayList a = new ArrayList();
+    public int c = -1;
 
-    public gsa(TLRPC.Document document, int i, z77 z77Var, yc2 yc2Var, TLRPC.TL_messages_stickerSet tL_messages_stickerSet, byte b) {
-        this.a = b;
-        this.b = document;
-        this.c = i;
-        this.d = z77Var;
-        this.e = yc2Var;
-        this.f = tL_messages_stickerSet;
+    public final void a(float f, int i) {
+        fsa fsaVar;
+        int i2 = this.c;
+        ArrayList arrayList = this.a;
+        if (i2 != 1) {
+            Collections.sort(arrayList, g);
+            this.c = 1;
+        }
+        int i3 = this.f;
+        fsa[] fsaVarArr = this.b;
+        if (i3 > 0) {
+            int i4 = i3 - 1;
+            this.f = i4;
+            fsaVar = fsaVarArr[i4];
+        } else {
+            fsaVar = new Object();
+        }
+        int i5 = this.d;
+        this.d = i5 + 1;
+        fsaVar.a = i5;
+        fsaVar.b = i;
+        fsaVar.c = f;
+        arrayList.add(fsaVar);
+        this.e += i;
+        while (true) {
+            int i6 = this.e;
+            if (i6 > 2000) {
+                int i7 = i6 - 2000;
+                fsa fsaVar2 = (fsa) arrayList.get(0);
+                int i8 = fsaVar2.b;
+                if (i8 <= i7) {
+                    this.e -= i8;
+                    arrayList.remove(0);
+                    int i9 = this.f;
+                    if (i9 < 5) {
+                        this.f = i9 + 1;
+                        fsaVarArr[i9] = fsaVar2;
+                    }
+                } else {
+                    fsaVar2.b = i8 - i7;
+                    this.e -= i7;
+                }
+            } else {
+                return;
+            }
+        }
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = this.f;
-        yc2 yc2Var = this.e;
-        z77 z77Var = this.d;
+    public final float b() {
         int i = this.c;
-        TLRPC.Document document = this.b;
-        switch (b) {
-            case 0:
-                sr3.q(i).a(ud4.s(null, document), z77Var, yc2Var);
-                ud4.H(i).Z(document, tL_messages_stickerSet, 1, 1);
-                return;
-            default:
-                sr3.q(i).a(ud4.s(null, document), z77Var, yc2Var);
-                ud4.H(i).Z(document, tL_messages_stickerSet, 1, 1);
-                return;
+        ArrayList arrayList = this.a;
+        if (i != 0) {
+            Collections.sort(arrayList, h);
+            this.c = 0;
         }
+        float f = 0.5f * this.e;
+        int i2 = 0;
+        for (int i3 = 0; i3 < arrayList.size(); i3++) {
+            fsa fsaVar = (fsa) arrayList.get(i3);
+            i2 += fsaVar.b;
+            if (i2 >= f) {
+                return fsaVar.c;
+            }
+        }
+        if (arrayList.isEmpty()) {
+            return Float.NaN;
+        }
+        return ((fsa) m00.g(1, arrayList)).c;
     }
 }

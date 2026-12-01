@@ -1,34 +1,17 @@
 package defpackage;
 public final class lu5 {
-    public final int a;
-    public final int b;
+    public volatile boolean a;
+    public volatile int b;
 
-    public lu5(int i, int i2) {
-        this.a = i;
-        this.b = i2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && lu5.class == obj.getClass()) {
-            lu5 lu5Var = (lu5) obj;
-            if (this.a == lu5Var.a && this.b == lu5Var.b) {
-                return true;
+    public final int a() {
+        if (!this.a) {
+            synchronized (this) {
+                if (!this.a) {
+                    this.b = wga.a.getInt("round_video_video_bitrate", 1200000);
+                    this.a = true;
+                }
             }
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return (this.a * 31) + this.b;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("IntSize(");
-        sb.append(this.a);
-        sb.append(", ");
-        return jm9.k(sb, this.b, ")");
+        return this.b;
     }
 }

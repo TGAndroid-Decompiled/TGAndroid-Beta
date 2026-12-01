@@ -1,37 +1,55 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-public final class mq9 extends ViewGroup {
-    public final int a;
-    public final nq9 b;
+import android.graphics.Rect;
+import android.text.Layout;
+import org.telegram.tgnet.tl.TL_iv;
+public final class mq9 implements orb {
+    public final Layout a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final TL_iv.pageTableCell e;
 
-    public mq9(nq9 nq9Var, Context context) {
-        super(context);
-        this.b = nq9Var;
-        this.a = gl.M(16.0f);
-        setClipChildren(false);
-        setClipToPadding(false);
+    public mq9(Layout layout, int i, int i2, int i3, TL_iv.pageTableCell pagetablecell) {
+        this.a = layout;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = pagetablecell;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        pq9 pq9Var = this.b.w;
-        int measuredWidth = pq9Var.getMeasuredWidth();
-        int measuredHeight = pq9Var.getMeasuredHeight();
-        int i5 = this.a;
-        pq9Var.layout(-i5, 0, measuredWidth - i5, measuredHeight);
+    public final Layout a() {
+        return this.a;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int i3 = this.a;
-        int max = Math.max(0, size + i3);
-        pq9 pq9Var = this.b.w;
-        pq9Var.measure(View.MeasureSpec.makeMeasureSpec(max, Integer.MIN_VALUE), i2);
-        int measuredWidth = pq9Var.getMeasuredWidth();
-        setMeasuredDimension(Math.max(0, measuredWidth - i3), pq9Var.getMeasuredHeight());
+    public final Rect c() {
+        return null;
+    }
+
+    @Override
+    public final CharSequence getPrefix() {
+        return null;
+    }
+
+    @Override
+    public final int getRow() {
+        return this.d;
+    }
+
+    @Override
+    public final CharSequence getText() {
+        return dob.h(this.e);
+    }
+
+    @Override
+    public final int getX() {
+        return this.b;
+    }
+
+    @Override
+    public final int getY() {
+        return this.c;
     }
 }

@@ -1,8 +1,8 @@
 package defpackage;
 
 import android.view.View;
-public final class jg1 extends w2f {
-    public z77 a;
+public final class jg1 extends z2f {
+    public a87 a;
     public int b = 0;
     public boolean c = true;
     public int d = 0;
@@ -15,10 +15,10 @@ public final class jg1 extends w2f {
 
     @Override
     public final void a() {
-        z77 z77Var = this.a;
+        a87 a87Var = this.a;
         kg1 kg1Var = this.f;
-        if (z77Var != null) {
-            int indexOf = kg1Var.q0.indexOf(z77Var) + kg1Var.F.f;
+        if (a87Var != null) {
+            int indexOf = kg1Var.q0.indexOf(a87Var) + kg1Var.F.f;
             if (indexOf >= 0) {
                 kg1Var.y.h1(indexOf, this.e, false);
             }

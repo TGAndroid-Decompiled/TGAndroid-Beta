@@ -1,19 +1,34 @@
 package defpackage;
 
-import java.io.FileDescriptor;
-import java.io.PrintWriter;
-public interface fcd {
-    void a();
+import j$.util.Objects;
+import java.util.Set;
+public final class fcd implements qg0 {
+    public final t25 a;
+    public final go b;
+    public xl5 c;
+    public Set d;
+    public boolean e;
+    public final d35 f;
 
-    boolean b(bed bedVar);
+    public fcd(d35 d35Var, t25 t25Var, go goVar) {
+        Objects.requireNonNull(d35Var);
+        this.f = d35Var;
+        this.c = null;
+        this.d = null;
+        this.e = false;
+        this.a = t25Var;
+        this.b = goVar;
+    }
 
-    ug0 c(ug0 ug0Var);
+    @Override
+    public final void a(zt2 zt2Var) {
+        this.f.y.post(new dwd((Object) this, (Object) zt2Var, false, (byte) 12));
+    }
 
-    void d();
-
-    void e(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr);
-
-    void f();
-
-    boolean g();
+    public final void b(zt2 zt2Var) {
+        dcd dcdVar = (dcd) this.f.s.get(this.b);
+        if (dcdVar != null) {
+            dcdVar.k(zt2Var);
+        }
+    }
 }

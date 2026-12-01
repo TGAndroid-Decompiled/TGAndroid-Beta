@@ -1,17 +1,4 @@
 package defpackage;
-public final class evd implements dv7 {
-    public static final evd a = new Object();
-
-    static {
-        ksb.z(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, new jhd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+public abstract class evd {
+    public static final ha4[] a = {new ha4("name_ulr_private", 1), new ha4("name_sleep_segment_request", 1), new ha4("get_last_activity_feature_id", 1), new ha4("support_context_feature_id", 1), new ha4("get_current_location", 2), new ha4("get_last_location_with_request", 1), new ha4("set_mock_mode_with_callback", 1), new ha4("set_mock_location_with_callback", 1), new ha4("inject_location_with_callback", 1), new ha4("location_updates_with_callback", 1), new ha4("use_safe_parcelable_in_intents", 1)};
 }

@@ -1,35 +1,104 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class ly3 extends tpe {
-    public final sj a;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import android.widget.PopupWindow;
+import java.lang.reflect.Field;
+public final class ly3 extends PopupWindow {
+    public static Field f;
+    public static final e8 g = new Object();
+    public ViewTreeObserver.OnScrollChangedListener a;
+    public ViewTreeObserver b;
+    public final ky3 c;
+    public boolean d;
+    public final int e;
 
-    public ly3(sj sjVar) {
-        this.a = sjVar;
-    }
-
-    @Override
-    public final void a(Throwable th) {
-        ((py3) this.a.b).d(th);
-    }
-
-    @Override
-    public final void b(oda odaVar) {
-        sj sjVar = this.a;
-        sjVar.c = odaVar;
-        sjVar.a = new ni2((oda) sjVar.c, new tk2((byte) 19), ((py3) sjVar.b).h);
-        py3 py3Var = (py3) sjVar.b;
-        ArrayList arrayList = new ArrayList();
-        py3Var.a.writeLock().lock();
-        try {
-            py3Var.c = (byte) 1;
-            arrayList.addAll(py3Var.b);
-            py3Var.b.clear();
-            py3Var.a.writeLock().unlock();
-            py3Var.d.post(new ny3(arrayList, py3Var.c, null));
-        } catch (Throwable th) {
-            py3Var.a.writeLock().unlock();
-            throw th;
+    public ly3(ky3 ky3Var) {
+        super(ky3Var);
+        float f2;
+        if (gl.P1()) {
+            f2 = 40.0f;
+        } else {
+            f2 = 32.0f;
         }
+        this.e = gl.M(f2);
+        this.c = ky3Var;
+        setOutsideTouchable(true);
+        setClippingEnabled(true);
+        setInputMethodMode(2);
+        setSoftInputMode(0);
+        ky3Var.setFocusableInTouchMode(true);
+        ky3Var.setOnKeyListener(new w6(this, (byte) 3));
+    }
+
+    public final void a(View view) {
+        ViewTreeObserver viewTreeObserver;
+        if (this.a != null) {
+            if (view.getWindowToken() != null) {
+                viewTreeObserver = view.getViewTreeObserver();
+            } else {
+                viewTreeObserver = null;
+            }
+            ViewTreeObserver viewTreeObserver2 = this.b;
+            if (viewTreeObserver != viewTreeObserver2) {
+                if (viewTreeObserver2 != null && viewTreeObserver2.isAlive()) {
+                    this.b.removeOnScrollChangedListener(this.a);
+                }
+                this.b = viewTreeObserver;
+                if (viewTreeObserver != null) {
+                    viewTreeObserver.addOnScrollChangedListener(this.a);
+                }
+            }
+        }
+    }
+
+    @Override
+    public final void dismiss() {
+        ViewTreeObserver viewTreeObserver;
+        setFocusable(false);
+        try {
+            super.dismiss();
+        } catch (Exception unused) {
+        }
+        if (this.a != null && (viewTreeObserver = this.b) != null) {
+            if (viewTreeObserver.isAlive()) {
+                this.b.removeOnScrollChangedListener(this.a);
+            }
+            this.b = null;
+        }
+    }
+
+    @Override
+    public final void showAsDropDown(View view, int i, int i2) {
+        try {
+            super.showAsDropDown(view, i, i2);
+            a(view);
+        } catch (Exception e) {
+            ae4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void showAtLocation(View view, int i, int i2, int i3) {
+        ViewTreeObserver viewTreeObserver;
+        super.showAtLocation(view, i, i2, i3);
+        if (this.a != null && (viewTreeObserver = this.b) != null) {
+            if (viewTreeObserver.isAlive()) {
+                this.b.removeOnScrollChangedListener(this.a);
+            }
+            this.b = null;
+        }
+    }
+
+    @Override
+    public final void update(View view, int i, int i2, int i3, int i4) {
+        super.update(view, i, i2, i3, i4);
+        a(view);
+    }
+
+    @Override
+    public final void update(View view, int i, int i2) {
+        super.update(view, i, i2);
+        a(view);
     }
 }

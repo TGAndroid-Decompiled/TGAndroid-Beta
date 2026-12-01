@@ -35,7 +35,7 @@ public final class gs0 implements Runnable {
                 }
                 return;
             case 2:
-                ((fv3) obj).requestFocus();
+                ((gv3) obj).requestFocus();
                 return;
             case 3:
                 y01.u(((uv0) obj).b.e.getContext(), "https://play.google.com/store/apps/details?id=com.google.android.webview");
@@ -56,7 +56,7 @@ public final class gs0 implements Runnable {
                     yx0Var.F();
                     return;
                 } catch (Exception e) {
-                    zd4.g(e, true);
+                    ae4.g(e, true);
                     return;
                 }
             case 7:
@@ -64,13 +64,13 @@ public final class gs0 implements Runnable {
                     ((rx0) obj).b.F();
                     return;
                 } catch (Exception e2) {
-                    zd4.g(e2, true);
+                    ae4.g(e2, true);
                     return;
                 }
             case 8:
                 py0 py0Var = (py0) obj;
-                if (py0Var.mo24d() != null) {
-                    py0Var.mo24d().setDrawingFromOverlay(true);
+                if (py0Var.mo22d() != null) {
+                    py0Var.mo22d().setDrawingFromOverlay(true);
                     return;
                 }
                 return;
@@ -108,11 +108,11 @@ public final class gs0 implements Runnable {
                 ArrayList d1 = gl.d1();
                 File file = (File) d1.get(0);
                 file.getAbsolutePath();
-                if (!TextUtils.isEmpty(sja.e0)) {
+                if (!TextUtils.isEmpty(vja.e0)) {
                     int size = d1.size();
                     for (int i = 0; i < size; i++) {
                         File file2 = (File) d1.get(i);
-                        if (file2.getAbsolutePath().startsWith(sja.e0) && file2.canWrite()) {
+                        if (file2.getAbsolutePath().startsWith(vja.e0) && file2.canWrite()) {
                             file = file2;
                         }
                     }
@@ -122,7 +122,7 @@ public final class gs0 implements Runnable {
                     gl.d3(new kq0(statFs.getBlockCountLong(), statFs.getBlockSizeLong(), statFs.getAvailableBlocksLong(), o92Var));
                     return;
                 } catch (Exception e3) {
-                    zd4.g(e3, true);
+                    ae4.g(e3, true);
                     return;
                 }
             case 15:
@@ -202,7 +202,7 @@ public final class gs0 implements Runnable {
                     bg1Var.W = -1;
                 }
                 if (r11.a) {
-                    zd4.b("admin logs chatItemAnimator enable notifications");
+                    ae4.b("admin logs chatItemAnimator enable notifications");
                     return;
                 }
                 return;

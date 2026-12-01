@@ -1,15 +1,27 @@
 package defpackage;
-public final class ul7 implements phc {
+public final class ul7 implements Runnable {
     public final byte a;
-    public final Object b;
+    public final bm7 b;
 
-    public ul7(Object obj, byte b) {
+    public ul7(bm7 bm7Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = bm7Var;
     }
 
     @Override
-    public final void a(java.lang.Object r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ul7.a(java.lang.Object):void");
+    public final void run() {
+        byte b = this.a;
+        bm7 bm7Var = this.b;
+        switch (b) {
+            case 0:
+                bm7Var.dismiss();
+                return;
+            case 1:
+                bm7Var.W0(true, false);
+                return;
+            default:
+                bm7Var.W0(true, false);
+                return;
+        }
     }
 }

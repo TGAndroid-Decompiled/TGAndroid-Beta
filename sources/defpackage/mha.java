@@ -1,33 +1,45 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
-import org.telegram.messenger.Utilities;
+import android.graphics.Color;
+import android.opengl.GLES20;
+import java.util.HashMap;
 public final class mha {
-    public final uc a;
-    public final long b;
-    public final float c;
-    public final float d;
-    public final float e;
+    public int a;
+    public HashMap b;
 
-    public mha(View view) {
-        uc ucVar = new uc(view, (byte) 6);
-        this.b = System.currentTimeMillis();
-        this.a = ucVar;
-        e9d e9dVar = Utilities.c;
-        this.c = gl.S1(5.0f, 9.0f, Utilities.l(e9dVar.nextFloat()));
-        this.d = gl.S1(2.5f, 5.0f, Utilities.l(e9dVar.nextFloat()));
-        this.e = gl.S1(2.5f, 5.2f, Utilities.l(e9dVar.nextFloat()));
+    public static void a(int i, int i2) {
+        GLES20.glUniform4f(i, Color.red(i2) / 255.0f, Color.green(i2) / 255.0f, Color.blue(i2) / 255.0f, Color.alpha(i2) / 255.0f);
     }
 
-    public final void a(Canvas canvas, float f) {
-        float currentTimeMillis = ((float) (System.currentTimeMillis() - this.b)) / 1000.0f;
-        canvas.translate(0.0f, 0.0f);
-        canvas.rotate(((float) Math.sin(this.c * currentTimeMillis * 3.141592653589793d)) * 1.0f * f);
-        canvas.translate(((float) Math.cos(this.d * currentTimeMillis * 3.141592653589793d)) * gl.M(0.5f) * f, ((float) Math.sin(currentTimeMillis * this.e * 3.141592653589793d)) * gl.M(0.5f) * f);
-        canvas.translate(-0.0f, -0.0f);
-        if (f > 0.0f) {
-            this.a.run();
+    public static c59 b(int i, String str) {
+        int glCreateShader = GLES20.glCreateShader(i);
+        GLES20.glShaderSource(glCreateShader, str);
+        GLES20.glCompileShader(glCreateShader);
+        int[] iArr = new int[1];
+        GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
+        if (iArr[0] == 0 && r11.a) {
+            ae4.d(GLES20.glGetShaderInfoLog(glCreateShader));
         }
+        int i2 = iArr[0];
+        c59 c59Var = new c59((byte) 5);
+        c59Var.b = glCreateShader;
+        c59Var.c = i2;
+        return c59Var;
+    }
+
+    public static void c(int i, int i2, int i3) {
+        if (i != 0) {
+            GLES20.glDeleteShader(i);
+        }
+        if (i2 != 0) {
+            GLES20.glDeleteShader(i2);
+        }
+        if (i3 != 0) {
+            GLES20.glDeleteProgram(i);
+        }
+    }
+
+    public final int d(String str) {
+        return ((Integer) this.b.get(str)).intValue();
     }
 }

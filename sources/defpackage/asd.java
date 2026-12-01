@@ -1,34 +1,17 @@
 package defpackage;
+public final class asd implements gv7 {
+    public static final asd a = new Object();
 
-import j$.util.Objects;
-import java.util.AbstractMap;
-public final class asd extends lpd {
-    public final hsd c;
-
-    public asd(hsd hsdVar) {
-        this.c = hsdVar;
+    static {
+        nsb.z(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, new mhd(1)), 2)), 3)));
     }
 
     @Override
-    public final Object get(int i) {
-        hsd hsdVar = this.c;
-        naf.a(i, hsdVar.e);
-        Object[] objArr = hsdVar.d;
-        int i2 = i << 1;
-        Object obj = objArr[i2];
-        Objects.requireNonNull(obj);
-        Object obj2 = objArr[i2 + 1];
-        Objects.requireNonNull(obj2);
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
-    }
-
-    @Override
-    public final boolean l() {
-        return true;
-    }
-
-    @Override
-    public final int size() {
-        return this.c.e;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

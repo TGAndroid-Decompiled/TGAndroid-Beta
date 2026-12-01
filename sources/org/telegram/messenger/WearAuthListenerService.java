@@ -9,13 +9,13 @@ import android.util.Log;
 public class WearAuthListenerService extends Service implements ch1 {
     public static final int r = 0;
     public ComponentName a;
-    public zcf b;
-    public mfd c;
+    public cdf b;
+    public pfd c;
     public Intent d;
     public Looper e;
     public boolean h;
     public final Object f = new Object();
-    public final hmd n = new hmd(new Object());
+    public final kmd n = new kmd(new Object());
 
     @Override
     public final android.os.IBinder onBind(android.content.Intent r4) {
@@ -36,11 +36,11 @@ public class WearAuthListenerService extends Service implements ch1 {
             looper = handlerThread.getLooper();
             this.e = looper;
         }
-        this.b = new zcf(this, looper);
+        this.b = new cdf(this, looper);
         Intent intent = new Intent("com.google.android.gms.wearable.BIND_LISTENER");
         this.d = intent;
         intent.setComponent(this.a);
-        this.c = new mfd(this);
+        this.c = new pfd(this);
     }
 
     @Override
@@ -50,10 +50,10 @@ public class WearAuthListenerService extends Service implements ch1 {
         }
         synchronized (this.f) {
             this.h = true;
-            zcf zcfVar = this.b;
-            if (zcfVar != null) {
-                zcfVar.getLooper().quit();
-                zcfVar.a("quit");
+            cdf cdfVar = this.b;
+            if (cdfVar != null) {
+                cdfVar.getLooper().quit();
+                cdfVar.a("quit");
             } else {
                 throw new IllegalStateException("onDestroy: mServiceHandler not set, did you override onCreate() but forget to call super.onCreate()? component=".concat(String.valueOf(this.a)));
             }
@@ -62,18 +62,18 @@ public class WearAuthListenerService extends Service implements ch1 {
     }
 
     @Override
-    public final void a(vod vodVar) {
+    public final void a(yod yodVar) {
     }
 
     @Override
-    public final void b(vod vodVar) {
+    public final void b(yod yodVar) {
     }
 
     @Override
-    public final void c(vod vodVar) {
+    public final void c(yod yodVar) {
     }
 
     @Override
-    public final void d(vod vodVar) {
+    public final void d(yod yodVar) {
     }
 }

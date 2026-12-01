@@ -1,13 +1,26 @@
 package defpackage;
-public final class e64 {
-    public final k19 a;
 
-    public e64(k19 k19Var) {
-        k19Var.getClass();
-        this.a = k19Var;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayDeque;
+import java.util.HashMap;
+import java.util.concurrent.Executor;
+public final class e64 implements ijb, v29 {
+    public final HashMap a = new HashMap();
+    public ArrayDeque b = new ArrayDeque();
+    public final Executor c;
+
+    public e64(Executor executor) {
+        this.c = executor;
     }
 
-    public final void a(oea oeaVar) {
-        ((fac) ((eac) this.a.get())).a("FIREBASE_APPQUALITY_SESSION", new v44("json"), new dt3(this, (byte) 11)).a(z90.a(oeaVar), new nmb((byte) 21));
+    public final void a(kk4 kk4Var) {
+        Executor executor = this.c;
+        synchronized (this) {
+            executor.getClass();
+            if (!this.a.containsKey(x73.class)) {
+                this.a.put(x73.class, new ConcurrentHashMap());
+            }
+            ((ConcurrentHashMap) this.a.get(x73.class)).put(kk4Var, executor);
+        }
     }
 }

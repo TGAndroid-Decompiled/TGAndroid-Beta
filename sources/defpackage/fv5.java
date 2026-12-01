@@ -1,138 +1,84 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
 import java.util.ArrayList;
-import java.util.Timer;
-public final class fv5 extends pb9 {
-    public final Context c;
-    public ArrayList d = new ArrayList();
-    public ArrayList e = new ArrayList();
-    public Timer f;
-    public boolean h;
-    public final iv5 n;
+import org.telegram.messenger.Utilities;
+public final class fv5 implements Runnable {
+    public final byte a;
+    public final mz2 b;
+    public final String c;
 
-    public fv5(iv5 iv5Var, Context context) {
-        this.n = iv5Var;
-        this.c = context;
+    public fv5(mz2 mz2Var, String str, byte b) {
+        this.a = b;
+        this.b = mz2Var;
+        this.c = str;
     }
 
     @Override
-    public final void A(vc9 vc9Var) {
-        View view = vc9Var.a;
-        if (view instanceof nw5) {
-            ((nw5) view).a.getImageReceiver().c();
-        }
-    }
-
-    @Override
-    public final boolean D(vc9 vc9Var) {
-        if (vc9Var.f != 2) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void E(String str) {
-        try {
-            Timer timer = this.f;
-            if (timer != null) {
-                timer.cancel();
-            }
-        } catch (Exception e) {
-            zd4.g(e, true);
-        }
-        if (str == null) {
-            this.d.clear();
-            this.e.clear();
-            f();
-            return;
-        }
-        Timer timer2 = new Timer();
-        this.f = timer2;
-        timer2.schedule(new mz2(this, str, (byte) 1), 200L, 300L);
-    }
-
-    @Override
-    public final int b() {
-        if (this.h) {
-            return this.d.size();
-        }
-        return this.n.w.size() + 2;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (!this.h) {
-            if (i == 0) {
-                return 1;
-            }
-            if (i == 1) {
-                return 2;
-            }
-            return 0;
-        }
-        return 0;
-    }
-
-    @Override
-    public final void f() {
+    public final void run() {
         int i;
-        super.f();
-        iv5 iv5Var = this.n;
-        fv5 fv5Var = iv5Var.s;
-        if (fv5Var != null && !iv5Var.y) {
-            int b = fv5Var.b();
-            w7b w7bVar = iv5Var.r;
-            if (b == 2) {
-                i = 0;
-            } else {
-                i = 4;
-            }
-            w7bVar.setVisibility(i);
+        switch (this.a) {
+            case 0:
+                Utilities.g.c(new fv5(this.b, this.c, (byte) 1));
+                return;
+            default:
+                mz2 mz2Var = this.b;
+                String str = this.c;
+                gv5 gv5Var = (gv5) mz2Var.c;
+                String lowerCase = str.trim().toLowerCase();
+                if (lowerCase.isEmpty()) {
+                    ArrayList arrayList = new ArrayList();
+                    ArrayList arrayList2 = new ArrayList();
+                    gv5Var.getClass();
+                    gl.d3(new ug4(gv5Var, arrayList, arrayList2, (byte) 28));
+                    return;
+                }
+                ?? r5 = 0;
+                String S0 = ve6.D0().S0(lowerCase, true, false);
+                if (lowerCase.equals(S0) || S0.isEmpty()) {
+                    S0 = null;
+                }
+                if (S0 != null) {
+                    i = 1;
+                } else {
+                    i = 0;
+                }
+                int i2 = i + 1;
+                String[] strArr = new String[i2];
+                strArr[0] = lowerCase;
+                if (S0 != null) {
+                    strArr[1] = S0;
+                }
+                ArrayList arrayList3 = new ArrayList();
+                ArrayList arrayList4 = new ArrayList();
+                int i3 = 0;
+                while (i3 < gv5Var.n.w.size()) {
+                    mw2 mw2Var = (mw2) gv5Var.n.w.get(i3);
+                    String lowerCase2 = pw2.m(r5, mw2Var.i, mw2Var.j).toLowerCase();
+                    String S02 = ve6.D0().S0(lowerCase2, true, r5);
+                    if (lowerCase2.equals(S02)) {
+                        S02 = null;
+                    }
+                    int i4 = r5;
+                    int i5 = i4;
+                    while (true) {
+                        if (i4 < i2) {
+                            String str2 = strArr[i4];
+                            if (lowerCase2.startsWith(str2) || mm9.s(" ", str2, lowerCase2) || (S02 != null && (S02.startsWith(str2) || mm9.s(" ", str2, S02)))) {
+                                i5 = 1;
+                            }
+                            if (i5 != 0) {
+                                arrayList4.add(gl.s0(mw2Var.i, mw2Var.j, str2));
+                                arrayList3.add(mw2Var);
+                            } else {
+                                i4++;
+                            }
+                        }
+                    }
+                    i3++;
+                    r5 = 0;
+                }
+                gl.d3(new ug4(gv5Var, arrayList3, arrayList4, (byte) 28));
+                return;
         }
-    }
-
-    @Override
-    public final void t(vc9 vc9Var, int i) {
-        mw2 mw2Var;
-        CharSequence charSequence;
-        if (vc9Var.f == 0) {
-            nw5 nw5Var = (nw5) vc9Var.a;
-            boolean z = this.h;
-            iv5 iv5Var = this.n;
-            if (z) {
-                mw2Var = (mw2) this.d.get(i);
-                charSequence = (CharSequence) this.e.get(i);
-            } else {
-                mw2Var = (mw2) iv5Var.w.get(i - 2);
-                charSequence = null;
-            }
-            nw5Var.a(mw2Var, charSequence);
-            boolean containsKey = iv5Var.E.containsKey(mw2Var.b);
-            qh2 qh2Var = nw5Var.e;
-            if (qh2Var != null) {
-                qh2Var.a(containsKey, false);
-            }
-        }
-    }
-
-    @Override
-    public final vc9 x(ViewGroup viewGroup, int i) {
-        spb spbVar;
-        Context context = this.c;
-        if (i == 1) {
-            spb spbVar2 = new spb(context);
-            int i2 = zsb.G6;
-            spbVar2.g(i2, i2);
-            spbVar2.u(ue6.M0(2131745147, null), "", false, 2131232373, false);
-            spbVar = spbVar2;
-        } else if (i == 2) {
-            spbVar = new lha(context, (jm9) null);
-        } else {
-            spbVar = new nw5(context, true);
-        }
-        return new vc9(spbVar);
     }
 }

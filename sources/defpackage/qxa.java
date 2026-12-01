@@ -1,36 +1,30 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stars;
-public final class qxa implements ed {
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class qxa implements RequestDelegate {
     public final byte a;
-    public final tza b;
-    public final TL_stars.TL_starGiftUnique c;
+    public final wza b;
+    public final TwoStepVerificationActivity c;
+    public final boolean d;
 
-    public qxa(tza tzaVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
+    public qxa(wza wzaVar, TwoStepVerificationActivity twoStepVerificationActivity, boolean z, byte b) {
         this.a = b;
-        this.b = tzaVar;
-        this.c = tL_starGiftUnique;
+        this.b = wzaVar;
+        this.c = twoStepVerificationActivity;
+        this.d = z;
     }
 
     @Override
-    public final void r(hd hdVar, int i) {
-        byte b = this.a;
-        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
-        tza tzaVar = this.b;
-        switch (b) {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        switch (this.a) {
             case 0:
-                x01 g = hdVar.g(-1, true, true);
-                g.d();
-                TL_stars.updateStarGiftPrice updatestargiftprice = new TL_stars.updateStarGiftPrice();
-                updatestargiftprice.stargift = tzaVar.p1();
-                updatestargiftprice.resell_amount = TL_stars.StarsAmount.ofStars(0L);
-                ConnectionsManager.getInstance(tzaVar.a).sendRequest(updatestargiftprice, new zr8(tzaVar, g, tL_starGiftUnique, (byte) 16));
+                gl.d3(new wxa(this.b, tLObject, this.c, this.d, tL_error));
                 return;
             default:
-                Context context = tzaVar.getContext();
-                y01.w(context, "https://fragment.com/gift/" + tL_starGiftUnique.slug, false);
+                gl.d3(new wxa(this.b, tL_error, this.c, tLObject, this.d));
                 return;
         }
     }

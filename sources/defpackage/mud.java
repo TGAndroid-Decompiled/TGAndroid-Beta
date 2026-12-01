@@ -1,11 +1,17 @@
 package defpackage;
-public abstract class mud {
-    public static final ga4 a;
-    public static final ga4[] b;
+public final class mud implements gv7 {
+    public static final mud a = new Object();
 
     static {
-        ga4 ga4Var = new ga4("register", -1, 1L, true);
-        a = ga4Var;
-        b = new ga4[]{ga4Var, new ga4("unregister", -1, 1L, true)};
+        nsb.z(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, new mhd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

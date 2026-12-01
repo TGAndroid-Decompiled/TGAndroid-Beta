@@ -142,24 +142,24 @@ public final class y40 {
             aj2Var4.a(f, f2, canvas, paint);
             canvas.restore();
             canvas.rotate(60.0f, f, f2);
-            float A = nf4.A(1.0f, this.f, 0.04f, 1.0f);
+            float A = of4.A(1.0f, this.f, 0.04f, 1.0f);
             canvas.scale(A, A, f, f2);
             aj2VarArr[c2].a(f, f2, canvas, paint);
             canvas.restore();
         }
     }
 
-    public final void c(Canvas canvas, float f, float f2, boolean z, float f3, vsb vsbVar) {
+    public final void c(Canvas canvas, float f, float f2, boolean z, float f3, ysb ysbVar) {
         if (!mb6.e(32)) {
             return;
         }
         byte b = this.n;
         Paint paint = this.h;
         if (z) {
-            paint.setColor(zsb.v0(zsb.Ec, vsbVar));
+            paint.setColor(ctb.v0(ctb.Ec, ysbVar));
             paint.setAlpha((int) (b * f3));
         } else {
-            paint.setColor(zsb.v0(zsb.Ze, vsbVar));
+            paint.setColor(ctb.v0(ctb.Ze, ysbVar));
             paint.setAlpha((int) (b * f3));
         }
         b(canvas, f, f2);
@@ -218,7 +218,7 @@ public final class y40 {
             }
             float f6 = f5 / 6.0f;
             if (f6 > 0.52f) {
-                f2 = rw6.B(f6, 0.4f, f4, f2);
+                f2 = sw6.B(f6, 0.4f, f4, f2);
             }
         }
         while (true) {

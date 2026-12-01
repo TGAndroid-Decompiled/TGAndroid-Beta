@@ -31,12 +31,12 @@ public abstract class n71 {
         return false;
     }
 
-    public final void c(int i, Object obj, phc phcVar) {
+    public final void c(int i, Object obj, shc shcVar) {
         Object obj2;
         Pair pair = new Pair(Integer.valueOf(i), obj);
         HashMap hashMap = this.c;
         if (hashMap != null && hashMap.get(pair) != null) {
-            gl.d3(new fv0(this, pair, phcVar, (byte) 10));
+            gl.d3(new fv0(this, pair, shcVar, (byte) 10));
             return;
         }
         HashMap hashMap2 = this.b;
@@ -46,10 +46,10 @@ public abstract class n71 {
             obj2 = hashMap2.get(pair);
         }
         if (obj2 != null && !i(pair)) {
-            phcVar.a(obj2);
+            shcVar.a(obj2);
             return;
         }
-        gl.d3(new fv0(this, pair, phcVar, (byte) 10));
+        gl.d3(new fv0(this, pair, shcVar, (byte) 10));
         e(i, obj, new f(this, pair, obj, i, (byte) 4));
     }
 
@@ -63,8 +63,8 @@ public abstract class n71 {
         }
     }
 
-    public void e(int i, Object obj, ihc ihcVar) {
-        ((f) ihcVar).a(0L, null);
+    public void e(int i, Object obj, lhc lhcVar) {
+        ((f) lhcVar).a(0L, null);
     }
 
     public void f(int i, Object obj, long j, m71 m71Var) {

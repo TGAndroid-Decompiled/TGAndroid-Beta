@@ -26,10 +26,10 @@ public final class hc5 extends FrameLayout {
     public final float[] J;
     public boolean K;
     public final jc5 L;
-    public final r69 a;
+    public final u69 a;
     public final TextView b;
     public final TLRPC.GroupCallParticipant c;
-    public final o69 d;
+    public final r69 d;
     public boolean e;
     public float f;
     public float h;
@@ -61,55 +61,55 @@ public final class hc5 extends FrameLayout {
         this.r = ae2.H(groupCallParticipant) / 20000.0f;
         this.H = 1.0f;
         setPadding(gl.M(12.0f), 0, gl.M(12.0f), 0);
-        o69 o69Var = new o69(2131624201, gl.M(24.0f), gl.M(24.0f), true, null);
-        this.d = o69Var;
+        r69 r69Var = new r69(2131624201, gl.M(24.0f), gl.M(24.0f), true, null);
+        this.d = r69Var;
         ?? imageView = new ImageView(context);
         this.a = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setAnimation(o69Var);
+        imageView.setAnimation(r69Var);
         if (this.r == 0.0d) {
             num = 1;
         } else {
             num = null;
         }
         imageView.setTag(num);
-        if (ue6.a0) {
+        if (ve6.a0) {
             i = 5;
         } else {
             i = 3;
         }
-        addView((View) imageView, rxe.d(-2, 40.0f, i | 16, 0.0f, 0.0f, 0.0f, 0.0f));
+        addView((View) imageView, uxe.d(-2, 40.0f, i | 16, 0.0f, 0.0f, 0.0f, 0.0f));
         if (this.r == 0.0d) {
             i2 = 17;
         } else {
             i2 = 34;
         }
-        o69Var.K(i2);
-        o69Var.I(o69Var.f - 1, false, true);
+        r69Var.K(i2);
+        r69Var.I(r69Var.f - 1, false, true);
         TextView textView = new TextView(context);
         this.b = textView;
         textView.setLines(1);
         textView.setSingleLine(true);
         textView.setGravity(3);
         textView.setEllipsize(TextUtils.TruncateAt.END);
-        xtb.X(textView, zsb.Yg, null);
+        aub.X(textView, ctb.Yg, null);
         textView.setTextSize(1, 16.0f);
         double H = ae2.H(groupCallParticipant) / 100.0d;
         Locale locale = Locale.US;
         double max = H > 0.0d ? Math.max(H, 1.0d) : 0.0d;
         textView.setText(((int) max) + "%");
-        if (ue6.a0) {
+        if (ve6.a0) {
             M = 0;
         } else {
             M = gl.M(43.0f);
         }
-        if (ue6.a0) {
+        if (ve6.a0) {
             i3 = gl.M(43.0f);
         } else {
             i3 = 0;
         }
         textView.setPadding(M, 0, i3, 0);
-        addView(textView, rxe.e(-2, -2, (ue6.a0 ? 5 : 3) | 16));
+        addView(textView, uxe.e(-2, -2, (ve6.a0 ? 5 : 3) | 16));
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeWidth(gl.M(1.5f));
         paint.setStrokeCap(Paint.Cap.ROUND);
@@ -161,7 +161,7 @@ public final class hc5 extends FrameLayout {
             VoIPService.getSharedInstance().setParticipantVolume(groupCallParticipant, groupCallParticipant.volume);
             Integer num = null;
             if (z) {
-                long B1 = z77.B1(groupCallParticipant.peer);
+                long B1 = a87.B1(groupCallParticipant.peer);
                 int i4 = (B1 > 0L ? 1 : (B1 == 0L ? 0 : -1));
                 jc5 jc5Var = this.L;
                 k5 k5Var = jc5Var.j1;
@@ -172,9 +172,9 @@ public final class hc5 extends FrameLayout {
                 }
                 TLObject tLObject = M0;
                 if (groupCallParticipant.volume == 0) {
-                    mb5 mb5Var = jc5Var.Q4;
-                    if (mb5Var != null) {
-                        mb5Var.dismiss();
+                    nb5 nb5Var = jc5Var.Q4;
+                    if (nb5Var != null) {
+                        nb5Var.dismiss();
                         jc5Var.Q4 = null;
                     }
                     jc5Var.O0(true);
@@ -191,21 +191,21 @@ public final class hc5 extends FrameLayout {
             if (this.r == 0.0d) {
                 num = 1;
             }
-            r69 r69Var = this.a;
-            if ((r69Var.getTag() == null && num != null) || (r69Var.getTag() != null && num == null)) {
+            u69 u69Var = this.a;
+            if ((u69Var.getTag() == null && num != null) || (u69Var.getTag() != null && num == null)) {
                 if (this.r == 0.0d) {
                     i = 17;
                 } else {
                     i = 34;
                 }
-                o69 o69Var = this.d;
-                o69Var.K(i);
+                r69 r69Var = this.d;
+                r69Var.K(i);
                 if (this.r != 0.0d) {
                     i3 = 17;
                 }
-                o69Var.H(i3);
-                o69Var.start();
-                r69Var.setTag(num);
+                r69Var.H(i3);
+                r69Var.start();
+                u69Var.setTag(num);
             }
         }
     }
@@ -354,9 +354,9 @@ public final class hc5 extends FrameLayout {
         Canvas canvas2 = canvas;
         canvas2.drawPath(hc5Var.x, paint);
         int H = (int) (ae2.H(hc5Var.c) / 100.0d);
-        r69 r69Var = hc5Var.a;
-        int M4 = gl.M(5.0f) + (r69Var.getMeasuredWidth() / 2) + r69Var.getLeft();
-        int measuredHeight = (r69Var.getMeasuredHeight() / 2) + r69Var.getTop();
+        u69 u69Var = hc5Var.a;
+        int M4 = gl.M(5.0f) + (u69Var.getMeasuredWidth() / 2) + u69Var.getLeft();
+        int measuredHeight = (u69Var.getMeasuredHeight() / 2) + u69Var.getTop();
         int i7 = 0;
         while (true) {
             float[] fArr2 = hc5Var.J;

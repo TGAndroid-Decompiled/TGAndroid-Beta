@@ -6,27 +6,27 @@ import java.util.Arrays;
 import org.json.JSONException;
 import org.json.JSONObject;
 public final class k50 extends n50 {
-    public static final Parcelable.Creator<k50> CREATOR = new wre((byte) 12);
-    public final vke a;
-    public final vke b;
-    public final vke c;
-    public final vke d;
-    public final vke e;
+    public static final Parcelable.Creator<k50> CREATOR = new zre((byte) 12);
+    public final yke a;
+    public final yke b;
+    public final yke c;
+    public final yke d;
+    public final yke e;
 
     public k50(byte[] bArr, byte[] bArr2, byte[] bArr3, byte[] bArr4, byte[] bArr5) {
-        vke o;
-        t1f.h(bArr);
-        vke o2 = vke.o(bArr.length, bArr);
-        t1f.h(bArr2);
-        vke o3 = vke.o(bArr2.length, bArr2);
-        t1f.h(bArr3);
-        vke o4 = vke.o(bArr3.length, bArr3);
-        t1f.h(bArr4);
-        vke o5 = vke.o(bArr4.length, bArr4);
+        yke o;
+        w1f.h(bArr);
+        yke o2 = yke.o(bArr.length, bArr);
+        w1f.h(bArr2);
+        yke o3 = yke.o(bArr2.length, bArr2);
+        w1f.h(bArr3);
+        yke o4 = yke.o(bArr3.length, bArr3);
+        w1f.h(bArr4);
+        yke o5 = yke.o(bArr4.length, bArr4);
         if (bArr5 == null) {
             o = null;
         } else {
-            o = vke.o(bArr5.length, bArr5);
+            o = yke.o(bArr5.length, bArr5);
         }
         this.a = o2;
         this.b = o3;
@@ -39,21 +39,21 @@ public final class k50 extends n50 {
         byte[] p;
         try {
             JSONObject jSONObject = new JSONObject();
-            jSONObject.put("clientDataJSON", hyd.b(this.b.p()));
-            jSONObject.put("authenticatorData", hyd.b(this.c.p()));
-            jSONObject.put("signature", hyd.b(this.d.p()));
-            vke vkeVar = this.e;
-            if (vkeVar != null) {
-                if (vkeVar == null) {
+            jSONObject.put("clientDataJSON", kyd.b(this.b.p()));
+            jSONObject.put("authenticatorData", kyd.b(this.c.p()));
+            jSONObject.put("signature", kyd.b(this.d.p()));
+            yke ykeVar = this.e;
+            if (ykeVar != null) {
+                if (ykeVar == null) {
                     p = null;
                 } else {
-                    p = vkeVar.p();
+                    p = ykeVar.p();
                 }
-                jSONObject.put("userHandle", hyd.b(p));
+                jSONObject.put("userHandle", kyd.b(p));
             }
             return jSONObject;
         } catch (JSONException e) {
-            hic.g("Error encoding AuthenticatorAssertionResponse to JSON object", e);
+            kic.g("Error encoding AuthenticatorAssertionResponse to JSON object", e);
             return null;
         }
     }
@@ -61,7 +61,7 @@ public final class k50 extends n50 {
     public final boolean equals(Object obj) {
         if (obj instanceof k50) {
             k50 k50Var = (k50) obj;
-            if (o0f.a(this.a, k50Var.a) && o0f.a(this.b, k50Var.b) && o0f.a(this.c, k50Var.c) && o0f.a(this.d, k50Var.d) && o0f.a(this.e, k50Var.e)) {
+            if (r0f.a(this.a, k50Var.a) && r0f.a(this.b, k50Var.b) && r0f.a(this.c, k50Var.c) && r0f.a(this.d, k50Var.d) && r0f.a(this.e, k50Var.e)) {
                 return true;
             }
             return false;
@@ -75,43 +75,43 @@ public final class k50 extends n50 {
 
     public final String toString() {
         byte[] p;
-        ds9 ds9Var = new ds9(getClass().getSimpleName(), (byte) 26);
-        ahe aheVar = rhe.d;
+        gs9 gs9Var = new gs9(getClass().getSimpleName(), (byte) 26);
+        dhe dheVar = uhe.d;
         byte[] p2 = this.a.p();
-        ds9Var.B(aheVar.c(p2.length, p2), "keyHandle");
+        gs9Var.B(dheVar.c(p2.length, p2), "keyHandle");
         byte[] p3 = this.b.p();
-        ds9Var.B(aheVar.c(p3.length, p3), "clientDataJSON");
+        gs9Var.B(dheVar.c(p3.length, p3), "clientDataJSON");
         byte[] p4 = this.c.p();
-        ds9Var.B(aheVar.c(p4.length, p4), "authenticatorData");
+        gs9Var.B(dheVar.c(p4.length, p4), "authenticatorData");
         byte[] p5 = this.d.p();
-        ds9Var.B(aheVar.c(p5.length, p5), "signature");
-        vke vkeVar = this.e;
-        if (vkeVar == null) {
+        gs9Var.B(dheVar.c(p5.length, p5), "signature");
+        yke ykeVar = this.e;
+        if (ykeVar == null) {
             p = null;
         } else {
-            p = vkeVar.p();
+            p = ykeVar.p();
         }
         if (p != null) {
-            ds9Var.B(aheVar.c(p.length, p), "userHandle");
+            gs9Var.B(dheVar.c(p.length, p), "userHandle");
         }
-        return ds9Var.toString();
+        return gs9Var.toString();
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
         byte[] p;
-        int r = u3f.r(parcel, 20293);
-        u3f.c(parcel, 2, this.a.p());
-        u3f.c(parcel, 3, this.b.p());
-        u3f.c(parcel, 4, this.c.p());
-        u3f.c(parcel, 5, this.d.p());
-        vke vkeVar = this.e;
-        if (vkeVar == null) {
+        int r = x3f.r(parcel, 20293);
+        x3f.c(parcel, 2, this.a.p());
+        x3f.c(parcel, 3, this.b.p());
+        x3f.c(parcel, 4, this.c.p());
+        x3f.c(parcel, 5, this.d.p());
+        yke ykeVar = this.e;
+        if (ykeVar == null) {
             p = null;
         } else {
-            p = vkeVar.p();
+            p = ykeVar.p();
         }
-        u3f.c(parcel, 6, p);
-        u3f.s(parcel, r);
+        x3f.c(parcel, 6, p);
+        x3f.s(parcel, r);
     }
 }

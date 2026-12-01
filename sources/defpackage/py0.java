@@ -6,7 +6,7 @@ public interface py0 {
 
     jy0 c();
 
-    qy0 mo24d();
+    qy0 mo22d();
 
     int e(int i);
 

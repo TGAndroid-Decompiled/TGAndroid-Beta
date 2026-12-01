@@ -15,7 +15,7 @@ public final class zf7 {
             this.c = true;
             TL_account.getSavedMusicIds getsavedmusicids = new TL_account.getSavedMusicIds();
             getsavedmusicids.hash = 0L;
-            ConnectionsManager.getInstance(i).sendRequest(getsavedmusicids, new l45(this, (byte) 13));
+            ConnectionsManager.getInstance(i).sendRequest(getsavedmusicids, new m45(this, (byte) 13));
         }
     }
 }

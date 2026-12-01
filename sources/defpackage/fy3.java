@@ -1,105 +1,68 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Timer;
-import org.telegram.tgnet.TLRPC;
-public final class fy3 extends cy3 {
-    public d89 i;
-    public d89 j;
-    public int k;
-    public final lm l;
-    public Timer m;
-    public final yeb n;
-    public final ArrayList o;
-    public final gy3 p;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import java.net.Socket;
+import java.util.ArrayDeque;
+import java.util.TimerTask;
+public final class fy3 extends TimerTask {
+    public final byte a;
+    public final Object b;
 
-    public fy3(gy3 gy3Var) {
-        super(gy3Var);
-        ArrayList arrayList;
-        this.p = gy3Var;
-        this.i = new d89(gy3Var);
-        this.j = new d89(gy3Var);
-        this.l = new lm(gy3Var);
-        this.n = new yeb(gy3Var);
-        this.o = new ArrayList();
-        this.a = (byte) 3;
-        this.b = gl.M(44.0f);
-        this.c = gl.M(36.0f);
-        iy3 iy3Var = gy3Var.f;
-        int i = iy3.y1;
-        ArrayList arrayList2 = nv6.d0(iy3Var.a).h;
-        int i2 = 0;
-        while (true) {
-            int min = Math.min(arrayList2.size(), 8);
-            arrayList = this.o;
-            if (i2 >= min) {
-                break;
-            }
-            arrayList.add(k99.c((TLRPC.TL_availableReaction) arrayList2.get(i2)));
-            i2++;
-        }
-        Collections.sort(arrayList, new i13((byte) 15));
-        if (!this.o.isEmpty()) {
-            this.i.e((k99) this.o.get(this.k));
-        }
-        this.l.e(true, 1.0f);
+    public fy3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void a(Canvas canvas, float f, float f2) {
-        float M = f2 - gl.M(4.0f);
-        float f3 = this.b;
-        RectF rectF = this.f;
-        rectF.set((int) f, (int) M, (int) (f + f3), (int) (M + f3));
-        float a = this.g.a(0.05f);
-        canvas.save();
-        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-        yeb yebVar = this.n;
-        yebVar.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-        yebVar.draw(canvas);
-        Rect rect = gl.Q;
-        float M2 = gl.M(30.0f) / 2.0f;
-        rect.set((int) (rectF.centerX() - M2), (int) (rectF.centerY() - M2), (int) (rectF.centerX() + M2), (int) (rectF.centerY() + M2));
-        float e = this.l.e(false, 1.0f);
-        this.j.c(rect);
-        this.i.c(rect);
-        if (e == 1.0f) {
-            this.i.a(canvas);
-        } else {
-            canvas.save();
-            float f4 = 1.0f - e;
-            canvas.scale(f4, f4, rectF.centerX(), rectF.top);
-            d89 d89Var = this.j;
-            d89Var.h = f4;
-            d89Var.a(canvas);
-            canvas.restore();
-            canvas.save();
-            canvas.scale(e, e, rectF.centerX(), rectF.bottom);
-            d89 d89Var2 = this.i;
-            d89Var2.h = e;
-            d89Var2.a(canvas);
-            canvas.restore();
-        }
-        canvas.restore();
-    }
-
-    @Override
-    public final void b(boolean z) {
-        this.i.b(z);
-        this.j.b(z);
-        Timer timer = this.m;
-        if (timer != null) {
-            timer.cancel();
-            this.m = null;
-        }
-        if (z) {
-            Timer timer2 = new Timer();
-            this.m = timer2;
-            timer2.schedule(new ey3(this, (byte) 0), 2000L, 2000L);
+    public final void run() {
+        BasePendingResult basePendingResult;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                gl.d3(new px3(this, (byte) 3));
+                return;
+            case 1:
+                if (((aj6) obj).O != null) {
+                    gl.d3(new ac6(this, (byte) 9));
+                    return;
+                }
+                return;
+            case 2:
+                gl.d3(new gg7(this, (byte) 27));
+                return;
+            case 3:
+                try {
+                    Socket socket = ((s99) obj).a.a.g;
+                    if (socket != null) {
+                        socket.close();
+                        return;
+                    }
+                    return;
+                } catch (Throwable unused) {
+                    return;
+                }
+            default:
+                gx6 gx6Var = (gx6) obj;
+                ArrayDeque arrayDeque = gx6Var.h;
+                if (!arrayDeque.isEmpty() && gx6Var.k == null && gx6Var.b != 0) {
+                    oe9 oe9Var = gx6Var.c;
+                    int[] e = ee1.e(arrayDeque);
+                    oe9Var.getClass();
+                    w1f.e("Must be called from the main thread.");
+                    if (!oe9Var.w()) {
+                        basePendingResult = oe9.t();
+                    } else {
+                        zjd zjdVar = new zjd(oe9Var, e);
+                        oe9.x(zjdVar);
+                        basePendingResult = zjdVar;
+                    }
+                    gx6Var.k = basePendingResult;
+                    basePendingResult.i(new sff(gx6Var, (byte) 1));
+                    arrayDeque.clear();
+                    return;
+                }
+                return;
         }
     }
 }

@@ -1,60 +1,66 @@
 package defpackage;
 
-import android.view.View;
-import java.io.Serializable;
-import org.telegram.tgnet.TLRPC;
-public final class t5c implements y94, nhc, ohc {
-    public final l6c a;
+import android.content.Context;
+import android.os.Build;
+import android.util.Log;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.ArrayDeque;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+public final class t5c {
+    public final Context a;
+    public final fj7 b;
+    public final gs9 c;
+    public final ScheduledThreadPoolExecutor e;
+    public final r5c g;
+    public final os d = new uqa(0);
+    public boolean f = false;
 
-    public t5c(l6c l6cVar) {
-        this.a = l6cVar;
+    public t5c(fj7 fj7Var, r5c r5cVar, gs9 gs9Var, Context context, ScheduledThreadPoolExecutor scheduledThreadPoolExecutor) {
+        this.b = fj7Var;
+        this.g = r5cVar;
+        this.c = gs9Var;
+        this.a = context;
+        this.e = scheduledThreadPoolExecutor;
     }
 
-    @Override
-    public final Boolean e(cdc cdcVar, View view, Integer num, Float f, Float f2) {
-        l6c l6cVar = this.a;
-        boolean z = false;
-        if (!l6cVar.K.k3 && !l6cVar.y.k3) {
-            Object obj = cdcVar.H;
-            if (obj instanceof TLRPC.TL_forumTopic) {
-                z = l6cVar.l((TLRPC.TL_forumTopic) obj, view, false);
+    public static boolean a() {
+        if (!Log.isLoggable("FirebaseMessaging", 3)) {
+            if (Build.VERSION.SDK_INT != 23 || !Log.isLoggable("FirebaseMessaging", 3)) {
+                return false;
+            }
+            return true;
+        }
+        return true;
+    }
+
+    public final void b(d3c d3cVar) {
+        synchronized (this.d) {
+            String str = d3cVar.c;
+            if (!this.d.containsKey(str)) {
+                return;
+            }
+            ArrayDeque arrayDeque = (ArrayDeque) this.d.get(str);
+            TaskCompletionSource taskCompletionSource = (TaskCompletionSource) arrayDeque.poll();
+            if (taskCompletionSource != null) {
+                taskCompletionSource.setResult(null);
+            }
+            if (arrayDeque.isEmpty()) {
+                this.d.remove(str);
             }
         }
-        return Boolean.valueOf(z);
     }
 
-    @Override
-    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        cdc cdcVar = (cdc) obj;
-        View view = (View) obj2;
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        l6c l6cVar = this.a;
-        if (l6cVar.n) {
-            ihc ihcVar = l6cVar.j0;
-            if (ihcVar != null) {
-                ihcVar.a(Long.valueOf(cdcVar.C), Boolean.FALSE);
-            }
-        } else if (cdcVar.C == -2) {
-            Runnable runnable = l6cVar.i0;
-            if (runnable != null) {
-                runnable.run();
-            }
-        } else {
-            ihc ihcVar2 = l6cVar.h0;
-            if (ihcVar2 != null) {
-                ihcVar2.a(Integer.valueOf(cdcVar.d), Boolean.FALSE);
-            }
-        }
+    public final synchronized void c(boolean z) {
+        this.f = z;
     }
 
-    @Override
-    public final void v(int i, float f, float f2, z94 z94Var) {
-        this.a.e();
+    public final boolean d() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.t5c.d():boolean");
     }
 
-    @Override
-    public final void D(float f, int i) {
+    public final void e(long j) {
+        this.e.schedule(new v5c(this, this.a, this.b, Math.min(Math.max(30L, j << 1), 28800L)), j, TimeUnit.SECONDS);
+        c(true);
     }
 }

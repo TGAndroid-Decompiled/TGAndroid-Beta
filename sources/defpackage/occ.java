@@ -1,126 +1,127 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.graphics.Rect;
-import android.os.Build;
-import android.util.Property;
-import android.view.View;
-import android.widget.ScrollView;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-public final class occ extends ScrollView {
-    public final int[] a;
-    public final Rect b;
-    public boolean c;
-    public final pcc d;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import android.text.method.TransformationMethod;
+public final class occ implements TextWatcher {
+    public final byte a;
+    public final scc b;
 
-    public occ(pcc pccVar, Context context) {
-        super(context);
-        this.d = pccVar;
-        this.a = new int[2];
-        this.b = new Rect();
-        this.c = true;
+    public occ(scc sccVar, byte b) {
+        this.a = b;
+        this.b = sccVar;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        this.c = false;
-        super.onLayout(z, i, i2, i3, i4);
-    }
-
-    @Override
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        a aVar;
-        boolean z;
-        boolean z2;
-        Integer num;
-        float f;
-        a aVar2;
-        super.onScrollChanged(i, i2, i3, i4);
-        pcc pccVar = this.d;
-        TextView textView = pccVar.c;
-        if (textView != null) {
-            int[] iArr = this.a;
-            textView.getLocationOnScreen(iArr);
-            int measuredHeight = pccVar.c.getMeasuredHeight() + iArr[1];
-            aVar = ((e) pccVar).actionBar;
-            if (measuredHeight < aVar.getBottom()) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (pccVar.c.getTag() == null) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            if (z != z2) {
-                TextView textView2 = pccVar.c;
-                if (z) {
-                    num = null;
-                } else {
-                    num = 1;
+    public final void afterTextChanged(Editable editable) {
+        r69 r69Var;
+        byte b = this.a;
+        scc sccVar = this.b;
+        switch (b) {
+            case 0:
+                if (!sccVar.N) {
+                    byte b2 = sccVar.P;
+                    if (b2 == 0) {
+                        r69 animatedDrawable = sccVar.a.getAnimatedDrawable();
+                        if (sccVar.n.length() > 0) {
+                            TransformationMethod transformationMethod = sccVar.n.getTransformationMethod();
+                            r69[] r69VarArr = sccVar.g0;
+                            if (transformationMethod == null) {
+                                if (animatedDrawable != r69VarArr[3] && animatedDrawable != (r69Var = r69VarArr[5])) {
+                                    sccVar.a.setAnimation(r69Var);
+                                    sccVar.g0[5].O(false, 0.0f);
+                                    sccVar.a.d();
+                                    return;
+                                }
+                                return;
+                            } else if (animatedDrawable != r69VarArr[3]) {
+                                r69 r69Var2 = r69VarArr[2];
+                                if (animatedDrawable != r69Var2) {
+                                    sccVar.a.setAnimation(r69Var2);
+                                    sccVar.g0[2].K(49);
+                                    sccVar.g0[2].O(false, 0.0f);
+                                    sccVar.a.d();
+                                    return;
+                                } else if (r69Var2.b0 < 49) {
+                                    r69Var2.K(49);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            } else {
+                                return;
+                            }
+                        }
+                        if (animatedDrawable != sccVar.g0[3] || sccVar.n.getTransformationMethod() != null) {
+                            r69[] r69VarArr2 = sccVar.g0;
+                            if (animatedDrawable != r69VarArr2[5]) {
+                                r69VarArr2[2].K(-1);
+                                r69 r69Var3 = sccVar.g0[2];
+                                if (animatedDrawable != r69Var3) {
+                                    sccVar.a.setAnimation(r69Var3);
+                                    sccVar.g0[2].I(49, false, false);
+                                }
+                                sccVar.a.d();
+                                return;
+                            }
+                        }
+                        sccVar.a.setAnimation(sccVar.g0[4]);
+                        sccVar.g0[4].O(false, 0.0f);
+                        sccVar.a.d();
+                        return;
+                    } else if (b2 == 1) {
+                        try {
+                            sccVar.g0[6].K((int) ((Math.min(1.0f, sccVar.n.getLayout().getLineWidth(0) / sccVar.n.getWidth()) * 142.0f) + 18.0f));
+                            sccVar.a.d();
+                            return;
+                        } catch (Exception e) {
+                            ae4.g(e, true);
+                            return;
+                        }
+                    } else if (b2 == 8 && editable.length() > 0) {
+                        sccVar.L0(true);
+                        return;
+                    } else {
+                        return;
+                    }
                 }
-                textView2.setTag(num);
-                AnimatorSet animatorSet = pccVar.L;
-                if (animatorSet != null) {
-                    animatorSet.cancel();
-                    pccVar.L = null;
+                return;
+            default:
+                if (sccVar.G) {
+                    if (sccVar.F.getVisibility() != 0 && !TextUtils.isEmpty(editable)) {
+                        gl.U3(sccVar.F, true, 0.1f, true, true);
+                        return;
+                    } else if (sccVar.F.getVisibility() != 8 && TextUtils.isEmpty(editable)) {
+                        gl.U3(sccVar.F, false, 0.1f, true, true);
+                        return;
+                    } else {
+                        return;
+                    }
                 }
-                AnimatorSet animatorSet2 = new AnimatorSet();
-                pccVar.L = animatorSet2;
-                m81 m81Var = pccVar.E;
-                float f2 = 0.0f;
-                if (z) {
-                    f = 1.0f;
-                } else {
-                    f = 0.0f;
-                }
-                float[] fArr = {f};
-                Property property = View.ALPHA;
-                ObjectAnimator ofFloat = ObjectAnimator.ofFloat(m81Var, property, fArr);
-                aVar2 = ((e) pccVar).actionBar;
-                ara titleTextView = aVar2.getTitleTextView();
-                if (z) {
-                    f2 = 1.0f;
-                }
-                animatorSet2.playTogether(ofFloat, ObjectAnimator.ofFloat(titleTextView, property, f2));
-                pccVar.L.setDuration(150L);
-                pccVar.L.addListener(new neb(this, (byte) 12));
-                pccVar.L.start();
-            }
+                return;
         }
     }
 
     @Override
-    public final void requestChildFocus(View view, View view2) {
-        if (Build.VERSION.SDK_INT < 29 && view2 != null && !this.c) {
-            scrollToDescendant(view2);
-        }
-        super.requestChildFocus(view, view2);
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
     @Override
-    public final void requestLayout() {
-        this.c = true;
-        super.requestLayout();
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
-    @Override
-    public final void scrollToDescendant(View view) {
-        Rect rect = this.b;
-        view.getDrawingRect(rect);
-        offsetDescendantRectToMyCoords(view, rect);
-        rect.bottom = gl.M(120.0f) + rect.bottom;
-        int computeScrollDeltaToGetChildRectOnScreen = computeScrollDeltaToGetChildRectOnScreen(rect);
-        if (computeScrollDeltaToGetChildRectOnScreen < 0) {
-            computeScrollDeltaToGetChildRectOnScreen -= (getMeasuredHeight() - view.getMeasuredHeight()) / 2;
-        }
-        if (computeScrollDeltaToGetChildRectOnScreen != 0) {
-            smoothScrollBy(0, computeScrollDeltaToGetChildRectOnScreen);
-        }
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

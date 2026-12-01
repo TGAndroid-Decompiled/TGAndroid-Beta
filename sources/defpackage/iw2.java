@@ -23,8 +23,8 @@ public final class iw2 implements Runnable {
                 Utilities.e.c(new iw2(pw2Var, this.c, this.d, (byte) 1));
                 if (!pw2Var.e) {
                     pw2Var.e = true;
-                    ui7 messagesStorage = pw2Var.getMessagesStorage();
-                    messagesStorage.a.c(new uh7(messagesStorage, false, (byte) 0));
+                    vi7 messagesStorage = pw2Var.getMessagesStorage();
+                    messagesStorage.a.c(new vh7(messagesStorage, false, (byte) 0));
                     return;
                 }
                 return;

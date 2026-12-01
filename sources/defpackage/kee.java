@@ -1,17 +1,11 @@
 package defpackage;
-public final class kee implements dv7 {
-    public static final kee a = new Object();
 
-    static {
-        ksb.z(ksb.r(rud.class, ksb.v(ksb.r(rud.class, ksb.v(ksb.r(rud.class, new jtd(1)), 2)), 3)));
-    }
+import java.io.Serializable;
+public final class kee extends pee implements Serializable {
+    public final byte[] b;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public kee(byte[] bArr) {
+        bArr.getClass();
+        this.b = bArr;
     }
 }

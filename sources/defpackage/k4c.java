@@ -1,87 +1,64 @@
 package defpackage;
+public final class k4c extends fd3 {
+    public Runnable F;
+    public int G;
+    public final w4c H;
 
-import android.view.ViewGroup;
-import org.telegram.ui.ActionBar.e;
-public final class k4c extends ka {
-    public final t4c d;
-
-    public k4c(t4c t4cVar) {
-        this.d = t4cVar;
+    public k4c(w4c w4cVar) {
+        this.H = w4cVar;
     }
 
     @Override
-    public final boolean D(vc9 vc9Var) {
-        int i = vc9Var.f;
-        if (i != 0 && i != 3) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final int b() {
-        return this.d.b.size() + 1;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i == b() - 1) {
-            return 2;
-        }
-        return ((l4c) this.d.b.get(i)).a;
-    }
-
-    @Override
-    public final void f() {
-        this.d.c = b();
-        super.f();
-    }
-
-    @Override
-    public final void t(defpackage.vc9 r21, int r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.k4c.t(vc9, int):void");
-    }
-
-    @Override
-    public final vc9 x(ViewGroup viewGroup, int i) {
-        boolean z;
-        int i2;
-        int i3;
-        int i4;
-        t4c t4cVar = this.d;
-        if (i != 0 && i != 3) {
-            if (i == 2) {
-                j4c j4cVar = new j4c(this, t4cVar.getParentActivity());
-                t4cVar.F0 = j4cVar;
-                return new vc9(j4cVar);
+    public final void F() {
+        if (this.G == -1) {
+            this.G = this.H.getNotificationCenter().p(null, this.G, false);
+            Runnable runnable = this.F;
+            if (runnable != null) {
+                gl.r(runnable);
+                this.F = null;
             }
-            rm4 rm4Var = new rm4(viewGroup.getContext(), null);
-            rm4Var.setViewType(24);
-            rm4Var.setIsSingleCell(true);
-            rm4Var.x = true;
-            return new vc9(rm4Var);
         }
-        q4c q4cVar = new q4c(t4cVar, viewGroup.getContext(), false);
-        if (i == 3) {
-            i2 = ((e) t4cVar).currentAccount;
-            boolean x = lgc.x(fg7.s1(i2).X1(Long.valueOf(-t4cVar.a)));
-            q4cVar.setForumIcon(qq4.e(nq4.k[0], ""));
-            if (!x) {
-                i3 = 2131753051;
-            } else {
-                i3 = 2131753053;
-            }
-            q4cVar.setTitleOverride(ue6.M0(i3, null));
-            if (!x) {
-                i4 = 2131753052;
-            } else {
-                i4 = 2131753054;
-            }
-            q4cVar.setCustomMessage(ue6.M0(i4, null));
+    }
+
+    @Override
+    public final void N() {
+        Runnable runnable = this.F;
+        if (runnable != null) {
+            gl.r(runnable);
+            this.F = null;
         }
-        z = ((e) t4cVar).inPreviewMode;
-        q4cVar.l0 = z;
-        q4cVar.setArchivedPullAnimation(t4cVar.x);
-        return new vc9(q4cVar);
+        j4c j4cVar = new j4c(this, (byte) 0);
+        this.F = j4cVar;
+        gl.d3(j4cVar);
+    }
+
+    @Override
+    public final void g() {
+        super.g();
+        Runnable runnable = this.F;
+        if (runnable != null) {
+            gl.r(runnable);
+        }
+        j4c j4cVar = new j4c(this, (byte) 1);
+        this.F = j4cVar;
+        gl.d3(j4cVar);
+    }
+
+    @Override
+    public final void z(yc9 yc9Var) {
+        w4c w4cVar = this.H;
+        t4c t4cVar = w4cVar.d1;
+        if (t4cVar == yc9Var.a) {
+            t4cVar.setTranslationX(0.0f);
+            b4c b4cVar = w4cVar.P;
+            if (b4cVar != null) {
+                b4cVar.G.clear();
+            }
+            t4c t4cVar2 = w4cVar.d1;
+            if (yo8.A(t4cVar2)) {
+                t4cVar2.setTopicIcon(t4cVar2.d5);
+            }
+            w4cVar.d1 = null;
+        }
     }
 }

@@ -1,37 +1,59 @@
 package defpackage;
+public final class q14 {
+    public final int a;
+    public final long b;
+    public final long c;
+    public boolean e;
+    public final byte g;
+    public final jr7 h;
+    public boolean d = false;
+    public long f = -1;
 
-import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class q14 extends tz3 {
-    public final TLRPC.StickerSet M1;
-    public final w34 N1;
-
-    public q14(w34 w34Var, e eVar, Context context, vsb vsbVar, ArrayList arrayList, TLRPC.StickerSet stickerSet) {
-        super(eVar, context, vsbVar, arrayList);
-        this.N1 = w34Var;
-        this.M1 = stickerSet;
+    public q14(jr7 jr7Var, int i, long j, long j2, byte b) {
+        this.g = b;
+        this.h = jr7Var;
+        this.a = i;
+        this.b = j;
+        this.c = j2;
     }
 
-    @Override
-    public final void A0(boolean z) {
-        w34 w34Var = this.N1;
-        ArrayList arrayList = w34Var.q1;
-        TLRPC.StickerSet stickerSet = this.M1;
-        if (z) {
-            if (!arrayList.contains(Long.valueOf(stickerSet.id))) {
-                arrayList.add(Long.valueOf(stickerSet.id));
-            }
-        } else {
-            arrayList.remove(Long.valueOf(stickerSet.id));
+    public final void a() {
+        boolean z;
+        byte b = this.g;
+        jr7 jr7Var = this.h;
+        switch (b) {
+            case 0:
+                x34 x34Var = (x34) jr7Var;
+                if (x34Var.u1 != null && x34Var.getVisibility() == 0 && x34Var.L0) {
+                    z = true;
+                    break;
+                } else {
+                    z = false;
+                    break;
+                }
+                break;
+            default:
+                z = ((w47) jr7Var).N();
+                break;
         }
-        w34Var.U();
+        this.d = z;
+        if (!z) {
+            if (this.e) {
+                fg7.s1(this.a).P4(2, 0, this.b, this.c, null);
+            }
+            this.f = -1L;
+        }
     }
 
-    @Override
-    public final void dismiss() {
-        this.N1.w2 = false;
-        super.dismiss();
+    public final void b() {
+        if (this.d) {
+            if (this.f == -1) {
+                this.f = System.currentTimeMillis();
+            } else if (System.currentTimeMillis() - this.f > 2000) {
+                this.e = true;
+                this.f = System.currentTimeMillis();
+                fg7.s1(this.a).P4(10, 0, this.b, this.c, null);
+            }
+        }
     }
 }

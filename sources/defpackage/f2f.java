@@ -1,21 +1,17 @@
 package defpackage;
+public final class f2f implements gv7 {
+    public static final f2f a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class f2f extends c4 {
-    public static final Parcelable.Creator<f2f> CREATOR = new wre((byte) 5);
-    public int a;
-    public boolean b;
+    static {
+        nsb.z(nsb.q(qsd.class, new kqd(1)));
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u3f.r(parcel, 20293);
-        int i2 = this.a;
-        u3f.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        boolean z = this.b;
-        u3f.q(parcel, 3, 4);
-        parcel.writeInt(z ? 1 : 0);
-        u3f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

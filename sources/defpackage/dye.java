@@ -1,20 +1,17 @@
 package defpackage;
+public final class dye implements gv7 {
+    public static final dye a = new Object();
 
-import android.content.Context;
-public abstract class dye {
-    public static ir2 a(String str, String str2) {
-        ka0 ka0Var = new ka0(str, str2);
-        hr2 b = ir2.b(ka0.class);
-        b.e = true;
-        b.f = new gr2(ka0Var, (byte) 1);
-        return b.b();
+    static {
+        nsb.z(nsb.q(qsd.class, new kqd(1)));
     }
 
-    public static ir2 b(String str, dt3 dt3Var) {
-        hr2 b = ir2.b(ka0.class);
-        b.e = true;
-        b.a(wf3.b(Context.class));
-        b.f = new c54(str, dt3Var, (byte) 16);
-        return b.b();
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

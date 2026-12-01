@@ -1,30 +1,17 @@
 package defpackage;
+public final class bbe implements gv7 {
+    public static final bbe a = new Object();
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.lang.ref.Reference;
-import java.lang.ref.ReferenceQueue;
-import java.util.List;
-public final class bbe extends dcf {
-    public final thb a = new thb((byte) 16);
+    static {
+        nsb.z(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, new ogd(1)), 2)), 3)), 4)));
+    }
 
     @Override
-    public final void a(Exception exc) {
-        exc.printStackTrace();
-        thb thbVar = this.a;
-        ConcurrentHashMap concurrentHashMap = (ConcurrentHashMap) thbVar.b;
-        ReferenceQueue referenceQueue = (ReferenceQueue) thbVar.c;
-        for (Reference poll = referenceQueue.poll(); poll != null; poll = referenceQueue.poll()) {
-            concurrentHashMap.remove(poll);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
         }
-        List<Throwable> list = (List) concurrentHashMap.get(new qae(exc));
-        if (list == null) {
-            return;
-        }
-        synchronized (list) {
-            for (Throwable th : list) {
-                System.err.print("Suppressed: ");
-                th.printStackTrace();
-            }
-        }
+        throw new ClassCastException();
     }
 }

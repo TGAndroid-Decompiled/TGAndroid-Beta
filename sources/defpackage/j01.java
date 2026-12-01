@@ -42,7 +42,7 @@ public final class j01 {
     public float r = 1.0f;
     public int x = -1;
     public boolean y = false;
-    public final r64[] z = new r64[2];
+    public final s64[] z = new s64[2];
     public final boolean[] A = new boolean[2];
     public final long[][] B = (long[][]) Array.newInstance(Long.TYPE, 3, 10);
     public final int[] C = new int[3];
@@ -166,12 +166,12 @@ public final class j01 {
         }
     }
 
-    public final int a(r64 r64Var, long j, long j2, int i, int i2, long j3) {
+    public final int a(s64 s64Var, long j, long j2, int i, int i2, long j3) {
         double max;
-        double b = r64Var.b();
+        double b = s64Var.b();
         if (j - Math.max(j2, this.w) > Math.max(b, 500.0d)) {
             double c = c();
-            double a = r64Var.a();
+            double a = s64Var.a();
             double d = b / 1000.0d;
             double s = ((s(i) * 1.0d) / a) + d;
             if (s > c) {
@@ -195,8 +195,8 @@ public final class j01 {
                 }
                 if (i3 != i && d2 < s && d2 <= 10.0d) {
                     double s2 = s(i3);
-                    if (r64Var.a() * 0.7d > s2) {
-                        this.z[this.y ? 1 : 0] = new r64(s2);
+                    if (s64Var.a() * 0.7d > s2) {
+                        this.z[this.y ? 1 : 0] = new s64(s2);
                         this.A[this.y ? 1 : 0] = true;
                     }
                     this.a.c("abandon " + j3 + " q" + i + " -> q" + i3 + ", loading " + ((long) max) + " ms, buffer " + String.format("%.2f", Double.valueOf(c)) + " s");
@@ -316,15 +316,15 @@ public final class j01 {
         for (int i6 = 0; i6 < size; i6++) {
             iArr2[i6] = ((g01) arrayList.get(i6)).b;
         }
-        r64 r64Var = this.z[this.y ? 1 : 0];
-        if (o(r64Var) && size != 0) {
+        s64 s64Var = this.z[this.y ? 1 : 0];
+        if (o(s64Var) && size != 0) {
             Integer[] numArr = new Integer[size];
             for (int i7 = 0; i7 < size; i7++) {
                 numArr[i7] = Integer.valueOf(i7);
             }
             Arrays.sort(numArr, new vz0(this, (byte) 0));
-            double a = r64Var.a();
-            double b = r64Var.b() / 1000.0d;
+            double a = s64Var.a();
+            double b = s64Var.b() / 1000.0d;
             if (this.g < 0 && this.f >= 0) {
                 j = t();
             } else {
@@ -441,7 +441,7 @@ public final class j01 {
             w();
             return;
         }
-        r64 k = k();
+        s64 k = k();
         long j2 = zz0Var.f;
         boolean z = zz0Var.g;
         for (h01 h01Var : linkedHashMap.values()) {
@@ -543,16 +543,16 @@ public final class j01 {
         }
     }
 
-    public final r64 k() {
+    public final s64 k() {
         boolean z = this.y;
-        r64[] r64VarArr = this.z;
-        r64 r64Var = r64VarArr[z ? 1 : 0];
-        if (r64Var == null) {
-            r64 r64Var2 = new r64(500000.0d);
-            r64VarArr[z ? 1 : 0] = r64Var2;
-            return r64Var2;
+        s64[] s64VarArr = this.z;
+        s64 s64Var = s64VarArr[z ? 1 : 0];
+        if (s64Var == null) {
+            s64 s64Var2 = new s64(500000.0d);
+            s64VarArr[z ? 1 : 0] = s64Var2;
+            return s64Var2;
         }
-        return r64Var;
+        return s64Var;
     }
 
     public final g01 l(String str) {
@@ -585,9 +585,9 @@ public final class j01 {
         }
     }
 
-    public final boolean o(r64 r64Var) {
-        if (r64Var != null) {
-            if (r64Var.c.c >= 0.001d || this.A[this.y ? 1 : 0]) {
+    public final boolean o(s64 s64Var) {
+        if (s64Var != null) {
+            if (s64Var.c.c >= 0.001d || this.A[this.y ? 1 : 0]) {
                 return true;
             }
             return false;
@@ -887,12 +887,12 @@ public final class j01 {
                         if (z) {
                             i2 = 0;
                         } else {
-                            r64 r64Var = this.z[this.y ? 1 : 0];
-                            if (!o(r64Var)) {
+                            s64 s64Var = this.z[this.y ? 1 : 0];
+                            if (!o(s64Var)) {
                                 i = this.E;
                             } else {
-                                double a = r64Var.a();
-                                double b = r64Var.b() / 1000.0d;
+                                double a = s64Var.a();
+                                double b = s64Var.b() / 1000.0d;
                                 double c = c();
                                 int i5 = 0;
                                 while (true) {
@@ -1006,7 +1006,7 @@ public final class j01 {
                 this.e = b;
             }
         }
-        StringBuilder o = vo8.o(j, "listener resync at server time ", ", fetching from ");
+        StringBuilder o = yo8.o(j, "listener resync at server time ", ", fetching from ");
         o.append(this.e);
         yz0Var.c(o.toString());
         w();

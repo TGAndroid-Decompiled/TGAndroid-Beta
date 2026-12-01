@@ -30,7 +30,7 @@ public final class tr1 implements tx2 {
     }
 
     @Override
-    public final hx5 J(ViewGroup viewGroup) {
+    public final ix5 J(ViewGroup viewGroup) {
         return null;
     }
 
@@ -47,12 +47,12 @@ public final class tr1 implements tx2 {
                 TLRPC.TL_inputStickerSetID tL_inputStickerSetID = new TLRPC.TL_inputStickerSetID();
                 tL_inputStickerSetID.access_hash = inputStickerSet.access_hash;
                 tL_inputStickerSetID.id = inputStickerSet.id;
-                q9b q9bVar = new q9b(ov1Var.getParentActivity(), ov1Var, tL_inputStickerSetID, null, ov1Var.a0, ov1Var.Da);
+                t9b t9bVar = new t9b(ov1Var.getParentActivity(), ov1Var, tL_inputStickerSetID, null, ov1Var.a0, ov1Var.Da);
                 boolean W7 = ov1Var.W7();
-                q9bVar.g0 = W7;
-                q9bVar.h = W7;
-                q9bVar.Y1 = z;
-                ov1Var.showDialog(q9bVar);
+                t9bVar.g0 = W7;
+                t9bVar.h = W7;
+                t9bVar.Y1 = z;
+                ov1Var.showDialog(t9bVar);
             }
         }
     }
@@ -141,29 +141,13 @@ public final class tr1 implements tx2 {
     }
 
     @Override
-    public final z77 x() {
+    public final a87 x() {
         return null;
     }
 
     @Override
     public final boolean y() {
         return false;
-    }
-
-    @Override
-    public final void N() {
-    }
-
-    @Override
-    public final void P() {
-    }
-
-    @Override
-    public final void p() {
-    }
-
-    @Override
-    public final void q() {
     }
 
     @Override
@@ -175,7 +159,15 @@ public final class tr1 implements tx2 {
     }
 
     @Override
-    public final void K(dca dcaVar) {
+    public final void K(gca gcaVar) {
+    }
+
+    @Override
+    public final void N() {
+    }
+
+    @Override
+    public final void P() {
     }
 
     @Override
@@ -192,6 +184,14 @@ public final class tr1 implements tx2 {
 
     @Override
     public final void o(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void p() {
+    }
+
+    @Override
+    public final void q() {
     }
 
     @Override

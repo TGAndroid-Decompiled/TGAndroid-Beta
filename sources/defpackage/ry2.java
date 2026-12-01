@@ -8,10 +8,10 @@ import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Set;
-public final class ry2 implements st4 {
+public final class ry2 implements tt4 {
     public final byte a;
 
-    public ry2(ti5 ti5Var) {
+    public ry2(ui5 ui5Var) {
         this.a = (byte) 2;
     }
 
@@ -28,45 +28,45 @@ public final class ry2 implements st4 {
                 dz2 dz2Var = (dz2) obj;
                 dz2Var.getClass();
                 Log.w("FirebaseSessions", "CorruptionException in session configs DataStore", dz2Var);
-                return gpf.e;
+                return jpf.e;
             default:
-                cn7 cn7Var = (cn7) obj;
-                Map a = cn7Var.a();
-                LinkedHashMap linkedHashMap = cn7Var.a;
+                dn7 dn7Var = (dn7) obj;
+                Map a = dn7Var.a();
+                LinkedHashMap linkedHashMap = dn7Var.a;
                 Iterator it = a.entrySet().iterator();
                 long j = 0;
                 while (true) {
                     if (it.hasNext()) {
                         Map.Entry entry = (Map.Entry) it.next();
                         if (entry.getValue() instanceof Set) {
-                            mo8 mo8Var = (mo8) entry.getKey();
-                            String c = ti5.c(System.currentTimeMillis());
+                            po8 po8Var = (po8) entry.getKey();
+                            String c = ui5.c(System.currentTimeMillis());
                             if (((Set) entry.getValue()).contains(c)) {
                                 Object[] objArr = {c};
                                 HashSet hashSet = new HashSet(1);
                                 Object obj2 = objArr[0];
                                 Objects.requireNonNull(obj2);
                                 if (hashSet.add(obj2)) {
-                                    cn7Var.c(mo8Var, DesugarCollections.unmodifiableSet(hashSet));
+                                    dn7Var.c(po8Var, DesugarCollections.unmodifiableSet(hashSet));
                                     j++;
                                 } else {
-                                    te6.h(obj2, "duplicate element: ");
+                                    ue6.h(obj2, "duplicate element: ");
                                 }
                             } else {
-                                mo8Var.getClass();
-                                cn7Var.b();
-                                linkedHashMap.remove(mo8Var);
+                                po8Var.getClass();
+                                dn7Var.b();
+                                linkedHashMap.remove(po8Var);
                             }
                         }
                     } else {
                         int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-                        mo8 mo8Var2 = ti5.c;
+                        po8 po8Var2 = ui5.c;
                         if (i == 0) {
-                            mo8Var2.getClass();
-                            cn7Var.b();
-                            linkedHashMap.remove(mo8Var2);
+                            po8Var2.getClass();
+                            dn7Var.b();
+                            linkedHashMap.remove(po8Var2);
                         } else {
-                            cn7Var.c(mo8Var2, Long.valueOf(j));
+                            dn7Var.c(po8Var2, Long.valueOf(j));
                         }
                     }
                 }

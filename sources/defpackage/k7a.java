@@ -1,20 +1,28 @@
 package defpackage;
 
-import android.content.Context;
-public final class k7a extends t7a {
-    public final l7a L;
+import android.view.View;
+public final class k7a implements View.OnClickListener {
+    public final byte a;
+    public final o7a b;
 
-    public k7a(l7a l7aVar, Context context, vsb vsbVar) {
-        super(context, vsbVar);
-        this.L = l7aVar;
+    public k7a(o7a o7aVar, byte b) {
+        this.a = b;
+        this.b = o7aVar;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        int measuredHeight = getMeasuredHeight();
-        l7a l7aVar = this.L;
-        l7aVar.g2 = gl.M(78.0f) + measuredHeight;
-        l7aVar.f2.G();
+    public final void onClick(View view) {
+        byte b = this.a;
+        o7a o7aVar = this.b;
+        switch (b) {
+            case 0:
+                o7aVar.V1.clear();
+                o7aVar.P1.d.b(true);
+                o7aVar.d1(true, false);
+                return;
+            default:
+                o7aVar.Y0(false);
+                return;
+        }
     }
 }

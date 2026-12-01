@@ -1,14 +1,14 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class a2d implements vn {
-    public static final a2d a = new Object();
-
-    public final boolean equals(Object obj) {
-        return obj instanceof a2d;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+public final class a2d extends FrameLayout implements vsb {
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(ctb.a7));
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{a2d.class});
+    @Override
+    public final void updateColors() {
     }
 }

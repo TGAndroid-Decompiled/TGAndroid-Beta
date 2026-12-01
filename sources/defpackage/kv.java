@@ -4,7 +4,7 @@ import android.animation.ValueAnimator;
 import android.view.View;
 import android.widget.LinearLayout;
 import org.telegram.messenger.Intro;
-public final class kv implements cnc {
+public final class kv implements fnc {
     public final byte a;
     public final Object b;
 
@@ -25,14 +25,14 @@ public final class kv implements cnc {
                 ovVar.d.invalidate();
                 return;
             case 1:
-                ((yu5) obj).I = i;
+                ((zu5) obj).I = i;
                 return;
             case 2:
-                cz7 cz7Var = (cz7) obj;
-                LinearLayout linearLayout = cz7Var.d;
-                cnc cncVar = cz7Var.c;
-                if (cncVar != null) {
-                    cncVar.a(i);
+                fz7 fz7Var = (fz7) obj;
+                LinearLayout linearLayout = fz7Var.d;
+                fnc fncVar = fz7Var.c;
+                if (fncVar != null) {
+                    fncVar.a(i);
                 }
                 for (int i2 = 0; i2 < linearLayout.getChildCount(); i2++) {
                     View childAt = linearLayout.getChildAt(i2);
@@ -48,7 +48,7 @@ public final class kv implements cnc {
             case 4:
                 return;
             default:
-                ((pvb) obj).c0.invalidate();
+                ((svb) obj).c0.invalidate();
                 return;
         }
     }
@@ -73,78 +73,78 @@ public final class kv implements cnc {
                 }
                 return;
             case 1:
-                yu5 yu5Var = (yu5) obj;
-                kx0 kx0Var = yu5Var.e;
+                zu5 zu5Var = (zu5) obj;
+                kx0 kx0Var = zu5Var.e;
                 kx0Var.b = f;
                 kx0Var.c = i;
                 kx0Var.invalidate();
-                float measuredWidth2 = yu5Var.d.getMeasuredWidth();
+                float measuredWidth2 = zu5Var.d.getMeasuredWidth();
                 if (measuredWidth2 != 0.0f) {
-                    Intro.setScrollOffset((((i * measuredWidth2) + i2) - (yu5Var.I * measuredWidth2)) / measuredWidth2);
+                    Intro.setScrollOffset((((i * measuredWidth2) + i2) - (zu5Var.I * measuredWidth2)) / measuredWidth2);
                     return;
                 }
                 return;
             case 2:
-                cz7 cz7Var = (cz7) obj;
-                cz7Var.h = i;
-                cz7Var.n = f;
-                if (cz7Var.d.getChildAt(i) != null) {
-                    cz7Var.d(i, (int) (linearLayout.getChildAt(i).getWidth() * f));
-                    cz7Var.invalidate();
-                    cnc cncVar = cz7Var.c;
-                    if (cncVar != null) {
-                        cncVar.b(f, i, i2);
+                fz7 fz7Var = (fz7) obj;
+                fz7Var.h = i;
+                fz7Var.n = f;
+                if (fz7Var.d.getChildAt(i) != null) {
+                    fz7Var.d(i, (int) (linearLayout.getChildAt(i).getWidth() * f));
+                    fz7Var.invalidate();
+                    fnc fncVar = fz7Var.c;
+                    if (fncVar != null) {
+                        fncVar.b(f, i, i2);
                         return;
                     }
                     return;
                 }
                 return;
             case 3:
-                lx8 lx8Var = (lx8) obj;
-                if (!lx8Var.a && Math.abs(i - lx8Var.x) == 1) {
-                    int i6 = lx8Var.x;
+                ox8 ox8Var = (ox8) obj;
+                if (!ox8Var.a && Math.abs(i - ox8Var.x) == 1) {
+                    int i6 = ox8Var.x;
                     if (i > i6) {
-                        lx8Var.i(0, 1, 1);
+                        ox8Var.i(0, 1, 1);
                     } else if (i < i6) {
-                        lx8Var.i(1, 0, 0);
-                        lx8Var.i(2, 0, -1);
+                        ox8Var.i(1, 0, 0);
+                        ox8Var.i(2, 0, -1);
                     }
                 }
-                int i7 = lx8Var.x;
-                int i8 = lx8Var.y;
-                lx8Var.x = i;
-                lx8Var.y = i2;
+                int i7 = ox8Var.x;
+                int i8 = ox8Var.y;
+                ox8Var.x = i;
+                ox8Var.y = i2;
                 if (i7 != i || i8 != i2) {
-                    lx8Var.I = true;
-                    lx8Var.postInvalidateOnAnimation();
+                    ox8Var.I = true;
+                    ox8Var.postInvalidateOnAnimation();
                     return;
                 }
                 return;
             case 4:
-                y8a y8aVar = (y8a) obj;
-                if (y8aVar.x) {
-                    s8a s8aVar = y8aVar.h;
-                    s8aVar.d.abortAnimation();
+                b9a b9aVar = (b9a) obj;
+                if (b9aVar.x) {
+                    v8a v8aVar = b9aVar.h;
+                    v8aVar.d.abortAnimation();
                     if (Math.abs(f) <= 1.0f) {
-                        ValueAnimator valueAnimator = s8aVar.N;
+                        ValueAnimator valueAnimator = v8aVar.N;
                         if (valueAnimator != null) {
                             valueAnimator.cancel();
-                            s8aVar.N = null;
+                            v8aVar.N = null;
                         }
-                        float f3 = (s8aVar.s / 2.0f) + ((-s8aVar.getMeasuredWidth()) / 2.0f) + ((i3 + s8aVar.n) * i);
+                        float f3 = (v8aVar.s / 2.0f) + ((-v8aVar.getMeasuredWidth()) / 2.0f) + ((i3 + v8aVar.n) * i);
                         if (f > 0.0f) {
-                            f2 = (s8aVar.s / 2.0f) + ((-s8aVar.getMeasuredWidth()) / 2.0f) + ((i + 1) * (i5 + s8aVar.n));
+                            f2 = (v8aVar.s / 2.0f) + ((-v8aVar.getMeasuredWidth()) / 2.0f) + ((i + 1) * (i5 + v8aVar.n));
                         } else {
-                            f2 = (s8aVar.s / 2.0f) + ((-s8aVar.getMeasuredWidth()) / 2.0f) + ((i - 1) * (i4 + s8aVar.n));
+                            f2 = (v8aVar.s / 2.0f) + ((-v8aVar.getMeasuredWidth()) / 2.0f) + ((i - 1) * (i4 + v8aVar.n));
                             f = -f;
                         }
                         if (f == 0.0f) {
-                            s8aVar.e = f3;
+                            v8aVar.e = f3;
                         } else {
-                            s8aVar.e = gl.S1(f3, f2, f);
+                            v8aVar.e = gl.S1(f3, f2, f);
                         }
-                        s8aVar.M = false;
-                        s8aVar.invalidate();
+                        v8aVar.M = false;
+                        v8aVar.invalidate();
                         return;
                     }
                     return;
@@ -163,18 +163,18 @@ public final class kv implements cnc {
             case 0:
                 return;
             case 1:
-                yu5 yu5Var = (yu5) obj;
+                zu5 zu5Var = (zu5) obj;
                 if (i == 1) {
-                    yu5Var.L = true;
-                    yu5Var.d.getCurrentItem();
-                    yu5Var.d.getMeasuredWidth();
+                    zu5Var.L = true;
+                    zu5Var.d.getCurrentItem();
+                    zu5Var.d.getMeasuredWidth();
                     return;
                 } else if (i == 0 || i == 2) {
-                    if (yu5Var.L) {
-                        yu5Var.L = false;
+                    if (zu5Var.L) {
+                        zu5Var.L = false;
                     }
-                    if (yu5Var.x != yu5Var.d.getCurrentItem()) {
-                        yu5Var.x = yu5Var.d.getCurrentItem();
+                    if (zu5Var.x != zu5Var.d.getCurrentItem()) {
+                        zu5Var.x = zu5Var.d.getCurrentItem();
                         return;
                     }
                     return;
@@ -182,22 +182,22 @@ public final class kv implements cnc {
                     return;
                 }
             case 2:
-                cz7 cz7Var = (cz7) obj;
+                fz7 fz7Var = (fz7) obj;
                 if (i == 0) {
-                    cz7Var.d(cz7Var.e.getCurrentItem(), 0);
+                    fz7Var.d(fz7Var.e.getCurrentItem(), 0);
                 }
-                cnc cncVar = cz7Var.c;
-                if (cncVar != null) {
-                    cncVar.c(i);
+                fnc fncVar = fz7Var.c;
+                if (fncVar != null) {
+                    fncVar.c(i);
                     return;
                 }
                 return;
             case 3:
                 return;
             case 4:
-                y8a y8aVar = (y8a) obj;
+                b9a b9aVar = (b9a) obj;
                 if (i == 1) {
-                    y8aVar.x = true;
+                    b9aVar.x = true;
                     return;
                 }
                 return;

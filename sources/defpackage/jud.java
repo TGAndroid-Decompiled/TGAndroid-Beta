@@ -1,17 +1,5 @@
 package defpackage;
-public final class jud implements dv7 {
-    public static final jud a = new Object();
-
-    static {
-        ksb.z(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, new jhd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+public abstract class jud {
+    public static final ppe a = new ppe("id");
+    public static final ppe b = new ppe("type");
 }

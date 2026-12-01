@@ -1,26 +1,54 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
-import java.util.ArrayList;
-public final class bff extends c4 implements aj9 {
-    public static final Parcelable.Creator<bff> CREATOR = new haf((byte) 12);
-    public Status a;
-    public ArrayList b;
-    public String[] c;
-
-    @Override
-    public final Status a() {
-        return this.a;
+public abstract class bff {
+    public static void a(int i, int i2) {
+        String a;
+        if (i >= 0 && i < i2) {
+            return;
+        }
+        if (i >= 0) {
+            if (i2 < 0) {
+                ue6.j(mm9.j(i2, "negative size: "));
+                return;
+            }
+            a = egf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+        } else {
+            a = egf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+        }
+        throw new IndexOutOfBoundsException(a);
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u3f.r(parcel, 20293);
-        u3f.k(parcel, 1, this.a, i);
-        u3f.p(parcel, 2, this.b);
-        u3f.m(parcel, 3, this.c);
-        u3f.s(parcel, r);
+    public static void b(int i, int i2) {
+        if (i >= 0 && i <= i2) {
+            return;
+        }
+        et3.g(d(i, i2, "index"));
+    }
+
+    public static void c(int i, int i2, int i3) {
+        String d;
+        if (i >= 0 && i2 >= i && i2 <= i3) {
+            return;
+        }
+        if (i >= 0 && i <= i3) {
+            if (i2 >= 0 && i2 <= i3) {
+                d = egf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
+            } else {
+                d = d(i2, i3, "end index");
+            }
+        } else {
+            d = d(i, i3, "start index");
+        }
+        throw new IndexOutOfBoundsException(d);
+    }
+
+    public static String d(int i, int i2, String str) {
+        if (i < 0) {
+            return egf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+        }
+        if (i2 >= 0) {
+            return egf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        }
+        ue6.j(mm9.j(i2, "negative size: "));
+        return null;
     }
 }

@@ -1,31 +1,50 @@
 package defpackage;
 
-import android.content.Context;
 import android.view.View;
-public final class r24 extends qec {
-    public r24(Context context, int i, ihc ihcVar, nhc nhcVar, vsb vsbVar) {
-        super(context, i, -1, false, ihcVar, nhcVar, null, vsbVar, -1, 0);
-        this.z2 = true;
-        setOverScrollMode(2);
+import android.widget.FrameLayout;
+public final class r24 extends cz7 {
+    public final x34 c;
+
+    public r24(x34 x34Var) {
+        this.c = x34Var;
     }
 
-    public final void R1(View view) {
-        int i;
-        if (view != null) {
-            float M = gl.M(92.0f);
-            float width = getWidth() - M;
-            float x = view.getX();
-            float width2 = view.getWidth() + x;
-            if (x < M) {
-                i = (int) (x - M);
-            } else if (width2 > width) {
-                i = (int) (width2 - width);
-            } else {
-                i = 0;
+    @Override
+    public final void a(hnc hncVar, Object obj) {
+        hncVar.removeView((View) obj);
+    }
+
+    @Override
+    public final int b() {
+        return this.c.e.size();
+    }
+
+    @Override
+    public final CharSequence d(int i) {
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    return null;
+                }
+                return ve6.M0(2131754751, null);
             }
-            if (i != 0) {
-                gl.K(this, new li7(this, view, i, (byte) 28));
-            }
+            return ve6.M0(2131754875, null);
         }
+        return ve6.M0(2131751153, null);
+    }
+
+    @Override
+    public final Object e(hnc hncVar, int i) {
+        FrameLayout frameLayout = ((t34) this.c.e.get(i)).b;
+        hncVar.addView(frameLayout);
+        return frameLayout;
+    }
+
+    @Override
+    public final boolean f(View view, Object obj) {
+        if (view == obj) {
+            return true;
+        }
+        return false;
     }
 }

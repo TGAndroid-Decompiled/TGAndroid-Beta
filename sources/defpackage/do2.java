@@ -13,8 +13,8 @@ public final class do2 {
     public Serializable f;
     public Object g;
 
-    public do2(poe poeVar, ArrayList arrayList, int[] iArr, int[] iArr2, boolean z) {
-        rp3 rp3Var;
+    public do2(soe soeVar, ArrayList arrayList, int[] iArr, int[] iArr2, boolean z) {
+        sp3 sp3Var;
         int i;
         int i2;
         int i3;
@@ -23,18 +23,18 @@ public final class do2 {
         this.f = iArr2;
         Arrays.fill(iArr, 0);
         Arrays.fill(iArr2, 0);
-        this.g = poeVar;
-        int d = poeVar.d();
+        this.g = soeVar;
+        int d = soeVar.d();
         this.a = d;
-        int c = poeVar.c();
+        int c = soeVar.c();
         this.b = c;
         this.c = z;
         if (arrayList.isEmpty()) {
-            rp3Var = null;
+            sp3Var = null;
         } else {
-            rp3Var = (rp3) arrayList.get(0);
+            sp3Var = (sp3) arrayList.get(0);
         }
-        if (rp3Var == null || rp3Var.a != 0 || rp3Var.b != 0) {
+        if (sp3Var == null || sp3Var.a != 0 || sp3Var.b != 0) {
             ?? obj = new Object();
             obj.a = 0;
             obj.b = 0;
@@ -45,11 +45,11 @@ public final class do2 {
         }
         int size = arrayList.size() - 1;
         while (size >= 0) {
-            rp3 rp3Var2 = (rp3) arrayList.get(size);
-            int i4 = rp3Var2.a;
-            int i5 = rp3Var2.c;
+            sp3 sp3Var2 = (sp3) arrayList.get(size);
+            int i4 = sp3Var2.a;
+            int i5 = sp3Var2.c;
             int i6 = i4 + i5;
-            int i7 = rp3Var2.b + i5;
+            int i7 = sp3Var2.b + i5;
             if (this.c) {
                 while (d > i6) {
                     if (iArr[d - 1] == 0) {
@@ -66,13 +66,13 @@ public final class do2 {
             }
             int i8 = 0;
             while (true) {
-                int i9 = rp3Var2.c;
-                i = rp3Var2.a;
-                i2 = rp3Var2.b;
+                int i9 = sp3Var2.c;
+                i = sp3Var2.a;
+                i2 = sp3Var2.b;
                 if (i8 < i9) {
                     int i10 = i + i8;
                     int i11 = i2 + i8;
-                    if (((poe) this.g).a(i10, i11)) {
+                    if (((soe) this.g).a(i10, i11)) {
                         i3 = 1;
                     } else {
                         i3 = 2;
@@ -88,25 +88,25 @@ public final class do2 {
         }
     }
 
-    public static pp3 e(int i, ArrayList arrayList, boolean z) {
+    public static qp3 e(int i, ArrayList arrayList, boolean z) {
         int i2;
         int size = arrayList.size() - 1;
         while (size >= 0) {
-            pp3 pp3Var = (pp3) arrayList.get(size);
-            if (pp3Var.a == i && pp3Var.c == z) {
+            qp3 qp3Var = (qp3) arrayList.get(size);
+            if (qp3Var.a == i && qp3Var.c == z) {
                 arrayList.remove(size);
                 while (size < arrayList.size()) {
-                    pp3 pp3Var2 = (pp3) arrayList.get(size);
-                    int i3 = pp3Var2.b;
+                    qp3 qp3Var2 = (qp3) arrayList.get(size);
+                    int i3 = qp3Var2.b;
                     if (z) {
                         i2 = 1;
                     } else {
                         i2 = -1;
                     }
-                    pp3Var2.b = i3 + i2;
+                    qp3Var2.b = i3 + i2;
                     size++;
                 }
-                return pp3Var;
+                return qp3Var;
             }
             size--;
         }
@@ -118,7 +118,7 @@ public final class do2 {
         boolean z2;
         int i;
         boolean z3 = false;
-        if (((bea) this.d) == null) {
+        if (((eea) this.d) == null) {
             z = true;
         } else {
             z = false;
@@ -131,8 +131,8 @@ public final class do2 {
         if (z != z2) {
             z3 = true;
         }
-        u1f.o("Exactly one of sessionCommand and playerCommand should be set", z3);
-        if (((kr5) this.f) == null) {
+        x1f.o("Exactly one of sessionCommand and playerCommand should be set", z3);
+        if (((lr5) this.f) == null) {
             int i2 = this.a;
             if (i2 != 1) {
                 if (i2 != 11 && i2 != 7) {
@@ -147,9 +147,9 @@ public final class do2 {
             } else {
                 i = 1;
             }
-            this.f = new kr5(new int[]{i}, 1);
+            this.f = new lr5(new int[]{i}, 1);
         }
-        return new eo2((bea) this.d, this.a, this.b, (Bundle) this.e, this.c, (kr5) this.f, this.g);
+        return new eo2((eea) this.d, this.a, this.b, (Bundle) this.e, this.c, (lr5) this.f, this.g);
     }
 
     public final void b(za6 za6Var) {
@@ -157,7 +157,7 @@ public final class do2 {
         int i;
         int[] iArr = (int[]) this.e;
         ArrayList arrayList = (ArrayList) this.d;
-        poe poeVar = (poe) this.g;
+        soe soeVar = (soe) this.g;
         if (za6Var instanceof mh0) {
             mh0Var = (mh0) za6Var;
         } else {
@@ -168,10 +168,10 @@ public final class do2 {
         int size = arrayList.size() - 1;
         int i3 = this.b;
         while (size >= 0) {
-            rp3 rp3Var = (rp3) arrayList.get(size);
-            int i4 = rp3Var.c;
-            int i5 = rp3Var.a + i4;
-            int i6 = rp3Var.b + i4;
+            sp3 sp3Var = (sp3) arrayList.get(size);
+            int i4 = sp3Var.c;
+            int i5 = sp3Var.a + i4;
+            int i6 = sp3Var.b + i4;
             boolean z = this.c;
             int[] iArr2 = iArr;
             if (i5 < i2) {
@@ -185,23 +185,23 @@ public final class do2 {
                         int i10 = iArr2[i9];
                         ArrayList arrayList3 = arrayList;
                         int i11 = i10 & 31;
-                        poe poeVar2 = poeVar;
+                        soe soeVar2 = soeVar;
                         if (i11 != 0) {
                             if (i11 != 4 && i11 != 8) {
                                 if (i11 == 16) {
-                                    arrayList2.add(new pp3(i9, i9, true));
+                                    arrayList2.add(new qp3(i9, i9, true));
                                     i = i8;
                                 } else {
-                                    hic.h(jm9.l(i9, "unknown flag for pos ", " "), Long.toBinaryString(i11));
+                                    kic.h(mm9.l(i9, "unknown flag for pos ", " "), Long.toBinaryString(i11));
                                     return;
                                 }
                             } else {
                                 int i12 = i10 >> 5;
                                 i = i8;
-                                pp3 e = e(i12, arrayList2, false);
+                                qp3 e = e(i12, arrayList2, false);
                                 mh0Var.r(i9, e.b - 1);
                                 if (i11 == 4) {
-                                    poeVar2.getClass();
+                                    soeVar2.getClass();
                                     mh0Var.g0(e.b - 1, 1);
                                 }
                             }
@@ -214,19 +214,19 @@ public final class do2 {
                             while (i13 < size2) {
                                 Object obj = arrayList2.get(i13);
                                 i13++;
-                                pp3 pp3Var = (pp3) obj;
-                                pp3Var.b--;
+                                qp3 qp3Var = (qp3) obj;
+                                qp3Var.b--;
                                 z2 = true;
                             }
                         }
                         i8 = i - 1;
                         arrayList = arrayList3;
-                        poeVar = poeVar2;
+                        soeVar = soeVar2;
                     }
                 }
             }
             ArrayList arrayList4 = arrayList;
-            poe poeVar3 = poeVar;
+            soe soeVar3 = soeVar;
             if (i6 < i3) {
                 int i14 = i3 - i6;
                 if (!z) {
@@ -239,15 +239,15 @@ public final class do2 {
                         if (i18 != 0) {
                             if (i18 != 4 && i18 != 8) {
                                 if (i18 == 16) {
-                                    arrayList2.add(new pp3(i16, i5, false));
+                                    arrayList2.add(new qp3(i16, i5, false));
                                 } else {
-                                    hic.h(jm9.l(i16, "unknown flag for pos ", " "), Long.toBinaryString(i18));
+                                    kic.h(mm9.l(i16, "unknown flag for pos ", " "), Long.toBinaryString(i18));
                                     return;
                                 }
                             } else {
                                 mh0Var.r(e(i17 >> 5, arrayList2, true).b, i5);
                                 if (i18 == 4) {
-                                    poeVar3.getClass();
+                                    soeVar3.getClass();
                                     mh0Var.g0(i5, 1);
                                 }
                             }
@@ -259,7 +259,7 @@ public final class do2 {
                             while (i19 < size3) {
                                 Object obj2 = arrayList2.get(i19);
                                 i19++;
-                                ((pp3) obj2).b++;
+                                ((qp3) obj2).b++;
                                 z3 = true;
                             }
                         }
@@ -268,26 +268,26 @@ public final class do2 {
             }
             while (true) {
                 i4--;
-                i2 = rp3Var.a;
+                i2 = sp3Var.a;
                 if (i4 >= 0) {
                     int i20 = i2 + i4;
                     if ((iArr2[i20] & 31) == 2) {
-                        poeVar3.getClass();
+                        soeVar3.getClass();
                         mh0Var.g0(i20, 1);
                     }
                 }
             }
-            i3 = rp3Var.b;
+            i3 = sp3Var.b;
             size--;
             iArr = iArr2;
             arrayList = arrayList4;
-            poeVar = poeVar3;
+            soeVar = soeVar3;
         }
         mh0Var.a();
     }
 
-    public final void c(yb9 yb9Var) {
-        b(new oed(yb9Var));
+    public final void c(bc9 bc9Var) {
+        b(new red(bc9Var));
     }
 
     public final void d(int i, int i2, int i3, boolean z) {
@@ -295,7 +295,7 @@ public final class do2 {
         int i5;
         int[] iArr = (int[]) this.e;
         int[] iArr2 = (int[]) this.f;
-        poe poeVar = (poe) this.g;
+        soe soeVar = (soe) this.g;
         if (z) {
             i2--;
             i5 = i;
@@ -305,16 +305,16 @@ public final class do2 {
             i5 = i4;
         }
         while (i3 >= 0) {
-            rp3 rp3Var = (rp3) ((ArrayList) this.d).get(i3);
-            int i6 = rp3Var.a;
-            int i7 = rp3Var.c;
+            sp3 sp3Var = (sp3) ((ArrayList) this.d).get(i3);
+            int i6 = sp3Var.a;
+            int i7 = sp3Var.c;
             int i8 = i6 + i7;
-            int i9 = rp3Var.b + i7;
+            int i9 = sp3Var.b + i7;
             int i10 = 4;
             if (z) {
                 for (int i11 = i5 - 1; i11 >= i8; i11--) {
-                    if (poeVar.b(i11, i4)) {
-                        if (poeVar.a(i11, i4)) {
+                    if (soeVar.b(i11, i4)) {
+                        if (soeVar.a(i11, i4)) {
                             i10 = 8;
                         }
                         iArr2[i4] = (i11 << 5) | 16;
@@ -325,8 +325,8 @@ public final class do2 {
                 continue;
             } else {
                 for (int i12 = i2 - 1; i12 >= i9; i12--) {
-                    if (poeVar.b(i4, i12)) {
-                        if (poeVar.a(i4, i12)) {
+                    if (soeVar.b(i4, i12)) {
+                        if (soeVar.a(i4, i12)) {
                             i10 = 8;
                         }
                         int i13 = i - 1;
@@ -337,8 +337,8 @@ public final class do2 {
                 }
                 continue;
             }
-            i5 = rp3Var.a;
-            i2 = rp3Var.b;
+            i5 = sp3Var.a;
+            i2 = sp3Var.b;
             i3--;
         }
     }

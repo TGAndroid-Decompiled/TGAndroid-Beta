@@ -7,13 +7,13 @@ public final class sj {
     public final Object b;
     public volatile Object c;
 
-    public sj(ey7 ey7Var) {
-        n9f n9fVar = new n9f((byte) 18);
-        pi5 pi5Var = new pi5((byte) 28);
-        this.c = n9fVar;
+    public sj(hy7 hy7Var) {
+        q9f q9fVar = new q9f((byte) 18);
+        qi5 qi5Var = new qi5((byte) 28);
+        this.c = q9fVar;
         this.b = new ArrayList();
-        this.a = pi5Var;
-        ey7Var.a(new ag(this));
+        this.a = qi5Var;
+        hy7Var.a(new ag(this));
     }
 
     public final boolean a() {
@@ -21,7 +21,7 @@ public final class sj {
             Context context = (Context) this.b;
             return context.getPackageManager().getApplicationInfo(context.getPackageName(), 128).metaData.getBoolean("com.google.android.play.billingclient.enableBillingOverridesTesting", false);
         } catch (Exception e) {
-            drd.i("BillingClient", "Unable to retrieve metadata value for enableBillingOverridesTesting.", e);
+            grd.i("BillingClient", "Unable to retrieve metadata value for enableBillingOverridesTesting.", e);
             return false;
         }
     }

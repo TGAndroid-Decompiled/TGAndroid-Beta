@@ -1,17 +1,21 @@
 package defpackage;
-public final class gke implements dv7 {
-    public static final gke a = new Object();
-
-    static {
-        ksb.z(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, new lgd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
+public abstract class gke {
+    public static phe a(int i) {
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    if (i != 3) {
+                        if (i != 4) {
+                            return null;
+                        }
+                        return phe.NEVER;
+                    }
+                    return phe.FAST_IF_RADIO_AWAKE;
+                }
+                return phe.UNMETERED_OR_DAILY;
+            }
+            return phe.UNMETERED_ONLY;
         }
-        throw new ClassCastException();
+        return phe.DEFAULT;
     }
 }

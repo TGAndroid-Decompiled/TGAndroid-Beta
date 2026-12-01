@@ -8,12 +8,12 @@ public final class dt1 implements Runnable {
     public final Object d;
     public final Object e;
 
-    public dt1(nv6 nv6Var, int i, boolean z, phc phcVar) {
+    public dt1(ov6 ov6Var, int i, boolean z, shc shcVar) {
         this.a = (byte) 8;
-        this.d = nv6Var;
+        this.d = ov6Var;
         this.c = i;
         this.b = z;
-        this.e = phcVar;
+        this.e = shcVar;
     }
 
     @Override
@@ -29,9 +29,9 @@ public final class dt1 implements Runnable {
         this.c = i;
     }
 
-    public dt1(hsa hsaVar, boolean z, int i, yc2 yc2Var) {
+    public dt1(ksa ksaVar, boolean z, int i, yc2 yc2Var) {
         this.a = (byte) 10;
-        this.d = hsaVar;
+        this.d = ksaVar;
         this.b = z;
         this.c = i;
         this.e = yc2Var;

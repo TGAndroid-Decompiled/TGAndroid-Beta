@@ -1,5 +1,5 @@
 package defpackage;
-public final class gs1 extends kz6 {
+public final class gs1 extends lz6 {
     public final ov1 x;
 
     public gs1(ov1 ov1Var, jr1 jr1Var, mr1 mr1Var) {

@@ -1,121 +1,19 @@
 package defpackage;
-
-import sun.misc.Unsafe;
-public final class epe extends cfc {
-    public final byte b;
-
-    public epe(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
+public abstract class epe {
+    public static long a(double d) {
+        x1f.e("not a normal value", b(d));
+        int exponent = Math.getExponent(d);
+        long doubleToRawLongBits = Double.doubleToRawLongBits(d) & 4503599627370495L;
+        if (exponent == -1023) {
+            return doubleToRawLongBits << 1;
+        }
+        return doubleToRawLongBits | 4503599627370496L;
     }
 
-    @Override
-    public final double k(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                return Double.longBitsToDouble(unsafe.getLong(obj, j));
-            default:
-                return Double.longBitsToDouble(unsafe.getLong(obj, j));
+    public static boolean b(double d) {
+        if (Math.getExponent(d) <= 1023) {
+            return true;
         }
-    }
-
-    @Override
-    public final float p(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                return Float.intBitsToFloat(unsafe.getInt(obj, j));
-            default:
-                return Float.intBitsToFloat(unsafe.getInt(obj, j));
-        }
-    }
-
-    @Override
-    public final void s(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (spe.g) {
-                    spe.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    spe.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-            default:
-                if (spe.g) {
-                    spe.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    spe.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-        }
-    }
-
-    @Override
-    public final void u(Object obj, long j, byte b) {
-        switch (this.b) {
-            case 0:
-                if (spe.g) {
-                    spe.c(obj, j, b);
-                    return;
-                } else {
-                    spe.d(obj, j, b);
-                    return;
-                }
-            default:
-                if (spe.g) {
-                    spe.c(obj, j, b);
-                    return;
-                } else {
-                    spe.d(obj, j, b);
-                    return;
-                }
-        }
-    }
-
-    @Override
-    public final void v(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-        }
-    }
-
-    @Override
-    public final void w(Object obj, long j, float f) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-            default:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-        }
-    }
-
-    @Override
-    public final boolean x(Object obj, long j) {
-        switch (this.b) {
-            case 0:
-                if (spe.g) {
-                    return spe.j(obj, j);
-                }
-                return spe.k(obj, j);
-            default:
-                if (spe.g) {
-                    return spe.j(obj, j);
-                }
-                return spe.k(obj, j);
-        }
+        return false;
     }
 }

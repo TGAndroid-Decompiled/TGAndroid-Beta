@@ -1,48 +1,51 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-public final class v8a extends zy7 {
-    public final khb c;
-    public final Context d;
-    public final y8a e;
+import android.graphics.drawable.GradientDrawable;
+import android.view.GestureDetector;
+import android.view.animation.OvershootInterpolator;
+import android.widget.Scroller;
+import java.util.ArrayList;
+public final class v8a extends c8a {
+    public final nhb O;
+    public final b9a P;
 
-    public v8a(y8a y8aVar, khb khbVar, Context context) {
-        this.e = y8aVar;
-        this.c = khbVar;
-        this.d = context;
+    public v8a(b9a b9aVar, nhb nhbVar, Context context) {
+        super(context);
+        this.P = b9aVar;
+        this.O = nhbVar;
+        this.x = -1;
+        this.F = new ArrayList();
+        this.G = new ArrayList();
+        this.H = new ArrayList();
+        this.J = new GestureDetector(new a8a(this));
+        this.d = new Scroller(context, new OvershootInterpolator());
+        this.I = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0, yn2.o(-16777216, 160)});
     }
 
     @Override
-    public final void a(enc encVar, Object obj) {
-        encVar.removeView((View) obj);
-        this.e.H.remove(obj);
-    }
-
-    @Override
-    public final int b() {
-        return this.e.G.size();
-    }
-
-    @Override
-    public final Object e(enc encVar, int i) {
-        y8a y8aVar = this.e;
-        u8a u8aVar = new u8a(this, this.c, this.d, y8aVar.I, new hm9(this, (byte) 5));
-        u8aVar.setTag(Integer.valueOf(i));
-        u8aVar.setShadowDrawable(y8aVar.s);
-        u8aVar.setPadding(0, gl.M(16.0f), 0, 0);
-        u8aVar.f(y8aVar.E, (x8a) y8aVar.G.get(i));
-        u8aVar.setListBottomPadding(y8aVar.d);
-        encVar.addView(u8aVar);
-        y8aVar.H.add(u8aVar);
-        return u8aVar;
-    }
-
-    @Override
-    public final boolean f(View view, Object obj) {
-        if (view == obj) {
-            return true;
+    public final void b(int i) {
+        jhb jhbVar;
+        b9a b9aVar = this.P;
+        w8a w8aVar = b9aVar.F;
+        if (!b9aVar.x) {
+            if (w8aVar.getCurrentItem() != i) {
+                try {
+                    w8aVar.x(i, false);
+                } catch (Throwable th) {
+                    ae4.g(th, true);
+                    w8aVar.getAdapter().g();
+                    w8aVar.x(i, false);
+                }
+            }
+            nhb nhbVar = this.O;
+            if (nhbVar.O0 != null && (jhbVar = nhbVar.u0) != null) {
+                if (i < 10) {
+                    jhbVar.j(false);
+                } else if (i >= this.F.size() - 10) {
+                    nhbVar.u0.j(true);
+                }
+            }
         }
-        return false;
     }
 }

@@ -52,7 +52,7 @@ public final class e91 implements RequestDelegate {
                 ha2 ha2Var = (ha2) obj;
                 if (tLObject instanceof TLRPC.Updates) {
                     ha2Var.getMessagesController().Y3((TLRPC.Updates) tLObject, false);
-                    gl.d3(new xfc((byte) 11, ha2Var, z));
+                    gl.d3(new agc((byte) 11, ha2Var, z));
                     return;
                 }
                 gl.d3(new ca2(ha2Var, (byte) 3));
@@ -61,10 +61,10 @@ public final class e91 implements RequestDelegate {
                 gl.d3(new kg((wa2) obj, tL_error, tLObject, this.b, (byte) 9));
                 return;
             case 4:
-                gl.d3(new kd7((xv4) obj, tLObject, z, (byte) 21));
+                gl.d3(new kd7((yv4) obj, tLObject, z, (byte) 21));
                 return;
             case 5:
-                gl.d3(new kg((cg5) obj, tL_error, tLObject, this.b, (byte) 21));
+                gl.d3(new kg((dg5) obj, tL_error, tLObject, this.b, (byte) 21));
                 return;
             case 6:
                 fg7 fg7Var = (fg7) obj;
@@ -83,7 +83,7 @@ public final class e91 implements RequestDelegate {
                 }
                 return;
             case 7:
-                gl.d3(new we7((w48) obj, tL_error, tLObject, this.b, (byte) 7));
+                gl.d3(new we7((z48) obj, tL_error, tLObject, this.b, (byte) 7));
                 return;
             case 8:
                 p pVar = (p) obj;
@@ -91,25 +91,25 @@ public final class e91 implements RequestDelegate {
                 gl.d3(new we7(pVar, tL_error, tLObject, this.b, (byte) 9));
                 return;
             case 9:
-                gl.d3(new ma8((cb8) obj, tL_error, tLObject, z));
+                gl.d3(new pa8((fb8) obj, tL_error, tLObject, z));
                 return;
             case 10:
-                qd8 qd8Var = (qd8) obj;
+                td8 td8Var = (td8) obj;
                 if (tLObject != null) {
-                    gl.d3(new yu6(qd8Var, tLObject, z, (byte) 11));
+                    gl.d3(new zu6(td8Var, tLObject, z, (byte) 11));
                     return;
                 }
                 return;
             case 11:
-                pcc pccVar = (pcc) obj;
-                pccVar.getClass();
-                gl.d3(new we7(pccVar, tL_error, tLObject, this.b, (byte) 19));
+                scc sccVar = (scc) obj;
+                sccVar.getClass();
+                gl.d3(new we7(sccVar, tL_error, tLObject, this.b, (byte) 19));
                 return;
             case 12:
                 ((VoIPService) obj).lambda$acknowledgeCall$13(z, tLObject, tL_error);
                 return;
             default:
-                gl.d3(new f1d((WallpapersListActivity) obj, tLObject, z, (byte) 0));
+                gl.d3(new i1d((WallpapersListActivity) obj, tLObject, z, (byte) 0));
                 return;
         }
     }

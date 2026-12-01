@@ -1,19 +1,79 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public final class mw3 implements DialogInterface.OnShowListener {
-    public final rw3 a;
+import android.app.Activity;
+import android.content.Context;
+import android.view.OrientationEventListener;
+import org.telegram.ui.PhotoViewer;
+public final class mw3 extends OrientationEventListener {
+    public final byte a;
+    public final Object b;
 
-    public mw3(rw3 rw3Var) {
-        this.a = rw3Var;
+    public mw3(byte b, Context context, Object obj) {
+        super(context);
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void onShow(DialogInterface dialogInterface) {
-        rw3 rw3Var = this.a;
-        w3d w3dVar = rw3Var.i1;
-        if (rw3Var.C0() && w3dVar.f()) {
-            w3dVar.getViewTreeObserver().addOnPreDrawListener(new fb(this, (byte) 2));
+    public final void onOrientationChanged(int i) {
+        Activity activity;
+        pg8 pg8Var;
+        Activity activity2;
+        byte b;
+        byte b2 = this.a;
+        Object obj = this.b;
+        switch (b2) {
+            case 0:
+                sw3 sw3Var = (sw3) obj;
+                z3d z3dVar = sw3Var.i1;
+                if (sw3Var.v1 != null && z3dVar.getVisibility() == 0 && (activity = sw3Var.o1) != null && z3dVar.U && sw3Var.C1) {
+                    if (i >= 240 && i <= 300) {
+                        sw3Var.D1 = true;
+                        return;
+                    } else if (sw3Var.D1 && i > 0) {
+                        if (i >= 330 || i <= 30) {
+                            activity.setRequestedOrientation(sw3Var.B1);
+                            sw3Var.C1 = false;
+                            sw3Var.D1 = false;
+                            return;
+                        }
+                        return;
+                    } else {
+                        return;
+                    }
+                }
+                return;
+            default:
+                PhotoViewer photoViewer = (PhotoViewer) obj;
+                if (photoViewer.W3 != null && (pg8Var = photoViewer.z2) != null && pg8Var.getVisibility() == 0 && (activity2 = photoViewer.E) != null && (b = photoViewer.Y3) != 0) {
+                    if (b == 1) {
+                        if (i >= 240 && i <= 300) {
+                            photoViewer.Z3 = true;
+                            return;
+                        } else if (photoViewer.Z3 && i > 0) {
+                            if (i >= 330 || i <= 30) {
+                                activity2.setRequestedOrientation(photoViewer.X3);
+                                photoViewer.Y3 = (byte) 0;
+                                photoViewer.Z3 = false;
+                                return;
+                            }
+                            return;
+                        } else {
+                            return;
+                        }
+                    } else if (i > 0 && (i >= 330 || i <= 30)) {
+                        photoViewer.Z3 = true;
+                        return;
+                    } else if (photoViewer.Z3 && i >= 240 && i <= 300) {
+                        activity2.setRequestedOrientation(photoViewer.X3);
+                        photoViewer.Y3 = (byte) 0;
+                        photoViewer.Z3 = false;
+                        return;
+                    } else {
+                        return;
+                    }
+                }
+                return;
         }
     }
 }

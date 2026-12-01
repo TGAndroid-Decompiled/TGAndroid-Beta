@@ -37,7 +37,7 @@ public final class zg3 extends tf0 {
         Canvas canvas2;
         if (this.H) {
             canvas2 = canvas;
-            canvas2.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), zsb.t0);
+            canvas2.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), ctb.t0);
         } else {
             canvas2 = canvas;
         }
@@ -53,15 +53,15 @@ public final class zg3 extends tf0 {
             try {
                 this.E.draw(canvas2);
             } catch (Exception e) {
-                zd4.g(e, true);
+                ae4.g(e, true);
             }
             canvas2.restore();
         }
         if (this.F) {
-            tf0.s(this.w, gl.M(16.5f), zsb.e1);
-            tf0.s(this.w, gl.M(16.5f), zsb.i1);
-            zsb.e1.draw(canvas2);
-            zsb.i1.draw(canvas2);
+            tf0.s(this.w, gl.M(16.5f), ctb.e1);
+            tf0.s(this.w, gl.M(16.5f), ctb.i1);
+            ctb.e1.draw(canvas2);
+            ctb.i1.draw(canvas2);
         }
         this.h.h(canvas2, null);
     }

@@ -6,22 +6,22 @@ import android.widget.FrameLayout;
 public final class hm2 extends FrameLayout {
     public final gw a;
     public dm2 b;
-    public phc c;
+    public shc c;
     public float d;
     public boolean e;
     public ValueAnimator f;
 
-    public hm2(Activity activity, pm4 pm4Var) {
+    public hm2(Activity activity, qm4 qm4Var) {
         super(activity);
         gw gwVar = new gw(this, activity);
         this.a = gwVar;
-        gwVar.setAdapter(new fm2(this, activity, pm4Var, (byte) 0));
-        gwVar.setLayoutManager(new a86(0, false));
+        gwVar.setAdapter(new fm2(this, activity, qm4Var, (byte) 0));
+        gwVar.setLayoutManager(new b86(0, false));
         gwVar.setClipToPadding(false);
         gwVar.setVisibility(8);
         gwVar.setWillNotDraw(false);
         gwVar.setOnItemClickListener(new u(this, (byte) 14));
-        addView(gwVar, rxe.c(56.0f, -1));
+        addView(gwVar, uxe.c(56.0f, -1));
     }
 
     public final void a(boolean z, boolean z2) {
@@ -62,8 +62,8 @@ public final class hm2 extends FrameLayout {
         gwVar.setVisibility(i);
     }
 
-    public void setOnLayoutClick(phc phcVar) {
-        this.c = phcVar;
+    public void setOnLayoutClick(shc shcVar) {
+        this.c = shcVar;
     }
 
     public void setSelected(dm2 dm2Var) {

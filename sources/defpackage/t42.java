@@ -21,39 +21,39 @@ public final class t42 implements InputFilter {
             case 0:
                 return ((c52) obj).k0(charSequence, i, i2, spanned, i3, i4);
             case 1:
-                tk9 tk9Var = (tk9) obj;
-                if (!tk9Var.n2 || tk9Var.j2) {
+                wk9 wk9Var = (wk9) obj;
+                if (!wk9Var.n2 || wk9Var.j2) {
                     return null;
                 }
-                sk9 sk9Var = tk9Var.f2;
-                if (sk9Var != null && charSequence != null && i2 > i && i3 == i4) {
-                    sk9Var.P(charSequence.subSequence(i, i2));
+                vk9 vk9Var = wk9Var.f2;
+                if (vk9Var != null && charSequence != null && i2 > i && i3 == i4) {
+                    vk9Var.P(charSequence.subSequence(i, i2));
                 }
                 return spanned.subSequence(i3, i4);
             case 2:
-                t9b t9bVar = (t9b) obj;
+                w9b w9bVar = (w9b) obj;
                 if (charSequence.length() > 0 && Character.isWhitespace(charSequence.charAt(0))) {
-                    if (TextUtils.isEmpty(t9bVar.getText()) || i3 == 0) {
+                    if (TextUtils.isEmpty(w9bVar.getText()) || i3 == 0) {
                         return "";
                     }
                     return charSequence;
                 }
                 return charSequence;
             default:
-                kzc kzcVar = (kzc) obj;
+                nzc nzcVar = (nzc) obj;
                 String str = spanned.subSequence(0, i3).toString() + ((Object) charSequence.subSequence(i, i2)) + ((Object) spanned.subSequence(i4, spanned.length()));
                 int i5 = 9;
                 BigDecimal valueOf = BigDecimal.valueOf(Long.MAX_VALUE, 9);
-                if (kzcVar.l0) {
-                    BigDecimal i0 = kzcVar.i0();
+                if (nzcVar.l0) {
+                    BigDecimal i0 = nzcVar.i0();
                     valueOf = valueOf.multiply(i0);
-                    i5 = kzc.h0(i0);
+                    i5 = nzc.h0(i0);
                 }
                 int max = Math.max(str.indexOf(46), str.indexOf(44));
                 if (max >= 0 && (str.length() - max) - 1 > i5) {
                     return spanned.subSequence(i3, i4);
                 }
-                if (kzc.t0(str).compareTo(valueOf) > 0) {
+                if (nzc.t0(str).compareTo(valueOf) > 0) {
                     return spanned.subSequence(i3, i4);
                 }
                 if (i == i2) {

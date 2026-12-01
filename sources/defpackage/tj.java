@@ -3,25 +3,25 @@ package defpackage;
 import j$.util.Objects;
 public final class tj {
     public final long a;
-    public final zwb b;
+    public final cxb b;
     public final int c;
-    public final y27 d;
+    public final z27 d;
     public final long e;
-    public final zwb f;
+    public final cxb f;
     public final int g;
-    public final y27 h;
+    public final z27 h;
     public final long i;
     public final long j;
 
-    public tj(long j, zwb zwbVar, int i, y27 y27Var, long j2, zwb zwbVar2, int i2, y27 y27Var2, long j3, long j4) {
+    public tj(long j, cxb cxbVar, int i, z27 z27Var, long j2, cxb cxbVar2, int i2, z27 z27Var2, long j3, long j4) {
         this.a = j;
-        this.b = zwbVar;
+        this.b = cxbVar;
         this.c = i;
-        this.d = y27Var;
+        this.d = z27Var;
         this.e = j2;
-        this.f = zwbVar2;
+        this.f = cxbVar2;
         this.g = i2;
-        this.h = y27Var2;
+        this.h = z27Var2;
         this.i = j3;
         this.j = j4;
     }

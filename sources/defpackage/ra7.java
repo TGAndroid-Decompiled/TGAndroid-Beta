@@ -30,7 +30,7 @@ public final class ra7 implements RequestDelegate {
                 } else if (tLObject instanceof TLRPC.TL_help_termsOfServiceUpdate) {
                     TLRPC.TL_help_termsOfServiceUpdate tL_help_termsOfServiceUpdate = (TLRPC.TL_help_termsOfServiceUpdate) tLObject;
                     fg7Var.y2 = tL_help_termsOfServiceUpdate.expires;
-                    gl.d3(new sq6(fg7Var, tL_help_termsOfServiceUpdate, (byte) 27));
+                    gl.d3(new tq6(fg7Var, tL_help_termsOfServiceUpdate, (byte) 27));
                 } else {
                     fg7Var.y2 = fg7Var.getConnectionsManager().getCurrentTime() + 3600;
                 }
@@ -55,8 +55,8 @@ public final class ra7 implements RequestDelegate {
                     if (X1 != null) {
                         TLRPC.TL_photos_photo tL_photos_photo = (TLRPC.TL_photos_photo) tLObject;
                         ArrayList<TLRPC.PhotoSize> arrayList = tL_photos_photo.photo.sizes;
-                        TLRPC.PhotoSize x = ud4.x(arrayList, 100, false, null, false);
-                        TLRPC.PhotoSize x2 = ud4.x(arrayList, 1000, false, null, false);
+                        TLRPC.PhotoSize x = vd4.x(arrayList, 100, false, null, false);
+                        TLRPC.PhotoSize x2 = vd4.x(arrayList, 1000, false, null, false);
                         TLRPC.TL_userProfilePhoto tL_userProfilePhoto = new TLRPC.TL_userProfilePhoto();
                         X1.photo = tL_userProfilePhoto;
                         tL_userProfilePhoto.photo_id = tL_photos_photo.photo.id;
@@ -186,8 +186,8 @@ public final class ra7 implements RequestDelegate {
                         arrayList5.add((TLRPC.DialogFilter) vector.objects.get(i));
                         i++;
                     }
-                    ui7 messagesStorage = fg7Var.getMessagesStorage();
-                    messagesStorage.a.c(new yg7(messagesStorage, arrayList5, new vb7(fg7Var, (byte) 2), (byte) 5));
+                    vi7 messagesStorage = fg7Var.getMessagesStorage();
+                    messagesStorage.a.c(new zg7(messagesStorage, arrayList5, new vb7(fg7Var, (byte) 2), (byte) 5));
                     return;
                 } else if (tLObject instanceof TLRPC.TL_messages_dialogFilters) {
                     TLRPC.TL_messages_dialogFilters tL_messages_dialogFilters = (TLRPC.TL_messages_dialogFilters) tLObject;
@@ -199,8 +199,8 @@ public final class ra7 implements RequestDelegate {
                         edit.putBoolean("folderTags", z2).apply();
                         gl.d3(new vb7(fg7Var, (byte) 3));
                     }
-                    ui7 messagesStorage2 = fg7Var.getMessagesStorage();
-                    messagesStorage2.a.c(new yg7(messagesStorage2, tL_messages_dialogFilters.filters, new vb7(fg7Var, (byte) 4), (byte) 5));
+                    vi7 messagesStorage2 = fg7Var.getMessagesStorage();
+                    messagesStorage2.a.c(new zg7(messagesStorage2, tL_messages_dialogFilters.filters, new vb7(fg7Var, (byte) 4), (byte) 5));
                     return;
                 } else {
                     gl.d3(new vb7(fg7Var, (byte) 5));
@@ -281,17 +281,17 @@ public final class ra7 implements RequestDelegate {
                         fg7Var.Z3(i, 2);
                         i++;
                     }
-                    ui7 messagesStorage3 = fg7Var.getMessagesStorage();
-                    ui7 messagesStorage4 = fg7Var.getMessagesStorage();
+                    vi7 messagesStorage3 = fg7Var.getMessagesStorage();
+                    vi7 messagesStorage4 = fg7Var.getMessagesStorage();
                     messagesStorage4.I();
                     int i3 = messagesStorage4.w;
-                    ui7 messagesStorage5 = fg7Var.getMessagesStorage();
+                    vi7 messagesStorage5 = fg7Var.getMessagesStorage();
                     messagesStorage5.I();
                     int i4 = messagesStorage5.r;
-                    ui7 messagesStorage6 = fg7Var.getMessagesStorage();
+                    vi7 messagesStorage6 = fg7Var.getMessagesStorage();
                     messagesStorage6.I();
                     int i5 = messagesStorage6.n;
-                    ui7 messagesStorage7 = fg7Var.getMessagesStorage();
+                    vi7 messagesStorage7 = fg7Var.getMessagesStorage();
                     messagesStorage7.I();
                     messagesStorage3.B1(i3, i4, i5, messagesStorage7.s);
                     return;

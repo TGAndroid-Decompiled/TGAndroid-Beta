@@ -6,27 +6,32 @@ import org.webrtc.VideoTrack;
 public final class p37 implements NativeLifecycleLock.NativePointerCallable {
     public final byte a;
     public final MediaStream b;
-    public final long c;
-    public final VideoTrack d;
+    public final VideoTrack c;
 
-    public p37(MediaStream mediaStream, long j, VideoTrack videoTrack, byte b) {
+    public p37(MediaStream mediaStream, VideoTrack videoTrack, byte b) {
         this.a = b;
         this.b = mediaStream;
-        this.c = j;
-        this.d = videoTrack;
+        this.c = videoTrack;
     }
 
     @Override
     public final Object call(long j) {
-        Boolean lambda$addTrack$2;
-        Boolean lambda$addPreservedTrack$4;
-        switch (this.a) {
+        Boolean lambda$removeTrack$9;
+        Boolean lambda$addPreservedTrack$5;
+        Boolean lambda$addTrack$3;
+        byte b = this.a;
+        VideoTrack videoTrack = this.c;
+        MediaStream mediaStream = this.b;
+        switch (b) {
             case 0:
-                lambda$addTrack$2 = this.b.lambda$addTrack$2(this.c, this.d, j);
-                return lambda$addTrack$2;
+                lambda$removeTrack$9 = mediaStream.lambda$removeTrack$9(videoTrack, j);
+                return lambda$removeTrack$9;
+            case 1:
+                lambda$addPreservedTrack$5 = mediaStream.lambda$addPreservedTrack$5(videoTrack, j);
+                return lambda$addPreservedTrack$5;
             default:
-                lambda$addPreservedTrack$4 = this.b.lambda$addPreservedTrack$4(this.c, this.d, j);
-                return lambda$addPreservedTrack$4;
+                lambda$addTrack$3 = mediaStream.lambda$addTrack$3(videoTrack, j);
+                return lambda$addTrack$3;
         }
     }
 }

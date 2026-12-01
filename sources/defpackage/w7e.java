@@ -1,17 +1,11 @@
 package defpackage;
-public final class w7e implements dv7 {
-    public static final w7e a = new Object();
+
+import java.util.Collections;
+import java.util.Map;
+public abstract class w7e {
+    public static final int a = 0;
 
     static {
-        ksb.z(ksb.r(rud.class, ksb.v(ksb.r(rud.class, ksb.v(ksb.r(rud.class, ksb.v(ksb.r(rud.class, ksb.v(ksb.r(rud.class, new jtd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        Map map = Collections.EMPTY_MAP;
     }
 }

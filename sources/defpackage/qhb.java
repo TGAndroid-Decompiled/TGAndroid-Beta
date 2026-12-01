@@ -1,13 +1,20 @@
 package defpackage;
-public final class qhb implements zc0 {
-    public final jq4 a;
 
-    public qhb(jq4 jq4Var) {
-        this.a = jq4Var;
+import android.content.Context;
+import android.view.View;
+public final class qhb extends sg6 {
+    public final rhb S;
+
+    public qhb(rhb rhbVar, Context context, float f) {
+        super(context, f);
+        this.S = rhbVar;
     }
 
     @Override
-    public final int getType() {
-        return 1718776947;
+    public final void invalidate() {
+        View view = this.S.c;
+        if (view != null) {
+            view.invalidate();
+        }
     }
 }

@@ -1,6 +1,4 @@
 package defpackage;
-public interface u0e {
-    boolean zza(Class cls);
-
-    l4e zzb(Class cls);
+public abstract class u0e {
+    public static sld a;
 }

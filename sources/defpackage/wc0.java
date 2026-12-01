@@ -30,7 +30,7 @@ public final class wc0 {
         this.l = str;
     }
 
-    public static wc0 a(j28 j28Var) {
+    public static wc0 a(m28 m28Var) {
         String str;
         int i;
         int i2;
@@ -42,34 +42,34 @@ public final class wc0 {
         int i7;
         int i8;
         try {
-            j28Var.O(4);
-            int A = (j28Var.A() & 3) + 1;
+            m28Var.O(4);
+            int A = (m28Var.A() & 3) + 1;
             if (A != 3) {
                 ArrayList arrayList = new ArrayList();
-                int A2 = j28Var.A() & 31;
+                int A2 = m28Var.A() & 31;
                 for (int i9 = 0; i9 < A2; i9++) {
-                    int H = j28Var.H();
-                    int i10 = j28Var.b;
-                    j28Var.O(H);
-                    byte[] bArr = j28Var.a;
+                    int H = m28Var.H();
+                    int i10 = m28Var.b;
+                    m28Var.O(H);
+                    byte[] bArr = m28Var.a;
                     byte[] bArr2 = new byte[H + 4];
                     System.arraycopy(ul2.a, 0, bArr2, 0, 4);
                     System.arraycopy(bArr, i10, bArr2, 4, H);
                     arrayList.add(bArr2);
                 }
-                int A3 = j28Var.A();
+                int A3 = m28Var.A();
                 for (int i11 = 0; i11 < A3; i11++) {
-                    int H2 = j28Var.H();
-                    int i12 = j28Var.b;
-                    j28Var.O(H2);
-                    byte[] bArr3 = j28Var.a;
+                    int H2 = m28Var.H();
+                    int i12 = m28Var.b;
+                    m28Var.O(H2);
+                    byte[] bArr3 = m28Var.a;
                     byte[] bArr4 = new byte[H2 + 4];
                     System.arraycopy(ul2.a, 0, bArr4, 0, 4);
                     System.arraycopy(bArr3, i12, bArr4, 4, H2);
                     arrayList.add(bArr4);
                 }
                 if (A2 > 0) {
-                    rn7 k = hld.k(4, ((byte[]) arrayList.get(0)).length, (byte[]) arrayList.get(0));
+                    sn7 k = kld.k(4, ((byte[]) arrayList.get(0)).length, (byte[]) arrayList.get(0));
                     int i13 = k.e;
                     int i14 = k.f;
                     int i15 = k.p;
@@ -107,7 +107,7 @@ public final class wc0 {
             }
             throw new IllegalStateException();
         } catch (ArrayIndexOutOfBoundsException e) {
-            throw m28.a("Error parsing AVC config", e);
+            throw p28.a("Error parsing AVC config", e);
         }
     }
 }

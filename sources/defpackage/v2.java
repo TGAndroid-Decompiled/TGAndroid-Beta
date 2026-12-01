@@ -1,13 +1,13 @@
 package defpackage;
 
 import java.util.ListIterator;
-public abstract class v2 extends vec implements ListIterator {
+public abstract class v2 extends yec implements ListIterator {
     public final int b;
     public int c;
 
     public v2(int i, int i2) {
         super((byte) 0);
-        u1f.m(i2, i);
+        x1f.m(i2, i);
         this.b = i;
         this.c = i2;
     }
@@ -42,7 +42,7 @@ public abstract class v2 extends vec implements ListIterator {
             this.c = i + 1;
             return a(i);
         }
-        a95.m();
+        b95.m();
         return null;
     }
 
@@ -58,7 +58,7 @@ public abstract class v2 extends vec implements ListIterator {
             this.c = i;
             return a(i);
         }
-        a95.m();
+        b95.m();
         return null;
     }
 

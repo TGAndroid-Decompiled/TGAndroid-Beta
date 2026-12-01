@@ -1,76 +1,158 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.drawable.BitmapDrawable;
-import android.view.KeyEvent;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class c47 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public final float e;
-    public final int f;
-    public final KeyEvent.Callback g;
+import android.util.LongSparseArray;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class c47 extends sb9 {
+    public final j47 c;
 
-    public c47(KeyEvent.Callback callback, float f, float f2, float f3, float f4, int i, byte b) {
-        this.a = b;
-        this.g = callback;
-        this.b = f;
-        this.c = f2;
-        this.d = f3;
-        this.e = f4;
-        this.f = i;
+    public c47(j47 j47Var) {
+        this.c = j47Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        int i = this.f;
-        float f = this.e;
-        float f2 = this.d;
-        float f3 = this.c;
-        float f4 = this.b;
-        KeyEvent.Callback callback = this.g;
-        switch (b) {
-            case 0:
-                h47 h47Var = (h47) callback;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                h47Var.y = floatValue;
-                float A = nf4.A(1.0f, f4, floatValue, f4);
-                g47 g47Var = h47Var.E;
-                g47Var.setScaleX(A);
-                g47Var.setScaleY(A);
-                g47Var.setTranslationX((1.0f - h47Var.y) * f3);
-                g47Var.setTranslationY((1.0f - h47Var.y) * f2);
-                int i2 = (int) ((1.0f - h47Var.y) * f);
-                h47Var.h.N(i2, i2);
-                float a = xye.a((h47Var.y * 2.0f) - 1.0f, 0.0f, 1.0f);
-                h47Var.c.setAlpha((int) (a * 255.0f));
-                h47Var.d.setAlpha(a);
-                h47Var.e.setAlpha(a);
-                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = h47Var.f;
-                actionBarPopupWindow$ActionBarPopupWindowLayout.setTranslationY((1.0f - h47Var.y) * i);
-                actionBarPopupWindow$ActionBarPopupWindowLayout.setAlpha(a);
-                BitmapDrawable bitmapDrawable = h47Var.x;
-                if (bitmapDrawable != null) {
-                    bitmapDrawable.setAlpha((int) (h47Var.y * 255.0f));
-                }
-                h47Var.n.setAlpha(a);
-                return;
-            default:
-                jzc jzcVar = (jzc) callback;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                q53 q53Var = q53.h;
-                float interpolation = q53Var.getInterpolation(floatValue2);
-                float interpolation2 = q53Var.getInterpolation(Math.min(1.0f, (floatValue2 * 320.0f) / 120.0f));
-                jzcVar.d.setAlpha(((f3 - f4) * interpolation2) + f4);
-                jzcVar.f.setAlpha(((f - f2) * interpolation2) + f2);
-                FrameLayout frameLayout = jzcVar.e;
-                frameLayout.getLayoutParams().width = Math.round(((jzcVar.E - i) * interpolation) + i);
-                frameLayout.requestLayout();
-                return;
+    public final boolean D(yc9 yc9Var) {
+        if (yc9Var.f == 0) {
+            return true;
         }
+        return false;
+    }
+
+    public final void E(List list) {
+        j47 j47Var = this.c;
+        ArrayList arrayList = j47Var.c;
+        boolean isEmpty = arrayList.isEmpty();
+        int i = 0;
+        while (i < list.size()) {
+            long j = ((TLRPC.TL_chatInviteImporter) list.get(i)).user_id;
+            int i2 = i + 1;
+            while (true) {
+                if (i2 >= list.size()) {
+                    break;
+                } else if (((TLRPC.TL_chatInviteImporter) list.get(i2)).user_id == j) {
+                    list.remove(i);
+                    i--;
+                    break;
+                } else {
+                    i2++;
+                }
+            }
+            i++;
+        }
+        arrayList.clear();
+        arrayList.addAll(list);
+        if (isEmpty) {
+            p(!j47Var.B ? 1 : 0, arrayList.size());
+        } else {
+            f();
+        }
+    }
+
+    @Override
+    public final int b() {
+        j47 j47Var = this.c;
+        int i = 1;
+        return ((j47Var.c.isEmpty() || !j47Var.x) ? 0 : 0) + j47Var.c.size() + (!j47Var.B ? 1 : 0);
+    }
+
+    @Override
+    public final int d(int i) {
+        j47 j47Var = this.c;
+        if (i == 0 && !j47Var.B) {
+            return 2;
+        }
+        if (i == b() - 1 && !j47Var.c.isEmpty() && j47Var.x) {
+            return 4;
+        }
+        return 0;
+    }
+
+    @Override
+    public final void t(yc9 yc9Var, int i) {
+        boolean z;
+        j47 j47Var = this.c;
+        ArrayList arrayList = j47Var.c;
+        int i2 = yc9Var.f;
+        View view = yc9Var.a;
+        if (i2 == 0) {
+            x37 x37Var = (x37) view;
+            int i3 = i - (!j47Var.B ? 1 : 0);
+            LongSparseArray longSparseArray = j47Var.d;
+            TLRPC.TL_chatInviteImporter tL_chatInviteImporter = (TLRPC.TL_chatInviteImporter) arrayList.get(i3);
+            if (i3 == arrayList.size() - 1 && !j47Var.x) {
+                z = false;
+            } else {
+                z = true;
+            }
+            dra draVar = x37Var.d;
+            x37Var.e = tL_chatInviteImporter;
+            x37Var.f = z;
+            x37Var.setWillNotDraw(!z);
+            TLRPC.User user = (TLRPC.User) longSparseArray.get(tL_chatInviteImporter.user_id);
+            bc0 bc0Var = x37Var.a;
+            bc0Var.q(user);
+            x37Var.b.g(user, bc0Var);
+            x37Var.c.l(ogc.r(user), false);
+            String s = ve6.s(tL_chatInviteImporter.date, false);
+            if (tL_chatInviteImporter.via_chatlist) {
+                draVar.l(ve6.M0(2131748815, null), false);
+                return;
+            }
+            long j = tL_chatInviteImporter.approved_by;
+            if (j == 0) {
+                draVar.l(ve6.a0("RequestedToJoinAt", null, 2131745879, s), false);
+                return;
+            }
+            TLRPC.User user2 = (TLRPC.User) longSparseArray.get(j);
+            if (user2 != null) {
+                draVar.l(ve6.a0("AddedBy", null, 2131754354, ogc.k(user2, true), s), false);
+            } else {
+                draVar.l("", false);
+            }
+        } else if (i2 == 2) {
+            view.requestLayout();
+        }
+    }
+
+    @Override
+    public final yc9 x(ViewGroup viewGroup, int i) {
+        x37 x37Var;
+        j47 j47Var = this.c;
+        boolean z = j47Var.a;
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    if (i != 4) {
+                        x37Var = new x37(viewGroup.getContext(), j47Var, z);
+                    } else {
+                        e eVar = j47Var.g;
+                        um2 um2Var = new um2(eVar.getParentActivity(), eVar.getResourceProvider(), (byte) 2);
+                        if (j47Var.B) {
+                            aub.h(ctb.d6, eVar.getResourceProvider(), um2Var);
+                        }
+                        um2Var.e(ctb.d6, ctb.a7, -1);
+                        um2Var.setViewType(15);
+                        um2Var.setMemberRequestButton(z);
+                        um2Var.setIsSingleCell(true);
+                        um2Var.setItemsCount(1);
+                        um2Var.setTag(-33024);
+                        x37Var = um2Var;
+                    }
+                } else {
+                    x37Var = new View(viewGroup.getContext());
+                }
+            } else {
+                u72 u72Var = new u72(viewGroup.getContext(), (byte) 12);
+                u72Var.setTag(-33024);
+                x37Var = u72Var;
+            }
+        } else {
+            x37Var = new View(viewGroup.getContext());
+        }
+        return new yc9(x37Var);
     }
 }

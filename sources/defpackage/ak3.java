@@ -49,7 +49,7 @@ public final class ak3 extends UndoView {
             }
             if (i2 >= 0) {
                 yk3Var.f0[0].d.f();
-                gl.d3(new li7(this, i2, (TLRPC.Dialog) yk3Var.T1.remove(i2), (byte) 18));
+                gl.d3(new mi7(this, i2, (TLRPC.Dialog) yk3Var.T1.remove(i2), (byte) 18));
             } else {
                 yk3Var.T4(false, true);
             }

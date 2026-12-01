@@ -1,19 +1,5 @@
 package defpackage;
-public final class fld extends ynd {
-    public static final fld a = new Object();
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return 2040732332;
-    }
-
-    public final String toString() {
-        return "Optional.absent()";
-    }
+public abstract class fld {
+    public static final kk7 a = new kk7(null, null, null);
+    public static kk7 b;
 }

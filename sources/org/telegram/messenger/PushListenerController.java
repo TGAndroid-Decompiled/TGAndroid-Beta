@@ -466,146 +466,146 @@ public class PushListenerController {
         }
         switch (c) {
             case 0:
-                return ue6.a0(null, null, 2131746293, objArr);
+                return ve6.a0(null, null, 2131746293, objArr);
             case 1:
-                return ue6.a0(null, null, 2131746230, objArr);
+                return ve6.a0(null, null, 2131746230, objArr);
             case 2:
-                return ue6.a0(null, null, 2131746282, objArr);
+                return ve6.a0(null, null, 2131746282, objArr);
             case 3:
-                return ue6.a0(null, null, 2131746266, objArr);
+                return ve6.a0(null, null, 2131746266, objArr);
             case 4:
-                return ue6.a0(null, null, 2131746268, objArr);
+                return ve6.a0(null, null, 2131746268, objArr);
             case 5:
-                return ue6.a0(null, null, 2131746242, objArr);
+                return ve6.a0(null, null, 2131746242, objArr);
             case 6:
             case 'F':
-                return ue6.a0(null, null, 2131746274, objArr);
+                return ve6.a0(null, null, 2131746274, objArr);
             case 7:
-                return ue6.a0(null, null, 2131746252, objArr);
+                return ve6.a0(null, null, 2131746252, objArr);
             case '\b':
-                return ue6.a0(null, null, 2131746245, objArr);
+                return ve6.a0(null, null, 2131746245, objArr);
             case '\t':
-                return ue6.a0(null, null, 2131746261, objArr);
+                return ve6.a0(null, null, 2131746261, objArr);
             case '\n':
-                return ue6.a0(null, null, 2131746285, objArr);
+                return ve6.a0(null, null, 2131746285, objArr);
             case 11:
-                return ue6.a0(null, null, 2131746290, objArr);
+                return ve6.a0(null, null, 2131746290, objArr);
             case '\f':
-                return ue6.a0(null, null, 2131746259, objArr);
+                return ve6.a0(null, null, 2131746259, objArr);
             case '\r':
-                return ue6.a0(null, null, 2131746256, objArr);
+                return ve6.a0(null, null, 2131746256, objArr);
             case 14:
-                return ue6.a0(null, null, 2131746229, objArr);
+                return ve6.a0(null, null, 2131746229, objArr);
             case 15:
-                return ue6.a0(null, null, 2131746286, objArr);
+                return ve6.a0(null, null, 2131746286, objArr);
             case 16:
             case '*':
-                return ue6.a0(null, null, 2131746276, objArr);
+                return ve6.a0(null, null, 2131746276, objArr);
             case 17:
-                return ue6.a0(null, null, 2131746271, objArr);
+                return ve6.a0(null, null, 2131746271, objArr);
             case 18:
-                return ue6.a0(null, null, 2131746247, objArr);
+                return ve6.a0(null, null, 2131746247, objArr);
             case 19:
-                return ue6.a0(null, null, 2131746279, objArr);
+                return ve6.a0(null, null, 2131746279, objArr);
             case 20:
-                return ue6.a0(null, null, 2131746250, objArr);
+                return ve6.a0(null, null, 2131746250, objArr);
             case 21:
-                return ue6.a0(null, null, 2131746262, objArr);
+                return ve6.a0(null, null, 2131746262, objArr);
             case 22:
-                return ue6.a0(null, null, 2131746269, objArr);
+                return ve6.a0(null, null, 2131746269, objArr);
             case 23:
-                return ue6.a0(null, null, 2131746255, objArr);
+                return ve6.a0(null, null, 2131746255, objArr);
             case 24:
-                return ue6.a0(null, null, 2131746253, objArr);
+                return ve6.a0(null, null, 2131746253, objArr);
             case 25:
-                return ue6.a0(null, null, 2131746237, objArr);
+                return ve6.a0(null, null, 2131746237, objArr);
             case 26:
-                return ue6.a0(null, null, 2131746235, objArr);
+                return ve6.a0(null, null, 2131746235, objArr);
             case 27:
-                return ue6.a0(null, null, 2131746260, objArr);
+                return ve6.a0(null, null, 2131746260, objArr);
             case 28:
-                return ue6.a0(null, null, 2131746249, objArr);
+                return ve6.a0(null, null, 2131746249, objArr);
             case 29:
-                return ue6.a0(null, null, 2131746292, objArr);
+                return ve6.a0(null, null, 2131746292, objArr);
             case 30:
-                return ue6.a0(null, null, 2131746289, objArr);
+                return ve6.a0(null, null, 2131746289, objArr);
             case 31:
-                return ue6.a0(null, null, 2131746287, objArr);
+                return ve6.a0(null, null, 2131746287, objArr);
             case ' ':
             case 'G':
-                return ue6.a0(null, null, 2131746234, objArr);
+                return ve6.a0(null, null, 2131746234, objArr);
             case '!':
             case ';':
             case 'H':
-                return ue6.a0(null, null, 2131746236, objArr);
+                return ve6.a0(null, null, 2131746236, objArr);
             case '\"':
-                return ue6.a0(null, null, 2131746263, objArr);
+                return ve6.a0(null, null, 2131746263, objArr);
             case '#':
-                return ue6.a0(null, null, 2131746246, objArr);
+                return ve6.a0(null, null, 2131746246, objArr);
             case '$':
-                return ue6.a0(null, null, 2131746264, objArr);
+                return ve6.a0(null, null, 2131746264, objArr);
             case '%':
-                return ue6.a0(null, null, 2131746244, objArr);
+                return ve6.a0(null, null, 2131746244, objArr);
             case '&':
-                return ue6.a0(null, null, 2131746294, objArr);
+                return ve6.a0(null, null, 2131746294, objArr);
             case '\'':
-                return ue6.a0(null, null, 2131746284, objArr);
+                return ve6.a0(null, null, 2131746284, objArr);
             case '(':
-                return ue6.a0(null, null, 2131746280, objArr);
+                return ve6.a0(null, null, 2131746280, objArr);
             case ')':
-                return ue6.a0(null, null, 2131746278, objArr);
+                return ve6.a0(null, null, 2131746278, objArr);
             case '+':
-                return ue6.a0(null, null, 2131746273, objArr);
+                return ve6.a0(null, null, 2131746273, objArr);
             case ',':
-                return ue6.a0(null, null, 2131747768, objArr);
+                return ve6.a0(null, null, 2131747768, objArr);
             case '-':
-                return ue6.a0(null, null, 2131746233, objArr);
+                return ve6.a0(null, null, 2131746233, objArr);
             case '.':
-                return ue6.a0(null, null, 2131746240, objArr);
+                return ve6.a0(null, null, 2131746240, objArr);
             case '/':
-                return ue6.a0(null, null, 2131747656, objArr);
+                return ve6.a0(null, null, 2131747656, objArr);
             case '0':
-                return ue6.a0(null, null, 2131747656, objArr);
+                return ve6.a0(null, null, 2131747656, objArr);
             case '1':
-                return ue6.a0(null, null, 2131746248, objArr);
+                return ve6.a0(null, null, 2131746248, objArr);
             case '2':
-                return ue6.a0(null, null, 2131746288, objArr);
+                return ve6.a0(null, null, 2131746288, objArr);
             case '3':
-                return ue6.a0(null, null, 2131746231, objArr);
+                return ve6.a0(null, null, 2131746231, objArr);
             case '4':
-                return ue6.a0(null, null, 2131746239, objArr);
+                return ve6.a0(null, null, 2131746239, objArr);
             case '5':
-                return ue6.a0(null, null, 2131746254, objArr);
+                return ve6.a0(null, null, 2131746254, objArr);
             case '6':
-                return ue6.a0(null, null, 2131746258, objArr);
+                return ve6.a0(null, null, 2131746258, objArr);
             case '7':
-                return ue6.a0(null, null, 2131746272, objArr);
+                return ve6.a0(null, null, 2131746272, objArr);
             case '8':
-                return ue6.a0(null, null, 2131746257, objArr);
+                return ve6.a0(null, null, 2131746257, objArr);
             case '9':
-                return ue6.a0(null, null, 2131746251, objArr);
+                return ve6.a0(null, null, 2131746251, objArr);
             case ':':
-                return ue6.a0(null, null, 2131746243, objArr);
+                return ve6.a0(null, null, 2131746243, objArr);
             case '<':
-                return ue6.a0(null, null, 2131746232, objArr);
+                return ve6.a0(null, null, 2131746232, objArr);
             case '=':
-                return ue6.a0(null, null, 2131746238, objArr);
+                return ve6.a0(null, null, 2131746238, objArr);
             case '>':
-                return ue6.a0(null, null, 2131746270, objArr);
+                return ve6.a0(null, null, 2131746270, objArr);
             case '?':
-                return ue6.a0(null, null, 2131746267, objArr);
+                return ve6.a0(null, null, 2131746267, objArr);
             case '@':
-                return ue6.a0(null, null, 2131746265, objArr);
+                return ve6.a0(null, null, 2131746265, objArr);
             case 'A':
-                return ue6.a0(null, null, 2131746291, objArr);
+                return ve6.a0(null, null, 2131746291, objArr);
             case 'B':
-                return ue6.a0(null, null, 2131746283, objArr);
+                return ve6.a0(null, null, 2131746283, objArr);
             case 'C':
-                return ue6.a0(null, null, 2131746281, objArr);
+                return ve6.a0(null, null, 2131746281, objArr);
             case 'D':
-                return ue6.a0(null, null, 2131746277, objArr);
+                return ve6.a0(null, null, 2131746277, objArr);
             case 'E':
-                return ue6.a0(null, null, 2131746275, objArr);
+                return ve6.a0(null, null, 2131746275, objArr);
             default:
                 return null;
         }
@@ -616,14 +616,14 @@ public class PushListenerController {
     }
 
     public static void lambda$processRemoteMessage$3(int i) {
-        if (yfc.h(i).e() != 0) {
-            yfc.h(i).b();
+        if (bgc.h(i).e() != 0) {
+            bgc.h(i).b();
             fg7.s1(i).J3(0);
         }
     }
 
     public static void lambda$processRemoteMessage$4(int i) {
-        og6 f = og6.f(i);
+        pg6 f = pg6.f(i);
         if (f.b.isEmpty()) {
             return;
         }
@@ -641,13 +641,13 @@ public class PushListenerController {
 
     public static void lambda$processRemoteMessage$7(String str, String str2, long j) {
         if (r11.a) {
-            zd4.b(str + " PRE INIT APP");
+            ae4.b(str + " PRE INIT APP");
         }
         a.v();
         if (r11.a) {
-            zd4.b(str + " POST INIT APP");
+            ae4.b(str + " POST INIT APP");
         }
-        Utilities.d.c(new y29(str, str2, j, (byte) 0));
+        Utilities.d.c(new b39(str, str2, j, (byte) 0));
     }
 
     public static void lambda$sendRegistrationToServer$0(int i, int i2, String str) {
@@ -657,18 +657,18 @@ public class PushListenerController {
     public static void lambda$sendRegistrationToServer$1(String str, int i) {
         boolean z;
         String str2;
-        ConnectionsManager.setRegId(str, i, sja.g);
+        ConnectionsManager.setRegId(str, i, vja.g);
         if (str != null) {
-            if (sja.h != 0 && sja.i != 0 && (!sja.j || !TextUtils.equals(sja.f, str))) {
-                sja.j = false;
+            if (vja.h != 0 && vja.i != 0 && (!vja.j || !TextUtils.equals(vja.f, str))) {
+                vja.j = false;
                 z = true;
             } else {
                 z = false;
             }
-            sja.f = str;
-            sja.e = i;
+            vja.f = str;
+            vja.e = i;
             for (int i2 = 0; i2 < 4; i2++) {
-                yfc h = yfc.h(i2);
+                bgc h = bgc.h(i2);
                 h.d = false;
                 h.u(false);
                 if (h.e() != 0) {
@@ -680,19 +680,19 @@ public class PushListenerController {
                         }
                         TLRPC.TL_help_saveAppLog tL_help_saveAppLog = new TLRPC.TL_help_saveAppLog();
                         TLRPC.TL_inputAppEvent tL_inputAppEvent = new TLRPC.TL_inputAppEvent();
-                        tL_inputAppEvent.time = sja.h;
+                        tL_inputAppEvent.time = vja.h;
                         tL_inputAppEvent.type = str2.concat("_token_request");
                         tL_inputAppEvent.peer = 0L;
                         tL_inputAppEvent.data = new TLRPC.TL_jsonNull();
                         tL_help_saveAppLog.events.add(tL_inputAppEvent);
                         TLRPC.TL_inputAppEvent tL_inputAppEvent2 = new TLRPC.TL_inputAppEvent();
-                        tL_inputAppEvent2.time = sja.i;
+                        tL_inputAppEvent2.time = vja.i;
                         tL_inputAppEvent2.type = str2.concat("_token_response");
-                        tL_inputAppEvent2.peer = sja.i - sja.h;
+                        tL_inputAppEvent2.peer = vja.i - vja.h;
                         tL_inputAppEvent2.data = new TLRPC.TL_jsonNull();
                         tL_help_saveAppLog.events.add(tL_inputAppEvent2);
-                        sja.j = true;
-                        sja.x();
+                        vja.j = true;
+                        vja.x();
                         ConnectionsManager.getInstance(i2).sendRequest(tL_help_saveAppLog, null);
                         z = false;
                     }
@@ -704,7 +704,7 @@ public class PushListenerController {
 
     private static void onDecryptError() {
         for (int i = 0; i < 4; i++) {
-            if (yfc.h(i).o()) {
+            if (bgc.h(i).o()) {
                 ConnectionsManager.onInternalPushReceived(i);
                 ConnectionsManager.getInstance(i).resumeNetworkMaybe();
             }
@@ -721,21 +721,21 @@ public class PushListenerController {
         }
         String str3 = str2;
         if (r11.a) {
-            zd4.b(str3.concat(" PRE START PROCESSING"));
+            ae4.b(str3.concat(" PRE START PROCESSING"));
         }
         long elapsedRealtime = SystemClock.elapsedRealtime();
-        gl.d3(new y29(str3, str, j, (byte) 1));
+        gl.d3(new b39(str3, str, j, (byte) 1));
         try {
             countDownLatch.await();
         } catch (Throwable unused) {
         }
         boolean z = r11.a;
-        StringBuilder p = vo8.p("finished ", str3, " service, time = ");
+        StringBuilder p = yo8.p("finished ", str3, " service, time = ");
         p.append(SystemClock.elapsedRealtime() - elapsedRealtime);
-        zd4.b(p.toString());
+        ae4.b(p.toString());
     }
 
     public static void sendRegistrationToServer(int i, String str) {
-        Utilities.d.c(new sw7(str, i));
+        Utilities.d.c(new vw7(str, i));
     }
 }

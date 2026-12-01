@@ -1,47 +1,13 @@
 package defpackage;
+
+import sun.misc.Unsafe;
 public abstract class wef {
-    public static void a(int i, int i2) {
-        String a;
-        if (i >= 0 && i < i2) {
-            return;
-        }
-        if (i >= 0) {
-            if (i2 < 0) {
-                te6.j(jm9.j(i2, "negative size: "));
-                return;
+    public static boolean a(Unsafe unsafe, cmf cmfVar, long j, Object obj, Object obj2) {
+        while (!unsafe.compareAndSwapObject(cmfVar, j, obj, obj2)) {
+            if (unsafe.getObject(cmfVar, j) != obj && unsafe.getObject(cmfVar, j) != obj) {
+                return false;
             }
-            a = qff.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-        } else {
-            a = qff.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
         }
-        throw new IndexOutOfBoundsException(a);
-    }
-
-    public static void b(int i, int i2, int i3) {
-        String c;
-        if (i >= 0 && i2 >= i && i2 <= i3) {
-            return;
-        }
-        if (i >= 0 && i <= i3) {
-            if (i2 >= 0 && i2 <= i3) {
-                c = qff.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
-            } else {
-                c = c(i2, i3, "end index");
-            }
-        } else {
-            c = c(i, i3, "start index");
-        }
-        throw new IndexOutOfBoundsException(c);
-    }
-
-    public static String c(int i, int i2, String str) {
-        if (i < 0) {
-            return qff.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return qff.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        te6.j(jm9.j(i2, "negative size: "));
-        return null;
+        return true;
     }
 }

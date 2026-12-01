@@ -1,34 +1,22 @@
 package defpackage;
-public final class bye extends ice {
-    private static final bye zzb;
-    private int zzd;
-    private int zze;
-    private String zzf = "";
-
-    static {
-        bye byeVar = new bye();
-        zzb = byeVar;
-        ice.k(bye.class, byeVar);
-    }
-
-    @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new kae(zzb);
-                }
-                return new bye();
-            }
-            return new ale(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", d1e.h, "zzf"});
+public abstract class bye {
+    public static final void a(qmc qmcVar, no noVar, d66 d66Var) {
+        AutoCloseable autoCloseable;
+        noVar.getClass();
+        d66Var.getClass();
+        rmc rmcVar = qmcVar.a;
+        synchronized (rmcVar.a) {
+            autoCloseable = (AutoCloseable) rmcVar.b.get("androidx.lifecycle.savedstate.vm.tag");
         }
-        return (byte) 1;
+        iy9 iy9Var = (iy9) autoCloseable;
+        if (iy9Var != null && !iy9Var.c) {
+            iy9Var.a(noVar, d66Var);
+            c66 c66Var = ((n66) d66Var).b;
+            if (c66Var != c66.b && c66Var.compareTo(c66.d) < 0) {
+                d66Var.a(new hd3(d66Var, noVar, (byte) 1));
+            } else {
+                noVar.g();
+            }
+        }
     }
 }

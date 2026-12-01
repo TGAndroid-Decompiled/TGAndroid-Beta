@@ -1,36 +1,59 @@
 package defpackage;
-public final class zp5 implements Runnable {
-    public final byte a;
-    public final cq5 b;
 
-    public zp5(cq5 cq5Var, byte b) {
-        this.a = b;
-        this.b = cq5Var;
+import android.os.AsyncTask;
+import android.os.SystemClock;
+import java.io.File;
+import java.io.RandomAccessFile;
+import org.telegram.messenger.Utilities;
+public final class zp5 extends AsyncTask {
+    public final String a;
+    public final File b;
+    public final String c;
+    public int d;
+    public RandomAccessFile e = null;
+    public boolean f = true;
+    public long g;
+    public final int h;
+    public final iq5 i;
+
+    public zp5(iq5 iq5Var, String str, File file, String str2, int i) {
+        this.i = iq5Var;
+        this.a = str;
+        this.b = file;
+        this.c = str2;
+        this.h = i;
+    }
+
+    public final void a(long j, long j2) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (j != j2) {
+            long j3 = this.g;
+            if (j3 != 0 && j3 >= elapsedRealtime - 100) {
+                return;
+            }
+        }
+        this.g = elapsedRealtime;
+        Utilities.d.c(new yp5(this, j, j2, (byte) 0));
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        cq5 cq5Var = this.b;
-        switch (b) {
-            case 0:
-                hq5 hq5Var = cq5Var.h;
-                ThreadLocal threadLocal = hq5.I;
-                hq5Var.Q(true);
-                return;
-            case 1:
-                cq5Var.h.u.remove(cq5Var.a.e);
-                gl.d3(new zp5(cq5Var, (byte) 3));
-                return;
-            case 2:
-                hq5 hq5Var2 = cq5Var.h;
-                ThreadLocal threadLocal2 = hq5.I;
-                hq5Var2.Q(true);
-                return;
-            default:
-                vp5 vp5Var = cq5Var.a;
-                kr7.f(vp5Var.o).k(144, vp5Var.e, 1);
-                return;
+    public final java.lang.Object doInBackground(java.lang.Object[] r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zp5.doInBackground(java.lang.Object[]):java.lang.Object");
+    }
+
+    @Override
+    public final void onCancelled() {
+        gl.d3(new qd4(this.i, this, 2, (byte) 4));
+    }
+
+    @Override
+    public final void onPostExecute(Object obj) {
+        int i;
+        if (((Boolean) obj).booleanValue()) {
+            i = 2;
+        } else {
+            i = 1;
         }
+        gl.d3(new qd4(this.i, this, i, (byte) 4));
     }
 }

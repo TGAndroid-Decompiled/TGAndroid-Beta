@@ -5,11 +5,11 @@ import android.view.ViewGroup;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class bz1 extends w34 {
+public final class bz1 extends x34 {
     public final ChatActivityEnterView V2;
 
-    public bz1(ChatActivityEnterView chatActivityEnterView, e eVar, boolean z, Context context, TLRPC.ChatFull chatFull, ViewGroup viewGroup, boolean z2, vsb vsbVar, boolean z3, boolean z4) {
-        super(eVar, z, true, true, context, true, chatFull, viewGroup, z2, vsbVar, z3, z4);
+    public bz1(ChatActivityEnterView chatActivityEnterView, e eVar, boolean z, Context context, TLRPC.ChatFull chatFull, ViewGroup viewGroup, boolean z2, ysb ysbVar, boolean z3, boolean z4) {
+        super(eVar, z, true, true, context, true, chatFull, viewGroup, z2, ysbVar, z3, z4);
         this.V2 = chatActivityEnterView;
     }
 

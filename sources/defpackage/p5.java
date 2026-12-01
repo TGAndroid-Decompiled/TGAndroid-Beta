@@ -5,12 +5,12 @@ import android.widget.FrameLayout;
 import java.util.List;
 public final class p5 extends zy0 {
     public final List O1;
-    public final yx4 P1;
-    public lec Q1;
+    public final zx4 P1;
+    public oec Q1;
 
-    public p5(Context context, vsb vsbVar, yx4 yx4Var, List list) {
-        super(context, null, false, false, 2, vsbVar);
-        this.P1 = yx4Var;
+    public p5(Context context, ysb ysbVar, zx4 zx4Var, List list) {
+        super(context, null, false, false, 2, ysbVar);
+        this.P1 = zx4Var;
         this.O1 = list;
         this.q1 = 0.2f;
         this.B1 = false;
@@ -20,10 +20,10 @@ public final class p5 extends zy0 {
         this.j1.setPadding(this.s0, gl.M(9.0f), this.s0, gl.M(64.0f));
         this.j1.setOnItemClickListener(new m5((byte) 0));
         this.j1.setOverScrollMode(2);
-        o51 o51Var = new o51(vsbVar, context, true);
+        o51 o51Var = new o51(ysbVar, context, true);
         o51Var.setOnClickListener(new k1(this, (byte) 2));
-        o51Var.i(ue6.M0(2131747550, null), false, true);
-        FrameLayout.LayoutParams d = rxe.d(-1, 48.0f, 80, 16.0f, 16.0f, 16.0f, 16.0f);
+        o51Var.i(ve6.M0(2131747550, null), false, true);
+        FrameLayout.LayoutParams d = uxe.d(-1, 48.0f, 80, 16.0f, 16.0f, 16.0f, 16.0f);
         int i = d.leftMargin;
         int i2 = this.s0;
         d.leftMargin = i + i2;
@@ -33,11 +33,11 @@ public final class p5 extends zy0 {
     }
 
     @Override
-    public final pb9 B0(qb9 qb9Var) {
-        lec lecVar = new lec(this.j1, getContext(), this.a, 0, true, new c(this, (byte) 3), this.H0);
-        this.Q1 = lecVar;
-        lecVar.r = false;
-        return lecVar;
+    public final sb9 B0(tb9 tb9Var) {
+        oec oecVar = new oec(this.j1, getContext(), this.a, 0, true, new c(this, (byte) 3), this.H0);
+        this.Q1 = oecVar;
+        oecVar.r = false;
+        return oecVar;
     }
 
     @Override
@@ -46,6 +46,6 @@ public final class p5 extends zy0 {
         if (list == null) {
             return null;
         }
-        return ue6.G(list.size(), "Gift2AuctionsAcquiredGifts", new Object[0]);
+        return ve6.G(list.size(), "Gift2AuctionsAcquiredGifts", new Object[0]);
     }
 }

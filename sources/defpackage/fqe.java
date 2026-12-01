@@ -1,17 +1,6 @@
 package defpackage;
-public final class fqe implements dv7 {
-    public static final fqe a = new Object();
-
-    static {
-        ksb.z(ksb.r(rud.class, ksb.v(ksb.r(rud.class, ksb.v(ksb.r(rud.class, new jtd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public final class fqe extends IllegalArgumentException {
+    public fqe(int i, int i2) {
+        super(m00.h(i, i2, "Unpaired surrogate at index ", " of "));
     }
 }

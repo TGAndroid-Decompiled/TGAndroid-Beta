@@ -3,7 +3,7 @@ package defpackage;
 import android.view.View;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
-public final class nh1 implements khc {
+public final class nh1 implements nhc {
     public final ki1 a;
     public final int b;
     public final View c;

@@ -1,37 +1,18 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.util.DisplayMetrics;
-import android.util.TypedValue;
+import android.media.MediaFormat;
+import java.nio.ByteBuffer;
+import java.util.List;
 public abstract class gze {
-    public static int a(Context context) {
-        boolean z;
-        int i;
-        float fraction;
-        DisplayMetrics displayMetrics = context.getResources().getDisplayMetrics();
-        if (displayMetrics.widthPixels < displayMetrics.heightPixels) {
-            z = true;
-        } else {
-            z = false;
+    public static void a(MediaFormat mediaFormat, String str, int i) {
+        if (i != -1) {
+            mediaFormat.setInteger(str, i);
         }
-        TypedValue typedValue = new TypedValue();
-        Resources resources = context.getResources();
-        if (z) {
-            i = 2131165335;
-        } else {
-            i = 2131165334;
+    }
+
+    public static void b(MediaFormat mediaFormat, List list) {
+        for (int i = 0; i < list.size(); i++) {
+            mediaFormat.setByteBuffer(mm9.j(i, "csd-"), ByteBuffer.wrap((byte[]) list.get(i)));
         }
-        resources.getValue(i, typedValue, true);
-        int i2 = typedValue.type;
-        if (i2 == 5) {
-            fraction = typedValue.getDimension(displayMetrics);
-        } else if (i2 == 6) {
-            int i3 = displayMetrics.widthPixels;
-            fraction = typedValue.getFraction(i3, i3);
-        } else {
-            return -2;
-        }
-        return (int) fraction;
     }
 }

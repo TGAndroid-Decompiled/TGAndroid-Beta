@@ -13,9 +13,9 @@ import android.text.Layout;
 public final class ap0 extends Drawable {
     public final RectF a = new RectF();
     public final int b;
-    public final vsb c;
-    public final ppb d;
-    public final ppb e;
+    public final ysb c;
+    public final spb d;
+    public final spb e;
     public final Drawable f;
     public final Drawable g;
     public int h;
@@ -23,19 +23,19 @@ public final class ap0 extends Drawable {
     public final Paint j;
     public int k;
 
-    public ap0(int i, vsb vsbVar, Context context) {
+    public ap0(int i, ysb ysbVar, Context context) {
         Paint paint = new Paint(1);
         this.j = paint;
         this.b = i;
-        this.c = vsbVar;
-        ppb ppbVar = new ppb(ue6.M0(2131753053, null), 14.0f, gl.o());
-        this.d = ppbVar;
+        this.c = ysbVar;
+        spb spbVar = new spb(ve6.M0(2131753053, null), 14.0f, gl.o());
+        this.d = spbVar;
         Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
-        ppbVar.a();
-        ppb ppbVar2 = new ppb("", 13.0f, null);
-        this.e = ppbVar2;
-        ppbVar2.l(4);
-        ppbVar2.a();
+        spbVar.a();
+        spb spbVar2 = new spb("", 13.0f, null);
+        this.e = spbVar2;
+        spbVar2.l(4);
+        spbVar2.a();
         this.f = context.getResources().getDrawable(2131231182).mutate();
         Drawable e = m00.e(context, 2131230874);
         this.g = e;
@@ -49,10 +49,10 @@ public final class ap0 extends Drawable {
         int i;
         int i2;
         boolean b1;
-        vsb vsbVar = this.c;
-        if (zsb.g1(vsbVar)) {
-            int v0 = zsb.v0(zsb.Fa, vsbVar);
-            i = zsb.v0(zsb.Ga, vsbVar);
+        ysb ysbVar = this.c;
+        if (ctb.g1(ysbVar)) {
+            int v0 = ctb.v0(ctb.Fa, ysbVar);
+            i = ctb.v0(ctb.Ga, ysbVar);
             i2 = v0;
         } else {
             i = -1;
@@ -68,16 +68,16 @@ public final class ap0 extends Drawable {
             drawable2.setColorFilter(new PorterDuffColorFilter(i4, mode));
             drawable.setColorFilter(new PorterDuffColorFilter(this.k, mode));
         }
-        Paint U0 = zsb.U0("paintChatActionBackground", vsbVar);
+        Paint U0 = ctb.U0("paintChatActionBackground", ysbVar);
         RectF rectF = this.a;
         canvas.drawRoundRect(rectF, gl.M(16.0f), gl.M(16.0f), U0);
-        if (vsbVar != null) {
-            b1 = vsbVar.h();
+        if (ysbVar != null) {
+            b1 = ysbVar.h();
         } else {
-            b1 = zsb.b1();
+            b1 = ctb.b1();
         }
         if (b1) {
-            canvas.drawRoundRect(rectF, gl.M(16.0f), gl.M(16.0f), zsb.U0("paintChatActionBackgroundDarken", vsbVar));
+            canvas.drawRoundRect(rectF, gl.M(16.0f), gl.M(16.0f), ctb.U0("paintChatActionBackgroundDarken", ysbVar));
         }
         canvas.save();
         canvas.translate(0.0f, rectF.top + gl.M(17.0f));
@@ -89,14 +89,14 @@ public final class ap0 extends Drawable {
         canvas.translate(0.0f, gl.M(70.0f));
         canvas.translate(0.0f, gl.M(14.0f));
         float centerX2 = rectF.centerX();
-        ppb ppbVar = this.d;
-        this.d.c(centerX2 - (ppbVar.j() / 2.0f), ppbVar.h() / 2.0f, 1.0f, i2, canvas);
-        canvas.translate(0.0f, ppbVar.h());
+        spb spbVar = this.d;
+        this.d.c(centerX2 - (spbVar.j() / 2.0f), spbVar.h() / 2.0f, 1.0f, i2, canvas);
+        canvas.translate(0.0f, spbVar.h());
         canvas.translate(0.0f, gl.M(4.0f));
         float centerX3 = rectF.centerX();
-        ppb ppbVar2 = this.e;
-        this.e.c(centerX3 - (ppbVar2.j() / 2.0f), 0.0f, 1.0f, i2, canvas);
-        canvas.translate(0.0f, ppbVar2.h());
+        spb spbVar2 = this.e;
+        this.e.c(centerX3 - (spbVar2.j() / 2.0f), 0.0f, 1.0f, i2, canvas);
+        canvas.translate(0.0f, spbVar2.h());
         canvas.translate(0.0f, gl.M(2.0f));
         drawable.setBounds((int) (rectF.centerX() - gl.M(10.0f)), 0, (int) (rectF.centerX() + gl.M(10.0f)), gl.M(20.0f));
         drawable.draw(canvas);

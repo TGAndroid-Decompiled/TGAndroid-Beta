@@ -3,16 +3,16 @@ package defpackage;
 import android.util.Log;
 import java.util.concurrent.atomic.AtomicReference;
 public final class d03 {
-    public static final jge c = new Object();
-    public final ey7 a;
+    public static final mge c = new Object();
+    public final hy7 a;
     public final AtomicReference b = new AtomicReference(null);
 
-    public d03(ey7 ey7Var) {
-        this.a = ey7Var;
-        ey7Var.a(new ku2(this, (byte) 3));
+    public d03(hy7 hy7Var) {
+        this.a = hy7Var;
+        hy7Var.a(new ku2(this, (byte) 3));
     }
 
-    public final jge a() {
+    public final mge a() {
         d03 d03Var = (d03) this.b.get();
         if (d03Var == null) {
             return c;

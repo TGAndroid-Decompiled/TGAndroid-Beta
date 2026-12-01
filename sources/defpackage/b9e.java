@@ -1,41 +1,37 @@
 package defpackage;
 
-import android.os.Binder;
-import android.os.IBinder;
-import android.os.IInterface;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class b9e extends Binder implements IInterface {
-    public final byte a;
-    public final TaskCompletionSource b;
-
-    public b9e(TaskCompletionSource taskCompletionSource, byte b) {
-        this.a = b;
-        switch (b) {
-            case 2:
-                this.b = taskCompletionSource;
-                attachInterface(this, "com.google.android.gms.auth.api.phone.internal.ISmsRetrieverResultCallback");
-                return;
-            default:
-                this.b = taskCompletionSource;
-                attachInterface(this, "com.google.android.gms.fido.fido2.internal.regular.IFido2AppCallbacks");
-                return;
-        }
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class b9e extends c4 {
+    public static final Parcelable.Creator<b9e> CREATOR = new zzd((byte) 17);
+    public int a;
+    public int b;
+    public int c;
+    public boolean d;
+    public boolean e;
+    public float f;
 
     @Override
-    public final IBinder asBinder() {
-        byte b = this.a;
-        return this;
-    }
-
-    @Override
-    public final boolean onTransact(int r7, android.os.Parcel r8, android.os.Parcel r9, int r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.b9e.onTransact(int, android.os.Parcel, android.os.Parcel, int):boolean");
-    }
-
-    public b9e(nc4 nc4Var, TaskCompletionSource taskCompletionSource) {
-        this.a = (byte) 1;
-        this.b = taskCompletionSource;
-        attachInterface(this, "com.google.android.gms.cloudmessaging.internal.IRegisterCallback");
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        int i2 = this.a;
+        x3f.q(parcel, 2, 4);
+        parcel.writeInt(i2);
+        int i3 = this.b;
+        x3f.q(parcel, 3, 4);
+        parcel.writeInt(i3);
+        int i4 = this.c;
+        x3f.q(parcel, 4, 4);
+        parcel.writeInt(i4);
+        boolean z = this.d;
+        x3f.q(parcel, 5, 4);
+        parcel.writeInt(z ? 1 : 0);
+        boolean z2 = this.e;
+        x3f.q(parcel, 6, 4);
+        parcel.writeInt(z2 ? 1 : 0);
+        float f = this.f;
+        x3f.q(parcel, 7, 4);
+        parcel.writeFloat(f);
+        x3f.s(parcel, r);
     }
 }

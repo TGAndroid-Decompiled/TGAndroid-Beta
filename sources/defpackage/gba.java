@@ -1,55 +1,70 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.HashMap;
+import java.util.List;
 import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class gba implements Runnable {
-    public final kca a;
-    public final TLRPC.TL_messages_forwardMessages b;
-    public final long c;
-    public final int d;
-    public final boolean e;
-    public final boolean f;
-    public final fl6 h;
-    public final ArrayList n;
-    public final ArrayList r;
-    public final z77 s;
-    public final TLRPC.Peer w;
+import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class gba implements RequestDelegate {
+    public final byte a = 2;
+    public final nca b;
+    public final Object c;
+    public final a87 d;
+    public final String e;
+    public final Object f;
+    public final boolean g;
+    public final Object h;
+    public final Object i;
+    public final Object j;
+    public final boolean k;
+    public final Object l;
 
-    public gba(int i, long j, fl6 fl6Var, z77 z77Var, kca kcaVar, ArrayList arrayList, ArrayList arrayList2, TLRPC.Peer peer, TLRPC.TL_messages_forwardMessages tL_messages_forwardMessages, boolean z, boolean z2) {
-        this.a = kcaVar;
-        this.b = tL_messages_forwardMessages;
-        this.c = j;
-        this.d = i;
-        this.e = z;
-        this.f = z2;
-        this.h = fl6Var;
-        this.n = arrayList;
-        this.r = arrayList2;
-        this.s = z77Var;
-        this.w = peer;
+    public gba(nca ncaVar, String str, List list, boolean z, a87 a87Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto, ov1 ov1Var, TwoStepVerificationActivity twoStepVerificationActivity, TLObject[] tLObjectArr, TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP, boolean z2) {
+        this.b = ncaVar;
+        this.e = str;
+        this.l = list;
+        this.g = z;
+        this.d = a87Var;
+        this.c = keyboardButtonProto;
+        this.f = ov1Var;
+        this.h = twoStepVerificationActivity;
+        this.i = tLObjectArr;
+        this.j = tL_inputCheckPasswordSRP;
+        this.k = z2;
     }
 
     @Override
-    public final void run() {
-        final kca kcaVar = this.a;
-        ConnectionsManager connectionsManager = kcaVar.getConnectionsManager();
-        final int i = this.d;
-        final long j = this.c;
-        final fl6 fl6Var = this.h;
-        final z77 z77Var = this.s;
-        final ArrayList arrayList = this.n;
-        final ArrayList arrayList2 = this.r;
-        final TLRPC.Peer peer = this.w;
-        final TLRPC.TL_messages_forwardMessages tL_messages_forwardMessages = this.b;
-        final boolean z = this.e;
-        final boolean z2 = this.f;
-        connectionsManager.sendRequest(tL_messages_forwardMessages, new RequestDelegate() {
-            @Override
-            public final void run(org.telegram.tgnet.TLObject r33, org.telegram.tgnet.TLRPC.TL_error r34) {
-                throw new UnsupportedOperationException("Method not decompiled: defpackage.tba.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
-            }
-        }, 68);
+    public final void run(final org.telegram.tgnet.TLObject r21, final org.telegram.tgnet.TLRPC.TL_error r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gba.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
+    }
+
+    public gba(nca ncaVar, TLObject tLObject, a87 a87Var, String str, yba ybaVar, boolean z, yba ybaVar2, Object obj, HashMap hashMap, boolean z2, TLRPC.Message message) {
+        this.b = ncaVar;
+        this.c = tLObject;
+        this.d = a87Var;
+        this.e = str;
+        this.f = ybaVar;
+        this.g = z;
+        this.h = ybaVar2;
+        this.i = obj;
+        this.j = hashMap;
+        this.k = z2;
+        this.l = message;
+    }
+
+    public gba(nca ncaVar, TLRPC.TL_messages_addPollAnswer tL_messages_addPollAnswer, TLObject tLObject, a87 a87Var, String str, yba ybaVar, boolean z, yba ybaVar2, Object obj, HashMap hashMap, boolean z2) {
+        this.b = ncaVar;
+        this.l = tL_messages_addPollAnswer;
+        this.c = tLObject;
+        this.d = a87Var;
+        this.e = str;
+        this.f = ybaVar;
+        this.g = z;
+        this.h = ybaVar2;
+        this.i = obj;
+        this.j = hashMap;
+        this.k = z2;
     }
 }

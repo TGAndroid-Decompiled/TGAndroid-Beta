@@ -15,7 +15,7 @@ public final class cl3 implements Runnable {
         switch (b) {
             case 0:
                 for (xk3 xk3Var : jl3Var.S.f0) {
-                    ((a86) xk3Var.a.getLayoutManager()).u = false;
+                    ((b86) xk3Var.a.getLayoutManager()).u = false;
                 }
                 return;
             default:

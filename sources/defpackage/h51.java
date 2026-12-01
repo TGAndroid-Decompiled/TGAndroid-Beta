@@ -15,17 +15,17 @@ public class h51 {
     public boolean i;
     public float j;
 
-    public h51(h18 h18Var) {
+    public h51(k18 k18Var) {
         this.e = (byte) 0;
         this.h = 1.0f;
-        this.a = h18Var;
+        this.a = k18Var;
         this.b = 1.5f;
         this.c = 1.0f;
         this.d = 2.0f;
     }
 
     public final float a(float f) {
-        return nf4.A(1.0f, this.j, f, 1.0f - f) * this.h;
+        return of4.A(1.0f, this.j, f, 1.0f - f) * this.h;
     }
 
     public void b() {

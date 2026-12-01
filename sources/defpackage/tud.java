@@ -1,7 +1,17 @@
 package defpackage;
+public final class tud implements gv7 {
+    public static final tud a = new Object();
 
-import java.util.List;
-import java.util.RandomAccess;
-public interface tud extends List, RandomAccess {
-    tud f(int i);
+    static {
+        nsb.z(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, new ogd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

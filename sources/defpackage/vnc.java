@@ -1,7 +1,18 @@
 package defpackage;
 
-import android.graphics.RectF;
-import android.view.View;
+import java.util.ArrayList;
 public interface vnc {
-    void a(View view, RectF rectF);
+    boolean B(int i);
+
+    void O(ArrayList arrayList);
+
+    void a(float f);
+
+    boolean b();
+
+    void c(int i, boolean z);
+
+    void d();
+
+    void d0();
 }

@@ -1,74 +1,63 @@
 package defpackage;
 
-import android.content.Context;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stats;
-import org.telegram.ui.ActionBar.e;
-public abstract class d6b extends c6b {
-    public final int w;
-    public final s6b x;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.Window;
+public final class d6b extends AnimatorListenerAdapter {
+    public final byte a;
+    public final f6b b;
 
-    public d6b(s6b s6bVar, Context context, int i, int i2, yf0 yf0Var) {
-        super(context, i2, yf0Var, null);
-        this.x = s6bVar;
-        this.w = i;
+    public d6b(f6b f6bVar, byte b) {
+        this.a = b;
+        this.b = f6bVar;
     }
 
     @Override
-    public final void b(e6b e6bVar) {
-        int i;
-        s6b s6bVar = this.x;
-        i = ((e) s6bVar).classGuid;
-        e6bVar.a(this.w, i, s6bVar.a.stats_dc, new jp1(s6bVar, this.r, (byte) 1));
-    }
-
-    @Override
-    public final void c() {
-        int i;
-        if (this.r.c <= 0) {
-            performClick();
-            zf0 zf0Var = this.b;
-            if (zf0Var.u0.H) {
-                long selectedDate = zf0Var.getSelectedDate();
-                e6b e6bVar = this.r;
-                if (this.s == 4) {
-                    e6bVar.e = new dva(e6bVar.d, selectedDate);
-                    g(false);
-                } else if (e6bVar.g == null) {
-                } else {
-                    s6b s6bVar = this.x;
-                    s6bVar.b0();
-                    String str = this.r.g + "_" + selectedDate;
-                    cl1 cl1Var = (cl1) s6bVar.V.i(str);
-                    if (cl1Var != null) {
-                        this.r.e = cl1Var;
-                        g(false);
-                        return;
-                    }
-                    TL_stats.TL_loadAsyncGraph tL_loadAsyncGraph = new TL_stats.TL_loadAsyncGraph();
-                    tL_loadAsyncGraph.token = this.r.g;
-                    if (selectedDate != 0) {
-                        tL_loadAsyncGraph.x = selectedDate;
-                        tL_loadAsyncGraph.flags |= 1;
-                    }
-                    ?? obj = new Object();
-                    s6bVar.Z = obj;
-                    s6bVar.T.getClass();
-                    obj.a = RecyclerView.S(this);
-                    zf0Var.u0.d(true, false);
-                    int i2 = this.w;
-                    int sendRequest = ConnectionsManager.getInstance(i2).sendRequest(tL_loadAsyncGraph, new zr8(this, str, obj, (byte) 21), null, null, 0, s6bVar.a.stats_dc, 1, true);
-                    ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i2);
-                    i = ((e) s6bVar).classGuid;
-                    connectionsManager.bindRequestToGuid(sendRequest, i);
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        f6b f6bVar = this.b;
+        switch (b) {
+            case 0:
+                zf0 zf0Var = f6bVar.b;
+                zf0Var.setVisibility(4);
+                zf0Var.K = false;
+                zf0 zf0Var2 = f6bVar.c;
+                zf0Var2.K = true;
+                zf0Var.z0 = (byte) 0;
+                zf0Var2.z0 = (byte) 0;
+                Window window = f6bVar.a;
+                if (window != null) {
+                    window.clearFlags(16);
+                    return;
                 }
-            }
+                return;
+            case 1:
+                zf0 zf0Var3 = f6bVar.c;
+                zf0Var3.setVisibility(4);
+                zf0 zf0Var4 = f6bVar.b;
+                zf0Var4.z0 = (byte) 0;
+                zf0Var3.z0 = (byte) 0;
+                zf0Var4.K = true;
+                zf0Var3.K = false;
+                if (!(zf0Var4 instanceof hva)) {
+                    zf0Var4.v0 = true;
+                    zf0Var4.x((zf0Var4.H0 * zf0Var4.h0.k) - zf0.l1);
+                    zf0Var4.c(true);
+                    zf0Var4.invalidate();
+                } else {
+                    zf0Var4.v0 = false;
+                    zf0Var4.d();
+                }
+                Window window2 = f6bVar.a;
+                if (window2 != null) {
+                    window2.clearFlags(16);
+                    return;
+                }
+                return;
+            default:
+                f6bVar.b.z0 = (byte) 0;
+                f6bVar.e.setVisibility(8);
+                return;
         }
-    }
-
-    @Override
-    public final void f() {
-        this.x.b0();
     }
 }

@@ -23,13 +23,13 @@ public final class ak1 {
     public boolean A;
     public float B;
     public VelocityTracker C;
-    public final tz9 D;
+    public final wz9 D;
     public zj1 E;
     public xj1 F;
     public final yc2 a;
     public int b;
     public long c;
-    public z77 d;
+    public a87 d;
     public long e;
     public StaticLayout g;
     public float h;
@@ -37,9 +37,9 @@ public final class ak1 {
     public int j;
     public float n;
     public float o;
-    public ae6 r;
+    public be6 r;
     public final lm t;
-    public ppb u;
+    public spb u;
     public final h51 x;
     public boolean z;
     public final TextPaint f = new TextPaint(1);
@@ -55,7 +55,7 @@ public final class ak1 {
 
     public ak1(yc2 yc2Var) {
         this.a = yc2Var;
-        this.D = new tz9(yc2Var.getContext(), null);
+        this.D = new wz9(yc2Var.getContext(), null);
         this.x = new h51(yc2Var);
         this.t = new lm(350L, yc2Var, q53.h);
     }
@@ -65,9 +65,9 @@ public final class ak1 {
     }
 
     public final void b() {
-        tz9 tz9Var = this.D;
-        if (tz9Var.b()) {
-            float f = tz9Var.j;
+        wz9 wz9Var = this.D;
+        if (wz9Var.b()) {
+            float f = wz9Var.j;
             this.n = f;
             this.n = Utilities.i(f, this.o - (this.v.width() - gl.M(14.0f)), 0.0f);
             this.a.r2();
@@ -120,7 +120,7 @@ public final class ak1 {
                 rectF2.set((this.h + width) - gl.M(8.66f), gl.M(4.0f), this.i + width + gl.M(8.66f), gl.M(10.66f) + this.j);
                 yc2Var.w1(canvas, rectF2, gl.M(11.0f));
                 canvas.translate(width, gl.M(7.33f));
-                this.f.setColor(zsb.v0(zsb.Zc, yc2Var.dc));
+                this.f.setColor(ctb.v0(ctb.Zc, yc2Var.dc));
                 this.g.draw(canvas);
                 canvas.restore();
                 f = gl.M(10.66f) + this.j + 0.0f;
@@ -191,18 +191,18 @@ public final class ak1 {
                 canvas.save();
                 float f30 = (i7 * 0.6f) + 0.4f;
                 canvas.scale(f30, f30, rectF3.centerX(), rectF3.top - gl.M(f3));
-                int v0 = zsb.v0(zsb.ra, yc2Var.dc);
+                int v0 = ctb.v0(ctb.ra, yc2Var.dc);
                 Paint paint = this.k;
                 paint.setColor(v0);
                 paint.setAlpha((int) (i7 * 255.0f));
                 paint.setShadowLayer(gl.O(1.0f), 0.0f, gl.O(0.33f), yn2.o(-16777216, (int) (27.0f * i7)));
                 canvas.drawPath(this.l, paint);
                 canvas.clipPath(this.l);
-                ppb ppbVar = this.u;
-                if (ppbVar != null) {
+                spb spbVar = this.u;
+                if (spbVar != null) {
                     f7 = 20.0f;
                     arrayList = arrayList2;
-                    ppbVar.c(rectF3.left + gl.M(17.0f), rectF3.top + gl.M(20.0f), i7, zsb.v0(zsb.G6, yc2Var.dc), canvas);
+                    spbVar.c(rectF3.left + gl.M(17.0f), rectF3.top + gl.M(20.0f), i7, ctb.v0(ctb.G6, yc2Var.dc), canvas);
                     canvas2 = canvas;
                 } else {
                     canvas2 = canvas;
@@ -236,7 +236,7 @@ public final class ak1 {
                         int i11 = floor;
                         h51 h51Var = zj1Var.n;
                         int i12 = ceil;
-                        ppb ppbVar2 = zj1Var.k;
+                        spb spbVar2 = zj1Var.k;
                         int i13 = max2;
                         Paint paint2 = zj1Var.j;
                         canvas2.save();
@@ -246,7 +246,7 @@ public final class ak1 {
                         canvas2.scale(a, a, f36, gl.M(99.0f) / f6);
                         Paint paint3 = zj1Var.i;
                         paint3.setStrokeWidth(gl.M(2.66f));
-                        paint3.setColor(zsb.v0(zsb.ra, yc2Var2.dc));
+                        paint3.setColor(ctb.v0(ctb.ra, yc2Var2.dc));
                         int length = imageReceiverArr.length - 1;
                         while (length >= 0) {
                             int i14 = length;
@@ -269,21 +269,21 @@ public final class ak1 {
                         yc2 yc2Var3 = yc2Var;
                         ArrayList arrayList4 = arrayList;
                         RectF rectF6 = rectF3;
-                        if (ppbVar2 != null) {
-                            ppbVar2.p = i9 - gl.M(32.0f);
+                        if (spbVar2 != null) {
+                            spbVar2.p = i9 - gl.M(32.0f);
                             if (drawable != null) {
                                 f16 = 17.0f;
                             } else {
                                 f16 = f4;
                             }
-                            float j = ppbVar2.j() + gl.M(f16);
+                            float j = spbVar2.j() + gl.M(f16);
                             float M5 = gl.M(1.0f) + gl.M(54.0f) + gl.M(10.0f);
                             f10 = 32.0f;
                             i2 = 2;
                             gl.P.set((f35 - j) / f6, M5 - gl.M(14.33f), (f35 + j) / f6, M5);
                             if (!zj1Var.m) {
                                 if (z4) {
-                                    paint2.setColor(zsb.v(zsb.v0(zsb.ra, yc2Var2.dc), zsb.p1(0.85f, zsb.v0(zsb.y6, yc2Var2.dc))));
+                                    paint2.setColor(ctb.v(ctb.v0(ctb.ra, yc2Var2.dc), ctb.p1(0.85f, ctb.v0(ctb.y6, yc2Var2.dc))));
                                     zj1Var.m = true;
                                 } else {
                                     Drawable drawable2 = imageReceiverArr[z5 ? 1 : 0].n0;
@@ -296,13 +296,13 @@ public final class ak1 {
                                             f18 = fArr[1];
                                         } catch (Exception e) {
                                             z2 = true;
-                                            zd4.g(e, true);
+                                            ae4.g(e, true);
                                         }
                                         if (f18 > 0.05f && f18 < 0.95f) {
                                             float f37 = fArr[2];
                                             if (f37 > 0.02f && f37 < 0.98f) {
                                                 fArr[1] = 0.25f;
-                                                if (zsb.I.o()) {
+                                                if (ctb.I.o()) {
                                                     f20 = 0.35f;
                                                 } else {
                                                     f20 = 0.65f;
@@ -314,7 +314,7 @@ public final class ak1 {
                                             }
                                         }
                                         fArr[1] = f32;
-                                        if (zsb.I.o()) {
+                                        if (ctb.I.o()) {
                                             f19 = 0.38f;
                                         } else {
                                             f19 = 0.7f;
@@ -331,14 +331,14 @@ public final class ak1 {
                                             int i15 = bc0Var.e;
                                             if (z6) {
                                                 f17 = 0.95f;
-                                                xsb i16 = zsb.I.i(z5);
-                                                ysb ysbVar = zsb.I;
+                                                atb i16 = ctb.I.i(z5);
+                                                btb btbVar = ctb.I;
                                                 if (i16 != null) {
                                                     i6 = i16.c;
                                                 } else {
                                                     i6 = 0;
                                                 }
-                                                i15 = zsb.B(ysbVar, i6, i15);
+                                                i15 = ctb.B(btbVar, i6, i15);
                                             } else {
                                                 f17 = 0.95f;
                                             }
@@ -356,7 +356,7 @@ public final class ak1 {
                                             z = true;
                                         } catch (Exception e2) {
                                             z = true;
-                                            zd4.g(e2, true);
+                                            ae4.g(e2, true);
                                         }
                                         zj1Var.l = z;
                                     }
@@ -388,9 +388,9 @@ public final class ak1 {
                             canvas2.translate((i17 - zj1Var.f.getWidth()) / f6, gl.M(66.33f));
                             i3 = 1;
                             if (imageReceiverArr.length <= 1) {
-                                textPaint.setColor(zsb.v0(zsb.Vc, yc2Var2.dc));
+                                textPaint.setColor(ctb.v0(ctb.Vc, yc2Var2.dc));
                             } else {
-                                textPaint.setColor(zsb.v0(zsb.y6, yc2Var2.dc));
+                                textPaint.setColor(ctb.v0(ctb.y6, yc2Var2.dc));
                             }
                             textPaint.setAlpha((int) (textPaint.getAlpha() * f33));
                             zj1Var.f.draw(canvas2);
@@ -398,32 +398,32 @@ public final class ak1 {
                         } else {
                             i3 = 1;
                         }
-                        if (ppbVar2 != null) {
-                            ppbVar2.p = i17 - gl.M(f10);
+                        if (spbVar2 != null) {
+                            spbVar2.p = i17 - gl.M(f10);
                             if (drawable != null) {
                                 f12 = 17.0f;
                             } else {
                                 f12 = f4;
                             }
-                            float j2 = (f40 - (ppbVar2.j() + gl.M(f12))) / f6;
+                            float j2 = (f40 - (spbVar2.j() + gl.M(f12))) / f6;
                             float M6 = gl.M(54.0f) + gl.M(4.165f);
                             if (drawable != null) {
                                 if (z4) {
-                                    f14 = ppbVar2.j() + gl.M(1.33f);
+                                    f14 = spbVar2.j() + gl.M(1.33f);
                                 } else {
                                     f14 = 0.0f;
                                 }
                                 int M7 = (int) (f14 + j2 + gl.M(3.0f));
-                                int x = (int) jm9.x(drawable.getIntrinsicHeight(), f6, 0.625f, M6);
+                                int x = (int) mm9.x(drawable.getIntrinsicHeight(), f6, 0.625f, M6);
                                 if (z4) {
-                                    f15 = ppbVar2.j() + gl.M(1.33f);
+                                    f15 = spbVar2.j() + gl.M(1.33f);
                                 } else {
                                     f15 = 0.0f;
                                 }
                                 drawable.setBounds(M7, x, (int) ((drawable.getIntrinsicWidth() * 0.625f) + f15 + j2 + gl.M(3.0f)), (int) m00.B(drawable.getIntrinsicHeight(), 2.0f, 0.625f, M6));
                                 drawable.draw(canvas2);
                             }
-                            ppb ppbVar3 = zj1Var.k;
+                            spb spbVar3 = zj1Var.k;
                             if (!z4) {
                                 f13 = 12.66f;
                             } else {
@@ -434,7 +434,7 @@ public final class ak1 {
                             f11 = f31;
                             i4 = i11;
                             i5 = i12;
-                            ppbVar3.c(M8, M6, f33, -1, canvas3);
+                            spbVar3.c(M8, M6, f33, -1, canvas3);
                             canvas2 = canvas3;
                         } else {
                             f11 = f31;
@@ -477,23 +477,23 @@ public final class ak1 {
                         path.addCircle((f43 / 2.0f) + f42, (gl.M(54.0f) / 2.0f) + gl.M(10.0f), gl.M(54.0f) / 2.0f, direction);
                         float f44 = f43 * 0.4f;
                         RectF rectF9 = gl.P;
-                        rectF9.set(pp1.z(f43, f44, 2.0f, f42), gl.M(69.0f), nf4.e(f43, f44, 2.0f, f42), gl.M(79.0f));
+                        rectF9.set(pp1.z(f43, f44, 2.0f, f42), gl.M(69.0f), of4.e(f43, f44, 2.0f, f42), gl.M(79.0f));
                         path.addRoundRect(rectF9, gl.M(3.0f), gl.M(3.0f), direction);
                         float f45 = f43 * 0.35f;
-                        rectF9.set(pp1.z(f43, f45, 2.0f, f42), gl.M(83.0f), nf4.e(f43, f45, 2.0f, f42), gl.M(91.0f));
+                        rectF9.set(pp1.z(f43, f45, 2.0f, f42), gl.M(83.0f), of4.e(f43, f45, 2.0f, f42), gl.M(91.0f));
                         path.addRoundRect(rectF9, gl.M(2.5f), gl.M(2.5f), direction);
                     }
                     if (this.r == null) {
-                        ae6 ae6Var = new ae6();
-                        this.r = ae6Var;
-                        ae6Var.l(this.q);
+                        be6 be6Var = new be6();
+                        this.r = be6Var;
+                        be6Var.l(this.q);
                         this.r.D = false;
                     }
-                    int v02 = zsb.v0(zsb.G6, yc2Var4.dc);
-                    this.r.g(zsb.p1(0.05f, v02), zsb.p1(0.15f, v02), zsb.p1(f8, v02), zsb.p1(0.3f, v02));
-                    ae6 ae6Var2 = this.r;
-                    ae6Var2.t = 1.5f;
-                    ae6Var2.setAlpha((int) (d * 255.0f));
+                    int v02 = ctb.v0(ctb.G6, yc2Var4.dc);
+                    this.r.g(ctb.p1(0.05f, v02), ctb.p1(0.15f, v02), ctb.p1(f8, v02), ctb.p1(0.3f, v02));
+                    be6 be6Var2 = this.r;
+                    be6Var2.t = 1.5f;
+                    be6Var2.setAlpha((int) (d * 255.0f));
                     canvas2.save();
                     rectF = rectF8;
                     canvas2.translate(0.0f, rectF.bottom - gl.M(99.0f));
@@ -525,7 +525,7 @@ public final class ak1 {
         return false;
     }
 
-    public final void e(z77 z77Var) {
+    public final void e(a87 a87Var) {
         StaticLayout staticLayout;
         ArrayList arrayList;
         ArrayList arrayList2;
@@ -536,19 +536,19 @@ public final class ak1 {
         TLObject tLObject3;
         int i2;
         int i3;
-        this.b = z77Var.K1;
-        this.d = z77Var;
-        this.c = z77.B0(z77Var.k);
+        this.b = a87Var.K1;
+        this.d = a87Var;
+        this.c = a87.B0(a87Var.k);
         fg7.s1(this.b).M0(Long.valueOf(-this.c));
         this.e = -this.c;
         Typeface o = gl.o();
         TextPaint textPaint = this.f;
         textPaint.setTypeface(o);
         textPaint.setTextSize(gl.M(14.0f));
-        int i4 = zsb.Zc;
+        int i4 = ctb.Zc;
         yc2 yc2Var = this.a;
-        textPaint.setColor(zsb.v0(i4, yc2Var.dc));
-        this.g = new StaticLayout(ue6.M0(2131752355, null), textPaint, this.d.l1(), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+        textPaint.setColor(ctb.v0(i4, yc2Var.dc));
+        this.g = new StaticLayout(ve6.M0(2131752355, null), textPaint, this.d.l1(), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
         this.h = staticLayout.getWidth();
         this.i = 0.0f;
         for (int i5 = 0; i5 < this.g.getLineCount(); i5++) {
@@ -561,7 +561,7 @@ public final class ak1 {
         paint.setStyle(style);
         paint.setStrokeCap(Paint.Cap.ROUND);
         paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setColor(zsb.v0(zsb.W5, yc2Var.dc));
+        paint.setColor(ctb.v0(ctb.W5, yc2Var.dc));
         yc2Var.v0 = gl.M(14.66f) + this.j;
         int i6 = 0;
         while (true) {
@@ -596,7 +596,7 @@ public final class ak1 {
             }
             i8++;
         }
-        if (!arrayList2.isEmpty() && (yfc.h(this.b).p() || arrayList2.size() != 1)) {
+        if (!arrayList2.isEmpty() && (bgc.h(this.b).p() || arrayList2.size() != 1)) {
             z = false;
         } else {
             z = true;
@@ -604,7 +604,7 @@ public final class ak1 {
         this.s = z;
         if (!z) {
             int size = arrayList2.size();
-            if (!yfc.h(this.b).p() && L0.c > 0) {
+            if (!bgc.h(this.b).p() && L0.c > 0) {
                 size = Math.min(size - 1, fg7.s1(this.b).l4.Z1.f());
             }
             int min = Math.min(size, 10);
@@ -636,13 +636,13 @@ public final class ak1 {
             } else {
                 i = 2131745037;
             }
-            ppb ppbVar = new ppb(ue6.M0(i, null), 14.0f, gl.o());
-            ppbVar.o = true;
-            this.u = ppbVar;
+            spb spbVar = new spb(ve6.M0(i, null), 14.0f, gl.o());
+            spbVar.o = true;
+            this.u = spbVar;
         }
         if (d()) {
             yc2Var.v0 = gl.M(144.0f) + yc2Var.v0;
-            this.k.setColor(zsb.v0(zsb.ra, yc2Var.dc));
+            this.k.setColor(ctb.v0(ctb.ra, yc2Var.dc));
         }
         float size2 = ((arrayList.size() - 1) * gl.M(9.0f)) + (arrayList.size() * this.m);
         this.o = size2;

@@ -1,32 +1,30 @@
 package defpackage;
-public final class ty7 implements kj2 {
-    public final Class a;
 
-    public ty7(Class cls) {
-        cls.getClass();
-        this.a = cls;
-    }
+import android.graphics.Rect;
+import android.graphics.drawable.BitmapDrawable;
+import android.view.animation.Interpolator;
+public final class ty7 {
+    public final BitmapDrawable a;
+    public final Rect c;
+    public Interpolator d;
+    public long e;
+    public final Rect f;
+    public int g;
+    public long i;
+    public boolean j;
+    public boolean k;
+    public ap4 l;
+    public float b = 1.0f;
+    public float h = 1.0f;
 
-    @Override
-    public final Class a() {
-        return this.a;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof ty7) {
-            if (uu5.a(this.a, ((ty7) obj).a)) {
-                return true;
-            }
-            return false;
+    public ty7(BitmapDrawable bitmapDrawable, Rect rect) {
+        this.a = bitmapDrawable;
+        this.f = rect;
+        Rect rect2 = new Rect(rect);
+        this.c = rect2;
+        if (bitmapDrawable != null) {
+            bitmapDrawable.setAlpha((int) (this.b * 255.0f));
+            bitmapDrawable.setBounds(rect2);
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a + " (Kotlin reflection is not available)";
     }
 }

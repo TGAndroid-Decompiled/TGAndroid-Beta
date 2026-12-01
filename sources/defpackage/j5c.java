@@ -1,28 +1,46 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class j5c {
-    public TLRPC.TL_forumTopic a;
-    public cy9 b;
-    public final n5c c;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class j5c extends Drawable {
+    public final Paint a = new Paint(1);
+    public final RectF b = new RectF();
+    public final int c;
+    public final q5c d;
 
-    public j5c(n5c n5cVar) {
-        this.c = n5cVar;
+    public j5c(q5c q5cVar, int i) {
+        this.d = q5cVar;
+        this.c = i;
     }
 
-    public final long a() {
-        cy9 cy9Var = this.b;
-        if (cy9Var != null) {
-            return cy9Var.a;
-        }
-        TLRPC.TL_forumTopic tL_forumTopic = this.a;
-        if (tL_forumTopic == null) {
-            return 0L;
-        }
-        int i = n5c.r0;
-        if (this.c.c) {
-            return bh3.n(tL_forumTopic.from_id);
-        }
-        return tL_forumTopic.id;
+    @Override
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        RectF rectF = this.b;
+        rectF.set(bounds);
+        float f = this.c;
+        rectF.inset(f, f);
+        float height = rectF.height() / 2.0f;
+        int v0 = ctb.v0(ctb.O5, this.d.e);
+        Paint paint = this.a;
+        paint.setColor(v0);
+        canvas.drawRoundRect(rectF, height, height, paint);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

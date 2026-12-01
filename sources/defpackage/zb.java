@@ -2,27 +2,27 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class zb extends bdc {
+public final class zb extends edc {
     static {
-        bdc.h(new bdc());
+        edc.h(new edc());
     }
 
-    public static cdc i(int i, String str, String str2) {
-        cdc K = cdc.K(zb.class);
-        K.k = i;
-        K.m = str;
-        K.n = str2;
-        return K;
-    }
-
-    @Override
-    public final void b(View view, cdc cdcVar, boolean z, lec lecVar, qec qecVar) {
-        ((ac) view).a(cdcVar.k, cdcVar.m, cdcVar.n);
+    public static fdc i(int i, String str, String str2) {
+        fdc L = fdc.L(zb.class);
+        L.k = i;
+        L.m = str;
+        L.n = str2;
+        return L;
     }
 
     @Override
-    public final View d(Context context, qb9 qb9Var, int i, vsb vsbVar) {
-        return new ac(vsbVar, context, false);
+    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
+        ((ac) view).a(fdcVar.k, fdcVar.m, fdcVar.n);
+    }
+
+    @Override
+    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
+        return new ac(ysbVar, context, false);
     }
 
     @Override

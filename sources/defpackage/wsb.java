@@ -1,59 +1,24 @@
 package defpackage;
+public enum wsb {
+    DEFAULT(ctb.rg, ctb.sg, ctb.tg, ctb.Gg, ctb.Hg, ctb.Ig),
+    PRIMARY(ctb.ug, ctb.vg, ctb.wg, ctb.Jg, ctb.Kg, ctb.Lg),
+    DANGER(ctb.xg, ctb.yg, ctb.zg, ctb.Mg, ctb.Ng, ctb.Og),
+    SUCCESS(ctb.Ag, ctb.Bg, ctb.Cg, ctb.Pg, ctb.Qg, ctb.Rg),
+    DEFAULT_IN_TEXT(ctb.Dg, ctb.Eg, ctb.Fg, ctb.Sg, ctb.Tg, ctb.Ug);
+    
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class wsb extends Drawable {
-    public final float[] b;
-    private Path a = new Path();
-    public boolean c = true;
-
-    public wsb(float f, float f2, float f3, float f4) {
-        this.b = r0;
-        float M = gl.M(f);
-        float M2 = gl.M(f2);
-        float M3 = gl.M(f3);
-        float M4 = gl.M(f4);
-        float[] fArr = {M, M, M2, M2, M3, M3, M4, M4};
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        if (this.c) {
-            this.c = false;
-            this.a.reset();
-            RectF rectF = gl.P;
-            rectF.set(getBounds());
-            this.a.addRoundRect(rectF, this.b, Path.Direction.CW);
-        }
-        canvas.drawPath(this.a, zsb.z);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        this.c = true;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-    }
-
-    public wsb(float f, float f2) {
-        this.b = r0;
-        float M = gl.M(f);
-        float M2 = gl.M(f2);
-        float[] fArr = {M, M, M, M, M2, M2, M2, M2};
+    wsb(int i, int i2, int i3, int i4, int i5, int i6) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
+        this.f = i6;
     }
 }

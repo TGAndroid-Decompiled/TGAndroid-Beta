@@ -1,85 +1,48 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.text.TextPaint;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class l5c extends FrameLayout {
-    public final ne0 a;
-    public final Paint b;
-    public final RectF c;
-    public final lm d;
-    public k5c e;
-    public String f;
-    public vl h;
-    public int n;
-    public boolean r;
-    public final n5c s;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+public final class l5c extends sb9 {
+    public final ArrayList c = new ArrayList();
+    public String d;
+    public final q5c e;
 
-    public l5c(n5c n5cVar, Context context) {
-        super(context);
-        this.s = n5cVar;
-        this.b = new Paint(1);
-        this.c = new RectF();
-        this.d = new lm(this, 0L, 260L, q53.h);
-        setWillNotDraw(false);
-        c4f.a(this);
-        ne0 ne0Var = new ne0(context);
-        this.a = ne0Var;
-        addView(ne0Var, rxe.d(20, 20.0f, 19, 12.0f, 0.0f, 0.0f, 0.0f));
-    }
-
-    public final void a(boolean r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.l5c.a(boolean):void");
+    public l5c(q5c q5cVar) {
+        this.e = q5cVar;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        n5c n5cVar = this.s;
-        TextPaint textPaint = n5cVar.l0;
-        vsb vsbVar = n5cVar.e;
-        if (this.r) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
+    public final boolean D(yc9 yc9Var) {
+        return true;
+    }
+
+    public final void E(ArrayList arrayList, boolean z) {
+        tb9 tb9Var = this.e.r;
+        if (!z) {
+            f();
+            return;
         }
-        float e = this.d.e(false, f);
-        int v0 = zsb.v0(zsb.tk, vsbVar);
-        float width = getWidth() - gl.M(3.0f);
-        int height = getHeight();
-        RectF rectF = this.c;
-        rectF.set(gl.M(3.0f), (getHeight() - gl.M(28.0f)) / 2.0f, width, (gl.M(28.0f) + height) / 2.0f);
-        int f2 = yn2.f(e, zsb.v0(zsb.O5, vsbVar), v0);
-        Paint paint = this.b;
-        paint.setColor(f2);
-        canvas.drawRoundRect(rectF, gl.M(10.0f), gl.M(10.0f), paint);
-        int f3 = yn2.f(e, zsb.v0(zsb.G6, vsbVar), zsb.v0(zsb.wk, vsbVar));
-        vl vlVar = this.h;
-        if (vlVar != null && this.n != f3) {
-            this.n = f3;
-            vlVar.setColorFilter(new PorterDuffColorFilter(f3, PorterDuff.Mode.SRC_IN));
-            this.a.invalidate();
-        }
-        if (this.f != null) {
-            textPaint.setColor(f3);
-            canvas.drawText(this.f, gl.M(15.0f), rectF.centerY() - ((textPaint.ascent() + textPaint.descent()) / 2.0f), textPaint);
+        boolean canScrollVertically = tb9Var.canScrollVertically(-1);
+        k28.a(new h62(this, arrayList, (byte) 6), true).c(this);
+        if (!canScrollVertically) {
+            tb9Var.z0(0);
         }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int M;
-        if (this.f == null) {
-            M = gl.M(44.0f);
-        } else {
-            M = gl.M(15.0f) + gl.M(15.0f) + ((int) Math.ceil(this.s.l0.measureText(this.f)));
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(M, 1073741824), i2);
+    public final int b() {
+        return this.c.size();
+    }
+
+    @Override
+    public final void t(defpackage.yc9 r34, int r35) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.l5c.t(yc9, int):void");
+    }
+
+    @Override
+    public final yc9 x(ViewGroup viewGroup, int i) {
+        p5c p5cVar = new p5c(this.e, viewGroup.getContext());
+        p5cVar.setLayoutParams(new kc9(-1, -2));
+        return new yc9(p5cVar);
     }
 }

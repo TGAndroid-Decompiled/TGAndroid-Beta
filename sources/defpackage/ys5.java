@@ -1,26 +1,28 @@
 package defpackage;
 public final class ys5 implements Runnable {
     public final byte a;
-    public final at5 b;
-    public final p58 c;
+    public final bt5 b;
 
-    public ys5(at5 at5Var, p58 p58Var, byte b) {
+    public ys5(bt5 bt5Var, byte b) {
         this.a = b;
-        this.b = at5Var;
-        this.c = p58Var;
+        this.b = bt5Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        p58 p58Var = this.c;
-        at5 at5Var = this.b;
+        bt5 bt5Var = this.b;
         switch (b) {
             case 0:
-                gl.d3(new ys5(at5Var, p58Var, (byte) 1));
+                h11 h11Var = bt5Var.A;
+                if (h11Var != null) {
+                    bt5Var.a.g(h11Var);
+                    bt5Var.A = null;
+                    return;
+                }
                 return;
             default:
-                at5Var.i = p58Var.a;
+                bt5Var.a(null, true, null);
                 return;
         }
     }

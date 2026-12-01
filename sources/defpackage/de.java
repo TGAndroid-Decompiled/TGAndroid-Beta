@@ -1,12 +1,12 @@
 package defpackage;
 public final class de implements ed {
     public final byte a;
-    public final phc b;
+    public final shc b;
     public final boolean[] c;
 
-    public de(byte b, phc phcVar, boolean[] zArr) {
+    public de(byte b, shc shcVar, boolean[] zArr) {
         this.a = b;
-        this.b = phcVar;
+        this.b = shcVar;
         this.c = zArr;
     }
 
@@ -14,13 +14,13 @@ public final class de implements ed {
     public final void r(hd hdVar, int i) {
         byte b = this.a;
         boolean[] zArr = this.c;
-        phc phcVar = this.b;
+        shc shcVar = this.b;
         switch (b) {
             case 0:
-                phcVar.a(Boolean.valueOf(zArr[0]));
+                shcVar.a(Boolean.valueOf(zArr[0]));
                 return;
             default:
-                phcVar.a(Boolean.TRUE);
+                shcVar.a(Boolean.TRUE);
                 zArr[0] = true;
                 hdVar.dismiss();
                 return;

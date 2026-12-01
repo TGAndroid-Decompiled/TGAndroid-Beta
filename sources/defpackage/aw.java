@@ -11,7 +11,7 @@ import java.util.Stack;
 import java.util.concurrent.atomic.AtomicReference;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class aw implements lrb, dm7, rnb {
+public final class aw implements orb, em7, unb {
     public SpannableStringBuilder E;
     public int F = -1;
     public int G = -1;
@@ -21,7 +21,7 @@ public final class aw implements lrb, dm7, rnb {
     public Stack K;
     public AtomicReference L;
     public View M;
-    public final xl5 a;
+    public final yl5 a;
     public View b;
     public boolean c;
     public StaticLayout d;
@@ -35,8 +35,8 @@ public final class aw implements lrb, dm7, rnb {
     public int x;
     public CharSequence y;
 
-    public aw(xl5 xl5Var) {
-        this.a = xl5Var;
+    public aw(yl5 yl5Var) {
+        this.a = yl5Var;
     }
 
     @Override
@@ -61,10 +61,10 @@ public final class aw implements lrb, dm7, rnb {
         TL_iv.RichText richText;
         this.c = true;
         this.b = view;
-        xl5 xl5Var = this.a;
+        yl5 yl5Var = this.a;
         float f = 0.0f;
-        if (!xl5Var.F.isEmpty()) {
-            nw nwVar = (nw) xl5Var.F.get(xl5Var.H);
+        if (!yl5Var.F.isEmpty()) {
+            nw nwVar = (nw) yl5Var.F.get(yl5Var.H);
             if (nwVar.c == this.n && ((obj = nwVar.b) == (richText = this.r) || ((obj instanceof String) && richText == null))) {
                 if (-1 != nwVar.a) {
                     j96 j96Var = new j96(true);
@@ -74,7 +74,7 @@ public final class aw implements lrb, dm7, rnb {
                     this.h.o = 0;
                     StaticLayout staticLayout = this.d;
                     int i = nwVar.a;
-                    staticLayout.getSelectionPath(i, xl5Var.G.length() + i, this.h);
+                    staticLayout.getSelectionPath(i, yl5Var.G.length() + i, this.h);
                     this.h.n = true;
                 }
             } else {
@@ -95,10 +95,10 @@ public final class aw implements lrb, dm7, rnb {
         if (j96Var4 != null) {
             canvas.drawPath(j96Var4, o.B1);
         }
-        if (xl5Var.c.h(canvas, this)) {
+        if (yl5Var.c.h(canvas, this)) {
             view.invalidate();
         }
-        if (xl5Var.d == this && xl5Var.b == null && xl5Var.h) {
+        if (yl5Var.d == this && yl5Var.b == null && yl5Var.h) {
             int lineCount = this.d.getLineCount();
             StaticLayout staticLayout2 = this.d;
             if (lineCount == 1) {
@@ -111,7 +111,7 @@ public final class aw implements lrb, dm7, rnb {
         }
         ArrayList arrayList = this.J;
         if (arrayList != null && !arrayList.isEmpty()) {
-            iua.h(view, false, this.d.getPaint().getColor(), 0, this.L, 0, this.d, this.J, canvas, false);
+            lua.h(view, false, this.d.getPaint().getColor(), 0, this.L, 0, this.d, this.J, canvas, false);
         } else {
             this.d.draw(canvas);
         }

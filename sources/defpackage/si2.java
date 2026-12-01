@@ -29,14 +29,14 @@ public final class si2 {
             Object obj = arrayList.get(i);
             i++;
             if (obj != null) {
-                hic.d();
+                kic.d();
                 return;
             }
             try {
                 throw null;
                 break;
             } catch (Exception e) {
-                zn7.d.log(Level.WARNING, "could not delete file ", (Throwable) e);
+                ao7.d.log(Level.WARNING, "could not delete file ", (Throwable) e);
             }
         }
         arrayList.clear();

@@ -1,14 +1,38 @@
 package defpackage;
-
-import java.util.HashMap;
 public final class elb {
-    public final HashMap a = new HashMap();
+    public char a;
+    public String b;
+    public int c;
+    public int d;
 
-    public elb(String str) {
-        for (String str2 : str.split(";")) {
-            String[] split = str2.split(":");
-            if (split.length == 2) {
-                this.a.put(split[0].trim(), split[1].trim());
+    public static void c(char c) {
+        throw new RuntimeException("Unexpected char '" + c + "'.");
+    }
+
+    public final float a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.elb.a():float");
+    }
+
+    public final char b() {
+        int i = this.c;
+        int i2 = this.d;
+        if (i < i2) {
+            i++;
+            this.c = i;
+        }
+        if (i == i2) {
+            return (char) 0;
+        }
+        return this.b.charAt(i);
+    }
+
+    public final void d() {
+        while (true) {
+            int i = this.c;
+            if (i < this.d && Character.isWhitespace(this.b.charAt(i))) {
+                this.a = b();
+            } else {
+                return;
             }
         }
     }

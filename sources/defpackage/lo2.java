@@ -90,11 +90,11 @@ public abstract class lo2 {
             if (ne1Var.b() >= 24) {
                 return ne1Var.f(24);
             }
-            throw m28.a("AAC header insufficient data", null);
+            throw p28.a("AAC header insufficient data", null);
         } else if (f < 13) {
             return b[f];
         } else {
-            throw m28.a("AAC header wrong Sampling Frequency Index", null);
+            throw p28.a("AAC header wrong Sampling Frequency Index", null);
         }
     }
 
@@ -141,7 +141,7 @@ public abstract class lo2 {
         }
         int f2 = f(ne1Var);
         int f3 = ne1Var.f(4);
-        String j = jm9.j(f, "mp4a.40.");
+        String j = mm9.j(f, "mp4a.40.");
         if (f == 5 || f == 29) {
             f2 = f(ne1Var);
             int f4 = ne1Var.f(5);
@@ -163,11 +163,11 @@ public abstract class lo2 {
                     case 23:
                         break;
                     default:
-                        throw m28.d("Unsupported audio object type: " + f);
+                        throw p28.d("Unsupported audio object type: " + f);
                 }
             }
             if (ne1Var.e()) {
-                xkd.f("AacUtil", "Unexpected frameLengthFlag = 1");
+                ald.f("AacUtil", "Unexpected frameLengthFlag = 1");
             }
             if (ne1Var.e()) {
                 ne1Var.n(14);
@@ -195,11 +195,11 @@ public abstract class lo2 {
                     case 23:
                         int f5 = ne1Var.f(2);
                         if (f5 == 2 || f5 == 3) {
-                            throw m28.d("Unsupported epConfig: " + f5);
+                            throw p28.d("Unsupported epConfig: " + f5);
                         }
                 }
             } else {
-                p5d.b();
+                s5d.b();
                 return null;
             }
         }
@@ -211,7 +211,7 @@ public abstract class lo2 {
             obj.c = j;
             return obj;
         }
-        throw m28.a(null, null);
+        throw p28.a(null, null);
     }
 
     public static String k(String str) {

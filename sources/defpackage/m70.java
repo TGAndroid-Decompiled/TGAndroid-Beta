@@ -11,9 +11,9 @@ public final class m70 implements Runnable {
     public final int e;
     public final Object f;
 
-    public m70(int i, int i2, long j, ui7 ui7Var, ArrayList arrayList) {
+    public m70(int i, int i2, long j, vi7 vi7Var, ArrayList arrayList) {
         this.a = (byte) 5;
-        this.b = ui7Var;
+        this.b = vi7Var;
         this.d = j;
         this.f = arrayList;
         this.c = i;
@@ -43,18 +43,18 @@ public final class m70 implements Runnable {
         this.d = j;
     }
 
-    public m70(nv6 nv6Var, ArrayList arrayList, int i, int i2, long j) {
+    public m70(ov6 ov6Var, ArrayList arrayList, int i, int i2, long j) {
         this.a = (byte) 3;
-        this.b = nv6Var;
+        this.b = ov6Var;
         this.f = arrayList;
         this.c = i;
         this.e = i2;
         this.d = j;
     }
 
-    public m70(ui7 ui7Var, int i, TLRPC.TL_forumTopic tL_forumTopic, long j, int i2) {
+    public m70(vi7 vi7Var, int i, TLRPC.TL_forumTopic tL_forumTopic, long j, int i2) {
         this.a = (byte) 4;
-        this.b = ui7Var;
+        this.b = vi7Var;
         this.c = i;
         this.f = tL_forumTopic;
         this.d = j;

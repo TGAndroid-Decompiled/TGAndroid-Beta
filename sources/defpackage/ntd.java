@@ -1,17 +1,8 @@
 package defpackage;
-public final class ntd implements dv7 {
-    public static final ntd a = new Object();
+public interface ntd {
+    public static final int D = 0;
 
     static {
-        ksb.z(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, new jhd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        atd.c(3, new Object[]{"com.android.vending.billing.PURCHASES_UPDATED", mue.PURCHASES_UPDATED_ACTION, "com.android.vending.billing.LOCAL_BROADCAST_PURCHASES_UPDATED", mue.LOCAL_PURCHASES_UPDATED_ACTION, "com.android.vending.billing.ALTERNATIVE_BILLING", mue.ALTERNATIVE_BILLING_ACTION}, null);
     }
 }

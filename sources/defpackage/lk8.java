@@ -1,52 +1,54 @@
 package defpackage;
 
-import android.os.Bundle;
-import java.util.ArrayList;
+import android.content.Context;
+import android.util.Pair;
+import android.util.SparseArray;
+import java.util.concurrent.CopyOnWriteArraySet;
 public final class lk8 {
-    public static final lk8 b = new kk8().b();
-    public static final String c;
-    public final jm4 a;
+    public static final hc q = new hc((byte) 2);
+    public final Context a;
+    public final jk8 b;
+    public final SparseArray c;
+    public final boolean d;
+    public final we3 e;
+    public final xlb f;
+    public final CopyOnWriteArraySet g;
+    public final long h;
+    public final zjc i;
+    public hq j = new hq();
+    public zlb k;
+    public Pair l;
+    public int m;
+    public byte n;
+    public long o;
+    public int p;
 
-    static {
-        String str = ghc.a;
-        c = "0";
-    }
-
-    public lk8(jm4 jm4Var) {
-        this.a = jm4Var;
-    }
-
-    public final boolean a(int i) {
-        return this.a.a.get(i);
-    }
-
-    public final Bundle b() {
-        Bundle bundle = new Bundle();
-        ArrayList<Integer> arrayList = new ArrayList<>();
-        int i = 0;
-        while (true) {
-            jm4 jm4Var = this.a;
-            if (i < jm4Var.a.size()) {
-                arrayList.add(Integer.valueOf(jm4Var.a(i)));
-                i++;
-            } else {
-                bundle.putIntegerArrayList(c, arrayList);
-                return bundle;
-            }
+    public lk8(xn3 xn3Var) {
+        long j;
+        this.a = (Context) xn3Var.d;
+        jk8 jk8Var = (jk8) xn3Var.f;
+        jk8Var.getClass();
+        this.b = jk8Var;
+        this.c = new SparseArray();
+        nr5 nr5Var = pr5.b;
+        ce9 ce9Var = ce9.e;
+        this.d = xn3Var.a;
+        xlb xlbVar = (xlb) xn3Var.g;
+        this.f = xlbVar;
+        long j2 = xn3Var.c;
+        if (j2 != -9223372036854775807L) {
+            j = -j2;
+        } else {
+            j = -9223372036854775807L;
         }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof lk8)) {
-            return false;
-        }
-        return this.a.equals(((lk8) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
+        this.h = j;
+        zjc zjcVar = (zjc) xn3Var.h;
+        this.i = zjcVar;
+        this.e = new we3((yjc) xn3Var.e, zjcVar, xlbVar);
+        this.g = new CopyOnWriteArraySet();
+        new kq4(new jq4());
+        this.o = -9223372036854775807L;
+        this.p = -1;
+        this.n = (byte) 0;
     }
 }

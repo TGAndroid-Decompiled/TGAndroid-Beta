@@ -2,11 +2,11 @@ package defpackage;
 
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class dq2 implements pi7, mi7 {
+public final class dq2 implements qi7, ni7 {
     public final int a;
     public final long b;
     public final boolean c;
-    public final gr7 d;
+    public final jr7 d;
     public final Object e;
 
     public dq2(hd hdVar, e eVar, int i, long j, boolean z) {

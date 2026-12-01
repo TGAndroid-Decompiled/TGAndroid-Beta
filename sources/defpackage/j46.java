@@ -1,29 +1,49 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
 import org.telegram.ui.LaunchActivity;
-public final class j46 implements ValueAnimator.AnimatorUpdateListener {
+public final class j46 implements ed {
     public final byte a;
-    public final LaunchActivity b;
+    public final int b;
+    public final HashMap c;
+    public final boolean d;
+    public final boolean e;
 
-    public j46(LaunchActivity launchActivity, byte b) {
+    public j46(int i, HashMap hashMap, boolean z, boolean z2, byte b) {
         this.a = b;
-        this.b = launchActivity;
+        this.b = i;
+        this.c = hashMap;
+        this.d = z;
+        this.e = z2;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        LaunchActivity launchActivity = this.b;
-        switch (b) {
+    public final void r(hd hdVar, int i) {
+        switch (this.a) {
             case 0:
+                int i2 = this.b;
+                HashMap hashMap = this.c;
+                boolean z = this.d;
+                boolean z2 = this.e;
                 String str = LaunchActivity.C1;
-                launchActivity.v0.invalidate();
+                Utilities.e.c(new zv2(pw2.r(i2), hashMap, z, z2, false, (byte) 0));
+                return;
+            case 1:
+                int i3 = this.b;
+                HashMap hashMap2 = this.c;
+                boolean z3 = this.d;
+                boolean z4 = this.e;
+                String str2 = LaunchActivity.C1;
+                Utilities.e.c(new zv2(pw2.r(i3), hashMap2, z3, z4, true, (byte) 0));
                 return;
             default:
-                String str2 = LaunchActivity.C1;
-                launchActivity.getClass();
-                launchActivity.D0(((Integer) valueAnimator.getAnimatedValue()).intValue());
+                int i4 = this.b;
+                HashMap hashMap3 = this.c;
+                boolean z5 = this.d;
+                boolean z6 = this.e;
+                String str3 = LaunchActivity.C1;
+                Utilities.e.c(new zv2(pw2.r(i4), hashMap3, z5, z6, true, (byte) 0));
                 return;
         }
     }

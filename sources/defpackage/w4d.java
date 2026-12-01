@@ -1,15 +1,12 @@
 package defpackage;
 
-import android.webkit.JavascriptInterface;
-public final class w4d {
-    public final x4d a;
+import android.webkit.WebView;
+import org.chromium.support_lib_boundary.StaticsBoundaryInterface;
+import org.chromium.support_lib_boundary.WebViewProviderBoundaryInterface;
+public interface w4d {
+    String[] R0();
 
-    public w4d(x4d x4dVar) {
-        this.a = x4dVar;
-    }
+    WebViewProviderBoundaryInterface createWebView(WebView webView);
 
-    @JavascriptInterface
-    public void postEvent(String str, String str2) {
-        gl.d3(new uzc(this, str, (byte) 14));
-    }
+    StaticsBoundaryInterface getStatics();
 }

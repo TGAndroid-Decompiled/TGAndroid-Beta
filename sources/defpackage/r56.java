@@ -1,3 +1,3 @@
 package defpackage;
-public @interface r56 {
+public final class r56 implements my9 {
 }

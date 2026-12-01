@@ -33,7 +33,7 @@ public final class q20 implements Runnable {
                     gl.d3(new q20(r20Var, new ArrayList(), str3));
                     return;
                 }
-                String S0 = ue6.D0().S0(lowerCase, true, false);
+                String S0 = ve6.D0().S0(lowerCase, true, false);
                 if (!lowerCase.equals(S0) && S0.length() != 0) {
                     str2 = S0;
                 }
@@ -50,18 +50,18 @@ public final class q20 implements Runnable {
                 }
                 ArrayList arrayList2 = new ArrayList();
                 for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                    z77 z77Var = (z77) arrayList.get(i3);
+                    a87 a87Var = (a87) arrayList.get(i3);
                     int i4 = 0;
                     while (true) {
                         if (i4 < i2) {
                             String str4 = strArr[i4];
-                            String I0 = z77Var.I0();
+                            String I0 = a87Var.I0();
                             if (I0 != null && I0.length() != 0) {
                                 if (I0.toLowerCase().contains(str4)) {
-                                    arrayList2.add(z77Var);
+                                    arrayList2.add(a87Var);
                                 } else {
-                                    int i5 = z77Var.D;
-                                    TLRPC.Message message = z77Var.k;
+                                    int i5 = a87Var.D;
+                                    TLRPC.Message message = a87Var.k;
                                     if (i5 == 0) {
                                         document = message.media.webpage.document;
                                     } else {
@@ -89,7 +89,7 @@ public final class q20 implements Runnable {
                                         }
                                     }
                                     if (z) {
-                                        arrayList2.add(z77Var);
+                                        arrayList2.add(a87Var);
                                     }
                                 }
                             }
@@ -107,7 +107,7 @@ public final class q20 implements Runnable {
                     r20Var.e = str3;
                     r20Var.f();
                     s20Var.o1.m0(0);
-                    jm9.q(null, null, 2131747963, new Object[]{str3}, s20Var.s1);
+                    mm9.q(null, null, 2131747963, new Object[]{str3}, s20Var.s1);
                     return;
                 }
                 return;

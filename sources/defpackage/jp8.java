@@ -1,111 +1,90 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class jp8 extends LinearLayout {
-    public int a;
-    public final TextView b;
-    public final t96 c;
-    public LinearLayout d;
-    public final az7 e;
-    public final ViewGroup f;
-    public boolean h;
-    public final kp8 n;
+import android.view.ViewConfiguration;
+import java.lang.reflect.Field;
+public final class jp8 extends hnc {
+    public final np8 A0;
+    public long x0;
+    public boolean y0;
+    public final ip8 z0;
 
-    public jp8(kp8 kp8Var, Context context, int i) {
+    public jp8(np8 np8Var, Context context) {
         super(context);
-        int i2;
-        sa4 sa4Var;
-        this.n = kp8Var;
-        setOrientation(1);
-        gq8 gq8Var = (gq8) kp8Var.j1.get(i);
-        byte b = gq8Var.a;
-        if (b == 0) {
-            ?? wg0Var = new wg0(context, kp8Var.H0);
-            wg0Var.b.setOnScrollListener(new dp8(kp8Var, (byte) 1));
-            sa4Var = wg0Var;
-        } else if (b != 14 && b != 28) {
-            if (b == 5) {
-                sa4Var = new rq8(context, kp8Var.a);
-            } else if (b == 10) {
-                sa4Var = new yo8(context, kp8Var.H0);
-            } else {
-                sa4Var = new zkc(context, kp8Var.s1, kp8Var.a, gq8Var.a, kp8Var.H0);
-            }
-        } else {
-            if (b == 28) {
-                i2 = 1;
-            } else {
-                i2 = 0;
-            }
-            sa4 sa4Var2 = new sa4(i2, kp8Var.H0, context);
-            sa4Var2.b.setOnScrollListener(new dp8(kp8Var, (byte) 0));
-            sa4Var = sa4Var2;
+        this.A0 = np8Var;
+        try {
+            Field declaredField = hnc.class.getDeclaredField("r");
+            declaredField.setAccessible(true);
+            ip8 ip8Var = new ip8(this, getContext());
+            this.z0 = ip8Var;
+            declaredField.set(this, ip8Var);
+        } catch (Exception e) {
+            ae4.g(e, true);
         }
-        this.f = sa4Var;
-        addView(sa4Var);
-        this.e = sa4Var;
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setGravity(1);
-        int i3 = zsb.j5;
-        nf4.x(textView, i3, kp8Var.H0, 1, 20.0f);
-        addView(textView, rxe.d(-1, -2.0f, 0, 21.0f, 20.0f, 21.0f, 0.0f));
-        t96 t96Var = new t96(context, null);
-        this.c = t96Var;
-        t96Var.setGravity(1);
-        t96Var.setTextSize(1, 15.0f);
-        xtb.X(t96Var, i3, kp8Var.H0);
-        if (!kp8Var.u1) {
-            t96Var.setLines(2);
+    }
+
+    public final boolean A(MotionEvent motionEvent) {
+        ip8 ip8Var;
+        if (motionEvent.getAction() == 0) {
+            this.x0 = System.currentTimeMillis();
+            return true;
         }
-        addView(t96Var, rxe.t(-1, -2, 1, 21, 10, 21, 16));
-        setImportantForAccessibility(2);
-        setClipChildren(false);
+        if (motionEvent.getAction() == 1) {
+            if (System.currentTimeMillis() - this.x0 <= ViewConfiguration.getTapTimeout() && (ip8Var = this.z0) != null && ip8Var.isFinished()) {
+                this.y0 = true;
+                int i = (motionEvent.getX() > (getWidth() * 0.45f) ? 1 : (motionEvent.getX() == (getWidth() * 0.45f) ? 0 : -1));
+                np8 np8Var = this.A0;
+                int i2 = np8Var.w1;
+                if (i > 0) {
+                    if (i2 + 1 < np8Var.j1.size()) {
+                        x(np8Var.w1 + 1, true);
+                    }
+                } else {
+                    int i3 = i2 - 1;
+                    if (i3 >= 0) {
+                        x(i3, true);
+                    }
+                }
+                this.y0 = false;
+                return false;
+            }
+        } else if (motionEvent.getAction() == 3) {
+            this.x0 = -1L;
+        }
+        return false;
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view == this.f) {
-            if (view instanceof wg0) {
-                setTranslationY(0.0f);
-                return super.drawChild(canvas, view, j);
-            }
-            setTranslationY(this.n.B1);
-            canvas.save();
-            canvas.clipRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
-            boolean drawChild = super.drawChild(canvas, view, j);
-            canvas.restore();
-            return drawChild;
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        try {
+            A(motionEvent);
+            return super.onInterceptTouchEvent(motionEvent);
+        } catch (Exception unused) {
+            return false;
         }
-        return super.drawChild(canvas, view, j);
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        TextView textView = this.b;
-        textView.setVisibility(0);
-        ViewGroup viewGroup = this.f;
-        boolean z = viewGroup instanceof wg0;
-        kp8 kp8Var = this.n;
-        if (z) {
-            ((wg0) viewGroup).setTopOffset(kp8Var.B1);
+        int M = gl.M(100.0f);
+        if (getChildCount() > 0) {
+            getChildAt(0).measure(i, 0);
+            M = getChildAt(0).getMeasuredHeight();
         }
-        viewGroup.getLayoutParams().height = kp8Var.p1;
-        t96 t96Var = this.c;
-        t96Var.setVisibility(0);
-        ((ViewGroup.MarginLayoutParams) viewGroup.getLayoutParams()).bottomMargin = 0;
-        super.onMeasure(i, i2);
-        if (this.h) {
-            viewGroup.getLayoutParams().height = getMeasuredHeight() - gl.M(16.0f);
-            ((ViewGroup.MarginLayoutParams) viewGroup.getLayoutParams()).bottomMargin = gl.M(16.0f);
-            textView.setVisibility(8);
-            t96Var.setVisibility(8);
-            super.onMeasure(i, i2);
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(M + this.A0.B1, 1073741824));
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!this.A0.r1) {
+            boolean A = A(motionEvent);
+            if (!super.onTouchEvent(motionEvent) && !A) {
+                return false;
+            }
+            return true;
         }
+        return false;
     }
 }

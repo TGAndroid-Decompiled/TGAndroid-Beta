@@ -1,38 +1,48 @@
 package defpackage;
 
+import java.util.Comparator;
 import org.telegram.ui.Dictation.DictationAsr;
-public final class jn3 implements Runnable {
+public final class jn3 implements Comparator {
     public final byte a;
-    public final boolean[] b;
-    public final s7c c;
+    public final float[] b;
 
-    public jn3(boolean[] zArr, s7c s7cVar, byte b) {
+    public jn3(float[] fArr, byte b) {
         this.a = b;
-        this.b = zArr;
-        this.c = s7cVar;
+        this.b = fArr;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
+    public final int compare(Object obj, Object obj2) {
+        float f;
+        byte b = this.a;
+        float[] fArr = this.b;
+        Integer num = (Integer) obj;
+        Integer num2 = (Integer) obj2;
+        switch (b) {
             case 0:
-                boolean[] zArr = this.b;
-                s7c s7cVar = this.c;
-                sn3[] sn3VarArr = DictationAsr.a;
-                if (!zArr[0]) {
-                    s7cVar.a(null, null, true);
-                    return;
+                tn3[] tn3VarArr = DictationAsr.a;
+                return Float.compare(fArr[num2.intValue()], fArr[num.intValue()]);
+            case 1:
+                return Float.compare(fArr[num2.intValue()], fArr[num.intValue()]);
+            case 2:
+                return Float.compare(fArr[(num.intValue() * 3) + 2], fArr[(num2.intValue() * 3) + 2]);
+            case 3:
+                float f2 = fArr[num.intValue()];
+                float f3 = 0.0f;
+                if (f2 > 0.0f) {
+                    f = (float) Math.log(f2);
+                } else {
+                    f = 0.0f;
                 }
-                return;
+                float f4 = fArr[num2.intValue()];
+                if (f4 > 0.0f) {
+                    f3 = (float) Math.log(f4);
+                }
+                return Float.compare(f, f3);
+            case 4:
+                return Float.compare(fArr[(num.intValue() * 3) + 2], fArr[(num2.intValue() * 3) + 2]);
             default:
-                boolean[] zArr2 = this.b;
-                s7c s7cVar2 = this.c;
-                sn3[] sn3VarArr2 = DictationAsr.a;
-                if (!zArr2[0]) {
-                    s7cVar2.a(null, null, true);
-                    return;
-                }
-                return;
+                return Float.compare(fArr[(num.intValue() * 3) + 2], fArr[(num2.intValue() * 3) + 2]);
         }
     }
 }

@@ -17,7 +17,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.UndoView;
-public final class uk3 extends dm0 implements gbb {
+public final class uk3 extends dm0 implements jbb {
     public static final int C3 = 0;
     public int A3;
     public final yk3 B3;
@@ -36,7 +36,7 @@ public final class uk3 extends dm0 implements gbb {
     public float w3;
     public float x3;
     public boolean y3;
-    public igc z3;
+    public lgc z3;
 
     public uk3(yk3 yk3Var, Context context, xk3 xk3Var) {
         super(context, null);
@@ -64,13 +64,13 @@ public final class uk3 extends dm0 implements gbb {
     }
 
     public final void I1(boolean z, tg3 tg3Var) {
-        sja.m1 = !sja.m1;
+        vja.m1 = !vja.m1;
         SharedPreferences.Editor edit = fg7.e1().edit();
-        edit.putBoolean("archiveHidden", sja.m1);
+        edit.putBoolean("archiveHidden", vja.m1);
         edit.apply();
         yk3 yk3Var = this.B3;
         UndoView v3 = yk3Var.v3();
-        if (sja.m1) {
+        if (vja.m1) {
             if (tg3Var != null) {
                 yk3Var.g2 = true;
                 yk3Var.d1 = true;
@@ -99,7 +99,7 @@ public final class uk3 extends dm0 implements gbb {
 
     @Override
     public final boolean J0(View view) {
-        if ((view instanceof li5) && !view.isClickable()) {
+        if ((view instanceof mi5) && !view.isClickable()) {
             return false;
         }
         return true;
@@ -108,7 +108,7 @@ public final class uk3 extends dm0 implements gbb {
     public final void J1() {
         byte b;
         boolean z = false;
-        if (sja.m1) {
+        if (vja.m1) {
             b = 2;
         } else {
             b = 0;
@@ -219,7 +219,7 @@ public final class uk3 extends dm0 implements gbb {
         float f2 = 0.0f;
         yk3 yk3Var = this.B3;
         if (K0 != -1 && xk3Var.e.E == 0 && xk3Var.c.y < 0 && xk3Var.a.getScrollState() != 1) {
-            vc9 L = xk3Var.a.L(K0);
+            yc9 L = xk3Var.a.L(K0);
             if (L == null) {
                 L = xk3Var.a.M(K0, false);
             }
@@ -285,11 +285,11 @@ public final class uk3 extends dm0 implements gbb {
             setTopGlowOffset(M2);
             setPadding(0, M2, 0, E2);
             boolean z = yk3Var.L;
-            rm4 rm4Var = xk3Var.x;
+            sm4 sm4Var = xk3Var.x;
             if (z) {
-                rm4Var.setPaddingTop(M2 - gl.M(81.0f));
+                sm4Var.setPaddingTop(M2 - gl.M(81.0f));
             } else {
-                rm4Var.setPaddingTop(M2);
+                sm4Var.setPaddingTop(M2);
             }
             for (int i8 = 0; i8 < getChildCount(); i8++) {
                 if (getChildAt(i8) instanceof il3) {
@@ -301,7 +301,7 @@ public final class uk3 extends dm0 implements gbb {
         if (this.l3 && yk3Var.getMessagesController().R1) {
             if (xk3Var.s == 0 && yk3Var.x3()) {
                 this.m3 = true;
-                ((a86) getLayoutManager()).g1(1, (int) yk3Var.O);
+                ((b86) getLayoutManager()).g1(1, (int) yk3Var.O);
                 this.m3 = false;
             }
             this.l3 = false;
@@ -314,7 +314,7 @@ public final class uk3 extends dm0 implements gbb {
 
     @Override
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        vc9 vc9Var;
+        yc9 yc9Var;
         int i;
         int i2;
         int i3;
@@ -333,13 +333,13 @@ public final class uk3 extends dm0 implements gbb {
                 }
                 xk3 xk3Var = this.n3;
                 if (action == 1 || action == 3) {
-                    nx5 nx5Var = xk3Var.e;
-                    if (nx5Var.E != 0) {
+                    ox5 ox5Var = xk3Var.e;
+                    if (ox5Var.E != 0) {
                         wk3 wk3Var = xk3Var.f;
                         if (wk3Var.f) {
                             wk3Var.g = true;
-                            if (nx5Var.i(null, 4) != 0 && (vc9Var = xk3Var.f.e) != null) {
-                                View view = vc9Var.a;
+                            if (ox5Var.i(null, 4) != 0 && (yc9Var = xk3Var.f.e) != null) {
+                                View view = yc9Var.a;
                                 if (view instanceof tg3) {
                                     tg3 tg3Var = (tg3) view;
                                     long dialogId = tg3Var.getDialogId();
@@ -350,13 +350,13 @@ public final class uk3 extends dm0 implements gbb {
                                         if (dialog != null) {
                                             if (!ae2.Y(yk3Var.getMessagesController().M0(Long.valueOf(-dialogId)))) {
                                                 i = ((e) yk3Var).currentAccount;
-                                                if (sja.m(i) != 1) {
+                                                if (vja.m(i) != 1) {
                                                     i2 = ((e) yk3Var).currentAccount;
-                                                    if (sja.m(i2) != 3) {
+                                                    if (vja.m(i2) != 3) {
                                                         i3 = ((e) yk3Var).currentAccount;
-                                                        if (sja.m(i3) != 0) {
+                                                        if (vja.m(i3) != 0) {
                                                             i4 = ((e) yk3Var).currentAccount;
-                                                            if (sja.m(i4) == 4) {
+                                                            if (vja.m(i4) == 4) {
                                                                 ArrayList arrayList = new ArrayList();
                                                                 arrayList.add(Long.valueOf(dialogId));
                                                                 yk3Var.J4(arrayList, 102, true, false, null);
@@ -368,7 +368,7 @@ public final class uk3 extends dm0 implements gbb {
                                                             yk3Var.J4(arrayList2, 100, true, false, null);
                                                         }
                                                     } else if (!yk3Var.getMessagesController().p2(dialogId, 0L, null)) {
-                                                        lt7.n(yfc.t0).T(dialogId, 3, 0L);
+                                                        ot7.n(bgc.t0).T(dialogId, 3, 0L);
                                                         if (p31.a(yk3Var)) {
                                                             p31.z(yk3Var, 3, 0, null).j();
                                                         }
@@ -409,11 +409,11 @@ public final class uk3 extends dm0 implements gbb {
                     }
                 }
                 boolean onTouchEvent = super.onTouchEvent(motionEvent);
-                if (xk3Var.s == 0 && ((action == 1 || action == 3) && xk3Var.w == 2 && yk3Var.x3() && ((a86) getLayoutManager()).K0() == 0)) {
+                if (xk3Var.s == 0 && ((action == 1 || action == 3) && xk3Var.w == 2 && yk3Var.x3() && ((b86) getLayoutManager()).K0() == 0)) {
                     int paddingTop = getPaddingTop();
                     tg3 m3 = yk3.m3(xk3Var);
                     if (m3 != null) {
-                        if (sja.l1) {
+                        if (vja.l1) {
                             f = 76.0f;
                         } else {
                             f = 70.0f;
@@ -441,7 +441,7 @@ public final class uk3 extends dm0 implements gbb {
                                 m3.i0();
                                 xk3Var.w = (byte) 1;
                                 if (gl.B1()) {
-                                    gl.h2(ue6.M0(2131754919, null));
+                                    gl.h2(ve6.M0(2131754919, null));
                                 }
                             }
                             i8 = 2;
@@ -457,7 +457,7 @@ public final class uk3 extends dm0 implements gbb {
                             fArr[1] = 0.0f;
                             ValueAnimator ofFloat = ValueAnimator.ofFloat(fArr);
                             ofFloat.addUpdateListener(new ts1(this, (byte) 20));
-                            ofFloat.setDuration(Math.max(100L, jm9.x(getViewOffset(), gl.M(72.0f), 120.0f, 350.0f)));
+                            ofFloat.setDuration(Math.max(100L, mm9.x(getViewOffset(), gl.M(72.0f), 120.0f, 350.0f)));
                             ofFloat.setInterpolator(q53.h);
                             setScrollEnabled(false);
                             ofFloat.addListener(new rh2(this, (byte) 12));
@@ -488,8 +488,8 @@ public final class uk3 extends dm0 implements gbb {
     }
 
     @Override
-    public void setAdapter(yb9 yb9Var) {
-        super.setAdapter(yb9Var);
+    public void setAdapter(bc9 bc9Var) {
+        super.setAdapter(bc9Var);
         this.l3 = true;
     }
 

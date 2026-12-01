@@ -1,27 +1,17 @@
 package defpackage;
+public final class r5f implements gv7 {
+    public static final r5f a = new Object();
 
-import android.content.Context;
-import android.widget.TextView;
-public abstract class r5f {
-    public static t96 a(Context context, float f, int i, boolean z, vsb vsbVar) {
-        int i2 = zsb.Xc;
-        t96 t96Var = new t96(context, null);
-        t96Var.setTextSize(1, f);
-        xtb.X(t96Var, i, vsbVar);
-        xtb.G(t96Var, i2, vsbVar);
-        if (z) {
-            t96Var.setTypeface(gl.o());
-        }
-        return t96Var;
+    static {
+        nsb.z(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, new kqd(1)), 2)), 3)));
     }
 
-    public static TextView b(Context context, float f, int i, boolean z, vsb vsbVar) {
-        TextView textView = new TextView(context);
-        textView.setTextSize(1, f);
-        xtb.X(textView, i, vsbVar);
-        if (z) {
-            textView.setTypeface(gl.o());
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
         }
-        return textView;
+        throw new ClassCastException();
     }
 }

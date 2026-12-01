@@ -23,7 +23,7 @@ public final class af2 implements Runnable {
                 return;
             case 2:
                 ov1 ov1Var = rf2Var.q1;
-                e d0 = s6b.d0(ov1Var.getMessagesController().M0(Long.valueOf(-ov1Var.a())), true);
+                e d0 = v6b.d0(ov1Var.getMessagesController().M0(Long.valueOf(-ov1Var.a())), true);
                 ?? obj = new Object();
                 obj.a = true;
                 d0.setResourceProvider(ov1Var.getResourceProvider());

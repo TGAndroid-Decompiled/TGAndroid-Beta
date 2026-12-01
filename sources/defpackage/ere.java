@@ -1,47 +1,69 @@
 package defpackage;
-public final class ere extends xse {
-    public final int e;
-    public final int f;
 
-    public ere(byte[] bArr, int i, int i2) {
-        super(bArr);
-        xse.l(i, i + i2, bArr.length);
-        this.e = i;
-        this.f = i2;
-    }
+import android.app.KeyguardManager;
+import android.graphics.Typeface;
+import android.security.keystore.KeyPermanentlyInvalidatedException;
+import java.security.KeyPairGenerator;
+import java.security.KeyStore;
+import java.security.KeyStoreException;
+import javax.crypto.Cipher;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+public abstract class ere {
+    public static KeyStore a;
+    public static KeyPairGenerator b;
+    public static Boolean c;
 
-    @Override
-    public final byte h(int i) {
-        int i2 = this.f;
-        if (((i2 - (i + 1)) | i) < 0) {
-            if (i < 0) {
-                StringBuilder sb = new StringBuilder(22);
-                sb.append("Index < 0: ");
-                sb.append(i);
-                throw new ArrayIndexOutOfBoundsException(sb.toString());
-            }
-            StringBuilder sb2 = new StringBuilder(40);
-            sb2.append("Index > length: ");
-            sb2.append(i);
-            sb2.append(", ");
-            sb2.append(i2);
-            throw new ArrayIndexOutOfBoundsException(sb2.toString());
+    public static boolean a() {
+        Boolean bool = c;
+        if (bool != null) {
+            return bool.booleanValue();
         }
-        return this.b[this.e + i];
+        try {
+            Cipher.getInstance("RSA/ECB/OAEPWithSHA-256AndMGF1Padding").init(2, a.getKey("tmessages_passcode", null));
+            c = Boolean.FALSE;
+            return false;
+        } catch (KeyPermanentlyInvalidatedException unused) {
+            c = Boolean.TRUE;
+            return true;
+        } catch (Exception e) {
+            ae4.g(e, true);
+            c = Boolean.FALSE;
+            return false;
+        }
     }
 
-    @Override
-    public final int i() {
-        return this.f;
+    public static void b(boolean z) {
+        if (!d()) {
+            Typeface typeface = gl.a;
+            if (((KeyguardManager) a.b.getSystemService("keyguard")).isKeyguardSecure() && dk4.b(a.b) && dk4.a(a.b)) {
+                Utilities.e.c(new xj4((byte) 0, z));
+            }
+        }
     }
 
-    @Override
-    public final byte k(int i) {
-        return this.b[this.e + i];
+    public static KeyStore c() {
+        KeyStore keyStore = a;
+        if (keyStore != null) {
+            return keyStore;
+        }
+        try {
+            KeyStore keyStore2 = KeyStore.getInstance("AndroidKeyStore");
+            a = keyStore2;
+            keyStore2.load(null);
+            return a;
+        } catch (Exception e) {
+            ae4.g(e, true);
+            return null;
+        }
     }
 
-    @Override
-    public final int m() {
-        return this.e;
+    public static boolean d() {
+        try {
+            return c().containsAlias("tmessages_passcode");
+        } catch (KeyStoreException e) {
+            ae4.g(e, true);
+            return false;
+        }
     }
 }

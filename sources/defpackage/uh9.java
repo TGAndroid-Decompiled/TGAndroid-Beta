@@ -1,25 +1,24 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PorterDuff;
 import android.view.View;
 public final class uh9 extends a8 {
     public final int W;
     public long a0;
     public sh9 b0;
 
-    public uh9(int i, vsb vsbVar, Context context) {
-        super(0, vsbVar, context, false, false);
+    public uh9(int i, ysb ysbVar, Context context) {
+        super(0, ysbVar, context, false, false);
         this.W = i;
         setPadding(gl.M(18.0f), 0, gl.M(18.0f), 0);
-        int i2 = zsb.E8;
-        int i3 = zsb.F8;
-        c(i2, i3);
-        g(zsb.v0(i3, vsbVar), PorterDuff.Mode.SRC_IN);
+        c(ctb.E8, ctb.F8);
+        setIconColor(-1);
         this.c.setTranslationX(gl.M(2.0f));
+        this.c.setScaleX(1.2f);
+        this.c.setScaleY(1.2f);
         a(2);
         setBackground(null);
-        this.c.addOnAttachStateChangeListener(new wc(this, (byte) 17));
+        this.c.addOnAttachStateChangeListener(new wc(this, (byte) 16));
     }
 
     @Override

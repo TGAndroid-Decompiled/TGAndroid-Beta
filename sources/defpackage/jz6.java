@@ -1,16 +1,13 @@
 package defpackage;
-public final class jz6 implements Runnable {
-    public final byte a;
-    public final kz6 b;
+public final class jz6 {
+    public final pz6 a;
+    public final iz6 b;
+    public hz6 c = hz6.c;
+    public int d;
+    public long e;
 
-    public jz6(kz6 kz6Var, byte b) {
-        this.a = b;
-        this.b = kz6Var;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        this.b.m();
+    public jz6(pz6 pz6Var, iz6 iz6Var) {
+        this.a = pz6Var;
+        this.b = iz6Var;
     }
 }

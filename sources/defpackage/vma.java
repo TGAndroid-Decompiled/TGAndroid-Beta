@@ -1,26 +1,78 @@
 package defpackage;
-public class vma extends qb9 implements gbb {
-    public int f3;
-    public int g3;
-    public int h3;
-    public int i3;
-    public boolean j3;
 
-    @Override
-    public final void b(int[] iArr) {
-        if (this.j3) {
-            iArr[0] = getPaddingTop() - gl.M(2.0f);
-            iArr[1] = getMeasuredHeight() - getPaddingBottom();
-            return;
-        }
-        iArr[0] = (getPaddingTop() - gl.M(2.0f)) - this.h3;
-        iArr[1] = (getMeasuredHeight() - getPaddingBottom()) - this.i3;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class vma implements k0a, rm6 {
+    public final xma a;
+
+    public vma(xma xmaVar) {
+        this.a = xmaVar;
     }
 
     @Override
-    public final void setPadding(int i, int i2, int i3, int i4) {
-        this.f3 = i2;
-        this.g3 = i4;
-        super.setPadding(i, i2, i3, i4);
+    public final boolean F1(int i) {
+        return true;
+    }
+
+    @Override
+    public final gl6 G0() {
+        return null;
+    }
+
+    @Override
+    public final boolean a(sm6 sm6Var, boolean z) {
+        int intValue = ((Integer) sm6Var.getTag()).intValue();
+        xma xmaVar = this.a;
+        TLObject E = xmaVar.E(intValue);
+        if (E instanceof TLRPC.ChannelParticipant) {
+            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) E;
+            TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = new TLRPC.TL_chatChannelParticipant();
+            tL_chatChannelParticipant.channelParticipant = channelParticipant;
+            tL_chatChannelParticipant.user_id = a87.B1(channelParticipant.peer);
+            tL_chatChannelParticipant.inviter_id = channelParticipant.inviter_id;
+            tL_chatChannelParticipant.date = channelParticipant.date;
+            return xmaVar.s.G1.g(tL_chatChannelParticipant, true, !z, sm6Var);
+        }
+        return false;
+    }
+
+    @Override
+    public final gl6 e1() {
+        return null;
+    }
+
+    @Override
+    public final void o(int i) {
+        xma xmaVar = this.a;
+        xmaVar.f();
+        if (i == 1) {
+            int i2 = xmaVar.r - 1;
+            xmaVar.r = i2;
+            if (i2 == 0) {
+                int i3 = 0;
+                while (true) {
+                    eoa eoaVar = xmaVar.s;
+                    zma[] zmaVarArr = eoaVar.n0;
+                    if (i3 < zmaVarArr.length) {
+                        zma zmaVar = zmaVarArr[i3];
+                        if (zmaVar.F == 7) {
+                            if (xmaVar.h == 0) {
+                                zmaVar.w.e(false, true);
+                            } else {
+                                eoaVar.i(zmaVar.h, 0, null);
+                            }
+                        }
+                        i3++;
+                    } else {
+                        return;
+                    }
+                }
+            }
+        }
+    }
+
+    @Override
+    public final void a2(ArrayList arrayList) {
     }
 }

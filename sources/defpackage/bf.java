@@ -37,7 +37,7 @@ public final class bf implements DialogInterface.OnDismissListener {
                 }
                 return;
             case 1:
-                ((phc) obj3).a(Integer.valueOf(((ai) obj).getValue() + (((yh) obj2).getValue() * 60)));
+                ((shc) obj3).a(Integer.valueOf(((ai) obj).getValue() + (((yh) obj2).getValue() * 60)));
                 return;
             case 2:
                 e eVar2 = (e) obj2;
@@ -81,26 +81,26 @@ public final class bf implements DialogInterface.OnDismissListener {
                 ((ChatActivityEnterView) obj3).M0 = null;
                 return;
             case 6:
-                wk6 wk6Var = (wk6) obj3;
+                xk6 xk6Var = (xk6) obj3;
                 boolean[] zArr2 = (boolean[]) obj;
-                if (wk6Var.d0 == ((hd) obj2)) {
-                    wk6Var.d0 = null;
+                if (xk6Var.d0 == ((hd) obj2)) {
+                    xk6Var.d0 = null;
                 }
-                if (!zArr2[0] && wk6Var.o()) {
-                    wk6Var.t(false);
+                if (!zArr2[0] && xk6Var.o()) {
+                    xk6Var.t(false);
                     return;
                 }
                 return;
             case 7:
-                gl.u1((ey8) obj2);
-                gl.W2((Activity) obj, ((ty8) obj3).a.getClassGuid());
+                gl.u1((hy8) obj2);
+                gl.W2((Activity) obj, ((wy8) obj3).a.getClassGuid());
                 return;
             default:
                 boolean[] zArr3 = (boolean[]) obj2;
-                phc phcVar = (phc) obj;
+                shc shcVar = (shc) obj;
                 if (!((boolean[]) obj3)[0] && !zArr3[0]) {
                     zArr3[0] = true;
-                    phcVar.a("USER_DECLINED");
+                    shcVar.a("USER_DECLINED");
                     return;
                 }
                 return;

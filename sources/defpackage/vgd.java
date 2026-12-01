@@ -1,46 +1,59 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-public final class vgd extends s25 {
-    public final Context F;
+import java.util.List;
+import java.util.ListIterator;
+public final class vgd extends d3 implements ListIterator {
+    public final m3 e;
 
-    public vgd(df4 df4Var, z25 z25Var, a35 a35Var, Context context, Looper looper) {
-        super(45, df4Var, z25Var, a35Var, context, looper);
-        this.F = context;
+    public vgd(m3 m3Var, int i) {
+        super(m3Var, ((List) m3Var.c).listIterator(i), (byte) 0);
+        this.e = m3Var;
     }
 
     @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public final void add(Object obj) {
+        m3 m3Var = this.e;
+        boolean isEmpty = m3Var.isEmpty();
+        b();
+        ((ListIterator) this.b).add(obj);
+        ((uhd) m3Var.h).d++;
+        if (isEmpty) {
+            m3Var.k();
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.safetynet.internal.ISafetyNetService");
-        if (queryLocalInterface instanceof mme) {
-            return (mme) queryLocalInterface;
-        }
-        return new mme(iBinder);
     }
 
     @Override
-    public final int i() {
-        return 12200000;
+    public final boolean hasPrevious() {
+        b();
+        return ((ListIterator) this.b).hasPrevious();
     }
 
     @Override
-    public final String l() {
-        return "com.google.android.gms.safetynet.internal.ISafetyNetService";
+    public final int nextIndex() {
+        b();
+        return ((ListIterator) this.b).nextIndex();
     }
 
     @Override
-    public final String n() {
-        return "com.google.android.gms.safetynet.service.START";
+    public final Object previous() {
+        b();
+        return ((ListIterator) this.b).previous();
     }
 
     @Override
-    public final boolean x() {
-        return true;
+    public final int previousIndex() {
+        b();
+        return ((ListIterator) this.b).previousIndex();
+    }
+
+    @Override
+    public final void set(Object obj) {
+        b();
+        ((ListIterator) this.b).set(obj);
+    }
+
+    public vgd(m3 m3Var) {
+        super(m3Var, (byte) 0);
+        this.e = m3Var;
     }
 }

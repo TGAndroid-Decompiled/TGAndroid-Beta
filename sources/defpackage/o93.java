@@ -1,5 +1,5 @@
 package defpackage;
-public final class o93 extends xkb implements gu4 {
+public final class o93 extends alb implements hu4 {
     public final byte a;
     public byte b;
     public boolean c;
@@ -34,15 +34,15 @@ public final class o93 extends xkb implements gu4 {
     @Override
     public final Object invoke(Object obj, Object obj2) {
         byte b = this.a;
-        gec gecVar = gec.a;
+        jec jecVar = jec.a;
         Boolean bool = (Boolean) obj;
         bool.booleanValue();
         dy2 dy2Var = (dy2) obj2;
         switch (b) {
             case 0:
-                return ((o93) create(bool, dy2Var)).invokeSuspend(gecVar);
+                return ((o93) create(bool, dy2Var)).invokeSuspend(jecVar);
             default:
-                return ((o93) create(bool, dy2Var)).invokeSuspend(gecVar);
+                return ((o93) create(bool, dy2Var)).invokeSuspend(jecVar);
         }
     }
 

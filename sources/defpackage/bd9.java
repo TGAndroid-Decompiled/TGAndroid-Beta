@@ -1,3 +1,12 @@
 package defpackage;
-public final class bd9 extends Exception {
+
+import android.view.View;
+public interface bd9 {
+    void k0(View view, boolean z);
+
+    void q(boolean z);
+
+    boolean s0(int i);
+
+    boolean w(int i);
 }

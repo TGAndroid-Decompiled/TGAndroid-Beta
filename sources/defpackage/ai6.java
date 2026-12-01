@@ -1,146 +1,46 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.view.MotionEvent;
-import android.widget.TextView;
-import java.util.HashSet;
-public class ai6 extends TextView implements ssb {
-    public final rf0 a;
-    public final ae6 b;
-    public int c;
-    public final xk6 d;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class ai6 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final yk6 b;
 
-    public ai6(xk6 xk6Var, Context context) {
-        super(context);
-        this.d = xk6Var;
-        int i = zsb.I6;
-        rf0 f0 = zsb.f0(zsb.p1(0.1f, zsb.w0(null, i, false)), 7, -1);
-        this.a = f0;
-        ae6 ae6Var = new ae6();
-        this.b = ae6Var;
-        wtb wtbVar = xtb.a;
-        this.c = zsb.p1(0.1f, zsb.w0(null, i, false));
-        f0.setCallback(this);
-        ae6Var.D = true;
-        ae6Var.u = 0.8f;
-    }
-
-    public boolean a() {
-        return false;
+    public ai6(yk6 yk6Var, byte b) {
+        this.a = b;
+        this.b = yk6Var;
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(zsb.I6));
-        hashSet.add(Integer.valueOf(zsb.Ce));
-    }
-
-    public boolean b() {
-        return true;
-    }
-
-    public final void c() {
-        CharSequence text;
-        Layout layout = getLayout();
-        if (layout == null || (text = layout.getText()) == null) {
-            return;
-        }
-        j96 j96Var = new j96(true);
-        j96Var.q = gl.M(3.0f);
-        j96Var.r = gl.M(6.0f);
-        int length = text.length();
-        j96Var.d(layout, 0, 0.0f);
-        layout.getSelectionPath(0, length, j96Var);
-        RectF rectF = gl.P;
-        rectF.set(j96Var.s, j96Var.u, j96Var.t, j96Var.v);
-        this.a.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-        ae6 ae6Var = this.b;
-        ae6Var.l(j96Var);
-        ae6Var.j(4.0f);
-        int themedColor = this.d.getThemedColor(zsb.Ce);
-        ae6Var.g(zsb.p1(0.85f, themedColor), zsb.p1(2.0f, themedColor), zsb.p1(3.5f, themedColor), zsb.p1(6.0f, themedColor));
-        ae6Var.k();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float paddingTop;
-        canvas.save();
-        if ((getGravity() & 16) != 0 && getLayout() != null) {
-            paddingTop = ((((getHeight() - getPaddingTop()) - getPaddingBottom()) - getLayout().getHeight()) / 2.0f) + getPaddingTop();
-        } else {
-            paddingTop = getPaddingTop();
-        }
-        canvas.translate(getPaddingLeft(), paddingTop);
-        this.a.draw(canvas);
-        canvas.restore();
-        super.onDraw(canvas);
-        boolean a = a();
-        ae6 ae6Var = this.b;
-        if (!a && !ae6Var.d()) {
-            return;
-        }
-        canvas.save();
-        canvas.translate(getPaddingLeft(), paddingTop);
-        ae6Var.draw(canvas);
-        canvas.restore();
-        invalidate();
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        c();
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        boolean b = b();
-        rf0 rf0Var = this.a;
-        if (b && motionEvent.getAction() == 0) {
-            rf0Var.setHotspot(motionEvent.getX(), motionEvent.getY());
-            rf0Var.setState(new int[]{16842910, 16842919});
-        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 1) {
-            rf0Var.setState(new int[0]);
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        super.setText(charSequence, bufferType);
-        c();
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            int p1 = zsb.p1(0.1f, zsb.w0(null, zsb.I6, false));
-            rf0 rf0Var = this.a;
-            if (rf0Var != null && p1 != this.c) {
-                zsb.F1(rf0Var, p1, true);
-            }
-            this.c = p1;
-            ae6 ae6Var = this.b;
-            if (ae6Var != null) {
-                int themedColor = this.d.getThemedColor(zsb.Ce);
-                ae6Var.g(zsb.p1(0.85f, themedColor), zsb.p1(2.0f, themedColor), zsb.p1(3.5f, themedColor), zsb.p1(6.0f, themedColor));
-            }
-            invalidate();
-        } catch (Exception e) {
-            zd4.g(e, true);
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        yk6 yk6Var = this.b;
+        switch (b) {
+            case 0:
+                if (yk6Var.d == animator) {
+                    yk6Var.d = null;
+                    return;
+                }
+                return;
+            default:
+                yk6Var.c.setVisibility(8);
+                if (yk6Var.d == animator) {
+                    yk6Var.d = null;
+                    return;
+                }
+                return;
         }
     }
 
     @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.a && !super.verifyDrawable(drawable)) {
-            return false;
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                this.b.c.setVisibility(0);
+                return;
+            default:
+                super.onAnimationStart(animator);
+                return;
         }
-        return true;
     }
 }

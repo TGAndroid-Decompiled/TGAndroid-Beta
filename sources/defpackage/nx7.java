@@ -1,139 +1,66 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import org.telegram.tgnet.tl.TL_wallet;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Wallet.c;
-public final class nx7 {
-    public final byte a;
-    public final int b;
-    public final boolean c;
-    public final int d;
-    public final long e;
-    public final long f;
-    public final long g;
+public final class nx7 implements lhc {
+    public final twa a;
+    public final long b;
+    public final long c;
+    public final Context d;
+    public final int e;
+    public final ysb f;
+    public final TL_stars.TL_starGiftUnique g;
     public final long h;
-    public long i;
-    public final int j;
-    public boolean k;
-    public final String l;
-    public final int m;
+    public final TLRPC.TL_textWithEntities i;
+    public final boolean j;
+    public final p31 k;
+    public final uwa l;
+    public final vwa m;
 
-    public nx7(int i, int i2, boolean z, int i3, long j, long j2, long j3, long j4, int i4, String str, int i5) {
-        this.a = i;
-        this.b = i2;
-        this.c = z;
-        this.d = i3;
-        this.e = j;
-        this.f = j2;
-        this.g = j3;
-        this.h = j4;
-        this.j = i4;
-        this.l = TextUtils.isEmpty(str) ? null : str;
-        this.m = i5;
+    public nx7(twa twaVar, long j, long j2, Context context, int i, ysb ysbVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j3, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z, p31 p31Var, uwa uwaVar, vwa vwaVar) {
+        this.a = twaVar;
+        this.b = j;
+        this.c = j2;
+        this.d = context;
+        this.e = i;
+        this.f = ysbVar;
+        this.g = tL_starGiftUnique;
+        this.h = j3;
+        this.i = tL_textWithEntities;
+        this.j = z;
+        this.k = p31Var;
+        this.l = uwaVar;
+        this.m = vwaVar;
     }
 
-    public static String a(TL_wallet.WalletOnchainGiftAction walletOnchainGiftAction) {
-        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferCreate) {
-            return ((TL_wallet.walletOnchainGiftActionOfferCreate) walletOnchainGiftAction).counterparty_address;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        Long l = (Long) obj;
+        TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+        Boolean bool = Boolean.FALSE;
+        twa twaVar = this.a;
+        twaVar.a(bool);
+        int i = (l.longValue() > 0L ? 1 : (l.longValue() == 0L ? 0 : -1));
+        long j = this.c;
+        Context context = this.d;
+        int i2 = this.e;
+        ysb ysbVar = this.f;
+        if (i > 0 && l.longValue() + this.b >= 100000000 + j) {
+            long longValue = l.longValue();
+            y36 y36Var = new y36(context, i2, this.g, this.h, this.i, this.j, ysbVar, twaVar, this.k, this.l, this.m);
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ysbVar, context);
+            String M0 = ve6.M0(2131749269, null);
+            hd hdVar = alertDialog$Builder.a;
+            hdVar.S = M0;
+            hdVar.U = gl.T2(ve6.a0(null, null, 2131749270, ve6.a0(null, null, 2131749572, c.s(longValue, false))));
+            alertDialog$Builder.g(ve6.M0(2131752562, null), null);
+            alertDialog$Builder.j(ve6.M0(2131746464, null), new fu0(longValue, twaVar, i2, j, y36Var));
+            alertDialog$Builder.o();
+            return;
         }
-        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferAccept) {
-            return ((TL_wallet.walletOnchainGiftActionOfferAccept) walletOnchainGiftAction).counterparty_address;
-        }
-        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferCancel) {
-            return ((TL_wallet.walletOnchainGiftActionOfferCancel) walletOnchainGiftAction).counterparty_address;
-        }
-        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferDecline) {
-            return ((TL_wallet.walletOnchainGiftActionOfferDecline) walletOnchainGiftAction).counterparty_address;
-        }
-        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferExpire) {
-            return ((TL_wallet.walletOnchainGiftActionOfferExpire) walletOnchainGiftAction).counterparty_address;
-        }
-        return null;
-    }
-
-    public static defpackage.nx7 c(org.telegram.tgnet.tl.TL_wallet.walletTransaction r33) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nx7.c(org.telegram.tgnet.tl.TL_wallet$walletTransaction):nx7");
-    }
-
-    public static nx7 d(int i, TL_wallet.walletTransaction wallettransaction, long j, long j2, long j3, String str) {
-        long j4;
-        long j5 = wallettransaction.amount;
-        if (j5 != 0) {
-            j4 = Math.abs(j5);
-        } else {
-            j4 = j;
-        }
-        return new nx7(i, 2131232869, true, 0, j4, j2, 0L, j3, 0, str, 2131742663);
-    }
-
-    public static SpannableStringBuilder f(int i, long j) {
-        return i4b.a1(true, ue6.a0(null, null, i, "⭐️ " + c.s(j, false)), 0.7f, null);
-    }
-
-    public final CharSequence b() {
-        byte b = this.a;
-        long j = this.e;
-        long j2 = this.f;
-        switch (b) {
-            case 0:
-                if (j2 == 0) {
-                    j2 = Math.abs(j);
-                }
-                return f(2131742703, j2);
-            case 1:
-                if (j != 0) {
-                    j2 = Math.abs(j);
-                }
-                return f(2131742692, j2);
-            case 2:
-                return f(2131742702, Math.abs(j));
-            case 3:
-                if (j2 != 0) {
-                    return f(2131742696, j2);
-                }
-                return ue6.M0(2131742697, null);
-            case 4:
-                return ue6.M0(2131742695, null);
-            case 5:
-                return ue6.M0(2131742698, null);
-            case 6:
-                return ue6.M0(2131742701, null);
-            case 7:
-                return ue6.M0(2131742700, null);
-            case 8:
-                return ue6.M0(2131742699, null);
-            case 9:
-                return f(2131742694, j2);
-            default:
-                return "";
-        }
-    }
-
-    public final String e() {
-        switch (this.a) {
-            case 0:
-                return ue6.M0(2131742689, null);
-            case 1:
-                return ue6.M0(2131742686, null);
-            case 2:
-                return ue6.M0(2131742691, null);
-            case 3:
-                return ue6.M0(2131742688, null);
-            case 4:
-                return ue6.M0(2131742687, null);
-            case 5:
-                return ue6.M0(2131742698, null);
-            case 6:
-                return ue6.M0(2131742701, null);
-            case 7:
-                return ue6.M0(2131742700, null);
-            case 8:
-                return ue6.M0(2131742699, null);
-            case 9:
-                return ue6.M0(2131742690, null);
-            default:
-                return "";
-        }
+        tw7.T0(context, i2, ysbVar, j, 2131749567);
     }
 }

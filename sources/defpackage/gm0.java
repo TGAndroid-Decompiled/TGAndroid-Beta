@@ -29,22 +29,22 @@ public final class gm0 implements View.OnAttachStateChangeListener {
                 }
                 return;
             case 1:
-                ppb ppbVar = (ppb) obj2;
-                ppbVar.k = gm.update(ppbVar.l, (View) obj, ppbVar.k, ppbVar.b);
+                spb spbVar = (spb) obj2;
+                spbVar.k = gm.update(spbVar.l, (View) obj, spbVar.k, spbVar.b);
                 return;
             default:
-                duc ducVar = (duc) obj2;
-                cuc cucVar = ducVar.m;
-                if (cucVar != null) {
-                    cucVar.setPaused(!ducVar.n);
+                guc gucVar = (guc) obj2;
+                fuc fucVar = gucVar.m;
+                if (fucVar != null) {
+                    fucVar.setPaused(!gucVar.n);
                 }
-                ducVar.a.isAttachedToWindow();
-                int i = ducVar.v0;
+                gucVar.a.isAttachedToWindow();
+                int i = gucVar.v0;
                 if (-1 != i) {
                     if (i >= 0) {
-                        kr7.f(i).n(ducVar.x0, 68);
+                        nr7.f(i).n(gucVar.x0, 68);
                     }
-                    ducVar.v0 = -1;
+                    gucVar.v0 = -1;
                     return;
                 }
                 return;
@@ -73,46 +73,46 @@ public final class gm0 implements View.OnAttachStateChangeListener {
                 paint.setShader(null);
                 return;
             case 1:
-                gm.release((View) obj, ((ppb) obj2).k);
+                gm.release((View) obj, ((spb) obj2).k);
                 return;
             default:
-                duc ducVar = (duc) obj2;
-                rl1 rl1Var = ducVar.a;
-                ducVar.f();
-                ducVar.M = false;
-                ducVar.N = 0L;
-                ducVar.k();
-                qua quaVar = ducVar.Z;
-                if (quaVar != null) {
-                    quaVar.d();
-                    ducVar.Z = null;
+                guc gucVar = (guc) obj2;
+                rl1 rl1Var = gucVar.a;
+                gucVar.f();
+                gucVar.M = false;
+                gucVar.N = 0L;
+                gucVar.k();
+                tua tuaVar = gucVar.Z;
+                if (tuaVar != null) {
+                    tuaVar.d();
+                    gucVar.Z = null;
                 }
-                ducVar.a0 = 1.0f;
+                gucVar.a0 = 1.0f;
                 rl1Var.invalidate();
                 if (rl1Var.getParent() instanceof View) {
                     ((View) rl1Var.getParent()).invalidate();
                 }
-                ducVar.l();
-                nwc nwcVar = ducVar.k;
-                WeakHashMap weakHashMap = nwcVar.e;
+                gucVar.l();
+                qwc qwcVar = gucVar.k;
+                WeakHashMap weakHashMap = qwcVar.e;
                 weakHashMap.remove((rl1) obj);
                 if (weakHashMap.isEmpty()) {
-                    nwcVar.a();
+                    qwcVar.a();
                 }
                 rl1Var.isAttachedToWindow();
-                int i = ducVar.v0;
+                int i = gucVar.v0;
                 if (-1 != i) {
                     if (i >= 0) {
-                        kr7.f(i).n(ducVar.x0, 68);
+                        nr7.f(i).n(gucVar.x0, 68);
                     }
-                    ducVar.v0 = -1;
+                    gucVar.v0 = -1;
                 }
-                cuc cucVar = ducVar.m;
-                if (cucVar != null) {
-                    cucVar.setPaused(true);
+                fuc fucVar = gucVar.m;
+                if (fucVar != null) {
+                    fucVar.setPaused(true);
                 }
-                ducVar.l.stop();
-                ducVar.H = false;
+                gucVar.l.stop();
+                gucVar.H = false;
                 return;
         }
     }

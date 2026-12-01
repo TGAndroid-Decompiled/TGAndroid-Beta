@@ -1,34 +1,34 @@
 package defpackage;
 
 import org.telegram.tgnet.tl.TL_stars;
-public final class n72 implements phc {
+public final class n72 implements shc {
     public final byte a;
-    public final phc b;
+    public final shc b;
 
-    public n72(phc phcVar, byte b) {
+    public n72(shc shcVar, byte b) {
         this.a = b;
-        this.b = phcVar;
+        this.b = shcVar;
     }
 
     @Override
     public final void a(Object obj) {
         byte b = this.a;
-        phc phcVar = this.b;
+        shc shcVar = this.b;
         switch (b) {
             case 0:
-                phcVar.a(new ql8((String) obj));
+                shcVar.a(new tl8((String) obj));
                 return;
             case 1:
-                n0d n0dVar = (n0d) obj;
-                if (n0dVar != null) {
-                    phcVar.a(n0dVar);
+                q0d q0dVar = (q0d) obj;
+                if (q0dVar != null) {
+                    shcVar.a(q0dVar);
                     return;
                 }
                 return;
             case 2:
                 String str = (String) obj;
-                x75.m("disconnect session", str);
-                phcVar.a(str);
+                y75.m("disconnect session", str);
+                shcVar.a(str);
                 return;
             case 3:
                 int[] iArr = (int[]) obj;
@@ -36,13 +36,13 @@ public final class n72 implements phc {
                 if (iArr.length >= 1 && iArr[0] == 0) {
                     z = true;
                 }
-                phcVar.a(Boolean.valueOf(z));
+                shcVar.a(Boolean.valueOf(z));
                 return;
             case 4:
-                phcVar.a((TL_stars.StarGift) obj);
+                shcVar.a((TL_stars.StarGift) obj);
                 return;
             default:
-                phcVar.a((Boolean) obj);
+                shcVar.a((Boolean) obj);
                 return;
         }
     }

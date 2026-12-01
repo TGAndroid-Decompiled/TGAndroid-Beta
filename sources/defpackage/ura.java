@@ -1,6 +1,4 @@
 package defpackage;
 public interface ura {
-    void j(int i);
-
-    void m();
+    void L(int i, boolean z);
 }

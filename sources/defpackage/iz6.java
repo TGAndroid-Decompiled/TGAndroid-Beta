@@ -1,13 +1,39 @@
 package defpackage;
-public final class iz6 {
-    public final oz6 a;
-    public final hz6 b;
-    public gz6 c = gz6.c;
-    public int d;
-    public long e;
+public abstract class iz6 {
+    public abstract void e(nz6 nz6Var);
 
-    public iz6(oz6 oz6Var, hz6 hz6Var) {
-        this.a = oz6Var;
-        this.b = hz6Var;
+    public void h(pz6 pz6Var, nz6 nz6Var, int i) {
+        g(nz6Var);
+    }
+
+    public void j(pz6 pz6Var, nz6 nz6Var, int i) {
+        i();
+    }
+
+    public void a() {
+    }
+
+    public void b() {
+    }
+
+    public void c() {
+    }
+
+    public void i() {
+    }
+
+    public void d(nz6 nz6Var) {
+    }
+
+    public void f(nz6 nz6Var) {
+    }
+
+    public void g(nz6 nz6Var) {
+    }
+
+    public void k(nz6 nz6Var) {
+    }
+
+    public void l(rz6 rz6Var) {
     }
 }

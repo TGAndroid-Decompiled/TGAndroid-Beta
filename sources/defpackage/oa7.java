@@ -114,12 +114,12 @@ public final class oa7 implements RequestDelegate {
                 if (tLObject != null) {
                     TLRPC.TL_chatOnlines tL_chatOnlines = (TLRPC.TL_chatOnlines) tLObject;
                     fg7 fg7Var2 = this.b;
-                    ui7 messagesStorage = fg7Var2.getMessagesStorage();
+                    vi7 messagesStorage = fg7Var2.getMessagesStorage();
                     int i = tL_chatOnlines.onlines;
-                    zp3 zp3Var = messagesStorage.a;
+                    aq3 aq3Var = messagesStorage.a;
                     long j2 = this.c;
-                    zp3Var.c(new sg7(messagesStorage, i, j2, (byte) 7));
-                    gl.d3(new ft6(fg7Var2, j2, tL_chatOnlines, (byte) 2));
+                    aq3Var.c(new tg7(messagesStorage, i, j2, (byte) 7));
+                    gl.d3(new gt6(fg7Var2, j2, tL_chatOnlines, (byte) 2));
                     return;
                 }
                 return;

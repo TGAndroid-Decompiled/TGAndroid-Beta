@@ -29,7 +29,7 @@ public final class qc0 extends ReplacementSpan {
         ImageReceiver imageReceiver = new ImageReceiver(view);
         this.b = imageReceiver;
         imageReceiver.K0 = true;
-        this.c = new bc0((vsb) null);
+        this.c = new bc0((ysb) null);
         imageReceiver.q0(gl.M(f));
         this.d = f;
         Paint paint = new Paint(1);
@@ -38,11 +38,11 @@ public final class qc0 extends ReplacementSpan {
         d(view);
     }
 
-    public static void a(CharSequence charSequence, wpb wpbVar) {
+    public static void a(CharSequence charSequence, zpb zpbVar) {
         if (charSequence != null && (charSequence instanceof Spannable)) {
             Spannable spannable = (Spannable) charSequence;
             for (qc0 qc0Var : (qc0[]) spannable.getSpans(0, spannable.length(), qc0.class)) {
-                qc0Var.d(wpbVar);
+                qc0Var.d(zpbVar);
             }
         }
     }
@@ -97,7 +97,7 @@ public final class qc0 extends ReplacementSpan {
                 int alpha2 = paint.getAlpha();
                 this.s = alpha2;
                 paint2.setAlpha(alpha2);
-                paint2.setShadowLayer(gl.M(1.0f), 0.0f, gl.M(0.66f), zsb.p1(this.s / 255.0f, 855638016));
+                paint2.setShadowLayer(gl.M(1.0f), 0.0f, gl.M(0.66f), ctb.p1(this.s / 255.0f, 855638016));
             }
             canvas.drawCircle((gl.M(this.d) / 2.0f) + 0.0f + f, ((i3 + i5) / 2.0f) + this.r, gl.M(this.d) / 2.0f, paint2);
         }

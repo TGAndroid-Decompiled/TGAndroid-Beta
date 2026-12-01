@@ -1,92 +1,70 @@
 package defpackage;
-public final class yg5 implements jw3 {
-    public static final double[] r = {23.976023976023978d, 24.0d, 25.0d, 29.97002997002997d, 30.0d, 50.0d, 59.94005994005994d, 60.0d};
-    public String a;
-    public x6c b;
-    public final f4a c;
-    public final String d;
-    public final j28 e;
-    public final jn7 f;
-    public final boolean[] g = new boolean[4];
-    public final xg5 h;
-    public long i;
-    public boolean j;
-    public boolean k;
-    public long l;
-    public long m;
-    public long n;
-    public long o;
-    public boolean p;
-    public boolean q;
 
-    public yg5(f4a f4aVar, String str) {
-        this.c = f4aVar;
-        this.d = str;
-        ?? obj = new Object();
-        obj.a = new byte[128];
-        this.h = obj;
-        if (f4aVar != null) {
-            this.f = new jn7(178);
-            this.e = new j28();
-        } else {
-            this.f = null;
-            this.e = null;
+import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
+public final class yg5 {
+    public static final byte[] e = {0, 0, 1};
+    public byte[] a;
+    public int b;
+    public int c;
+    public boolean d;
+
+    public final void a(int i, int i2, byte[] bArr) {
+        if (!this.d) {
+            return;
         }
-        this.m = -9223372036854775807L;
-        this.o = -9223372036854775807L;
-    }
-
-    @Override
-    public final void b(defpackage.j28 r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yg5.b(j28):void");
-    }
-
-    @Override
-    public final void d() {
-        hld.a(this.g);
-        xg5 xg5Var = this.h;
-        xg5Var.d = false;
-        xg5Var.b = 0;
-        xg5Var.c = 0;
-        jn7 jn7Var = this.f;
-        if (jn7Var != null) {
-            jn7Var.c();
+        int i3 = i2 - i;
+        byte[] bArr2 = this.a;
+        int length = bArr2.length;
+        int i4 = this.b + i3;
+        if (length < i4) {
+            bArr2 = Arrays.copyOf(bArr2, i4 << 1);
+            this.a = bArr2;
         }
-        this.i = 0L;
-        this.j = false;
-        this.m = -9223372036854775807L;
-        this.o = -9223372036854775807L;
+        System.arraycopy(bArr, i, bArr2, this.b, i3);
+        this.b += i3;
     }
 
-    @Override
-    public final void f() {
-        this.b.getClass();
-        long j = this.o;
-        if (j != -9223372036854775807L) {
-            boolean z = this.p;
-            this.b.a(j, z ? 1 : 0, (int) (this.i - this.n), 0, null);
+    public final int b() {
+        int i;
+        int i2;
+        if (!this.d && (i2 = (i = this.c) + 4) <= this.b) {
+            byte[] bArr = this.a;
+            int i3 = (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
+            this.c = i2;
+            return i3;
         }
+        this.d = true;
+        return 0;
     }
 
-    @Override
-    public final void g(int i, long j) {
-        this.m = j;
-    }
-
-    @Override
-    public final void h(m94 m94Var, kbc kbcVar) {
-        kbcVar.a();
-        kbcVar.b();
-        this.a = kbcVar.e;
-        kbcVar.b();
-        this.b = m94Var.c0(kbcVar.d, 2);
-        f4a f4aVar = this.c;
-        if (f4aVar != null) {
-            f4aVar.b(m94Var, kbcVar);
+    public final String c() {
+        int i;
+        int i2;
+        int i3;
+        if (!this.d && (i = this.c) < (i2 = this.b)) {
+            byte[] bArr = this.a;
+            int i4 = bArr[i] & 255;
+            if (i4 == 254) {
+                if (i + 4 > i2) {
+                    this.d = true;
+                    return null;
+                }
+                i4 = (bArr[i + 1] & 255) | ((bArr[i + 2] & 255) << 8) | ((bArr[i + 3] & 255) << 16);
+                i3 = 4;
+            } else {
+                i3 = 1;
+            }
+            int i5 = (i3 + i4 + 3) & (-4);
+            if (i + i5 > i2) {
+                this.d = true;
+                return null;
+            }
+            String str = new String(bArr, i + i3, i4, StandardCharsets.UTF_8);
+            this.c += i5;
+            return str;
         }
-    }
-
-    @Override
-    public final void e() {
+        this.d = true;
+        return null;
     }
 }

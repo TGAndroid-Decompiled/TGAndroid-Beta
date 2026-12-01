@@ -29,19 +29,19 @@ public final class lg1 implements Runnable {
         Context context = this.b;
         switch (b) {
             case 0:
-                y01.u(context, ue6.M0(2131752473, null));
+                y01.u(context, ve6.M0(2131752473, null));
                 return;
             case 1:
-                zsb.J(context, false);
+                ctb.J(context, false);
                 return;
             case 2:
-                new wg5(context).show();
+                new xg5(context).show();
                 return;
             case 3:
-                rd5.k(context);
+                sd5.k(context);
                 return;
             case 4:
-                y01.u(context, ue6.M0(2131744615, null));
+                y01.u(context, ve6.M0(2131744615, null));
                 return;
             case 5:
                 Activity X = gl.X(context);
@@ -55,7 +55,7 @@ public final class lg1 implements Runnable {
                 return;
             case 6:
                 if (Build.VERSION.SDK_INT >= 28) {
-                    handler = dz8.a(Looper.getMainLooper());
+                    handler = gz8.a(Looper.getMainLooper());
                 } else {
                     handler = new Handler(Looper.getMainLooper());
                 }
@@ -65,7 +65,7 @@ public final class lg1 implements Runnable {
                 new ThreadPoolExecutor(0, 1, 0L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue()).execute(new lg1(context, (byte) 8));
                 return;
             case 8:
-                qmd.b(context, new hc((byte) 1), qmd.a, false);
+                tmd.b(context, new hc((byte) 1), tmd.a, false);
                 return;
             case 9:
                 y01.u(context, "https://promote.telegram.org/guidelines");
@@ -86,54 +86,54 @@ public final class lg1 implements Runnable {
                 y01.u(context, "https://promote.telegram.org/guidelines");
                 return;
             case 15:
-                new wg5(context).show();
+                new xg5(context).show();
                 return;
             case 16:
-                y01.u(context, ue6.M0(2131744615, null));
+                y01.u(context, ve6.M0(2131744615, null));
                 return;
             case 17:
-                y01.u(context, ue6.M0(2131744615, null));
+                y01.u(context, ve6.M0(2131744615, null));
                 return;
             case 18:
-                y01.u(context, ue6.M0(2131747453, null));
+                y01.u(context, ve6.M0(2131747453, null));
                 return;
             case 19:
-                y01.u(context, ue6.M0(2131744668, null));
+                y01.u(context, ve6.M0(2131744668, null));
                 return;
             case 20:
-                y01.u(context, ue6.M0(2131744615, null));
+                y01.u(context, ve6.M0(2131744615, null));
                 return;
             case 21:
-                y01.u(context, ue6.M0(2131744693, null));
+                y01.u(context, ve6.M0(2131744693, null));
                 return;
             case 22:
                 Activity X2 = gl.X(context);
                 if (X2 instanceof LaunchActivity) {
-                    ((LaunchActivity) X2).t0(new PremiumPreviewFragment(0, o76.g1(10)));
+                    ((LaunchActivity) X2).t0(new PremiumPreviewFragment(0, p76.g1(10)));
                     return;
                 }
                 return;
             case 23:
                 Activity X3 = gl.X(context);
                 if (X3 instanceof LaunchActivity) {
-                    ((LaunchActivity) X3).t0(new PremiumPreviewFragment(0, o76.g1(9)));
+                    ((LaunchActivity) X3).t0(new PremiumPreviewFragment(0, p76.g1(9)));
                     return;
                 }
                 return;
             case 24:
-                new wg5(context).show();
+                new xg5(context).show();
                 return;
             case 25:
-                y01.w(context, ue6.M0(2131743841, null), false);
+                y01.w(context, ve6.M0(2131743841, null), false);
                 return;
             case 26:
-                y01.w(context, ue6.M0(2131743841, null), false);
+                y01.w(context, ve6.M0(2131743841, null), false);
                 return;
             case 27:
-                new bwc(context.getApplicationContext(), 2131232838, 46, new jc((byte) 10));
+                new ewc(context.getApplicationContext(), 2131232838, 46, new jc((byte) 10));
                 return;
             case 28:
-                y01.u(context, ue6.M0(2131742493, null));
+                y01.u(context, ve6.M0(2131742493, null));
                 return;
             default:
                 z.d(context);

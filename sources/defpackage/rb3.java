@@ -7,20 +7,20 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.Executor;
-public final class rb3 implements v7c {
-    public static final zd9 p = or5.t(4300000L, 3200000L, 2400000L, 1700000L, 860000L);
-    public static final zd9 q = or5.t(1500000L, 980000L, 750000L, 520000L, 290000L);
-    public static final zd9 r = or5.t(2000000L, 1300000L, 1000000L, 860000L, 610000L);
-    public static final zd9 s = or5.t(2500000L, 1700000L, 1200000L, 970000L, 680000L);
-    public static final zd9 t = or5.t(4700000L, 2800000L, 2100000L, 1700000L, 980000L);
-    public static final zd9 u = or5.t(2700000L, 2000000L, 1600000L, 1300000L, 1000000L);
+public final class rb3 implements y7c {
+    public static final ce9 p = pr5.t(4300000L, 3200000L, 2400000L, 1700000L, 860000L);
+    public static final ce9 q = pr5.t(1500000L, 980000L, 750000L, 520000L, 290000L);
+    public static final ce9 r = pr5.t(2000000L, 1300000L, 1000000L, 860000L, 610000L);
+    public static final ce9 s = pr5.t(2500000L, 1700000L, 1200000L, 970000L, 680000L);
+    public static final ce9 t = pr5.t(4700000L, 2800000L, 2100000L, 1700000L, 980000L);
+    public static final ce9 u = pr5.t(2700000L, 2000000L, 1600000L, 1300000L, 1000000L);
     public static rb3 v;
     public final Context a;
-    public final sr5 b;
-    public final oed c;
-    public final ulb d;
+    public final tr5 b;
+    public final red c;
+    public final xlb d;
     public final boolean e;
-    public final dsa f;
+    public final gsa f;
     public int g;
     public long h;
     public long i;
@@ -34,17 +34,17 @@ public final class rb3 implements v7c {
     public rb3(Context context, HashMap hashMap) {
         Context applicationContext;
         boolean z;
-        ulb ulbVar = ulb.a;
+        xlb xlbVar = xlb.a;
         if (context == null) {
             applicationContext = null;
         } else {
             applicationContext = context.getApplicationContext();
         }
         this.a = applicationContext;
-        this.b = sr5.b(hashMap);
-        this.c = new oed((byte) 9);
-        this.f = new dsa();
-        this.d = ulbVar;
+        this.b = tr5.b(hashMap);
+        this.c = new red((byte) 9);
+        this.f = new gsa();
+        this.d = xlbVar;
         this.e = true;
         if (context != null) {
             cx2 g = cx2.g(context);
@@ -56,18 +56,18 @@ public final class rb3 implements v7c {
             CopyOnWriteArrayList copyOnWriteArrayList = (CopyOnWriteArrayList) g.e;
             Iterator it = copyOnWriteArrayList.iterator();
             while (it.hasNext()) {
-                uo7 uo7Var = (uo7) it.next();
-                if (uo7Var.a.get() == null) {
-                    copyOnWriteArrayList.remove(uo7Var);
+                vo7 vo7Var = (vo7) it.next();
+                if (vo7Var.a.get() == null) {
+                    copyOnWriteArrayList.remove(vo7Var);
                 }
             }
-            uo7 uo7Var2 = new uo7(g, qb3Var, a);
+            vo7 vo7Var2 = new vo7(g, qb3Var, a);
             synchronized (g.f) {
-                ((CopyOnWriteArrayList) g.e).add(uo7Var2);
+                ((CopyOnWriteArrayList) g.e).add(vo7Var2);
                 z = g.d;
             }
             if (z) {
-                uo7Var2.b.execute(new ja7(uo7Var2, (byte) 8));
+                vo7Var2.b.execute(new gg7(vo7Var2, (byte) 6));
                 return;
             }
             return;
@@ -105,9 +105,9 @@ public final class rb3 implements v7c {
 
     public final void a(Handler handler, kb3 kb3Var) {
         kb3Var.getClass();
-        oed oedVar = this.c;
-        oedVar.getClass();
-        CopyOnWriteArrayList copyOnWriteArrayList = (CopyOnWriteArrayList) oedVar.a;
+        red redVar = this.c;
+        redVar.getClass();
+        CopyOnWriteArrayList copyOnWriteArrayList = (CopyOnWriteArrayList) redVar.a;
         Iterator it = copyOnWriteArrayList.iterator();
         while (it.hasNext()) {
             te0 te0Var = (te0) it.next();
@@ -126,11 +126,11 @@ public final class rb3 implements v7c {
     public final long c(int i) {
         long longValue;
         Integer valueOf = Integer.valueOf(i);
-        sr5 sr5Var = this.b;
-        Long l = (Long) sr5Var.get(valueOf);
+        tr5 tr5Var = this.b;
+        Long l = (Long) tr5Var.get(valueOf);
         int i2 = 0;
         if (l == null) {
-            l = (Long) sr5Var.get(0);
+            l = (Long) tr5Var.get(0);
         } else if (l.longValue() == -9223372036854775807L) {
             String str = this.o;
             if (str == null) {

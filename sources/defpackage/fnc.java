@@ -1,15 +1,8 @@
 package defpackage;
+public interface fnc {
+    void a(int i);
 
-import org.telegram.ui.ActionBar.e;
-public final class fnc {
-    public final e a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public float f;
+    void b(float f, int i, int i2);
 
-    public fnc(e eVar) {
-        this.a = eVar;
-    }
+    void c(int i);
 }

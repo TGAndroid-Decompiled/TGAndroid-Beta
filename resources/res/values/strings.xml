@@ -37,8 +37,8 @@
     <string name="cast_skip_next">Skip to next item</string>
     <string name="cast_skip_prev">Skip to previous item</string>
     <string name="cast_stop_live_stream">Stop live stream</string>
-    <string name="res_0x7f0f0055_com_google_firebase_crashlytics_mapping_file_id">22fb5a045d424113a0467d13f7362c21</string>
-    <string name="res_0x7f0f0056_com_google_firebase_crashlytics_version_control_info">repositories {\n  system: GIT\n  local_root_path: \"$PROJECT_DIR\"\n  revision: \"ef8f53b4c4956055a251dac6fa0eb3e15c925d54\"\n}\n</string>
+    <string name="res_0x7f0f0055_com_google_firebase_crashlytics_mapping_file_id">f622bf5f69d04c5bb7b41acf7eb96964</string>
+    <string name="res_0x7f0f0056_com_google_firebase_crashlytics_version_control_info">repositories {\n  system: GIT\n  local_root_path: \"$PROJECT_DIR\"\n  revision: \"cb384500f830d9bc160ce223c69e89f0b4004241\"\n}\n</string>
     <string name="common_google_play_services_enable_button">Enable</string>
     <string name="common_google_play_services_enable_text">%1$s won\'t work unless you enable Google Play services.</string>
     <string name="common_google_play_services_enable_title">Enable Google Play services</string>

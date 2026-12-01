@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.os.Looper;
-public final class e1 implements hq4 {
+public final class e1 implements iq4 {
     public final Thread c;
     public final jc d;
     public volatile boolean e;

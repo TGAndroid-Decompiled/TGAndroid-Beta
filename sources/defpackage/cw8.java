@@ -1,25 +1,40 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.URLSpan;
 import android.view.View;
-public final class cw8 extends URLSpan {
-    public final String a;
-    public final lw8 b;
+import org.telegram.ui.ProfileActivity;
+public final class cw8 implements View.OnClickListener {
+    public final byte a;
+    public final ow8 b;
 
-    public cw8(lw8 lw8Var, String str, String str2) {
-        super(str);
-        this.b = lw8Var;
-        this.a = str2;
+    public cw8(ow8 ow8Var, byte b) {
+        this.a = b;
+        this.b = ow8Var;
     }
 
     @Override
     public final void onClick(View view) {
-        y01.u(this.b.e.getParentActivity(), this.a);
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(true);
+        byte b = this.a;
+        ow8 ow8Var = this.b;
+        switch (b) {
+            case 0:
+                ProfileActivity profileActivity = ow8Var.e;
+                profileActivity.getMessagesController().G3(profileActivity, profileActivity.getMessagesController().X1(Long.valueOf(profileActivity.e1)), null, profileActivity.getClassGuid(), null, false, false);
+                return;
+            default:
+                ProfileActivity profileActivity2 = ow8Var.e;
+                profileActivity2.S4 = !profileActivity2.S4;
+                if (!profileActivity2.R4) {
+                    profileActivity2.R4 = true;
+                }
+                profileActivity2.i3();
+                view.requestLayout();
+                profileActivity2.d.g(profileActivity2.P3);
+                int i = profileActivity2.r6;
+                if (i >= 0) {
+                    profileActivity2.c.g1(i, profileActivity2.s6 - profileActivity2.a.getPaddingTop());
+                    return;
+                }
+                return;
+        }
     }
 }

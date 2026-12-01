@@ -1,49 +1,36 @@
 package defpackage;
-public final class nc8 extends qn {
-    public final byte b;
-    public final qc8 c;
 
-    public nc8(qc8 qc8Var, byte b) {
-        super("thumbAnimationProgress", (byte) 0);
-        this.b = b;
-        switch (b) {
-            case 1:
-                this.c = qc8Var;
-                super("thumbImageVisibleProgress", (byte) 0);
-                return;
-            default:
-                this.c = qc8Var;
-                return;
-        }
-    }
+import android.graphics.Path;
+import android.graphics.RectF;
+public class nc8 extends Path {
+    public int a;
+    public int b;
+    public int c;
 
-    @Override
-    public final void c(Object obj, float f) {
-        byte b = this.b;
-        qc8 qc8Var = this.c;
-        switch (b) {
-            case 0:
-                qc8Var.r = f;
-                ((qc8) obj).invalidate();
-                return;
-            default:
-                qc8Var.n = f;
-                ((qc8) obj).invalidate();
-                return;
+    public final void a(int i, int i2, int i3) {
+        if (this.a == i && this.b == i2 && this.c == i3) {
+            return;
         }
-    }
-
-    @Override
-    public final Object get(Object obj) {
-        byte b = this.b;
-        qc8 qc8Var = this.c;
-        switch (b) {
-            case 0:
-                qc8 qc8Var2 = (qc8) obj;
-                return Float.valueOf(qc8Var.r);
-            default:
-                qc8 qc8Var3 = (qc8) obj;
-                return Float.valueOf(qc8Var.n);
-        }
+        rewind();
+        RectF rectF = gl.P;
+        float f = i - i3;
+        float f2 = i2 + i3;
+        rectF.set(f, i2 - i3, i + i3, f2);
+        arcTo(rectF, -180.0f, 270.0f, false);
+        float f3 = i3 / 81.0f;
+        float f4 = i;
+        float f5 = f2 - (3.0f * f3);
+        cubicTo(f4 - (13.0f * f3), f2, f4 - (25.0f * f3), f5, f4 - (36.0f * f3), f2 - (8.42f * f3));
+        float f6 = f2 - f3;
+        cubicTo(f4 - (52.0f * f3), f6, f4 - (56.5f * f3), f6, f4 - (78.02f * f3), f6);
+        cubicTo(f4 - (80.0f * f3), f6, f4 - (81.0f * f3), f5, f4 - (79.52f * f3), f2 - (4.5f * f3));
+        float f7 = f4 - (63.73f * f3);
+        cubicTo(f4 - (78.0f * f3), f2 - (6.0f * f3), f7, f2 - (15.0f * f3), f7, f2 - (31.0f * f3));
+        float f8 = i2;
+        cubicTo(f4 - (74.5f * f3), f2 - (44.75f * f3), f, (f3 * 18.87f) + f8, f, f8);
+        close();
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 }

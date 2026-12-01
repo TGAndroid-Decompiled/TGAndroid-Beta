@@ -1,59 +1,35 @@
 package defpackage;
 
-import android.os.AsyncTask;
-import android.os.SystemClock;
-import java.io.File;
-import java.io.RandomAccessFile;
-import org.telegram.messenger.Utilities;
-public final class yp5 extends AsyncTask {
-    public final String a;
-    public final File b;
-    public final String c;
-    public int d;
-    public RandomAccessFile e = null;
-    public boolean f = true;
-    public long g;
-    public final int h;
-    public final hq5 i;
+import j$.util.concurrent.ConcurrentHashMap;
+public final class yp5 implements Runnable {
+    public final byte a;
+    public final zp5 b;
+    public final long c;
+    public final long d;
 
-    public yp5(hq5 hq5Var, String str, File file, String str2, int i) {
-        this.i = hq5Var;
-        this.a = str;
-        this.b = file;
-        this.c = str2;
-        this.h = i;
+    public yp5(zp5 zp5Var, long j, long j2, byte b) {
+        this.a = b;
+        this.b = zp5Var;
+        this.c = j;
+        this.d = j2;
     }
 
-    public final void a(long j, long j2) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (j != j2) {
-            long j3 = this.g;
-            if (j3 != 0 && j3 >= elapsedRealtime - 100) {
+    @Override
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                zp5 zp5Var = this.b;
+                ConcurrentHashMap concurrentHashMap = zp5Var.i.u;
+                String str = zp5Var.a;
+                long j = this.c;
+                long j2 = this.d;
+                concurrentHashMap.put(str, new long[]{j, j2});
+                gl.d3(new yp5(zp5Var, j, j2, (byte) 1));
                 return;
-            }
+            default:
+                zp5 zp5Var2 = this.b;
+                nr7.f(zp5Var2.h).k(142, zp5Var2.a, Long.valueOf(this.c), Long.valueOf(this.d));
+                return;
         }
-        this.g = elapsedRealtime;
-        Utilities.d.c(new xp5(this, j, j2, (byte) 0));
-    }
-
-    @Override
-    public final java.lang.Object doInBackground(java.lang.Object[] r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yp5.doInBackground(java.lang.Object[]):java.lang.Object");
-    }
-
-    @Override
-    public final void onCancelled() {
-        gl.d3(new pd4(this.i, this, 2, (byte) 4));
-    }
-
-    @Override
-    public final void onPostExecute(Object obj) {
-        int i;
-        if (((Boolean) obj).booleanValue()) {
-            i = 2;
-        } else {
-            i = 1;
-        }
-        gl.d3(new pd4(this.i, this, i, (byte) 4));
     }
 }

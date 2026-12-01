@@ -1,45 +1,88 @@
 package defpackage;
 
-import android.os.Looper;
-import java.lang.ref.WeakReference;
-import java.util.concurrent.locks.ReentrantLock;
-public final class kbd implements qg0 {
-    public final WeakReference a;
-    public final yn b;
-    public final boolean c;
+import android.os.Parcelable;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.auth.api.signin.SignInAccount;
+import com.google.android.gms.auth.api.signin.internal.SignInConfiguration;
+import com.google.android.gms.common.data.DataHolder;
+import com.google.android.gms.fido.common.Transport;
+import com.google.android.gms.maps.model.CameraPosition;
+public final class kbd implements Parcelable.Creator {
+    public final byte a;
 
-    public kbd(pbd pbdVar, yn ynVar, boolean z) {
-        this.a = new WeakReference(pbdVar);
-        this.b = ynVar;
-        this.c = z;
+    public kbd(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final void a(zt2 zt2Var) {
-        boolean z;
-        pbd pbdVar = (pbd) this.a.get();
-        if (pbdVar == null) {
-            return;
-        }
-        ReentrantLock reentrantLock = pbdVar.b;
-        if (Looper.myLooper() == pbdVar.a.o.h) {
-            z = true;
-        } else {
-            z = false;
-        }
-        t1f.j("onReportServiceBinding must be called on the GoogleApiClient handler thread", z);
-        reentrantLock.lock();
-        try {
-            if (pbdVar.i(0)) {
-                if (!zt2Var.c()) {
-                    pbdVar.e(zt2Var, this.b, this.c);
-                }
-                if (pbdVar.j()) {
-                    pbdVar.b();
-                }
-            }
-        } finally {
-            reentrantLock.unlock();
+    public final java.lang.Object createFromParcel(android.os.Parcel r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kbd.createFromParcel(android.os.Parcel):java.lang.Object");
+    }
+
+    @Override
+    public final Object[] newArray(int i) {
+        switch (this.a) {
+            case 0:
+                return new lpb[i];
+            case 1:
+                return new ik7[i];
+            case 2:
+                return new jbd[i];
+            case 3:
+                return new GoogleSignInAccount[i];
+            case 4:
+                return new wbd[i];
+            case 5:
+                return new jk7[i];
+            case 6:
+                return new eo[i];
+            case 7:
+                return new DataHolder[i];
+            case 8:
+                return new GoogleSignInOptions[i];
+            case 9:
+                return new c3d[i];
+            case 10:
+                return new ddd[i];
+            case 11:
+                return new fdd[i];
+            case 12:
+                return new ldd[i];
+            case 13:
+                return new nj7[i];
+            case 14:
+                return new sdd[i];
+            case 15:
+                return new udd[i];
+            case 16:
+                return new SignInAccount[i];
+            case 17:
+                return new sh0[i];
+            case 18:
+                return new th0[i];
+            case 19:
+                return new oh0[i];
+            case 20:
+                return new ph0[i];
+            case 21:
+                return new qh0[i];
+            case 22:
+                return new rh0[i];
+            case 23:
+                return new SignInConfiguration[i];
+            case 24:
+                return new ypa[i];
+            case 25:
+                return new Transport[i];
+            case 26:
+                return new ny[i];
+            case 27:
+                return new y9[i];
+            case 28:
+                return new xd1[i];
+            default:
+                return new CameraPosition[i];
         }
     }
 }

@@ -1,31 +1,70 @@
 package defpackage;
 
-import android.content.Context;
-import com.google.android.datatransport.cct.CctBackendFactory;
-import java.util.HashMap;
+import java.util.Arrays;
+import java.util.List;
 public final class gj7 {
-    public final jl4 a;
-    public final u07 b;
-    public final HashMap c;
+    public final ej7[] a;
+    public final long b;
 
-    public gj7(Context context, u07 u07Var) {
-        jl4 jl4Var = new jl4(context, (byte) 11);
-        this.c = new HashMap();
-        this.a = jl4Var;
-        this.b = u07Var;
+    public gj7(List list) {
+        this((ej7[]) list.toArray(new ej7[0]));
     }
 
-    public final synchronized dac a(String str) {
-        if (this.c.containsKey(str)) {
-            return (dac) this.c.get(str);
+    public final gj7 a(ej7... ej7VarArr) {
+        if (ej7VarArr.length == 0) {
+            return this;
         }
-        CctBackendFactory i = this.a.i(str);
-        if (i == null) {
-            return null;
+        String str = jhc.a;
+        ej7[] ej7VarArr2 = this.a;
+        Object[] copyOf = Arrays.copyOf(ej7VarArr2, ej7VarArr2.length + ej7VarArr.length);
+        System.arraycopy(ej7VarArr, 0, copyOf, ej7VarArr2.length, ej7VarArr.length);
+        return new gj7(this.b, (ej7[]) copyOf);
+    }
+
+    public final gj7 b(gj7 gj7Var) {
+        if (gj7Var == null) {
+            return this;
         }
-        u07 u07Var = this.b;
-        dac create = i.create(new y90((Context) u07Var.b, (rk2) u07Var.c, (rk2) u07Var.d, str));
-        this.c.put(str, create);
-        return create;
+        return a(gj7Var.a);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && gj7.class == obj.getClass()) {
+            gj7 gj7Var = (gj7) obj;
+            if (Arrays.equals(this.a, gj7Var.a) && this.b == gj7Var.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return sye.b(this.b) + (Arrays.hashCode(this.a) * 31);
+    }
+
+    public final String toString() {
+        String n;
+        StringBuilder sb = new StringBuilder("entries=");
+        sb.append(Arrays.toString(this.a));
+        long j = this.b;
+        if (j == -9223372036854775807L) {
+            n = "";
+        } else {
+            n = sw6.n(j, ", presentationTimeUs=");
+        }
+        sb.append(n);
+        return sb.toString();
+    }
+
+    public gj7(long j, ej7... ej7VarArr) {
+        this.b = j;
+        this.a = ej7VarArr;
+    }
+
+    public gj7(ej7... ej7VarArr) {
+        this(-9223372036854775807L, ej7VarArr);
     }
 }

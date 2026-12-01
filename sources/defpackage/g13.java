@@ -11,7 +11,7 @@ public final class g13 {
     public static final HashMap f;
     public static final String g;
     public final Context a;
-    public final yo5 b;
+    public final zo5 b;
     public final cr c;
     public final jl4 d;
     public final uc1 e;
@@ -26,28 +26,28 @@ public final class g13 {
         g = "Crashlytics Android SDK/20.1.1";
     }
 
-    public g13(Context context, yo5 yo5Var, cr crVar, jl4 jl4Var, uc1 uc1Var) {
+    public g13(Context context, zo5 zo5Var, cr crVar, jl4 jl4Var, uc1 uc1Var) {
         this.a = context;
-        this.b = yo5Var;
+        this.b = zo5Var;
         this.c = crVar;
         this.d = jl4Var;
         this.e = uc1Var;
     }
 
-    public static i90 c(oda odaVar, int i) {
+    public static i90 c(rda rdaVar, int i) {
         i90 i90Var;
-        String str = (String) odaVar.b;
-        String str2 = (String) odaVar.a;
-        StackTraceElement[] stackTraceElementArr = (StackTraceElement[]) odaVar.c;
+        String str = (String) rdaVar.b;
+        String str2 = (String) rdaVar.a;
+        StackTraceElement[] stackTraceElementArr = (StackTraceElement[]) rdaVar.c;
         int i2 = 0;
         if (stackTraceElementArr == null) {
             stackTraceElementArr = new StackTraceElement[0];
         }
-        oda odaVar2 = (oda) odaVar.d;
+        rda rdaVar2 = (rda) rdaVar.d;
         if (i >= 8) {
-            oda odaVar3 = odaVar2;
-            while (odaVar3 != null) {
-                odaVar3 = (oda) odaVar3.d;
+            rda rdaVar3 = rdaVar2;
+            while (rdaVar3 != null) {
+                rdaVar3 = (rda) rdaVar3.d;
                 i2++;
             }
         }
@@ -55,8 +55,8 @@ public final class g13 {
         List d = d(stackTraceElementArr, 4);
         if (d != null) {
             byte b = (byte) (0 | 1);
-            if (odaVar2 != null && i3 == 0) {
-                i90Var = c(odaVar2, i + 1);
+            if (rdaVar2 != null && i3 == 0) {
+                i90Var = c(rdaVar2, i + 1);
             } else {
                 i90Var = null;
             }
@@ -67,10 +67,10 @@ public final class g13 {
             if ((b & 1) == 0) {
                 sb.append(" overflowCount");
             }
-            nmb.g(et2.n("Missing required properties:", sb));
+            qmb.g(et2.n("Missing required properties:", sb));
             return null;
         }
-        p5d.j("Null frames");
+        s5d.j("Null frames");
         return null;
     }
 
@@ -122,10 +122,10 @@ public final class g13 {
             if ((b & 2) == 0) {
                 sb.append(" size");
             }
-            nmb.g(et2.n("Missing required properties:", sb));
+            qmb.g(et2.n("Missing required properties:", sb));
             return null;
         }
-        p5d.j("Null name");
+        s5d.j("Null name");
         return null;
     }
 

@@ -85,27 +85,27 @@ public final class en1 implements ValueAnimator.AnimatorUpdateListener {
                 }
                 return;
             case 5:
-                wn4 wn4Var = (wn4) obj;
-                WindowManager.LayoutParams layoutParams = wn4Var.f;
+                xn4 xn4Var = (xn4) obj;
+                WindowManager.LayoutParams layoutParams = xn4Var.f;
                 float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                wn4Var.E = floatValue5;
+                xn4Var.E = floatValue5;
                 layoutParams.x = (int) floatValue5;
-                wn4Var.j.setAlpha((1.0f - valueAnimator.getAnimatedFraction()) * f);
-                wn4Var.v();
+                xn4Var.j.setAlpha((1.0f - valueAnimator.getAnimatedFraction()) * f);
+                xn4Var.v();
                 return;
             case 6:
-                ((im8) obj).S.setTranslationY(gl.S1(f, 0.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
+                ((lm8) obj).S.setTranslationY(gl.S1(f, 0.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
                 return;
             case 7:
-                w19 w19Var = (w19) obj;
+                z19 z19Var = (z19) obj;
                 float floatValue6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 float S13 = gl.S1(0.0f, f, floatValue6);
-                w19Var.a.setTranslationX(S13);
-                w19Var.b.setTranslationX(S13);
-                ImageView imageView = w19Var.c;
+                z19Var.a.setTranslationX(S13);
+                z19Var.b.setTranslationX(S13);
+                ImageView imageView = z19Var.c;
                 imageView.setTranslationX(S13);
-                qh2 qh2Var = w19Var.f;
-                if (ue6.a0) {
+                qh2 qh2Var = z19Var.f;
+                if (ve6.a0) {
                     i = gl.M(32.0f);
                 } else {
                     i = -gl.M(32.0f);
@@ -122,20 +122,20 @@ public final class en1 implements ValueAnimator.AnimatorUpdateListener {
                 imageView.setAlpha(f3);
                 return;
             case 8:
-                duc ducVar = (duc) obj;
-                ducVar.getClass();
-                ducVar.R = ((((Float) valueAnimator.getAnimatedValue()).floatValue() * 240.0f) + f) % 360.0f;
-                ducVar.a.invalidate();
+                guc gucVar = (guc) obj;
+                gucVar.getClass();
+                gucVar.R = ((((Float) valueAnimator.getAnimatedValue()).floatValue() * 240.0f) + f) % 360.0f;
+                gucVar.a.invalidate();
                 return;
             default:
-                qyc qycVar = (qyc) obj;
+                tyc tycVar = (tyc) obj;
                 float floatValue7 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                qycVar.c = qycVar.c();
-                qycVar.d = f * floatValue7;
+                tycVar.c = tycVar.c();
+                tycVar.d = f * floatValue7;
                 if (floatValue7 > 0.0f) {
                     z = true;
                 }
-                qycVar.s = z;
+                tycVar.s = z;
                 return;
         }
     }

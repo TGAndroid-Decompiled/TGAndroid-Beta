@@ -5,8 +5,8 @@ public class ao0 extends sf0 {
     public static final int w = 0;
     public byte s;
 
-    public ao0(Context context, vsb vsbVar) {
-        super(context, vsbVar);
+    public ao0(Context context, ysb ysbVar) {
+        super(context, ysbVar);
         this.d.setTypeface(gl.o());
     }
 
@@ -25,13 +25,13 @@ public class ao0 extends sf0 {
         float f3;
         float f4;
         int i4 = 3;
-        if (ue6.a0) {
+        if (ve6.a0) {
             i = 5;
         } else {
             i = 3;
         }
-        this.c.setLayoutParams(rxe.d(40, 40.0f, i | 16, 57.0f, 0.0f, 57.0f, 0.0f));
-        boolean z = ue6.a0;
+        this.c.setLayoutParams(uxe.d(40, 40.0f, i | 16, 57.0f, 0.0f, 57.0f, 0.0f));
+        boolean z = ve6.a0;
         if (z) {
             i2 = 5;
         } else {
@@ -48,8 +48,8 @@ public class ao0 extends sf0 {
         } else {
             f2 = 20.0f;
         }
-        this.d.setLayoutParams(rxe.d(-1, -2.0f, i5, f, 0.0f, f2, 0.0f));
-        boolean z2 = ue6.a0;
+        this.d.setLayoutParams(uxe.d(-1, -2.0f, i5, f, 0.0f, f2, 0.0f));
+        boolean z2 = ve6.a0;
         if (z2) {
             i3 = 5;
         } else {
@@ -66,11 +66,11 @@ public class ao0 extends sf0 {
         } else {
             f4 = 20.0f;
         }
-        this.e.setLayoutParams(rxe.d(-1, -2.0f, i6, f3, 0.0f, f4, 0.0f));
-        if (ue6.a0) {
+        this.e.setLayoutParams(uxe.d(-1, -2.0f, i6, f3, 0.0f, f4, 0.0f));
+        if (ve6.a0) {
             i4 = 5;
         }
-        this.f.setLayoutParams(rxe.d(22, 22.0f, i4 | 16, 16.0f, 0.0f, 15.0f, 0.0f));
+        this.f.setLayoutParams(uxe.d(22, 22.0f, i4 | 16, 16.0f, 0.0f, 15.0f, 0.0f));
     }
 
     public int getSelectedType() {

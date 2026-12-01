@@ -33,7 +33,7 @@ public final class ff implements DialogInterface.OnDismissListener {
         e lastFragment;
         HashMap hashMap;
         HashMap hashMap2;
-        kzc kzcVar;
+        nzc nzcVar;
         byte b = this.a;
         Object obj = this.c;
         Object obj2 = this.b;
@@ -127,7 +127,7 @@ public final class ff implements DialogInterface.OnDismissListener {
                         lastFragment = actionBarLayout.getLastFragment();
                     }
                     try {
-                        String str2 = ue6.D0().B.c;
+                        String str2 = ve6.D0().B.c;
                         if (lastFragment != null) {
                             p31 b0 = p31.b0(lastFragment);
                             if (str2.equals("en")) {
@@ -150,7 +150,7 @@ public final class ff implements DialogInterface.OnDismissListener {
                             Q2.j();
                         }
                     } catch (Exception e) {
-                        zd4.g(e, true);
+                        ae4.g(e, true);
                     }
                     launchActivity.G0 = null;
                 } else if (hdVar == launchActivity.E0) {
@@ -159,15 +159,15 @@ public final class ff implements DialogInterface.OnDismissListener {
                     edit.putBoolean("proxy_enabled", false);
                     edit.commit();
                     ConnectionsManager.setProxySettings(false, null);
-                    kr7.e().k(281, new Object[0]);
+                    nr7.e().k(281, new Object[0]);
                     launchActivity.E0 = null;
                 }
                 launchActivity.D0.remove(hdVar);
                 return;
             case 11:
-                v47 v47Var = (v47) obj2;
+                w47 w47Var = (w47) obj2;
                 if (!((boolean[]) obj)[0]) {
-                    v47Var.Q();
+                    w47Var.Q();
                     return;
                 }
                 return;
@@ -179,18 +179,18 @@ public final class ff implements DialogInterface.OnDismissListener {
                 }
                 return;
             case 13:
-                k78 k78Var = (k78) obj;
+                n78 n78Var = (n78) obj;
                 if (!((boolean[]) obj2)[0]) {
-                    k78Var.a(Boolean.FALSE);
+                    n78Var.a(Boolean.FALSE);
                     return;
                 }
                 return;
             case 14:
-                t4a t4aVar = (t4a) obj2;
+                w4a w4aVar = (w4a) obj2;
                 if (!((boolean[]) obj)[0]) {
-                    t4aVar.a(true);
+                    w4aVar.a(true);
                 }
-                t4aVar.x = null;
+                w4aVar.x = null;
                 return;
             case 15:
                 ((boolean[]) obj2)[0] = true;
@@ -201,16 +201,16 @@ public final class ff implements DialogInterface.OnDismissListener {
                 }
                 return;
             case 16:
-                h9a h9aVar = (h9a) obj2;
+                k9a k9aVar = (k9a) obj2;
                 if (!((boolean[]) obj)[0]) {
-                    h9aVar.a(Boolean.FALSE, null);
+                    k9aVar.a(Boolean.FALSE, null);
                     return;
                 }
                 return;
             case 17:
-                ppc ppcVar = (ppc) obj2;
+                spc spcVar = (spc) obj2;
                 if (!((boolean[]) obj)[0]) {
-                    ppcVar.u0.b();
+                    spcVar.u0.b();
                     return;
                 }
                 return;
@@ -220,12 +220,12 @@ public final class ff implements DialogInterface.OnDismissListener {
                 e S = LaunchActivity.S();
                 if (S != null) {
                     if (user != null) {
-                        kzcVar = new kzc(user);
+                        nzcVar = new nzc(user);
                     } else {
-                        kzcVar = new kzc(wallettransactionpeeruser.address);
-                        kzcVar.z0(wallettransactionpeeruser.domain);
+                        nzcVar = new nzc(wallettransactionpeeruser.address);
+                        nzcVar.z0(wallettransactionpeeruser.domain);
                     }
-                    S.presentFragment(kzcVar);
+                    S.presentFragment(nzcVar);
                     return;
                 }
                 return;

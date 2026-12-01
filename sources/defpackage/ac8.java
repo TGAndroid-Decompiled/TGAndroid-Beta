@@ -1,85 +1,85 @@
 package defpackage;
 
-import android.content.Context;
+import android.animation.AnimatorSet;
+import android.graphics.Paint;
 import android.view.View;
-public final class ac8 extends sra {
-    public int m0;
-    public boolean n0;
-    public final cc8 o0;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class ac8 extends yx0 {
+    public static final int E1 = 0;
+    public n32 A1;
+    public final ArrayList B1;
+    public final ArrayList C1;
+    public final TLRPC.TL_userContact_old2 D1;
+    public final mi4 h1;
+    public final tb8 i1;
+    public final LinearLayout j1;
+    public final ub8 k1;
+    public final View l1;
+    public final View m1;
+    public final TextView n1;
+    public final e o1;
+    public boolean p1;
+    public final Paint q1;
+    public int r1;
+    public AnimatorSet s1;
+    public AnimatorSet t1;
+    public final int u1;
+    public final int v1;
+    public final int w1;
+    public final int x1;
+    public final int y1;
+    public final boolean z1;
 
-    public ac8(cc8 cc8Var, Context context) {
-        super(context, null);
-        this.o0 = cc8Var;
+    public ac8(org.telegram.ui.ActionBar.e r19, defpackage.mw2 r20, org.telegram.tgnet.TLRPC.User r21, android.net.Uri r22, java.io.File r23, java.lang.String r24, java.lang.String r25, java.lang.String r26, final defpackage.ysb r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ac8.<init>(org.telegram.ui.ActionBar.e, mw2, org.telegram.tgnet.TLRPC$User, android.net.Uri, java.io.File, java.lang.String, java.lang.String, java.lang.String, ysb):void");
     }
 
     @Override
-    public final void onLayout(boolean r11, int r12, int r13, int r14, int r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ac8.onLayout(boolean, int, int, int, int):void");
+    public final boolean A() {
+        return false;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        ac8 ac8Var;
-        int i3;
-        float f;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        setMeasuredDimension(size, size2);
-        int M = gl.M(20.0f);
-        int i4 = 0;
-        cc8 cc8Var = this.o0;
-        if (M >= 0) {
-            if (!gl.E) {
-                size2 -= cc8Var.P.getEmojiPadding();
-                i2 = View.MeasureSpec.makeMeasureSpec(size2, 1073741824);
+    public final void l0() {
+        super.l0();
+        try {
+            y0();
+        } catch (Exception e) {
+            ae4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void onStart() {
+        super.onStart();
+        h31.a((FrameLayout) this.b, new az((byte) 11));
+    }
+
+    @Override
+    public final void onStop() {
+        super.onStop();
+        h31.h((FrameLayout) this.b);
+    }
+
+    public final void y0() {
+        TextView textView = this.n1;
+        if (textView != null) {
+            int v0 = ctb.v0(ctb.Ji, this.H0);
+            if (!textView.isEnabled()) {
+                v0 &= Integer.MAX_VALUE;
             }
-        } else {
-            this.n0 = true;
-            cc8Var.P.k();
-            this.n0 = false;
-        }
-        int i5 = i2;
-        int childCount = getChildCount();
-        while (i4 < childCount) {
-            View childAt = this.getChildAt(i4);
-            if (childAt != null && childAt.getVisibility() != 8) {
-                tv3 tv3Var = cc8Var.P;
-                if (tv3Var != null && tv3Var.n(childAt)) {
-                    if (!gl.E && !gl.P1()) {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(childAt.getLayoutParams().height, 1073741824));
-                    } else if (gl.P1()) {
-                        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, 1073741824);
-                        if (gl.P1()) {
-                            f = 200.0f;
-                        } else {
-                            f = 320.0f;
-                        }
-                        childAt.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(Math.min(gl.M(f), this.getPaddingTop() + (size2 - gl.m)), 1073741824));
-                    } else {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(this.getPaddingTop() + (size2 - gl.m), 1073741824));
-                    }
-                } else {
-                    ac8Var = this;
-                    i3 = i;
-                    ac8Var.measureChildWithMargins(childAt, i3, 0, i5, 0);
-                    i4++;
-                    this = ac8Var;
-                    i = i3;
-                }
+            if (textView.getCurrentTextColor() != v0) {
+                textView.setTextColor(v0);
             }
-            ac8Var = this;
-            i3 = i;
-            i4++;
-            this = ac8Var;
-            i = i3;
         }
     }
 
-    @Override
-    public final void requestLayout() {
-        if (this.n0) {
-            return;
-        }
-        super.requestLayout();
+    public final void z0(boolean r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ac8.z0(boolean):void");
     }
 }

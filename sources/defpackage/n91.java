@@ -7,17 +7,17 @@ import android.text.Layout;
 import android.widget.TextView;
 public final class n91 extends TextView {
     public final Paint a;
-    public final vsb b;
+    public final ysb b;
 
-    public n91(Context context, vsb vsbVar) {
+    public n91(Context context, ysb ysbVar) {
         super(context);
-        this.b = vsbVar;
+        this.b = ysbVar;
         this.a = new Paint(1);
     }
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
-        int p1 = zsb.p1(0.8f, zsb.v0(zsb.z6, this.b));
+        int p1 = ctb.p1(0.8f, ctb.v0(ctb.z6, this.b));
         Paint paint = this.a;
         paint.setColor(p1);
         paint.setStyle(Paint.Style.STROKE);

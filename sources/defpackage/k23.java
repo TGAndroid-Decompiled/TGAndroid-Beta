@@ -8,7 +8,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class k23 extends pb9 {
+public final class k23 extends sb9 {
     public final l23 c;
 
     public k23(l23 l23Var) {
@@ -16,8 +16,8 @@ public final class k23 extends pb9 {
     }
 
     @Override
-    public final boolean D(vc9 vc9Var) {
-        if (vc9Var.f == 3) {
+    public final boolean D(yc9 yc9Var) {
+        if (yc9Var.f == 3) {
             return true;
         }
         return false;
@@ -50,49 +50,49 @@ public final class k23 extends pb9 {
     }
 
     @Override
-    public final void t(vc9 vc9Var, int i) {
+    public final void t(yc9 yc9Var, int i) {
         TLObject M0;
         String str;
         boolean z;
-        int i2 = vc9Var.f;
-        View view = vc9Var.a;
+        int i2 = yc9Var.f;
+        View view = yc9Var.a;
         boolean z2 = true;
         if (i2 == 3) {
             l23 l23Var = this.c;
             TLRPC.Peer peer = (TLRPC.Peer) l23Var.P1.get(i - 3);
-            long B1 = z77.B1(peer);
+            long B1 = a87.B1(peer);
             int i3 = (B1 > 0L ? 1 : (B1 == 0L ? 0 : -1));
             int i4 = l23Var.a;
             if (i3 > 0) {
                 M0 = fg7.s1(i4).X1(Long.valueOf(B1));
-                str = ue6.M0(2131742993, null);
+                str = ve6.M0(2131742993, null);
             } else {
                 M0 = fg7.s1(i4).M0(Long.valueOf(-B1));
                 str = null;
             }
-            ag5 ag5Var = (ag5) view;
+            bg5 bg5Var = (bg5) view;
             if (i != b() - 1) {
                 z = true;
             } else {
                 z = false;
             }
-            ag5Var.e(M0, null, str, z);
+            bg5Var.e(M0, null, str, z);
             if (peer != l23Var.U1) {
                 z2 = false;
             }
-            ag5Var.c(z2, false);
+            bg5Var.c(z2, false);
         } else if (i2 == 2) {
-            li5 li5Var = (li5) view;
-            li5Var.setTextSize(15.0f);
-            li5Var.setPadding(0, 0, 0, gl.M(2.0f));
-            li5Var.setText(ue6.M0(2131743087, null).replace(":", ""));
+            mi5 mi5Var = (mi5) view;
+            mi5Var.setTextSize(15.0f);
+            mi5Var.setPadding(0, 0, 0, gl.M(2.0f));
+            mi5Var.setText(ve6.M0(2131743087, null).replace(":", ""));
         } else if (i2 == 1) {
-            ((iqb) view).setText(gl.F2(gl.O2(ue6.M0(2131743074, null), zsb.L6, 0, new od2(this, (byte) 21), null), true, gl.M(1.0f), gl.M(1.0f)));
+            ((lqb) view).setText(gl.F2(gl.O2(ve6.M0(2131743074, null), ctb.L6, 0, new od2(this, (byte) 21), null), true, gl.M(1.0f), gl.M(1.0f)));
         }
     }
 
     @Override
-    public final vc9 x(ViewGroup viewGroup, int i) {
+    public final yc9 x(ViewGroup viewGroup, int i) {
         FrameLayout frameLayout;
         String a0;
         String a02;
@@ -108,45 +108,45 @@ public final class k23 extends pb9 {
                     imageView.setAutoRepeat(true);
                     imageView.f(2131624325, 112, 112, null);
                     imageView.d();
-                    u1Var.addView(imageView, rxe.t(112, 112, 49, 0, 24, 0, 0));
+                    u1Var.addView(imageView, uxe.t(112, 112, 49, 0, 24, 0, 0));
                     TextView textView = new TextView(context);
                     textView.setTypeface(gl.o());
                     if (z) {
-                        a0 = ue6.a0(null, null, 2131744552, new Object[0]);
+                        a0 = ve6.a0(null, null, 2131744552, new Object[0]);
                     } else {
-                        a0 = ue6.a0(null, null, 2131744549, new Object[0]);
+                        a0 = ve6.a0(null, null, 2131744549, new Object[0]);
                     }
                     textView.setText(a0);
                     textView.setTextSize(1, 20.0f);
-                    xtb.X(textView, zsb.G6, null);
-                    u1Var.addView(textView, rxe.t(-2, -2, 1, 0, 14, 0, 7));
+                    aub.X(textView, ctb.G6, null);
+                    u1Var.addView(textView, uxe.t(-2, -2, 1, 0, 14, 0, 7));
                     TextView textView2 = new TextView(context);
                     textView2.setTextSize(1, 14.0f);
                     textView2.setGravity(1);
-                    xtb.X(textView2, zsb.j5, null);
+                    aub.X(textView2, ctb.j5, null);
                     if (z) {
-                        a02 = ue6.a0(null, null, 2131743102, new Object[0]);
+                        a02 = ve6.a0(null, null, 2131743102, new Object[0]);
                     } else {
-                        a02 = ue6.a0(null, null, 2131742977, new Object[0]);
+                        a02 = ve6.a0(null, null, 2131742977, new Object[0]);
                     }
                     textView2.setText(a02);
                     textView2.setLineSpacing(textView2.getLineSpacingExtra(), textView2.getLineSpacingMultiplier() * 1.1f);
-                    u1Var.addView(textView2, rxe.t(-2, -2, 1, 28, 0, 28, 17));
+                    u1Var.addView(textView2, uxe.t(-2, -2, 1, 28, 0, 28, 17));
                     frameLayout = u1Var;
                 } else {
-                    frameLayout = new ag5(context, 1, 0, false);
+                    frameLayout = new bg5(context, 1, 0, false);
                 }
             } else {
-                frameLayout = new li5(context, 22);
+                frameLayout = new mi5(context, 22);
             }
         } else {
-            iqb iqbVar = new iqb(context);
-            xtb.h(zsb.a7, l23Var.H0, iqbVar);
-            iqbVar.setTopPadding(17);
-            iqbVar.setBottomPadding(17);
-            frameLayout = iqbVar;
+            lqb lqbVar = new lqb(context);
+            aub.h(ctb.a7, l23Var.H0, lqbVar);
+            lqbVar.setTopPadding(17);
+            lqbVar.setBottomPadding(17);
+            frameLayout = lqbVar;
         }
-        frameLayout.setLayoutParams(new hc9(-1, -2));
-        return new vc9(frameLayout);
+        frameLayout.setLayoutParams(new kc9(-1, -2));
+        return new yc9(frameLayout);
     }
 }

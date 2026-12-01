@@ -1,29 +1,43 @@
 package defpackage;
 
+import android.content.pm.PackageInfo;
+import android.os.Build;
 import java.lang.reflect.InvocationTargetException;
-import org.chromium.support_lib_boundary.WebViewProviderFactoryBoundaryInterface;
-public abstract class r4d {
-    public static final t4d a;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public final class r4d extends co {
+    public final Pattern d;
 
-    static {
-        t4d tk2Var;
-        try {
-            tk2Var = new nu8((WebViewProviderFactoryBoundaryInterface) bz0.a(WebViewProviderFactoryBoundaryInterface.class, q8f.a()), (byte) 23);
-        } catch (ClassNotFoundException unused) {
-            tk2Var = new tk2((byte) 2);
-        } catch (IllegalAccessException e) {
-            e = e;
-            nmb.h(e);
-            return;
-        } catch (NoSuchMethodException e2) {
-            e = e2;
-            nmb.h(e);
-            return;
-        } catch (InvocationTargetException e3) {
-            e = e3;
-            nmb.h(e);
-            return;
+    public r4d() {
+        super("ALGORITHMIC_DARKENING", "ALGORITHMIC_DARKENING");
+        this.d = Pattern.compile("\\A\\d+");
+    }
+
+    @Override
+    public final boolean b() {
+        int i;
+        PackageInfo packageInfo;
+        boolean b = super.b();
+        if (b && (i = Build.VERSION.SDK_INT) < 29) {
+            boolean z = q4d.a;
+            if (i >= 26) {
+                packageInfo = qt5.c();
+            } else {
+                try {
+                    packageInfo = q4d.b();
+                } catch (ClassNotFoundException | IllegalAccessException | NoSuchMethodException | InvocationTargetException unused) {
+                    packageInfo = null;
+                }
+            }
+            if (packageInfo == null) {
+                return false;
+            }
+            Matcher matcher = this.d.matcher(packageInfo.versionName);
+            if (!matcher.find() || Integer.parseInt(packageInfo.versionName.substring(matcher.start(), matcher.end())) < 105) {
+                return false;
+            }
+            return true;
         }
-        a = tk2Var;
+        return b;
     }
 }

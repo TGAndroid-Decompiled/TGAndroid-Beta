@@ -1,20 +1,22 @@
 package defpackage;
 
+import android.content.Context;
+import org.telegram.tgnet.TLObject;
 import org.telegram.ui.PhotoViewer;
-public final class qf8 implements Runnable {
-    public final PhotoViewer a;
+public final class qf8 extends t9b {
+    public final rf8 m2;
 
-    public qf8(PhotoViewer photoViewer) {
-        this.a = photoViewer;
+    public qf8(rf8 rf8Var, Context context, Object obj, TLObject tLObject, ysb ysbVar) {
+        super(context, obj, tLObject, ysbVar);
+        this.m2 = rf8Var;
     }
 
     @Override
-    public final void run() {
-        PhotoViewer photoViewer = this.a;
-        z77 z77Var = photoViewer.S4;
-        if (z77Var == null) {
-            return;
+    public final void dismiss() {
+        super.dismiss();
+        PhotoViewer photoViewer = this.m2.b;
+        if (photoViewer.U3 == this) {
+            photoViewer.U3 = null;
         }
-        ud4.H(z77Var.K1).d0(photoViewer.S4.F0(), true, false);
     }
 }

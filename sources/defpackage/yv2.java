@@ -64,7 +64,7 @@ public final class yv2 implements RequestDelegate {
                 pw2Var2.n0++;
                 if (tL_error == null) {
                     if (r11.a) {
-                        zd4.b("contacts imported");
+                        ae4.b("contacts imported");
                     }
                     TLRPC.TL_contacts_importedContacts tL_contacts_importedContacts = (TLRPC.TL_contacts_importedContacts) tLObject;
                     if (!tL_contacts_importedContacts.retry_contacts.isEmpty()) {
@@ -78,7 +78,7 @@ public final class yv2 implements RequestDelegate {
                         i2 = 0;
                         zArr[0] = z;
                         if (r11.a) {
-                            zd4.b("result has retry contacts");
+                            ae4.b("result has retry contacts");
                         }
                     } else {
                         z = true;
@@ -114,7 +114,7 @@ public final class yv2 implements RequestDelegate {
                     i = i7;
                     zArr[i] = true;
                     if (r11.a) {
-                        jm9.r(tL_error.text, new StringBuilder("import contacts error "));
+                        mm9.r(tL_error.text, new StringBuilder("import contacts error "));
                     }
                 }
                 if (pw2Var.n0 == i3) {
@@ -122,7 +122,7 @@ public final class yv2 implements RequestDelegate {
                         boolean z5 = i;
                         pw2Var.getMessagesStorage().a1(hashMap, z5, z5);
                     }
-                    Utilities.d.c(new rt6(pw2Var, hashMap3, hashMap2, z2, hashMap4, arrayList, hashMap5, zArr));
+                    Utilities.d.c(new st6(pw2Var, hashMap3, hashMap2, z2, hashMap4, arrayList, hashMap5, zArr));
                     return;
                 }
                 return;
@@ -130,14 +130,14 @@ public final class yv2 implements RequestDelegate {
                 int i9 = this.c;
                 Bundle bundle = (Bundle) this.m;
                 String str = LaunchActivity.C1;
-                gl.d3(new l36((LaunchActivity) this.d, (tj5) this.e, tLObject, this.b, (Long) this.f, (x01) this.g, (Long) this.h, (Integer) this.i, (Integer) this.j, (byte[]) this.k, (e) this.l, i9, bundle));
+                gl.d3(new m36((LaunchActivity) this.d, (uj5) this.e, tLObject, this.b, (Long) this.f, (x01) this.g, (Long) this.h, (Integer) this.i, (Integer) this.j, (byte[]) this.k, (e) this.l, i9, bundle));
                 return;
         }
     }
 
-    public yv2(LaunchActivity launchActivity, tj5 tj5Var, boolean z, Long l, x01 x01Var, Long l2, Integer num, Integer num2, byte[] bArr, e eVar, int i, Bundle bundle) {
+    public yv2(LaunchActivity launchActivity, uj5 uj5Var, boolean z, Long l, x01 x01Var, Long l2, Integer num, Integer num2, byte[] bArr, e eVar, int i, Bundle bundle) {
         this.d = launchActivity;
-        this.e = tj5Var;
+        this.e = uj5Var;
         this.b = z;
         this.f = l;
         this.g = x01Var;

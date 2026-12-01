@@ -1,6 +1,11 @@
 package defpackage;
 
-import android.os.IInterface;
-public interface co5 extends IInterface {
-    public static final String h = "android$support$v4$os$IResultReceiver".replace('$', '.');
+import android.os.IBinder;
+public final class co5 implements do5 {
+    public IBinder a;
+
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
+    }
 }

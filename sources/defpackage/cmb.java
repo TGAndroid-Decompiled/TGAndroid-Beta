@@ -1,7 +1,8 @@
 package defpackage;
 
-import android.content.BroadcastReceiver;
-public abstract class cmb extends BroadcastReceiver {
-    public static final int a = 0;
-    public static final int b = 0;
+import android.media.MediaRouter2;
+public abstract class cmb {
+    public static boolean a(MediaRouter2 mediaRouter2) {
+        return mediaRouter2.showSystemOutputSwitcher();
+    }
 }

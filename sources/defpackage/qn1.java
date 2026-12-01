@@ -1,5 +1,5 @@
 package defpackage;
-public final class qn1 implements oi7 {
+public final class qn1 implements pi7 {
     public final byte a;
     public final ov1 b;
 

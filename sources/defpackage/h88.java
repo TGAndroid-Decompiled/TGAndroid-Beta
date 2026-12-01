@@ -1,192 +1,63 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-public final class h88 extends Drawable {
-    public static final int j = 0;
-    public float a = gl.O(10.6665f);
-    public final boolean b;
-    public Paint c;
-    public final Paint d;
-    public final Paint e;
-    public final Paint f;
-    private final Path g;
-    private final Path h;
-    public final tl i;
+import android.content.Context;
+import android.widget.LinearLayout;
+import java.util.HashSet;
+import org.telegram.ui.ActionBar.e;
+public final class h88 extends LinearLayout implements vsb {
+    public final t96 a;
+    public final t96 b;
+    public final j88 c;
 
-    public h88(int i, int i2, int i3, long j2) {
-        Paint paint = new Paint(1);
-        this.d = paint;
-        Paint paint2 = new Paint(1);
-        this.e = paint2;
-        Paint paint3 = new Paint(1);
-        this.f = paint3;
-        this.g = new Path();
-        this.h = new Path();
-        this.b = i3 != i;
-        paint.setColor(i);
-        paint2.setColor(i2);
-        paint3.setColor(i3);
-        d();
-        tl tlVar = new tl(gl.M(14.0f), null);
-        this.i = tlVar;
-        tlVar.j(j2, false);
-    }
-
-    public static h88 a(int i, int i2) {
-        vf7 vf7Var = null;
-        if (i2 < 7) {
-            int[] iArr = zsb.r8;
-            return new h88(zsb.w0(null, iArr[i2], false), zsb.w0(null, iArr[i2], false), zsb.w0(null, iArr[i2], false));
-        }
-        wf7 wf7Var = fg7.s1(i).F3;
-        if (wf7Var != null) {
-            vf7Var = wf7Var.d(i2);
-        }
-        return b(vf7Var, false);
-    }
-
-    public static h88 b(vf7 vf7Var, boolean z) {
-        int g;
+    public h88(j88 j88Var, Context context) {
+        super(context);
+        ysb ysbVar;
         int i;
-        if (vf7Var == null) {
-            return new h88(0, 0, 0);
-        }
-        int f = vf7Var.f();
-        if (z && !vf7Var.o(zsb.I.o())) {
-            g = vf7Var.f();
+        ysb ysbVar2;
+        this.c = j88Var;
+        setOrientation(1);
+        int i2 = ctb.d6;
+        q88 q88Var = j88Var.q0;
+        aub.h(i2, q88Var.getResourceProvider(), this);
+        ne0 ne0Var = new ne0(getContext());
+        ne0Var.setImageDrawable(new r69(2131624316, gl.M(120.0f), gl.M(120.0f)));
+        addView(ne0Var, uxe.t(120, 120, 1, 0, 6, 0, 0));
+        Context context2 = getContext();
+        int i3 = ctb.y6;
+        ysbVar = ((e) q88Var).resourceProvider;
+        t96 a = u5f.a(context2, 14.0f, i3, false, ysbVar);
+        this.a = a;
+        a.setGravity(17);
+        if (!j88Var.n0) {
+            i = 2131750033;
         } else {
-            g = vf7Var.g();
+            i = 2131750032;
         }
-        if (z) {
-            i = vf7Var.f();
-        } else {
-            i = vf7Var.i();
-        }
-        return new h88(f, g, i);
-    }
-
-    public static h88 c(int i, int i2) {
-        vf7 d;
-        wf7 wf7Var = fg7.s1(i).G3;
-        if (wf7Var == null) {
-            d = null;
-        } else {
-            d = wf7Var.d(i2);
-        }
-        return b(d, true);
-    }
-
-    public final void d() {
-        this.h.rewind();
-        Path path = this.h;
-        float f = this.a;
-        path.addCircle(f, f, f, Path.Direction.CW);
-        this.g.rewind();
-        this.g.moveTo(this.a * 2.0f, 0.0f);
-        Path path2 = this.g;
-        float f2 = this.a;
-        path2.lineTo(f2 * 2.0f, f2 * 2.0f);
-        this.g.lineTo(0.0f, this.a * 2.0f);
-        this.g.close();
+        a.setText(ve6.M0(i, null));
+        addView(a, uxe.t(-1, -2, 1, 64, 8, 64, 8));
+        Context context3 = getContext();
+        int i4 = ctb.Xc;
+        ysbVar2 = ((e) q88Var).resourceProvider;
+        t96 a2 = u5f.a(context3, 14.0f, i4, false, ysbVar2);
+        this.b = a2;
+        a2.setGravity(17);
+        a2.setText(gl.G2(gl.O2(ve6.M0(2131750034, null), -1, 0, new a78(this, (byte) 3), null), true, gl.M(2.6666667f), gl.M(1.33f), 1.0f, 2131232249));
+        addView(a2, uxe.t(-1, -2, 1, 32, 4, 32, 24));
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        canvas.translate(getBounds().centerX() - this.a, getBounds().centerY() - this.a);
-        Paint paint = this.c;
-        if (paint != null) {
-            float f = this.a;
-            canvas.drawCircle(f, f, f, paint);
-        }
-        canvas.clipPath(this.h);
-        canvas.drawPaint(this.d);
-        canvas.drawPath(this.g, this.e);
-        if (this.b) {
-            RectF rectF = gl.P;
-            rectF.set(this.a - gl.M(3.66f), this.a - gl.M(3.66f), this.a + gl.M(3.66f), this.a + gl.M(3.66f));
-            float f2 = this.a;
-            canvas.rotate(45.0f, f2, f2);
-            canvas.drawRoundRect(rectF, gl.M(2.33f), gl.M(2.33f), this.f);
-        }
-        canvas.restore();
-        tl tlVar = this.i;
-        if (tlVar != null) {
-            int M = gl.M(14.0f) / 2;
-            tlVar.setBounds(getBounds().centerX() - M, getBounds().centerY() - M, getBounds().centerX() + M, getBounds().centerY() + M);
-            tlVar.draw(canvas);
-        }
-    }
-
-    public final void e(View view) {
-        tl tlVar = this.i;
-        if (view == null) {
-            if (tlVar != null) {
-                tlVar.b();
-                tlVar.l(null);
-                return;
-            }
-            return;
-        }
-        if (tlVar != null) {
-            tlVar.l(view);
-        }
-        view.addOnAttachStateChangeListener(new wc(this, (byte) 13));
-    }
-
-    public final void f(float f, int i) {
-        if (this.c == null) {
-            Paint paint = new Paint(1);
-            this.c = paint;
-            paint.setStyle(Paint.Style.STROKE);
-        }
-        this.c.setStrokeWidth(f);
-        this.c.setColor(i);
+    public final void updateColors() {
+        q88 q88Var = this.c.q0;
+        setBackgroundColor(q88Var.getThemedColor(ctb.d6));
+        this.a.setTextColor(q88Var.getThemedColor(ctb.y6));
+        int i = ctb.Xc;
+        int themedColor = q88Var.getThemedColor(i);
+        t96 t96Var = this.b;
+        t96Var.setTextColor(themedColor);
+        t96Var.setLinkTextColor(q88Var.getThemedColor(i));
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        return (int) (this.a * 2.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return (int) (this.a * 2.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-    }
-
-    public h88(int i, int i2, int i3) {
-        Paint paint = new Paint(1);
-        this.d = paint;
-        Paint paint2 = new Paint(1);
-        this.e = paint2;
-        Paint paint3 = new Paint(1);
-        this.f = paint3;
-        this.g = new Path();
-        this.h = new Path();
-        this.b = i3 != i;
-        paint.setColor(i);
-        paint2.setColor(i2);
-        paint3.setColor(i3);
-        this.i = null;
-        d();
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,57 +1,219 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PointF;
-import android.view.View;
-public class nsa extends b86 {
-    public final q53 r;
-    public int s;
-    public float t;
+import java.util.AbstractMap;
+import java.util.AbstractSet;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.SortedMap;
+import java.util.TreeMap;
+public final class nsa extends AbstractMap {
+    public static final int f = 0;
+    public List a;
+    public Map b;
+    public boolean c;
+    public volatile ks d;
+    public Map e;
 
-    public nsa(Context context) {
-        super(context);
-        this.r = q53.f;
-        this.t = 1.0f;
+    public static nsa g() {
+        ?? abstractMap = new AbstractMap();
+        abstractMap.a = Collections.EMPTY_LIST;
+        Map map = Collections.EMPTY_MAP;
+        abstractMap.b = map;
+        abstractMap.e = map;
+        return abstractMap;
     }
 
-    @Override
-    public final void g(View view, qc9 qc9Var) {
-        int j = j(o(), view);
-        int k = k(p(), view);
-        int m = m((int) Math.sqrt((k * k) + (j * j)));
-        if (m > 0) {
-            qc9Var.b(-j, -k, m, this.r);
+    public final int b(Comparable comparable) {
+        int i;
+        int size = this.a.size();
+        int i2 = size - 1;
+        if (i2 >= 0) {
+            int compareTo = comparable.compareTo(((osa) this.a.get(i2)).a);
+            if (compareTo > 0) {
+                i = size + 1;
+                return -i;
+            } else if (compareTo == 0) {
+                return i2;
+            }
         }
-        gl.e3(new wj6(this, (byte) 28), Math.max(0, m));
+        int i3 = 0;
+        while (i3 <= i2) {
+            int i4 = (i3 + i2) / 2;
+            int compareTo2 = comparable.compareTo(((osa) this.a.get(i4)).a);
+            if (compareTo2 < 0) {
+                i2 = i4 - 1;
+            } else if (compareTo2 > 0) {
+                i3 = i4 + 1;
+            } else {
+                return i4;
+            }
+        }
+        i = i3 + 1;
+        return -i;
     }
 
-    @Override
-    public final int k(int i, View view) {
-        return super.k(i, view) - this.s;
-    }
-
-    @Override
-    public final int m(int i) {
-        return Math.round(Math.min(super.m(i), 500) * this.t);
-    }
-
-    @Override
-    public final int n(int i) {
-        return Math.round(Math.min(super.n(i), 150) * this.t);
-    }
-
-    @Override
-    public final void q(qc9 qc9Var) {
-        PointF a = a(this.a);
-        if (a != null && (a.x != 0.0f || a.y != 0.0f)) {
-            rc9.b(a);
-            this.k = a;
-            this.o = (int) (a.x * 10000.0f);
-            this.p = (int) (a.y * 10000.0f);
-            qc9Var.b((int) (this.o * 1.2f), (int) (this.p * 1.2f), (int) (n(10000) * 1.2f), this.r);
+    public final void c() {
+        if (!this.c) {
             return;
         }
-        qc9Var.d = this.a;
-        h();
+        s5d.b();
+    }
+
+    @Override
+    public final void clear() {
+        c();
+        if (!this.a.isEmpty()) {
+            this.a.clear();
+        }
+        if (!this.b.isEmpty()) {
+            this.b.clear();
+        }
+    }
+
+    @Override
+    public final boolean containsKey(Object obj) {
+        Comparable comparable = (Comparable) obj;
+        if (b(comparable) < 0 && !this.b.containsKey(comparable)) {
+            return false;
+        }
+        return true;
+    }
+
+    public final Map.Entry d(int i) {
+        return (Map.Entry) this.a.get(i);
+    }
+
+    public final Set e() {
+        if (this.b.isEmpty()) {
+            return Collections.EMPTY_SET;
+        }
+        return this.b.entrySet();
+    }
+
+    @Override
+    public final Set entrySet() {
+        if (this.d == null) {
+            this.d = new ks(this, (byte) 1);
+        }
+        return this.d;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (!(obj instanceof nsa)) {
+                return super.equals(obj);
+            }
+            nsa nsaVar = (nsa) obj;
+            int size = size();
+            if (size == nsaVar.size()) {
+                int size2 = this.a.size();
+                if (size2 != nsaVar.a.size()) {
+                    return ((AbstractSet) entrySet()).equals(nsaVar.entrySet());
+                }
+                for (int i = 0; i < size2; i++) {
+                    if (d(i).equals(nsaVar.d(i))) {
+                    }
+                }
+                if (size2 != size) {
+                    return this.b.equals(nsaVar.b);
+                }
+                return true;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final SortedMap f() {
+        c();
+        if (this.b.isEmpty() && !(this.b instanceof TreeMap)) {
+            TreeMap treeMap = new TreeMap();
+            this.b = treeMap;
+            this.e = treeMap.descendingMap();
+        }
+        return (SortedMap) this.b;
+    }
+
+    @Override
+    public final Object get(Object obj) {
+        Comparable comparable = (Comparable) obj;
+        int b = b(comparable);
+        if (b >= 0) {
+            return ((osa) this.a.get(b)).b;
+        }
+        return this.b.get(comparable);
+    }
+
+    @Override
+    public final Object put(Comparable comparable, Object obj) {
+        c();
+        int b = b(comparable);
+        if (b >= 0) {
+            return ((osa) this.a.get(b)).setValue(obj);
+        }
+        c();
+        if (this.a.isEmpty() && !(this.a instanceof ArrayList)) {
+            this.a = new ArrayList(16);
+        }
+        int i = -(b + 1);
+        if (i >= 16) {
+            return f().put(comparable, obj);
+        }
+        if (this.a.size() == 16) {
+            osa osaVar = (osa) this.a.remove(15);
+            f().put(osaVar.a, osaVar.b);
+        }
+        this.a.add(i, new osa(this, comparable, obj));
+        return null;
+    }
+
+    @Override
+    public final int hashCode() {
+        int size = this.a.size();
+        int i = 0;
+        for (int i2 = 0; i2 < size; i2++) {
+            i += ((osa) this.a.get(i2)).hashCode();
+        }
+        if (this.b.size() > 0) {
+            return this.b.hashCode() + i;
+        }
+        return i;
+    }
+
+    public final Object i(int i) {
+        c();
+        Object obj = ((osa) this.a.remove(i)).b;
+        if (!this.b.isEmpty()) {
+            Iterator it = f().entrySet().iterator();
+            List list = this.a;
+            Map.Entry entry = (Map.Entry) it.next();
+            list.add(new osa(this, (Comparable) entry.getKey(), entry.getValue()));
+            it.remove();
+        }
+        return obj;
+    }
+
+    @Override
+    public final Object remove(Object obj) {
+        c();
+        Comparable comparable = (Comparable) obj;
+        int b = b(comparable);
+        if (b >= 0) {
+            return i(b);
+        }
+        if (this.b.isEmpty()) {
+            return null;
+        }
+        return this.b.remove(comparable);
+    }
+
+    @Override
+    public final int size() {
+        return this.b.size() + this.a.size();
     }
 }

@@ -1,45 +1,29 @@
 package defpackage;
 
-import android.view.View;
-public final class nnc implements fb9, gb9 {
-    public final tnc a;
+import android.content.Context;
+public final class nnc extends wnc {
+    public final xnc u0;
 
-    public nnc(tnc tncVar) {
-        this.a = tncVar;
+    public nnc(xnc xncVar, Context context, boolean z, int i, ysb ysbVar) {
+        super(i, ysbVar, context, z);
+        this.u0 = xncVar;
     }
 
     @Override
-    public final boolean c(int i, View view) {
-        jhc jhcVar = this.a.b;
-        if (jhcVar == null) {
-            return false;
+    public final void f(float f, int i, int i2) {
+        int i3;
+        boolean z;
+        super.f(f, i, i2);
+        if (f <= 0.5f) {
+            i3 = i;
+        } else {
+            i3 = i2;
         }
-        return ((Boolean) jhcVar.g(Integer.valueOf(((rnc) view).a.a), view)).booleanValue();
-    }
-
-    @Override
-    public final boolean f0(View view) {
-        return false;
-    }
-
-    @Override
-    public final void h(float f, float f2, int i, View view) {
-        tnc tncVar = this.a;
-        snc sncVar = tncVar.E;
-        if (sncVar == null || sncVar.b()) {
-            rnc rncVar = (rnc) view;
-            if (i == tncVar.G && tncVar.E != null) {
-                return;
-            }
-            jhc jhcVar = tncVar.m0;
-            if (jhcVar != null && ((Boolean) jhcVar.g(Integer.valueOf(rncVar.a.a), Integer.valueOf(i))).booleanValue()) {
-                return;
-            }
-            tncVar.e(rncVar.a.a, i);
+        if (i < i2) {
+            z = true;
+        } else {
+            z = false;
         }
-    }
-
-    @Override
-    public final void H(View view, float f, float f2) {
+        this.u0.z(i3, z);
     }
 }

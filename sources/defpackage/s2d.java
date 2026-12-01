@@ -1,45 +1,116 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-public final class s2d implements View.OnClickListener {
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import org.telegram.ui.m;
+import org.telegram.ui.o;
+public final class s2d implements TextWatcher {
     public final byte a;
-    public final Object b;
+    public final ViewGroup b;
 
-    public s2d(Object obj, byte b) {
+    public s2d(ViewGroup viewGroup, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = viewGroup;
     }
 
     @Override
-    public final void onClick(View view) {
-        float f;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
+    public final void afterTextChanged(Editable editable) {
+        boolean z;
+        switch (this.a) {
             case 0:
-                t2d t2dVar = (t2d) obj;
-                vh2 vh2Var = t2dVar.a;
-                vh2Var.c(!vh2Var.b(), true);
-                t2dVar.c.setEnabled(t2dVar.a.b());
-                ViewPropertyAnimator animate = t2dVar.c.animate();
-                if (t2dVar.a.b()) {
-                    f = 1.0f;
+                vt vtVar = (vt) this.b;
+                ImageView imageView = vtVar.K;
+                if (editable.length() > 0 && vtVar.U) {
+                    z = true;
                 } else {
-                    f = 0.5f;
+                    z = false;
                 }
-                animate.alpha(f).start();
+                gl.Q3(imageView, z, true);
+                String obj = editable.toString();
+                o oVar = vtVar.C0;
+                String lowerCase = obj.toLowerCase();
+                mi7 mi7Var = oVar.X0;
+                if (mi7Var != null) {
+                    gl.r(mi7Var);
+                    oVar.X0 = null;
+                }
+                if (TextUtils.isEmpty(lowerCase)) {
+                    oVar.F.clear();
+                    oVar.G = lowerCase;
+                    oVar.v0[0].c.E.clear();
+                    oVar.b0(false);
+                    boolean e = oVar.v0[0].e();
+                    m[] mVarArr = oVar.v0;
+                    if (e) {
+                        if (mVarArr[0].getWebView() != null) {
+                            yv0 webView = oVar.v0[0].getWebView();
+                            webView.J = new ws(oVar, (byte) 7);
+                            webView.findAllAsync("");
+                            oVar.f0();
+                        }
+                    } else {
+                        mVarArr[0].b.l1();
+                        oVar.U(0);
+                    }
+                    oVar.Y0 = -1;
+                    return;
+                }
+                int i = oVar.Y0 + 1;
+                oVar.Y0 = i;
+                if (oVar.v0[0].e()) {
+                    oVar.b0(true);
+                    if (oVar.v0[0].getWebView() != null) {
+                        yv0 webView2 = oVar.v0[0].getWebView();
+                        webView2.J = new ws(oVar, (byte) 7);
+                        webView2.findAllAsync(lowerCase);
+                        oVar.f0();
+                        return;
+                    }
+                    return;
+                }
+                mi7 mi7Var2 = new mi7(oVar, lowerCase, i, (byte) 3);
+                oVar.X0 = mi7Var2;
+                gl.e3(mi7Var2, 400L);
                 return;
             default:
-                z71 z71Var = (z71) obj;
-                switch (z71Var.f) {
-                    case 0:
-                        ((a81) z71Var.h).r.G.m(null, (o71) z71Var.getTag(), true);
-                        return;
-                    default:
-                        ((f81) z71Var.h).n.G.m(null, (o71) z71Var.getTag(), true);
-                        return;
-                }
+                return;
         }
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        switch (this.a) {
+            case 0:
+                return;
+            default:
+                bk6 bk6Var = (bk6) this.b;
+                oj6 oj6Var = bk6Var.u0;
+                if (bk6Var.t0) {
+                    bk6Var.removeCallbacks(oj6Var);
+                    oj6Var.run();
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(Editable editable) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

@@ -1,115 +1,254 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.HashMap;
-import java.util.Map;
-public abstract class kha {
-    public static final Map a;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class kha extends Drawable implements ly, jr7 {
+    public final Paint a;
+    public final Paint b;
+    public final ImageReceiver c;
+    public final ImageReceiver d;
+    public int e;
+    public final vl[] f;
+    public final spb h;
+    public final RectF n;
+    public final boolean r;
+    public final lm s;
+    public boolean w;
+    public boolean x;
+    public u69 y;
 
-    static {
-        HashMap hashMap = new HashMap();
-        HashMap hashMap2 = new HashMap();
-        hashMap2.put("vertex", "precision highp float;uniform mat4 mvpMatrix;attribute vec4 inPosition;attribute vec2 inTexcoord;attribute float alpha;varying vec2 varTexcoord;varying float varIntensity;void main (void) {   gl_Position = mvpMatrix * inPosition;   varTexcoord = inTexcoord;   varIntensity = alpha;}");
-        hashMap2.put("fragment", "precision highp float;varying vec2 varTexcoord;varying float varIntensity;uniform sampler2D texture;void main (void) {   gl_FragColor = vec4(1, 1, 1, varIntensity * texture2D(texture, varTexcoord.st, 0.0).r);}");
-        hashMap2.put("attributes", new String[]{"inPosition", "inTexcoord", "alpha"});
-        hashMap2.put("uniforms", new String[]{"mvpMatrix", "texture"});
-        hashMap.put("brush", DesugarCollections.unmodifiableMap(hashMap2));
-        HashMap hashMap3 = new HashMap();
-        hashMap3.put("vertex", "precision highp float;uniform mat4 mvpMatrix;attribute vec4 inPosition;attribute vec2 inTexcoord;varying vec2 varTexcoord;void main (void) {   gl_Position = mvpMatrix * inPosition;   varTexcoord = inTexcoord;}");
-        hashMap3.put("fragment", "precision highp float;varying vec2 varTexcoord;uniform sampler2D texture;void main (void) {   gl_FragColor = texture2D(texture, varTexcoord.st, 0.0);   gl_FragColor.rgb *= gl_FragColor.a;}");
-        hashMap3.put("attributes", new String[]{"inPosition", "inTexcoord"});
-        hashMap3.put("uniforms", new String[]{"mvpMatrix", "texture", "alpha"});
-        hashMap.put("blit", DesugarCollections.unmodifiableMap(hashMap3));
-        HashMap hashMap4 = new HashMap();
-        hashMap4.put("vertex", "precision highp float;uniform mat4 mvpMatrix;attribute vec4 inPosition;attribute vec2 inTexcoord;varying vec2 varTexcoord;void main (void) {   gl_Position = mvpMatrix * inPosition;   varTexcoord = inTexcoord;}");
-        hashMap4.put("fragment", "precision highp float;varying vec2 varTexcoord;uniform sampler2D texture;uniform sampler2D mask;uniform float preview;void main (void) {   gl_FragColor = texture2D(texture, varTexcoord.st, 0.0) * (preview + (1.0 - preview) * texture2D(mask, varTexcoord.st, 0.0).a);   gl_FragColor.rgb *= gl_FragColor.a;}");
-        hashMap4.put("attributes", new String[]{"inPosition", "inTexcoord"});
-        hashMap4.put("uniforms", new String[]{"mvpMatrix", "texture", "mask", "alpha", "preview"});
-        hashMap.put("maskingBlit", DesugarCollections.unmodifiableMap(hashMap4));
-        HashMap hashMap5 = new HashMap();
-        hashMap5.put("vertex", "precision highp float;uniform mat4 mvpMatrix;attribute vec4 inPosition;attribute vec2 inTexcoord;varying vec2 varTexcoord;void main (void) {   gl_Position = mvpMatrix * inPosition;   varTexcoord = inTexcoord;}");
-        hashMap5.put("fragment", "precision highp float;varying vec2 varTexcoord;uniform sampler2D texture;uniform sampler2D otexture;uniform sampler2D mask;uniform vec4 color;void main (void) {   vec4 dst = texture2D(texture, varTexcoord.st, 0.0);   float srcAlpha = color.a * texture2D(mask, varTexcoord.st, 0.0).a;   float outAlpha = srcAlpha + dst.a * (1.0 - srcAlpha);   gl_FragColor.rgb = (color.rgb * srcAlpha + dst.rgb * dst.a * (1.0 - srcAlpha));   gl_FragColor.a = outAlpha;}");
-        hashMap5.put("attributes", new String[]{"inPosition", "inTexcoord"});
-        hashMap5.put("uniforms", new String[]{"mvpMatrix", "texture", "mask", "color"});
-        hashMap.put("blitWithMask", DesugarCollections.unmodifiableMap(hashMap5));
-        HashMap hashMap6 = new HashMap();
-        hashMap6.put("vertex", "precision highp float;uniform mat4 mvpMatrix;attribute vec4 inPosition;attribute vec2 inTexcoord;varying vec2 varTexcoord;void main (void) {   gl_Position = mvpMatrix * inPosition;   varTexcoord = inTexcoord;}");
-        hashMap6.put("fragment", "precision highp float;varying vec2 varTexcoord;uniform sampler2D texture;uniform sampler2D otexture;uniform sampler2D mask;uniform vec4 color;uniform float preview;void main (void) {   vec4 dst = texture2D(texture, varTexcoord.st, 0.0);   float srcAlpha = color.a * texture2D(mask, varTexcoord.st, 0.0).a;   float outAlpha = srcAlpha + dst.a * (1.0 - srcAlpha);   gl_FragColor = texture2D(otexture, varTexcoord.st, 0.0) * (preview + (1.0 - preview) * outAlpha);   gl_FragColor.rgb *= gl_FragColor.a;}");
-        hashMap6.put("attributes", new String[]{"inPosition", "inTexcoord"});
-        hashMap6.put("uniforms", new String[]{"mvpMatrix", "otexture", "texture", "mask", "color", "preview"});
-        hashMap.put("blitWithMask_masking", DesugarCollections.unmodifiableMap(hashMap6));
-        HashMap hashMap7 = new HashMap();
-        hashMap7.put("vertex", "precision highp float;uniform mat4 mvpMatrix;attribute vec4 inPosition;attribute vec2 inTexcoord;varying vec2 varTexcoord;void main (void) {   gl_Position = mvpMatrix * inPosition;   varTexcoord = inTexcoord;}");
-        hashMap7.put("fragment", "precision highp float;varying vec2 varTexcoord;uniform sampler2D texture;uniform sampler2D mask;uniform vec4 color;void main(void) {   vec4 dst = texture2D(texture, varTexcoord.st, 0.0);   float srcAlpha = color.a * texture2D(mask, varTexcoord.st, 0.0).a;   float outAlpha = srcAlpha + dst.a * (1.0 - srcAlpha);   gl_FragColor.rgb = (color.rgb * srcAlpha + dst.rgb * dst.a * (1.0 - srcAlpha)) / outAlpha;   gl_FragColor.a = outAlpha;}");
-        hashMap7.put("attributes", new String[]{"inPosition", "inTexcoord"});
-        hashMap7.put("uniforms", new String[]{"mvpMatrix", "texture", "mask", "color"});
-        hashMap.put("compositeWithMask", DesugarCollections.unmodifiableMap(hashMap7));
-        HashMap hashMap8 = new HashMap();
-        hashMap8.put("vertex", "precision highp float;uniform mat4 mvpMatrix;attribute vec4 inPosition;attribute vec2 inTexcoord;varying vec2 varTexcoord;void main (void) {   gl_Position = mvpMatrix * inPosition;   varTexcoord = inTexcoord;}");
-        hashMap8.put("fragment", "precision highp float;varying vec2 varTexcoord;uniform sampler2D texture;uniform sampler2D mask;uniform sampler2D blured;uniform vec4 color;void main (void) {   vec4 dst = texture2D(texture, varTexcoord.st, 0.0);   float srcAlpha = color.a * texture2D(mask, varTexcoord.st, 0.0).a;   float outAlpha = srcAlpha + dst.a * (1.0 - srcAlpha);   vec4 blurColor = texture2D(blured, varTexcoord.st, 0.0);   gl_FragColor.rgb = (blurColor.rgb * srcAlpha + dst.rgb * dst.a * (1.0 - srcAlpha)) / outAlpha;   gl_FragColor.a = outAlpha;   gl_FragColor.rgb *= gl_FragColor.a;}");
-        hashMap8.put("attributes", new String[]{"inPosition", "inTexcoord"});
-        hashMap8.put("uniforms", new String[]{"mvpMatrix", "texture", "mask", "blured", "color"});
-        hashMap.put("blitWithMaskBlurer", DesugarCollections.unmodifiableMap(hashMap8));
-        HashMap hashMap9 = new HashMap();
-        hashMap9.put("vertex", "precision highp float;uniform mat4 mvpMatrix;attribute vec4 inPosition;attribute vec2 inTexcoord;varying vec2 varTexcoord;void main (void) {   gl_Position = mvpMatrix * inPosition;   varTexcoord = inTexcoord;}");
-        hashMap9.put("fragment", "precision highp float;varying vec2 varTexcoord;uniform sampler2D texture;uniform sampler2D mask;uniform sampler2D blured;uniform vec4 color;void main (void) {   vec4 dst = texture2D(texture, varTexcoord.st, 0.0);   float srcAlpha = color.a * texture2D(mask, varTexcoord.st, 0.0).a;   float outAlpha = srcAlpha + dst.a * (1.0 - srcAlpha);   vec4 blurColor = texture2D(blured, varTexcoord.st, 0.0);   gl_FragColor.rgb = (blurColor.rgb * srcAlpha + dst.rgb * dst.a * (1.0 - srcAlpha)) / outAlpha;   gl_FragColor.a = outAlpha;}");
-        hashMap9.put("attributes", new String[]{"inPosition", "inTexcoord"});
-        hashMap9.put("uniforms", new String[]{"mvpMatrix", "texture", "mask", "blured", "color"});
-        hashMap.put("compositeWithMaskBlurer", DesugarCollections.unmodifiableMap(hashMap9));
-        HashMap hashMap10 = new HashMap();
-        hashMap10.put("vertex", "precision highp float;uniform mat4 mvpMatrix;attribute vec4 inPosition;attribute vec2 inTexcoord;varying vec2 varTexcoord;void main (void) {   gl_Position = mvpMatrix * inPosition;   varTexcoord = inTexcoord;}");
-        hashMap10.put("fragment", "precision highp float;varying vec2 varTexcoord;uniform sampler2D texture;uniform sampler2D blured;uniform float eraser;uniform float flipy;uniform sampler2D mask;void main (void) {   vec2 uv = vec2(varTexcoord.x, flipy > 0. ? 1. - varTexcoord.y : varTexcoord.y);   vec4 dst = texture2D(texture, uv, 0.0);   vec4 blurColor = texture2D(blured, uv, 0.0);   gl_FragColor = dst.a <= 0. ? vec4(0.) : vec4(blurColor.rgb, 1.) * dst.a;   if (eraser > 0.) {       vec4 maskColor = texture2D(mask, uv, 0.0);       if (maskColor.a > 0.) {           gl_FragColor.rgba *= (1. - maskColor.a);       }   }}");
-        hashMap10.put("attributes", new String[]{"inPosition", "inTexcoord"});
-        hashMap10.put("uniforms", new String[]{"mvpMatrix", "texture", "blured", "eraser", "mask", "flipy"});
-        hashMap.put("videoBlur", DesugarCollections.unmodifiableMap(hashMap10));
-        HashMap hashMap11 = new HashMap();
-        hashMap11.put("vertex", "precision highp float;uniform mat4 mvpMatrix;attribute vec4 inPosition;attribute vec2 inTexcoord;attribute float alpha;varying vec2 varTexcoord;varying float varIntensity;void main (void) {   gl_Position = mvpMatrix * inPosition;   varTexcoord = inTexcoord;   varIntensity = alpha;}");
-        hashMap11.put("fragment", "precision highp float;varying vec2 varTexcoord;varying float varIntensity;uniform sampler2D texture;void main (void) {   vec4 f = texture2D(texture, varTexcoord.st, 0.0);   gl_FragColor = vec4(f.r * varIntensity, f.g, f.b, 0.0);}");
-        hashMap11.put("attributes", new String[]{"inPosition", "inTexcoord", "alpha"});
-        hashMap11.put("uniforms", new String[]{"mvpMatrix", "texture"});
-        hashMap.put("brushLight", DesugarCollections.unmodifiableMap(hashMap11));
-        HashMap hashMap12 = new HashMap();
-        hashMap12.put("vertex", "precision highp float;uniform mat4 mvpMatrix;attribute vec4 inPosition;attribute vec2 inTexcoord;varying vec2 varTexcoord;void main (void) {   gl_Position = mvpMatrix * inPosition;   varTexcoord = inTexcoord;}");
-        hashMap12.put("fragment", "precision highp float;varying vec2 varTexcoord;uniform sampler2D texture;uniform sampler2D mask;uniform vec4 color;void main (void) {   vec4 dst = texture2D(texture, varTexcoord.st, 0.0);   vec3 maskColor = texture2D(mask, varTexcoord.st, 0.0).rgb;   float srcAlpha = clamp(0.78 * maskColor.r + maskColor.b + maskColor.g, 0.0, 1.0);   vec3 borderColor = mix(color.rgb, vec3(1.0, 1.0, 1.0), 0.86);   vec3 finalColor = mix(color.rgb, borderColor, maskColor.g);   finalColor = mix(finalColor.rgb, vec3(1.0, 1.0, 1.0), maskColor.b);   float outAlpha = srcAlpha + dst.a * (1.0 - srcAlpha);   gl_FragColor.rgb = (finalColor * srcAlpha + dst.rgb * dst.a * (1.0 - srcAlpha)) / outAlpha;   gl_FragColor.a = outAlpha;   gl_FragColor.rgb *= gl_FragColor.a;}");
-        hashMap12.put("attributes", new String[]{"inPosition", "inTexcoord"});
-        hashMap12.put("uniforms", new String[]{"mvpMatrix", "texture", "mask", "color"});
-        hashMap.put("blitWithMaskLight", DesugarCollections.unmodifiableMap(hashMap12));
-        HashMap hashMap13 = new HashMap();
-        hashMap13.put("vertex", "precision highp float;uniform mat4 mvpMatrix;attribute vec4 inPosition;attribute vec2 inTexcoord;varying vec2 varTexcoord;void main (void) {   gl_Position = mvpMatrix * inPosition;   varTexcoord = inTexcoord;}");
-        hashMap13.put("fragment", "precision highp float;varying vec2 varTexcoord;uniform sampler2D texture;uniform sampler2D mask;uniform vec4 color;void main(void) {   vec4 dst = texture2D(texture, varTexcoord.st, 0.0);   vec3 maskColor = texture2D(mask, varTexcoord.st, 0.0).rgb;   float srcAlpha = clamp(0.78 * maskColor.r + maskColor.b + maskColor.g, 0.0, 1.0);   vec3 borderColor = mix(color.rgb, vec3(1.0, 1.0, 1.0), 0.86);   vec3 finalColor = mix(color.rgb, borderColor, maskColor.g);   finalColor = mix(finalColor.rgb, vec3(1.0, 1.0, 1.0), maskColor.b);   float outAlpha = srcAlpha + dst.a * (1.0 - srcAlpha);   gl_FragColor.rgb = (finalColor * srcAlpha + dst.rgb * dst.a * (1.0 - srcAlpha)) / outAlpha;   gl_FragColor.a = outAlpha;}");
-        hashMap13.put("attributes", new String[]{"inPosition", "inTexcoord"});
-        hashMap13.put("uniforms", new String[]{"mvpMatrix", "texture", "mask", "color"});
-        hashMap.put("compositeWithMaskLight", DesugarCollections.unmodifiableMap(hashMap13));
-        HashMap hashMap14 = new HashMap();
-        hashMap14.put("vertex", "precision highp float;uniform mat4 mvpMatrix;attribute vec4 inPosition;attribute vec2 inTexcoord;varying vec2 varTexcoord;void main (void) {   gl_Position = mvpMatrix * inPosition;   varTexcoord = inTexcoord;}");
-        hashMap14.put("fragment", "precision highp float;varying vec2 varTexcoord;uniform sampler2D texture;uniform sampler2D mask;uniform vec4 color;void main (void) {   vec4 dst = texture2D(texture, varTexcoord.st, 0.0);   float srcAlpha = color.a * texture2D(mask, varTexcoord.st, 0.0).a;   float outAlpha = dst.a * (1. - srcAlpha);   gl_FragColor.rgb = dst.rgb;   gl_FragColor.a = outAlpha;   gl_FragColor.rgb *= gl_FragColor.a;}");
-        hashMap14.put("attributes", new String[]{"inPosition", "inTexcoord"});
-        hashMap14.put("uniforms", new String[]{"mvpMatrix", "texture", "mask", "color"});
-        hashMap.put("blitWithMaskEraser", DesugarCollections.unmodifiableMap(hashMap14));
-        HashMap hashMap15 = new HashMap();
-        hashMap15.put("vertex", "precision highp float;uniform mat4 mvpMatrix;attribute vec4 inPosition;attribute vec2 inTexcoord;varying vec2 varTexcoord;void main (void) {   gl_Position = mvpMatrix * inPosition;   varTexcoord = inTexcoord;}");
-        hashMap15.put("fragment", "precision highp float;varying vec2 varTexcoord;uniform sampler2D texture;uniform sampler2D otexture;uniform sampler2D mask;uniform vec4 color;uniform float preview;void main (void) {   vec4 dst = texture2D(texture, varTexcoord.st, 0.0);   float srcAlpha = color.a * texture2D(mask, varTexcoord.st, 0.0).a;   float outAlpha = dst.a * (1. - srcAlpha);   gl_FragColor = texture2D(otexture, varTexcoord.st, 0.0) * (preview + (1.0 - preview) * outAlpha);   gl_FragColor.rgb *= gl_FragColor.a;}");
-        hashMap15.put("attributes", new String[]{"inPosition", "inTexcoord"});
-        hashMap15.put("uniforms", new String[]{"mvpMatrix", "texture", "otexture", "preview", "mask", "color"});
-        hashMap.put("blitWithMaskEraser_masking", DesugarCollections.unmodifiableMap(hashMap15));
-        HashMap hashMap16 = new HashMap();
-        hashMap16.put("vertex", "precision highp float;uniform mat4 mvpMatrix;attribute vec4 inPosition;attribute vec2 inTexcoord;varying vec2 varTexcoord;void main (void) {   gl_Position = mvpMatrix * inPosition;   varTexcoord = inTexcoord;}");
-        hashMap16.put("fragment", "precision highp float;varying vec2 varTexcoord;uniform sampler2D texture;uniform sampler2D mask;uniform vec4 color;void main (void) {   vec4 dst = texture2D(texture, varTexcoord.st, 0.0);   float srcAlpha = color.a * texture2D(mask, varTexcoord.st, 0.0).a;   gl_FragColor = vec4(dst.rgb, dst.a * (1.0 - srcAlpha));   if (gl_FragColor.a <= 0.) gl_FragColor.rgb = vec3(0.);}");
-        hashMap16.put("attributes", new String[]{"inPosition", "inTexcoord"});
-        hashMap16.put("uniforms", new String[]{"mvpMatrix", "texture", "mask", "color"});
-        hashMap.put("compositeWithMaskEraser", DesugarCollections.unmodifiableMap(hashMap16));
-        HashMap hashMap17 = new HashMap();
-        hashMap17.put("vertex", "precision highp float;uniform mat4 mvpMatrix;attribute vec4 inPosition;attribute vec2 inTexcoord;varying vec2 varTexcoord;void main (void) {   gl_Position = mvpMatrix * inPosition;   varTexcoord = inTexcoord;}");
-        hashMap17.put("fragment", "precision highp float;varying vec2 varTexcoord;uniform sampler2D texture;void main (void) {   gl_FragColor = texture2D(texture, varTexcoord.st, 0.0);}");
-        hashMap17.put("attributes", new String[]{"inPosition", "inTexcoord"});
-        hashMap17.put("uniforms", new String[]{"mvpMatrix", "texture"});
-        hashMap.put("nonPremultipliedBlit", DesugarCollections.unmodifiableMap(hashMap17));
-        HashMap hashMap18 = new HashMap();
-        hashMap18.put("vertex", "precision highp float;uniform mat4 mvpMatrix;attribute vec4 inPosition;attribute vec2 inTexcoord;varying vec2 varTexcoord;void main (void) {   gl_Position = mvpMatrix * inPosition;   varTexcoord = inTexcoord;}");
-        hashMap18.put("fragment", "precision highp float;varying vec2 varTexcoord;uniform sampler2D texture;uniform sampler2D mask;uniform bool composite;uniform int type;uniform vec4 color;uniform vec2 resolution;uniform vec2 center;uniform vec2 radius;uniform float thickness;uniform float rounding;uniform float rotation;uniform float arrowTriangleLength;uniform vec2 middle;uniform bool fill;uniform bool clear;float sdTriangle( in vec2 p, in vec2 p0, in vec2 p1, in vec2 p2 ) {   vec2 e0 = p1 - p0, e1 = p2 - p1, e2 = p0 - p2, v0 = p - p0, v1 = p - p1, v2 = p - p2;   vec2 pq0 = v0 - e0*clamp( dot(v0,e0)/dot(e0,e0), 0.0, 1.0 ), pq1 = v1 - e1*clamp( dot(v1,e1)/dot(e1,e1), 0.0, 1.0 ), pq2 = v2 - e2*clamp( dot(v2,e2)/dot(e2,e2), 0.0, 1.0 );   float s = e0.x * e2.y - e0.y * e2.x;   vec2 d = min( min( vec2( dot( pq0, pq0 ), s*(v0.x*e0.y-v0.y*e0.x) ),                      vec2( dot( pq1, pq1 ), s*(v1.x*e1.y-v1.y*e1.x) )),                      vec2( dot( pq2, pq2 ), s*(v2.x*e2.y-v2.y*e2.x) ));   return -sqrt(d.x) * sign(d.y);}float sdBezier(vec2 A, vec2 B, vec2 C, vec2 P) {    vec2 a=B-A,b=A-B*2.+C,c=a*2.,d=A-P;    vec3 k=vec3(3.*dot(a,b),2.*dot(a,a)+dot(d,b),dot(d,a))/dot(b,b);    float p=k.y-k.x*k.x/3., p3=p*p*p, q=k.x*(2.*k.x*k.x-9.*k.y)/27.+k.z, D=q*q+4.*p3/27.;    if (D >= 0.) {        float z=sqrt(D);        vec2 x=(vec2(z,-z)-q)/2., uv=sign(x)*pow(abs(x),vec2(1./3.));        float r=clamp(uv.x+uv.y-k.x/3.,0.,1.);        return length(d+(c+b*r)*r);    } else {        float v=acos(-sqrt(-27./p3)*q/2.)/3., m=cos(v), n=sin(v)*1.73205;        vec3 t=clamp(vec3(m+m,-n-m,n-m)*sqrt(-p/3.)-k.x/3.,0.,1.);        return min(min(length(d+(c+b*t.x)*t.x),length(d+(c+b*t.y)*t.y)),length(d+(c+b*t.z)*t.z));    }}vec4 blendOver(vec4 a, vec4 b) {    float alpha = b.a + a.a * (1. - b.a);    if (alpha <= 0.) return vec4(0.);    return vec4((b.rgb * b.a + a.rgb * a.a * (1. - b.a)) / alpha, alpha);}void main (void) {   vec4 dst = clear ? vec4(0.) : texture2D(texture, varTexcoord.st, 0.0);   vec2 p = varTexcoord.st * resolution - center;   float sdf;   vec2 pp = p;   p *= mat2(cos(rotation), -sin(rotation), sin(rotation), cos(rotation));   if (type == 0) {       sdf = length(p) - min(radius.x, radius.y);   } else if (type == 1 || type == 3) {       vec2 q = abs(p) - abs(radius) + rounding;       sdf = min(max(q.x, q.y), 0.0) + length(max(q, 0.0)) - rounding;   } else if (type == 2) {       float n = 5.;       float an = 3.141593 / float(n);       vec2  acs = vec2(cos(an), sin(an)), ecs = vec2(cos(1.), sin(1.));       float bn = mod(atan(p.x, -p.y), 2.0 * an) - an;       p = length(p) * vec2(cos(bn), abs(sin(bn)));       p -= min(radius.x, radius.y) * acs;       p += ecs*clamp( -dot(p, ecs), 0.0, min(radius.x, radius.y) * acs.y / ecs.y);       sdf = length(p) * sign(p.x);   } else if (type == 4) {       p += center;       sdf = sdBezier(center, middle, radius, p) - thickness;       vec2 ba = center - middle;       float a = atan(ba.y, ba.x), g = 30. / 180. * 3.14, ar = sin(g) * arrowTriangleLength;       vec2 ac = center + vec2(cos(a),sin(a)) * ar / 2.;       sdf = min(sdf, max(0., sdTriangle(p, ac, ac+vec2(cos(a+3.14-g), sin(a+3.14-g))*ar, ac+vec2(cos(a+3.14+g), sin(a+3.14+g))*ar)));       sdf += thickness;   }   if (type == 3) {       vec2 c = middle-center;       float a = atan(c.x, -c.y), r = min(radius.x, radius.y) / 2.;       float k = rounding/2., bsdf = sdTriangle(pp+center, center-vec2(cos(a),sin(a))*r, center-vec2(cos(a-3.14),sin(a-3.14))*r, middle);       float h = max(k-abs(sdf-bsdf), 0.)/k;       sdf = min(sdf,bsdf)-h*h*h*k*(1.0/6.0);   }   if (fill && sdf < 0.) {       sdf = 0.;   }   vec4 c = vec4(color.rgb, color.a * (1. - clamp((abs(sdf) - thickness), 0., 2.) / 2.));   gl_FragColor = blendOver(dst, c);   if (!composite) {       gl_FragColor.rgb *= gl_FragColor.a;   }}");
-        hashMap18.put("attributes", new String[]{"inPosition", "inTexcoord"});
-        hashMap18.put("uniforms", new String[]{"mvpMatrix", "texture", "mask", "clear", "color", "type", "color", "resolution", "center", "radius", "thickness", "rounding", "fill", "rotation", "middle", "arrowTriangleLength", "composite"});
-        hashMap.put("shape", DesugarCollections.unmodifiableMap(hashMap18));
-        a = DesugarCollections.unmodifiableMap(hashMap);
+    public kha(TLRPC.User user, TLRPC.Document document) {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        ImageReceiver imageReceiver = new ImageReceiver(null);
+        this.c = imageReceiver;
+        ImageReceiver imageReceiver2 = new ImageReceiver(null);
+        this.d = imageReceiver2;
+        this.e = 1;
+        this.f = new vl[2];
+        this.n = new RectF();
+        this.s = new lm(new jha(this, (byte) 1), 320L, q53.h, 0);
+        this.r = true;
+        int i = ctb.d6;
+        paint.setColor(ctb.w0(null, i, false));
+        paint2.setColor(ctb.w0(null, i, false));
+        paint2.setShadowLayer(gl.M(2.33f), 0.0f, gl.M(2.0f), ctb.p1(0.18f, -16777216));
+        bc0 bc0Var = new bc0((ysb) null);
+        bc0Var.q(user);
+        imageReceiver.U(user, bc0Var, null);
+        imageReceiver.q0(gl.M(16.0f));
+        TLRPC.PhotoSize x = vd4.x(document.thumbs, 120, false, null, false);
+        imageReceiver2.Z(jq5.b(document), "120_120", jq5.c(x, document), "120_120", sq3.d(document.thumbs, ctb.a7, 0.35f, false), 0L, null, null, 0);
+        this.h = new spb(ogc.r(user), 14.0f, null);
+    }
+
+    @Override
+    public final void a(u69 u69Var) {
+        this.y = u69Var;
+        this.d.p0(u69Var);
+        this.c.p0(u69Var);
+    }
+
+    @Override
+    public final void b(ImageReceiver imageReceiver) {
+        this.x = false;
+        this.c.K();
+        this.d.K();
+        nr7.f(bgc.t0).n(this, nr7.C1);
+        vl[] vlVarArr = this.f;
+        vl vlVar = vlVarArr[0];
+        if (vlVar != null) {
+            vlVar.o(this.y);
+        }
+        vl vlVar2 = vlVarArr[1];
+        if (vlVar2 != null) {
+            vlVar2.o(this.y);
+        }
+    }
+
+    @Override
+    public final void c(ImageReceiver imageReceiver) {
+        this.x = true;
+        this.c.I();
+        this.d.I();
+        nr7.f(bgc.t0).b(this, nr7.C1);
+        vl[] vlVarArr = this.f;
+        vl vlVar = vlVarArr[0];
+        if (vlVar != null) {
+            vlVar.b(this.y);
+        }
+        vl vlVar2 = vlVarArr[1];
+        if (vlVar2 != null) {
+            vlVar2.b(this.y);
+        }
+    }
+
+    public final void d() {
+        vl vlVar;
+        TLRPC.TL_messages_stickerSet n0 = ov6.d0(bgc.t0).n0(new TLRPC.TL_inputStickerSetEmojiDefaultStatuses(), false);
+        if (n0 != null && !n0.documents.isEmpty()) {
+            TLRPC.Document document = n0.documents.get((int) Math.floor(Math.random() * n0.documents.size()));
+            int i = 1 - this.e;
+            this.e = i;
+            vl[] vlVarArr = this.f;
+            vl vlVar2 = vlVarArr[i];
+            if (vlVar2 != null) {
+                vlVar2.o(this.y);
+            }
+            vlVarArr[this.e] = vl.l(bgc.t0, 9, document);
+            vlVarArr[this.e].setColorFilter(new PorterDuffColorFilter(ctb.w0(null, ctb.Fi, false), PorterDuff.Mode.SRC_IN));
+            if (this.x && (vlVar = vlVarArr[this.e]) != null) {
+                vlVar.b(this.y);
+            }
+            gl.e3(new jha(this, (byte) 0), 2500L);
+            return;
+        }
+        this.w = true;
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == nr7.B0 && this.w && this.x) {
+            this.w = false;
+            d();
+        }
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        int i;
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        vl vlVar;
+        vl vlVar2;
+        int i2;
+        Rect bounds = getBounds();
+        int w0 = ctb.w0(null, ctb.d6, false);
+        Paint paint = this.a;
+        if (paint.getColor() != w0) {
+            paint.setColor(w0);
+        }
+        Paint paint2 = this.b;
+        if (paint2.getColor() != w0) {
+            paint2.setColor(w0);
+        }
+        boolean z = this.r;
+        if (z) {
+            i = 48;
+        } else {
+            i = 28;
+        }
+        float M = (gl.M((i + 38) + 6.66f) + this.h.c) / 2.0f;
+        float M2 = gl.M(32.0f) / 2.0f;
+        RectF rectF = this.n;
+        rectF.set(bounds.centerX() - M, bounds.centerY() - M2, bounds.centerX() + M, bounds.centerY() + M2);
+        canvas.drawRoundRect(rectF, M2, M2, paint);
+        ImageReceiver imageReceiver = this.c;
+        imageReceiver.i0(rectF.left, rectF.top, gl.M(32.0f), gl.M(32.0f));
+        imageReceiver.h(canvas, null);
+        this.h.c(gl.M(36.0f) + rectF.left, rectF.centerY(), 1.0f, ctb.w0(null, ctb.G6, false), canvas);
+        if (z) {
+            float M3 = rectF.right - gl.M(22.66f);
+            canvas.drawCircle(M3, rectF.centerY(), gl.M(24.0f), paint2);
+            ImageReceiver imageReceiver2 = this.d;
+            imageReceiver2.i0(M3 - gl.M(16.0f), rectF.centerY() - gl.M(16.0f), gl.M(32.0f), gl.M(32.0f));
+            imageReceiver2.h(canvas, null);
+            return;
+        }
+        float e = this.s.e(false, this.e);
+        canvas.save();
+        canvas.translate((int) (rectF.right - gl.M(30.66f)), (int) (rectF.centerY() - gl.M(12.0f)));
+        int i3 = (e > 1.0f ? 1 : (e == 1.0f ? 0 : -1));
+        int i4 = -1;
+        vl[] vlVarArr = this.f;
+        if (i3 < 0 && (vlVar2 = vlVarArr[0]) != null) {
+            canvas.save();
+            f = 24.0f;
+            if (this.e == 0) {
+                i2 = -1;
+            } else {
+                i2 = 1;
+            }
+            canvas.translate(0.0f, i2 * gl.M(9.0f) * e);
+            float f5 = 1.0f - e;
+            f2 = 1.0f;
+            float f6 = (f5 * 0.4f) + 0.6f;
+            f3 = 12.0f;
+            f4 = 255.0f;
+            canvas.scale(f6, f6, gl.M(12.0f), gl.M(12.0f));
+            vlVar2.setBounds(0, 0, gl.M(24.0f), gl.M(24.0f));
+            vlVar2.setAlpha((int) (f5 * 255.0f));
+            vlVar2.draw(canvas);
+            canvas.restore();
+        } else {
+            f = 24.0f;
+            f2 = 1.0f;
+            f3 = 12.0f;
+            f4 = 255.0f;
+        }
+        if (e > 0.0f && (vlVar = vlVarArr[1]) != null) {
+            canvas.save();
+            if (this.e != 1) {
+                i4 = 1;
+            }
+            canvas.translate(0.0f, (f2 - e) * gl.M(9.0f) * i4);
+            float f7 = (0.4f * e) + 0.6f;
+            canvas.scale(f7, f7, gl.M(f3), gl.M(f3));
+            vlVar.setBounds(0, 0, gl.M(f), gl.M(f));
+            vlVar.setAlpha((int) (e * f4));
+            vlVar.draw(canvas);
+            canvas.restore();
+        }
+        canvas.restore();
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+    }
+
+    public kha(TLRPC.User user) {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        ImageReceiver imageReceiver = new ImageReceiver(null);
+        this.c = imageReceiver;
+        this.d = new ImageReceiver(null);
+        this.e = 1;
+        this.f = new vl[2];
+        this.n = new RectF();
+        this.s = new lm(new jha(this, (byte) 1), 320L, q53.h, 0);
+        this.r = false;
+        int i = ctb.d6;
+        paint.setColor(ctb.w0(null, i, false));
+        paint2.setColor(ctb.w0(null, i, false));
+        paint2.setShadowLayer(gl.M(2.33f), 0.0f, gl.M(2.0f), ctb.p1(0.18f, -16777216));
+        bc0 bc0Var = new bc0((ysb) null);
+        bc0Var.q(user);
+        imageReceiver.U(user, bc0Var, null);
+        imageReceiver.q0(gl.M(16.0f));
+        d();
+        this.h = new spb(ogc.r(user), 14.0f, null);
     }
 }

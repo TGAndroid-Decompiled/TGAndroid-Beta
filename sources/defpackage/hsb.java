@@ -1,96 +1,161 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Handler;
-import android.os.Looper;
-import android.view.TextureView;
-import android.view.View;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.opengl.GLES20;
 import java.util.ArrayList;
-public final class hsb extends TextureView {
-    public static Boolean f;
-    public fsb a;
-    public final mn b;
-    public final ArrayList c;
-    public Runnable d;
-    public boolean e;
+public final class hsb {
+    public final int[] A;
+    public final int[] B;
+    public Bitmap C;
+    public final boolean D;
+    public final isb E;
+    public final ArrayList a;
+    public long b;
+    public float c;
+    public boolean d;
+    public final Runnable e;
+    public Runnable f;
+    public float g;
+    public float h;
+    public final float i;
+    public final float j;
+    public final float k;
+    public final float l;
+    public final float m;
+    public boolean n;
+    public final boolean o;
+    public final float[] p;
+    public final float[] q;
+    public final Matrix r;
+    public int s;
+    public final int t;
+    public final int u;
+    public int v;
+    public int w;
+    public float x;
+    public final float y;
+    public int z;
 
-    public hsb(Context context, Runnable runnable) {
-        super(context);
-        this.b = new mn(this, (byte) 1);
-        this.c = new ArrayList();
-        this.d = runnable;
-        setOpaque(false);
-        setSurfaceTextureListener(new wu5(this, (byte) 5));
+    public hsb(defpackage.isb r32, java.util.ArrayList r33, java.lang.Runnable r34) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hsb.<init>(isb, java.util.ArrayList, java.lang.Runnable):void");
     }
 
-    public static void b(Runnable runnable) {
-        if (runnable == null) {
-            return;
-        }
-        if (Thread.currentThread() != Looper.getMainLooper().getThread()) {
-            gl.d3(runnable);
+    public static void b(Canvas canvas, yc2 yc2Var, int i, float f, float f2) {
+        float f3;
+        canvas.save();
+        if (yc2Var.a()) {
+            f3 = yc2Var.getAlpha();
         } else {
-            runnable.run();
+            f3 = 1.0f;
+        }
+        canvas.translate(f, f2);
+        boolean z = true;
+        yc2Var.setInvalidatesParent(true);
+        if (i == 0) {
+            yc2Var.A1(f3, canvas, true);
+        } else if (i == 1) {
+            yc2Var.h1(canvas, f3);
+        } else if (i == 2) {
+            if (yc2Var.getCurrentPosition() == null || (yc2Var.getCurrentPosition().l & 1) != 0) {
+                z = false;
+            }
+            yc2Var.Q0(f3, canvas, z);
+        } else if (yc2Var.getCurrentPosition() == null || (yc2Var.getCurrentPosition().l & 1) != 0) {
+            yc2Var.q1(canvas, f3, null);
+            yc2Var.V0(canvas, f3);
+        }
+        yc2Var.setInvalidatesParent(false);
+        canvas.restore();
+    }
+
+    public final void a() {
+        try {
+            GLES20.glDeleteBuffers(2, this.B, 0);
+        } catch (Exception e) {
+            ae4.g(e, true);
+        }
+        isb isbVar = this.E;
+        int i = isbVar.x;
+        if (i != 0) {
+            try {
+                GLES20.glDeleteProgram(i);
+            } catch (Exception e2) {
+                ae4.g(e2, true);
+            }
+            isbVar.x = 0;
+        }
+        try {
+            GLES20.glDeleteTextures(1, this.A, 0);
+        } catch (Exception e3) {
+            ae4.g(e3, true);
+        }
+        Runnable runnable = this.f;
+        if (runnable != null) {
+            ksb.b(runnable);
+            this.f = null;
         }
     }
 
-    public static boolean c() {
-        Boolean bool = f;
-        if (bool == null) {
-            bool = Boolean.valueOf(fg7.e1().getBoolean("nothanos", false));
-            f = bool;
-        }
-        if (bool != null && bool.booleanValue()) {
-            return false;
-        }
-        return true;
+    public final void c() {
+        Matrix matrix = this.r;
+        float[] fArr = this.q;
+        matrix.getValues(fArr);
+        float f = fArr[0];
+        float[] fArr2 = this.p;
+        fArr2[0] = f;
+        fArr2[1] = fArr[3];
+        fArr2[2] = fArr[6];
+        fArr2[3] = fArr[1];
+        fArr2[4] = fArr[4];
+        fArr2[5] = fArr[7];
+        fArr2[6] = fArr[2];
+        fArr2[7] = fArr[5];
+        fArr2[8] = fArr[8];
+        this.n = false;
     }
 
-    public final void a(View view) {
-        int i = 0;
-        int i2 = 0;
-        boolean z = false;
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i2 >= arrayList.size()) {
-                break;
-            }
-            gsb gsbVar = (gsb) arrayList.get(i2);
-            if (gsbVar.a == view) {
-                Runnable runnable = gsbVar.d;
-                if (runnable != null) {
-                    b(runnable);
-                    gsbVar.d = null;
-                }
-                arrayList.remove(i2);
-                i2--;
-                z = true;
-            }
-            i2++;
-        }
-        if (!z) {
-            fsb fsbVar = this.a;
-            ArrayList arrayList2 = fsbVar.X;
-            if (fsbVar.b.get()) {
-                Handler handler = fsbVar.getHandler();
-                if (handler == null) {
-                    while (i < arrayList2.size()) {
-                        esb esbVar = (esb) arrayList2.get(i);
-                        if (esbVar.a.contains(view)) {
-                            Runnable runnable2 = esbVar.f;
-                            if (runnable2 != null) {
-                                b(runnable2);
-                                esbVar.f = null;
-                            }
-                            arrayList2.remove(i);
-                            i--;
-                        }
-                        i++;
-                    }
-                    return;
-                }
-                handler.sendMessage(handler.obtainMessage(5, view));
-            }
-        }
+    public hsb(isb isbVar, Matrix matrix, Bitmap bitmap, Runnable runnable, Runnable runnable2) {
+        this.E = isbVar;
+        this.a = new ArrayList();
+        this.b = -1L;
+        this.c = 0.0f;
+        this.d = true;
+        this.g = 0.0f;
+        this.h = 0.0f;
+        this.i = 0.0f;
+        this.j = 0.0f;
+        this.k = gl.p;
+        this.l = 1.5f;
+        this.m = 1.15f;
+        this.n = true;
+        this.o = false;
+        this.p = new float[9];
+        this.q = new float[9];
+        Matrix matrix2 = new Matrix();
+        this.r = matrix2;
+        this.y = (float) (Math.random() * 2.0d);
+        this.A = new int[1];
+        this.B = new int[2];
+        this.D = true;
+        float[] fArr = {0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f};
+        matrix.mapPoints(fArr);
+        this.i = fArr[0];
+        this.j = fArr[1];
+        this.t = (int) zye.a(fArr[2], fArr[3], fArr[6], fArr[7]);
+        this.u = (int) zye.a(fArr[4], fArr[5], fArr[6], fArr[7]);
+        this.o = true;
+        matrix2.set(matrix);
+        c();
+        this.e = runnable;
+        this.f = runnable2;
+        this.l = 4.0f;
+        this.c = -0.1f;
+        this.C = bitmap;
+    }
+
+    public hsb(defpackage.isb r11, android.view.View r12, float r13, java.lang.Runnable r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hsb.<init>(isb, android.view.View, float, java.lang.Runnable):void");
     }
 }

@@ -8,12 +8,12 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
-public final class nd0 extends e implements gr7 {
+public final class nd0 extends e implements jr7 {
     public int E;
     public int F;
     public int G;
-    public kqa a;
-    public qec b;
+    public nqa a;
+    public tec b;
     public g51 c;
     public boolean d;
     public boolean e;
@@ -33,80 +33,80 @@ public final class nd0 extends e implements gr7 {
         this.a.a(a0(), z);
     }
 
-    public final void Z(ArrayList arrayList, lec lecVar) {
+    public final void Z(ArrayList arrayList, oec oecVar) {
         boolean z;
         boolean z2;
-        String M0 = ue6.M0(2131752811, null);
-        String M02 = ue6.M0(2131752808, null);
-        cdc cdcVar = new cdc(2);
-        cdcVar.m = M0;
-        cdcVar.p = M02;
-        cdcVar.n = "RestrictedEmoji";
-        cdcVar.o = "💤";
-        arrayList.add(cdcVar);
-        cdc i = cdc.i(1, ue6.M0(2131752794, null));
-        i.L(this.r);
+        String M0 = ve6.M0(2131752811, null);
+        String M02 = ve6.M0(2131752808, null);
+        fdc fdcVar = new fdc(2);
+        fdcVar.m = M0;
+        fdcVar.p = M02;
+        fdcVar.n = "RestrictedEmoji";
+        fdcVar.o = "💤";
+        arrayList.add(fdcVar);
+        fdc i = fdc.i(1, ve6.M0(2131752794, null));
+        i.M(this.r);
         arrayList.add(i);
-        arrayList.add(cdc.C(null));
+        arrayList.add(fdc.D(null));
         if (this.r) {
-            n59 d = o59.f(this.currentAccount).d("away");
+            q59 d = r59.f(this.currentAccount).d("away");
             if (d != null) {
-                cdc cdcVar2 = new cdc(17);
-                cdcVar2.H = d;
-                arrayList.add(cdcVar2);
+                fdc fdcVar2 = new fdc(17);
+                fdcVar2.H = d;
+                arrayList.add(fdcVar2);
             } else {
-                cdc c = cdc.c(2, 2131232029, ue6.M0(2131752810, null));
+                fdc c = fdc.c(2, 2131232029, ve6.M0(2131752810, null));
                 c.r = true;
                 arrayList.add(c);
             }
-            arrayList.add(cdc.C(null));
-            arrayList.add(cdc.u(ue6.M0(2131752803, null)));
-            cdc x = cdc.x(3, ue6.M0(2131752802, null));
+            arrayList.add(fdc.D(null));
+            arrayList.add(fdc.v(ve6.M0(2131752803, null)));
+            fdc y = fdc.y(3, ve6.M0(2131752802, null));
             boolean z3 = false;
             if (this.x == 0) {
                 z = true;
             } else {
                 z = false;
             }
-            x.L(z);
-            arrayList.add(x);
+            y.M(z);
+            arrayList.add(y);
             if (this.d) {
-                cdc x2 = cdc.x(4, ue6.M0(2131752795, null));
+                fdc y2 = fdc.y(4, ve6.M0(2131752795, null));
                 if (this.x == 1) {
                     z2 = true;
                 } else {
                     z2 = false;
                 }
-                x2.L(z2);
-                arrayList.add(x2);
+                y2.M(z2);
+                arrayList.add(y2);
             }
-            cdc x3 = cdc.x(5, ue6.M0(2131752801, null));
+            fdc y3 = fdc.y(5, ve6.M0(2131752801, null));
             if (this.x == 2) {
                 z3 = true;
             }
-            x3.L(z3);
-            arrayList.add(x3);
+            y3.M(z3);
+            arrayList.add(y3);
             if (this.x == 2) {
-                arrayList.add(cdc.C(null));
-                arrayList.add(cdc.u(ue6.M0(2131752803, null)));
-                arrayList.add(cdc.f(ue6.M0(2131752797, null), ue6.Q(this.F), 8));
-                arrayList.add(cdc.f(ue6.M0(2131752800, null), ue6.Q(this.G), 9));
+                arrayList.add(fdc.D(null));
+                arrayList.add(fdc.v(ve6.M0(2131752803, null)));
+                arrayList.add(fdc.f(ve6.M0(2131752797, null), ve6.Q(this.F), 8));
+                arrayList.add(fdc.f(ve6.M0(2131752800, null), ve6.Q(this.G), 9));
             }
-            arrayList.add(cdc.C(null));
-            cdc i2 = cdc.i(10, ue6.M0(2131752805, null));
-            i2.L(this.w);
+            arrayList.add(fdc.D(null));
+            fdc i2 = fdc.i(10, ve6.M0(2131752805, null));
+            i2.M(this.w);
             arrayList.add(i2);
-            arrayList.add(cdc.C(ue6.M0(2131752804, null)));
-            arrayList.add(cdc.u(ue6.M0(2131752661, null)));
-            cdc x4 = cdc.x(6, ue6.M0(2131752754, null));
-            x4.L(this.s);
-            arrayList.add(x4);
-            cdc x5 = cdc.x(7, ue6.M0(2131752749, null));
-            x5.L(!this.s);
-            arrayList.add(x5);
-            arrayList.add(cdc.C(null));
-            this.c.a(arrayList, lecVar, true);
-            arrayList.add(cdc.C(null));
+            arrayList.add(fdc.D(ve6.M0(2131752804, null)));
+            arrayList.add(fdc.v(ve6.M0(2131752661, null)));
+            fdc y4 = fdc.y(6, ve6.M0(2131752754, null));
+            y4.M(this.s);
+            arrayList.add(y4);
+            fdc y5 = fdc.y(7, ve6.M0(2131752749, null));
+            y5.M(!this.s);
+            arrayList.add(y5);
+            arrayList.add(fdc.D(null));
+            this.c.a(arrayList, oecVar, true);
+            arrayList.add(fdc.D(null));
         }
     }
 
@@ -142,7 +142,7 @@ public final class nd0 extends e implements gr7 {
                 finishFragment();
                 return;
             }
-            n59 d = o59.f(this.currentAccount).d("away");
+            q59 d = r59.f(this.currentAccount).d("away");
             if (this.r) {
                 if (d == null) {
                     jx0.APP_ERROR.a();
@@ -150,8 +150,8 @@ public final class nd0 extends e implements gr7 {
                     int i = -this.f;
                     this.f = i;
                     gl.B3(i, H1, null);
-                    qec qecVar = this.b;
-                    qecVar.C0(qecVar.G1(2));
+                    tec tecVar = this.b;
+                    tecVar.C0(tecVar.G1(2));
                     return;
                 } else if (!this.c.k(this.b)) {
                     return;
@@ -205,9 +205,9 @@ public final class nd0 extends e implements gr7 {
         TL_account.TL_businessRecipients tL_businessRecipients;
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(2131231246);
-        this.simpleActionBar.setTitle(ue6.M0(2131752811, null));
+        this.simpleActionBar.setTitle(ve6.M0(2131752811, null));
         this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 6));
-        this.a = this.simpleActionBar.C(1, ue6.M0(2131745666, null), null, null);
+        this.a = this.simpleActionBar.C(1, ve6.M0(2131745666, null), null, null);
         Y(false);
         FrameLayout frameLayout = new FrameLayout(context);
         g51 g51Var = new g51(this, new rz(this, (byte) 8));
@@ -220,13 +220,13 @@ public final class nd0 extends e implements gr7 {
             tL_businessRecipients = tL_businessAwayMessage.recipients;
         }
         g51Var.j(tL_businessRecipients);
-        qec qecVar = new qec(this, new c(this, (byte) 14), new ld0(this, (byte) 0), null);
-        this.b = qecVar;
-        qecVar.x1();
+        tec tecVar = new tec(this, new c(this, (byte) 14), new ld0(this, (byte) 0), null);
+        this.b = tecVar;
+        tecVar.x1();
         this.b.setSectionsDrawBackground(true);
-        qec qecVar2 = this.b;
-        qecVar2.g3.r = false;
-        frameLayout.addView(qecVar2, rxe.c(-1.0f, -1));
+        tec tecVar2 = this.b;
+        tecVar2.g3.r = false;
+        frameLayout.addView(tecVar2, uxe.c(-1.0f, -1));
         c0();
         this.fragmentView = frameLayout;
         return frameLayout;
@@ -234,20 +234,20 @@ public final class nd0 extends e implements gr7 {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        lec lecVar;
-        if (i == kr7.F1) {
-            qec qecVar = this.b;
-            if (qecVar != null && (lecVar = qecVar.g3) != null) {
-                lecVar.O(true);
+        oec oecVar;
+        if (i == nr7.F1) {
+            tec tecVar = this.b;
+            if (tecVar != null && (oecVar = tecVar.g3) != null) {
+                oecVar.O(true);
             }
             Y(true);
-        } else if (i == kr7.E0) {
+        } else if (i == nr7.E0) {
             c0();
         }
     }
 
     @Override
-    public final qb9 getListViewForSimpleGlass() {
+    public final tb9 getListViewForSimpleGlass() {
         return this.b;
     }
 
@@ -265,12 +265,12 @@ public final class nd0 extends e implements gr7 {
                     return false;
                 }
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                String M0 = ue6.M0(2131743482, null);
+                String M0 = ve6.M0(2131743482, null);
                 hd hdVar = alertDialog$Builder.a;
                 hdVar.S = M0;
-                hdVar.U = ue6.M0(2131752793, null);
-                alertDialog$Builder.j(ue6.M0(2131754201, null), new ld0(this, (byte) 1));
-                alertDialog$Builder.g(ue6.M0(2131747299, null), new ld0(this, (byte) 2));
+                hdVar.U = ve6.M0(2131752793, null);
+                alertDialog$Builder.j(ve6.M0(2131754201, null), new ld0(this, (byte) 1));
+                alertDialog$Builder.g(ve6.M0(2131747299, null), new ld0(this, (byte) 2));
                 showDialog(hdVar);
             }
             return false;
@@ -280,17 +280,17 @@ public final class nd0 extends e implements gr7 {
 
     @Override
     public final boolean onFragmentCreate() {
-        getNotificationCenter().b(this, kr7.F1);
-        getNotificationCenter().b(this, kr7.E0);
-        o59.f(this.currentAccount).h();
+        getNotificationCenter().b(this, nr7.F1);
+        getNotificationCenter().b(this, nr7.E0);
+        r59.f(this.currentAccount).h();
         c0();
         return super.onFragmentCreate();
     }
 
     @Override
     public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, kr7.F1);
-        getNotificationCenter().n(this, kr7.E0);
+        getNotificationCenter().n(this, nr7.F1);
+        getNotificationCenter().n(this, nr7.E0);
         super.onFragmentDestroy();
     }
 

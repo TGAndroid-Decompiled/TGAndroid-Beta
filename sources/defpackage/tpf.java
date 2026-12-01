@@ -1,5 +1,21 @@
 package defpackage;
 
-import android.os.IInterface;
-public interface tpf extends IInterface {
+import java.io.Serializable;
+public enum tpf {
+    VOID(Void.class, null),
+    INT(Integer.class, 0),
+    LONG(Long.class, 0L),
+    FLOAT(Float.class, Float.valueOf(0.0f)),
+    DOUBLE(Double.class, Double.valueOf(0.0d)),
+    BOOLEAN(Boolean.class, Boolean.FALSE),
+    STRING(String.class, ""),
+    BYTE_STRING(eof.class, eof.c),
+    ENUM(Integer.class, null),
+    MESSAGE(Object.class, null);
+    
+    public final Class a;
+
+    tpf(Class cls, Serializable serializable) {
+        this.a = cls;
+    }
 }

@@ -1,42 +1,20 @@
 package defpackage;
-public final class pec extends fd3 {
-    public final qec F;
 
-    public pec(qec qecVar) {
-        this.F = qecVar;
+import android.view.View;
+import java.io.Serializable;
+public final class pec implements qhc, rhc {
+    public final qec a;
+
+    @Override
+    public final Boolean e(fdc fdcVar, View view, Integer num, Float f, Float f2) {
+        return Boolean.valueOf(this.a.b0(fdcVar, view));
     }
 
     @Override
-    public final void M() {
-        qec qecVar = this.F;
-        if (qecVar.g1()) {
-            qecVar.invalidate();
-        }
-        qecVar.L1();
-    }
-
-    @Override
-    public final void O() {
-        qec qecVar = this.F;
-        if (qecVar.g1()) {
-            qecVar.invalidate();
-        }
-        qecVar.L1();
-    }
-
-    @Override
-    public final void P(vc9 vc9Var) {
-        qec qecVar = this.F;
-        qecVar.invalidate();
-        qecVar.L1();
-    }
-
-    @Override
-    public final void Q() {
-        qec qecVar = this.F;
-        if (qecVar.g1()) {
-            qecVar.invalidate();
-        }
-        qecVar.L1();
+    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        this.a.a0((fdc) obj, (View) obj2);
     }
 }

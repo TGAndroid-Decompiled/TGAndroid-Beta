@@ -1,61 +1,85 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewGroup;
-import java.lang.reflect.Method;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.widget.FrameLayout;
+import java.io.File;
+import java.util.ArrayList;
 import org.telegram.ui.PhotoViewer;
-public final class tg8 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final ug8 b;
+public final class tg8 extends z16 {
+    public boolean i2;
+    public final PhotoViewer j2;
 
-    public tg8(ug8 ug8Var, byte b) {
-        this.a = b;
-        this.b = ug8Var;
+    public tg8(PhotoViewer photoViewer, Context context, Activity activity, int i, Bitmap bitmap, Bitmap bitmap2, int i2, ArrayList arrayList, kr6 kr6Var, ie8 ie8Var, ysb ysbVar) {
+        super(context, activity, i, bitmap, bitmap2, i2, arrayList, kr6Var, ie8Var, ysbVar);
+        this.j2 = photoViewer;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        ug8 ug8Var = this.b;
-        switch (b) {
-            case 0:
-                PhotoViewer photoViewer = (PhotoViewer) ug8Var.b;
-                photoViewer.R1.getNextView().setText((CharSequence) null);
-                rg8 rg8Var = photoViewer.U1;
-                rg8Var.l0 = false;
-                if (rg8Var.m0 >= 0) {
-                    ((ViewGroup.MarginLayoutParams) rg8Var.o0.getLayoutParams()).topMargin = rg8Var.m0;
-                    rg8Var.m0 = -1;
-                    rg8Var.requestLayout();
-                    return;
-                }
-                return;
-            default:
-                ((PhotoViewer) ug8Var.b).R1.setTranslationY(0.0f);
-                return;
+    public final FrameLayout getCaptionsBulletinContainer() {
+        return this.j2.f0;
+    }
+
+    @Override
+    public final long getCaptionsTrimEnd() {
+        PhotoViewer photoViewer = this.j2;
+        xf8 xf8Var = photoViewer.Y7;
+        if (xf8Var == null) {
+            return 0L;
         }
+        return xf8Var.getRightProgress() * ((float) photoViewer.z0());
     }
 
     @Override
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                rg8 rg8Var = ((PhotoViewer) this.b.b).U1;
-                Method method = rg8Var.f0;
-                if (method != null) {
-                    try {
-                        method.invoke(rg8Var, null);
-                        return;
-                    } catch (Exception e) {
-                        zd4.g(e, true);
-                        return;
-                    }
-                }
-                return;
-            default:
-                super.onAnimationStart(animator);
-                return;
+    public final long getCaptionsTrimStart() {
+        PhotoViewer photoViewer = this.j2;
+        xf8 xf8Var = photoViewer.Y7;
+        if (xf8Var == null) {
+            return 0L;
+        }
+        return xf8Var.getLeftProgress() * ((float) photoViewer.z0());
+    }
+
+    @Override
+    public final File getCaptionsVideoFile() {
+        int i;
+        PhotoViewer photoViewer = this.j2;
+        if (photoViewer.s1 && photoViewer.d5 != null && (i = photoViewer.d2) != 1 && i != 11) {
+            return new File(photoViewer.d5);
+        }
+        return null;
+    }
+
+    @Override
+    public final long getCaptionsVideoPosition() {
+        okc okcVar = this.j2.G2;
+        if (okcVar != null) {
+            return okcVar.S();
+        }
+        return 0L;
+    }
+
+    @Override
+    public final int getPKeyboardHeight() {
+        t06 t06Var = this.j2.L1;
+        if (t06Var != null) {
+            return t06Var.l;
+        }
+        return 0;
+    }
+
+    @Override
+    public final void r0(boolean z) {
+        PhotoViewer photoViewer = this.j2;
+        if (photoViewer.G2 != null) {
+            photoViewer.H2 = false;
+            photoViewer.m();
+            if (z) {
+                photoViewer.G2.f0();
+            } else if (!photoViewer.T0()) {
+                photoViewer.G2.g0();
+            }
         }
     }
 }

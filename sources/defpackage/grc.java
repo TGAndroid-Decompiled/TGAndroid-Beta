@@ -1,26 +1,29 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class grc extends AnimatorListenerAdapter {
+import android.media.AudioManager;
+import org.telegram.messenger.voip.VoIPService;
+public final class grc implements Runnable {
     public final byte a;
-    public final hrc b;
+    public final VoIPService b;
+    public final AudioManager c;
 
-    public grc(hrc hrcVar, byte b) {
+    public grc(VoIPService voIPService, AudioManager audioManager, byte b) {
         this.a = b;
-        this.b = hrcVar;
+        this.b = voIPService;
+        this.c = audioManager;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void run() {
         byte b = this.a;
-        hrc hrcVar = this.b;
+        AudioManager audioManager = this.c;
+        VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                hrcVar.b.setVisibility(8);
+                voIPService.lambda$configureDeviceForCall$108(audioManager);
                 return;
             default:
-                hrcVar.c.setVisibility(8);
+                voIPService.lambda$configureDeviceForCall$109(audioManager);
                 return;
         }
     }

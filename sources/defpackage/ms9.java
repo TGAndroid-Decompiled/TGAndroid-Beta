@@ -1,27 +1,22 @@
 package defpackage;
-public final class ms9 implements Runnable {
-    public final byte a;
-    public final ps9 b;
 
-    public ms9(ps9 ps9Var, byte b) {
-        this.a = b;
-        this.b = ps9Var;
+import android.os.SystemClock;
+import java.util.concurrent.atomic.AtomicLong;
+public final class ms9 {
+    public static final AtomicLong c = new AtomicLong(1);
+    public final long a = c.getAndIncrement();
+    public final long b = SystemClock.elapsedRealtime();
+
+    public final void a(String str, Throwable th) {
+        ae4.d(c() + str + ": " + th);
+        ae4.g(th, true);
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        ps9 ps9Var = this.b;
-        switch (b) {
-            case 0:
-                if (ps9Var.W != 0) {
-                    ps9Var.V = true;
-                    return;
-                }
-                return;
-            default:
-                ps9Var.c();
-                return;
-        }
+    public final void b(String str) {
+        ae4.b(c().concat(str));
+    }
+
+    public final String c() {
+        return "RoundVideo[" + this.a + "] t+" + (SystemClock.elapsedRealtime() - this.b) + "ms [" + Thread.currentThread().getName() + "] ";
     }
 }

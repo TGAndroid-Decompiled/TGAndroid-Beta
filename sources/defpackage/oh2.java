@@ -55,10 +55,10 @@ public final class oh2 extends e {
     public boolean S;
     public boolean T;
     public boolean U;
-    public kqa a;
+    public nqa a;
     public nh2 b;
-    public qec c;
-    public i0a d;
+    public tec c;
+    public l0a d;
     public FrameLayout e;
     public EditTextBoldCursor f;
     public View h;
@@ -85,12 +85,12 @@ public final class oh2 extends e {
     public final void Y(int i, boolean z, final Runnable runnable) {
         if (!this.L && i == h0 && z) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, getResourceProvider(), getParentActivity());
-            String M0 = ue6.M0(2131752760, null);
+            String M0 = ve6.M0(2131752760, null);
             hd hdVar = alertDialog$Builder.a;
             hdVar.S = M0;
-            hdVar.U = gl.T2(ue6.a0(null, null, 2131752761, lgc.p(this.N)));
-            alertDialog$Builder.g(ue6.M0(2131752562, null), null);
-            alertDialog$Builder.j(ue6.M0(2131754269, null), new ed(this) {
+            hdVar.U = gl.T2(ve6.a0(null, null, 2131752761, ogc.p(this.N)));
+            alertDialog$Builder.g(ve6.M0(2131752562, null), null);
+            alertDialog$Builder.j(ve6.M0(2131754269, null), new ed(this) {
                 public final oh2 b;
 
                 {
@@ -118,12 +118,12 @@ public final class oh2 extends e {
             alertDialog$Builder.o();
         } else if (!this.M && z && (i == k0 || i == l0 || i == m0 || i == n0)) {
             AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(0, getResourceProvider(), getParentActivity());
-            String M02 = ue6.M0(2131752760, null);
+            String M02 = ve6.M0(2131752760, null);
             hd hdVar2 = alertDialog$Builder2.a;
             hdVar2.S = M02;
-            hdVar2.U = gl.T2(ue6.a0(null, null, 2131752774, lgc.p(this.N)));
-            alertDialog$Builder2.g(ue6.M0(2131752562, null), null);
-            alertDialog$Builder2.j(ue6.M0(2131754269, null), new ed(this) {
+            hdVar2.U = gl.T2(ve6.a0(null, null, 2131752774, ogc.p(this.N)));
+            alertDialog$Builder2.g(ve6.M0(2131752562, null), null);
+            alertDialog$Builder2.j(ve6.M0(2131754269, null), new ed(this) {
                 public final oh2 b;
 
                 {
@@ -208,7 +208,7 @@ public final class oh2 extends e {
             p31.e0(tL_error);
         } else if (tLObject instanceof TLRPC.TL_boolFalse) {
             this.a.b(false);
-            ksb.y(null, 2131743526, p31.b0(this), null);
+            nsb.y(null, 2131743526, p31.b0(this), null);
         } else {
             if (tLObject instanceof TLRPC.Updates) {
                 Utilities.d.c(new kb2(this, tLObject, (byte) 17));
@@ -224,10 +224,10 @@ public final class oh2 extends e {
                 if (z && user != null) {
                     e S2 = LaunchActivity.S();
                     if (S2 != null) {
-                        p31.b0(S2).Q(2131623990, 36, ue6.a0(null, null, 2131752790, lgc.r(user))).j();
+                        p31.b0(S2).Q(2131623990, 36, ve6.a0(null, null, 2131752790, ogc.r(user))).j();
                     }
                 } else if (user != null && (S = LaunchActivity.S()) != null) {
-                    p31.b0(S).Q(2131623990, 36, ue6.a0(null, null, 2131752757, lgc.r(user))).j();
+                    p31.b0(S).Q(2131623990, 36, ve6.a0(null, null, 2131752757, ogc.r(user))).j();
                 }
             }
         }
@@ -240,26 +240,26 @@ public final class oh2 extends e {
         TL_account.TL_businessBotRecipients tL_businessBotRecipients;
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(2131231246);
-        this.simpleActionBar.setTitle(ue6.M0(2131752756, null));
+        this.simpleActionBar.setTitle(ve6.M0(2131752756, null));
         this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 29));
-        this.a = this.simpleActionBar.C(1, ue6.M0(2131745666, null), null, null);
+        this.a = this.simpleActionBar.C(1, ve6.M0(2131745666, null), null, null);
         Z(false);
         FrameLayout frameLayout = new FrameLayout(context);
         new LinearLayout(getParentActivity()).setOrientation(0);
         EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(getParentActivity());
         this.f = editTextBoldCursor;
         editTextBoldCursor.setTextSize(1, 17.0f);
-        xtb.D(this.f, zsb.H6, null);
+        aub.D(this.f, ctb.H6, null);
         EditTextBoldCursor editTextBoldCursor2 = this.f;
-        int i3 = zsb.G6;
-        xtb.X(editTextBoldCursor2, i3, null);
+        int i3 = ctb.G6;
+        aub.X(editTextBoldCursor2, i3, null);
         this.f.setBackgroundDrawable(null);
         this.f.setMaxLines(1);
         this.f.setLines(1);
         this.f.setPadding(0, 0, 0, 0);
         this.f.setSingleLine(true);
         EditTextBoldCursor editTextBoldCursor3 = this.f;
-        if (ue6.a0) {
+        if (ve6.a0) {
             i = 5;
         } else {
             i = 3;
@@ -267,25 +267,25 @@ public final class oh2 extends e {
         editTextBoldCursor3.setGravity(i | 48);
         this.f.setInputType(180224);
         this.f.setImeOptions(6);
-        this.f.setHint(ue6.M0(2131752789, null));
-        xtb.v(this.f, i3, null);
+        this.f.setHint(ve6.M0(2131752789, null));
+        aub.v(this.f, i3, null);
         this.f.setCursorSize(gl.M(19.0f));
         this.f.setCursorWidth(1.5f);
         this.f.setOnEditorActionListener(new j(this, (byte) 8));
         this.f.addTextChangedListener(new b7(this, (byte) 13));
         FrameLayout frameLayout2 = new FrameLayout(context);
         this.e = frameLayout2;
-        frameLayout2.addView(this.f, rxe.d(-1, -1.0f, 48, 21.0f, 15.0f, 21.0f, 15.0f));
+        frameLayout2.addView(this.f, uxe.d(-1, -1.0f, 48, 21.0f, 15.0f, 21.0f, 15.0f));
         FrameLayout frameLayout3 = this.e;
-        int i4 = zsb.d6;
-        xtb.h(i4, getResourceProvider(), frameLayout3);
+        int i4 = ctb.d6;
+        aub.h(i4, getResourceProvider(), frameLayout3);
         View view = new View(context);
         this.h = view;
-        xtb.h(zsb.d7, getResourceProvider(), view);
+        aub.h(ctb.d7, getResourceProvider(), view);
         FrameLayout frameLayout4 = this.e;
         View view2 = this.h;
         float f = 1.0f / gl.p;
-        boolean z = ue6.a0;
+        boolean z = ve6.a0;
         int i5 = 21;
         if (z) {
             i2 = 0;
@@ -296,29 +296,29 @@ public final class oh2 extends e {
         if (!z) {
             i5 = 0;
         }
-        frameLayout4.addView(view2, rxe.d(-1, f, 87, f2, 0.0f, i5, 0.0f));
+        frameLayout4.addView(view2, uxe.d(-1, f, 87, f2, 0.0f, i5, 0.0f));
         b6 b6Var = new b6(context, (byte) 6);
         this.n = b6Var;
-        xtb.h(i4, getResourceProvider(), b6Var);
+        aub.h(i4, getResourceProvider(), b6Var);
         TextView textView = new TextView(context);
         this.r = textView;
-        textView.setText(ue6.M0(2131752784, null));
+        textView.setText(ve6.M0(2131752784, null));
         this.r.setTextSize(1, 14.0f);
         TextView textView2 = this.r;
-        int i6 = zsb.z6;
-        xtb.X(textView2, i6, getResourceProvider());
-        this.n.addView(this.r, rxe.e(-2, -2, 17));
+        int i6 = ctb.z6;
+        aub.X(textView2, i6, getResourceProvider());
+        this.n.addView(this.r, uxe.e(-2, -2, 17));
         this.s = new ImageView(context);
         nh2 nh2Var = new nh2(getThemedColor(i6));
         this.s.setScaleType(ImageView.ScaleType.CENTER);
         this.s.setImageDrawable(nh2Var);
         this.b = nh2Var;
-        this.n.addView(this.s, rxe.e(-2, -2, 17));
+        this.n.addView(this.s, uxe.e(-2, -2, 17));
         this.s.setAlpha(0.0f);
         this.s.setTranslationY(gl.M(8.0f));
-        i0a i0aVar = new i0a(true);
-        this.d = i0aVar;
-        i0aVar.a = new l25(this);
+        l0a l0aVar = new l0a(true);
+        this.d = l0aVar;
+        l0aVar.a = new m25(this);
         g51 g51Var = new g51(this, new ih2(this, (byte) 3));
         this.w = g51Var;
         TL_account.TL_connectedBot tL_connectedBot = this.I;
@@ -328,20 +328,20 @@ public final class oh2 extends e {
             tL_businessBotRecipients = tL_connectedBot.recipients;
         }
         g51Var.i(tL_businessBotRecipients);
-        qec qecVar = new qec(this, new o92(this, (byte) 5), new lh2(this, (byte) 3), null);
-        this.c = qecVar;
-        qecVar.x1();
+        tec tecVar = new tec(this, new o92(this, (byte) 5), new lh2(this, (byte) 3), null);
+        this.c = tecVar;
+        tecVar.x1();
         this.c.setSectionsDrawBackground(true);
-        qec qecVar2 = this.c;
-        qecVar2.g3.r = false;
-        frameLayout.addView(qecVar2, rxe.c(-1.0f, -1));
+        tec tecVar2 = this.c;
+        tecVar2.g3.r = false;
+        frameLayout.addView(tecVar2, uxe.c(-1.0f, -1));
         this.fragmentView = frameLayout;
         return frameLayout;
     }
 
-    public final void d0(cdc cdcVar, final View view) {
-        if (cdcVar.g && !this.w.h(cdcVar)) {
-            int i = cdcVar.d;
+    public final void d0(fdc fdcVar, final View view) {
+        if (fdcVar.g && !this.w.h(fdcVar)) {
+            int i = fdcVar.d;
             if (i == -1) {
                 g51 g51Var = this.w;
                 this.J = true;
@@ -358,16 +358,16 @@ public final class oh2 extends e {
                 this.N = null;
                 this.c.g3.O(true);
                 Z(true);
-            } else if (cdcVar.a == 13) {
-                TLRPC.User user = (TLRPC.User) this.O.get(cdcVar.y);
+            } else if (fdcVar.a == 13) {
+                TLRPC.User user = (TLRPC.User) this.O.get(fdcVar.y);
                 if (user != null) {
                     if (!user.bot_business) {
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.resourceProvider, getParentActivity());
-                        String M0 = ue6.M0(2131752782, null);
+                        String M0 = ve6.M0(2131752782, null);
                         hd hdVar = alertDialog$Builder.a;
                         hdVar.S = M0;
-                        hdVar.U = gl.T2(ue6.M0(2131752783, null));
-                        alertDialog$Builder.j(ue6.M0(2131747550, null), null);
+                        hdVar.U = gl.T2(ve6.M0(2131752783, null));
+                        alertDialog$Builder.j(ve6.M0(2131747550, null), null);
                         showDialog(hdVar);
                         return;
                     }
@@ -379,7 +379,7 @@ public final class oh2 extends e {
             } else if (i == X) {
                 boolean z = !this.Q;
                 this.Q = z;
-                ((vpb) view).setChecked(z);
+                ((ypb) view).setChecked(z);
                 this.c.g3.O(true);
             } else if (i == Y) {
                 int i2 = -this.P;
@@ -416,7 +416,7 @@ public final class oh2 extends e {
             } else if (i == d0) {
                 boolean z6 = !this.R;
                 this.R = z6;
-                ((vpb) view).setChecked(z6);
+                ((ypb) view).setChecked(z6);
                 this.c.g3.O(true);
             } else if (i == e0) {
                 TL_account.TL_businessBotRights tL_businessBotRights5 = this.K;
@@ -508,7 +508,7 @@ public final class oh2 extends e {
             } else if (i == i0) {
                 boolean z10 = !this.S;
                 this.S = z10;
-                ((vpb) view).setChecked(z10);
+                ((ypb) view).setChecked(z10);
                 this.c.g3.O(true);
             } else if (i == j0) {
                 Y(i, !this.K.view_gifts, new Runnable(this) {
@@ -943,7 +943,7 @@ public final class oh2 extends e {
     }
 
     @Override
-    public final qb9 getListViewForSimpleGlass() {
+    public final tb9 getListViewForSimpleGlass() {
         return this.c;
     }
 
@@ -957,12 +957,12 @@ public final class oh2 extends e {
         if (a0()) {
             if (z) {
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                String M0 = ue6.M0(2131743482, null);
+                String M0 = ve6.M0(2131743482, null);
                 hd hdVar = alertDialog$Builder.a;
                 hdVar.S = M0;
-                hdVar.U = ue6.M0(2131752759, null);
-                alertDialog$Builder.j(ue6.M0(2131754201, null), new lh2(this, (byte) 0));
-                alertDialog$Builder.g(ue6.M0(2131747299, null), new lh2(this, (byte) 1));
+                hdVar.U = ve6.M0(2131752759, null);
+                alertDialog$Builder.j(ve6.M0(2131754201, null), new lh2(this, (byte) 0));
+                alertDialog$Builder.g(ve6.M0(2131747299, null), new lh2(this, (byte) 1));
                 showDialog(hdVar);
                 return false;
             }
@@ -971,12 +971,12 @@ public final class oh2 extends e {
         } else {
             if (z) {
                 AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(getParentActivity());
-                String M02 = ue6.M0(2131752785, null);
+                String M02 = ve6.M0(2131752785, null);
                 hd hdVar2 = alertDialog$Builder2.a;
                 hdVar2.S = M02;
-                hdVar2.U = ue6.M0(2131752786, null);
-                alertDialog$Builder2.j(ue6.M0(2131752787, null), new lh2(this, (byte) 2));
-                alertDialog$Builder2.g(ue6.M0(2131752562, null), null);
+                hdVar2.U = ve6.M0(2131752786, null);
+                alertDialog$Builder2.j(ve6.M0(2131752787, null), new lh2(this, (byte) 2));
+                alertDialog$Builder2.g(ve6.M0(2131752562, null), null);
                 showDialog(hdVar2);
             }
         }
@@ -997,19 +997,19 @@ public final class oh2 extends e {
         try {
             nh2 nh2Var = this.b;
             if (nh2Var != null) {
-                nh2Var.b(getThemedColor(zsb.z6));
+                nh2Var.b(getThemedColor(ctb.z6));
                 ImageView imageView = this.s;
                 if (imageView != null) {
                     imageView.invalidate();
                 }
             }
         } catch (Exception e) {
-            zd4.g(e, true);
+            ae4.g(e, true);
         }
         try {
             super.onThemeColorsChanged();
         } catch (Exception e2) {
-            zd4.g(e2, true);
+            ae4.g(e2, true);
         }
     }
 

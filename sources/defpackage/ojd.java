@@ -1,5 +1,3 @@
 package defpackage;
-public abstract class ojd {
-    private static boolean zzey = false;
-    protected int zzex;
+public final class ojd extends n9d implements kkd {
 }

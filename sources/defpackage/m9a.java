@@ -1,66 +1,40 @@
 package defpackage;
+public final class m9a implements Runnable {
+    public final byte a;
+    public final v9a b;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.LinearLayout;
-public final class m9a extends sra {
-    public int m0;
-    public final s9a n0;
-
-    public m9a(s9a s9aVar, Context context) {
-        super(context, null);
-        this.n0 = s9aVar;
-        this.m0 = -1;
+    public m9a(v9a v9aVar, byte b) {
+        this.a = b;
+        this.b = v9aVar;
     }
 
     @Override
-    public final boolean O() {
-        return false;
-    }
-
-    @Override
-    public final boolean P() {
-        return false;
-    }
-
-    @Override
-    public final void S() {
-        this.n0.j1.invalidate();
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view == this.M) {
-            return true;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        s9a s9aVar = this.n0;
-        LinearLayout linearLayout = s9aVar.Z1;
-        linearLayout.setTranslationY(((i4 - i2) - linearLayout.getMeasuredHeight()) / 2.0f);
-        rl1 rl1Var = s9aVar.b2;
-        rl1Var.j0(rl1Var.getY() + linearLayout.getY(), getBackgroundSizeY());
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        if (this.m0 != -1) {
-            super.onMeasure(i, i2);
-            int measuredHeight = getMeasuredHeight();
-            int i3 = this.m0;
-            if (measuredHeight < i3) {
-                i2 = View.MeasureSpec.makeMeasureSpec(Math.max(i3, getMeasuredHeight()), Integer.MIN_VALUE);
-            }
-        }
-        super.onMeasure(i, i2);
-        int i4 = this.m0;
-        if (i4 == -1) {
-            this.m0 = Math.max(i4, getMeasuredHeight());
+    public final void run() {
+        byte b = this.a;
+        v9a v9aVar = this.b;
+        switch (b) {
+            case 0:
+                v9aVar.V0(false);
+                return;
+            case 1:
+                v9aVar.V0(true);
+                return;
+            case 2:
+                wza wzaVar = new wza(v9aVar.getContext(), v9aVar.P1, v9aVar.Q1, v9aVar.H0, null);
+                long j = v9aVar.T1.id;
+                String str = v9aVar.W1;
+                wzaVar.h3 = true;
+                i2b.v(wzaVar.a, false).H(j, new yv9(wzaVar, str, (byte) 9));
+                return;
+            case 3:
+                qz.W0(v9aVar.H0, v9aVar.getContext(), v9aVar.T1);
+                return;
+            case 4:
+                new c4b(v9aVar.getContext(), v9aVar.H0).show();
+                return;
+            default:
+                v9aVar.dismiss();
+                return;
         }
     }
 }

@@ -1,208 +1,181 @@
 package defpackage;
 
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.RecordingCanvas;
 import android.graphics.Rect;
 import android.graphics.RectF;
-import android.graphics.Shader;
-import android.os.Build;
-public final class p15 extends y05 {
-    public q15 E;
-    public q15 F;
-    public q15 G;
-    public d25 H;
-    public int I;
-    public short J;
-    public int K;
-    public short L;
-    public final RectF M;
-    public final b25 f;
-    public final k15 h;
-    public final mte n;
-    public final mte r;
-    public mte s;
-    public boolean w = true;
-    public boolean x = true;
-    public int y = 1;
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.RuntimeShader;
+import java.util.Arrays;
+public final class p15 extends pte {
+    public final RenderNode a = jl1.q();
+    public final RuntimeShader b = mo3.d();
+    public int c = -1;
+    public int d = -1;
+    public int e;
+    public RenderEffect[] f;
+    public float[] g;
+    public float[] h;
+    public final q15 i;
 
-    public p15(b25 b25Var) {
-        k15 k15Var;
-        boolean z;
-        mte l15Var;
-        q15 q15Var = q15.b;
-        this.E = q15Var;
-        this.F = q15Var;
-        this.G = q15Var;
-        this.J = (short) 255;
-        this.L = (short) 255;
-        this.M = new RectF();
-        this.f = b25Var;
-        if (b25Var instanceof k15) {
-            k15Var = (k15) b25Var;
-        } else {
-            k15Var = null;
-        }
-        this.h = k15Var;
-        if (b25Var instanceof f25) {
-            z = true;
-        } else {
-            z = true;
-        }
-        int i = Build.VERSION.SDK_INT;
-        if (z) {
-            if (i >= 29) {
-                l15Var = new m15(this);
-            } else {
-                l15Var = new l15(this, false);
-            }
-            this.n = l15Var;
-            this.r = l15Var;
-        } else if (i >= 33) {
-            this.n = new o15(this);
-            this.r = new m15(this);
-        } else if (i >= 31) {
-            this.n = new n15(this);
-            this.r = new m15(this);
-        } else {
-            this.n = new l15(this, true);
-            this.r = new l15(this, false);
-        }
-        g(this.b);
+    public p15(q15 q15Var) {
+        this.i = q15Var;
     }
 
-    public static float k(float f, int i, int i2) {
+    @Override
+    public final void a(Rect rect, RectF rectF) {
+        int i;
+        float f;
         float f2;
-        float f3;
-        return (((float) Math.floor((f - f2) / f3)) * i2) + i;
-    }
-
-    @Override
-    public final void a() {
-        Rect bounds = getBounds();
-        if (bounds.isEmpty()) {
-            this.s.b();
-            return;
-        }
-        RectF rectF = this.M;
-        rectF.set(bounds);
-        rectF.offset(this.d, this.e);
-        this.s.a(bounds, rectF);
-    }
-
-    @Override
-    public final void draw(android.graphics.Canvas r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.p15.draw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final boolean e() {
-        return this.s.d();
-    }
-
-    @Override
-    public final void f(int i) {
-        this.s.e(i / 255.0f);
-        invalidateSelf();
-    }
-
-    @Override
-    public final void g(a25 a25Var) {
-        mte mteVar;
-        boolean z = a25Var.a;
-        mte mteVar2 = this.r;
-        if (z) {
-            mteVar = this.n;
-        } else {
-            mteVar = mteVar2;
-        }
-        mte mteVar3 = this.s;
-        if (mteVar3 != mteVar) {
-            if (mteVar3 != null) {
-                mteVar3.b();
-            }
-            this.s = mteVar;
-            mteVar.e(this.c / 255.0f);
-            if (this.s == mteVar2) {
-                this.x = true;
-            } else {
-                this.w = true;
-            }
-            invalidateSelf();
-        }
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override
-    public final boolean j() {
-        mte mteVar = this.s;
-        mteVar.getClass();
-        return !(mteVar instanceof l15);
-    }
-
-    public final LinearGradient l(q15 q15Var, float f, float f2, int i, int i2) {
+        int i2;
+        int height;
+        l15 l15Var;
         int i3;
-        boolean z;
-        if (q15Var == null) {
-            i3 = -1;
+        float f3;
+        float f4;
+        int i4;
+        int i5;
+        int i6;
+        int a;
+        int a2;
+        int g;
+        int g2;
+        q15 q15Var = this.i;
+        l15 l15Var2 = q15Var.h;
+        if (l15Var2 != null && l15Var2.h() && l15Var2.f() > 0) {
+            i = 1;
         } else {
-            i3 = q15Var.a;
+            i = 0;
         }
-        float f3 = 0.0f;
-        float f4 = f - 0.0f;
-        float max = Math.max(0.0f, f4 - f2);
-        if (i3 != -1) {
-            max = Math.min(i3, max);
-        }
-        float f5 = 1.0f;
-        float f6 = 1.0f / i2;
-        int i4 = this.y;
-        if (i4 != 1 && i4 != 2) {
-            z = false;
+        if (i != 0) {
+            int f5 = l15Var2.f();
+            float f6 = i * f5;
+            f = q15.k(rectF.left, l15Var2.g(), f5) - f6;
+            f2 = q15.k(rectF.top, l15Var2.a(), f5) - f6;
+            i2 = f5;
         } else {
-            z = true;
+            f = rectF.left;
+            f2 = rectF.top;
+            i2 = 1;
         }
-        if (z) {
-            f3 = -0.0f;
+        int i7 = i;
+        float f7 = f2;
+        float f8 = f - rectF.left;
+        float f9 = f7 - rectF.top;
+        float f10 = i2;
+        int ceil = ((int) Math.ceil((rectF.right - f) / f10)) + i7;
+        int ceil2 = ((int) Math.ceil((rectF.bottom - f7) / f10)) + i7;
+        if (!q15Var.w && this.c == rect.width() && this.d == rect.height() && this.e == i2) {
+            l15Var = l15Var2;
+            f4 = f7;
+            i3 = ceil;
+            f3 = f10;
+            i4 = ceil2;
         } else {
-            f4 = 0.0f;
+            int i8 = q15Var.y;
+            if (i8 != 1 && i8 != 4) {
+                height = rect.width();
+            } else {
+                height = rect.height();
+            }
+            float f11 = height;
+            RuntimeShader runtimeShader = this.b;
+            r15 r15Var = q15Var.E;
+            r15Var.getClass();
+            l15Var = l15Var2;
+            i3 = ceil;
+            f3 = f10;
+            f4 = f7;
+            i4 = ceil2;
+            runtimeShader.setInputShader("alphaMask", q15Var.l(r15Var, f11, 0.0f, -1, i2));
+            RuntimeShader runtimeShader2 = this.b;
+            r15 r15Var2 = q15Var.F;
+            r15Var2.getClass();
+            runtimeShader2.setInputShader("overlay", q15Var.l(r15Var2, f11, 0.0f, q15Var.I, i2));
+            this.b.setFloatUniform("background_color_premultiplied", Color.red(q15Var.I) / 255.0f, Color.green(q15Var.I) / 255.0f, Color.blue(q15Var.I) / 255.0f, 1.0f);
+            this.c = rect.width();
+            this.d = rect.height();
+            this.e = i2;
+            int i9 = i2 * i2;
+            RenderEffect[] renderEffectArr = this.f;
+            if (renderEffectArr != null && renderEffectArr.length == i9) {
+                Arrays.fill(renderEffectArr, (Object) null);
+            } else {
+                this.f = new RenderEffect[i9];
+                this.g = new float[i9];
+                this.h = new float[i9];
+            }
         }
-        float f7 = (f4 + f3) * f6;
-        if (z) {
-            f5 = -1.0f;
+        if (i7 != 0 && (g2 = (g = l15Var.g()) % i2) != 0) {
+            if ((((g ^ i2) >> 31) | 1) > 0) {
+                i5 = g2;
+            } else {
+                i5 = g2 + i2;
+            }
+        } else {
+            i5 = 0;
         }
-        float max2 = (Math.max(max * f6, 0.001f) * f5) + f7;
-        int[] iArr = new int[8];
-        c45.a(c45.i, i, iArr);
-        int i5 = this.y;
-        if (i5 != 1 && i5 != 4) {
-            return new LinearGradient(max2, 0.0f, f7, 0.0f, iArr, (float[]) null, Shader.TileMode.CLAMP);
+        if (i7 != 0 && (a2 = (a = l15Var.a()) % i2) != 0) {
+            if ((((a ^ i2) >> 31) | 1) > 0) {
+                i6 = a2;
+            } else {
+                i6 = a2 + i2;
+            }
+        } else {
+            i6 = 0;
         }
-        return new LinearGradient(0.0f, max2, 0.0f, f7, iArr, (float[]) null, Shader.TileMode.CLAMP);
+        int i10 = (i6 * i2) + i5;
+        float f12 = f8 / f3;
+        float f13 = f9 / f3;
+        RenderEffect renderEffect = this.f[i10];
+        if (renderEffect == null || this.g[i10] != f12 || this.h[i10] != f13) {
+            this.b.setFloatUniform("shader_offset", f12, f13);
+            renderEffect = RenderEffect.createRuntimeShaderEffect(this.b, "content");
+            this.f[i10] = renderEffect;
+            this.g[i10] = f12;
+            this.h[i10] = f13;
+        }
+        this.a.setPosition(0, 0, i3, i4);
+        this.a.setPivotX(0.0f);
+        this.a.setPivotY(0.0f);
+        this.a.setScaleX(f3);
+        this.a.setScaleY(f3);
+        this.a.setTranslationX(f8);
+        this.a.setTranslationY(f9);
+        RecordingCanvas beginRecording = this.a.beginRecording();
+        if (i7 != 0) {
+            q15Var.h.d(f, f4, i2, beginRecording, rectF);
+        } else {
+            beginRecording.save();
+            beginRecording.translate(-rectF.left, -rectF.top);
+            q15Var.f.e(rectF.left, rectF.top, rectF.right, rectF.bottom, beginRecording);
+            beginRecording.restore();
+        }
+        this.a.endRecording();
+        this.a.setRenderEffect(renderEffect);
+        q15Var.w = false;
     }
 
     @Override
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        this.w = true;
-        this.x = true;
+    public final void b() {
+        this.a.discardDisplayList();
+        this.c = -1;
     }
 
     @Override
-    public final void updateColors() {
-        d25 d25Var = this.H;
-        if (d25Var != null) {
-            this.I = zsb.p1(this.J / 255.0f, d25Var.b);
-            this.K = zsb.p1(this.L / 255.0f, this.H.b);
-        }
-        this.w = true;
-        this.x = true;
+    public final void c(Canvas canvas) {
+        canvas.drawRenderNode(this.a);
     }
 
     @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final boolean d() {
+        return this.a.hasDisplayList();
+    }
+
+    @Override
+    public final void e(float f) {
+        this.a.setAlpha(f);
     }
 }

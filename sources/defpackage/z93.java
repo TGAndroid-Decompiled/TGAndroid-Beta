@@ -2,7 +2,7 @@ package defpackage;
 
 import java.util.ArrayList;
 import org.telegram.ui.ActionBar.e;
-public final class z93 implements bb9, ed {
+public final class z93 implements eb9, ed {
     public final da3 a;
 
     public z93(da3 da3Var) {
@@ -23,11 +23,11 @@ public final class z93 implements bb9, ed {
             ca3[] ca3VarArr = da3Var.o3;
             if (i5 >= ca3VarArr.length) {
                 i2 = ((e) ga3Var).currentAccount;
-                w6b.c(i2).l(0);
+                z6b.c(i2).l(0);
                 i3 = ((e) ga3Var).currentAccount;
-                w6b.c(i3).l(1);
+                z6b.c(i3).l(1);
                 i4 = ((e) ga3Var).currentAccount;
-                w6b.c(i4).l(2);
+                z6b.c(i4).l(2);
                 da3Var.f3 = true;
                 da3Var.I1();
                 da3Var.J1(true);

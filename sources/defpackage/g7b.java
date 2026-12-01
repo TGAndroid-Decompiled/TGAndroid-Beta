@@ -1,24 +1,32 @@
 package defpackage;
-public final class g7b implements Runnable {
-    public final byte a;
-    public final h7b b;
 
-    public g7b(h7b h7bVar, byte b) {
-        this.a = b;
-        this.b = h7bVar;
+import j$.util.Objects;
+public final class g7b {
+    public final String a;
+    public final String b;
+    public final h7b c;
+
+    public g7b(String str, String str2, h7b h7bVar) {
+        this.a = str;
+        this.b = str2;
+        this.c = h7bVar;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        h7b h7bVar = this.b;
-        switch (b) {
-            case 0:
-                h7bVar.b();
-                return;
-            default:
-                h7bVar.b();
-                return;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof g7b) {
+                g7b g7bVar = (g7b) obj;
+                if (this.a.equals(g7bVar.a) && this.b.equals(g7bVar.b) && this.c.equals(g7bVar.c)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b, this.c);
     }
 }

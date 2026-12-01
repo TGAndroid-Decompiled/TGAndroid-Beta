@@ -1,39 +1,12 @@
 package defpackage;
-public final class bve extends ice {
-    private static final bve zzb;
-    private int zzd;
-    private int zzf;
-    private kte zzi;
-    private boolean zzj;
-    private boolean zzk;
-    private String zze = "";
-    private cde zzg = nce.e;
-    private gde zzh = uke.e;
 
-    static {
-        bve bveVar = new bve();
-        zzb = bveVar;
-        ice.k(bve.class, bveVar);
-    }
-
-    @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new kae(zzb);
-                }
-                return new bve();
-            }
-            return new ale(zzb, "\u0004\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0002\u0000\u0001ဈ\u0000\u0002᠌\u0001\u0003ࠬ\u0004\u001b\u0005ဉ\u0002\u0006ဇ\u0003\u0007ဇ\u0004", new Object[]{"zzd", "zze", "zzf", d1e.f, "zzg", d1e.e, "zzh", pze.class, "zzi", "zzj", "zzk"});
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class bve {
+    public static Object a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() != 0) {
+            return creator.createFromParcel(parcel);
         }
-        return (byte) 1;
+        return null;
     }
 }

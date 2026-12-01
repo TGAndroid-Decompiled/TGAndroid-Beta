@@ -1,5 +1,5 @@
 package defpackage;
-public final class dp0 extends syd {
+public final class dp0 extends vyd {
     public final byte a;
     public final Object b;
 
@@ -14,7 +14,7 @@ public final class dp0 extends syd {
         Object obj = this.b;
         switch (b) {
             case 0:
-                zd4.b("BotBiometry onAuthenticationError " + i + " \"" + ((Object) charSequence) + "\"");
+                ae4.b("BotBiometry onAuthenticationError " + i + " \"" + ((Object) charSequence) + "\"");
                 fp0 fp0Var = (fp0) obj;
                 tf2 tf2Var = fp0Var.j;
                 if (tf2Var != null) {
@@ -24,8 +24,8 @@ public final class dp0 extends syd {
                 }
                 return;
             default:
-                zd4.b("PasscodeView onAuthenticationError " + i + " \"" + ((Object) charSequence) + "\"");
-                ((l38) obj).o(true);
+                ae4.b("PasscodeView onAuthenticationError " + i + " \"" + ((Object) charSequence) + "\"");
+                ((o38) obj).o(true);
                 return;
         }
     }
@@ -34,11 +34,11 @@ public final class dp0 extends syd {
     public final void b() {
         switch (this.a) {
             case 0:
-                zd4.b("BotBiometry onAuthenticationFailed");
+                ae4.b("BotBiometry onAuthenticationFailed");
                 return;
             default:
-                zd4.b("PasscodeView onAuthenticationFailed");
-                ((l38) this.b).o(true);
+                ae4.b("PasscodeView onAuthenticationFailed");
+                ((o38) this.b).o(true);
                 return;
         }
     }
@@ -49,7 +49,7 @@ public final class dp0 extends syd {
         Object obj = this.b;
         switch (b) {
             case 0:
-                zd4.b("BotBiometry onAuthenticationSucceeded");
+                ae4.b("BotBiometry onAuthenticationSucceeded");
                 fp0 fp0Var = (fp0) obj;
                 tf2 tf2Var = fp0Var.j;
                 if (tf2Var != null) {
@@ -59,8 +59,8 @@ public final class dp0 extends syd {
                 }
                 return;
             default:
-                zd4.b("PasscodeView onAuthenticationSucceeded");
-                ((l38) obj).n(true);
+                ae4.b("PasscodeView onAuthenticationSucceeded");
+                ((o38) obj).n(true);
                 return;
         }
     }

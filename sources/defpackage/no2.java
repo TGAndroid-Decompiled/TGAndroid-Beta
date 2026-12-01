@@ -10,11 +10,11 @@ public final class no2 extends View {
     public final Paint b;
     public final Paint c;
     public final RectF d;
-    public final vsb e;
+    public final ysb e;
 
-    public no2(Context context, vsb vsbVar) {
+    public no2(Context context, ysb ysbVar) {
         super(context);
-        this.e = vsbVar;
+        this.e = ysbVar;
         Paint paint = new Paint(1);
         this.a = paint;
         Paint paint2 = new Paint(1);
@@ -23,19 +23,19 @@ public final class no2 extends View {
         this.c = paint3;
         this.d = new RectF();
         paint2.setColor(-1);
-        paint.setColor(zsb.v0(zsb.d6, vsbVar));
-        paint3.setColor(zsb.v0(zsb.nk, vsbVar));
+        paint.setColor(ctb.v0(ctb.d6, ysbVar));
+        paint3.setColor(ctb.v0(ctb.nk, ysbVar));
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        int i = zsb.d6;
-        vsb vsbVar = this.e;
-        int v0 = zsb.v0(i, vsbVar);
+        int i = ctb.d6;
+        ysb ysbVar = this.e;
+        int v0 = ctb.v0(i, ysbVar);
         Paint paint = this.a;
         paint.setColor(v0);
-        int v02 = zsb.v0(zsb.nk, vsbVar);
+        int v02 = ctb.v0(ctb.nk, ysbVar);
         Paint paint2 = this.c;
         paint2.setColor(v02);
         RectF rectF = this.d;

@@ -1,17 +1,17 @@
 package defpackage;
 public final class iz0 implements gz0 {
-    public final j28 a;
+    public final m28 a;
     public final int b;
     public final int c;
     public int d;
     public short e;
 
-    public iz0(hl7 hl7Var) {
-        j28 j28Var = hl7Var.e;
-        this.a = j28Var;
-        j28Var.N(12);
-        this.c = j28Var.E() & 255;
-        this.b = j28Var.E();
+    public iz0(il7 il7Var) {
+        m28 m28Var = il7Var.e;
+        this.a = m28Var;
+        m28Var.N(12);
+        this.c = m28Var.E() & 255;
+        this.b = m28Var.E();
     }
 
     @Override
@@ -26,18 +26,18 @@ public final class iz0 implements gz0 {
 
     @Override
     public final int c() {
-        j28 j28Var = this.a;
+        m28 m28Var = this.a;
         int i = this.c;
         if (i == 8) {
-            return j28Var.A();
+            return m28Var.A();
         }
         if (i == 16) {
-            return j28Var.H();
+            return m28Var.H();
         }
         int i2 = this.d;
         this.d = i2 + 1;
         if (i2 % 2 == 0) {
-            ?? A = j28Var.A();
+            ?? A = m28Var.A();
             this.e = A;
             return (A & 240) >> 4;
         }

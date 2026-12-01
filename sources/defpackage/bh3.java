@@ -50,8 +50,8 @@ public abstract class bh3 {
     public static String G(ImageReceiver imageReceiver, bc0 bc0Var, TLObject tLObject) {
         if (tLObject instanceof TLRPC.User) {
             TLRPC.User user = (TLRPC.User) tLObject;
-            if (lgc.B(user)) {
-                String M0 = ue6.M0(2131745985, null);
+            if (ogc.B(user)) {
+                String M0 = ve6.M0(2131745985, null);
                 if (bc0Var != null) {
                     bc0Var.f(12);
                 }
@@ -59,8 +59,8 @@ public abstract class bh3 {
                     imageReceiver.U(null, bc0Var, null);
                 }
                 return M0;
-            } else if (lgc.D(user)) {
-                String M02 = ue6.M0(2131745621, null);
+            } else if (ogc.D(user)) {
+                String M02 = ve6.M0(2131745621, null);
                 if (bc0Var != null) {
                     bc0Var.f(1);
                 }
@@ -69,7 +69,7 @@ public abstract class bh3 {
                 }
                 return M02;
             } else {
-                String r = lgc.r(user);
+                String r = ogc.r(user);
                 if (bc0Var != null) {
                     bc0Var.q(user);
                 }
@@ -243,7 +243,7 @@ public abstract class bh3 {
 
     public static String l(TLObject tLObject) {
         if (tLObject instanceof TLRPC.User) {
-            return gl.D2(gl.B2(lgc.r((TLRPC.User) tLObject)));
+            return gl.D2(gl.B2(ogc.r((TLRPC.User) tLObject)));
         }
         if (tLObject instanceof TLRPC.Chat) {
             return ((TLRPC.Chat) tLObject).title;
@@ -336,12 +336,12 @@ public abstract class bh3 {
     }
 
     public static String s(long j) {
-        return t(fg7.s1(yfc.t0).b2(j));
+        return t(fg7.s1(bgc.t0).b2(j));
     }
 
     public static String t(TLObject tLObject) {
         if (tLObject instanceof TLRPC.User) {
-            return gl.D2(gl.B2(lgc.l((TLRPC.User) tLObject)));
+            return gl.D2(gl.B2(ogc.l((TLRPC.User) tLObject)));
         }
         if (tLObject instanceof TLRPC.Chat) {
             return gl.D2(gl.B2(((TLRPC.Chat) tLObject).title));
@@ -382,10 +382,10 @@ public abstract class bh3 {
     }
 
     public static String v(long j) {
-        int i = yfc.t0;
+        int i = bgc.t0;
         TLObject b2 = fg7.s1(i).b2(j);
         if (b2 instanceof TLRPC.User) {
-            return ue6.d0(i, (TLRPC.User) b2, null, null);
+            return ve6.d0(i, (TLRPC.User) b2, null, null);
         }
         if (b2 instanceof TLRPC.Chat) {
             TLRPC.Chat chat = (TLRPC.Chat) b2;
@@ -393,13 +393,13 @@ public abstract class bh3 {
                 boolean V = ae2.V(chat);
                 int i2 = chat.participants_count;
                 if (V) {
-                    return ue6.H(',', "Subscribers", i2);
+                    return ve6.H(',', "Subscribers", i2);
                 }
-                return ue6.H(',', "Members", i2);
+                return ve6.H(',', "Members", i2);
             } else if (ae2.V(chat)) {
-                return ue6.M0(2131751347, null);
+                return ve6.M0(2131751347, null);
             } else {
-                return ue6.M0(2131754872, null);
+                return ve6.M0(2131754872, null);
             }
         }
         return "";
@@ -445,7 +445,7 @@ public abstract class bh3 {
     }
 
     public static boolean z() {
-        TLRPC.User X1 = fg7.s1(yfc.t0).X1(0L);
+        TLRPC.User X1 = fg7.s1(bgc.t0).X1(0L);
         if (X1 == null) {
             return false;
         }

@@ -15,13 +15,13 @@ public final class xk4 {
 
     public xk4(String str, String str2, String str3, String str4, String str5, String str6, String str7, String str8) {
         boolean z;
-        int i = cib.a;
+        int i = fib.a;
         if (str != null && !str.trim().isEmpty()) {
             z = false;
         } else {
             z = true;
         }
-        t1f.j("ApplicationId must be set.", !z);
+        w1f.j("ApplicationId must be set.", !z);
         this.b = str;
         this.a = str2;
         this.c = str3;
@@ -57,14 +57,14 @@ public final class xk4 {
     }
 
     public final String toString() {
-        zo4 zo4Var = new zo4(this);
-        zo4Var.a(this.b, "applicationId");
-        zo4Var.a(this.a, "apiKey");
-        zo4Var.a(this.c, "databaseUrl");
-        zo4Var.a(this.e, "gcmSenderId");
-        zo4Var.a(this.f, "storageBucket");
-        zo4Var.a(this.g, "recaptchaSiteKey");
-        zo4Var.a(this.h, "projectId");
-        return zo4Var.toString();
+        ap4 ap4Var = new ap4(this);
+        ap4Var.a(this.b, "applicationId");
+        ap4Var.a(this.a, "apiKey");
+        ap4Var.a(this.c, "databaseUrl");
+        ap4Var.a(this.e, "gcmSenderId");
+        ap4Var.a(this.f, "storageBucket");
+        ap4Var.a(this.g, "recaptchaSiteKey");
+        ap4Var.a(this.h, "projectId");
+        return ap4Var.toString();
     }
 }

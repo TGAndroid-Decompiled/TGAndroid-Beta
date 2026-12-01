@@ -1,39 +1,17 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-public final class a05 extends tza {
-    public final byte u3 = 0;
-    public final zy0 v3;
+public final class a05 extends v9a {
+    public final n05 q2;
 
-    public a05(m05 m05Var, Context context, int i, long j, vsb vsbVar) {
-        super(context, i, j, vsbVar, null);
-        this.v3 = m05Var;
+    public a05(n05 n05Var, Context context, int i, ez4 ez4Var, long j, tz4 tz4Var) {
+        super(context, i, null, ez4Var, j, tz4Var, false, false);
+        this.q2 = n05Var;
     }
 
     @Override
-    public final int K() {
-        switch (this.u3) {
-            case 1:
-                return ((tza) this.v3).K();
-            default:
-                return super.K();
-        }
-    }
-
-    @Override
-    public final p31 j() {
-        switch (this.u3) {
-            case 0:
-                m05 m05Var = (m05) this.v3;
-                return new p31(m05Var.c, m05Var.H0);
-            default:
-                return super.j();
-        }
-    }
-
-    public a05(tza tzaVar, Context context, int i, long j, vsb vsbVar, View view) {
-        super(context, i, j, vsbVar, view);
-        this.v3 = tzaVar;
+    public final p31 U0() {
+        n05 n05Var = this.q2;
+        return new p31(n05Var.c, n05Var.H0);
     }
 }

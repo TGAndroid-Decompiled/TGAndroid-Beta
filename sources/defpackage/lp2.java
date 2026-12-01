@@ -8,16 +8,16 @@ import android.widget.LinearLayout;
 import java.util.WeakHashMap;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class lp2 extends e implements y94 {
+public final class lp2 extends e implements z94 {
     public final qm0 a;
     public long b;
     public FrameLayout c;
-    public qec d;
+    public tec d;
     public xz1 e;
     public LinearLayout f;
     public o51 h;
     public o51 n;
-    public w7b r;
+    public z7b r;
     public TLRPC.ChatFull s;
     public iq2 w;
     public int x;
@@ -34,8 +34,8 @@ public final class lp2 extends e implements y94 {
         this.e.setFadeZoneBottom(gl.M(72.0f) + i);
     }
 
-    public final void Z(cdc cdcVar) {
-        Object obj = cdcVar.H;
+    public final void Z(fdc fdcVar) {
+        Object obj = fdcVar.H;
         if (obj instanceof gp2) {
             gp2 gp2Var = (gp2) obj;
             long j = gp2Var.a;
@@ -57,33 +57,33 @@ public final class lp2 extends e implements y94 {
         setHasOwnBackground(true);
         iq2 iq2Var = new iq2(getParentActivity(), this.resourceProvider, p31.b0(this), this.currentAccount, this.b);
         this.w = iq2Var;
-        iq2Var.h = new xl6(this, (byte) 20);
+        iq2Var.h = new yl6(this, (byte) 20);
         iq2Var.d();
         this.w.e();
         this.actionBar.setBackButtonDrawable(new qd0(false));
         this.actionBar.setAllowOverlayTitle(true);
         this.actionBar.setActionBarMenuOnItemClick(new ro2(this, (byte) 2));
-        this.actionBar.setTitle(ue6.M0(2131751852, null));
+        this.actionBar.setTitle(ve6.M0(2131751852, null));
         FrameLayout frameLayout = new FrameLayout(context);
         this.c = frameLayout;
-        int i = zsb.a7;
-        xtb.h(i, null, frameLayout);
-        qec qecVar = new qec(this, new o92(this, (byte) 9), new jp2(this), new x22(this, (byte) 28));
-        this.d = qecVar;
-        qecVar.setClipToPadding(false);
-        qec qecVar2 = this.d;
-        qecVar2.g3.r = false;
-        qecVar2.x1();
+        int i = ctb.a7;
+        aub.h(i, null, frameLayout);
+        tec tecVar = new tec(this, new o92(this, (byte) 9), new jp2(this), new x22(this, (byte) 28));
+        this.d = tecVar;
+        tecVar.setClipToPadding(false);
+        tec tecVar2 = this.d;
+        tecVar2.g3.r = false;
+        tecVar2.x1();
         this.d.j(new y(this, (byte) 29));
         this.actionBar.setAdaptiveBackground(this.d);
-        this.c.addView(this.d, rxe.c(-1.0f, -1));
+        this.c.addView(this.d, uxe.c(-1.0f, -1));
         xz1 xz1Var = new xz1(context);
         this.e = xz1Var;
         xz1Var.setupColorKey(i);
         this.e.setFadeZoneBottom(gl.M(72.0f));
         this.e.setFadeHeightBottom(gl.M(24.0f));
-        this.c.addView(this.e, rxe.g());
-        this.c.addView(this.actionBar, rxe.e(-1, -2, 48));
+        this.c.addView(this.e, uxe.g());
+        this.c.addView(this.actionBar, uxe.e(-1, -2, 48));
         LinearLayout linearLayout = new LinearLayout(context);
         this.f = linearLayout;
         linearLayout.setOrientation(0);
@@ -92,10 +92,10 @@ public final class lp2 extends e implements y94 {
         this.n = o51Var;
         o51Var.e();
         o51 o51Var2 = this.n;
-        int f = yn2.f(0.125f, getThemedColor(zsb.d6), getThemedColor(zsb.G6));
+        int f = yn2.f(0.125f, getThemedColor(ctb.d6), getThemedColor(ctb.G6));
         this.x = f;
         o51Var2.setColor(f);
-        this.n.setText(ue6.M0(2131751857, null));
+        this.n.setText(ve6.M0(2131751857, null));
         this.n.f();
         this.n.setOnClickListener(new View.OnClickListener(this) {
             public final lp2 b;
@@ -118,10 +118,10 @@ public final class lp2 extends e implements y94 {
                 }
             }
         });
-        this.f.addView(this.n, rxe.q(0, 48, 1.0f, 0, 4, 0, 4, 0));
+        this.f.addView(this.n, uxe.q(0, 48, 1.0f, 0, 4, 0, 4, 0));
         o51 o51Var3 = new o51(this.resourceProvider, context, true);
         this.h = o51Var3;
-        o51Var3.setText(ue6.M0(2131751859, null));
+        o51Var3.setText(ve6.M0(2131751859, null));
         this.h.f();
         this.h.setOnClickListener(new View.OnClickListener(this) {
             public final lp2 b;
@@ -144,15 +144,15 @@ public final class lp2 extends e implements y94 {
                 }
             }
         });
-        this.f.addView(this.h, rxe.q(0, 48, 1.0f, 0, 4, 0, 4, 0));
-        this.c.addView(this.f, rxe.e(-1, -2, 80));
-        w7b w7bVar = new w7b(getParentActivity(), null, 16, this.resourceProvider);
-        this.r = w7bVar;
-        w7bVar.d.setText(ue6.M0(2131747948, null));
-        this.r.e.setText(ue6.M0(2131747947, null));
+        this.f.addView(this.h, uxe.q(0, 48, 1.0f, 0, 4, 0, 4, 0));
+        this.c.addView(this.f, uxe.e(-1, -2, 80));
+        z7b z7bVar = new z7b(getParentActivity(), null, 16, this.resourceProvider);
+        this.r = z7bVar;
+        z7bVar.d.setText(ve6.M0(2131747948, null));
+        this.r.e.setText(ve6.M0(2131747947, null));
         this.r.setAnimateLayoutChange(true);
         this.r.setVisibility(8);
-        this.c.addView(this.r, rxe.e(-2, -2, 17));
+        this.c.addView(this.r, uxe.e(-2, -2, 17));
         TLRPC.ChatFull chatFull = this.s;
         if (chatFull != null && chatFull.requests_pending != 0) {
             z = false;
@@ -161,8 +161,8 @@ public final class lp2 extends e implements y94 {
         Y(0);
         FrameLayout frameLayout2 = this.c;
         jp2 jp2Var = new jp2(this);
-        WeakHashMap weakHashMap = imc.a;
-        amc.i(frameLayout2, jp2Var);
+        WeakHashMap weakHashMap = lmc.a;
+        dmc.i(frameLayout2, jp2Var);
         setBulletinDelegate(new az((byte) 6));
         FrameLayout frameLayout3 = this.c;
         this.fragmentView = frameLayout3;
@@ -202,19 +202,19 @@ public final class lp2 extends e implements y94 {
     public final void onThemeColorsChanged() {
         try {
             super.onThemeColorsChanged();
-            int f = yn2.f(0.125f, getThemedColor(zsb.d6), getThemedColor(zsb.G6));
+            int f = yn2.f(0.125f, getThemedColor(ctb.d6), getThemedColor(ctb.G6));
             o51 o51Var = this.n;
             if (o51Var != null && f != this.x) {
                 this.x = f;
                 o51Var.setColor(f);
             }
         } catch (Exception e) {
-            zd4.g(e, true);
+            ae4.g(e, true);
         }
     }
 
     @Override
-    public final void v(int i, float f, float f2, z94 z94Var) {
+    public final void v(int i, float f, float f2, aa4 aa4Var) {
         int i2;
         float f3 = 1.0f - f;
         this.f.setAlpha(f3);
@@ -227,11 +227,11 @@ public final class lp2 extends e implements y94 {
         }
         linearLayout.setVisibility(i2);
         this.r.setAlpha(f);
-        w7b w7bVar = this.r;
+        z7b z7bVar = this.r;
         if (f > 0.0f) {
             i3 = 0;
         }
-        w7bVar.setVisibility(i3);
+        z7bVar.setVisibility(i3);
     }
 
     @Override

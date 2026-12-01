@@ -1,46 +1,70 @@
 package defpackage;
 
+import android.graphics.Rect;
+import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
-public final class nla extends lc9 {
-    public final dla a;
-    public final ela b;
-    public final coa c;
+public final class nla extends hc9 {
+    public final gla a;
+    public final eoa b;
 
-    public nla(coa coaVar, dla dlaVar, ela elaVar) {
-        this.c = coaVar;
-        this.a = dlaVar;
-        this.b = elaVar;
+    public nla(eoa eoaVar, gla glaVar) {
+        this.b = eoaVar;
+        this.a = glaVar;
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, int i) {
+    public final void d(Rect rect, View view, RecyclerView recyclerView, vc9 vc9Var) {
         boolean z;
-        if (i != 0) {
-            z = true;
+        boolean z2;
+        gla glaVar = this.a;
+        int i = 0;
+        if (glaVar.h.getAdapter() == this.b.R) {
+            int S = RecyclerView.S(view);
+            rect.left = 0;
+            rect.bottom = 0;
+            hla hlaVar = glaVar.x;
+            hlaVar.z1();
+            if (S <= hlaVar.U) {
+                rect.top = 0;
+            } else {
+                rect.top = gl.M(2.0f);
+            }
+            if (!glaVar.x.C1(S)) {
+                i = gl.M(2.0f);
+            }
+            rect.right = i;
+        } else if (view instanceof ioa) {
+            ioa ioaVar = (ioa) view;
+            glaVar.h.getClass();
+            int S2 = RecyclerView.S(ioaVar);
+            int i2 = glaVar.x.J;
+            boolean z3 = true;
+            if (S2 < i2) {
+                z = true;
+            } else {
+                z = false;
+            }
+            ioaVar.b0 = z;
+            int i3 = S2 % i2;
+            if (i3 == 0) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            ioaVar.W = z2;
+            if (i3 != i2 - 1) {
+                z3 = false;
+            }
+            ioaVar.a0 = z3;
+            rect.left = 0;
+            rect.top = 0;
+            rect.bottom = 0;
+            rect.right = 0;
         } else {
-            z = false;
-        }
-        this.c.e1 = z;
-    }
-
-    @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        int i3;
-        int i4;
-        coa coaVar = this.c;
-        rna[] rnaVarArr = coaVar.w1;
-        ela elaVar = this.b;
-        dla dlaVar = this.a;
-        coaVar.z(dlaVar, (qb9) recyclerView, elaVar);
-        if (i2 != 0 && ((i4 = coaVar.n0[0].F) == 0 || i4 == 5)) {
-            rnaVarArr[0].a.isEmpty();
-        }
-        if (i2 != 0 && ((i3 = dlaVar.F) == 0 || coa.j0(i3))) {
-            coa.m1(dlaVar, rnaVarArr, true);
-        }
-        dlaVar.h.P0(true);
-        if (dlaVar.G != null) {
-            dlaVar.invalidate();
+            rect.left = 0;
+            rect.top = 0;
+            rect.bottom = 0;
+            rect.right = 0;
         }
     }
 }

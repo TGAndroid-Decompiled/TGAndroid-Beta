@@ -1,40 +1,51 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-public final class evc implements TextWatcher {
-    public final String[] a;
-    public final ooc b;
-    public final Runnable[] c;
-    public final g94 d;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+public final class evc extends wo7 {
+    public final ViewGroup S1;
+    public final View[] T1;
+    public final Context U1;
 
-    public evc(String[] strArr, ooc oocVar, Runnable[] runnableArr, g94 g94Var) {
-        this.a = strArr;
-        this.b = oocVar;
-        this.c = runnableArr;
-        this.d = g94Var;
+    public evc(Context context, ViewGroup viewGroup, ysb ysbVar, ViewGroup viewGroup2, View[] viewArr, Context context2) {
+        super(context, viewGroup, ysbVar);
+        this.S1 = viewGroup2;
+        this.T1 = viewArr;
+        this.U1 = context2;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        this.a[0] = editable.toString();
-        this.b.run();
-        Runnable[] runnableArr = this.c;
-        Runnable runnable = runnableArr[0];
-        if (runnable != null) {
-            runnable.run();
-            runnableArr[0] = null;
+    public final void J0(float f) {
+        super.J0(f);
+        if (this.S1 instanceof xnc) {
+            this.q0.setBounds(0, (int) f, this.b.getWidth(), this.b.getHeight());
         }
-        g94 g94Var = this.d;
-        gl.r(g94Var);
-        gl.e3(g94Var, 1000L);
     }
 
     @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final boolean P0() {
+        return !(this.S1 instanceof xnc);
     }
 
     @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final int T0() {
+        return ctb.v0(ctb.d6, this.H0);
+    }
+
+    @Override
+    public final void show() {
+        super.show();
+        if (this.S1 instanceof xnc) {
+            View[] viewArr = this.T1;
+            if (viewArr[0] == null) {
+                i9a i9aVar = new i9a(this, this.U1);
+                viewArr[0] = i9aVar;
+                this.b.addView(i9aVar, 0, uxe.e(-1, 50, 80));
+            }
+            this.b.setBackground(null);
+            this.b.setPadding(0, 0, 0, 0);
+            this.j1.setPadding(0, 0, 0, 0);
+        }
     }
 }

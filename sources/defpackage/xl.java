@@ -22,7 +22,7 @@ public final class xl {
     public long l;
 
     public static xl a(vl vlVar, boolean z, boolean z2) {
-        int i = yfc.t0;
+        int i = bgc.t0;
         ?? obj = new Object();
         obj.b = new Rect();
         obj.c = new ArrayList();
@@ -87,20 +87,20 @@ public final class xl {
             imageReceiver.I();
             TLRPC.Document document2 = vlVar.e;
             TLRPC.TL_messages_stickerSet tL_messages_stickerSet = null;
-            String V = z77.V(document2, null, null);
-            if (V != null && (tL_availableReaction = (TLRPC.TL_availableReaction) nv6.d0(i).r.get(V)) != null && (document = tL_availableReaction.around_animation) != null) {
+            String V = a87.V(document2, null, null);
+            if (V != null && (tL_availableReaction = (TLRPC.TL_availableReaction) ov6.d0(i).r.get(V)) != null && (document = tL_availableReaction.around_animation) != null) {
                 if (z3) {
                     StringBuilder sb = new StringBuilder();
                     int i2 = m;
                     m = i2 + 1;
-                    imageReceiver.w1 = jm9.k(sb, i2, " ");
+                    imageReceiver.w1 = mm9.k(sb, i2, " ");
                     int f = dx3.f();
                     TLRPC.Document document3 = tL_availableReaction.around_animation;
                     z = true;
-                    imageReceiver.d0(iq5.b(tL_availableReaction.around_animation), f + "_" + f + "_pcache_compress", null, null, document3, 0);
+                    imageReceiver.d0(jq5.b(tL_availableReaction.around_animation), f + "_" + f + "_pcache_compress", null, null, document3, 0);
                 } else {
-                    iq5 b = iq5.b(document);
-                    String a = g99.a();
+                    jq5 b = jq5.b(document);
+                    String a = i99.a();
                     TLRPC.Document document4 = tL_availableReaction.around_animation;
                     z = true;
                     imageReceiver.d0(b, a, null, null, document4, 0);
@@ -111,9 +111,9 @@ public final class xl {
                 z2 = false;
             }
             if (!z2) {
-                String str = yfc.h(i).e0;
-                if (str != null && (tL_messages_stickerSet = nv6.d0(i).q0(str)) == null) {
-                    tL_messages_stickerSet = nv6.d0(i).o0(str);
+                String str = bgc.h(i).e0;
+                if (str != null && (tL_messages_stickerSet = ov6.d0(i).q0(str)) == null) {
+                    tL_messages_stickerSet = ov6.d0(i).o0(str);
                 }
                 if (tL_messages_stickerSet != null) {
                     int i3 = this.k;
@@ -125,11 +125,11 @@ public final class xl {
                         StringBuilder sb2 = new StringBuilder();
                         int i4 = m;
                         m = i4 + 1;
-                        imageReceiver.w1 = jm9.k(sb2, i4, " ");
+                        imageReceiver.w1 = mm9.k(sb2, i4, " ");
                         int f2 = dx3.f();
-                        imageReceiver.d0(iq5.b(tL_messages_stickerSet.documents.get(this.k)), f2 + "_" + f2 + "_pcache_compress", null, null, tL_messages_stickerSet.documents.get(this.k), 0);
+                        imageReceiver.d0(jq5.b(tL_messages_stickerSet.documents.get(this.k)), f2 + "_" + f2 + "_pcache_compress", null, null, tL_messages_stickerSet.documents.get(this.k), 0);
                     } else {
-                        imageReceiver.d0(iq5.b(tL_messages_stickerSet.documents.get(i3)), "60_60", null, null, tL_messages_stickerSet.documents.get(this.k), 0);
+                        imageReceiver.d0(jq5.b(tL_messages_stickerSet.documents.get(i3)), "60_60", null, null, tL_messages_stickerSet.documents.get(this.k), 0);
                     }
                     z2 = z;
                 }
@@ -141,7 +141,7 @@ public final class xl {
                 imageReceiver.M(0);
                 return;
             }
-            imageReceiver.g0(new o69(2131623995, gl.M(60.0f), gl.M(60.0f), false, null));
+            imageReceiver.g0(new r69(2131623995, gl.M(60.0f), gl.M(60.0f), false, null));
         }
     }
 }

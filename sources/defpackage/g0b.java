@@ -1,41 +1,39 @@
 package defpackage;
+public final class g0b {
+    public vf7 a;
+    public ysb b;
+    public int c;
+    public int d;
+    public float e;
 
-import java.util.ArrayList;
-public final class g0b implements Runnable {
-    public final byte a;
-    public final h0b b;
-
-    public g0b(h0b h0bVar, byte b) {
-        this.a = b;
-        this.b = h0bVar;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        int i = 0;
-        h0b h0bVar = this.b;
-        switch (b) {
-            case 0:
-                h0bVar.r = false;
-                h0bVar.invalidate();
-                h0bVar.a();
-                h0bVar.c();
-                return;
-            case 1:
-                h0bVar.invalidate();
-                return;
-            default:
-                h0bVar.setMessageCell(null);
-                ArrayList arrayList = h0bVar.K;
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    ((o69) obj).x(true);
-                }
-                arrayList.clear();
-                return;
+    public final void a(vf7 vf7Var) {
+        int a;
+        int i;
+        this.a = vf7Var;
+        if (vf7Var == null) {
+            this.c = ctb.v0(ctb.A8, this.b);
+            this.d = ctb.v0(ctb.s8, this.b);
+            this.c = yn2.f(this.e, this.c, 603979776);
+            this.d = yn2.f(this.e, this.d, -1);
+            return;
         }
+        int c = vf7Var.c(ctb.I.o());
+        int d = vf7Var.d(ctb.I.o());
+        ysb ysbVar = this.b;
+        int f = yn2.f(0.75f, d, c);
+        if (gl.B(f) > 0.721f) {
+            a = ctb.v0(ctb.v6, ysbVar);
+        } else {
+            a = ctb.a(0.08f, -0.08f, f);
+        }
+        this.c = a;
+        if (gl.B(a) > 0.721f) {
+            i = -16777216;
+        } else {
+            i = -1;
+        }
+        this.d = i;
+        this.c = yn2.f(this.e, this.c, 603979776);
+        this.d = yn2.f(this.e, this.d, -1);
     }
 }

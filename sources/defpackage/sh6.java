@@ -1,42 +1,29 @@
 package defpackage;
+public final class sh6 implements ed {
+    public final byte a;
+    public final yk6 b;
 
-import android.os.Bundle;
-import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.android.play.core.integrity.IntegrityTokenResponse;
-import org.telegram.tgnet.TLRPC;
-public final class sh6 implements OnSuccessListener {
-    public final byte a = 0;
-    public final xk6 b;
-    public final String c;
-    public final TLRPC.auth_SentCode d;
-    public final Bundle e;
-    public final boolean f;
-
-    public sh6(xk6 xk6Var, Bundle bundle, TLRPC.auth_SentCode auth_sentcode, String str, boolean z) {
-        this.b = xk6Var;
-        this.e = bundle;
-        this.d = auth_sentcode;
-        this.c = str;
-        this.f = z;
+    public sh6(yk6 yk6Var, byte b) {
+        this.a = b;
+        this.b = yk6Var;
     }
 
     @Override
-    public final void onSuccess(Object obj) {
-        switch (this.a) {
+    public final void r(hd hdVar, int i) {
+        byte b = this.a;
+        yk6 yk6Var = this.b;
+        switch (b) {
             case 0:
-                this.b.s1(this.e, this.d, this.c, this.f, (IntegrityTokenResponse) obj);
+                yk6Var.b[yk6Var.a].e();
+                yk6Var.x1(true, true);
                 return;
             default:
-                this.b.t1(this.c, this.d, this.e, this.f, (jx9) obj);
+                yk6Var.m0 = true;
+                if (yk6Var.a != 0) {
+                    yk6Var.I1(0, true, null, true);
+                    return;
+                }
                 return;
         }
-    }
-
-    public sh6(xk6 xk6Var, String str, TLRPC.auth_SentCode auth_sentcode, Bundle bundle, boolean z) {
-        this.b = xk6Var;
-        this.c = str;
-        this.d = auth_sentcode;
-        this.e = bundle;
-        this.f = z;
     }
 }

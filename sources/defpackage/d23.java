@@ -8,7 +8,7 @@ public final class d23 {
         this.a = b;
         switch (b) {
             case 1:
-                t1f.c(str.length() <= 23, "tag \"%s\" is longer than the %d character maximum", str, 23);
+                w1f.c(str.length() <= 23, "tag \"%s\" is longer than the %d character maximum", str, 23);
                 this.b = str;
                 this.c = (str2 == null || str2.length() <= 0) ? null : str2;
                 return;
@@ -18,7 +18,7 @@ public final class d23 {
                 if (str.length() > 0) {
                     return;
                 }
-                te6.j("userId should not be empty");
+                ue6.j("userId should not be empty");
                 throw null;
         }
     }

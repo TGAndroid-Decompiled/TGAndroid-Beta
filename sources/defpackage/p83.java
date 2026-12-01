@@ -3,26 +3,26 @@ package defpackage;
 import android.content.Context;
 import android.net.Uri;
 public final class p83 implements ik0 {
-    public static final lkb d = g5f.a(new v40((byte) 1));
-    public final lk7 a;
-    public final t07 b;
+    public static final okb d = j5f.a(new v40((byte) 1));
+    public final mk7 a;
+    public final u07 b;
     public final int c;
 
     public p83(dd ddVar) {
-        this.b = new t07((Context) ddVar.c, (byte) 20);
-        lk7 lk7Var = (lk7) d.get();
-        lk7Var.getClass();
-        this.a = lk7Var;
+        this.b = new u07((Context) ddVar.c, (byte) 20);
+        mk7 mk7Var = (mk7) d.get();
+        mk7Var.getClass();
+        this.a = mk7Var;
         this.c = ddVar.b;
     }
 
     @Override
-    public final bb6 G(qw6 qw6Var) {
-        byte[] bArr = qw6Var.k;
+    public final bb6 G(rw6 rw6Var) {
+        byte[] bArr = rw6Var.k;
         if (bArr != null) {
             return O(bArr);
         }
-        Uri uri = qw6Var.n;
+        Uri uri = rw6Var.n;
         if (uri != null) {
             return this.a.a(new o83(this, uri, (byte) 1));
         }

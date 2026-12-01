@@ -1,68 +1,101 @@
 package defpackage;
 
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-public final class vm9 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final en9 e;
+public final class vm9 extends erb {
+    public final fn9 F0;
+    public final hn9 G0;
 
-    public vm9(en9 en9Var, int i, int i2, int i3, int i4) {
-        this.e = en9Var;
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
+    public vm9(hn9 hn9Var, fn9 fn9Var) {
+        this.G0 = hn9Var;
+        this.F0 = fn9Var;
     }
 
-    public final TL_iv.RichMessage a() {
-        int i;
-        TL_iv.PageBlock Q4;
-        en9 en9Var = this.e;
-        ArrayList arrayList = en9Var.t3;
-        int i2 = this.a;
-        xk0 xk0Var = (xk0) arrayList.get(i2);
-        ArrayList arrayList2 = en9Var.t3;
-        int i3 = this.b;
-        xk0 xk0Var2 = (xk0) arrayList2.get(i3);
-        TL_iv.PageBlock pageBlock = xk0Var.b;
-        TL_iv.PageBlock pageBlock2 = xk0Var2.b;
-        int i4 = this.d;
-        if (i2 == i3) {
-            i = i4;
-        } else {
-            i = -1;
+    @Override
+    public final boolean B() {
+        hn9 hn9Var = this.G0;
+        CharSequence q = hn9Var.v3.q();
+        if (q != null && q.length() != 0) {
+            hn9Var.l5(q);
+            return true;
         }
-        TL_iv.PageBlock Q42 = en9Var.Q4(xk0Var, this.c, i);
-        if (i2 == i3) {
-            Q4 = null;
-        } else {
-            Q4 = en9Var.Q4(xk0Var2, 0, i4);
+        return true;
+    }
+
+    @Override
+    public final void C() {
+        hn9 hn9Var = this.G0;
+        CharSequence q = hn9Var.v3.q();
+        if (q != null && q.length() > 0) {
+            hn9Var.l5(q);
         }
-        if (Q42 != null) {
-            xk0Var.b = Q42;
+        hn9Var.G2();
+    }
+
+    @Override
+    public final void E() {
+        super.E();
+        this.F0.d();
+    }
+
+    @Override
+    public final void G() {
+        this.G0.i4();
+    }
+
+    @Override
+    public final boolean I() {
+        if (Z()) {
+            return true;
         }
-        if (Q4 != null) {
-            xk0Var2.b = Q4;
+        return this.G0.b5();
+    }
+
+    @Override
+    public final void J(float f, float f2) {
+        hn9 hn9Var = this.G0;
+        hn9Var.A3 = true;
+        hn9Var.B3 = f;
+        hn9Var.C3 = f2;
+    }
+
+    @Override
+    public final boolean i() {
+        int size;
+        String str;
+        int length;
+        hn9 hn9Var = this.G0;
+        vm9 vm9Var = hn9Var.v3;
+        ArrayList arrayList = hn9Var.t3;
+        boolean z = false;
+        if (!arrayList.isEmpty() && vm9Var.w() && vm9Var.p0 == 0 && vm9Var.q0 == 0 && vm9Var.r0 <= 0 && vm9Var.s0 == (size = arrayList.size() - 1)) {
+            xk0 xk0Var = (xk0) arrayList.get(size);
+            if (dr9.n(xk0Var.b)) {
+                str = fr9.l(dr9.h(xk0Var.b));
+            } else {
+                str = "";
+            }
+            int i = !str.isEmpty();
+            if (vm9Var.t0 == i) {
+                if (i == 1) {
+                    length = str.length();
+                } else {
+                    length = dr9.y(xk0Var.b).length();
+                }
+                if (vm9Var.u0 >= length) {
+                    z = true;
+                }
+            }
         }
-        try {
-            ArrayList<TL_iv.PageBlock> a3 = en9Var.a3(i2, i3 + 1, 0, false);
-            ArrayList<TLRPC.Photo> C2 = en9Var.C2(i2, i3);
-            ArrayList<TLRPC.Document> B2 = en9Var.B2(i2, i3);
-            xk0Var.b = pageBlock;
-            xk0Var2.b = pageBlock2;
-            TL_iv.RichMessage richMessage = new TL_iv.RichMessage();
-            richMessage.blocks = a3;
-            richMessage.photos = C2;
-            richMessage.documents = B2;
-            return richMessage;
-        } catch (Throwable th) {
-            xk0Var.b = pageBlock;
-            xk0Var2.b = pageBlock2;
-            throw th;
-        }
+        return !z;
+    }
+
+    @Override
+    public final int n() {
+        return this.G0.getPaddingBottom();
+    }
+
+    @Override
+    public final int o() {
+        return this.G0.getPaddingTop();
     }
 }

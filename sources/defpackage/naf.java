@@ -1,54 +1,139 @@
 package defpackage;
-public abstract class naf {
-    public static void a(int i, int i2) {
-        String a;
-        if (i >= 0 && i < i2) {
-            return;
+
+import sun.misc.Unsafe;
+public final class naf extends ffc {
+    public final byte b;
+
+    public naf(Unsafe unsafe, byte b) {
+        super(unsafe);
+        this.b = b;
+    }
+
+    @Override
+    public final byte j(long j, Object obj) {
+        switch (this.b) {
+            case 0:
+                if (raf.g) {
+                    return raf.n(j, obj);
+                }
+                return raf.o(j, obj);
+            default:
+                if (raf.g) {
+                    return raf.n(j, obj);
+                }
+                return raf.o(j, obj);
         }
-        if (i >= 0) {
-            if (i2 < 0) {
-                te6.j(jm9.j(i2, "negative size: "));
+    }
+
+    @Override
+    public final void l(long j, Object obj, byte b) {
+        switch (this.b) {
+            case 0:
+                if (raf.g) {
+                    raf.h(j, obj, b);
+                    return;
+                } else {
+                    raf.j(obj, j, b);
+                    return;
+                }
+            default:
+                if (raf.g) {
+                    raf.h(j, obj, b);
+                    return;
+                } else {
+                    raf.j(obj, j, b);
+                    return;
+                }
+        }
+    }
+
+    @Override
+    public final void m(Object obj, long j, double d) {
+        switch (this.b) {
+            case 0:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
                 return;
-            }
-            a = qaf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-        } else {
-            a = qaf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            default:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                return;
         }
-        throw new IndexOutOfBoundsException(a);
     }
 
-    public static void b(int i, int i2) {
-        if (i >= 0 && i <= i2) {
-            return;
+    @Override
+    public final void n(Object obj, long j, float f) {
+        switch (this.b) {
+            case 0:
+                this.a.putInt(obj, j, Float.floatToIntBits(f));
+                return;
+            default:
+                this.a.putInt(obj, j, Float.floatToIntBits(f));
+                return;
         }
-        dt3.g(d(i, i2, "index"));
     }
 
-    public static void c(int i, int i2, int i3) {
-        String d;
-        if (i >= 0 && i2 >= i && i2 <= i3) {
-            return;
+    @Override
+    public final void o(Object obj, long j, boolean z) {
+        switch (this.b) {
+            case 0:
+                if (raf.g) {
+                    raf.h(j, obj, z ? (byte) 1 : (byte) 0);
+                    return;
+                } else {
+                    raf.j(obj, j, z ? (byte) 1 : (byte) 0);
+                    return;
+                }
+            default:
+                if (raf.g) {
+                    raf.h(j, obj, z ? (byte) 1 : (byte) 0);
+                    return;
+                } else {
+                    raf.j(obj, j, z ? (byte) 1 : (byte) 0);
+                    return;
+                }
         }
-        if (i >= 0 && i <= i3) {
-            if (i2 >= 0 && i2 <= i3) {
-                d = qaf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
-            } else {
-                d = d(i2, i3, "end index");
-            }
-        } else {
-            d = d(i, i3, "start index");
-        }
-        throw new IndexOutOfBoundsException(d);
     }
 
-    public static String d(int i, int i2, String str) {
-        if (i < 0) {
-            return qaf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+    @Override
+    public final boolean q(long j, Object obj) {
+        switch (this.b) {
+            case 0:
+                if (raf.g) {
+                    if (raf.n(j, obj) == 0) {
+                        return false;
+                    }
+                } else if (raf.o(j, obj) == 0) {
+                    return false;
+                }
+                return true;
+            default:
+                if (raf.g) {
+                    if (raf.n(j, obj) == 0) {
+                        return false;
+                    }
+                } else if (raf.o(j, obj) == 0) {
+                    return false;
+                }
+                return true;
         }
-        if (i2 >= 0) {
-            return qaf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+    }
+
+    @Override
+    public final float r(long j, Object obj) {
+        switch (this.b) {
+            case 0:
+                return Float.intBitsToFloat(this.a.getInt(obj, j));
+            default:
+                return Float.intBitsToFloat(this.a.getInt(obj, j));
         }
-        te6.j(jm9.j(i2, "negative size: "));
-        return null;
+    }
+
+    @Override
+    public final double t(long j, Object obj) {
+        switch (this.b) {
+            case 0:
+                return Double.longBitsToDouble(this.a.getLong(obj, j));
+            default:
+                return Double.longBitsToDouble(this.a.getLong(obj, j));
+        }
     }
 }

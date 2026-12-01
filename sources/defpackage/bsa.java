@@ -1,15 +1,51 @@
 package defpackage;
 
-import java.util.Comparator;
-public final class bsa implements Comparator {
-    public final byte a;
-
-    public bsa(byte b) {
-        this.a = b;
+import android.os.Bundle;
+import android.widget.LinearLayout;
+public abstract class bsa extends LinearLayout {
+    public boolean a() {
+        return this instanceof li6;
     }
 
-    @Override
-    public final int compare(java.lang.Object r6, java.lang.Object r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bsa.compare(java.lang.Object, java.lang.Object):int");
+    public boolean b() {
+        return this instanceof li6;
+    }
+
+    public boolean c(boolean z) {
+        return true;
+    }
+
+    public String getHeaderName() {
+        return "";
+    }
+
+    public void e() {
+    }
+
+    public void f() {
+    }
+
+    public void g() {
+    }
+
+    public void h(String str) {
+    }
+
+    public void i() {
+    }
+
+    public void j() {
+    }
+
+    public void k(Bundle bundle) {
+    }
+
+    public void l(Bundle bundle) {
+    }
+
+    public void updateColors() {
+    }
+
+    public void m(Bundle bundle, boolean z) {
     }
 }

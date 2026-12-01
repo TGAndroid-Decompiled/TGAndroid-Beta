@@ -26,7 +26,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Dictation.DictationLid;
 import org.telegram.ui.LaunchActivity;
-public final class qa3 extends nec {
+public final class qa3 extends qec {
     public static void c0(String str, StringBuilder sb) {
         String[] supportedTypes;
         ArrayList arrayList;
@@ -118,11 +118,11 @@ public final class qa3 extends nec {
 
     @Override
     public final CharSequence Z() {
-        return ue6.M0(2131751603, null);
+        return ve6.M0(2131751603, null);
     }
 
     @Override
-    public final void a0(cdc cdcVar, View view) {
+    public final void a0(fdc fdcVar, View view) {
         boolean z;
         int i;
         int i2;
@@ -138,7 +138,7 @@ public final class qa3 extends nec {
         String str6;
         String str7 = "";
         int i5 = 0;
-        switch (cdcVar.d) {
+        switch (fdcVar.d) {
             case 1:
                 z = true;
                 getUserConfig().V = true;
@@ -158,35 +158,35 @@ public final class qa3 extends nec {
                 z = true;
                 break;
             case 5:
-                ui7 messagesStorage = getMessagesStorage();
-                messagesStorage.a.c(new mg7(messagesStorage, -1, (byte) 2));
+                vi7 messagesStorage = getMessagesStorage();
+                messagesStorage.a.c(new ng7(messagesStorage, -1, (byte) 2));
                 z = true;
                 break;
             case 6:
                 r11.a = !r11.a;
                 a.b.getSharedPreferences("systemConfig", 0).edit().putBoolean("logsEnabled", r11.a).commit();
                 if (r11.a) {
-                    vo8.q(a.s, new StringBuilder("app start time = "));
+                    yo8.q(a.s, new StringBuilder("app start time = "));
                     try {
-                        zd4.b("buildVersion = " + a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode);
+                        ae4.b("buildVersion = " + a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode);
                     } catch (Exception e) {
                         z = true;
-                        zd4.g(e, true);
+                        ae4.g(e, true);
                         break;
                     }
                 }
                 z = true;
                 break;
             case 7:
-                sja.v0 = !sja.v0;
+                vja.v0 = !vja.v0;
                 SharedPreferences.Editor edit = fg7.e1().edit();
-                edit.putBoolean("inappCamera", sja.v0);
+                edit.putBoolean("inappCamera", vja.v0);
                 edit.apply();
                 z = true;
                 break;
             case 8:
-                ui7 messagesStorage2 = getMessagesStorage();
-                messagesStorage2.a.c(new rg7(messagesStorage2, (byte) 13));
+                vi7 messagesStorage2 = getMessagesStorage();
+                messagesStorage2.a.c(new sg7(messagesStorage2, (byte) 13));
                 dg2 e2 = dg2.e(this.currentAccount);
                 e2.c = 0L;
                 e2.d = 0L;
@@ -196,7 +196,7 @@ public final class qa3 extends nec {
                 z = true;
                 break;
             case 9:
-                aqc.i(getParentActivity());
+                dqc.i(getParentActivity());
                 z = true;
                 break;
             case 10:
@@ -205,22 +205,22 @@ public final class qa3 extends nec {
                 break;
             case 11:
                 z = true;
-                sja.U = !sja.U;
+                vja.U = !vja.U;
                 SharedPreferences.Editor edit2 = fg7.e1().edit();
-                edit2.putBoolean("disableVoiceAudioEffects", sja.U);
+                edit2.putBoolean("disableVoiceAudioEffects", vja.U);
                 edit2.apply();
                 break;
             case 12:
-                sja.f1 = null;
-                sja.x();
-                kr7.e().k(kr7.T4, new Object[0]);
+                vja.f1 = null;
+                vja.x();
+                nr7.e().k(nr7.T4, new Object[0]);
                 z = true;
                 break;
             case 13:
                 Set set = getMessagesController().v3;
                 set.add("VALIDATE_PHONE_NUMBER");
                 set.add("VALIDATE_PASSWORD");
-                getNotificationCenter().k(kr7.s1, new Object[0]);
+                getNotificationCenter().k(nr7.s1, new Object[0]);
                 z = true;
                 break;
             case 14:
@@ -242,20 +242,20 @@ public final class qa3 extends nec {
                 z = true;
                 break;
             case 16:
-                sja.J();
+                vja.J();
                 Activity parentActivity = getParentActivity();
-                if (sja.F0) {
+                if (vja.F0) {
                     i = 2131751575;
                 } else {
                     i = 2131751576;
                 }
-                Toast.makeText(parentActivity, ue6.M0(i, null), 0).show();
+                Toast.makeText(parentActivity, ve6.M0(i, null), 0).show();
                 z = true;
                 break;
             case 17:
-                sja.V = !sja.V;
+                vja.V = !vja.V;
                 SharedPreferences.Editor edit3 = fg7.e1().edit();
-                edit3.putBoolean("forceDisableTabletMode", sja.V);
+                edit3.putBoolean("forceDisableTabletMode", vja.V);
                 edit3.apply();
                 Activity parentActivity2 = getParentActivity();
                 if (parentActivity2 != null) {
@@ -268,7 +268,7 @@ public final class qa3 extends nec {
                 break;
             case 18:
                 z = true;
-                pre.a((LaunchActivity) getParentActivity(), !sja.t1, true);
+                sre.a((LaunchActivity) getParentActivity(), !vja.t1, true);
                 break;
             case 19:
                 getMessagesController().a3(true);
@@ -403,9 +403,9 @@ public final class qa3 extends nec {
                 sb3.append(" (threshold=");
                 sb3.append(gl.j0(memoryInfo.threshold, false, false));
                 sb3.append(")\nCurrent class: ");
-                sb3.append(sja.w(sja.o()));
+                sb3.append(vja.w(vja.o()));
                 sb3.append(", measured: ");
-                sb3.append(sja.w(sja.u()));
+                sb3.append(vja.w(vja.u()));
                 if (i8 >= 31) {
                     sb3.append(", suggest=");
                     sb3.append(Build.VERSION.MEDIA_PERFORMANCE_CLASS);
@@ -441,8 +441,8 @@ public final class qa3 extends nec {
             case 21:
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, getResourceProvider(), getParentActivity());
                 alertDialog$Builder.a.S = "Force performance class";
-                int o = sja.o();
-                int u = sja.u();
+                int o = vja.o();
+                int u = vja.u();
                 if (o == 2) {
                     str = "**HIGH**";
                 } else {
@@ -474,7 +474,7 @@ public final class qa3 extends nec {
                     str7 = " (measured)";
                 }
                 alertDialog$Builder.e(new CharSequence[]{T2, T22, gl.T2(str5.concat(str7))}, new oa3(u, (byte) 0));
-                vo8.y(null, 2131752562, alertDialog$Builder, null);
+                yo8.y(null, 2131752562, alertDialog$Builder, null);
                 z = true;
                 break;
             case 22:
@@ -483,7 +483,7 @@ public final class qa3 extends nec {
             default:
                 return;
             case 23:
-                boolean g0 = it3.g0(getParentActivity());
+                boolean g0 = jt3.g0(getParentActivity());
                 fg7.e1().edit().putBoolean("dual_available", !g0).apply();
                 try {
                     Activity parentActivity3 = getParentActivity();
@@ -492,13 +492,13 @@ public final class qa3 extends nec {
                     } else {
                         i4 = 2131751592;
                     }
-                    Toast.makeText(parentActivity3, ue6.M0(i4, null), 0).show();
+                    Toast.makeText(parentActivity3, ve6.M0(i4, null), 0).show();
                 } catch (Exception unused2) {
                 }
                 z = true;
                 break;
             case 24:
-                sja.M();
+                vja.M();
                 while (i5 < getParentLayout().getFragmentStack().size()) {
                     ((e) getParentLayout().getFragmentStack().get(i5)).clearSheets();
                     i5++;
@@ -506,11 +506,11 @@ public final class qa3 extends nec {
                 z = true;
                 break;
             case 25:
-                sja.L();
+                vja.L();
                 z = true;
                 break;
             case 26:
-                sja.K();
+                vja.K();
                 z = true;
                 break;
             case 27:
@@ -521,7 +521,7 @@ public final class qa3 extends nec {
                 fp0.a();
                 er0.b();
                 xp0.a();
-                iha.c();
+                lha.c();
                 z = true;
                 break;
             case 30:
@@ -529,25 +529,25 @@ public final class qa3 extends nec {
                 z = true;
                 break;
             case 31:
-                sja.O();
+                vja.O();
                 z = true;
                 break;
             case 32:
-                sja.I();
+                vja.I();
                 z = true;
                 break;
             case 33:
-                sja.N0 = !sja.N0;
+                vja.N0 = !vja.N0;
                 SharedPreferences.Editor edit4 = fg7.e1().edit();
-                edit4.putBoolean("debugVideoQualities", sja.N0);
+                edit4.putBoolean("debugVideoQualities", vja.N0);
                 edit4.apply();
                 z = true;
                 break;
             case 34:
-                sja.R0 = !sja.R0;
+                vja.R0 = !vja.R0;
                 gl.a = null;
                 SharedPreferences.Editor edit5 = fg7.e1().edit();
-                edit5.putBoolean("useSystemBoldFont", sja.R0);
+                edit5.putBoolean("useSystemBoldFont", vja.R0);
                 edit5.apply();
                 z = true;
                 break;
@@ -556,28 +556,28 @@ public final class qa3 extends nec {
                 z = true;
                 break;
             case 36:
-                sja.m = !sja.m;
+                vja.m = !vja.m;
                 SharedPreferences.Editor edit6 = fg7.e1().edit();
-                edit6.putBoolean("forceForumTabs", sja.m);
+                edit6.putBoolean("forceForumTabs", vja.m);
                 edit6.apply();
                 z = true;
                 break;
             case 37:
-                zd4.j();
-                zd4.c(true);
+                ae4.j();
+                ae4.c(true);
                 z = true;
                 break;
             case 38:
-                sja.n = !sja.n;
+                vja.n = !vja.n;
                 SharedPreferences.Editor edit7 = fg7.e1().edit();
-                edit7.putBoolean("fastWallpaperDisabled", sja.n);
+                edit7.putBoolean("fastWallpaperDisabled", vja.n);
                 edit7.apply();
                 z = true;
                 break;
             case 39:
-                sja.o = !sja.o;
+                vja.o = !vja.o;
                 SharedPreferences.Editor edit8 = fg7.e1().edit();
-                edit8.putBoolean("frameMetricsEnabled", sja.o);
+                edit8.putBoolean("frameMetricsEnabled", vja.o);
                 edit8.apply();
                 LaunchActivity launchActivity = LaunchActivity.H1;
                 if (launchActivity != null) {
@@ -587,20 +587,20 @@ public final class qa3 extends nec {
                 break;
             case 41:
                 SharedPreferences.Editor edit9 = a.b.getSharedPreferences("mainconfig", 0).edit();
-                boolean z3 = !sja.c1;
-                sja.c1 = z3;
+                boolean z3 = !vja.c1;
+                vja.c1 = z3;
                 edit9.putBoolean("debugViewMetrics", z3).apply();
                 z = true;
                 break;
             case 42:
-                hnd.a.b();
+                knd.a.b();
                 z = true;
                 break;
             case 43:
                 while (i5 < 4) {
-                    if (yfc.h(i5).o()) {
-                        ui7 a0 = ui7.a0(i5);
-                        a0.a.c(new rg7(a0, (byte) 4));
+                    if (bgc.h(i5).o()) {
+                        vi7 a0 = vi7.a0(i5);
+                        a0.a.c(new sg7(a0, (byte) 4));
                     }
                     i5++;
                 }
@@ -608,35 +608,35 @@ public final class qa3 extends nec {
                 z = true;
                 break;
             case 44:
-                sja.G0 = !sja.G0;
-                fg7.e1().edit().putBoolean("widgetStaticLayers", sja.G0).apply();
+                vja.G0 = !vja.G0;
+                fg7.e1().edit().putBoolean("widgetStaticLayers", vja.G0).apply();
                 z = true;
                 break;
             case 45:
-                sja.C(false);
-                rw6.i(rw6.i(rw6.i(rw6.i(rw6.i(rw6.i(rw6.i(rw6.i(rw6.i(rw6.i(fg7.e1().edit().remove("archivehint").remove("proximityhint").remove("archivehint_l").remove("searchpostsnew"), "speedhint", "gifhint", "reminderhint", "soundHint"), "themehint", "bganimationhint", "filterhint", "n_0"), "storyprvhint", "storyhint", "storyhint2", "storydualhint"), "storysvddualhint", "stories_camera", "dualcam", "dualmatrix"), "dual_available", "archivehint", "askNotificationsAfter", "askNotificationsDuration"), "viewoncehint", "voicepausehint", "taptostorysoundhint", "nothanos"), "voiceoncehint", "savedhint", "savedsearchhint", "savedsearchtaghint"), "newppsms", "monetizationadshint", "seekSpeedHintShowed", "unsupport_video/av01"), "statusgiftpage", "multistorieshint", "trimvoicehint", "taptostoryhighlighthint"), "proxycheckstatusip", "callmiconstart", "showchattagsinfo", "language_showed2").remove("aihintshown").remove("savedmsgschatshint").remove("walletcardstickerhint").apply();
-                fue.a();
+                vja.C(false);
+                sw6.i(sw6.i(sw6.i(sw6.i(sw6.i(sw6.i(sw6.i(sw6.i(sw6.i(sw6.i(fg7.e1().edit().remove("archivehint").remove("proximityhint").remove("archivehint_l").remove("searchpostsnew"), "speedhint", "gifhint", "reminderhint", "soundHint"), "themehint", "bganimationhint", "filterhint", "n_0"), "storyprvhint", "storyhint", "storyhint2", "storydualhint"), "storysvddualhint", "stories_camera", "dualcam", "dualmatrix"), "dual_available", "archivehint", "askNotificationsAfter", "askNotificationsDuration"), "viewoncehint", "voicepausehint", "taptostorysoundhint", "nothanos"), "voiceoncehint", "savedhint", "savedsearchhint", "savedsearchtaghint"), "newppsms", "monetizationadshint", "seekSpeedHintShowed", "unsupport_video/av01"), "statusgiftpage", "multistorieshint", "trimvoicehint", "taptostoryhighlighthint"), "proxycheckstatusip", "callmiconstart", "showchattagsinfo", "language_showed2").remove("aihintshown").remove("savedmsgschatshint").remove("walletcardstickerhint").apply();
+                iue.a();
                 DictationLid.b();
-                o4f.a(this.currentAccount);
+                r4f.a(this.currentAccount);
                 fg7.s1(this.currentAccount).Z3.edit().remove("featured_hidden").remove("emoji_featured_hidden").commit();
                 fg7.f1().edit().remove("disable_sharing_learn").remove("askedAboutFSILockscreen").apply();
-                sja.I = 0;
-                sja.N = 0;
-                sja.Q = false;
-                sja.O = false;
-                sja.P = false;
-                sja.Y0 = 3;
-                sja.Z0 = 3;
-                sja.a1 = 3;
-                sja.r1 = 3;
-                sja.b0 = 2;
-                sja.Q(2);
-                sja.G(false);
-                sja.F(false);
-                sja.B(false);
-                getNotificationCenter().k(kr7.s1, new Object[0]);
-                wi9.Z();
-                gb8.e(this.currentAccount).a();
+                vja.I = 0;
+                vja.N = 0;
+                vja.Q = false;
+                vja.O = false;
+                vja.P = false;
+                vja.Y0 = 3;
+                vja.Z0 = 3;
+                vja.a1 = 3;
+                vja.r1 = 3;
+                vja.b0 = 2;
+                vja.Q(2);
+                vja.G(false);
+                vja.F(false);
+                vja.B(false);
+                getNotificationCenter().k(nr7.s1, new Object[0]);
+                zi9.Z();
+                jb8.e(this.currentAccount).a();
                 SharedPreferences sharedPreferences = getMessagesController().Y3;
                 SharedPreferences.Editor edit10 = sharedPreferences.edit();
                 edit10.remove("boostingappearance").remove("bizbothint").remove("movecaptionhint");
@@ -656,11 +656,11 @@ public final class qa3 extends nec {
                 z = true;
                 break;
             case 46:
-                sja.D0 = !sja.D0;
+                vja.D0 = !vja.D0;
                 SharedPreferences.Editor edit12 = fg7.e1().edit();
-                edit12.putBoolean("compactMode", sja.D0);
+                edit12.putBoolean("compactMode", vja.D0);
                 edit12.apply();
-                zsb.j(false, false);
+                ctb.j(false, false);
                 z = true;
                 break;
             case 47:
@@ -698,15 +698,15 @@ public final class qa3 extends nec {
                 z = true;
                 break;
             case 49:
-                gl.d3(new rg7(ui7.a0(this.currentAccount), (byte) 1));
+                gl.d3(new sg7(vi7.a0(this.currentAccount), (byte) 1));
                 p31.b0(this).Q(2131624068, 36, "Go back to the chat list: the hint stays for 15 seconds").j();
                 z = true;
                 break;
             case 50:
-                tm0 tm0Var = hnd.l;
+                tm0 tm0Var = knd.l;
                 synchronized (tm0Var) {
                     if (!tm0Var.c) {
-                        SharedPreferences sharedPreferences2 = tga.a;
+                        SharedPreferences sharedPreferences2 = wga.a;
                         tm0Var.d = sharedPreferences2.contains("mtproto_rust_engine");
                         tm0Var.e = sharedPreferences2.getBoolean("mtproto_rust_engine", false);
                         tm0Var.c = true;
@@ -716,7 +716,7 @@ public final class qa3 extends nec {
                     tm0Var.e = z4;
                     tm0Var.d = true;
                     tm0Var.c = true;
-                    tga.a.edit().putBoolean("mtproto_rust_engine", z4).apply();
+                    wga.a.edit().putBoolean("mtproto_rust_engine", z4).apply();
                 }
                 p31 b0 = p31.b0(this);
                 if (!z2) {
@@ -728,13 +728,13 @@ public final class qa3 extends nec {
                 z = true;
                 break;
         }
-        if (cdcVar.a == 4) {
+        if (fdcVar.a == 4) {
             this.a.g3.O(z);
         }
     }
 
     @Override
-    public final boolean b0(cdc cdcVar, View view) {
+    public final boolean b0(fdc fdcVar, View view) {
         return false;
     }
 
@@ -748,7 +748,7 @@ public final class qa3 extends nec {
     }
 
     @Override
-    public final qb9 getListViewForSimpleGlass() {
+    public final tb9 getListViewForSimpleGlass() {
         return this.a;
     }
 

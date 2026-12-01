@@ -1,15 +1,40 @@
 package defpackage;
-public final class fo9 implements Runnable {
-    public final byte a;
-    public final ho9 b;
 
-    public fo9(ho9 ho9Var, byte b) {
-        this.a = b;
-        this.b = ho9Var;
-    }
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+public abstract class fo9 {
+    public static final HashMap a = new HashMap();
+    public static final HashMap b = new HashMap();
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fo9.run():void");
+    public static synchronized void a(ArrayList arrayList, ArrayList arrayList2) {
+        synchronized (fo9.class) {
+            a.clear();
+            b.clear();
+            int i = 0;
+            if (arrayList != null) {
+                int size = arrayList.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj = arrayList.get(i2);
+                    i2++;
+                    TLRPC.Photo photo = (TLRPC.Photo) obj;
+                    if (photo != null) {
+                        a.put(Long.valueOf(photo.id), photo);
+                    }
+                }
+            }
+            if (arrayList2 != null) {
+                int size2 = arrayList2.size();
+                while (i < size2) {
+                    Object obj2 = arrayList2.get(i);
+                    i++;
+                    TLRPC.Document document = (TLRPC.Document) obj2;
+                    if (document != null) {
+                        b.put(Long.valueOf(document.id), document);
+                    }
+                }
+            }
+        }
     }
 }

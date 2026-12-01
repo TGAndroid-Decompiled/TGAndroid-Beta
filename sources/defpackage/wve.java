@@ -1,42 +1,66 @@
 package defpackage;
 
-import java.util.AbstractCollection;
-import java.util.Iterator;
-import java.util.List;
+import java.io.UnsupportedEncodingException;
+import java.nio.ByteBuffer;
 public abstract class wve {
-    public static Object a(AbstractCollection abstractCollection, String str) {
-        Iterator it = abstractCollection.iterator();
-        if (it.hasNext()) {
-            return it.next();
+    public static int a(byte b) {
+        if (b < 0) {
+            return b + 256;
         }
-        return str;
+        return b;
     }
 
-    public static Object b(Iterable iterable) {
-        Object next;
-        if (iterable instanceof List) {
-            List list = (List) iterable;
-            if (!list.isEmpty()) {
-                return pp1.m(1, list);
-            }
-            a95.m();
+    public static String b(ByteBuffer byteBuffer) {
+        byte[] bArr = new byte[4];
+        byteBuffer.get(bArr);
+        try {
+            return new String(bArr, "ISO-8859-1");
+        } catch (UnsupportedEncodingException e) {
+            qmb.h(e);
             return null;
         }
-        Iterator it = iterable.iterator();
-        do {
-            next = it.next();
-        } while (it.hasNext());
-        return next;
     }
 
-    public static void c(List list, co8 co8Var, int i, int i2) {
-        for (int size = list.size() - 1; size > i2; size--) {
-            if (co8Var.apply(list.get(size))) {
-                list.remove(size);
-            }
+    public static double c(ByteBuffer byteBuffer) {
+        byte[] bArr = new byte[4];
+        byteBuffer.get(bArr);
+        return (((((bArr[0] << 24) & (-16777216)) | ((bArr[1] << 16) & 16711680)) | ((bArr[2] << 8) & 65280)) | (bArr[3] & 255)) / 1.073741824E9d;
+    }
+
+    public static double d(ByteBuffer byteBuffer) {
+        byte[] bArr = new byte[4];
+        byteBuffer.get(bArr);
+        return (((((bArr[0] << 24) & (-16777216)) | ((bArr[1] << 16) & 16711680)) | ((bArr[2] << 8) & 65280)) | (bArr[3] & 255)) / 65536.0d;
+    }
+
+    public static float e(ByteBuffer byteBuffer) {
+        byte[] bArr = new byte[2];
+        byteBuffer.get(bArr);
+        return ((short) (((short) ((bArr[0] << 8) & 65280)) | (bArr[1] & 255))) / 256.0f;
+    }
+
+    public static int f(ByteBuffer byteBuffer) {
+        return a(byteBuffer.get()) + (a(byteBuffer.get()) << 8);
+    }
+
+    public static long g(ByteBuffer byteBuffer) {
+        long j = byteBuffer.getInt();
+        if (j < 0) {
+            return j + 4294967296L;
         }
-        for (int i3 = i2 - 1; i3 >= i; i3--) {
-            list.remove(i3);
+        return j;
+    }
+
+    public static long h(ByteBuffer byteBuffer) {
+        long g = g(byteBuffer) << 32;
+        if (g >= 0) {
+            return g(byteBuffer) + g;
         }
+        kk4.j("I don't know how to deal with UInt64! long is not sufficient and I don't want to use BigInt");
+        return 0L;
+    }
+
+    public static int i(ByteBuffer byteBuffer) {
+        return a(byteBuffer.get());
     }
 }

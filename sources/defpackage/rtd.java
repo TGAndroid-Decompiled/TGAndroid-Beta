@@ -1,15 +1,17 @@
 package defpackage;
-public final class rtd extends Throwable {
-    public final byte a;
+public final class rtd implements gv7 {
+    public static final rtd a = new Object();
 
-    public rtd(String str, byte b) {
-        super(str);
-        this.a = b;
+    static {
+        nsb.z(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, new ogd(1)), 2)), 3)));
     }
 
     @Override
-    public final Throwable fillInStackTrace() {
-        byte b = this.a;
-        return this;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

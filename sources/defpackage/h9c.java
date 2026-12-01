@@ -1,44 +1,44 @@
 package defpackage;
-public final class h9c implements Runnable {
-    public final byte a;
-    public final aac b;
-    public final String c;
-    public final z77 d;
-    public final long e;
-    public final int f;
 
-    public h9c(aac aacVar, String str, z77 z77Var, long j, int i, byte b) {
-        this.a = b;
-        this.b = aacVar;
-        this.c = str;
-        this.d = z77Var;
-        this.e = j;
-        this.f = i;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.ScrollView;
+public final class h9c extends ScrollView {
+    public Drawable a;
+    public lm b;
+    public boolean c;
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        super.dispatchDraw(canvas);
+        lm lmVar = this.b;
+        if (canScrollVertically(-1)) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        float e = lmVar.e(false, f) * 0.5f;
+        if (e > 0.0f) {
+            Drawable drawable = this.a;
+            if (drawable == null) {
+                drawable = getContext().getResources().getDrawable(2131231243);
+                this.a = drawable;
+            }
+            drawable.setBounds(0, getScrollY(), getWidth(), this.a.getIntrinsicHeight() + getScrollY());
+            this.a.setAlpha((int) (e * 255.0f));
+            this.a.draw(canvas);
+        }
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        String str = this.c;
-        switch (b) {
-            case 0:
-                aac aacVar = this.b;
-                z77 z77Var = this.d;
-                long j = this.e;
-                int i = this.f;
-                ixe.b(str, new l9c(aacVar, z77Var, j, i), new l9c(aacVar, z77Var, j, i), false);
-                return;
-            default:
-                if (str == null) {
-                    str = "und";
-                }
-                z77 z77Var2 = this.d;
-                z77Var2.k.originalLanguage = str;
-                aac aacVar2 = this.b;
-                aacVar2.getMessagesStorage().Z1(this.e, z77Var2.k);
-                aacVar2.w.remove(Integer.valueOf(this.f));
-                aacVar2.e(z77Var2);
-                return;
+    public final void onNestedScroll(View view, int i, int i2, int i3, int i4) {
+        super.onNestedScroll(view, i, i2, i3, i4);
+        boolean canScrollVertically = canScrollVertically(-1);
+        if (this.c != canScrollVertically) {
+            invalidate();
+            this.c = canScrollVertically;
         }
     }
 }

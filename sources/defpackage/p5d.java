@@ -1,104 +1,77 @@
 package defpackage;
 
-import android.util.Log;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import com.google.android.recaptcha.internal.zzdm;
-import com.google.android.recaptcha.internal.zzsw;
-import com.google.android.recaptcha.internal.zzsx;
-import java.io.IOException;
-public final class p5d implements Continuation {
-    public static void b() {
-        throw new UnsupportedOperationException();
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+public final class p5d {
+    public final ByteBuffer a;
+    public final int b;
+    public final boolean c;
+    public final int d;
+    public final int[] e;
+    public final int[] f;
+    public final String[] g;
+
+    public p5d(ByteBuffer byteBuffer, int i, boolean z, int i2, int[] iArr, int[] iArr2) {
+        this.a = byteBuffer;
+        this.b = i;
+        this.c = z;
+        this.d = i2;
+        this.e = iArr;
+        this.f = iArr2;
+        this.g = new String[iArr.length];
     }
 
-    public static void c(int i, int i2) {
-        throw new IllegalArgumentException("Length too large: " + i + i2);
+    public static IllegalArgumentException a() {
+        return new IllegalArgumentException("Display list");
     }
 
-    public static void d(int i, int i2, Object obj) {
-        StringBuilder sb = new StringBuilder(i);
-        sb.append(obj);
-        sb.append(i2);
-        throw new IllegalArgumentException(sb.toString());
-    }
-
-    public static void e(int i, int i2, Throwable th) {
-        throw new zzdm(i, i2, th);
-    }
-
-    public static void f(int i, Object obj) {
-        String obj2 = obj.toString();
-        throw new IllegalStateException("Source subfield " + i + ((Object) " is present but null: ") + ((Object) obj2));
-    }
-
-    public static void g(int i, String str) {
-        throw new IllegalStateException(str + i);
-    }
-
-    public static void h(int i, StringBuilder sb) {
-        sb.append(i);
-        throw new IllegalArgumentException(sb.toString());
-    }
-
-    public static void i(long j) {
-        throw new IllegalArgumentException("UTF-8 length does not fit in int: " + j);
-    }
-
-    public static void j(String str) {
-        throw new NullPointerException(str);
-    }
-
-    public static void k(Throwable th) {
-        throw new RuntimeException(th);
-    }
-
-    public static void l() {
-        throw new zzsw("Protocol message tag had invalid wire type.");
-    }
-
-    public static void m(int i, int i2) {
-        throw new ArrayIndexOutOfBoundsException("Failed writing " + ((char) i) + ((Object) " at index ") + i2);
-    }
-
-    public static void n(String str) {
-        throw new IOException(str);
-    }
-
-    public static void o(String str) {
-        throw new zzsx(str);
-    }
-
-    @Override
-    public final Object then(Task task) {
-        int i;
-        Task forException;
-        String message;
-        task.getClass();
-        we4 we4Var = we4.e;
-        boolean isSuccessful = task.isSuccessful();
-        wh0 wh0Var = nad.b;
-        if (isSuccessful) {
-            wh0Var.a("Successfully completed the operation", new Object[0]);
-            Task forResult = Tasks.forResult(we4Var.invoke(task.getResult()));
-            forResult.getClass();
-            return forResult;
-        }
-        Log.e(wh0Var.b, wh0Var.b("Failed to fetch the Verification Support Info: " + task.getException(), new Object[0]));
-        Exception exception = task.getException();
-        if (exception != null && (message = exception.getMessage()) != null && dib.f(0, 2, message, "test_number_token is invalid") >= 0) {
-            wh0Var.a("Backend rejected the test number token.", new Object[0]);
-            forException = Tasks.forException(new ek4(55507, "Invalid test number ID(s) - might be empty, expired or duplicated."));
-        } else {
-            if (exception instanceof zn) {
-                i = ((zn) exception).getStatus().a;
-            } else {
-                i = 55501;
+    public static p5d b(byte[] bArr) {
+        boolean z;
+        if (bArr.length >= 24 && (bArr.length & 3) == 0) {
+            ByteBuffer order = ByteBuffer.wrap(bArr).order(ByteOrder.LITTLE_ENDIAN);
+            if (order.getInt(0) == 1279547220 && order.getInt(4) == 1) {
+                int i = order.getInt(8);
+                int i2 = order.getInt(12);
+                long j = order.getInt(16) << 2;
+                if (i >= 0 && i <= 200000 && j >= 20 && 4 + j <= bArr.length) {
+                    int i3 = (int) j;
+                    int i4 = order.getInt(i3);
+                    int i5 = i3 + 4;
+                    if (i4 >= 0 && i4 <= i && i4 <= (bArr.length - i5) / 4) {
+                        int[] iArr = new int[i4];
+                        int i6 = i5;
+                        int[] iArr2 = new int[i4];
+                        for (int i7 = 0; i7 < i4; i7++) {
+                            int i8 = i6 + 4;
+                            if (i8 <= bArr.length) {
+                                int i9 = order.getInt(i6);
+                                if (i9 >= 0 && i9 <= (bArr.length - i6) - 4) {
+                                    iArr[i7] = i8;
+                                    iArr2[i7] = i9;
+                                    i6 += ((i9 + 3) & (-4)) + 4;
+                                } else {
+                                    throw a();
+                                }
+                            } else {
+                                throw a();
+                            }
+                        }
+                        if (i6 <= bArr.length) {
+                            if ((i2 & 1) != 0) {
+                                z = true;
+                            } else {
+                                z = false;
+                            }
+                            return new p5d(order, i, z, i3, iArr, iArr2);
+                        }
+                        throw a();
+                    }
+                    throw a();
+                }
+                throw a();
             }
-            forException = Tasks.forException(new ek4(i, "Failed to fetch the Verification Support Info"));
+            throw a();
         }
-        forException.getClass();
-        return forException;
+        throw a();
     }
 }

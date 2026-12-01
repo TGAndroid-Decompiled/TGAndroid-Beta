@@ -1,23 +1,18 @@
 package defpackage;
-public final class bkf extends zof {
+public final class bkf extends cpf {
     private static final bkf zzb;
     private int zzd;
-    private mgf zze;
+    private int zze;
     private int zzf;
-    private int zzg;
-    private int zzh;
-    private int zzi;
-    private long zzj;
-    private hpf zzk = vqf.d;
 
     static {
-        bkf bkfVar = new bkf();
-        zzb = bkfVar;
-        zof.e(bkf.class, bkfVar);
+        ?? cpfVar = new cpf();
+        zzb = cpfVar;
+        cpf.e(bkf.class, cpfVar);
     }
 
     @Override
-    public final Object h(int i, zof zofVar) {
+    public final Object h(int i, cpf cpfVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -28,11 +23,12 @@ public final class bkf extends zof {
                         }
                         return zzb;
                     }
-                    return new yof(zzb);
+                    return new bpf(zzb);
                 }
-                return new bkf();
+                return new cpf();
             }
-            return new wqf(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0001\u0000\u0001ဉ\u0000\u0002᠌\u0001\u0003᠌\u0002\u0004᠌\u0003\u0005᠌\u0004\u0006ဂ\u0005\u0007\u001b", new Object[]{"zzd", "zze", "zzf", jge.s, "zzg", ck7.w, "zzh", tk2.r, "zzi", iof.h, "zzj", "zzk", mgf.class});
+            qi5 qi5Var = qi5.w;
+            return new zqf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002᠌\u0001", new Object[]{"zzd", "zze", qi5Var, "zzf", qi5Var});
         }
         return (byte) 1;
     }

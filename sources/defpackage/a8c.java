@@ -1,22 +1,31 @@
 package defpackage;
-public final class a8c implements g26, f26 {
-    public final String a;
-    public final String b;
-    public final ihc c;
 
-    public a8c(ihc ihcVar, String str, String str2) {
-        this.a = str;
-        this.b = str2;
-        this.c = ihcVar;
+import java.util.Iterator;
+import java.util.Map;
+public abstract class a8c implements Iterator {
+    public final Iterator a;
+
+    public a8c(Iterator it) {
+        it.getClass();
+        this.a = it;
+    }
+
+    public Object a(Object obj) {
+        return ((Map.Entry) obj).getValue();
     }
 
     @Override
-    public final void a(String str) {
-        r8c.y0(this.a, str, this.b, this.c);
+    public final boolean hasNext() {
+        return this.a.hasNext();
     }
 
     @Override
-    public final void o(Exception exc) {
-        r8c.y0(this.a, "en", this.b, this.c);
+    public final Object next() {
+        return a(this.a.next());
+    }
+
+    @Override
+    public final void remove() {
+        this.a.remove();
     }
 }

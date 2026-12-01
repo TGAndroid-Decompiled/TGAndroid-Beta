@@ -1,40 +1,43 @@
 package defpackage;
-public final class fe9 extends yr5 {
-    public static final fe9 n;
-    public final transient av7 e;
-    public final transient int f;
-    public transient xr5 h;
+public final class fe9 extends bs5 {
+    public final transient tr5 d;
+    public final transient ge9 e;
 
-    static {
-        ?? obj = new Object();
-        obj.d(3);
-        n = new fe9(obj);
+    public fe9(tr5 tr5Var, ge9 ge9Var) {
+        this.d = tr5Var;
+        this.e = ge9Var;
     }
 
-    public fe9(av7 av7Var) {
-        this.e = av7Var;
-        long j = 0;
-        int i = 0;
-        while (true) {
-            int i2 = av7Var.c;
-            if (i < i2) {
-                u1f.j(i, i2);
-                j += av7Var.b[i];
-                i++;
-            } else {
-                this.f = sve.d(j);
-                return;
-            }
+    @Override
+    public final boolean contains(Object obj) {
+        if (this.d.get(obj) != null) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final pr5 h() {
+        return this.e;
+    }
+
+    @Override
+    public final int i(int i, Object[] objArr) {
+        return this.e.i(i, objArr);
     }
 
     @Override
     public final boolean m() {
-        throw null;
+        return true;
+    }
+
+    @Override
+    public final yec iterator() {
+        return this.e.listIterator(0);
     }
 
     @Override
     public final int size() {
-        return this.f;
+        return this.d.size();
     }
 }

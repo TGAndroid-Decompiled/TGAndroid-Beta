@@ -11,24 +11,24 @@ public final class t0 extends ReplacementSpan {
     public static final int d = 0;
     public final byte a = 0;
     public final Paint b = new Paint(1);
-    public final ppb c;
+    public final spb c;
 
     public t0() {
-        ppb ppbVar = new ppb("x50", 13.0f, gl.o1("fonts/num.otf"));
-        this.c = ppbVar;
-        ppbVar.a.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        spb spbVar = new spb("x50", 13.0f, gl.o1("fonts/num.otf"));
+        this.c = spbVar;
+        spbVar.a.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
     }
 
     @Override
     public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
         byte b = this.a;
         Paint paint2 = this.b;
-        ppb ppbVar = this.c;
+        spb spbVar = this.c;
         switch (b) {
             case 0:
                 float f2 = (i3 + i5) / 2.0f;
                 RectF rectF = gl.P;
-                rectF.set(f, f2 - gl.M(7.66f), ppbVar.c + f + gl.M(6.66f), gl.M(7.66f) + f2);
+                rectF.set(f, f2 - gl.M(7.66f), spbVar.c + f + gl.M(6.66f), gl.M(7.66f) + f2);
                 canvas.saveLayerAlpha(rectF, 255, 31);
                 paint2.setColor(paint.getColor());
                 canvas.drawRoundRect(rectF, gl.M(5.0f), gl.M(5.0f), paint2);
@@ -40,11 +40,11 @@ public final class t0 extends ReplacementSpan {
                 float f3 = (i3 + i5) / 2.0f;
                 RectF rectF2 = gl.P;
                 float f4 = O / 2.0f;
-                rectF2.set(f, f3 - f4, ((int) (ppbVar.c + gl.M(10.0f))) + f, f4 + f3);
-                int i6 = zsb.z6;
-                paint2.setColor(zsb.p1(0.15f, zsb.w0(null, i6, false)));
+                rectF2.set(f, f3 - f4, ((int) (spbVar.c + gl.M(10.0f))) + f, f4 + f3);
+                int i6 = ctb.z6;
+                paint2.setColor(ctb.p1(0.15f, ctb.w0(null, i6, false)));
                 canvas.drawRoundRect(rectF2, gl.M(4.0f), gl.M(4.0f), paint2);
-                int w0 = zsb.w0(null, i6, false);
+                int w0 = ctb.w0(null, i6, false);
                 float i7 = Utilities.i((paint.getAlpha() << 1) / 255.0f, 1.0f, 0.0f);
                 this.c.c(f + gl.M(5.0f), f3, i7, w0, canvas);
                 return;
@@ -69,6 +69,6 @@ public final class t0 extends ReplacementSpan {
     }
 
     public t0(int i) {
-        this.c = new ppb(ue6.G(i, "BusinessRepliesMore", new Object[0]), 9.33f, gl.o());
+        this.c = new spb(ve6.G(i, "BusinessRepliesMore", new Object[0]), 9.33f, gl.o());
     }
 }

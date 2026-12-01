@@ -2,7 +2,7 @@ package defpackage;
 
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
-public final class xe7 implements phc {
+public final class xe7 implements shc {
     public final byte a;
     public final fg7 b;
 
@@ -28,7 +28,7 @@ public final class xe7 implements phc {
                 fg7Var.W4 = false;
                 return;
             case 1:
-                gl.d3(new sq6(fg7Var, (TLRPC.TL_help_appConfig) obj, (byte) 29));
+                gl.d3(new tq6(fg7Var, (TLRPC.TL_help_appConfig) obj, (byte) 29));
                 return;
             default:
                 gl.d3(new yb7(fg7Var, (TL_account.TL_webBrowserSettings) obj, (byte) 0));

@@ -1,23 +1,22 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-public final class njf implements aj9 {
-    public final Status a;
-    public final vr b;
-    public final String c;
-    public final String d;
-    public final boolean e;
-
-    public njf(Status status, vr vrVar, String str, String str2, boolean z) {
-        this.a = status;
-        this.b = vrVar;
-        this.c = str;
-        this.d = str2;
-        this.e = z;
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.widget.RemoteViews;
+public final class njf extends c4 {
+    public static final Parcelable.Creator<njf> CREATOR = new kaf((byte) 17);
+    public String[] a;
+    public int[] b;
+    public RemoteViews c;
+    public byte[] d;
 
     @Override
-    public final Status a() {
-        return this.a;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.m(parcel, 1, this.a);
+        x3f.g(parcel, 2, this.b);
+        x3f.k(parcel, 3, this.c, i);
+        x3f.c(parcel, 4, this.d);
+        x3f.s(parcel, r);
     }
 }

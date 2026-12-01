@@ -1,99 +1,46 @@
 package defpackage;
-
-import android.os.Bundle;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class m2b implements Runnable {
+public final class m2b implements z94, spa {
     public final byte a;
-    public final yx0[] b;
-    public final TL_stars.StarsTransaction c;
-    public final long d;
+    public final l4b b;
 
-    public m2b(yx0[] yx0VarArr, long j, TL_stars.StarsTransaction starsTransaction) {
-        this.a = (byte) 3;
-        this.b = yx0VarArr;
-        this.d = j;
-        this.c = starsTransaction;
+    public m2b(l4b l4bVar, byte b) {
+        this.a = b;
+        this.b = l4bVar;
     }
 
     @Override
-    public final void run() {
+    public final void D(float f, int i) {
         byte b = this.a;
-        long j = this.d;
-        TL_stars.StarsTransaction starsTransaction = this.c;
-        yx0[] yx0VarArr = this.b;
+    }
+
+    @Override
+    public final int b() {
+        return this.b.b0;
+    }
+
+    @Override
+    public final void v(int i, float f, float f2, aa4 aa4Var) {
+        byte b = this.a;
+        l4b l4bVar = this.b;
         switch (b) {
             case 0:
-                yx0VarArr[0].dismiss();
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    if ((starsTransaction.flags & 8192) != 0) {
-                        S.presentFragment(ov1.ea(starsTransaction.giveaway_post_id, j));
-                        return;
-                    } else {
-                        S.presentFragment(ov1.fa(j));
-                        return;
-                    }
-                }
+                l4bVar.r1();
                 return;
             case 1:
-                yx0VarArr[0].dismiss();
-                e S2 = LaunchActivity.S();
-                if (S2 != null) {
-                    if ((starsTransaction.flags & 8192) != 0) {
-                        S2.presentFragment(ov1.ea(starsTransaction.giveaway_post_id, j));
-                        return;
-                    } else {
-                        S2.presentFragment(ov1.fa(j));
-                        return;
-                    }
-                }
-                return;
-            case 2:
-                yx0VarArr[0].dismiss();
-                e S3 = LaunchActivity.S();
-                if (S3 != null) {
-                    if ((starsTransaction.flags & 8192) != 0) {
-                        S3.presentFragment(ov1.ea(starsTransaction.giveaway_post_id, j));
-                        return;
-                    } else {
-                        S3.presentFragment(ov1.fa(j));
-                        return;
-                    }
-                }
-                return;
-            case 3:
-                yx0VarArr[0].dismiss();
-                e S4 = LaunchActivity.S();
-                if (S4 != null) {
-                    Bundle bundle = new Bundle();
-                    bundle.putLong("chat_id", -j);
-                    bundle.putInt("message_id", starsTransaction.msg_id);
-                    S4.presentFragment(new ov1(bundle));
-                    return;
-                }
+                l4bVar.r1();
                 return;
             default:
-                yx0VarArr[0].dismiss();
-                e S5 = LaunchActivity.S();
-                if (S5 != null) {
-                    if ((starsTransaction.flags & 8192) != 0) {
-                        S5.presentFragment(ov1.ea(starsTransaction.giveaway_post_id, j));
-                        return;
-                    } else {
-                        S5.presentFragment(ov1.fa(j));
-                        return;
-                    }
-                }
+                l4bVar.X.setAlpha(f);
                 return;
         }
     }
 
-    public m2b(yx0[] yx0VarArr, TL_stars.StarsTransaction starsTransaction, long j, byte b) {
-        this.a = b;
-        this.b = yx0VarArr;
-        this.c = starsTransaction;
-        this.d = j;
+    private final void a(float f, int i) {
+    }
+
+    private final void c(float f, int i) {
+    }
+
+    private final void d(float f, int i) {
     }
 }

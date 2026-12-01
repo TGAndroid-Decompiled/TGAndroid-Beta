@@ -1,40 +1,10 @@
 package defpackage;
 
-import android.content.Context;
 import android.view.View;
-import android.view.ViewGroup;
-public final class q8c extends yb9 {
-    public Context c;
-    public View d;
-    public int e;
-
-    public final void D(View view) {
-        if (this.d == view) {
-            return;
-        }
-        this.e++;
-        this.d = view;
-        g(1);
-    }
-
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class q8c extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
     @Override
-    public final int b() {
-        return 2;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        return this.e;
-    }
-
-    @Override
-    public final vc9 x(ViewGroup viewGroup, int i) {
-        if (i == 0) {
-            return new vc9(new p8c(this.c, (byte) 0));
-        }
-        return new vc9(this.d);
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (gl.q.y * 0.33f), View.MeasureSpec.getSize(i2)), 1073741824));
     }
 }

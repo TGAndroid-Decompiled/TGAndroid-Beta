@@ -1,43 +1,36 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.HashMap;
 import java.util.Set;
-public abstract class er5 extends sr5 {
-    public static er5 g(HashMap hashMap) {
-        int i;
-        Set entrySet = hashMap.entrySet();
-        if (entrySet != null) {
-            i = entrySet.size();
-        } else {
-            i = 4;
+public final class er5 extends jp {
+    public final be9 D() {
+        if (this.b == 0) {
+            return be9.r;
         }
-        ?? jpVar = new jp(i);
-        jpVar.F(entrySet);
-        return jpVar.D();
+        return new be9(this.b, (Object[]) this.c);
+    }
+
+    public final void E(w6c w6cVar, String str) {
+        super.x(w6cVar, str);
+    }
+
+    public final void F(Set set) {
+        super.y(set);
     }
 
     @Override
-    public final ir5 f() {
-        yd9 yd9Var = ((yd9) this).n;
-        as5 as5Var = yd9Var.b;
-        if (as5Var == null) {
-            ce9 d = yd9Var.d();
-            yd9Var.b = d;
-            return d;
-        }
-        return as5Var;
+    public final tr5 f() {
+        throw new UnsupportedOperationException("Not supported for bimaps");
     }
 
     @Override
-    public final Collection values() {
-        yd9 yd9Var = ((yd9) this).n;
-        as5 as5Var = yd9Var.b;
-        if (as5Var == null) {
-            ce9 d = yd9Var.d();
-            yd9Var.b = d;
-            return d;
-        }
-        return as5Var;
+    public final jp x(Object obj, Object obj2) {
+        super.x(obj, obj2);
+        return this;
+    }
+
+    @Override
+    public final jp y(Set set) {
+        super.y(set);
+        return this;
     }
 }

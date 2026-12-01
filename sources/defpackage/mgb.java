@@ -1,94 +1,178 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
+import android.app.Activity;
 import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
 import android.graphics.RectF;
-import android.view.ViewGroup;
-import org.telegram.messenger.ImageReceiver;
-public abstract class mgb {
+import android.graphics.Shader;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.Utilities;
+public final class mgb extends FrameLayout {
+    public float a;
     public float b;
-    public hja d;
-    public ImageReceiver e;
-    public z98 f;
-    public boolean a = false;
-    public final RectF c = new RectF();
+    public final Paint c;
+    public LinearGradient d;
+    public final ugb e;
 
-    public static kgb b(ija ijaVar) {
-        if (ijaVar == null) {
-            return null;
-        }
-        ne0 imageView = ijaVar.getImageView();
-        kgb kgbVar = new kgb(imageView, (byte) 2);
-        int[] iArr = new int[2];
-        imageView.getLocationOnScreen(iArr);
-        int i = iArr[0];
-        float height = imageView.getHeight() + iArr[1];
-        RectF rectF = kgbVar.c;
-        rectF.set(i, iArr[1], imageView.getWidth() + i, height);
-        kgbVar.d = new hja(imageView.getContext(), null, false, 2131231622, ijaVar.E);
-        kgbVar.b = Math.max(rectF.width(), rectF.height()) / 2.0f;
-        return kgbVar;
+    public mgb(ugb ugbVar, Activity activity) {
+        super(activity);
+        this.e = ugbVar;
+        this.c = new Paint(1);
     }
 
-    public static lgb c(th3 th3Var) {
-        if (th3Var != null) {
-            ImageReceiver imageReceiver = th3Var.r;
-            if (th3Var.getRootView() != null) {
-                float f = imageReceiver.N0;
-                lgb lgbVar = new lgb(th3Var, f / 2.0f);
-                int[] iArr = new int[2];
-                float[] fArr = new float[2];
-                th3Var.getRootView().getLocationOnScreen(iArr);
-                gl.q1(th3Var, (ViewGroup) th3Var.getRootView(), fArr);
-                float f2 = iArr[0] + fArr[0] + imageReceiver.L0;
-                float f3 = iArr[1] + fArr[1] + imageReceiver.M0;
-                RectF rectF = lgbVar.c;
-                rectF.set(f2, f3, f2 + f, f + f3);
-                lgbVar.e = imageReceiver;
-                lgbVar.b = Math.max(rectF.width(), rectF.height()) / 2.0f;
-                return lgbVar;
+    public static void a(View view, int i, int i2) {
+        view.measure(View.MeasureSpec.makeMeasureSpec(i, 1073741824), View.MeasureSpec.makeMeasureSpec(i2, 1073741824));
+    }
+
+    public final void b(float f) {
+        float f2 = this.a;
+        this.b = f;
+        super.setTranslationY(f2 + f);
+    }
+
+    public final void c() {
+        if (!this.e.K) {
+            setBackground(ctb.b0(gl.M(12.0f), -16777216));
+        } else {
+            setBackground(null);
+        }
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        float f;
+        boolean drawChild = super.drawChild(canvas, view, j);
+        ugb ugbVar = this.e;
+        if (view == ugbVar.i0) {
+            if (ugbVar.W) {
+                f = gl.m;
+            } else {
+                f = 0.0f;
             }
-            return null;
-        }
-        return null;
-    }
-
-    public static kgb d(khb khbVar) {
-        ua8 currentPeerView;
-        z98 z98Var;
-        float x;
-        if (khbVar != null) {
-            kgb kgbVar = new kgb(khbVar, (byte) 1);
-            ahb ahbVar = khbVar.o0;
-            if (ahbVar != null && (currentPeerView = ahbVar.getCurrentPeerView()) != null && (z98Var = currentPeerView.S0) != null) {
-                ygb ygbVar = khbVar.s;
-                float f = 0.0f;
-                if (ygbVar == null) {
-                    x = 0.0f;
-                } else {
-                    x = ygbVar.getX();
-                }
-                ygb ygbVar2 = khbVar.s;
-                if (ygbVar2 != null) {
-                    f = ygbVar2.getY();
-                }
-                kgbVar.c.set(z98Var.getX() + currentPeerView.getX() + khbVar.Y + x + khbVar.w.getLeft(), z98Var.getY() + currentPeerView.getY() + khbVar.X + f + khbVar.w.getTop(), (((x + khbVar.Y) + khbVar.w.getRight()) - (khbVar.w.getWidth() - currentPeerView.getRight())) - (currentPeerView.getWidth() - z98Var.getRight()), (((f + khbVar.X) + khbVar.w.getBottom()) - (khbVar.w.getHeight() - currentPeerView.getBottom())) - (currentPeerView.getHeight() - z98Var.getBottom()));
-                kgbVar.a = true;
-                kgbVar.b = gl.M(8.0f);
-                ua8 w = khbVar.w();
-                if (w != null) {
-                    kgbVar.f = w.S0;
-                }
-                return kgbVar;
+            LinearGradient linearGradient = this.d;
+            Paint paint = this.c;
+            if (linearGradient == null) {
+                LinearGradient linearGradient2 = new LinearGradient(0.0f, f, 0.0f, f + gl.M(72.0f), new int[]{1073741824, 0}, new float[]{f / (gl.M(72.0f) + f), 1.0f}, Shader.TileMode.CLAMP);
+                this.d = linearGradient2;
+                paint.setShader(linearGradient2);
             }
-            return null;
+            paint.setAlpha(255);
+            RectF rectF = gl.P;
+            rectF.set(0.0f, 0.0f, getWidth(), gl.M(84.0f) + f);
+            canvas.drawRoundRect(rectF, gl.M(12.0f), gl.M(12.0f), paint);
         }
-        return null;
+        return drawChild;
     }
 
-    public abstract void e();
+    @Override
+    public final void invalidate() {
+        ValueAnimator valueAnimator = this.e.F;
+        if (valueAnimator != null && valueAnimator.isRunning()) {
+            return;
+        }
+        super.invalidate();
+    }
 
-    public abstract void f(boolean z);
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        ugb ugbVar = this.e;
+        if (ugbVar.W) {
+            i5 = ugbVar.a0;
+        } else {
+            i5 = 0;
+        }
+        int measuredWidth = getMeasuredWidth();
+        int measuredHeight = getMeasuredHeight();
+        ugbVar.i0.layout(0, 0, ugbVar.T, ugbVar.U);
+        ugbVar.i0.setPivotX(ugbVar.T * 0.5f);
+        FrameLayout frameLayout = ugbVar.j0;
+        frameLayout.layout(0, i5, ugbVar.T, frameLayout.getMeasuredHeight() + i5);
+        FrameLayout frameLayout2 = ugbVar.l0;
+        frameLayout2.layout(0, ugbVar.U - frameLayout2.getMeasuredHeight(), ugbVar.T, ugbVar.U);
+        FrameLayout frameLayout3 = ugbVar.n0;
+        int i6 = ugbVar.U;
+        frameLayout3.layout(0, i6, ugbVar.T, frameLayout3.getMeasuredHeight() + i6);
+        ugbVar.m0.layout(0, 0, ugbVar.T, ugbVar.U);
+        hv8 hv8Var = ugbVar.u0;
+        if (hv8Var != null) {
+            hv8Var.layout(0, 0, measuredWidth, measuredHeight);
+        }
+        ugbVar.s.c.layout(0, 0, measuredWidth, measuredHeight);
+        zb1 zb1Var = ugbVar.d1.N;
+        if (zb1Var != null) {
+            zb1Var.layout(0, 0, ugbVar.T, ugbVar.U);
+            ugbVar.d1.y();
+        }
+        ld8 ld8Var = ugbVar.C1;
+        if (ld8Var != null) {
+            ld8Var.layout(0, 0, ld8Var.getMeasuredWidth(), ugbVar.C1.getMeasuredHeight());
+        }
+        yfb yfbVar = ugbVar.w1;
+        if (yfbVar != null) {
+            yfbVar.layout(0, 0, yfbVar.getMeasuredWidth(), ugbVar.w1.getMeasuredHeight());
+        }
+        for (int i7 = 0; i7 < getChildCount(); i7++) {
+            View childAt = getChildAt(i7);
+            if (childAt instanceof ex5) {
+                childAt.layout(0, 0, measuredWidth, measuredHeight);
+            }
+        }
+        setPivotX(measuredWidth / 2.0f);
+        setPivotY((-measuredHeight) * 0.2f);
+    }
 
-    public void a(Canvas canvas, float f) {
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        ugb ugbVar = this.e;
+        a(ugbVar.i0, ugbVar.T, ugbVar.U);
+        ugbVar.h();
+        a(ugbVar.j0, ugbVar.T, gl.M(150.0f));
+        a(ugbVar.l0, ugbVar.T, gl.M(220.0f));
+        a(ugbVar.n0, ugbVar.T, ugbVar.V);
+        a(ugbVar.m0, ugbVar.T, ugbVar.U);
+        a(ugbVar.s.c, size, size2);
+        hv8 hv8Var = ugbVar.u0;
+        if (hv8Var != null) {
+            a(hv8Var, size, size2);
+        }
+        zb1 zb1Var = ugbVar.d1.N;
+        if (zb1Var != null) {
+            a(zb1Var, ugbVar.T, ugbVar.U);
+        }
+        ld8 ld8Var = ugbVar.C1;
+        if (ld8Var != null) {
+            a(ld8Var, size, size2);
+        }
+        yfb yfbVar = ugbVar.w1;
+        if (yfbVar != null) {
+            a(yfbVar, size, size2);
+        }
+        for (int i3 = 0; i3 < getChildCount(); i3++) {
+            View childAt = getChildAt(i3);
+            if (childAt instanceof ex5) {
+                a(childAt, size, size2);
+            }
+        }
+        setMeasuredDimension(size, size2);
+    }
+
+    @Override
+    public final void setTranslationY(float f) {
+        this.a = f;
+        super.setTranslationY(this.b + f);
+        float i = Utilities.i((f / getMeasuredHeight()) * 4.0f, 1.0f, 0.0f);
+        ugb ugbVar = this.e;
+        ugbVar.L = i;
+        ugbVar.m();
+        ugbVar.n.invalidate();
+        float i2 = 1.0f - (Utilities.i(getTranslationY() / gl.M(320.0f), 1.0f, 0.0f) * 0.1f);
+        setScaleX(i2);
+        setScaleY(i2);
     }
 }

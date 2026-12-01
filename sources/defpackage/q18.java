@@ -1,26 +1,75 @@
 package defpackage;
-public final class q18 implements Runnable {
-    public final byte a;
-    public final s18 b;
-    public final px c;
 
-    public q18(s18 s18Var, px pxVar, byte b) {
+import android.animation.ValueAnimator;
+public final class q18 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final v18 b;
+
+    public q18(v18 v18Var, byte b) {
         this.a = b;
-        this.b = s18Var;
-        this.c = pxVar;
+        this.b = v18Var;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationUpdate(final ValueAnimator valueAnimator) {
         byte b = this.a;
-        px pxVar = this.c;
-        s18 s18Var = this.b;
+        final v18 v18Var = this.b;
         switch (b) {
             case 0:
-                s18Var.p(pxVar, true);
+                v18Var.f.f(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        ValueAnimator valueAnimator2 = valueAnimator;
+                        v18 v18Var2 = v18Var;
+                        switch (b2) {
+                            case 0:
+                                v18Var2.J = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                                ic9 ic9Var = v18Var2.a;
+                                if (ic9Var != null) {
+                                    ic9Var.f0();
+                                    return;
+                                }
+                                return;
+                            default:
+                                v18Var2.I = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                                ic9 ic9Var2 = v18Var2.a;
+                                if (ic9Var2 != null) {
+                                    ic9Var2.f0();
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
                 return;
             default:
-                s18Var.f.f(new q18(s18Var, pxVar, (byte) 0));
+                v18Var.f.f(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        ValueAnimator valueAnimator2 = valueAnimator;
+                        v18 v18Var2 = v18Var;
+                        switch (b2) {
+                            case 0:
+                                v18Var2.J = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                                ic9 ic9Var = v18Var2.a;
+                                if (ic9Var != null) {
+                                    ic9Var.f0();
+                                    return;
+                                }
+                                return;
+                            default:
+                                v18Var2.I = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                                ic9 ic9Var2 = v18Var2.a;
+                                if (ic9Var2 != null) {
+                                    ic9Var2.f0();
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
                 return;
         }
     }

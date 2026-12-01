@@ -68,27 +68,27 @@ public final class yc7 implements Runnable {
             case 0:
                 fg7 fg7Var2 = (fg7) obj4;
                 TLRPC.updates_Difference updates_difference = (TLRPC.updates_Difference) obj3;
-                fl6 fl6Var = (fl6) obj2;
-                fl6 fl6Var2 = (fl6) obj;
+                gl6 gl6Var = (gl6) obj2;
+                gl6 gl6Var2 = (gl6) obj;
                 if (!updates_difference.new_messages.isEmpty() || !updates_difference.new_encrypted_messages.isEmpty()) {
-                    fl6 fl6Var3 = new fl6();
+                    gl6 gl6Var3 = new gl6();
                     for (int i = 0; i < updates_difference.new_encrypted_messages.size(); i++) {
                         ArrayList g = fg7Var2.getSecretChatHelper().g(updates_difference.new_encrypted_messages.get(i));
                         if (g != null && !g.isEmpty()) {
                             updates_difference.new_messages.addAll(g);
                         }
                     }
-                    hq5.S(updates_difference.new_messages);
+                    iq5.S(updates_difference.new_messages);
                     ArrayList arrayList = new ArrayList();
                     long e = fg7Var2.getUserConfig().e();
                     int i2 = 0;
                     while (i2 < updates_difference.new_messages.size()) {
                         TLRPC.Message message = updates_difference.new_messages.get(i2);
                         if (!(message instanceof TLRPC.TL_messageEmpty)) {
-                            z77.B0(message);
+                            a87.B0(message);
                             if (!bh3.B(message.dialog_id)) {
                                 TLRPC.MessageAction messageAction = message.action;
-                                if ((messageAction instanceof TLRPC.TL_messageActionChatDeleteUser) && (user = (TLRPC.User) fl6Var.f(messageAction.user_id)) != null && user.bot) {
+                                if ((messageAction instanceof TLRPC.TL_messageActionChatDeleteUser) && (user = (TLRPC.User) gl6Var.f(messageAction.user_id)) != null && user.bot) {
                                     message.reply_markup = new TLRPC.TL_replyKeyboardHide();
                                     message.flags |= 64;
                                 }
@@ -126,22 +126,22 @@ public final class yc7 implements Runnable {
                                 message.out = true;
                             }
                             boolean contains = fg7Var2.l0.contains(Long.valueOf(j));
-                            z77 z77Var = new z77(fg7Var2.currentAccount, message, fl6Var, fl6Var2, contains, contains);
-                            TLRPC.Message message2 = z77Var.k;
-                            if ((!message2.out || message2.from_scheduled) && z77Var.E4()) {
-                                arrayList.add(z77Var);
+                            a87 a87Var = new a87(fg7Var2.currentAccount, message, gl6Var, gl6Var2, contains, contains);
+                            TLRPC.Message message2 = a87Var.k;
+                            if ((!message2.out || message2.from_scheduled) && a87Var.E4()) {
+                                arrayList.add(a87Var);
                             }
-                            ArrayList arrayList2 = (ArrayList) fl6Var3.f(message.dialog_id);
+                            ArrayList arrayList2 = (ArrayList) gl6Var3.f(message.dialog_id);
                             if (arrayList2 == null) {
                                 arrayList2 = new ArrayList();
-                                fl6Var3.k(message.dialog_id, arrayList2);
+                                gl6Var3.k(message.dialog_id, arrayList2);
                             }
-                            arrayList2.add(z77Var);
+                            arrayList2.add(a87Var);
                         }
                         i2++;
                         z6 = false;
                     }
-                    fg7Var2.getMessagesStorage().a.c(new r17(fg7Var2, arrayList, updates_difference, fl6Var3));
+                    fg7Var2.getMessagesStorage().a.c(new s17(fg7Var2, arrayList, updates_difference, gl6Var3));
                     fg7Var2.getSecretChatHelper().m();
                 }
                 if (!updates_difference.other_updates.isEmpty()) {
@@ -156,7 +156,7 @@ public final class yc7 implements Runnable {
                     fg7Var.getMessagesStorage().J1(updates_difference.state.date);
                     fg7Var.getMessagesStorage().K1(updates_difference.state.pts);
                     fg7Var.getMessagesStorage().L1(updates_difference.state.qts);
-                    zd4.b("received difference: isUpdating = false");
+                    ae4.b("received difference: isUpdating = false");
                     fg7Var.getConnectionsManager().setIsUpdating(false);
                     for (int i3 = 0; i3 < 3; i3++) {
                         fg7Var.Z3(i3, 1);
@@ -170,35 +170,35 @@ public final class yc7 implements Runnable {
                     fg7Var.getMessagesStorage().M1(updates_difference.seq);
                     fg7Var.getMessagesStorage().J1(updates_difference.date);
                     fg7Var.getConnectionsManager().setIsUpdating(false);
-                    zd4.b("received differenceEmpty: isUpdating = false");
+                    ae4.b("received differenceEmpty: isUpdating = false");
                     for (int i4 = 0; i4 < 3; i4++) {
                         fg7Var.Z3(i4, 1);
                     }
                 }
-                ui7 messagesStorage = fg7Var.getMessagesStorage();
-                ui7 messagesStorage2 = fg7Var.getMessagesStorage();
+                vi7 messagesStorage = fg7Var.getMessagesStorage();
+                vi7 messagesStorage2 = fg7Var.getMessagesStorage();
                 messagesStorage2.I();
                 int i5 = messagesStorage2.w;
-                ui7 messagesStorage3 = fg7Var.getMessagesStorage();
+                vi7 messagesStorage3 = fg7Var.getMessagesStorage();
                 messagesStorage3.I();
                 int i6 = messagesStorage3.r;
-                ui7 messagesStorage4 = fg7Var.getMessagesStorage();
+                vi7 messagesStorage4 = fg7Var.getMessagesStorage();
                 messagesStorage4.I();
                 int i7 = messagesStorage4.n;
-                ui7 messagesStorage5 = fg7Var.getMessagesStorage();
+                vi7 messagesStorage5 = fg7Var.getMessagesStorage();
                 messagesStorage5.I();
                 messagesStorage.B1(i5, i6, i7, messagesStorage5.s);
                 if (r11.a) {
                     StringBuilder sb = new StringBuilder("received difference with date = ");
-                    ui7 messagesStorage6 = fg7Var.getMessagesStorage();
+                    vi7 messagesStorage6 = fg7Var.getMessagesStorage();
                     messagesStorage6.I();
                     sb.append(messagesStorage6.n);
                     sb.append(" pts = ");
-                    ui7 messagesStorage7 = fg7Var.getMessagesStorage();
+                    vi7 messagesStorage7 = fg7Var.getMessagesStorage();
                     messagesStorage7.I();
                     sb.append(messagesStorage7.r);
                     sb.append(" seq = ");
-                    ui7 messagesStorage8 = fg7Var.getMessagesStorage();
+                    vi7 messagesStorage8 = fg7Var.getMessagesStorage();
                     messagesStorage8.I();
                     sb.append(messagesStorage8.w);
                     sb.append(" messages = ");
@@ -209,7 +209,7 @@ public final class yc7 implements Runnable {
                     sb.append(updates_difference.chats.size());
                     sb.append(" other updates = ");
                     sb.append(updates_difference.other_updates.size());
-                    zd4.b(sb.toString());
+                    ae4.b(sb.toString());
                     return;
                 }
                 return;
@@ -227,15 +227,15 @@ public final class yc7 implements Runnable {
                 ij.c0(((fg7) obj4).currentAccount, (TLRPC.TL_error) obj3, (e) obj2, (TLRPC.TL_messages_editChatAdmin) obj, Boolean.FALSE);
                 return;
             case 4:
-                gba gbaVar = (gba) obj;
-                if (hq0.b(((kca) obj4).currentAccount).a((TLRPC.TL_messages_forwardMessages) obj3, (ArrayList) obj2, gbaVar)) {
-                    gbaVar.run();
+                jba jbaVar = (jba) obj;
+                if (hq0.b(((nca) obj4).currentAccount).a((TLRPC.TL_messages_forwardMessages) obj3, (ArrayList) obj2, jbaVar)) {
+                    jbaVar.run();
                     return;
                 }
                 return;
             case 5:
                 String str = "https://t.me/addstyle/" + ((TL_aicompose.TL_aiComposeTone) obj3).slug;
-                new w((b1) obj4, (Context) obj2, str, str, (vsb) obj).show();
+                new w((b1) obj4, (Context) obj2, str, str, (ysb) obj).show();
                 return;
             case 6:
                 int[] iArr = (int[]) obj4;
@@ -243,7 +243,7 @@ public final class yc7 implements Runnable {
                 String[] strArr = (String[]) obj2;
                 ?? r9 = (TextView) obj;
                 SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-                spannableStringBuilder.append((CharSequence) ue6.M0(2131748252, null));
+                spannableStringBuilder.append((CharSequence) ve6.M0(2131748252, null));
                 spannableStringBuilder.append((CharSequence) " ");
                 int length = spannableStringBuilder.length();
                 int i8 = 0;
@@ -251,14 +251,14 @@ public final class yc7 implements Runnable {
                     if (i8 < iArr.length) {
                         if (iArr2[0] == iArr[i8]) {
                             spannableStringBuilder.append((CharSequence) strArr[i8]);
-                            spannableStringBuilder.setSpan(new zcc(gl.o()), length, spannableStringBuilder.length(), 33);
+                            spannableStringBuilder.setSpan(new cdc(gl.o()), length, spannableStringBuilder.length(), 33);
                         } else {
                             i8++;
                         }
                     }
                 }
                 spannableStringBuilder.append((CharSequence) " v");
-                if (yfc.h(yfc.t0).p()) {
+                if (bgc.h(bgc.t0).p()) {
                     zn2 zn2Var = new zn2(2131230876, 0);
                     zn2Var.H = 0.7f;
                     zn2Var.r = gl.M(-1.33f);
@@ -306,35 +306,35 @@ public final class yc7 implements Runnable {
             case 8:
                 boolean[] zArr = (boolean[]) obj4;
                 k51[] k51VarArr = (k51[]) obj3;
-                y19 y19Var = (y19) obj2;
+                b29 b29Var = (b29) obj2;
                 LaunchActivity launchActivity = (LaunchActivity) obj;
                 if (!zArr[0]) {
-                    gv6 gv6Var = new gv6(zArr, k51VarArr, y19Var, (byte) 8);
+                    hv6 hv6Var = new hv6(zArr, k51VarArr, b29Var, (byte) 8);
                     SharedPreferences e1 = fg7.e1();
                     if (e1.getBoolean("proxycheckstatusip", false)) {
-                        gv6Var.run();
+                        hv6Var.run();
                         return;
                     }
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(launchActivity);
-                    String M0 = ue6.M0(2131746327, null);
+                    String M0 = ve6.M0(2131746327, null);
                     hd hdVar2 = alertDialog$Builder.a;
                     hdVar2.S = M0;
-                    hdVar2.U = ue6.M0(2131746326, null);
-                    alertDialog$Builder.j(ue6.M0(2131746464, null), new o(e1, gv6Var, (byte) 11));
-                    vo8.y(null, 2131752562, alertDialog$Builder, null);
+                    hdVar2.U = ve6.M0(2131746326, null);
+                    alertDialog$Builder.j(ve6.M0(2131746464, null), new o(e1, hv6Var, (byte) 11));
+                    yo8.y(null, 2131752562, alertDialog$Builder, null);
                     return;
                 }
                 return;
             case 9:
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj4;
-                phc phcVar = (phc) obj3;
+                shc shcVar = (shc) obj3;
                 TLObject tLObject = (TLObject) obj2;
-                phc phcVar2 = (phc) obj;
+                shc shcVar2 = (shc) obj;
                 if (tL_error != null) {
-                    phcVar.a(tL_error);
+                    shcVar.a(tL_error);
                     return;
                 } else if (tLObject instanceof TLRPC.payments_GiveawayInfo) {
-                    phcVar2.a((TLRPC.payments_GiveawayInfo) tLObject);
+                    shcVar2.a((TLRPC.payments_GiveawayInfo) tLObject);
                     return;
                 } else {
                     return;
@@ -426,9 +426,9 @@ public final class yc7 implements Runnable {
                 }
                 if (tLObject4 instanceof TLRPC.TL_boolTrue) {
                     if (arrayList5.size() == 1) {
-                        T22 = gl.T2(ue6.a0(null, null, 2131753044, lgc.r((TLRPC.User) arrayList5.get(0)), str2));
+                        T22 = gl.T2(ve6.a0(null, null, 2131753044, ogc.r((TLRPC.User) arrayList5.get(0)), str2));
                     } else {
-                        T22 = gl.T2(ue6.G(arrayList5.size(), "BotInviteDoneMany", str2));
+                        T22 = gl.T2(ve6.G(arrayList5.size(), "BotInviteDoneMany", str2));
                     }
                     Y.V(arrayList5, T22, null, null).j();
                     return;
@@ -436,9 +436,9 @@ public final class yc7 implements Runnable {
                 if (tL_error2 != null) {
                     if ("BOT_INVITE_ALREADY_STARTED".equals(tL_error2.text)) {
                         if (arrayList5.size() == 1) {
-                            T2 = gl.T2(ue6.a0(null, null, 2131753040, lgc.r((TLRPC.User) arrayList5.get(0)), str2));
+                            T2 = gl.T2(ve6.a0(null, null, 2131753040, ogc.r((TLRPC.User) arrayList5.get(0)), str2));
                         } else {
-                            T2 = gl.T2(ue6.a0(null, null, 2131753039, str2));
+                            T2 = gl.T2(ve6.a0(null, null, 2131753039, str2));
                         }
                         Y.t(T2, null).j();
                         return;
@@ -449,7 +449,7 @@ public final class yc7 implements Runnable {
                         return;
                     }
                 }
-                Y.t(gl.T2(ue6.a0(null, null, 2131753038, str2)), null).j();
+                Y.t(gl.T2(ve6.a0(null, null, 2131753038, str2)), null).j();
                 return;
             case 13:
                 lt0 lt0Var = (lt0) obj4;
@@ -504,7 +504,7 @@ public final class yc7 implements Runnable {
                 String str5 = (String) obj2;
                 JSONObject jSONObject = (JSONObject) obj;
                 if (yv0Var.c && ((cw0Var = yv0Var.R) == null || !cw0Var.m(aw0Var))) {
-                    zd4.b("notifyEvent " + str5 + " dropped after document change");
+                    ae4.b("notifyEvent " + str5 + " dropped after document change");
                     return;
                 }
                 yv0Var.c("window.Telegram.WebView.receiveEvent('" + str5 + "', " + jSONObject + ");");
@@ -520,7 +520,7 @@ public final class yc7 implements Runnable {
                     int indexOf = arrayList6.indexOf(tL_businessChatLink);
                     if (indexOf != -1) {
                         arrayList6.set(indexOf, tL_businessChatLink2);
-                        kr7.f(d51Var.a).k(126, new Object[0]);
+                        nr7.f(d51Var.a).k(126, new Object[0]);
                         if (uw1Var != null) {
                             uw1Var.run();
                         }
@@ -566,7 +566,7 @@ public final class yc7 implements Runnable {
             case 24:
                 TL_payments.connectedBotStarRef connectedbotstarref = (TL_payments.connectedBotStarRef) obj4;
                 gl.g(connectedbotstarref.url);
-                new p31(((yx0) obj3).E, (vsb) obj2).I(2131623994, ue6.M0(2131754318, null), gl.T2(ue6.a0(null, null, 2131754319, bc.I0(connectedbotstarref.commission_permille), lgc.r((TLRPC.User) obj)))).j();
+                new p31(((yx0) obj3).E, (ysb) obj2).I(2131623994, ve6.M0(2131754318, null), gl.T2(ve6.a0(null, null, 2131754319, bc.I0(connectedbotstarref.commission_permille), ogc.r((TLRPC.User) obj)))).j();
                 return;
             case 25:
                 hh1 hh1Var = (hh1) obj4;
@@ -645,15 +645,15 @@ public final class yc7 implements Runnable {
             case 27:
                 ov1 ov1Var = (ov1) obj4;
                 e eVar = (e) obj3;
-                z77 z77Var2 = (z77) obj2;
-                wn5 wn5Var = (wn5) obj;
-                if (eVar instanceof gr7) {
-                    ov1Var.getNotificationCenter().n((gr7) eVar, 4);
+                a87 a87Var2 = (a87) obj2;
+                xn5 xn5Var = (xn5) obj;
+                if (eVar instanceof jr7) {
+                    ov1Var.getNotificationCenter().n((jr7) eVar, 4);
                 }
                 ov1Var.getNotificationCenter().k(4, new Object[0]);
                 Bundle bundle = new Bundle();
-                bundle.putLong("chat_id", z77Var2.k.action.channel_id);
-                ((ActionBarLayout) wn5Var).b(wn5Var.getFragmentStack().size() - 1, new ov1(bundle));
+                bundle.putLong("chat_id", a87Var2.k.action.channel_id);
+                ((ActionBarLayout) xn5Var).b(xn5Var.getFragmentStack().size() - 1, new ov1(bundle));
                 eVar.finishFragment();
                 return;
             case 28:
@@ -674,13 +674,13 @@ public final class yc7 implements Runnable {
                 return;
             default:
                 ov1 ov1Var3 = (ov1) obj4;
-                z77 z77Var3 = (z77) obj3;
+                a87 a87Var3 = (a87) obj3;
                 hd hdVar3 = (hd) obj2;
                 boolean[] zArr2 = (boolean[]) obj;
                 try {
-                    tL_webPage = ho6.d(z77Var3);
+                    tL_webPage = io6.d(a87Var3);
                 } catch (Throwable th) {
-                    zd4.g(th, true);
+                    ae4.g(th, true);
                     tL_webPage = null;
                     user2 = th;
                 }
@@ -689,7 +689,7 @@ public final class yc7 implements Runnable {
                 } else {
                     z4 = false;
                 }
-                gl.d3(new qba(ov1Var3, hdVar3, zArr2, z4, z77Var3, tL_webPage));
+                gl.d3(new tba(ov1Var3, hdVar3, zArr2, z4, a87Var3, tL_webPage));
                 return;
         }
     }

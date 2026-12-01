@@ -1,50 +1,16 @@
 package defpackage;
 
-import android.view.View;
-import java.lang.ref.WeakReference;
+import android.graphics.RectF;
+import android.view.ViewGroup;
 public final class znc {
-    public final WeakReference a;
+    public final ViewGroup a;
+    public final ync b;
+    public final RectF c = new RectF();
+    public boolean d;
+    public boolean e;
 
-    public znc(View view) {
-        this.a = new WeakReference(view);
-    }
-
-    public final void a(float f) {
-        View view = (View) this.a.get();
-        if (view != null) {
-            view.animate().alpha(f);
-        }
-    }
-
-    public final void b() {
-        View view = (View) this.a.get();
-        if (view != null) {
-            view.animate().cancel();
-        }
-    }
-
-    public final void c(long j) {
-        View view = (View) this.a.get();
-        if (view != null) {
-            view.animate().setDuration(j);
-        }
-    }
-
-    public final void d(coc cocVar) {
-        View view = (View) this.a.get();
-        if (view != null) {
-            if (cocVar != null) {
-                view.animate().setListener(new gi8((Object) cocVar, view, (byte) 21));
-            } else {
-                view.animate().setListener(null);
-            }
-        }
-    }
-
-    public final void e(float f) {
-        View view = (View) this.a.get();
-        if (view != null) {
-            view.animate().translationY(f);
-        }
+    public znc(ViewGroup viewGroup, ync yncVar) {
+        this.a = viewGroup;
+        this.b = yncVar;
     }
 }

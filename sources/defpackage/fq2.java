@@ -2,7 +2,7 @@ package defpackage;
 
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_communities;
-public final class fq2 implements ihc {
+public final class fq2 implements lhc {
     public final byte a;
     public final iq2 b;
 

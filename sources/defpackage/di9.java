@@ -1,46 +1,51 @@
 package defpackage;
-public final class di9 implements gr7 {
-    public final int a;
-    public final w1b b;
-    public final wh9 c;
-    public bi9 d;
-    public boolean e;
+public final class di9 implements Runnable {
+    public final byte a;
+    public final gi9 b;
 
-    public di9(int i, long j) {
-        this.a = i;
-        w1b w1bVar = new w1b(i, 0L, false);
-        this.b = w1bVar;
-        w1bVar.p = j;
-        wh9 wh9Var = new wh9(i, j, new ul7(this, (byte) 28));
-        wh9Var.y = true;
-        this.c = wh9Var;
-    }
-
-    public final void a() {
-        if (this.e) {
-            return;
-        }
-        kr7.f(this.a).b(this, kr7.H3);
-        this.b.a();
-        this.c.o(false);
-        this.e = true;
-    }
-
-    public final void b() {
-        if (!this.e) {
-            return;
-        }
-        kr7.f(this.a).n(this, kr7.H3);
-        this.b.f();
-        this.c.i();
-        this.e = false;
+    public di9(gi9 gi9Var, byte b) {
+        this.a = b;
+        this.b = gi9Var;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        bi9 bi9Var;
-        if (i == kr7.H3 && objArr[1] == this.b && (bi9Var = this.d) != null) {
-            bi9Var.run();
+    public final void run() {
+        byte b = this.a;
+        gi9 gi9Var = this.b;
+        switch (b) {
+            case 0:
+                zh9 zh9Var = gi9Var.c;
+                if (!zh9Var.k.isEmpty()) {
+                    zh9Var.k.clear();
+                    zh9Var.p();
+                    return;
+                }
+                return;
+            case 1:
+                zh9 zh9Var2 = gi9Var.c;
+                if (!zh9Var2.l.isEmpty()) {
+                    zh9Var2.l.clear();
+                    zh9Var2.p();
+                    return;
+                }
+                return;
+            case 2:
+                zh9 zh9Var3 = gi9Var.c;
+                if (!zh9Var3.m.isEmpty()) {
+                    zh9Var3.m.clear();
+                    zh9Var3.p();
+                    return;
+                }
+                return;
+            case 3:
+                gi9Var.c.t(yh9.a);
+                return;
+            case 4:
+                gi9Var.c.t(yh9.b);
+                return;
+            default:
+                gi9Var.c.t(yh9.c);
+                return;
         }
     }
 }

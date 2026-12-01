@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class z1f {
-    public static final java.lang.Object a(defpackage.ht8 r4, defpackage.xe4 r5, defpackage.ey2 r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.z1f.a(ht8, xe4, ey2):java.lang.Object");
+public final class z1f implements gv7 {
+    public static final z1f a = new Object();
+
+    static {
+        nsb.z(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, new kqd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

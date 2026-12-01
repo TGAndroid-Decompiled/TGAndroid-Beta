@@ -1,9 +1,9 @@
 package defpackage;
 public enum xt9 {
-    P480(480),
-    P360(360);
+    FPS_30(30),
+    FPS_60(60);
     
-    public final short a;
+    public final byte a;
 
     xt9(int i) {
         this.a = i;

@@ -1,44 +1,17 @@
 package defpackage;
-public final class cke extends zof {
-    private static final cke zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
-    private int zzi;
-    private int zzj;
-    private int zzk;
-    private int zzl;
-    private int zzm;
-    private int zzn;
-    private int zzo;
-    private boolean zzp;
+public final class cke implements gv7 {
+    public static final cke a = new Object();
 
     static {
-        ?? zofVar = new zof();
-        zzb = zofVar;
-        zof.e(cke.class, zofVar);
+        nsb.z(nsb.r(uud.class, nsb.v(nsb.r(uud.class, new mtd(1)), 2)));
     }
 
     @Override
-    public final Object h(int i, zof zofVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new yof(zzb);
-                }
-                return new zof();
-            }
-            return new wqf(zzb, "\u0001\f\u0000\u0001\u0001\f\f\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001\u0003᠌\u0002\u0004᠌\u0003\u0005᠌\u0004\u0006᠌\u0005\u0007᠌\u0006\b᠌\u0007\tင\b\nင\t\u000bင\n\fဇ\u000b", new Object[]{"zzd", "zze", "zzf", "zzg", ncf.h, "zzh", tff.h, "zzi", jge.e, "zzj", iof.f, "zzk", gpf.n, "zzl", ck7.f, "zzm", "zzn", "zzo", "zzp"});
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
         }
-        return (byte) 1;
+        throw new ClassCastException();
     }
 }

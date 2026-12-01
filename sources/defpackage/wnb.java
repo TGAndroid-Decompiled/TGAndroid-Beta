@@ -1,48 +1,32 @@
 package defpackage;
 public final class wnb {
-    public static final wnb e = new wnb(false, new tnb(Integer.MIN_VALUE, -2147483647), znb.U, 0.0f);
-    public final boolean a;
-    public final tnb b;
-    public final lnb c;
-    public final float d;
+    public final int a;
+    public final int b;
 
-    public wnb(boolean z, tnb tnbVar, lnb lnbVar, float f) {
-        this.a = z;
-        this.b = tnbVar;
-        this.c = lnbVar;
-        this.d = f;
+    public wnb(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
-    public final lnb a(boolean z) {
-        lnb lnbVar = znb.U;
-        lnb lnbVar2 = this.c;
-        if (lnbVar2 != lnbVar) {
-            return lnbVar2;
-        }
-        if (this.d == 0.0f) {
-            if (z) {
-                return znb.V;
-            }
-            return znb.W;
-        }
-        return znb.a0;
+    public final int a() {
+        return this.b - this.a;
     }
 
     public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && wnb.class == obj.getClass()) {
-                wnb wnbVar = (wnb) obj;
-                if (this.c.equals(wnbVar.c) && this.b.equals(wnbVar.b)) {
-                    return true;
-                }
-                return false;
-            }
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || wnb.class != obj.getClass()) {
             return false;
         }
-        return true;
+        wnb wnbVar = (wnb) obj;
+        if (this.b == wnbVar.b && this.a == wnbVar.a) {
+            return true;
+        }
+        return false;
     }
 
     public final int hashCode() {
-        return this.c.hashCode() + (this.b.hashCode() * 31);
+        return (this.a * 31) + this.b;
     }
 }

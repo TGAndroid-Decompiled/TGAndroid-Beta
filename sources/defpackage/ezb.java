@@ -1,42 +1,48 @@
 package defpackage;
 
-import java.util.Locale;
-public enum ezb extends s1c {
-    public ezb() {
-        super("RcdataLessthanSign", 10);
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class ezb extends c4 {
+    public static final Parcelable.Creator<ezb> CREATOR = new ujd((byte) 9);
+    public final czb a;
+    public final String b;
+
+    static {
+        new ezb("supported", null);
+        new ezb("not-supported", null);
+    }
+
+    public ezb(String str, String str2) {
+        w1f.h(str);
+        try {
+            this.a = czb.a(str);
+            this.b = str2;
+        } catch (dzb e) {
+            throw new IllegalArgumentException(e);
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof ezb)) {
+            return false;
+        }
+        ezb ezbVar = (ezb) obj;
+        if (!uaf.a(this.a, ezbVar.a) || !uaf.a(this.b, ezbVar.b)) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
     }
 
     @Override
-    public final void c(czb czbVar, wk1 wk1Var) {
-        String str;
-        if (wk1Var.m('/')) {
-            czbVar.e();
-            czbVar.a(s1c.w);
-            return;
-        }
-        if (wk1Var.o() && czbVar.o != null) {
-            String str2 = "</" + czbVar.o;
-            Locale locale = Locale.ENGLISH;
-            String lowerCase = str2.toLowerCase(locale);
-            String upperCase = str2.toUpperCase(locale);
-            if (wk1Var.p(lowerCase) <= -1 && wk1Var.p(upperCase) <= -1) {
-                xyb d = czbVar.d(false);
-                String str3 = czbVar.o;
-                d.e = str3;
-                if (str3 != null) {
-                    str = str3.toLowerCase(locale);
-                } else {
-                    str = "";
-                }
-                d.f = str;
-                czbVar.i = d;
-                czbVar.k();
-                wk1Var.q();
-                czbVar.c = s1c.a;
-                return;
-            }
-        }
-        czbVar.h("<");
-        czbVar.c = s1c.c;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.l(parcel, 2, this.a.a);
+        x3f.l(parcel, 3, this.b);
+        x3f.s(parcel, r);
     }
 }

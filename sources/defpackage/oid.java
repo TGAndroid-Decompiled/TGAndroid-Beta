@@ -1,4 +1,4 @@
 package defpackage;
-public interface oid {
-    Object zzp();
+public abstract class oid extends m9d implements pid {
+    public static final int b = 0;
 }

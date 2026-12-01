@@ -1,25 +1,14 @@
 package defpackage;
-public final class zwc implements yt3 {
-    public final byte a;
-    public final fxc b;
+public final class zwc {
+    public final float a;
+    public final float b;
+    public final boolean c;
+    public final boolean d;
 
-    public zwc(fxc fxcVar, byte b) {
-        this.a = b;
-        this.b = fxcVar;
-    }
-
-    @Override
-    public final void a(qua quaVar, float f, float f2) {
-        byte b = this.a;
-        fxc fxcVar = this.b;
-        switch (b) {
-            case 0:
-                fxcVar.c.setScaleX(f);
-                fxcVar.c.setScaleY(f);
-                return;
-            default:
-                fxcVar.Q = f2;
-                return;
-        }
+    public zwc(float f, float f2, boolean z, boolean z2) {
+        this.a = f;
+        this.b = f2;
+        this.c = z;
+        this.d = z2;
     }
 }

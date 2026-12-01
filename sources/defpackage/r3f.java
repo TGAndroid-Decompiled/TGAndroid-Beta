@@ -1,17 +1,45 @@
 package defpackage;
-public final class r3f implements dv7 {
-    public static final r3f a = new Object();
 
-    static {
-        ksb.z(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, new hqd(1)), 2)), 3)));
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.Map;
+public final class r3f {
+    public static j3f a(Object obj, Object obj2) {
+        j3f j3fVar = (j3f) obj;
+        j3f j3fVar2 = (j3f) obj2;
+        if (!j3fVar2.isEmpty()) {
+            if (!j3fVar.a) {
+                if (j3fVar.isEmpty()) {
+                    j3fVar = new j3f();
+                } else {
+                    ?? linkedHashMap = new LinkedHashMap(j3fVar);
+                    linkedHashMap.a = true;
+                    j3fVar = linkedHashMap;
+                }
+            }
+            j3fVar.c();
+            if (!j3fVar2.isEmpty()) {
+                j3fVar.putAll(j3fVar2);
+            }
+        }
+        return j3fVar;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
+    public static void b(Object obj, Object obj2) {
+        j3f j3fVar = (j3f) obj;
+        if (obj2 == null) {
+            if (!j3fVar.isEmpty()) {
+                Iterator it = j3fVar.entrySet().iterator();
+                if (!it.hasNext()) {
+                    return;
+                }
+                Map.Entry entry = (Map.Entry) it.next();
+                entry.getKey();
+                entry.getValue();
+                throw new NoSuchMethodError();
+            }
+            return;
         }
-        throw new ClassCastException();
+        kic.d();
     }
 }

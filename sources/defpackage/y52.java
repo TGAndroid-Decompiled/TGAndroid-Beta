@@ -15,8 +15,8 @@ public final class y52 implements Runnable {
     public final Object f;
     public final Object h;
 
-    public y52(rp5 rp5Var, File file, String str, int i, Object obj, int i2) {
-        this.d = rp5Var;
+    public y52(sp5 sp5Var, File file, String str, int i, Object obj, int i2) {
+        this.d = sp5Var;
         this.e = file;
         this.f = str;
         this.b = i;
@@ -29,10 +29,10 @@ public final class y52 implements Runnable {
         byte b;
         ov1 ov1Var;
         boolean z;
-        ee4 F;
+        fe4 F;
         int i;
         byte b2 = this.a;
-        z77 z77Var = null;
+        a87 a87Var = null;
         Object obj = this.h;
         Object obj2 = this.f;
         Object obj3 = this.e;
@@ -93,14 +93,14 @@ public final class y52 implements Runnable {
                 }
                 return;
             default:
-                rp5 rp5Var = (rp5) obj4;
+                sp5 sp5Var = (sp5) obj4;
                 File file = (File) obj3;
                 String str = (String) obj2;
-                rp5Var.getClass();
+                sp5Var.getClass();
                 int i2 = this.b;
-                if (file != null && ((str.endsWith(".mp4") || str.endsWith(".jpg")) && (F = ud4.F(obj)) != null)) {
-                    if (obj instanceof z77) {
-                        z77Var = (z77) obj;
+                if (file != null && ((str.endsWith(".mp4") || str.endsWith(".jpg")) && (F = vd4.F(obj)) != null)) {
+                    if (obj instanceof a87) {
+                        a87Var = (a87) obj;
                     }
                     long j = F.a;
                     if (j >= 0) {
@@ -110,13 +110,13 @@ public final class y52 implements Runnable {
                     } else {
                         i = 2;
                     }
-                    if (y3f.d(i, F, z77Var, i2)) {
+                    if (b4f.d(i, F, a87Var, i2)) {
                         gl.e(file.toString());
                     }
                 }
-                kr7.f(i2).k(143, str, file);
-                hq5 hq5Var = rp5Var.b;
-                hq5Var.s.c(new ew2((byte) 1, this.c, file, hq5Var, str));
+                nr7.f(i2).k(143, str, file);
+                iq5 iq5Var = sp5Var.b;
+                iq5Var.s.c(new ew2((byte) 1, this.c, file, iq5Var, str));
                 return;
         }
     }

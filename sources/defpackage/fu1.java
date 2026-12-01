@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
-public final class fu1 extends hh8 {
+public final class fu1 extends kh8 {
     public final ArrayList a;
     public final int[] b = new int[2];
     public final ov1 c;
@@ -17,13 +17,13 @@ public final class fu1 extends hh8 {
     }
 
     @Override
-    public final oh8 M(z77 z77Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+    public final rh8 M(a87 a87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
         char c;
         char c2;
         ImageReceiver imageReceiver;
         yc2 yc2Var;
-        z77 messageObject;
-        wp9 wp9Var;
+        a87 messageObject;
+        zp9 zp9Var;
         TL_iv.PageBlock pageBlock;
         ImageReceiver imageReceiver2;
         fu1 fu1Var = this;
@@ -38,24 +38,24 @@ public final class fu1 extends hh8 {
                     View childAt = ov1Var.A0.getChildAt(i2);
                     boolean z3 = childAt instanceof yc2;
                     int[] iArr = fu1Var.b;
-                    if (z3 && (messageObject = (yc2Var = (yc2) childAt).getMessageObject()) != null && (wp9Var = messageObject.y2) != null) {
+                    if (z3 && (messageObject = (yc2Var = (yc2) childAt).getMessageObject()) != null && (zp9Var = messageObject.y2) != null) {
                         int[] iArr2 = new int[2];
-                        ArrayList arrayList2 = wp9Var.g;
+                        ArrayList arrayList2 = zp9Var.g;
                         int i3 = 0;
                         while (true) {
                             if (i3 < arrayList2.size()) {
-                                so9 so9Var = (so9) arrayList2.get(i3);
-                                if (so9Var instanceof fp9) {
-                                    fp9 fp9Var = (fp9) so9Var;
-                                    pageBlock = fp9Var.t0;
-                                    imageReceiver2 = fp9Var.a0;
-                                } else if (so9Var instanceof rp9) {
-                                    rp9 rp9Var = (rp9) so9Var;
-                                    TL_iv.pageBlockVideo pageblockvideo = rp9Var.t0;
-                                    imageReceiver2 = rp9Var.a0;
+                                vo9 vo9Var = (vo9) arrayList2.get(i3);
+                                if (vo9Var instanceof ip9) {
+                                    ip9 ip9Var = (ip9) vo9Var;
+                                    pageBlock = ip9Var.t0;
+                                    imageReceiver2 = ip9Var.a0;
+                                } else if (vo9Var instanceof up9) {
+                                    up9 up9Var = (up9) vo9Var;
+                                    TL_iv.pageBlockVideo pageblockvideo = up9Var.t0;
+                                    imageReceiver2 = up9Var.a0;
                                     pageBlock = pageblockvideo;
-                                } else if (so9Var instanceof xo9) {
-                                    ArrayList arrayList3 = ((xo9) so9Var).a0;
+                                } else if (vo9Var instanceof ap9) {
+                                    ArrayList arrayList3 = ((ap9) vo9Var).a0;
                                     int size = arrayList3.size();
                                     c = 0;
                                     int i4 = 0;
@@ -63,12 +63,12 @@ public final class fu1 extends hh8 {
                                         Object obj = arrayList3.get(i4);
                                         i4++;
                                         c2 = 1;
-                                        mo9 mo9Var = (mo9) obj;
-                                        if (mo9Var.b == pageBlock2) {
-                                            Rect rect = so9Var.b;
+                                        po9 po9Var = (po9) obj;
+                                        if (po9Var.b == pageBlock2) {
+                                            Rect rect = vo9Var.b;
                                             iArr2[0] = rect.left;
-                                            iArr2[1] = so9Var.W + rect.top;
-                                            imageReceiver = mo9Var.c;
+                                            iArr2[1] = vo9Var.W + rect.top;
+                                            imageReceiver = po9Var.c;
                                             break;
                                         }
                                     }
@@ -77,15 +77,15 @@ public final class fu1 extends hh8 {
                                 } else {
                                     c = 0;
                                     c2 = 1;
-                                    if (so9Var instanceof jp9) {
-                                        jp9 jp9Var = (jp9) so9Var;
-                                        ArrayList arrayList4 = jp9Var.a0;
-                                        int i5 = jp9Var.d0;
-                                        if (i5 >= 0 && i5 < arrayList4.size() && ((mo9) arrayList4.get(i5)).b == pageBlock2) {
-                                            Rect rect2 = so9Var.b;
+                                    if (vo9Var instanceof mp9) {
+                                        mp9 mp9Var = (mp9) vo9Var;
+                                        ArrayList arrayList4 = mp9Var.a0;
+                                        int i5 = mp9Var.d0;
+                                        if (i5 >= 0 && i5 < arrayList4.size() && ((po9) arrayList4.get(i5)).b == pageBlock2) {
+                                            Rect rect2 = vo9Var.b;
                                             iArr2[0] = rect2.left;
-                                            iArr2[1] = so9Var.W + rect2.top;
-                                            imageReceiver = ((mo9) arrayList4.get(i5)).c;
+                                            iArr2[1] = vo9Var.W + rect2.top;
+                                            imageReceiver = ((po9) arrayList4.get(i5)).c;
                                             break;
                                         }
                                         i3++;
@@ -93,9 +93,9 @@ public final class fu1 extends hh8 {
                                         pageBlock = null;
                                         imageReceiver2 = null;
                                         if (pageBlock == pageBlock2 && imageReceiver2 != null) {
-                                            Rect rect3 = so9Var.b;
+                                            Rect rect3 = vo9Var.b;
                                             iArr2[c] = rect3.left;
-                                            iArr2[c2] = so9Var.W + rect3.top;
+                                            iArr2[c2] = vo9Var.W + rect3.top;
                                             imageReceiver = imageReceiver2;
                                             break;
                                         }
@@ -105,9 +105,9 @@ public final class fu1 extends hh8 {
                                 c = 0;
                                 c2 = 1;
                                 if (pageBlock == pageBlock2) {
-                                    Rect rect32 = so9Var.b;
+                                    Rect rect32 = vo9Var.b;
                                     iArr2[c] = rect32.left;
-                                    iArr2[c2] = so9Var.W + rect32.top;
+                                    iArr2[c2] = vo9Var.W + rect32.top;
                                     imageReceiver = imageReceiver2;
                                     break;
                                 }
@@ -134,16 +134,16 @@ public final class fu1 extends hh8 {
                         i2++;
                         fu1Var = this;
                     } else {
-                        oh8 oh8Var = new oh8();
-                        oh8Var.b = iArr[c];
-                        oh8Var.c = iArr[c2];
-                        oh8Var.d = ov1Var.A0;
-                        oh8Var.a = imageReceiver;
-                        oh8Var.e = imageReceiver.p();
-                        oh8Var.h = imageReceiver.z();
-                        oh8Var.j = (int) ((ov1Var.R9 - ov1Var.T9) - gl.M(4.0f));
-                        oh8Var.i = (int) (ov1Var.s7(h6c.c) + ov1Var.w.d() + gl.M(9.0f) + ov1Var.ab + ov1Var.sd);
-                        return oh8Var;
+                        rh8 rh8Var = new rh8();
+                        rh8Var.b = iArr[c];
+                        rh8Var.c = iArr[c2];
+                        rh8Var.d = ov1Var.A0;
+                        rh8Var.a = imageReceiver;
+                        rh8Var.e = imageReceiver.p();
+                        rh8Var.h = imageReceiver.z();
+                        rh8Var.j = (int) ((ov1Var.R9 - ov1Var.T9) - gl.M(4.0f));
+                        rh8Var.i = (int) (ov1Var.s7(k6c.c) + ov1Var.w.d() + gl.M(9.0f) + ov1Var.ab + ov1Var.sd);
+                        return rh8Var;
                     }
                 }
                 return null;

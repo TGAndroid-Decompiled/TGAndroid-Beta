@@ -13,7 +13,7 @@ public final class il2 extends CharacterStyle {
     @Override
     public final void updateDrawState(TextPaint textPaint) {
         int i;
-        HashMap hashMap = lr8.b;
+        HashMap hashMap = or8.b;
         int i2 = this.a & 255;
         switch (i2) {
             case 8:
@@ -45,32 +45,32 @@ public final class il2 extends CharacterStyle {
         }
         switch (i2) {
             case 1:
-                i = zsb.zl;
+                i = ctb.zl;
                 break;
             case 2:
-                i = zsb.Al;
+                i = ctb.Al;
                 break;
             case 3:
-                i = zsb.Bl;
+                i = ctb.Bl;
                 break;
             case 4:
-                i = zsb.Cl;
+                i = ctb.Cl;
                 break;
             case 5:
-                i = zsb.Dl;
+                i = ctb.Dl;
                 break;
             case 6:
-                i = zsb.El;
+                i = ctb.El;
                 break;
             case 7:
-                i = zsb.Fl;
+                i = ctb.Fl;
                 break;
             default:
                 i = -1;
                 break;
         }
         if (i >= 0) {
-            textPaint.setColor(zsb.w0(null, i, false));
+            textPaint.setColor(ctb.w0(null, i, false));
         }
     }
 }

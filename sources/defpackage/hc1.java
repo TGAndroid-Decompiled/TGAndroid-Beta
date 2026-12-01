@@ -25,13 +25,13 @@ public abstract class hc1 extends dc1 {
     public boolean U0;
     public final ImageView V0;
     public final cc1 W0;
-    public hx5 X0;
+    public ix5 X0;
     public final gc Y0;
     public final ImageView Z0;
-    public kj5 a1;
+    public lj5 a1;
     public int b1;
     public final int[] c1;
-    public final kj5 d1;
+    public final lj5 d1;
     public final Runnable e1;
     public final RectF f1;
     public final Drawable g1;
@@ -45,11 +45,11 @@ public abstract class hc1 extends dc1 {
     public boolean o1;
     public final ec1 p1;
     public boolean q1;
-    public phc r1;
+    public shc r1;
     public boolean s1;
 
-    public hc1(Context context, z zVar, sra sraVar, FrameLayout frameLayout, vsb vsbVar, em0 em0Var, Runnable runnable) {
-        super(context, zVar, sraVar, frameLayout, vsbVar, em0Var);
+    public hc1(Context context, z zVar, vra vraVar, FrameLayout frameLayout, ysb ysbVar, em0 em0Var, Runnable runnable) {
+        super(context, zVar, vraVar, frameLayout, ysbVar, em0Var);
         int i;
         float f;
         float f2;
@@ -75,12 +75,12 @@ public abstract class hc1 extends dc1 {
         gnVar.w(gl.M(14.0f));
         gnVar.N = gl.q.x;
         gnVar.u(-1);
-        boolean z = this instanceof yf8;
+        boolean z = this instanceof bg8;
         if (z) {
-            gnVar.t(ue6.M0(2131748071, null), true, true);
+            gnVar.t(ve6.M0(2131748071, null), true, true);
             this.g1 = context.getResources().getDrawable(2131231846);
         } else {
-            gnVar.t(ue6.M0(2131748070, null), true, true);
+            gnVar.t(ve6.M0(2131748070, null), true, true);
             this.g1 = context.getResources().getDrawable(2131231845);
         }
         ImageView imageView = new ImageView(context);
@@ -89,7 +89,7 @@ public abstract class hc1 extends dc1 {
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
         imageView.setScaleType(scaleType);
         imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        imageView.setBackground(zsb.f0(1090519039, 1, gl.M(18.0f)));
+        imageView.setBackground(ctb.f0(1090519039, 1, gl.M(18.0f)));
         C(false);
         if (z) {
             i = 48;
@@ -110,13 +110,13 @@ public abstract class hc1 extends dc1 {
             f3 = 0.0f;
         }
         float f7 = f3;
-        addView(imageView, rxe.d(44, 44.0f, i5, 14.0f, f, 0.0f, f2));
+        addView(imageView, uxe.d(44, 44.0f, i5, 14.0f, f, 0.0f, f2));
         ImageView imageView2 = new ImageView(context);
         this.V0 = imageView2;
         cc1 cc1Var = new cc1(5);
         this.W0 = cc1Var;
         imageView2.setImageDrawable(cc1Var);
-        imageView2.setBackground(zsb.f0(1090519039, 1, gl.M(18.0f)));
+        imageView2.setBackground(ctb.f0(1090519039, 1, gl.M(18.0f)));
         imageView2.setScaleType(scaleType);
         E(false, false);
         if (z) {
@@ -135,30 +135,30 @@ public abstract class hc1 extends dc1 {
         } else {
             f5 = 6.0f;
         }
-        addView(imageView2, rxe.d(44, 44.0f, i6, 0.0f, f4, 10.0f, f5));
+        addView(imageView2, uxe.d(44, 44.0f, i6, 0.0f, f4, 10.0f, f5));
         if (z) {
             i3 = 1;
         } else {
             i3 = 3;
         }
-        kj5 kj5Var = new kj5(context, i3);
-        this.d1 = kj5Var;
-        kj5Var.r(12.0f);
+        lj5 lj5Var = new lj5(context, i3);
+        this.d1 = lj5Var;
+        lj5Var.r(12.0f);
         int M = gl.M(12.0f);
         if (z) {
             f6 = 8.0f;
         } else {
             f6 = f7;
         }
-        kj5Var.setPadding(M, gl.M(f6), gl.M(12.0f), gl.M(z ? f7 : 8.0f));
-        kj5Var.o(1.0f, -21.0f);
-        kj5Var.q(true);
+        lj5Var.setPadding(M, gl.M(f6), gl.M(12.0f), gl.M(z ? f7 : 8.0f));
+        lj5Var.o(1.0f, -21.0f);
+        lj5Var.q(true);
         if (z) {
             i4 = 48;
         } else {
             i4 = 80;
         }
-        addView(kj5Var, rxe.e(-1, 80, i4 | 5));
+        addView(lj5Var, uxe.e(-1, 80, i4 | 5));
         ImageView imageView3 = new ImageView(context);
         this.Z0 = imageView3;
         gc gcVar = new gc(context);
@@ -166,10 +166,10 @@ public abstract class hc1 extends dc1 {
         imageView3.setImageDrawable(gcVar);
         imageView3.setScaleType(scaleType);
         imageView3.setColorFilter(new PorterDuffColorFilter(-1140850689, PorterDuff.Mode.MULTIPLY));
-        imageView3.setBackground(zsb.f0(1090519039, 1, gl.M(16.0f)));
-        addView(imageView3, rxe.d(44, 44.0f, 53, 8.0f, 0.0f, 8.0f, 0.0f));
-        imageView3.setContentDescription(ue6.M0(2131755003, null));
-        c4f.a(imageView3);
+        imageView3.setBackground(ctb.f0(1090519039, 1, gl.M(16.0f)));
+        addView(imageView3, uxe.d(44, 44.0f, 53, 8.0f, 0.0f, 8.0f, 0.0f));
+        imageView3.setContentDescription(ve6.M0(2131755003, null));
+        f4f.a(imageView3);
         this.f.getEditText().addTextChangedListener(new b7(this, (byte) 3));
         imageView3.setVisibility(8);
         imageView3.setAlpha(0.0f);
@@ -304,30 +304,30 @@ public abstract class hc1 extends dc1 {
                 gc gcVar = this.Y0;
                 Objects.requireNonNull(gcVar);
                 imageView.postDelayed(new fc(gcVar, (byte) 1), 220L);
-                kj5 kj5Var = this.a1;
-                if (kj5Var != null) {
-                    kj5Var.f(true);
+                lj5 lj5Var = this.a1;
+                if (lj5Var != null) {
+                    lj5Var.f(true);
                     this.a1 = null;
                 }
                 if (fg7.e1().getInt("aihintshown", 0) < 3) {
-                    kj5 kj5Var2 = new kj5(getContext(), 3);
-                    this.a1 = kj5Var2;
-                    kj5Var2.q(true);
-                    this.a1.u(ue6.M0(2131754989, null));
+                    lj5 lj5Var2 = new lj5(getContext(), 3);
+                    this.a1 = lj5Var2;
+                    lj5Var2.q(true);
+                    this.a1.u(ve6.M0(2131754989, null));
                     this.a1.p(1.0f, ((-imageView.getWidth()) / 2.0f) + gl.M(4.0f));
-                    addView(this.a1, rxe.d(-1, 200.0f, 48, 0.0f, -196.0f, 0.0f, 0.0f));
-                    kj5 kj5Var3 = this.a1;
-                    kj5Var3.r0 = new l31(this, kj5Var2, (byte) 14);
-                    kj5Var3.d = 4000L;
-                    kj5Var3.w();
+                    addView(this.a1, uxe.d(-1, 200.0f, 48, 0.0f, -196.0f, 0.0f, 0.0f));
+                    lj5 lj5Var3 = this.a1;
+                    lj5Var3.r0 = new l31(this, lj5Var2, (byte) 14);
+                    lj5Var3.d = 4000L;
+                    lj5Var3.w();
                     fg7.e1().edit().putInt("aihintshown", fg7.e1().getInt("aihintshown", 0) + 1).apply();
                     return;
                 }
                 return;
             }
-            kj5 kj5Var4 = this.a1;
-            if (kj5Var4 != null) {
-                kj5Var4.f(true);
+            lj5 lj5Var4 = this.a1;
+            if (lj5Var4 != null) {
+                lj5Var4.f(true);
                 this.a1 = null;
             }
         }
@@ -335,16 +335,16 @@ public abstract class hc1 extends dc1 {
 
     public abstract boolean G();
 
-    public final void H(vsb vsbVar) {
-        this.a = vsbVar;
-        this.h.setColorFilter(new PorterDuffColorFilter(zsb.w0(null, zsb.U5, false), PorterDuff.Mode.SRC_IN));
+    public final void H(ysb ysbVar) {
+        this.a = ysbVar;
+        this.h.setColorFilter(new PorterDuffColorFilter(ctb.w0(null, ctb.U5, false), PorterDuff.Mode.SRC_IN));
         int M = gl.M(16.0f);
-        int i = zsb.qg;
-        ShapeDrawable K = zsb.K(M, zsb.v0(i, vsbVar));
+        int i = ctb.qg;
+        ShapeDrawable K = ctb.K(M, ctb.v0(i, ysbVar));
         co2 co2Var = this.n;
         co2Var.a = K;
         co2Var.invalidateSelf();
-        this.W0.g(-1, zsb.v0(i, vsbVar), -1);
+        this.W0.g(-1, ctb.v0(i, ysbVar), -1);
     }
 
     @Override
@@ -390,9 +390,9 @@ public abstract class hc1 extends dc1 {
             }
             this.T0.setVisibility(i2);
         }
-        kj5 kj5Var = this.d1;
-        if (kj5Var != null) {
-            kj5Var.f(true);
+        lj5 lj5Var = this.d1;
+        if (lj5Var != null) {
+            lj5Var.f(true);
         }
     }
 
@@ -406,7 +406,7 @@ public abstract class hc1 extends dc1 {
         ImageView imageView = this.Z0;
         if (imageView != null) {
             imageView.setTranslationX(-gl.M((1.0f - this.o0) * 4.0f));
-            if (this instanceof yf8) {
+            if (this instanceof bg8) {
                 f2 = rectF.bottom - gl.M(44.0f);
                 i = 1;
             } else {
@@ -420,15 +420,15 @@ public abstract class hc1 extends dc1 {
         if (f3 > 0.0f) {
             float a = this.i1.a(0.03f);
             int M = gl.M((1.0f - this.o0) * 4.0f);
-            boolean z = this instanceof yf8;
+            boolean z = this instanceof bg8;
             gn gnVar = this.h1;
             RectF rectF2 = this.f1;
             if (z) {
                 f = 1.0f;
-                rectF2.set(gl.M(7.0f) + M, rectF.bottom + gl.M(10.0f), jm9.u(gnVar.c(), gl.M(11.0f), d, gl.M(44.0f) + M), rectF.bottom + gl.M(42.0f));
+                rectF2.set(gl.M(7.0f) + M, rectF.bottom + gl.M(10.0f), mm9.u(gnVar.c(), gl.M(11.0f), d, gl.M(44.0f) + M), rectF.bottom + gl.M(42.0f));
             } else {
                 f = 1.0f;
-                rectF2.set(gl.M(7.0f) + M, rectF.top - gl.M(42.0f), jm9.u(gnVar.c(), gl.M(11.0f), d, gl.M(44.0f) + M), rectF.top - gl.M(10.0f));
+                rectF2.set(gl.M(7.0f) + M, rectF.top - gl.M(42.0f), mm9.u(gnVar.c(), gl.M(11.0f), d, gl.M(44.0f) + M), rectF.top - gl.M(10.0f));
             }
             if (f3 < f) {
                 canvas.saveLayerAlpha(rectF2, (int) (f3 * 255.0f), 31);
@@ -441,7 +441,7 @@ public abstract class hc1 extends dc1 {
             if (wl0Var != null) {
                 if (this.j1 == null) {
                     ul0 c = wl0Var.c(this, null, false);
-                    c.q(ezd.i(this.a));
+                    c.q(hzd.i(this.a));
                     c.r(gl.M(5.0f));
                     c.s(gl.M(16.0f));
                     this.j1 = c;
@@ -484,12 +484,12 @@ public abstract class hc1 extends dc1 {
         } else if ((motionEvent.getAction() == 1 || motionEvent.getAction() == 3) && h51Var.i) {
             if (motionEvent.getAction() == 1) {
                 A();
-                if (this instanceof yf8) {
+                if (this instanceof bg8) {
                     i = 2131748071;
                 } else {
                     i = 2131748070;
                 }
-                this.h1.t(ue6.M0(i, null), true, true);
+                this.h1.t(ve6.M0(i, null), true, true);
             }
             h51Var.c(false);
             return true;
@@ -515,7 +515,7 @@ public abstract class hc1 extends dc1 {
 
     @Override
     public int getCaptionLimit() {
-        if (yfc.h(this.V).p()) {
+        if (bgc.h(this.V).p()) {
             return getCaptionPremiumLimit();
         }
         return getCaptionDefaultLimit();
@@ -548,7 +548,7 @@ public abstract class hc1 extends dc1 {
     public final void r(int i) {
         float f;
         float M = (-Math.min(gl.M(34.0f), i)) - gl.M(10.0f);
-        if (this instanceof yf8) {
+        if (this instanceof bg8) {
             f = -1.0f;
         } else {
             f = 1.0f;
@@ -591,8 +591,8 @@ public abstract class hc1 extends dc1 {
         this.T0.setOnClickListener(onClickListener);
     }
 
-    public void setOnTimerChange(phc phcVar) {
-        this.r1 = phcVar;
+    public void setOnTimerChange(shc shcVar) {
+        this.r1 = shcVar;
     }
 
     @Override
@@ -615,9 +615,9 @@ public abstract class hc1 extends dc1 {
             z = false;
         }
         this.W0.f(max, z, true);
-        kj5 kj5Var = this.d1;
-        if (kj5Var != null) {
-            kj5Var.f(true);
+        lj5 lj5Var = this.d1;
+        if (lj5Var != null) {
+            lj5Var.f(true);
         }
     }
 

@@ -2,24 +2,36 @@ package defpackage;
 
 import android.os.Parcel;
 import android.os.Parcelable;
-public final class ppf extends k9d {
-    public final xpf Z(fv7 fv7Var, jpf jpfVar) {
-        xpf createFromParcel;
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken(this.c);
-        int i = crd.a;
-        obtain.writeStrongBinder(fv7Var);
-        obtain.writeInt(1);
-        jpfVar.writeToParcel(obtain, 0);
-        Parcel T = T(obtain, 3);
-        Parcelable.Creator<xpf> creator = xpf.CREATOR;
-        if (T.readInt() == 0) {
-            createFromParcel = null;
-        } else {
-            createFromParcel = creator.createFromParcel(T);
+public final class ppf extends c4 {
+    public static final Parcelable.Creator<ppf> CREATOR = new eqf((byte) 5);
+    public final boolean a;
+
+    public ppf(boolean z) {
+        this.a = z;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        xpf xpfVar = createFromParcel;
-        T.recycle();
-        return xpfVar;
+        if ((obj instanceof ppf) && this.a == ((ppf) obj).a) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        if (this.a) {
+            return 1;
+        }
+        return 0;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        x3f.s(parcel, r);
     }
 }

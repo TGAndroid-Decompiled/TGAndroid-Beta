@@ -1,10 +1,22 @@
 package defpackage;
+public final class x3a extends ad0 implements y3a {
+    @Override
+    public final long a() {
+        return -1L;
+    }
 
-import java.util.ArrayList;
-public final class x3a {
-    public static final zo4 d = new zo4(new nu8(new qk1(':', (byte) 0), (byte) 15));
-    public static final zo4 e = new zo4(new nu8(new qk1('*', (byte) 0), (byte) 15));
-    public final ArrayList a = new ArrayList();
-    public byte b = 0;
-    public int c;
+    @Override
+    public final long b() {
+        return 0L;
+    }
+
+    @Override
+    public final long f(long j) {
+        return 0L;
+    }
+
+    @Override
+    public final int g() {
+        return -2147483647;
+    }
 }

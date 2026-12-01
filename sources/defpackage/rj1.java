@@ -3,20 +3,20 @@ package defpackage;
 import android.app.Activity;
 import android.view.View;
 import java.util.ArrayList;
-public final class rj1 extends mnc {
+public final class rj1 extends pnc {
     public final Activity a;
     public final int b;
     public final int c;
-    public final vsb d;
+    public final ysb d;
     public final ArrayList e = new ArrayList();
     public final sj1 f;
 
-    public rj1(sj1 sj1Var, Activity activity, int i, long j, int i2, vsb vsbVar) {
+    public rj1(sj1 sj1Var, Activity activity, int i, long j, int i2, ysb ysbVar) {
         this.f = sj1Var;
         this.a = activity;
         this.b = i;
         this.c = i2;
-        this.d = vsbVar;
+        this.d = ysbVar;
         i();
     }
 
@@ -42,9 +42,9 @@ public final class rj1 extends mnc {
             if (h != 1) {
                 return "";
             }
-            return ue6.M0(2131748098, null);
+            return ve6.M0(2131748098, null);
         }
-        return ue6.M0(2131748099, null);
+        return ve6.M0(2131748099, null);
     }
 
     @Override
@@ -52,7 +52,7 @@ public final class rj1 extends mnc {
         if (i >= 0) {
             ArrayList arrayList = this.e;
             if (i < arrayList.size()) {
-                return ((cdc) arrayList.get(i)).A;
+                return ((fdc) arrayList.get(i)).A;
             }
             return 1;
         }
@@ -64,10 +64,10 @@ public final class rj1 extends mnc {
         arrayList.clear();
         sj1 sj1Var = this.f;
         if (!sj1Var.n.isEmpty()) {
-            arrayList.add(cdc.D(1));
+            arrayList.add(fdc.E(1));
         }
         if (!sj1Var.r.isEmpty()) {
-            arrayList.add(cdc.D(0));
+            arrayList.add(fdc.E(0));
         }
     }
 }

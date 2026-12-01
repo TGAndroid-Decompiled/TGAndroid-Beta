@@ -1,46 +1,97 @@
 package defpackage;
-public final class osa implements dj7 {
-    public final float a;
-    public final short b;
 
-    public osa(float f, int i) {
-        this.a = f;
-        this.b = i;
+import java.util.Map;
+public final class osa implements Map.Entry, Comparable {
+    public final Comparable a;
+    public Object b;
+    public final nsa c;
+
+    public osa(nsa nsaVar, Comparable comparable, Object obj) {
+        this.c = nsaVar;
+        this.a = comparable;
+        this.b = obj;
     }
 
     @Override
-    public final jq4 a() {
-        return null;
+    public final int compareTo(Object obj) {
+        return this.a.compareTo(((osa) obj).a);
     }
 
     @Override
-    public final byte[] c() {
-        return null;
-    }
-
     public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && osa.class == obj.getClass()) {
-                osa osaVar = (osa) obj;
-                if (this.a == osaVar.a && this.b == osaVar.b) {
-                    return true;
+        boolean equals;
+        boolean equals2;
+        if (obj != this) {
+            if (obj instanceof Map.Entry) {
+                Map.Entry entry = (Map.Entry) obj;
+                Object key = entry.getKey();
+                Comparable comparable = this.a;
+                if (comparable == null) {
+                    if (key == null) {
+                        equals = true;
+                    } else {
+                        equals = false;
+                    }
+                } else {
+                    equals = comparable.equals(key);
                 }
-                return false;
+                if (equals) {
+                    Object obj2 = this.b;
+                    Object value = entry.getValue();
+                    if (obj2 == null) {
+                        if (value == null) {
+                            equals2 = true;
+                        } else {
+                            equals2 = false;
+                        }
+                    } else {
+                        equals2 = obj2.equals(value);
+                    }
+                    if (equals2) {
+                    }
+                }
             }
             return false;
         }
         return true;
     }
 
-    public final int hashCode() {
-        return ((Float.valueOf(this.a).hashCode() + 527) * 31) + this.b;
-    }
-
-    public final String toString() {
-        return "smta: captureFrameRate=" + this.a + ", svcTemporalLayerCount=" + ((int) this.b);
+    @Override
+    public final Object getKey() {
+        return this.a;
     }
 
     @Override
-    public final void b(ow6 ow6Var) {
+    public final Object getValue() {
+        return this.b;
+    }
+
+    @Override
+    public final int hashCode() {
+        int hashCode;
+        int i = 0;
+        Comparable comparable = this.a;
+        if (comparable == null) {
+            hashCode = 0;
+        } else {
+            hashCode = comparable.hashCode();
+        }
+        Object obj = this.b;
+        if (obj != null) {
+            i = obj.hashCode();
+        }
+        return hashCode ^ i;
+    }
+
+    @Override
+    public final Object setValue(Object obj) {
+        this.c.c();
+        Object obj2 = this.b;
+        this.b = obj;
+        return obj2;
+    }
+
+    public final String toString() {
+        return this.a + "=" + this.b;
     }
 }

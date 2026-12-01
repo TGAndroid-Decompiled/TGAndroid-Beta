@@ -1,3 +1,8 @@
 package defpackage;
-public final class ui9 implements s29 {
+
+import android.util.LongSparseArray;
+public abstract class ui9 {
+    public static void a(LongSparseArray longSparseArray) {
+        longSparseArray.clear();
+    }
 }

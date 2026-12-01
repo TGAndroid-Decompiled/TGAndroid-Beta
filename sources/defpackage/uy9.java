@@ -1,25 +1,36 @@
 package defpackage;
-public final class uy9 {
-    public static final uy9 a;
-    public static final uy9 b;
-    public static final uy9 c;
-    public static final uy9[] d;
 
-    static {
-        ?? r0 = new Enum("NETWORK_UNMETERED", 0);
-        a = r0;
-        ?? r1 = new Enum("DEVICE_IDLE", 1);
-        b = r1;
-        ?? r3 = new Enum("DEVICE_CHARGING", 2);
-        c = r3;
-        d = new uy9[]{r0, r1, r3};
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class uy9 extends vy9 {
+    public final TLRPC.Chat b;
+
+    public uy9(String str, TLRPC.Chat chat) {
+        super(str);
+        this.b = chat;
     }
 
-    public static uy9 valueOf(String str) {
-        return (uy9) Enum.valueOf(uy9.class, str);
+    @Override
+    public final String a() {
+        return ve6.M0(2131754814, null);
     }
 
-    public static uy9[] values() {
-        return (uy9[]) d.clone();
+    @Override
+    public final String b() {
+        return this.b.title;
+    }
+
+    @Override
+    public final void c(e eVar) {
+        eVar.presentFragment(ov1.fa(-this.b.id));
+    }
+
+    @Override
+    public final void d(ImageReceiver imageReceiver) {
+        bc0 bc0Var = new bc0((ysb) null);
+        TLRPC.Chat chat = this.b;
+        bc0Var.p(chat);
+        imageReceiver.U(chat, bc0Var, null);
     }
 }

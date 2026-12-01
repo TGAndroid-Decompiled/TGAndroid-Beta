@@ -1,5 +1,5 @@
 package defpackage;
-public final class l72 extends hh8 {
+public final class l72 extends kh8 {
     public boolean a;
     public final int b;
     public final b82 c;

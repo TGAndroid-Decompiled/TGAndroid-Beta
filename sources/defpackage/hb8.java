@@ -1,78 +1,56 @@
 package defpackage;
 
-import android.os.Bundle;
-import androidx.core.graphics.drawable.IconCompat;
-import j$.util.Objects;
-public final class hb8 {
-    public CharSequence a;
-    public IconCompat b;
-    public String c;
-    public String d;
-    public boolean e;
-    public boolean f;
+import android.app.Activity;
+public final class hb8 implements shc {
+    public final byte a;
+    public final String[] b;
+    public final Activity c;
+    public final shc d;
 
-    public static hb8 a(Bundle bundle) {
-        IconCompat iconCompat;
-        Bundle bundle2 = bundle.getBundle("icon");
-        CharSequence charSequence = bundle.getCharSequence("name");
-        if (bundle2 != null) {
-            iconCompat = IconCompat.a(bundle2);
-        } else {
-            iconCompat = null;
-        }
-        String string = bundle.getString("uri");
-        String string2 = bundle.getString("key");
-        boolean z = bundle.getBoolean("isBot");
-        boolean z2 = bundle.getBoolean("isImportant");
-        ?? obj = new Object();
-        obj.a = charSequence;
-        obj.b = iconCompat;
-        obj.c = string;
-        obj.d = string2;
-        obj.e = z;
-        obj.f = z2;
-        return obj;
+    public hb8(String[] strArr, Activity activity, shc shcVar, byte b) {
+        this.a = b;
+        this.b = strArr;
+        this.c = activity;
+        this.d = shcVar;
     }
 
-    public final Bundle b() {
-        Bundle bundle;
-        Bundle bundle2 = new Bundle();
-        bundle2.putCharSequence("name", this.a);
-        IconCompat iconCompat = this.b;
-        if (iconCompat != null) {
-            bundle = iconCompat.l();
-        } else {
-            bundle = null;
+    @Override
+    public final void a(Object obj) {
+        byte b = this.a;
+        boolean z = false;
+        shc shcVar = this.d;
+        Activity activity = this.c;
+        String[] strArr = this.b;
+        int[] iArr = (int[]) obj;
+        switch (b) {
+            case 0:
+                int length = strArr.length;
+                int i = 0;
+                while (true) {
+                    if (i < length) {
+                        if (activity.checkSelfPermission(strArr[i]) == 0) {
+                            z = true;
+                        } else {
+                            i++;
+                        }
+                    }
+                }
+                shcVar.a(Boolean.valueOf(z));
+                return;
+            default:
+                int length2 = strArr.length;
+                int i2 = 0;
+                while (true) {
+                    if (i2 < length2) {
+                        if (activity.checkSelfPermission(strArr[i2]) == 0) {
+                            i2++;
+                        }
+                    } else {
+                        z = true;
+                    }
+                }
+                shcVar.a(Boolean.valueOf(z));
+                return;
         }
-        bundle2.putBundle("icon", bundle);
-        bundle2.putString("uri", this.c);
-        bundle2.putString("key", this.d);
-        bundle2.putBoolean("isBot", this.e);
-        bundle2.putBoolean("isImportant", this.f);
-        return bundle2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == null || !(obj instanceof hb8)) {
-            return false;
-        }
-        hb8 hb8Var = (hb8) obj;
-        String str = this.d;
-        String str2 = hb8Var.d;
-        if (str == null && str2 == null) {
-            if (!Objects.equals(Objects.toString(this.a), Objects.toString(hb8Var.a)) || !Objects.equals(this.c, hb8Var.c) || !Boolean.valueOf(this.e).equals(Boolean.valueOf(hb8Var.e)) || !Boolean.valueOf(this.f).equals(Boolean.valueOf(hb8Var.f))) {
-                return false;
-            }
-            return true;
-        }
-        return Objects.equals(str, str2);
-    }
-
-    public final int hashCode() {
-        String str = this.d;
-        if (str != null) {
-            return str.hashCode();
-        }
-        return Objects.hash(this.a, this.c, Boolean.valueOf(this.e), Boolean.valueOf(this.f));
     }
 }

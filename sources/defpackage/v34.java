@@ -1,177 +1,152 @@
 package defpackage;
 
-import android.animation.ObjectAnimator;
-import android.animation.ValueAnimator;
-import android.os.SystemClock;
-import android.view.View;
-import android.view.ViewConfiguration;
-import android.widget.FrameLayout;
-import android.widget.HorizontalScrollView;
-import androidx.recyclerview.widget.RecyclerView;
-public class v34 extends lc9 {
-    public final byte a;
-    public boolean b;
-    public final w34 c;
+import android.graphics.ColorFilter;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class v34 extends sb9 {
+    public final boolean c;
+    public final x34 d;
 
-    public v34(w34 w34Var, int i) {
-        this.c = w34Var;
-        this.a = i;
+    public v34(x34 x34Var, boolean z) {
+        this.d = x34Var;
+        this.c = z;
     }
 
     @Override
-    public void a(RecyclerView recyclerView, int i) {
-        ObjectAnimator objectAnimator;
-        k34 k34Var;
-        float f;
+    public final boolean D(yc9 yc9Var) {
+        return true;
+    }
+
+    @Override
+    public final int b() {
+        ArrayList arrayList;
+        boolean z = this.c;
+        x34 x34Var = this.d;
+        if (z) {
+            arrayList = x34Var.o1;
+        } else {
+            arrayList = x34Var.n1;
+        }
+        return arrayList.size();
+    }
+
+    @Override
+    public final int d(int i) {
+        return 0;
+    }
+
+    @Override
+    public final void t(yc9 yc9Var, int i) {
+        ArrayList arrayList;
+        ArrayList<TLRPC.Document> arrayList2;
+        jq5 k;
         int i2;
-        final w34 w34Var = this.c;
-        ObjectAnimator[] objectAnimatorArr = w34Var.S0;
-        rc9 rc9Var = recyclerView.getLayoutManager().e;
-        boolean z = true;
-        if (rc9Var != null && rc9Var.e) {
-            this.b = true;
-            return;
+        String str;
+        ColorFilter colorFilter;
+        ne0 ne0Var = (ne0) yc9Var.a;
+        boolean z = this.c;
+        x34 x34Var = this.d;
+        if (z) {
+            arrayList = x34Var.o1;
+        } else {
+            arrayList = x34Var.n1;
         }
-        final byte b = this.a;
-        if (i == 0) {
-            if (!this.b) {
-                int[] iArr = w34Var.R0;
-                x24 x24Var = w34Var.u1;
-                if ((x24Var == null || !x24Var.z()) && b != 0) {
-                    float f2 = 48.0f;
-                    if (b == 1) {
-                        f = 36.0f;
-                    } else {
-                        f = 48.0f;
-                    }
-                    float O = gl.O(f);
-                    float f3 = iArr[b] / (-O);
-                    if (f3 > 0.0f && f3 < 1.0f) {
-                        HorizontalScrollView x = w34Var.x(b);
-                        if (f3 > 0.5f) {
-                            i2 = (int) (-Math.ceil(O));
-                            w34Var.e(b, i2, false);
-                        } else {
-                            i2 = 0;
-                        }
-                        if (b == 1) {
-                            w34Var.i(i2);
-                        }
-                        ObjectAnimator objectAnimator2 = objectAnimatorArr[b];
-                        if (objectAnimator2 == null) {
-                            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(x, View.TRANSLATION_Y, x.getTranslationY(), i2);
-                            objectAnimatorArr[b] = ofFloat;
-                            ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
-                                @Override
-                                public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                                    w34.this.R0[b] = (int) ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                                }
-                            });
-                            objectAnimatorArr[b].setDuration(200L);
-                        } else {
-                            objectAnimator2.setFloatValues(x.getTranslationY(), i2);
-                        }
-                        objectAnimatorArr[b].start();
-                    } else {
-                        qb9 w = w34Var.w(b);
-                        if (b == 1) {
-                            f2 = 38.0f;
-                        }
-                        int M = gl.M(f2);
-                        vc9 L = w.L(0);
-                        if (L != null) {
-                            int bottom = L.a.getBottom();
-                            int i3 = iArr[b];
-                            float f4 = (bottom - (M + i3)) / w34Var.c1;
-                            if (f4 > 0.0f || f4 < 1.0f) {
-                                if (f4 <= 0.5f) {
-                                    z = false;
-                                }
-                                w34Var.e(b, i3, z);
-                            }
-                        }
-                    }
-                }
-            }
-            if (w34Var.K0) {
-                w34Var.K0 = false;
-            }
-            this.b = false;
-            return;
-        }
-        if (i == 1) {
-            if (w34Var.K0) {
-                w34Var.K0 = false;
-            }
-            if (b != 0) {
-                if (b != 1) {
-                    if (b == 2) {
-                        k34Var = w34Var.p0;
-                    } else {
-                        te6.j(jm9.j(b, "Unexpected argument: "));
-                        return;
-                    }
-                } else {
-                    k34Var = w34Var.W;
-                }
+        TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) arrayList.get(i);
+        ne0Var.setTag(stickerSetCovered);
+        if (stickerSetCovered instanceof TLRPC.TL_stickerSetFullCovered) {
+            arrayList2 = ((TLRPC.TL_stickerSetFullCovered) stickerSetCovered).documents;
+        } else if (stickerSetCovered instanceof TLRPC.TL_stickerSetNoCovered) {
+            TLRPC.TL_messages_stickerSet n0 = ov6.d0(x34Var.d1).n0(ov6.b0(stickerSetCovered.set), false);
+            if (n0 == null) {
+                arrayList2 = null;
             } else {
-                k34Var = w34Var.H0;
-            }
-            if (k34Var != null) {
-                k34Var.a();
-            }
-            this.b = false;
-        }
-        if (!this.b && (objectAnimator = objectAnimatorArr[b]) != null && objectAnimator.isRunning()) {
-            objectAnimatorArr[b].cancel();
-        }
-        if (b == 0) {
-            if (w34Var.U0 == null) {
-                p14 p14Var = new p14(w34Var, w34Var.d1, w34Var.u1.a(), w34Var.u1.f(), (byte) 0);
-                w34Var.U0 = p14Var;
-                p14Var.a();
-            }
-            w34Var.U0.b();
-        }
-    }
-
-    @Override
-    public void b(RecyclerView recyclerView, int i, int i2) {
-        int M;
-        w34 w34Var = this.c;
-        byte b = this.a;
-        w34Var.m(b);
-        w34Var.o(b, i2);
-        if (b != 0) {
-            if (b != 1) {
-                if (b == 2) {
-                    w34Var.k(false);
-                }
-            } else {
-                w34Var.h(false);
+                arrayList2 = n0.documents;
             }
         } else {
-            w34Var.n(false);
+            arrayList2 = stickerSetCovered.covers;
         }
-        if (!this.b) {
-            float f = i2;
-            FrameLayout frameLayout = w34Var.n;
-            if (SystemClock.elapsedRealtime() - w34Var.D2 >= ViewConfiguration.getTapTimeout()) {
-                w34Var.I += f;
-                if (w34Var.h.getCurrentItem() == 0) {
-                    M = gl.M(38.0f);
-                } else {
-                    M = gl.M(48.0f);
+        TLRPC.Document document = stickerSetCovered.cover;
+        if (document == null) {
+            if (arrayList2 != null && !arrayList2.isEmpty()) {
+                if (stickerSetCovered.set != null) {
+                    for (int i3 = 0; i3 < arrayList2.size(); i3++) {
+                        if (arrayList2.get(i3).id == stickerSetCovered.set.thumb_document_id) {
+                            document = arrayList2.get(i3);
+                            break;
+                        }
+                    }
                 }
-                float f2 = w34Var.I;
-                if (f2 >= M) {
-                    w34Var.M(false);
-                } else if (f2 <= (-M)) {
-                    w34Var.M(true);
-                } else if ((frameLayout.getTag() == null && w34Var.I < 0.0f) || (frameLayout.getTag() != null && w34Var.I > 0.0f)) {
-                    w34Var.I = 0.0f;
+                document = null;
+                if (document == null) {
+                    document = arrayList2.get(0);
+                }
+            } else {
+                document = null;
+            }
+        }
+        if (document != null) {
+            if (z) {
+                if (a87.B4(document)) {
+                    colorFilter = ctb.n0(x34Var.a2);
+                } else {
+                    colorFilter = null;
+                }
+                ne0Var.setColorFilter(colorFilter);
+            }
+            TLObject x = vd4.x(stickerSetCovered.set.thumbs, 90, false, null, false);
+            ilb d = sq3.d(stickerSetCovered.set.thumbs, ctb.c7, 0.2f, false);
+            if (d != null) {
+                d.e = 512;
+                d.f = 512;
+            }
+            if (x == null || a87.M4(document)) {
+                x = document;
+            }
+            boolean z2 = x instanceof TLRPC.Document;
+            if (z2) {
+                k = jq5.c(vd4.x(document.thumbs, 90, false, null, false), document);
+            } else if (x instanceof TLRPC.PhotoSize) {
+                k = jq5.k((TLRPC.PhotoSize) x, document, stickerSetCovered.set.thumb_version);
+            } else {
+                return;
+            }
+            jq5 jq5Var = k;
+            if (jq5Var != null) {
+                if (z) {
+                    i2 = 16388;
+                } else {
+                    i2 = 1;
+                }
+                if (!mb6.e(i2)) {
+                    str = "30_30_firstframe";
+                } else {
+                    str = "30_30";
+                }
+                String str2 = str;
+                if (z2 && (a87.K2(document, true) || a87.M4(document))) {
+                    if (d != null) {
+                        ne0Var.q(jq5.b(document), str2, d, stickerSetCovered);
+                    } else {
+                        ne0Var.j(jq5.b(document), str2, jq5Var, null, 0, stickerSetCovered);
+                    }
+                } else if (jq5Var.p == 1) {
+                    ne0Var.o(jq5Var, str2, "tgs", d, stickerSetCovered);
+                } else {
+                    ne0Var.o(jq5Var, null, "webp", d, stickerSetCovered);
                 }
             }
         }
+    }
+
+    @Override
+    public final yc9 x(ViewGroup viewGroup, int i) {
+        u34 u34Var = new u34(this, this.d.getContext());
+        u34Var.u(gl.M(24.0f), gl.M(24.0f));
+        u34Var.setLayerNum(1);
+        u34Var.setAspectFit(true);
+        u34Var.setLayoutParams(new kc9(gl.M(34.0f), gl.M(34.0f)));
+        return new yc9(u34Var);
     }
 }

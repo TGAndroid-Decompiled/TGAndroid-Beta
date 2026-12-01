@@ -1,25 +1,28 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public final class oxa implements DialogInterface.OnDismissListener {
+import org.telegram.tgnet.TLRPC;
+public final class oxa implements Runnable {
     public final byte a;
-    public final tza b;
+    public final wza b;
+    public final TLRPC.TL_payments_paymentResult c;
 
-    public oxa(tza tzaVar, byte b) {
+    public oxa(wza wzaVar, TLRPC.TL_payments_paymentResult tL_payments_paymentResult, byte b) {
         this.a = b;
-        this.b = tzaVar;
+        this.b = wzaVar;
+        this.c = tL_payments_paymentResult;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
+    public final void run() {
         byte b = this.a;
-        tza tzaVar = this.b;
+        TLRPC.TL_payments_paymentResult tL_payments_paymentResult = this.c;
+        wza wzaVar = this.b;
         switch (b) {
             case 0:
-                tzaVar.b2.setLoading(false);
+                fg7.s1(wzaVar.a).Y3(tL_payments_paymentResult.updates, false);
                 return;
             default:
-                tzaVar.b2.setLoading(false);
+                fg7.s1(wzaVar.a).Y3(tL_payments_paymentResult.updates, false);
                 return;
         }
     }

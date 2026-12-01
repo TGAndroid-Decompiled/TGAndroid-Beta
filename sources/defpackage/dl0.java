@@ -13,7 +13,7 @@ import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.messenger.a;
 import org.telegram.tgnet.TLRPC;
-public final class dl0 extends FrameLayout implements gr7, ssb {
+public final class dl0 extends FrameLayout implements jr7, vsb {
     public boolean E;
     public int F;
     public int G;
@@ -21,7 +21,7 @@ public final class dl0 extends FrameLayout implements gr7, ssb {
     public TextView b;
     public yc c;
     public yc d;
-    public t69 e;
+    public w69 e;
     public ScrollView f;
     public AnimatorSet h;
     public TLRPC.TL_help_appUpdate n;
@@ -59,20 +59,20 @@ public final class dl0 extends FrameLayout implements gr7, ssb {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == kr7.Y1) {
+        if (i == nr7.Y1) {
             String str = (String) objArr[0];
             String str2 = this.r;
             if (str2 != null && str2.equals(str)) {
                 a(false);
                 a.a.u((Activity) getContext(), this.n.document);
             }
-        } else if (i == kr7.Z1) {
+        } else if (i == nr7.Z1) {
             String str3 = (String) objArr[0];
             String str4 = this.r;
             if (str4 != null && str4.equals(str3)) {
                 a(false);
             }
-        } else if (i == kr7.X1) {
+        } else if (i == nr7.X1) {
             String str5 = (String) objArr[0];
             String str6 = this.r;
             if (str6 != null && str6.equals(str5)) {
@@ -97,9 +97,9 @@ public final class dl0 extends FrameLayout implements gr7, ssb {
     public void setVisibility(int i) {
         super.setVisibility(i);
         if (i == 8) {
-            kr7.f(this.s).n(this, kr7.Y1);
-            kr7.f(this.s).n(this, kr7.Z1);
-            kr7.f(this.s).n(this, kr7.X1);
+            nr7.f(this.s).n(this, nr7.Y1);
+            nr7.f(this.s).n(this, nr7.Z1);
+            nr7.f(this.s).n(this, nr7.X1);
         }
     }
 
@@ -110,7 +110,7 @@ public final class dl0 extends FrameLayout implements gr7, ssb {
         GradientDrawable gradientDrawable = this.y;
         GradientDrawable gradientDrawable2 = this.x;
         try {
-            int w0 = zsb.w0(null, zsb.d6, false);
+            int w0 = ctb.w0(null, ctb.d6, false);
             if (!this.E || w0 != this.F) {
                 this.F = w0;
                 if (gradientDrawable2 != null) {
@@ -130,7 +130,7 @@ public final class dl0 extends FrameLayout implements gr7, ssb {
                     gradientDrawable.setColors(new int[]{w0, 0});
                 }
             }
-            int w02 = zsb.w0(null, zsb.s8, false);
+            int w02 = ctb.w0(null, ctb.s8, false);
             ScrollView scrollView = this.f;
             if (scrollView != null && (!this.E || w02 != this.G)) {
                 this.G = w02;
@@ -139,7 +139,7 @@ public final class dl0 extends FrameLayout implements gr7, ssb {
             this.E = true;
             invalidate();
         } catch (Exception e) {
-            zd4.g(e, true);
+            ae4.g(e, true);
         }
     }
 

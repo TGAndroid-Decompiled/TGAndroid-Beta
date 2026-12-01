@@ -12,12 +12,12 @@ import android.widget.FrameLayout;
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class tv extends FrameLayout implements ynb, arb {
-    public final xl5 a;
+public final class tv extends FrameLayout implements bob, drb {
+    public final yl5 a;
     public final cx b;
     public final sv c;
     public aw d;
-    public final znb e;
+    public final cob e;
     public int f;
     public int h;
     public int n;
@@ -25,21 +25,21 @@ public final class tv extends FrameLayout implements ynb, arb {
     public TL_iv.pageBlockTable s;
     public final rv w;
 
-    public tv(Activity activity, xl5 xl5Var, cx cxVar) {
+    public tv(Activity activity, yl5 yl5Var, cx cxVar) {
         super(activity);
         this.w = new rv(this, (byte) 0);
-        this.a = xl5Var;
+        this.a = yl5Var;
         this.b = cxVar;
-        sv svVar = new sv(this, activity, xl5Var);
+        sv svVar = new sv(this, activity, yl5Var);
         this.c = svVar;
         svVar.setPadding(gl.M(18.0f), 0, gl.M(18.0f), 0);
         svVar.setClipToPadding(false);
-        addView(svVar, rxe.c(-2.0f, -1));
-        znb znbVar = new znb(activity, this, ((o) xl5Var).Q0);
-        this.e = znbVar;
-        znbVar.setOrientation(0);
-        znbVar.setRowOrderPreserved(true);
-        svVar.addView(znbVar, new FrameLayout.LayoutParams(-2, -2));
+        addView(svVar, uxe.c(-2.0f, -1));
+        cob cobVar = new cob(activity, this, ((o) yl5Var).Q0);
+        this.e = cobVar;
+        cobVar.setOrientation(0);
+        cobVar.setRowOrderPreserved(true);
+        svVar.addView(cobVar, new FrameLayout.LayoutParams(-2, -2));
         setWillNotDraw(false);
     }
 
@@ -50,13 +50,13 @@ public final class tv extends FrameLayout implements ynb, arb {
         } else {
             i = 1;
         }
-        znb znbVar = this.e;
-        int childCount = znbVar.getChildCount();
+        cob cobVar = this.e;
+        int childCount = cobVar.getChildCount();
         for (int i2 = 0; i2 < childCount; i2++) {
-            snb e = znbVar.e(i2);
-            rnb rnbVar = e.b;
-            if (rnbVar != null) {
-                rnbVar.l((gl.M(18.0f) + (e.b() + this.f)) - this.c.getScrollX());
+            vnb e = cobVar.e(i2);
+            unb unbVar = e.b;
+            if (unbVar != null) {
+                unbVar.l((gl.M(18.0f) + (e.b() + this.f)) - this.c.getScrollX());
                 e.b.j(e.c() + this.h);
                 e.b.i(e.j + 10);
                 e.r = i;
@@ -66,7 +66,7 @@ public final class tv extends FrameLayout implements ynb, arb {
     }
 
     @Override
-    public final rnb c(TL_iv.pageTableCell pagetablecell, int i) {
+    public final unb c(TL_iv.pageTableCell pagetablecell, int i) {
         Layout.Alignment alignment;
         if (pagetablecell == null) {
             return null;
@@ -119,20 +119,20 @@ public final class tv extends FrameLayout implements ynb, arb {
     }
 
     @Override
-    public final void j(rnb rnbVar, int i) {
-        if (rnbVar instanceof aw) {
-            xl5 xl5Var = this.a;
-            if (!xl5Var.F.isEmpty() && xl5Var.G != null) {
-                aw awVar = (aw) rnbVar;
+    public final void j(unb unbVar, int i) {
+        if (unbVar instanceof aw) {
+            yl5 yl5Var = this.a;
+            if (!yl5Var.F.isEmpty() && yl5Var.G != null) {
+                aw awVar = (aw) unbVar;
                 String lowerCase = awVar.d.getText().toString().toLowerCase();
                 int i2 = 0;
                 while (true) {
-                    int indexOf = lowerCase.indexOf(xl5Var.G, i2);
+                    int indexOf = lowerCase.indexOf(yl5Var.G, i2);
                     if (indexOf >= 0) {
-                        int length = xl5Var.G.length() + indexOf;
+                        int length = yl5Var.G.length() + indexOf;
                         if (indexOf == 0 || gl.J1(lowerCase.charAt(indexOf - 1))) {
                             StaticLayout staticLayout = awVar.d;
-                            this.b.E.put(xl5Var.G + this.s + awVar.r + indexOf, Integer.valueOf(staticLayout.getLineTop(staticLayout.getLineForOffset(indexOf)) + i));
+                            this.b.E.put(yl5Var.G + this.s + awVar.r + indexOf, Integer.valueOf(staticLayout.getLineTop(staticLayout.getLineForOffset(indexOf)) + i));
                         }
                         i2 = length;
                     } else {
@@ -149,12 +149,12 @@ public final class tv extends FrameLayout implements ynb, arb {
         if (awVar != null) {
             arrayList.add(awVar);
         }
-        znb znbVar = this.e;
-        int childCount = znbVar.getChildCount();
+        cob cobVar = this.e;
+        int childCount = cobVar.getChildCount();
         for (int i = 0; i < childCount; i++) {
-            rnb rnbVar = znbVar.e(i).b;
-            if (rnbVar != null) {
-                arrayList.add(rnbVar);
+            unb unbVar = cobVar.e(i).b;
+            if (unbVar != null) {
+                arrayList.add(unbVar);
             }
         }
     }
@@ -166,12 +166,12 @@ public final class tv extends FrameLayout implements ynb, arb {
         if (awVar != null) {
             awVar.k(this);
         }
-        znb znbVar = this.e;
-        int childCount = znbVar.getChildCount();
+        cob cobVar = this.e;
+        int childCount = cobVar.getChildCount();
         for (int i = 0; i < childCount; i++) {
-            rnb rnbVar = znbVar.e(i).b;
-            if (rnbVar != null) {
-                rnbVar.k(this);
+            unb unbVar = cobVar.e(i).b;
+            if (unbVar != null) {
+                unbVar.k(this);
             }
         }
     }
@@ -183,12 +183,12 @@ public final class tv extends FrameLayout implements ynb, arb {
         if (awVar != null) {
             awVar.h(this);
         }
-        znb znbVar = this.e;
-        int childCount = znbVar.getChildCount();
+        cob cobVar = this.e;
+        int childCount = cobVar.getChildCount();
         for (int i = 0; i < childCount; i++) {
-            rnb rnbVar = znbVar.e(i).b;
-            if (rnbVar != null) {
-                rnbVar.h(this);
+            unb unbVar = cobVar.e(i).b;
+            if (unbVar != null) {
+                unbVar.h(this);
             }
         }
     }
@@ -199,22 +199,22 @@ public final class tv extends FrameLayout implements ynb, arb {
             return;
         }
         aw awVar = this.d;
-        xl5 xl5Var = this.a;
+        yl5 yl5Var = this.a;
         if (awVar != null) {
             canvas.save();
             canvas.translate(this.n, 0.0f);
-            o.s(xl5Var, canvas, this, 0);
+            o.s(yl5Var, canvas, this, 0);
             this.d.d(canvas, this);
             canvas.restore();
         }
-        o.r(canvas, xl5Var, this.s, getMeasuredHeight());
+        o.r(canvas, yl5Var, this.s, getMeasuredHeight());
     }
 
     @Override
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(ue6.M0(2131754850, null));
+        StringBuilder sb = new StringBuilder(ve6.M0(2131754850, null));
         if (this.d != null) {
             sb.append(", ");
             sb.append(this.d.d.getText());
@@ -249,15 +249,15 @@ public final class tv extends FrameLayout implements ynb, arb {
         TL_iv.pageBlockTable pageblocktable = this.s;
         if (pageblocktable != null) {
             int i5 = pageblocktable.level;
-            xl5 xl5Var = this.a;
+            yl5 yl5Var = this.a;
             if (i5 > 0) {
                 int M2 = gl.M(i5 * 14);
                 this.f = M2;
-                M = vo8.C(xl5Var, 18.0f, M2);
+                M = yo8.C(yl5Var, 18.0f, M2);
                 this.n = M;
             } else {
                 this.f = 0;
-                xl5Var.getClass();
+                yl5Var.getClass();
                 this.n = gl.M(18.0f);
                 M = gl.M(36.0f);
             }
@@ -279,7 +279,7 @@ public final class tv extends FrameLayout implements ynb, arb {
             int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size - tvVar.f, 1073741824);
             sv svVar = tvVar.c;
             svVar.measure(makeMeasureSpec, 0);
-            i3 = jm9.v(8.0f, svVar.getMeasuredHeight(), i4);
+            i3 = mm9.v(8.0f, svVar.getMeasuredHeight(), i4);
             TL_iv.pageBlockTable pageblocktable3 = tvVar.s;
             if (pageblocktable3.level > 0 && !pageblocktable3.bottom) {
                 i3 += gl.M(8.0f);
@@ -296,14 +296,14 @@ public final class tv extends FrameLayout implements ynb, arb {
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         tv tvVar;
         MotionEvent motionEvent2;
-        znb znbVar = this.e;
-        int childCount = znbVar.getChildCount();
+        cob cobVar = this.e;
+        int childCount = cobVar.getChildCount();
         int i = 0;
         while (i < childCount) {
-            snb e = znbVar.e(i);
-            rnb rnbVar = e.b;
-            if (rnbVar instanceof aw) {
-                aw awVar = (aw) rnbVar;
+            vnb e = cobVar.e(i);
+            unb unbVar = e.b;
+            if (unbVar instanceof aw) {
+                aw awVar = (aw) unbVar;
                 sv svVar = this.c;
                 tv tvVar2 = this;
                 MotionEvent motionEvent3 = motionEvent;
@@ -332,22 +332,22 @@ public final class tv extends FrameLayout implements ynb, arb {
         boolean z;
         int i;
         this.s = pageblocktable;
-        int i2 = zsb.d6;
+        int i2 = ctb.d6;
         ((o) this.a).getClass();
-        gl.u3(this.c, zsb.w0(null, i2, false));
-        znb znbVar = this.e;
-        znbVar.R.clear();
-        znbVar.L.clear();
-        znbVar.i();
-        znbVar.setDrawLines(this.s.bordered);
-        znbVar.setStriped(this.s.striped);
+        gl.u3(this.c, ctb.w0(null, i2, false));
+        cob cobVar = this.e;
+        cobVar.R.clear();
+        cobVar.L.clear();
+        cobVar.i();
+        cobVar.setDrawLines(this.s.bordered);
+        cobVar.setStriped(this.s.striped);
         cx cxVar = this.b;
         if (cxVar != null && cxVar.H) {
             z = true;
         } else {
             z = false;
         }
-        znbVar.setRtl(z);
+        cobVar.setRtl(z);
         if (!this.s.rows.isEmpty()) {
             TL_iv.pageTableRow pagetablerow = this.s.rows.get(0);
             int size = pagetablerow.cells.size();
@@ -378,14 +378,14 @@ public final class tv extends FrameLayout implements ynb, arb {
                     i9 = 1;
                 }
                 if (pagetablecell.text != null) {
-                    znbVar.c(pagetablecell, i6, i5, i8);
+                    cobVar.c(pagetablecell, i6, i5, i8);
                 } else {
-                    znbVar.b(i6, i5, i8, i9);
+                    cobVar.b(i6, i5, i8, i9);
                 }
                 i6 += i8;
             }
         }
-        znbVar.setColumnCount(i);
+        cobVar.setColumnCount(i);
         this.r = true;
         requestLayout();
     }

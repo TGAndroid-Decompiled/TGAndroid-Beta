@@ -1,30 +1,34 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.Executor;
-public final class mdc implements Executor {
-    public static final mdc a;
-    public static final Handler b;
-    public static final mdc[] c;
+import android.text.TextPaint;
+public final class mdc extends jdc {
+    public final int e;
+    public final urb f;
 
-    static {
-        ?? r0 = new Enum("INSTANCE", 0);
-        a = r0;
-        c = new mdc[]{r0};
-        b = new Handler(Looper.getMainLooper());
-    }
-
-    public static mdc valueOf(String str) {
-        return (mdc) Enum.valueOf(mdc.class, str);
-    }
-
-    public static mdc[] values() {
-        return (mdc[]) c.clone();
+    public mdc(String str, int i, urb urbVar) {
+        super(str, (urb) null);
+        this.e = i;
+        this.f = urbVar;
     }
 
     @Override
-    public final void execute(Runnable runnable) {
-        b.post(runnable);
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        int i = this.e;
+        if (i == 3) {
+            textPaint.setColor(ctb.w0(null, ctb.J6, false));
+        } else if (i == 2) {
+            textPaint.setColor(-1);
+        } else if (i == 1) {
+            textPaint.setColor(ctb.w0(null, ctb.Yc, false));
+        } else {
+            textPaint.setColor(ctb.w0(null, ctb.Xc, false));
+        }
+        urb urbVar = this.f;
+        if (urbVar != null) {
+            urbVar.a(textPaint);
+        } else {
+            textPaint.setUnderlineText(false);
+        }
     }
 }

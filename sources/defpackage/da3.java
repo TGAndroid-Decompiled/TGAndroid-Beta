@@ -6,11 +6,11 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
-public final class da3 extends qb9 {
+public final class da3 extends tb9 {
     public static final int x3 = 0;
     public boolean f3;
     public int g3;
-    public final a86 h3;
+    public final b86 h3;
     public final ba3 i3;
     public final ArrayList j3;
     public final ArrayList k3;
@@ -29,7 +29,7 @@ public final class da3 extends qb9 {
 
     public da3(ga3 ga3Var, Activity activity) {
         super(activity, null);
-        j15 j15Var;
+        k15 k15Var;
         this.w3 = ga3Var;
         this.f3 = false;
         this.g3 = 0;
@@ -39,13 +39,13 @@ public final class da3 extends qb9 {
         this.m3 = new int[7];
         this.n3 = new ArrayList();
         this.q3 = new boolean[7];
-        j15Var = ((e) ga3Var).glassEngine;
-        j15Var.b(this);
+        k15Var = ((e) ga3Var).glassEngine;
+        k15Var.b(this);
         setClipToPadding(false);
         setCaptureSectionsDecoratorAllowed(true);
-        a86 a86Var = new a86();
-        this.h3 = a86Var;
-        setLayoutManager(a86Var);
+        b86 b86Var = new b86();
+        this.h3 = b86Var;
+        setLayoutManager(b86Var);
         ba3 ba3Var = new ba3(this, (byte) 0);
         this.i3 = ba3Var;
         setAdapter(ba3Var);
@@ -69,13 +69,13 @@ public final class da3 extends qb9 {
         ga3 ga3Var = this.w3;
         if (i6 == 1 || i6 == 2 || i6 == 3) {
             i2 = ((e) ga3Var).currentAccount;
-            return w6b.c(i2).d(this.g3 - 1, i);
+            return z6b.c(i2).d(this.g3 - 1, i);
         }
         i3 = ((e) ga3Var).currentAccount;
-        long d = w6b.c(i3).d(0, i);
+        long d = z6b.c(i3).d(0, i);
         i4 = ((e) ga3Var).currentAccount;
         i5 = ((e) ga3Var).currentAccount;
-        return w6b.c(i5).d(2, i) + w6b.c(i4).d(1, i) + d;
+        return z6b.c(i5).d(2, i) + z6b.c(i4).d(1, i) + d;
     }
 
     public final long G1() {
@@ -87,14 +87,14 @@ public final class da3 extends qb9 {
         ga3 ga3Var = this.w3;
         if (i5 == 1 || i5 == 2 || i5 == 3) {
             i = ((e) ga3Var).currentAccount;
-            return w6b.c(i).h[this.g3 - 1];
+            return z6b.c(i).h[this.g3 - 1];
         }
         i2 = ((e) ga3Var).currentAccount;
-        long j = w6b.c(i2).h[0];
+        long j = z6b.c(i2).h[0];
         i3 = ((e) ga3Var).currentAccount;
-        long j2 = w6b.c(i3).h[1];
+        long j2 = z6b.c(i3).h[1];
         i4 = ((e) ga3Var).currentAccount;
-        long[] jArr = {j, j2, w6b.c(i4).h[2]};
+        long[] jArr = {j, j2, z6b.c(i4).h[2]};
         long j3 = Long.MAX_VALUE;
         for (int i6 = 0; i6 < 3; i6++) {
             long j4 = jArr[i6];
@@ -114,13 +114,13 @@ public final class da3 extends qb9 {
         ga3 ga3Var = this.w3;
         if (i6 == 1 || i6 == 2 || i6 == 3) {
             i2 = ((e) ga3Var).currentAccount;
-            return w6b.c(i2).e(this.g3 - 1, i);
+            return z6b.c(i2).e(this.g3 - 1, i);
         }
         i3 = ((e) ga3Var).currentAccount;
-        long e = w6b.c(i3).e(0, i);
+        long e = z6b.c(i3).e(0, i);
         i4 = ((e) ga3Var).currentAccount;
         i5 = ((e) ga3Var).currentAccount;
-        return w6b.c(i5).e(2, i) + w6b.c(i4).e(1, i) + e;
+        return z6b.c(i5).e(2, i) + z6b.c(i4).e(1, i) + e;
     }
 
     public final void I1() {
@@ -165,23 +165,23 @@ public final class da3 extends qb9 {
                     i = 2;
                     if (i17 != 3) {
                         i11 = ((e) ga3Var).currentAccount;
-                        int i18 = w6b.c(i11).f[0][i16];
+                        int i18 = z6b.c(i11).f[0][i16];
                         i12 = ((e) ga3Var).currentAccount;
-                        int i19 = w6b.c(i12).f[1][i16] + i18;
+                        int i19 = z6b.c(i12).f[1][i16] + i18;
                         i13 = ((e) ga3Var).currentAccount;
-                        i3 = w6b.c(i13).f[2][i16] + i19;
+                        i3 = z6b.c(i13).f[2][i16] + i19;
                         i4 = iArr[i14];
                         i5 = this.g3;
                         if (i5 != 1 || i5 == i || i5 == 3) {
                             i6 = ((e) ga3Var).currentAccount;
-                            i7 = w6b.c(i6).e[this.g3 - 1][i4];
+                            i7 = z6b.c(i6).e[this.g3 - 1][i4];
                         } else {
                             i8 = ((e) ga3Var).currentAccount;
-                            int i20 = w6b.c(i8).e[0][i4];
+                            int i20 = z6b.c(i8).e[0][i4];
                             i9 = ((e) ga3Var).currentAccount;
-                            int i21 = w6b.c(i9).e[1][i4] + i20;
+                            int i21 = z6b.c(i9).e[1][i4] + i20;
                             i10 = ((e) ga3Var).currentAccount;
-                            i7 = w6b.c(i10).e[2][i4] + i21;
+                            i7 = z6b.c(i10).e[2][i4] + i21;
                         }
                         ?? obj = new Object();
                         obj.d = i14;
@@ -200,13 +200,13 @@ public final class da3 extends qb9 {
                     i = 2;
                 }
                 i2 = ((e) ga3Var).currentAccount;
-                i3 = w6b.c(i2).f[this.g3 - 1][i16];
+                i3 = z6b.c(i2).f[this.g3 - 1][i16];
                 i4 = iArr[i14];
                 i5 = this.g3;
                 if (i5 != 1) {
                 }
                 i6 = ((e) ga3Var).currentAccount;
-                i7 = w6b.c(i6).e[this.g3 - 1][i4];
+                i7 = z6b.c(i6).e[this.g3 - 1][i4];
                 ?? obj2 = new Object();
                 obj2.d = i14;
                 obj2.c = F1;

@@ -1,36 +1,43 @@
 package defpackage;
 
-import android.view.View;
 import android.view.WindowInsets;
 public class w7d extends v7d {
-    public static final b8d r;
+    public lt5 n;
 
-    static {
-        WindowInsets windowInsets;
-        windowInsets = WindowInsets.CONSUMED;
-        r = b8d.h(null, windowInsets);
-    }
-
-    public w7d(b8d b8dVar, WindowInsets windowInsets) {
-        super(b8dVar, windowInsets);
+    public w7d(e8d e8dVar, WindowInsets windowInsets) {
+        super(e8dVar, windowInsets);
+        this.n = null;
     }
 
     @Override
-    public kt5 f(int i) {
-        return kt5.c(this.c.getInsets(z7d.a(i)));
+    public e8d b() {
+        return e8d.h(null, this.c.consumeStableInsets());
     }
 
     @Override
-    public kt5 g(int i) {
-        return kt5.c(this.c.getInsetsIgnoringVisibility(z7d.a(i)));
+    public e8d c() {
+        return e8d.h(null, this.c.consumeSystemWindowInsets());
     }
 
     @Override
-    public boolean p(int i) {
-        return this.c.isVisible(z7d.a(i));
+    public final lt5 i() {
+        lt5 lt5Var = this.n;
+        if (lt5Var == null) {
+            WindowInsets windowInsets = this.c;
+            lt5 b = lt5.b(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
+            this.n = b;
+            return b;
+        }
+        return lt5Var;
     }
 
     @Override
-    public final void d(View view) {
+    public boolean n() {
+        return this.c.isConsumed();
+    }
+
+    @Override
+    public void s(lt5 lt5Var) {
+        this.n = lt5Var;
     }
 }

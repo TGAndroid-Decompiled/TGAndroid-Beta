@@ -12,7 +12,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.HashSet;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
-public final class gw extends qb9 {
+public final class gw extends tb9 {
     public final byte f3 = 1;
     public final Object g3;
     public final KeyEvent.Callback h3;
@@ -20,7 +20,7 @@ public final class gw extends qb9 {
     public gw(hm2 hm2Var, Activity activity) {
         super(activity, null);
         this.h3 = hm2Var;
-        this.g3 = new un3((byte) 8);
+        this.g3 = new vn3((byte) 8);
     }
 
     public final void F1(boolean z, int i, int i2, int i3, int i4) {
@@ -60,18 +60,18 @@ public final class gw extends qb9 {
                 canvas.save();
                 RectF rectF = gl.P;
                 rectF.set(paddingLeft, 0.0f, gl.M(12.0f) + paddingLeft, getHeight());
-                un3 un3Var = (un3) obj;
-                un3Var.s(canvas, rectF, 0, hm2Var.d);
+                vn3 vn3Var = (vn3) obj;
+                vn3Var.s(canvas, rectF, 0, hm2Var.d);
                 rectF.set(width - gl.M(12.0f), 0.0f, width, getHeight());
-                un3Var.s(canvas, rectF, 2, hm2Var.d);
+                vn3Var.s(canvas, rectF, 2, hm2Var.d);
                 canvas.restore();
                 canvas.restore();
                 return;
             default:
                 Paint paint = (Paint) obj;
-                tz3 tz3Var = (tz3) callback;
-                lm lmVar = tz3Var.C1;
-                if (lmVar != null && tz3Var.A1 >= 0 && tz3Var.B1 >= 0 && tz3Var.n1 != null && this.H) {
+                uz3 uz3Var = (uz3) callback;
+                lm lmVar = uz3Var.C1;
+                if (lmVar != null && uz3Var.A1 >= 0 && uz3Var.B1 >= 0 && uz3Var.n1 != null && this.H) {
                     float e = lmVar.e(false, 0.0f);
                     if (e > 0.0f) {
                         int i = Integer.MAX_VALUE;
@@ -79,13 +79,13 @@ public final class gw extends qb9 {
                         for (int i3 = 0; i3 < getChildCount(); i3++) {
                             View childAt = getChildAt(i3);
                             int S = RecyclerView.S(childAt);
-                            if (S != -1 && S >= tz3Var.A1 && S <= tz3Var.B1) {
+                            if (S != -1 && S >= uz3Var.A1 && S <= uz3Var.B1) {
                                 i = Math.min(i, childAt.getTop() + ((int) childAt.getTranslationY()));
                                 i2 = Math.max(i2, childAt.getBottom() + ((int) childAt.getTranslationY()));
                             }
                         }
                         if (i < i2) {
-                            paint.setColor(zsb.p1(e, zsb.v0(zsb.Ce, this.o2)));
+                            paint.setColor(ctb.p1(e, ctb.v0(ctb.Ce, this.o2)));
                             canvas.drawRect(0.0f, i, getMeasuredWidth(), i2, paint);
                         }
                         invalidate();
@@ -134,9 +134,9 @@ public final class gw extends qb9 {
             default:
                 return;
             case 2:
-                tz3 tz3Var = (tz3) this.h3;
-                tz3Var.l1.a();
-                tz3Var.b.invalidate();
+                uz3 uz3Var = (uz3) this.h3;
+                uz3Var.l1.a();
+                uz3Var.b.invalidate();
                 return;
         }
     }
@@ -146,8 +146,8 @@ public final class gw extends qb9 {
         switch (this.f3) {
             case 2:
                 super.onDetachedFromWindow();
-                tz3 tz3Var = (tz3) this.h3;
-                gm.release(tz3Var.b, tz3Var.h1);
+                uz3 uz3Var = (uz3) this.h3;
+                gm.release(uz3Var.b, uz3Var.h1);
                 return;
             default:
                 super.onDetachedFromWindow();
@@ -181,8 +181,8 @@ public final class gw extends qb9 {
                 return super.onInterceptTouchEvent(motionEvent);
             default:
                 vx2 e = vx2.e();
-                tz3 tz3Var = (tz3) this.h3;
-                boolean h = e.h(motionEvent, tz3Var.m1, tz3Var.D1, this.o2);
+                uz3 uz3Var = (uz3) this.h3;
+                boolean h = e.h(motionEvent, uz3Var.m1, uz3Var.D1, this.o2);
                 if (!super.onInterceptTouchEvent(motionEvent) && !h) {
                     return false;
                 }
@@ -205,7 +205,7 @@ public final class gw extends qb9 {
                 return;
             case 2:
                 super.onLayout(z, i, i2, i3, i4);
-                ((tz3) callback).l1.a();
+                ((uz3) callback).l1.a();
                 return;
         }
     }
@@ -215,7 +215,7 @@ public final class gw extends qb9 {
         switch (this.f3) {
             case 2:
                 View.MeasureSpec.getSize(i);
-                ((tz3) this.h3).t1.x1(40);
+                ((uz3) this.h3).t1.x1(40);
                 super.onMeasure(i, i2);
                 return;
             default:
@@ -241,9 +241,9 @@ public final class gw extends qb9 {
         }
     }
 
-    public gw(tz3 tz3Var, Context context, vsb vsbVar) {
-        super(context, vsbVar);
-        this.h3 = tz3Var;
+    public gw(uz3 uz3Var, Context context, ysb ysbVar) {
+        super(context, ysbVar);
+        this.h3 = uz3Var;
         this.g3 = new Paint(1);
     }
 

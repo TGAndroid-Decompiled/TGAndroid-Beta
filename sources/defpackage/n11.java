@@ -1,8 +1,8 @@
 package defpackage;
 public abstract class n11 {
     public static final ek1 a = new ek1(-1, null, null, 0);
-    public static final int b = j5f.b(32, 12, "kotlinx.coroutines.bufferedChannel.segmentSize");
-    public static final int c = j5f.b(10000, 12, "kotlinx.coroutines.bufferedChannel.expandBufferCompletionWaitIterations");
+    public static final int b = m5f.b(32, 12, "kotlinx.coroutines.bufferedChannel.segmentSize");
+    public static final int c = m5f.b(10000, 12, "kotlinx.coroutines.bufferedChannel.expandBufferCompletionWaitIterations");
     public static final yd3 d = new yd3("BUFFERED", (byte) 2);
     public static final yd3 e = new yd3("SHOULD_BUFFER", (byte) 2);
     public static final yd3 f = new yd3("S_RESUMING_BY_RCV", (byte) 2);

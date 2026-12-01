@@ -1,18 +1,11 @@
 package defpackage;
 
-import android.content.Context;
 import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class gz3 extends tz3 {
-    public final tz3 M1;
+public final class gz3 extends sz3 {
+    public final uz3 h;
 
-    public gz3(tz3 tz3Var, e eVar, Context context, vsb vsbVar, ArrayList arrayList) {
-        super(eVar, context, vsbVar, arrayList);
-        this.M1 = tz3Var;
-    }
-
-    @Override
-    public final void B0() {
-        this.M1.dismiss();
+    public gz3(uz3 uz3Var, int i, ArrayList arrayList) {
+        super(uz3Var, i, arrayList);
+        this.h = uz3Var;
     }
 }

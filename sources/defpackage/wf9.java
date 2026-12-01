@@ -1,41 +1,48 @@
 package defpackage;
-
-import android.content.Context;
 public final class wf9 implements Runnable {
     public final byte a;
-    public final Runnable b;
-    public final p31 c;
-    public final Context d;
-    public final vsb e;
+    public final boolean[] b;
+    public final shc c;
 
-    public wf9(Runnable runnable, p31 p31Var, Context context, vsb vsbVar, byte b) {
-        this.a = b;
-        this.b = runnable;
-        this.c = p31Var;
-        this.d = context;
-        this.e = vsbVar;
+    public wf9(i2b i2bVar, boolean[] zArr, shc shcVar) {
+        this.a = (byte) 2;
+        this.b = zArr;
+        this.c = shcVar;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        vsb vsbVar = this.e;
-        Context context = this.d;
-        p31 p31Var = this.c;
-        Runnable runnable = this.b;
+        shc shcVar = this.c;
+        boolean[] zArr = this.b;
         switch (b) {
             case 0:
-                runnable.run();
-                p31Var.c(gl.O2(ue6.M0(2131754480, null), -1, 2, new lg1(context, (byte) 10), vsbVar)).j();
+                if (!zArr[0] && shcVar != null) {
+                    zArr[0] = true;
+                    shcVar.a(Boolean.FALSE);
+                    return;
+                }
                 return;
             case 1:
-                runnable.run();
-                p31Var.c(gl.O2(ue6.M0(2131754480, null), -1, 2, new lg1(context, (byte) 12), vsbVar)).j();
+                if (!zArr[0] && shcVar != null) {
+                    zArr[0] = true;
+                    shcVar.a(Boolean.TRUE);
+                }
+                gl.e3(new xj6((byte) 19), 220L);
                 return;
             default:
-                runnable.run();
-                p31Var.c(gl.O2(ue6.M0(2131754480, null), -1, 2, new lg1(context, (byte) 13), vsbVar)).j();
+                if (!zArr[0] && shcVar != null) {
+                    shcVar.a("cancelled");
+                    zArr[0] = true;
+                    return;
+                }
                 return;
         }
+    }
+
+    public wf9(byte b, shc shcVar, boolean[] zArr) {
+        this.a = b;
+        this.b = zArr;
+        this.c = shcVar;
     }
 }

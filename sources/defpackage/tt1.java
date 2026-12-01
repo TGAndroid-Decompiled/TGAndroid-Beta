@@ -4,8 +4,8 @@ import android.content.Context;
 public final class tt1 extends pq0 {
     public final xt1 M;
 
-    public tt1(xt1 xt1Var, Context context, int i, vsb vsbVar) {
-        super(i, vsbVar, context);
+    public tt1(xt1 xt1Var, Context context, int i, ysb ysbVar) {
+        super(i, ysbVar, context);
         this.M = xt1Var;
     }
 

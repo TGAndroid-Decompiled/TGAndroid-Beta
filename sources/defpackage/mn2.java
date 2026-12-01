@@ -24,8 +24,8 @@ public final class mn2 extends ScrollView {
         int M = gl.M(36.0f);
         RectF rectF = gl.P;
         rectF.set((getMeasuredWidth() - M) / 2.0f, y, (getMeasuredWidth() + M) / 2.0f, gl.M(4.0f) + y);
-        zsb.s0.setColor(-10790053);
-        canvas.drawRoundRect(rectF, gl.M(2.0f), gl.M(2.0f), zsb.s0);
+        ctb.s0.setColor(-10790053);
+        canvas.drawRoundRect(rectF, gl.M(2.0f), gl.M(2.0f), ctb.s0);
     }
 
     @Override

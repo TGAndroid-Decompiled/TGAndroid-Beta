@@ -11,14 +11,14 @@ public final class kd2 implements Runnable {
     public final Object f;
     public final Object h;
 
-    public kd2(hx5 hx5Var, int i, long j, long j2, ov1 ov1Var, vsb vsbVar) {
+    public kd2(ix5 ix5Var, int i, long j, long j2, ov1 ov1Var, ysb ysbVar) {
         this.a = (byte) 0;
-        this.e = hx5Var;
+        this.e = ix5Var;
         this.b = i;
         this.c = j;
         this.d = j2;
         this.f = ov1Var;
-        this.h = vsbVar;
+        this.h = ysbVar;
     }
 
     @Override
@@ -36,9 +36,9 @@ public final class kd2 implements Runnable {
         this.h = obj3;
     }
 
-    public kd2(uc6 uc6Var, int i, TLRPC.TL_error tL_error, long j, long j2, TLRPC.TL_textWithEntities tL_textWithEntities) {
+    public kd2(vc6 vc6Var, int i, TLRPC.TL_error tL_error, long j, long j2, TLRPC.TL_textWithEntities tL_textWithEntities) {
         this.a = (byte) 1;
-        this.e = uc6Var;
+        this.e = vc6Var;
         this.b = i;
         this.f = tL_error;
         this.c = j;
@@ -46,9 +46,9 @@ public final class kd2 implements Runnable {
         this.h = tL_textWithEntities;
     }
 
-    public kd2(nv6 nv6Var, long j, long j2, TL_bots.BotInfo botInfo, mc7 mc7Var, int i) {
+    public kd2(ov6 ov6Var, long j, long j2, TL_bots.BotInfo botInfo, mc7 mc7Var, int i) {
         this.a = (byte) 2;
-        this.e = nv6Var;
+        this.e = ov6Var;
         this.c = j;
         this.d = j2;
         this.f = botInfo;
@@ -66,9 +66,9 @@ public final class kd2 implements Runnable {
         this.h = iArr;
     }
 
-    public kd2(ui7 ui7Var, int i, long j, String str, long j2, String str2) {
+    public kd2(vi7 vi7Var, int i, long j, String str, long j2, String str2) {
         this.a = (byte) 5;
-        this.e = ui7Var;
+        this.e = vi7Var;
         this.b = i;
         this.c = j;
         this.f = str;
@@ -76,13 +76,13 @@ public final class kd2 implements Runnable {
         this.h = str2;
     }
 
-    public kd2(ui7 ui7Var, long j, String str, long j2, int i, qx7 qx7Var) {
+    public kd2(vi7 vi7Var, long j, String str, long j2, int i, tx7 tx7Var) {
         this.a = (byte) 4;
-        this.e = ui7Var;
+        this.e = vi7Var;
         this.c = j;
         this.f = str;
         this.d = j2;
         this.b = i;
-        this.h = qx7Var;
+        this.h = tx7Var;
     }
 }

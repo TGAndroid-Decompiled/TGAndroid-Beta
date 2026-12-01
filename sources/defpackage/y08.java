@@ -1,79 +1,93 @@
 package defpackage;
 
-import android.app.Activity;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-public final class y08 extends ov1 {
-    public final ihc Nd;
-    public final i18 Od;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
+public final class y08 implements x89 {
+    public im0 a;
+    private final Path b = new Path();
+    public final im0 c;
+    public final Paint d;
+    public final l18 e;
 
-    public y08(i18 i18Var, ihc ihcVar) {
-        super(null);
-        this.Od = i18Var;
-        this.Nd = ihcVar;
+    public y08(l18 l18Var, im0 im0Var, Paint paint) {
+        this.e = l18Var;
+        this.c = im0Var;
+        this.d = paint;
     }
 
     @Override
-    public final boolean W7() {
-        return false;
-    }
-
-    @Override
-    public final long a() {
-        return 0L;
-    }
-
-    @Override
-    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
-        TL_stories.TL_mediaAreaGeoPoint tL_mediaAreaGeoPoint;
-        TL_stories.TL_mediaAreaGeoPoint tL_mediaAreaGeoPoint2;
-        if (messageMedia instanceof TLRPC.TL_messageMediaGeo) {
-            tL_mediaAreaGeoPoint2 = new TL_stories.TL_mediaAreaGeoPoint();
-            tL_mediaAreaGeoPoint2.geo = messageMedia.geo;
-        } else if (messageMedia instanceof TLRPC.TL_messageMediaVenue) {
-            TLRPC.TL_messageMediaVenue tL_messageMediaVenue = (TLRPC.TL_messageMediaVenue) messageMedia;
-            long j2 = tL_messageMediaVenue.query_id;
-            if (j2 != -1 && j2 != -2) {
-                TL_stories.TL_inputMediaAreaVenue tL_inputMediaAreaVenue = new TL_stories.TL_inputMediaAreaVenue();
-                tL_inputMediaAreaVenue.query_id = tL_messageMediaVenue.query_id;
-                tL_inputMediaAreaVenue.result_id = tL_messageMediaVenue.result_id;
-                tL_mediaAreaGeoPoint = tL_inputMediaAreaVenue;
-            } else {
-                TL_stories.TL_mediaAreaGeoPoint tL_mediaAreaGeoPoint3 = new TL_stories.TL_mediaAreaGeoPoint();
-                tL_mediaAreaGeoPoint3.geo = messageMedia.geo;
-                TL_stories.TL_geoPointAddress tL_geoPointAddress = tL_messageMediaVenue.geoAddress;
-                tL_mediaAreaGeoPoint3.address = tL_geoPointAddress;
-                if (tL_geoPointAddress != null) {
-                    tL_mediaAreaGeoPoint3.flags |= 1;
-                }
-                Utilities.e.c(new bp7(messageMedia, tL_mediaAreaGeoPoint3, (byte) 18));
-                tL_mediaAreaGeoPoint = tL_mediaAreaGeoPoint3;
-            }
-            tL_mediaAreaGeoPoint2 = tL_mediaAreaGeoPoint;
-        } else {
+    public final void j(View view, m99 m99Var, boolean z, boolean z2) {
+        l18 l18Var = this.e;
+        j89 j89Var = l18Var.Q1;
+        if (j89Var == null) {
             return;
         }
-        this.Nd.a(messageMedia, tL_mediaAreaGeoPoint2);
+        j89Var.s(m99Var, true);
+        l18Var.N0(false);
     }
 
     @Override
-    public final Activity getParentActivity() {
-        return gl.X(this.Od.getContext());
+    public final boolean k() {
+        return true;
     }
 
     @Override
-    public final vsb getResourceProvider() {
-        return this.Od.w1;
-    }
-
-    @Override
-    public final TLRPC.User i() {
-        return yfc.h(this.currentAccount).f();
-    }
-
-    @Override
-    public final boolean isLightStatusBar() {
+    public final boolean l() {
         return false;
+    }
+
+    @Override
+    public final void q(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
+        Paint paint;
+        em0 em0Var;
+        im0 im0Var = this.c;
+        Paint paint2 = this.d;
+        l18 l18Var = this.e;
+        if (!z && (em0Var = l18Var.U1) != null && em0Var.c()) {
+            if (z) {
+                im0Var = this.a;
+            }
+            this.b.rewind();
+            this.b.addRoundRect(rectF, f, f, Path.Direction.CW);
+            canvas.save();
+            canvas.clipPath(this.b);
+            im0Var.b(canvas, true);
+            paint2.setAlpha((int) (i * 0.4f));
+            canvas.drawPaint(paint2);
+            canvas.restore();
+            return;
+        }
+        if (z) {
+            im0 im0Var2 = this.a;
+            if (im0Var2 == null) {
+                im0Var2 = new im0(l18Var.U1, l18Var.P1.getReactionsWindow().c, 0, false);
+                this.a = im0Var2;
+            }
+            float f4 = -f2;
+            float f5 = -f3;
+            im0Var2.e(f4, f5, l18Var.getMeasuredWidth() + f4, l18Var.getMeasuredHeight() + f5);
+            paint = this.a.h;
+        } else {
+            float f6 = -f2;
+            float f7 = -f3;
+            im0Var.e(f6, f7, l18Var.getMeasuredWidth() + f6, l18Var.getMeasuredHeight() + f7);
+            paint = im0Var.h;
+        }
+        paint.setAlpha(i);
+        paint2.setAlpha((int) (i * 0.4f));
+        canvas.drawRoundRect(rectF, f, f, paint);
+        canvas.drawRoundRect(rectF, f, f, paint2);
+    }
+
+    @Override
+    public final boolean t() {
+        return true;
+    }
+
+    @Override
+    public final void r() {
     }
 }

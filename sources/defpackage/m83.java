@@ -4,5 +4,5 @@ import java.io.Closeable;
 public interface m83 extends Closeable {
     long position();
 
-    void m15position();
+    void m14position();
 }

@@ -1,17 +1,11 @@
 package defpackage;
-public final class vtd implements dv7 {
-    public static final vtd a = new Object();
+public final class vtd {
+    public static final vtd b = new vtd(new utd("Failure occurred while trying to finish a future.", (byte) 0));
+    public static final vtd c = new vtd(new utd("Failure.exception is unexpectedly null.", (byte) 1));
+    public final Throwable a;
 
-    static {
-        ksb.z(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, new jhd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public vtd(Throwable th) {
+        th.getClass();
+        this.a = th;
     }
 }

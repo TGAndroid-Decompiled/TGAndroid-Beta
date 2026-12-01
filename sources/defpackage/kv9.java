@@ -1,17 +1,29 @@
 package defpackage;
 
-import android.graphics.Outline;
 import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class kv9 extends ViewOutlineProvider {
-    public final uv9 a;
+import org.telegram.messenger.voip.VoIPService;
+public final class kv9 implements ed, uv7 {
+    public final xv9 a;
 
-    public kv9(uv9 uv9Var) {
-        this.a = uv9Var;
+    public kv9(xv9 xv9Var) {
+        this.a = xv9Var;
     }
 
     @Override
-    public final void getOutline(View view, Outline outline) {
-        outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), (1.0f - this.a.U) * gl.M(12.0f));
+    public final e8d q0(View view, e8d e8dVar) {
+        lt5 g = e8dVar.a.g(647);
+        xv9 xv9Var = this.a;
+        xv9Var.R = g;
+        xv9Var.f.requestLayout();
+        return e8d.b;
+    }
+
+    @Override
+    public final void r(hd hdVar, int i) {
+        if (VoIPService.getSharedInstance() != null) {
+            VoIPService.getSharedInstance().hangUp(1);
+        }
+        this.a.dismiss();
+        nr7.e().k(nr7.u2, new Object[0]);
     }
 }

@@ -1,4 +1,20 @@
 package defpackage;
-public abstract class mjd extends j9d implements vjd {
-    public static final int b = 0;
+
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class mjd {
+    public static final int a = 0;
+
+    static {
+        mjd.class.getClassLoader();
+    }
+
+    public static Parcelable a(Parcel parcel) {
+        Parcelable.Creator creator = Bundle.CREATOR;
+        if (parcel.readInt() == 0) {
+            return null;
+        }
+        return (Parcelable) creator.createFromParcel(parcel);
+    }
 }

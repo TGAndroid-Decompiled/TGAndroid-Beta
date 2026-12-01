@@ -1,11 +1,56 @@
 package defpackage;
+public final class ahb implements d21 {
+    public final float[] a = new float[2];
+    public final bhb b;
 
-import android.content.Context;
-public final class ahb extends tl5 {
-    public final khb S0;
+    public ahb(bhb bhbVar) {
+        this.b = bhbVar;
+    }
 
-    public ahb(khb khbVar, int i, Context context, khb khbVar2, d73 d73Var) {
-        super(i, context, khbVar2, d73Var);
-        this.S0 = khbVar;
+    @Override
+    public final boolean a() {
+        return true;
+    }
+
+    @Override
+    public final boolean d() {
+        return true;
+    }
+
+    @Override
+    public final int e(int i) {
+        bhb bhbVar = this.b;
+        nhb nhbVar = bhbVar.y0;
+        xa8 w = nhbVar.w();
+        if (w == null) {
+            return 0;
+        }
+        ca8 ca8Var = w.S0;
+        bhb bhbVar2 = nhbVar.s;
+        float[] fArr = this.a;
+        gl.q1(ca8Var, bhbVar2, fArr);
+        return (int) (bhbVar.getMeasuredHeight() - (fArr[1] + ca8Var.getMeasuredHeight()));
+    }
+
+    @Override
+    public final boolean f(int i) {
+        return false;
+    }
+
+    @Override
+    public final int h(int i) {
+        return 0;
+    }
+
+    @Override
+    public final void b(float f) {
+    }
+
+    @Override
+    public final void c(h31 h31Var) {
+    }
+
+    @Override
+    public final void g(h31 h31Var) {
     }
 }

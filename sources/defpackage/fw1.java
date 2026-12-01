@@ -91,11 +91,11 @@ public final class fw1 implements ValueAnimator.AnimatorUpdateListener {
                 int i10 = ChatActivityEnterView.X7;
                 chatActivityEnterView.C2.setTransformToSeekbar(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 if (!chatActivityEnterView.d1) {
-                    ka9 ka9Var = chatActivityEnterView.i1;
+                    na9 na9Var = chatActivityEnterView.i1;
                     if (!chatActivityEnterView.J1) {
                         f = chatActivityEnterView.C2.getTransformToSeekbarProgressStep3();
                     }
-                    ka9Var.setAlpha(f);
+                    na9Var.setAlpha(f);
                     chatActivityEnterView.i1.invalidate();
                 }
                 chatActivityEnterView.Y0();

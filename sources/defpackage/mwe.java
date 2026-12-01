@@ -1,19 +1,17 @@
 package defpackage;
-public abstract class mwe {
-    public static nmc a(Class cls) {
-        try {
-            Object newInstance = cls.getDeclaredConstructor(null).newInstance(null);
-            newInstance.getClass();
-            return (nmc) newInstance;
-        } catch (IllegalAccessException e) {
-            aw9.g("Cannot create an instance of ", cls, e);
-            return null;
-        } catch (InstantiationException e2) {
-            aw9.g("Cannot create an instance of ", cls, e2);
-            return null;
-        } catch (NoSuchMethodException e3) {
-            aw9.g("Cannot create an instance of ", cls, e3);
-            return null;
+public final class mwe implements gv7 {
+    public static final mwe a = new Object();
+
+    static {
+        nsb.z(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, new kqd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

@@ -3,38 +3,47 @@ package defpackage;
 import java.util.ArrayList;
 public final class kg6 implements Runnable {
     public final byte a;
-    public final og6 b;
-    public final ArrayList c;
+    public final pg6 b;
+    public final og6 c;
 
-    public kg6(og6 og6Var, ArrayList arrayList, byte b) {
+    public kg6(pg6 pg6Var, og6 og6Var, byte b) {
         this.a = b;
-        this.b = og6Var;
-        this.c = arrayList;
+        this.b = pg6Var;
+        this.c = og6Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        ArrayList arrayList = this.c;
-        og6 og6Var = this.b;
+        og6 og6Var = this.c;
+        pg6 pg6Var = this.b;
         switch (b) {
             case 0:
-                ArrayList arrayList2 = og6Var.b;
-                arrayList2.addAll(arrayList);
-                for (int i = 0; i < arrayList2.size(); i++) {
-                    ng6 ng6Var = (ng6) arrayList2.get(i);
-                    og6Var.a.k(ng6Var.a, ng6Var);
+                ArrayList arrayList = pg6Var.J;
+                arrayList.remove(og6Var);
+                pg6Var.K.l(og6Var.a);
+                if (arrayList.isEmpty()) {
+                    pg6.s();
                 }
-                gl.d3(new kg6(og6Var, arrayList, (byte) 1));
+                nr7.e().k(284, new Object[0]);
+                return;
+            case 1:
+                ArrayList arrayList2 = pg6Var.J;
+                arrayList2.remove(og6Var);
+                pg6Var.K.l(og6Var.a);
+                if (arrayList2.isEmpty()) {
+                    pg6.s();
+                }
+                nr7.e().k(284, new Object[0]);
                 return;
             default:
-                og6Var.J.addAll(arrayList);
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    ng6 ng6Var2 = (ng6) arrayList.get(i2);
-                    og6Var.K.k(ng6Var2.a, ng6Var2);
+                ArrayList arrayList3 = pg6Var.J;
+                arrayList3.remove(og6Var);
+                pg6Var.K.l(og6Var.a);
+                if (arrayList3.isEmpty()) {
+                    pg6.s();
                 }
-                og6.q();
-                kr7.e().k(284, new Object[0]);
+                nr7.e().k(284, new Object[0]);
                 return;
         }
     }

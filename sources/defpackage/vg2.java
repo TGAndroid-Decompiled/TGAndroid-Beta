@@ -2,13 +2,13 @@ package defpackage;
 
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class vg2 implements lf5 {
-    public final rf5 a;
+public final class vg2 implements mf5 {
+    public final sf5 a;
     public final eh2 b;
 
-    public vg2(eh2 eh2Var, rf5 rf5Var) {
+    public vg2(eh2 eh2Var, sf5 sf5Var) {
         this.b = eh2Var;
-        this.a = rf5Var;
+        this.a = sf5Var;
     }
 
     @Override

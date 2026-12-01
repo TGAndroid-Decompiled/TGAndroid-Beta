@@ -1,17 +1,14 @@
 package defpackage;
-public final class a0f implements dv7 {
-    public static final a0f a = new Object();
 
-    static {
-        ksb.z(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, new hqd(1)), 2)), 4)), 5)), 6)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
+import java.math.RoundingMode;
+public abstract class a0f {
+    public static int a(long j, long j2) {
+        if (j > 0 && j2 > 0) {
+            long b0 = jhc.b0(j, 8000000L, j2, RoundingMode.HALF_UP);
+            if (b0 > 0 && b0 <= 2147483647L) {
+                return (int) b0;
+            }
         }
-        throw new ClassCastException();
+        return -2147483647;
     }
 }

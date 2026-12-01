@@ -1,3 +1,4 @@
 package defpackage;
-public final class bkd extends k9d implements okd {
+public abstract class bkd {
+    public static final jpf a = new jpf((byte) 19);
 }

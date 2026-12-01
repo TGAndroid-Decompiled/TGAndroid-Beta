@@ -1,52 +1,13 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class n29 extends c4 {
-    public static final Parcelable.Creator<n29> CREATOR = new bfd((byte) 28);
-    public final q29 a;
-    public final f61 b;
+import java.util.LinkedHashMap;
+public abstract class n29 {
+    public static final LinkedHashMap a;
 
-    public n29(String str, int i) {
-        t1f.h(str);
-        try {
-            this.a = q29.a(str);
-            try {
-                this.b = f61.a(i);
-            } catch (e61 e) {
-                throw new IllegalArgumentException(e);
-            }
-        } catch (p29 e2) {
-            throw new IllegalArgumentException(e2);
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof n29) {
-            n29 n29Var = (n29) obj;
-            if (this.a.equals(n29Var.a) && this.b.equals(n29Var.b)) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
-
-    public final String toString() {
-        return m00.j("PublicKeyCredentialParameters{\n type=", String.valueOf(this.a), ", \n algorithm=", String.valueOf(this.b), "\n }");
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u3f.r(parcel, 20293);
-        this.a.getClass();
-        u3f.l(parcel, 2, "public-key");
-        u3f.i(parcel, 3, Integer.valueOf(this.b.a.a()));
-        u3f.s(parcel, r);
+    static {
+        z18[] z18VarArr = {new z18(y54.UNKNOWN_ERR, new i1((byte) 26)), new z18(y54.ABORT_ERR, new i1((byte) 0)), new z18(y54.ATTESTATION_NOT_PRIVATE_ERR, new i1((byte) 16)), new z18(y54.CONSTRAINT_ERR, new i1((byte) 1)), new z18(y54.DATA_ERR, new i1((byte) 3)), new z18(y54.INVALID_STATE_ERR, new i1((byte) 10)), new z18(y54.ENCODING_ERR, new i1((byte) 4)), new z18(y54.NETWORK_ERR, new i1((byte) 12)), new z18(y54.NOT_ALLOWED_ERR, new i1((byte) 14)), new z18(y54.NOT_SUPPORTED_ERR, new i1((byte) 17)), new z18(y54.SECURITY_ERR, new i1((byte) 22)), new z18(y54.TIMEOUT_ERR, new i1((byte) 24))};
+        LinkedHashMap linkedHashMap = new LinkedHashMap(bo6.b(12));
+        bo6.d(linkedHashMap, z18VarArr);
+        a = linkedHashMap;
     }
 }

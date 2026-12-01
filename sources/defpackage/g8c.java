@@ -1,109 +1,49 @@
 package defpackage;
 
-import android.net.Uri;
-import android.util.Log;
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.net.HttpURLConnection;
-import java.net.URI;
-import org.json.JSONArray;
-import org.json.JSONTokener;
-public final class g8c extends Thread {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final ihc d;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+import androidx.recyclerview.widget.RecyclerView;
+public final class g8c extends oc9 {
+    public final u8c a;
 
-    public g8c(String str, String str2, String str3, ihc ihcVar) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = ihcVar;
+    public g8c(u8c u8cVar) {
+        this.a = u8cVar;
     }
 
     @Override
-    public final void run() {
-        HttpURLConnection httpURLConnection;
-        Integer num;
-        String str;
-        ihc ihcVar = this.d;
-        String str2 = this.c;
-        boolean z = false;
-        String str3 = null;
-        try {
-            httpURLConnection = (HttpURLConnection) new URI(("https://translate.googleapis.com/translate_a/single?client=gtx&sl=" + Uri.encode(this.a) + "&tl=" + Uri.encode(this.b) + "&dt=t&ie=UTF-8&oe=UTF-8&otf=1&ssel=0&tsel=0&kc=7&dt=at&dt=bd&dt=ex&dt=ld&dt=md&dt=qca&dt=rw&dt=rm&dt=ss&q=") + str2).toURL().openConnection();
-        } catch (Exception e) {
-            e = e;
-            httpURLConnection = null;
+    public final void a(RecyclerView recyclerView, int i) {
+        u8c u8cVar = this.a;
+        f8c f8cVar = u8cVar.C1;
+        if (i == 0) {
+            u8cVar.B1 = false;
+        } else if (i != 2) {
+            return;
         }
-        try {
-            httpURLConnection.setRequestMethod("GET");
-            httpURLConnection.setRequestProperty("User-Agent", r8c.N1[(int) Math.round(Math.random() * 5.0d)]);
-            httpURLConnection.setRequestProperty("Content-Type", "application/json");
-            StringBuilder sb = new StringBuilder();
-            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(httpURLConnection.getInputStream(), zk1.a));
-            while (true) {
-                int read = bufferedReader.read();
-                if (read == -1) {
-                    break;
-                }
-                sb.append((char) read);
-            }
-            bufferedReader.close();
-            JSONArray jSONArray = new JSONArray(new JSONTokener(sb.toString()));
-            JSONArray jSONArray2 = jSONArray.getJSONArray(0);
-            try {
-                str = jSONArray.getString(2);
-            } catch (Exception unused) {
-                str = null;
-            }
-            if (str != null && str.contains("-")) {
-                str.substring(0, str.indexOf("-"));
-            }
-            String str4 = "";
-            for (int i = 0; i < jSONArray2.length(); i++) {
-                String string = jSONArray2.getJSONArray(i).getString(0);
-                if (string != null && !string.equals("null")) {
-                    str4 = str4 + string;
-                }
-            }
-            if (str2.length() > 0 && str2.charAt(0) == '\n') {
-                str4 = "\n" + str4;
-            }
-            gl.d3(new f8c(ihcVar, str4, (byte) 0));
-        } catch (Exception e2) {
-            e = e2;
-            try {
-                StringBuilder sb2 = new StringBuilder();
-                sb2.append("failed to translate a text ");
-                if (httpURLConnection != null) {
-                    num = Integer.valueOf(httpURLConnection.getResponseCode());
-                } else {
-                    num = null;
-                }
-                sb2.append(num);
-                sb2.append(" ");
-                if (httpURLConnection != null) {
-                    str3 = httpURLConnection.getResponseMessage();
-                }
-                sb2.append(str3);
-                Log.e("translate", sb2.toString());
-            } catch (IOException e3) {
-                e3.printStackTrace();
-            }
-            e.printStackTrace();
-            if (httpURLConnection != null) {
-                try {
-                    if (httpURLConnection.getResponseCode() == 429) {
-                        z = true;
-                    }
-                } catch (Exception unused2) {
-                    gl.d3(new v45(ihcVar, (byte) 7));
-                    return;
-                }
-            }
-            gl.d3(new x78((byte) 23, ihcVar, z));
+        if (u8cVar.A0(false) > 0.0f && u8cVar.A0(false) < gl.M(96.0f) && f8cVar.canScrollVertically(1) && u8cVar.D0()) {
+            u8cVar.B1 = true;
+            f8cVar.A0(0, (int) u8cVar.A0(false), null);
         }
+    }
+
+    @Override
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        float f;
+        u8c u8cVar = this.a;
+        u8cVar.b.invalidate();
+        boolean canScrollVertically = u8cVar.C1.canScrollVertically(1);
+        View view = u8cVar.G1;
+        Boolean bool = u8cVar.M1;
+        if (bool != null && bool.booleanValue() == canScrollVertically) {
+            return;
+        }
+        u8cVar.M1 = Boolean.valueOf(canScrollVertically);
+        view.animate().cancel();
+        ViewPropertyAnimator animate = view.animate();
+        if (canScrollVertically) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        yo8.t(animate.alpha(f), q53.h, 320L);
     }
 }

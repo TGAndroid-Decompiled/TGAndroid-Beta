@@ -1,18 +1,18 @@
 package defpackage;
 
 import java.util.List;
-public final class w53 implements hjb {
-    public static final p51 c = new p51(new b41((byte) 3), bo7.b);
-    public final or5 a;
+public final class w53 implements kjb {
+    public static final p51 c = new p51(new b41((byte) 3), co7.b);
+    public final pr5 a;
     public final long[] b;
 
-    public w53(defpackage.zd9 r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.w53.<init>(zd9):void");
+    public w53(defpackage.ce9 r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.w53.<init>(ce9):void");
     }
 
     @Override
     public final int h(long j) {
-        int b = ghc.b(this.b, j, false);
+        int b = jhc.b(this.b, j, false);
         if (b < this.a.size()) {
             return b;
         }
@@ -27,18 +27,18 @@ public final class w53 implements hjb {
         } else {
             z = false;
         }
-        u1f.f(z);
+        x1f.f(z);
         return this.b[i];
     }
 
     @Override
     public final List w(long j) {
-        int f = ghc.f(this.b, j, false);
+        int f = jhc.f(this.b, j, false);
         if (f == -1) {
-            mr5 mr5Var = or5.b;
-            return zd9.e;
+            nr5 nr5Var = pr5.b;
+            return ce9.e;
         }
-        return (or5) this.a.get(f);
+        return (pr5) this.a.get(f);
     }
 
     @Override

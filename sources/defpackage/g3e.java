@@ -1,14 +1,17 @@
 package defpackage;
+public final class g3e implements gv7 {
+    public static final g3e a = new Object();
 
-import android.os.IInterface;
-public interface g3e extends IInterface {
-    boolean getBooleanFlagValue(String str, boolean z, int i);
+    static {
+        nsb.z(nsb.r(uud.class, nsb.v(nsb.r(uud.class, nsb.v(nsb.r(uud.class, nsb.v(nsb.r(uud.class, new mtd(1)), 2)), 3)), 4)));
+    }
 
-    int getIntFlagValue(String str, int i, int i2);
-
-    long getLongFlagValue(String str, long j, int i);
-
-    String getStringFlagValue(String str, String str2, int i);
-
-    void init(ao5 ao5Var);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

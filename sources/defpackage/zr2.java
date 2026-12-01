@@ -6,7 +6,7 @@ import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
-public final class zr2 implements k19 {
+public final class zr2 implements n19 {
     public final byte a;
     public final Object b;
     public final Object c;
@@ -29,12 +29,12 @@ public final class zr2 implements k19 {
                 ir2 ir2Var = (ir2) obj;
                 return ir2Var.f.X(new dn2(ir2Var, (as2) obj2));
             case 1:
-                return new ti5((Context) obj2, (String) obj);
+                return new ui5((Context) obj2, (String) obj);
             default:
                 ik4 ik4Var = (ik4) obj2;
                 Context context = (Context) obj;
                 String d = ik4Var.d();
-                s29 s29Var = (s29) ik4Var.d.a(s29.class);
+                v29 v29Var = (v29) ik4Var.d.a(v29.class);
                 ?? obj3 = new Object();
                 int i = Build.VERSION.SDK_INT;
                 if (i >= 24) {

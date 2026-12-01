@@ -1,26 +1,37 @@
 package defpackage;
-public final class qod extends ikd {
-    public final transient Object[] h;
-    public final transient boolean n;
-    public final transient boolean r;
 
-    public qod(int i, Object[] objArr) {
+import java.util.Iterator;
+public final class qod extends gld {
+    public final transient wod h;
+    public final transient tod n;
+
+    public qod(wod wodVar, tod todVar) {
         super((byte) 0);
-        this.h = objArr;
-        this.n = i;
-        this.r = true;
+        this.h = wodVar;
+        this.n = todVar;
     }
 
     @Override
-    public final Object get(int i) {
-        wcf.a(i, this.r ? 1 : 0);
-        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
-        obj.getClass();
-        return obj;
+    public final boolean contains(Object obj) {
+        if (this.h.get(obj) != null) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final int h(Object[] objArr) {
+        return this.n.h(objArr);
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return this.n.listIterator(0);
     }
 
     @Override
     public final int size() {
-        return this.r ? 1 : 0;
+        this.h.getClass();
+        return 1;
     }
 }

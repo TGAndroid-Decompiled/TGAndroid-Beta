@@ -1,21 +1,18 @@
 package defpackage;
 
-import android.view.View;
 import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class n4c extends pb9 {
-    public final p4c c;
+public final class n4c extends ka {
+    public final w4c d;
 
-    public n4c(p4c p4cVar) {
-        this.c = p4cVar;
+    public n4c(w4c w4cVar) {
+        this.d = w4cVar;
     }
 
     @Override
-    public final boolean D(vc9 vc9Var) {
-        int i = vc9Var.f;
-        if (i != 3 && i != 2) {
+    public final boolean D(yc9 yc9Var) {
+        int i = yc9Var.f;
+        if (i != 0 && i != 3) {
             return false;
         }
         return true;
@@ -23,102 +20,68 @@ public final class n4c extends pb9 {
 
     @Override
     public final int b() {
-        p4c p4cVar = this.c;
-        if (p4cVar.o0) {
-            return 0;
-        }
-        return p4cVar.n0;
+        return this.d.b.size() + 1;
     }
 
     @Override
     public final int d(int i) {
-        p4c p4cVar = this.c;
-        if (i != p4cVar.k0 && i != p4cVar.h0) {
-            if (i >= p4cVar.i0 && i < p4cVar.j0) {
-                return 2;
-            }
-            if (i >= p4cVar.l0 && i < p4cVar.m0) {
-                return 3;
-            }
-            return 0;
+        if (i == b() - 1) {
+            return 2;
         }
-        return 1;
+        return ((o4c) this.d.b.get(i)).a;
     }
 
     @Override
-    public final void t(vc9 vc9Var, int i) {
+    public final void f() {
+        this.d.c = b();
+        super.f();
+    }
+
+    @Override
+    public final void t(defpackage.yc9 r21, int r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.n4c.t(yc9, int):void");
+    }
+
+    @Override
+    public final yc9 x(ViewGroup viewGroup, int i) {
         boolean z;
         int i2;
-        boolean z2;
-        View view = vc9Var.a;
-        p4c p4cVar = this.c;
-        t4c t4cVar = p4cVar.w0;
-        if (d(i) == 1) {
-            m85 m85Var = (m85) view;
-            if (i == p4cVar.h0) {
-                m85Var.setText(ue6.M0(2131743643, null));
+        int i3;
+        int i4;
+        w4c w4cVar = this.d;
+        if (i != 0 && i != 3) {
+            if (i == 2) {
+                m4c m4cVar = new m4c(this, w4cVar.getParentActivity());
+                w4cVar.F0 = m4cVar;
+                return new yc9(m4cVar);
             }
-            if (i == p4cVar.k0) {
-                m85Var.setText(ue6.M0(2131745476, null));
-            }
+            sm4 sm4Var = new sm4(viewGroup.getContext(), null);
+            sm4Var.setViewType(24);
+            sm4Var.setIsSingleCell(true);
+            sm4Var.x = true;
+            return new yc9(sm4Var);
         }
-        if (d(i) == 2) {
-            b3c b3cVar = (b3c) view;
-            b3cVar.setTopic((TLRPC.TL_forumTopic) p4cVar.f0.get(i - p4cVar.i0));
-            if (i != p4cVar.j0 - 1) {
-                z2 = true;
+        t4c t4cVar = new t4c(w4cVar, viewGroup.getContext(), false);
+        if (i == 3) {
+            i2 = ((e) w4cVar).currentAccount;
+            boolean x = ogc.x(fg7.s1(i2).X1(Long.valueOf(-w4cVar.a)));
+            t4cVar.setForumIcon(rq4.e(oq4.k[0], ""));
+            if (!x) {
+                i3 = 2131753051;
             } else {
-                z2 = false;
+                i3 = 2131753053;
             }
-            b3cVar.d = z2;
-        }
-        if (d(i) == 3) {
-            z77 z77Var = (z77) p4cVar.g0.get(i - p4cVar.l0);
-            q4c q4cVar = (q4c) view;
-            if (i != p4cVar.m0 - 1) {
-                z = true;
+            t4cVar.setTitleOverride(ve6.M0(i3, null));
+            if (!x) {
+                i4 = 2131753052;
             } else {
-                z = false;
+                i4 = 2131753054;
             }
-            q4cVar.b5 = z;
-            i2 = ((e) t4cVar).currentAccount;
-            long b2 = z77.b2(i2, z77Var.k, true, false);
-            if (b2 == 0) {
-                b2 = 1;
-            }
-            TLRPC.TL_forumTopic f = t4cVar.s.f(t4cVar.a, b2);
-            if (f == null) {
-                zd4.b("cant find topic " + b2);
-                return;
-            }
-            q4cVar.g0(f, z77.B0(z77Var.k), z77Var, false, false);
-            q4cVar.setTopicIcon(f);
+            t4cVar.setCustomMessage(ve6.M0(i4, null));
         }
-    }
-
-    @Override
-    public final vc9 x(ViewGroup viewGroup, int i) {
-        FrameLayout frameLayout;
-        boolean z;
-        t4c t4cVar = this.c.w0;
-        if (i != 1) {
-            if (i != 2) {
-                if (i == 3) {
-                    ?? q4cVar = new q4c(t4cVar, viewGroup.getContext(), true);
-                    z = ((e) t4cVar).inPreviewMode;
-                    q4cVar.l0 = z;
-                    frameLayout = q4cVar;
-                } else {
-                    kk4.j("unsupported view type");
-                    return null;
-                }
-            } else {
-                frameLayout = new b3c(viewGroup.getContext());
-            }
-        } else {
-            frameLayout = new m85(viewGroup.getContext(), null);
-        }
-        frameLayout.setLayoutParams(new hc9(-1, -2));
-        return new vc9(frameLayout);
+        z = ((e) w4cVar).inPreviewMode;
+        t4cVar.l0 = z;
+        t4cVar.setArchivedPullAnimation(w4cVar.x);
+        return new yc9(t4cVar);
     }
 }

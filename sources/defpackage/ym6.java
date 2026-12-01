@@ -1,28 +1,34 @@
 package defpackage;
 
-import android.view.View;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 public final class ym6 implements Runnable {
-    public final in6 a;
+    public final byte a;
+    public final jn6 b;
+    public final TLRPC.TL_chatInviteExported c;
+    public final TLRPC.TL_error d;
+    public final TLObject e;
+    public final boolean f;
 
-    public ym6(in6 in6Var) {
-        this.a = in6Var;
+    public ym6(jn6 jn6Var, TLRPC.TL_chatInviteExported tL_chatInviteExported, TLRPC.TL_error tL_error, TLObject tLObject, boolean z, byte b) {
+        this.a = b;
+        this.b = jn6Var;
+        this.c = tL_chatInviteExported;
+        this.d = tL_error;
+        this.e = tLObject;
+        this.f = z;
     }
 
     @Override
     public final void run() {
-        in6 in6Var = this.a;
-        if (in6Var.b == null) {
-            return;
+        switch (this.a) {
+            case 0:
+                jn6 jn6Var = this.b;
+                jn6Var.getNotificationCenter().d(new ym6(jn6Var, this.c, this.d, this.e, this.f, (byte) 1));
+                return;
+            default:
+                this.b.g0(this.c, this.d, this.e, this.f);
+                return;
         }
-        for (int i = 0; i < in6Var.b.getChildCount(); i++) {
-            View childAt = in6Var.b.getChildAt(i);
-            if (childAt instanceof fn6) {
-                fn6 fn6Var = (fn6) childAt;
-                if (fn6Var.J) {
-                    fn6Var.b(fn6Var.n, fn6Var.r);
-                }
-            }
-        }
-        gl.e3(this, 500L);
     }
 }

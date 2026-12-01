@@ -1,15 +1,34 @@
 package defpackage;
+public abstract class ukd {
+    public static final Class a;
+    public static final boolean b;
 
-import android.os.SystemClock;
-public final class ukd {
-    public final byte a;
-
-    public final long a() {
-        switch (this.a) {
-            case 0:
-                return SystemClock.elapsedRealtimeNanos();
-            default:
-                return SystemClock.elapsedRealtime() * 1000000;
+    static {
+        Class<?> cls;
+        boolean z;
+        Class<?> cls2 = null;
+        try {
+            cls = Class.forName("libcore.io.Memory");
+        } catch (Throwable unused) {
+            cls = null;
         }
+        a = cls;
+        try {
+            cls2 = Class.forName("org.robolectric.Robolectric");
+        } catch (Throwable unused2) {
+        }
+        if (cls2 != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        b = z;
+    }
+
+    public static boolean a() {
+        if (a != null && !b) {
+            return true;
+        }
+        return false;
     }
 }

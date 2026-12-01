@@ -1,43 +1,44 @@
 package defpackage;
-
-import java.io.ByteArrayOutputStream;
-import java.util.zip.CRC32;
 public abstract class aod {
-    public static final byte[] a = {-119, 80, 78, 71, 13, 10, 26, 10};
+    public static final byte[] a = {0, 0, 0, 0, 16, 0, Byte.MIN_VALUE, 0, 0, -86, 0, 56, -101, 113};
+    public static final byte[] b = {0, 0, 33, 7, -45, 17, -122, 68, -56, -63, -54, 0, 0, 0};
 
-    public static long a(int i, byte[] bArr) {
-        return ((bArr[i] & 255) << 24) | ((bArr[i + 1] & 255) << 16) | ((bArr[i + 2] & 255) << 8) | (bArr[i + 3] & 255);
-    }
-
-    public static void b(long j, byte[] bArr, int i) {
-        bArr[i] = (byte) (j >>> 24);
-        bArr[i + 1] = (byte) (j >>> 16);
-        bArr[i + 2] = (byte) (j >>> 8);
-        bArr[i + 3] = (byte) j;
-    }
-
-    public static boolean c(int i, String str, byte[] bArr) {
-        for (int i2 = 0; i2 < 4; i2++) {
-            if (bArr[i + i2] != str.charAt(i2)) {
-                return false;
-            }
+    public static boolean a(ic3 ic3Var) {
+        m28 m28Var = new m28(8);
+        int i = x1d.a(ic3Var, m28Var).a;
+        if (i != 1380533830 && i != 1380333108) {
+            return false;
+        }
+        ic3Var.d(m28Var.a, 0, 4, false);
+        m28Var.N(0);
+        int m = m28Var.m();
+        if (m != 1463899717) {
+            ald.c("WavHeaderReader", "Unsupported form type: " + m);
+            return false;
         }
         return true;
     }
 
-    public static void d(ByteArrayOutputStream byteArrayOutputStream, String str, byte[] bArr, CRC32 crc32) {
-        byte[] bArr2 = new byte[8];
-        b(bArr.length, bArr2, 0);
-        for (int i = 0; i < 4; i++) {
-            bArr2[i + 4] = (byte) str.charAt(i);
+    public static x1d b(int i, ic3 ic3Var, m28 m28Var) {
+        x1d a2 = x1d.a(ic3Var, m28Var);
+        while (true) {
+            int i2 = a2.a;
+            if (i2 != i) {
+                m00.p(i2, "Ignoring unknown WAV chunk: ", "WavHeaderReader");
+                long j = a2.b;
+                long j2 = 8 + j;
+                if (j % 2 != 0) {
+                    j2 = 9 + j;
+                }
+                if (j2 <= 2147483647L) {
+                    ic3Var.l((int) j2, false);
+                    a2 = x1d.a(ic3Var, m28Var);
+                } else {
+                    throw p28.d("Chunk is too large (~2GB+) to skip; id: " + i2);
+                }
+            } else {
+                return a2;
+            }
         }
-        byteArrayOutputStream.write(bArr2, 0, 8);
-        byteArrayOutputStream.write(bArr, 0, bArr.length);
-        crc32.reset();
-        crc32.update(bArr2, 4, 4);
-        crc32.update(bArr, 0, bArr.length);
-        byte[] bArr3 = new byte[4];
-        b(crc32.getValue(), bArr3, 0);
-        byteArrayOutputStream.write(bArr3, 0, 4);
     }
 }

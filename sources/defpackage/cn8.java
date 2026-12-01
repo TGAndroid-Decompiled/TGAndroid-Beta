@@ -1,59 +1,66 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.os.SystemClock;
-public final class cn8 extends qb9 {
-    public final c45 f3;
-    public long g3;
-    public final in8 h3;
+import android.app.Activity;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stats;
+public final class cn8 extends zy0 {
+    public oec O1;
+    public final h6b P1;
+    public boolean Q1;
+    public int R1;
 
-    public cn8(in8 in8Var, Context context) {
-        super(context, null);
-        this.h3 = in8Var;
-        this.f3 = new c45(8);
+    public cn8(Activity activity, ysb ysbVar, TL_stats.TL_statsPollStats tL_statsPollStats) {
+        super(activity, null, true, false, 2, ysbVar);
+        o0(ctb.v0(ctb.a7, ysbVar));
+        this.w = true;
+        this.h = false;
+        this.B1 = false;
+        this.A1 = gl.M(12.0f);
+        this.P1 = v6b.f0(tL_statsPollStats.votes_graph, ve6.M0(2131746838, null), 2, false);
+        tb9 tb9Var = this.j1;
+        int i = this.s0;
+        tb9Var.setPadding(i, 0, i, gl.n);
+        this.j1.setClipToPadding(false);
+        this.j1.setSections(true);
+        r6 x = this.k1.x();
+        x.a(-1, 2131231275);
+        x.setTranslationX(-gl.M(5.0f));
+        this.O1.O(false);
+    }
+
+    public static int T0(int i, long j, int i2, y0 y0Var) {
+        TL_stats.TL_statsGetPollStats tL_statsGetPollStats = new TL_stats.TL_statsGetPollStats();
+        tL_statsGetPollStats.peer = fg7.s1(i).j1(j);
+        tL_statsGetPollStats.msg_id = i2;
+        return ConnectionsManager.getInstance(i).sendRequestTyped(tL_statsGetPollStats, new hc((byte) 0), new bn8(y0Var, (byte) 0));
     }
 
     @Override
-    public final boolean I0(float f) {
-        if (f >= this.h3.u1 + gl.m) {
-            return true;
-        }
-        return false;
+    public final sb9 B0(tb9 tb9Var) {
+        oec oecVar = new oec(tb9Var, getContext(), this.a, 0, true, new fw4(this, (byte) 29), this.H0);
+        this.O1 = oecVar;
+        oecVar.r = false;
+        return oecVar;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        in8 in8Var = this.h3;
-        if (in8Var.B1) {
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            long abs = Math.abs(this.g3 - elapsedRealtime);
-            if (abs > 17) {
-                abs = 16;
+    public final CharSequence E0() {
+        return ve6.M0(2131746839, null);
+    }
+
+    @Override
+    public final void l0() {
+        super.l0();
+        try {
+            int v0 = ctb.v0(ctb.a7, this.H0);
+            if (this.Q1 && v0 == this.R1) {
+                return;
             }
-            this.g3 = elapsedRealtime;
-            in8Var.z1 = rw6.d((float) abs, in8Var.A1, 1800.0f, in8Var.z1);
-            while (true) {
-                f = in8Var.z1;
-                float f2 = in8Var.A1 * 2.0f;
-                if (f < f2) {
-                    break;
-                }
-                in8Var.z1 = f - f2;
-            }
-            in8Var.y1.setTranslate(f, 0.0f);
-            in8Var.x1.setLocalMatrix(in8Var.y1);
-            l1();
-            invalidate();
+            this.Q1 = true;
+            this.R1 = v0;
+            o0(v0);
+        } catch (Exception e) {
+            ae4.g(e, true);
         }
-        super.dispatchDraw(canvas);
-        int measuredHeight = getMeasuredHeight() - gl.n;
-        int measuredWidth = getMeasuredWidth();
-        int measuredHeight2 = getMeasuredHeight();
-        c45 c45Var = this.f3;
-        c45Var.setBounds(0, measuredHeight, measuredWidth, measuredHeight2);
-        c45Var.b(zsb.v0(zsb.i5, this.o2));
-        c45Var.draw(canvas);
     }
 }

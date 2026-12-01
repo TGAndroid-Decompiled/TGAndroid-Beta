@@ -6,7 +6,7 @@ import java.lang.reflect.Array;
 import java.nio.charset.Charset;
 import java.nio.charset.CharsetEncoder;
 import java.util.ArrayList;
-public final class hd1 implements gu3 {
+public final class hd1 implements hu3 {
     public static final hd1 c = new hd1(new int[]{1, 2});
     public final byte a = 1;
     public final int[] b;
@@ -14,8 +14,8 @@ public final class hd1 implements gu3 {
     public hd1(String str, Charset charset) {
         int i;
         int i2;
-        fu3 fu3Var = new fu3(str, charset);
-        CharsetEncoder[] charsetEncoderArr = fu3Var.a;
+        gu3 gu3Var = new gu3(str, charset);
+        CharsetEncoder[] charsetEncoderArr = gu3Var.a;
         int i3 = 0;
         int i4 = -1;
         if (charsetEncoderArr.length == 1) {
@@ -32,34 +32,34 @@ public final class hd1 implements gu3 {
             return;
         }
         int length = str.length();
-        pj7[][] pj7VarArr = (pj7[][]) Array.newInstance(pj7.class, length + 1, charsetEncoderArr.length);
-        c(str, fu3Var, pj7VarArr, 0, null);
+        qj7[][] qj7VarArr = (qj7[][]) Array.newInstance(qj7.class, length + 1, charsetEncoderArr.length);
+        c(str, gu3Var, qj7VarArr, 0, null);
         for (int i5 = 1; i5 <= length; i5++) {
             for (int i6 = 0; i6 < charsetEncoderArr.length; i6++) {
-                pj7 pj7Var = pj7VarArr[i5][i6];
-                if (pj7Var != null && i5 < length) {
-                    c(str, fu3Var, pj7VarArr, i5, pj7Var);
+                qj7 qj7Var = qj7VarArr[i5][i6];
+                if (qj7Var != null && i5 < length) {
+                    c(str, gu3Var, qj7VarArr, i5, qj7Var);
                 }
             }
             for (int i7 = 0; i7 < charsetEncoderArr.length; i7++) {
-                pj7VarArr[i5 - 1][i7] = null;
+                qj7VarArr[i5 - 1][i7] = null;
             }
         }
         int i8 = Integer.MAX_VALUE;
         for (int i9 = 0; i9 < charsetEncoderArr.length; i9++) {
-            pj7 pj7Var2 = pj7VarArr[length][i9];
-            if (pj7Var2 != null && (i2 = pj7Var2.d) < i8) {
+            qj7 qj7Var2 = qj7VarArr[length][i9];
+            if (qj7Var2 != null && (i2 = qj7Var2.d) < i8) {
                 i4 = i9;
                 i8 = i2;
             }
         }
         if (i4 >= 0) {
             ArrayList arrayList = new ArrayList();
-            pj7 pj7Var3 = pj7VarArr[length][i4];
-            while (pj7Var3 != null) {
-                pj7 pj7Var4 = pj7Var3.c;
-                int i10 = pj7Var3.b;
-                char c2 = pj7Var3.a;
+            qj7 qj7Var3 = qj7VarArr[length][i4];
+            while (qj7Var3 != null) {
+                qj7 qj7Var4 = qj7Var3.c;
+                int i10 = qj7Var3.b;
+                char c2 = qj7Var3.a;
                 if (c2 == 1000) {
                     arrayList.add(0, 1000);
                 } else {
@@ -68,15 +68,15 @@ public final class hd1 implements gu3 {
                         arrayList.add(0, Integer.valueOf(bytes[length2] & 255));
                     }
                 }
-                if (pj7Var4 == null) {
+                if (qj7Var4 == null) {
                     i = 0;
                 } else {
-                    i = pj7Var4.b;
+                    i = qj7Var4.b;
                 }
                 if (i != i10) {
                     arrayList.add(0, Integer.valueOf(xk1.a(charsetEncoderArr[i10].charset()).a[0] + 256));
                 }
-                pj7Var3 = pj7Var4;
+                qj7Var3 = qj7Var4;
             }
             int size = arrayList.size();
             int[] iArr2 = new int[size];
@@ -87,15 +87,15 @@ public final class hd1 implements gu3 {
             this.b = iArr2;
             return;
         }
-        nmb.g(rw6.o("Failed to encode \"", str, "\""));
+        qmb.g(sw6.o("Failed to encode \"", str, "\""));
         throw null;
     }
 
-    public static void c(String str, fu3 fu3Var, pj7[][] pj7VarArr, int i, pj7 pj7Var) {
+    public static void c(String str, gu3 gu3Var, qj7[][] qj7VarArr, int i, qj7 qj7Var) {
         char charAt = str.charAt(i);
-        CharsetEncoder[] charsetEncoderArr = fu3Var.a;
+        CharsetEncoder[] charsetEncoderArr = gu3Var.a;
         int length = charsetEncoderArr.length;
-        int i2 = fu3Var.b;
+        int i2 = gu3Var.b;
         if (i2 >= 0 && (charAt == 65535 || charsetEncoderArr[i2].canEncode(String.valueOf(charAt)))) {
             length = i2 + 1;
         } else {
@@ -103,11 +103,11 @@ public final class hd1 implements gu3 {
         }
         while (i2 < length) {
             if (charAt == 65535 || charsetEncoderArr[i2].canEncode(String.valueOf(charAt))) {
-                pj7 pj7Var2 = new pj7(charAt, fu3Var, i2, pj7Var);
-                pj7[] pj7VarArr2 = pj7VarArr[i + 1];
-                pj7 pj7Var3 = pj7VarArr2[i2];
-                if (pj7Var3 == null || pj7Var3.d > pj7Var2.d) {
-                    pj7VarArr2[i2] = pj7Var2;
+                qj7 qj7Var2 = new qj7(charAt, gu3Var, i2, qj7Var);
+                qj7[] qj7VarArr2 = qj7VarArr[i + 1];
+                qj7 qj7Var3 = qj7VarArr2[i2];
+                if (qj7Var3 == null || qj7Var3.d > qj7Var2.d) {
+                    qj7VarArr2[i2] = qj7Var2;
                 }
             }
             i2++;
@@ -122,11 +122,11 @@ public final class hd1 implements gu3 {
                 if (b(i)) {
                     return iArr[i] - 256;
                 }
-                te6.j(nf4.o(i, "value at ", " is not an ECI but a character"));
+                ue6.j(of4.o(i, "value at ", " is not an ECI but a character"));
                 return 0;
             }
         }
-        dt3.g(String.valueOf(i));
+        et3.g(String.valueOf(i));
         return 0;
     }
 
@@ -142,7 +142,7 @@ public final class hd1 implements gu3 {
                 return false;
             }
         }
-        dt3.g(String.valueOf(i));
+        et3.g(String.valueOf(i));
         return false;
     }
 
@@ -159,14 +159,14 @@ public final class hd1 implements gu3 {
                         }
                         return (char) i2;
                     }
-                    dt3.g(String.valueOf(i));
+                    et3.g(String.valueOf(i));
                     return (char) 0;
                 }
-                te6.j(nf4.o(i, "value at ", " is not a character but an ECI"));
+                ue6.j(of4.o(i, "value at ", " is not a character but an ECI"));
                 return (char) 0;
             }
         }
-        dt3.g(String.valueOf(i));
+        et3.g(String.valueOf(i));
         return (char) 0;
     }
 
@@ -178,16 +178,16 @@ public final class hd1 implements gu3 {
                 for (int i2 : this.b) {
                     if (i == i2) {
                         if (i == 4 && !"content".equalsIgnoreCase(icon.j().getScheme())) {
-                            te6.h(icon, "Unsupported URI scheme for: ");
+                            ue6.h(icon, "Unsupported URI scheme for: ");
                             return;
                         }
                         return;
                     }
                 }
-                te6.j(jm9.j(i, "Custom icon type is not allowed: "));
+                ue6.j(mm9.j(i, "Custom icon type is not allowed: "));
                 return;
             }
-            nmb.g("Custom icon does not have a backing IconCompat");
+            qmb.g("Custom icon does not have a backing IconCompat");
         }
     }
 
@@ -205,13 +205,13 @@ public final class hd1 implements gu3 {
                     sb.append(charAt(i));
                     i++;
                 } else {
-                    te6.j(nf4.o(i, "value at ", " is not a character but an ECI"));
+                    ue6.j(of4.o(i, "value at ", " is not a character but an ECI"));
                     return null;
                 }
             }
             return sb;
         }
-        dt3.g(String.valueOf(i));
+        et3.g(String.valueOf(i));
         return null;
     }
 

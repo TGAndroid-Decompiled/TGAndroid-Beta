@@ -1,161 +1,465 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.opengl.GLES20;
-import java.util.ArrayList;
-public final class esb {
-    public final int[] A;
-    public final int[] B;
-    public Bitmap C;
-    public final boolean D;
-    public final fsb E;
-    public final ArrayList a;
-    public long b;
-    public float c;
-    public boolean d;
-    public final Runnable e;
-    public Runnable f;
-    public float g;
-    public float h;
-    public final float i;
-    public final float j;
-    public final float k;
-    public final float l;
-    public final float m;
-    public boolean n;
-    public final boolean o;
-    public final float[] p;
-    public final float[] q;
-    public final Matrix r;
+import android.content.Context;
+import android.content.res.Resources;
+import android.graphics.Point;
+import android.graphics.SurfaceTexture;
+import android.os.Looper;
+import android.view.TextureView;
+import android.view.View;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.messenger.voip.OrientationHelper;
+import org.telegram.messenger.voip.VoIPService;
+import org.webrtc.EglBase;
+import org.webrtc.Logging;
+import org.webrtc.RendererCommon;
+import org.webrtc.ThreadUtils;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
+public class esb extends TextureView implements TextureView.SurfaceTextureListener, VideoSink, RendererCommon.RendererEvents {
+    public boolean E;
+    public int F;
+    public csb G;
+    public int H;
+    public VideoSink I;
+    public Runnable J;
+    public int K;
+    public boolean L;
+    public final String a;
+    public final vrc b;
+    public final dsb c;
+    public RendererCommon.RendererEvents d;
+    public int e;
+    public int f;
+    public int h;
+    public int n;
+    public boolean r;
     public int s;
-    public final int t;
-    public final int u;
-    public int v;
     public int w;
-    public float x;
-    public final float y;
-    public int z;
+    public boolean x;
+    public boolean y;
 
-    public esb(defpackage.fsb r32, java.util.ArrayList r33, java.lang.Runnable r34) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.esb.<init>(fsb, java.util.ArrayList, java.lang.Runnable):void");
+    public esb(Context context) {
+        super(context);
+        ?? obj = new Object();
+        RendererCommon.ScalingType scalingType = RendererCommon.ScalingType.SCALE_ASPECT_BALANCED;
+        obj.a = vrc.a(scalingType);
+        obj.b = vrc.a(scalingType);
+        this.b = obj;
+        String resourceName = getResourceName();
+        this.a = resourceName;
+        this.c = new dsb(resourceName);
+        setSurfaceTextureListener(this);
     }
 
-    public static void b(Canvas canvas, yc2 yc2Var, int i, float f, float f2) {
-        float f3;
-        canvas.save();
-        if (yc2Var.a()) {
-            f3 = yc2Var.getAlpha();
-        } else {
-            f3 = 1.0f;
+    private String getResourceName() {
+        try {
+            return getResources().getResourceEntryName(getId());
+        } catch (Resources.NotFoundException unused) {
+            return "";
         }
-        canvas.translate(f, f2);
-        boolean z = true;
-        yc2Var.setInvalidatesParent(true);
-        if (i == 0) {
-            yc2Var.A1(f3, canvas, true);
-        } else if (i == 1) {
-            yc2Var.h1(canvas, f3);
-        } else if (i == 2) {
-            if (yc2Var.getCurrentPosition() == null || (yc2Var.getCurrentPosition().l & 1) != 0) {
-                z = false;
-            }
-            yc2Var.Q0(f3, canvas, z);
-        } else if (yc2Var.getCurrentPosition() == null || (yc2Var.getCurrentPosition().l & 1) != 0) {
-            yc2Var.q1(canvas, f3, null);
-            yc2Var.V0(canvas, f3);
-        }
-        yc2Var.setInvalidatesParent(false);
-        canvas.restore();
     }
 
     public final void a() {
-        try {
-            GLES20.glDeleteBuffers(2, this.B, 0);
-        } catch (Exception e) {
-            zd4.g(e, true);
-        }
-        fsb fsbVar = this.E;
-        int i = fsbVar.x;
-        if (i != 0) {
-            try {
-                GLES20.glDeleteProgram(i);
-            } catch (Exception e2) {
-                zd4.g(e2, true);
+        dsb dsbVar = this.c;
+        synchronized (dsbVar.c) {
+            d1 d1Var = dsbVar.d;
+            if (d1Var != null) {
+                d1Var.postAtFrontOfQueue(new soc(dsbVar, (byte) 1));
             }
-            fsbVar.x = 0;
         }
-        try {
-            GLES20.glDeleteTextures(1, this.A, 0);
-        } catch (Exception e3) {
-            zd4.g(e3, true);
+        dsbVar.a = false;
+        this.c.P = false;
+    }
+
+    public final void b(EglBase.Context context, RendererCommon.RendererEvents rendererEvents) {
+        c(context, rendererEvents, EglBase.CONFIG_PLAIN, new tpc());
+    }
+
+    public final void c(EglBase.Context context, RendererCommon.RendererEvents rendererEvents, int[] iArr, tpc tpcVar) {
+        ThreadUtils.checkIsOnMainThread();
+        this.d = rendererEvents;
+        this.e = 0;
+        this.f = 0;
+        dsb dsbVar = this.c;
+        dsbVar.getClass();
+        ThreadUtils.checkIsOnMainThread();
+        dsbVar.M = this;
+        synchronized (dsbVar.N) {
+            dsbVar.P = false;
+            dsbVar.Q = 0;
+            dsbVar.R = 0;
+            dsbVar.S = 0;
         }
-        Runnable runnable = this.f;
-        if (runnable != null) {
-            hsb.b(runnable);
-            this.f = null;
+        dsbVar.b(context, iArr, tpcVar);
+    }
+
+    public final void d() {
+        int i;
+        int i2;
+        if (this.L) {
+            i = OrientationHelper.cameraOrientation;
+        } else {
+            i = 0;
+        }
+        boolean z = this.y;
+        if (z) {
+            i = 360 - i;
+        }
+        int i3 = -i;
+        if (this.L) {
+            int i4 = this.F;
+            if (i4 == 1) {
+                if (z) {
+                    i2 = 90;
+                } else {
+                    i2 = -90;
+                }
+            } else if (i4 == 3) {
+                if (z) {
+                    i2 = 270;
+                } else {
+                    i2 = -270;
+                }
+            }
+            i3 += i2;
+        }
+        this.c.i(i3);
+        this.c.h(this.y);
+    }
+
+    public final void e() {
+        dsb dsbVar = this.c;
+        dsbVar.c("Releasing.");
+        CountDownLatch countDownLatch = new CountDownLatch(1);
+        synchronized (dsbVar.c) {
+            d1 d1Var = dsbVar.d;
+            if (d1Var == null) {
+                dsbVar.c("Already released");
+            } else {
+                d1Var.postAtFrontOfQueue(new roc(dsbVar, countDownLatch, (byte) 0));
+                dsbVar.d.post(new roc(dsbVar, dsbVar.d.getLooper(), (byte) 1));
+                dsbVar.d = null;
+                ThreadUtils.awaitUninterruptibly(countDownLatch);
+                synchronized (dsbVar.y) {
+                    VideoFrame videoFrame = dsbVar.E;
+                    if (videoFrame != null) {
+                        videoFrame.release();
+                        dsbVar.E = null;
+                    }
+                }
+                dsbVar.c("Releasing done.");
+            }
+        }
+        csb csbVar = this.G;
+        if (csbVar != null) {
+            csbVar.stop();
         }
     }
 
-    public final void c() {
-        Matrix matrix = this.r;
-        float[] fArr = this.q;
-        matrix.getValues(fArr);
-        float f = fArr[0];
-        float[] fArr2 = this.p;
-        fArr2[0] = f;
-        fArr2[1] = fArr[3];
-        fArr2[2] = fArr[6];
-        fArr2[3] = fArr[1];
-        fArr2[4] = fArr[4];
-        fArr2[5] = fArr[7];
-        fArr2[6] = fArr[2];
-        fArr2[7] = fArr[5];
-        fArr2[8] = fArr[8];
-        this.n = false;
+    public final void f() {
+        View view;
+        float f;
+        float f2;
+        float min;
+        if (this.G != null && this.e != 0 && this.f != 0 && (view = (View) getParent()) != null) {
+            int orientation = this.G.getOrientation();
+            float measuredWidth = getMeasuredWidth();
+            float measuredHeight = getMeasuredHeight();
+            float measuredWidth2 = view.getMeasuredWidth();
+            float measuredHeight2 = view.getMeasuredHeight();
+            if (orientation != 90 && orientation != 270) {
+                f2 = measuredWidth;
+                f = measuredHeight;
+            } else {
+                f = measuredWidth;
+                f2 = measuredHeight;
+            }
+            float f3 = f2 / measuredWidth;
+            float f4 = f / measuredHeight;
+            if (f2 < f) {
+                min = Math.max(f3, f4);
+            } else {
+                min = Math.min(f3, f4);
+            }
+            float f5 = f2 * min;
+            float f6 = f * min;
+            if (Math.abs((f5 / f6) - (measuredWidth2 / measuredHeight2)) < 0.1f) {
+                min *= Math.max(measuredWidth2 / f5, measuredHeight2 / f6);
+            }
+            if (orientation == 270) {
+                orientation = -90;
+            }
+            animate().scaleX(min).scaleY(min).rotation(-orientation).setDuration(180L).start();
+        }
     }
 
-    public esb(fsb fsbVar, Matrix matrix, Bitmap bitmap, Runnable runnable, Runnable runnable2) {
-        this.E = fsbVar;
-        this.a = new ArrayList();
-        this.b = -1L;
-        this.c = 0.0f;
-        this.d = true;
-        this.g = 0.0f;
-        this.h = 0.0f;
-        this.i = 0.0f;
-        this.j = 0.0f;
-        this.k = gl.p;
-        this.l = 1.5f;
-        this.m = 1.15f;
-        this.n = true;
-        this.o = false;
-        this.p = new float[9];
-        this.q = new float[9];
-        Matrix matrix2 = new Matrix();
-        this.r = matrix2;
-        this.y = (float) (Math.random() * 2.0d);
-        this.A = new int[1];
-        this.B = new int[2];
-        this.D = true;
-        float[] fArr = {0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f};
-        matrix.mapPoints(fArr);
-        this.i = fArr[0];
-        this.j = fArr[1];
-        this.t = (int) wye.a(fArr[2], fArr[3], fArr[6], fArr[7]);
-        this.u = (int) wye.a(fArr[4], fArr[5], fArr[6], fArr[7]);
-        this.o = true;
-        matrix2.set(matrix);
-        c();
-        this.e = runnable;
-        this.f = runnable2;
-        this.l = 4.0f;
-        this.c = -0.1f;
-        this.C = bitmap;
+    public final void g() {
+        ThreadUtils.checkIsOnMainThread();
+        if (this.r && this.e != 0 && this.f != 0 && getWidth() != 0 && getHeight() != 0) {
+            float width = getWidth() / getHeight();
+            int i = this.e;
+            int i2 = this.f;
+            if (i / i2 > width) {
+                i = (int) (i2 * width);
+            } else {
+                i2 = (int) (i2 / width);
+            }
+            int min = Math.min(getWidth(), i);
+            int min2 = Math.min(getHeight(), i2);
+            StringBuilder sb = new StringBuilder("updateSurfaceSize. Layout size: ");
+            sb.append(getWidth());
+            sb.append("x");
+            sb.append(getHeight());
+            sb.append(", frame size: ");
+            sb.append(this.e);
+            sb.append("x");
+            et2.v(sb, this.f, ", requested surface size: ", min, "x");
+            sb.append(min2);
+            sb.append(", old surface size: ");
+            sb.append(this.s);
+            sb.append("x");
+            sb.append(this.w);
+            String sb2 = sb.toString();
+            Logging.d("TextureViewRenderer", this.a + ": " + sb2);
+            if (min == this.s && min2 == this.w) {
+                return;
+            }
+            this.s = min;
+            this.w = min2;
+            return;
+        }
+        this.w = 0;
+        this.s = 0;
     }
 
-    public esb(defpackage.fsb r11, android.view.View r12, float r13, java.lang.Runnable r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.esb.<init>(fsb, android.view.View, float, java.lang.Runnable):void");
+    public final void h() {
+        int i;
+        int i2;
+        int i3 = this.n;
+        if (i3 != 0 && (i = this.h) != 0) {
+            if (this.E) {
+                if (this.L) {
+                    if (this.F == 0) {
+                        i = i3;
+                        i3 = i;
+                    }
+                } else {
+                    int i4 = this.K;
+                    if (i4 != 0 && i4 != 180 && i4 != -180) {
+                        i2 = i3;
+                    } else {
+                        i2 = i;
+                    }
+                    if (i4 != 0 && i4 != 180 && i4 != -180) {
+                        i3 = i;
+                    }
+                    i = i2;
+                }
+            } else {
+                int i5 = this.K - OrientationHelper.cameraOrientation;
+                if (i5 != 0 && i5 != 180 && i5 != -180) {
+                    i = this.n;
+                } else {
+                    i = this.h;
+                }
+                if (i5 != 0 && i5 != 180 && i5 != -180) {
+                    i3 = this.h;
+                } else {
+                    i3 = this.n;
+                }
+            }
+            if (this.e != i || this.f != i3) {
+                synchronized (this.c.N) {
+                    Runnable runnable = this.J;
+                    if (runnable != null) {
+                        gl.r(runnable);
+                    }
+                    zs zsVar = new zs(this, i, i3, (byte) 16);
+                    this.J = zsVar;
+                    if (Thread.currentThread() == Looper.getMainLooper().getThread()) {
+                        zsVar.run();
+                    } else {
+                        gl.d3(zsVar);
+                    }
+                }
+            }
+        }
+    }
+
+    @Override
+    public void onFirstFrameRendered() {
+        RendererCommon.RendererEvents rendererEvents = this.d;
+        if (rendererEvents != null) {
+            rendererEvents.onFirstFrameRendered();
+        }
+    }
+
+    @Override
+    public final void onFrame(VideoFrame videoFrame) {
+        this.c.onFrame(videoFrame);
+    }
+
+    @Override
+    public final void onFrameResolutionChanged(int r9, int r10, int r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.esb.onFrameResolutionChanged(int, int, int):void");
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        Point b;
+        ThreadUtils.checkIsOnMainThread();
+        if (!this.x && this.E) {
+            h();
+        }
+        int i3 = this.H;
+        vrc vrcVar = this.b;
+        boolean z = this.x;
+        if (i3 > 0) {
+            b = vrcVar.b(z, View.MeasureSpec.makeMeasureSpec(Math.min(i3, View.MeasureSpec.getSize(i)), View.MeasureSpec.getMode(i)), View.MeasureSpec.makeMeasureSpec(Math.min(this.H, View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)), this.e, this.f);
+        } else {
+            b = vrcVar.b(z, i, i2, this.e, this.f);
+        }
+        setMeasuredDimension(b.x, b.y);
+        if (this.e != 0 && this.f != 0) {
+            dsb dsbVar = this.c;
+            float measuredWidth = getMeasuredWidth() / getMeasuredHeight();
+            if (dsbVar.G != measuredWidth) {
+                synchronized (dsbVar.F) {
+                    dsbVar.G = measuredWidth;
+                }
+            }
+        }
+        g();
+    }
+
+    @Override
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        ThreadUtils.checkIsOnMainThread();
+        this.w = 0;
+        this.s = 0;
+        g();
+        this.c.onSurfaceTextureAvailable(surfaceTexture, i, i2);
+    }
+
+    @Override
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        VideoSink videoSink = this.I;
+        if (videoSink instanceof VoIPService.ProxyVideoSink) {
+            VoIPService.ProxyVideoSink proxyVideoSink = (VoIPService.ProxyVideoSink) videoSink;
+            proxyVideoSink.removeTarget(this);
+            proxyVideoSink.removeBackground(this);
+        }
+        this.c.onSurfaceTextureDestroyed(surfaceTexture);
+        return true;
+    }
+
+    @Override
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        this.s = i;
+        this.w = i2;
+        this.c.onSurfaceTextureSizeChanged(surfaceTexture, i, i2);
+    }
+
+    @Override
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        this.c.getClass();
+    }
+
+    public void setBackgroundRenderer(TextureView textureView) {
+        if (!mb6.e(512)) {
+            return;
+        }
+        if (textureView == null) {
+            ThreadUtils.checkIsOnMainThread();
+            this.c.f(null, true);
+            return;
+        }
+        textureView.setSurfaceTextureListener(new xu5(this, (byte) 4));
+    }
+
+    public void setEnableHardwareScaler(boolean z) {
+        ThreadUtils.checkIsOnMainThread();
+        this.r = z;
+        g();
+    }
+
+    public void setFpsReduction(float f) {
+        this.c.g(f);
+    }
+
+    public void setIsCamera(boolean z) {
+        this.x = z;
+        if (!z) {
+            csb csbVar = new csb(this);
+            this.G = csbVar;
+            csbVar.start();
+        }
+    }
+
+    public void setMaxTextureSize(int i) {
+        this.H = i;
+    }
+
+    public void setMirror(boolean z) {
+        if (this.y != z) {
+            this.y = z;
+            if (this.E) {
+                d();
+            } else {
+                this.c.h(z);
+            }
+            g();
+            requestLayout();
+        }
+    }
+
+    public void setParentSink(VideoSink videoSink) {
+        this.I = videoSink;
+    }
+
+    public void setRotateTextureWithScreen(boolean z) {
+        if (this.E != z) {
+            this.E = z;
+            requestLayout();
+        }
+    }
+
+    @Override
+    public void setRotation(float f) {
+        super.setRotation(f);
+    }
+
+    @Override
+    public void setRotationX(float f) {
+        super.setRotationX(f);
+    }
+
+    @Override
+    public void setRotationY(float f) {
+        super.setRotationY(f);
+    }
+
+    public void setScalingType(RendererCommon.ScalingType scalingType) {
+        ThreadUtils.checkIsOnMainThread();
+        vrc vrcVar = this.b;
+        vrcVar.getClass();
+        vrcVar.a = vrc.a(scalingType);
+        vrcVar.b = vrc.a(scalingType);
+        requestLayout();
+    }
+
+    public void setScreenRotation(int i) {
+        this.F = i;
+        d();
+        h();
+    }
+
+    public void setUseCameraRotation(boolean z) {
+        if (this.L != z) {
+            this.L = z;
+            d();
+            h();
+        }
     }
 }

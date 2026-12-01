@@ -38,7 +38,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 public class za1 extends e {
     public boolean E;
-    public qua F;
+    public tua F;
     public float G;
     public final PointF[] H;
     public final PointF[] I;
@@ -55,16 +55,16 @@ public class za1 extends e {
     public String T;
     public final byte U;
     public boolean V;
-    public eo3 W;
+    public fo3 W;
     public kf0 X;
     public final byte Y;
     public ValueAnimator Z;
-    public li4 a;
+    public mi4 a;
     public float a0;
     public xa1 b;
     public float b0;
     public TextView c;
-    public qua c0;
+    public tua c0;
     public CameraView d;
     public float d0;
     public final HandlerThread e;
@@ -119,7 +119,7 @@ public class za1 extends e {
         if (e0()) {
             Utilities.e.c(new ra1(this, (byte) 7));
         }
-        int o = sja.o();
+        int o = vja.o();
         if (o != 0) {
             if (o != 1) {
                 this.U = (byte) 40;
@@ -166,7 +166,7 @@ public class za1 extends e {
         if (activity == null) {
             return null;
         }
-        va1 va1Var = new va1(activity, new wn5[]{new ActionBarLayout(activity, false)}, i, ya1Var);
+        va1 va1Var = new va1(activity, new xn5[]{new ActionBarLayout(activity, false)}, i, ya1Var);
         va1Var.v0(false);
         gl.j3(va1Var, false);
         gl.p3(va1Var, -16777216, false, null);
@@ -194,7 +194,7 @@ public class za1 extends e {
             cameraView.setUseMaxPreview(true);
             this.d.setOptimizeForBarcode(true);
             this.d.setDelegate(new ng0(this, (byte) 27));
-            ((ViewGroup) this.fragmentView).addView(this.d, 0, rxe.c(-1.0f, -1));
+            ((ViewGroup) this.fragmentView).addView(this.d, 0, uxe.c(-1.0f, -1));
             if (this.Y == 0 && (textView = this.h) != null) {
                 this.d.addView(textView);
             }
@@ -207,19 +207,19 @@ public class za1 extends e {
         boolean z = this.E;
         a aVar = this.actionBar;
         byte b = this.Y;
-        jy7 jy7Var = null;
+        my7 my7Var = null;
         if (z) {
             aVar.L(-1, false);
             this.actionBar.K(-1, false);
             this.actionBar.setTitleColor(-1);
         } else if (b == 0) {
-            xtb.l(aVar, 1, zsb.z6, null);
-            xtb.l(this.actionBar, 3, zsb.u8, null);
-            xtb.l(this.actionBar, 5, zsb.A8, null);
+            aub.l(aVar, 1, ctb.z6, null);
+            aub.l(this.actionBar, 3, ctb.u8, null);
+            aub.l(this.actionBar, 5, ctb.A8, null);
         } else {
-            aVar.L(zsb.w0(null, zsb.z6, false), false);
-            this.actionBar.K(zsb.w0(null, zsb.u8, false), false);
-            this.actionBar.setTitleColor(zsb.w0(null, zsb.A8, false));
+            aVar.L(ctb.w0(null, ctb.z6, false), false);
+            this.actionBar.K(ctb.w0(null, ctb.u8, false), false);
+            this.actionBar.setTitleColor(ctb.w0(null, ctb.A8, false));
         }
         this.actionBar.setCastShadows(false);
         if (!gl.P1() && !e0()) {
@@ -227,7 +227,7 @@ public class za1 extends e {
             if (aVar2.J && aVar2.w == null) {
                 View view = new View(aVar2.getContext());
                 aVar2.w = view;
-                xtb.h(zsb.x8, aVar2.K0, view);
+                aub.h(ctb.x8, aVar2.K0, view);
                 aVar2.addView(aVar2.w);
                 FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) aVar2.w.getLayoutParams();
                 layoutParams.height = aVar2.getStatusBarInset();
@@ -251,9 +251,9 @@ public class za1 extends e {
         }
         a aVar3 = this.actionBar;
         if (b == 0) {
-            int i = zsb.d6;
-            xtb.h(i, null, aVar3);
-            xtb.h(i, null, this.fragmentView);
+            int i = ctb.d6;
+            aub.h(i, null, aVar3);
+            aub.h(i, null, this.fragmentView);
         } else {
             aVar3.setBackgroundDrawable(null);
             this.actionBar.setAddToContainer(false);
@@ -264,7 +264,7 @@ public class za1 extends e {
             wa1Var.addView(this.actionBar);
         }
         if (b == 2 || b == 3) {
-            this.actionBar.setTitle(ue6.M0(2131753870, null));
+            this.actionBar.setTitle(ve6.M0(2131753870, null));
         }
         Paint paint2 = new Paint(1);
         paint2.setPathEffect(j96.c());
@@ -277,9 +277,9 @@ public class za1 extends e {
         TextView textView = new TextView(context);
         this.c = textView;
         if (b == 3) {
-            textView.setTextColor(zsb.w0(null, zsb.D6, false));
+            textView.setTextColor(ctb.w0(null, ctb.D6, false));
         } else {
-            xtb.X(textView, zsb.D6, null);
+            aub.X(textView, ctb.D6, null);
         }
         this.c.setGravity(1);
         this.c.setTextSize(1, 16.0f);
@@ -290,14 +290,14 @@ public class za1 extends e {
         this.h.setGravity(81);
         this.h.setAlpha(0.0f);
         if (b == 0) {
-            this.b.setText(ue6.M0(2131747189, null));
-            this.c.setText(ue6.M0(2131747188, null));
-            xtb.X(this.b, zsb.G6, null);
+            this.b.setText(ve6.M0(2131747189, null));
+            this.c.setText(ve6.M0(2131747188, null));
+            aub.X(this.b, ctb.G6, null);
             this.h.setTypeface(Typeface.MONOSPACE);
         } else {
             if (b != 1 && b != 3) {
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ue6.M0(2131753873, null));
-                String[] strArr = {ue6.M0(2131753878, null), ue6.M0(2131753868, null)};
+                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ve6.M0(2131753873, null));
+                String[] strArr = {ve6.M0(2131753878, null), ve6.M0(2131753868, null)};
                 int i2 = 0;
                 for (int i3 = 2; i2 < i3; i3 = 2) {
                     String spannableStringBuilder2 = spannableStringBuilder.toString();
@@ -310,8 +310,8 @@ public class za1 extends e {
                     this.b.setMovementMethod(new cl((byte) 0));
                     spannableStringBuilder.replace(indexOf2, indexOf2 + 1, (CharSequence) " ");
                     spannableStringBuilder.replace(indexOf, i4, (CharSequence) " ");
-                    spannableStringBuilder.setSpan(new gdc(strArr[i2], 0), i4, indexOf2, 33);
-                    spannableStringBuilder.setSpan(new zcc(gl.o()), i4, indexOf2, 33);
+                    spannableStringBuilder.setSpan(new jdc(strArr[i2], 0), i4, indexOf2, 33);
+                    spannableStringBuilder.setSpan(new cdc(gl.o()), i4, indexOf2, 33);
                     i2++;
                 }
                 this.b.setLinkTextColor(-1);
@@ -320,7 +320,7 @@ public class za1 extends e {
                 this.b.setPadding(0, 0, 0, 0);
                 this.b.setText(spannableStringBuilder);
             } else {
-                this.b.setText(ue6.M0(2131753870, null));
+                this.b.setText(ve6.M0(2131753870, null));
             }
             this.b.setTextColor(-1);
             if (b == 3) {
@@ -328,26 +328,26 @@ public class za1 extends e {
             }
             this.h.setTextSize(1, 16.0f);
             this.h.setPadding(gl.M(10.0f), 0, gl.M(10.0f), gl.M(10.0f));
-            jy7Var = null;
-            this.h.setText(ue6.M0(2131753872, null));
+            my7Var = null;
+            this.h.setText(ve6.M0(2131753872, null));
             wa1Var.addView(this.h);
             ImageView imageView = new ImageView(context);
             this.w = imageView;
             imageView.setScaleType(ImageView.ScaleType.CENTER);
             this.w.setImageResource(2131232648);
-            this.w.setBackgroundDrawable(zsb.K(gl.M(60.0f), 587202559));
+            this.w.setBackgroundDrawable(ctb.K(gl.M(60.0f), 587202559));
             wa1Var.addView(this.w);
             this.w.setOnClickListener(new f91(this, (byte) 2));
         }
         Activity parentActivity = getParentActivity();
         if (parentActivity instanceof LaunchActivity) {
-            jy7Var = ((LaunchActivity) parentActivity).t1;
+            my7Var = ((LaunchActivity) parentActivity).t1;
         }
-        if (jy7Var != null && this.a == null) {
-            li4 li4Var = new li4(jy7Var, (byte) 20);
-            jy7Var.b.add(li4Var);
-            jy7Var.a();
-            this.a = li4Var;
+        if (my7Var != null && this.a == null) {
+            mi4 mi4Var = new mi4(my7Var, (byte) 20);
+            my7Var.b.add(mi4Var);
+            my7Var.a();
+            this.a = mi4Var;
         }
         this.fragmentView.setKeepScreenOn(true);
         return this.fragmentView;
@@ -371,26 +371,26 @@ public class za1 extends e {
         if (e0()) {
             return arrayList;
         }
-        arrayList.add(new ztb(this.b, 256, (Class[]) null, (Paint) null, (Drawable[]) null, (ytb) null, zsb.G6));
-        arrayList.add(new ztb(this.c, 256, (Class[]) null, (Paint) null, (Drawable[]) null, (ytb) null, zsb.D6));
+        arrayList.add(new cub(this.b, 256, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, ctb.G6));
+        arrayList.add(new cub(this.c, 256, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, ctb.D6));
         return arrayList;
     }
 
-    public final u07 k0(Size size, int i, int i2, int i3, Bitmap bitmap) {
-        u07 u07Var;
+    public final v07 k0(Size size, int i, int i2, int i3, Bitmap bitmap) {
+        v07 v07Var;
         RectF rectF;
         kf0 kf0Var;
         float f;
         float f2;
         int i4;
-        u07 u07Var2;
+        v07 v07Var2;
         int i5;
         int i6;
-        ql6 ql6Var;
+        rl6 rl6Var;
         ?? r5;
         String str;
-        un3 un3Var;
-        u07 u07Var3 = null;
+        vn3 vn3Var;
+        v07 v07Var3 = null;
         try {
             rectF = new RectF();
             kf0Var = this.X;
@@ -398,29 +398,29 @@ public class za1 extends e {
             f2 = Float.MAX_VALUE;
             i4 = 0;
         } catch (Throwable unused) {
-            u07Var = u07Var3;
+            v07Var = v07Var3;
         }
         try {
             if (kf0Var != null && kf0Var.b.k()) {
                 if (bitmap != null) {
-                    un3Var = new un3((byte) 4);
+                    vn3Var = new vn3((byte) 4);
                     int width = bitmap.getWidth();
                     int height = bitmap.getHeight();
-                    un3Var.d = bitmap;
-                    bd0 bd0Var = (bd0) un3Var.b;
+                    vn3Var.d = bitmap;
+                    bd0 bd0Var = (bd0) vn3Var.b;
                     bd0Var.a = width;
                     bd0Var.b = height;
                     i5 = bitmap.getWidth();
                     i6 = bitmap.getHeight();
                 } else {
-                    un3Var = new un3((byte) 4);
+                    vn3Var = new vn3((byte) 4);
                     ByteBuffer wrap = ByteBuffer.wrap(null);
                     int width2 = size.getWidth();
                     int height2 = size.getHeight();
                     if (wrap != null) {
                         if (wrap.capacity() >= width2 * height2) {
-                            un3Var.c = wrap;
-                            bd0 bd0Var2 = (bd0) un3Var.b;
+                            vn3Var.c = wrap;
+                            bd0 bd0Var2 = (bd0) vn3Var.b;
                             bd0Var2.a = width2;
                             bd0Var2.b = height2;
                             i5 = size.getWidth();
@@ -432,7 +432,7 @@ public class za1 extends e {
                         throw new IllegalArgumentException("Null image data supplied.");
                     }
                 }
-                SparseArray h = this.X.h(un3Var);
+                SparseArray h = this.X.h(vn3Var);
                 if (h.size() > 0) {
                     jf0 jf0Var = (jf0) h.valueAt(0);
                     String str2 = jf0Var.b;
@@ -440,7 +440,7 @@ public class za1 extends e {
                     r5 = j0(pointArr, i5, i6);
                     if (pointArr.length == 0) {
                         rectF = null;
-                        u07Var2 = null;
+                        v07Var2 = null;
                         str = str2;
                     } else {
                         int length = pointArr.length;
@@ -448,33 +448,33 @@ public class za1 extends e {
                         float f4 = Float.MAX_VALUE;
                         while (i4 < length) {
                             Point point = pointArr[i4];
-                            u07 u07Var4 = u07Var3;
+                            v07 v07Var4 = v07Var3;
                             f2 = Math.min(f2, point.x);
                             f = Math.max(f, point.x);
                             f4 = Math.min(f4, point.y);
                             f3 = Math.max(f3, point.y);
                             i4++;
-                            u07Var3 = u07Var4;
+                            v07Var3 = v07Var4;
                         }
-                        u07Var2 = u07Var3;
+                        v07Var2 = v07Var3;
                         rectF.set(f2, f4, f, f3);
                         str = str2;
                     }
                 } else {
-                    u07Var2 = null;
+                    v07Var2 = null;
                     if (bitmap != null) {
                         Bitmap d0 = d0(bitmap);
                         bitmap.recycle();
-                        un3 un3Var2 = new un3((byte) 4);
+                        vn3 vn3Var2 = new vn3((byte) 4);
                         int width3 = d0.getWidth();
                         int height3 = d0.getHeight();
-                        un3Var2.d = d0;
-                        bd0 bd0Var3 = (bd0) un3Var2.b;
+                        vn3Var2.d = d0;
+                        bd0 bd0Var3 = (bd0) vn3Var2.b;
                         bd0Var3.a = width3;
                         bd0Var3.b = height3;
                         i5 = d0.getWidth();
                         i6 = d0.getHeight();
-                        SparseArray h2 = this.X.h(un3Var2);
+                        SparseArray h2 = this.X.h(vn3Var2);
                         if (h2.size() > 0) {
                             jf0 jf0Var2 = (jf0) h2.valueAt(0);
                             String str3 = jf0Var2.b;
@@ -501,16 +501,16 @@ public class za1 extends e {
                         } else {
                             Bitmap f0 = f0(d0);
                             d0.recycle();
-                            un3 un3Var3 = new un3((byte) 4);
+                            vn3 vn3Var3 = new vn3((byte) 4);
                             int width4 = f0.getWidth();
                             int height4 = f0.getHeight();
-                            un3Var3.d = f0;
-                            bd0 bd0Var4 = (bd0) un3Var3.b;
+                            vn3Var3.d = f0;
+                            bd0 bd0Var4 = (bd0) vn3Var3.b;
                             bd0Var4.a = width4;
                             bd0Var4.b = height4;
                             int width5 = d0.getWidth();
                             int height5 = d0.getHeight();
-                            SparseArray h3 = this.X.h(un3Var3);
+                            SparseArray h3 = this.X.h(vn3Var3);
                             if (h3.size() > 0) {
                                 jf0 jf0Var3 = (jf0) h3.valueAt(0);
                                 String str4 = jf0Var3.b;
@@ -541,49 +541,49 @@ public class za1 extends e {
                             }
                         }
                     }
-                    u07 u07Var5 = u07Var2;
-                    r5 = u07Var5;
-                    str = u07Var5;
+                    v07 v07Var5 = v07Var2;
+                    r5 = v07Var5;
+                    str = v07Var5;
                 }
             } else {
-                u07Var2 = null;
+                v07Var2 = null;
                 if (this.W != null) {
                     if (bitmap != null) {
                         int[] iArr = new int[bitmap.getWidth() * bitmap.getHeight()];
                         bitmap.getPixels(iArr, 0, bitmap.getWidth(), 0, 0, bitmap.getWidth(), bitmap.getHeight());
-                        ql6Var = new k69(bitmap.getWidth(), bitmap.getHeight(), iArr);
+                        rl6Var = new n69(bitmap.getWidth(), bitmap.getHeight(), iArr);
                         int width6 = bitmap.getWidth();
                         i6 = bitmap.getHeight();
                         i5 = width6;
                     } else {
-                        qj8 qj8Var = new qj8(size.getWidth(), size.getHeight(), i, i2, i3, i3);
+                        sj8 sj8Var = new sj8(size.getWidth(), size.getHeight(), i, i2, i3, i3);
                         i5 = size.getWidth();
                         i6 = size.getHeight();
-                        ql6Var = qj8Var;
+                        rl6Var = sj8Var;
                     }
-                    un3 A = this.W.A(new ni2(new u07(ql6Var), (byte) 9));
-                    cj9[] cj9VarArr = (cj9[]) A.b;
+                    vn3 A = this.W.A(new ni2(new v07(rl6Var), (byte) 9));
+                    fj9[] fj9VarArr = (fj9[]) A.b;
                     String str5 = (String) A.c;
-                    if (cj9VarArr.length == 0) {
+                    if (fj9VarArr.length == 0) {
                         r5 = null;
                         rectF = null;
                     } else {
                         float f9 = Float.MIN_VALUE;
                         float f10 = Float.MAX_VALUE;
-                        for (cj9 cj9Var : cj9VarArr) {
-                            float f11 = cj9Var.a;
-                            float f12 = cj9Var.b;
+                        for (fj9 fj9Var : fj9VarArr) {
+                            float f11 = fj9Var.a;
+                            float f12 = fj9Var.b;
                             f2 = Math.min(f2, f11);
-                            f = Math.max(f, cj9Var.a);
+                            f = Math.max(f, fj9Var.a);
                             f10 = Math.min(f10, f12);
                             f9 = Math.max(f9, f12);
                         }
                         rectF.set(f2, f10, f, f9);
-                        if (cj9VarArr.length == 4) {
+                        if (fj9VarArr.length == 4) {
                             r5 = new PointF[4];
                             for (int i7 = 0; i7 < 4; i7++) {
-                                cj9 cj9Var2 = cj9VarArr[i7];
-                                r5[i7] = new PointF(cj9Var2.a / i5, cj9Var2.b / i6);
+                                fj9 fj9Var2 = fj9VarArr[i7];
+                                r5[i7] = new PointF(fj9Var2.a / i5, fj9Var2.b / i6);
                             }
                         } else {
                             r5 = null;
@@ -593,19 +593,19 @@ public class za1 extends e {
                 } else {
                     i5 = 1;
                     i6 = 1;
-                    u07 u07Var52 = u07Var2;
-                    r5 = u07Var52;
-                    str = u07Var52;
+                    v07 v07Var52 = v07Var2;
+                    r5 = v07Var52;
+                    str = v07Var52;
                 }
             }
             if (TextUtils.isEmpty(str)) {
                 gl.d3(new ra1(this, (byte) 8));
-                return u07Var2;
+                return v07Var2;
             } else if (this.Y == 2 && !str.startsWith("tg://login?token=")) {
                 gl.d3(new ra1(this, (byte) 8));
-                return u07Var2;
+                return v07Var2;
             } else {
-                u07 u07Var6 = new u07((byte) 13);
+                v07 v07Var6 = new v07((byte) 13);
                 if (rectF != null) {
                     float M = gl.M(25.0f);
                     float M2 = gl.M(15.0f);
@@ -614,14 +614,14 @@ public class za1 extends e {
                     float f14 = i6;
                     rectF.set(rectF.left / f13, rectF.top / f14, rectF.right / f13, rectF.bottom / f14);
                 }
-                u07Var6.d = r5;
-                u07Var6.c = rectF;
-                u07Var6.b = str;
-                return u07Var6;
+                v07Var6.d = r5;
+                v07Var6.c = rectF;
+                v07Var6.b = str;
+                return v07Var6;
             }
         } catch (Throwable unused2) {
             gl.d3(new ra1(this, (byte) 8));
-            return u07Var;
+            return v07Var;
         }
     }
 
@@ -642,7 +642,7 @@ public class za1 extends e {
         if (i2 == -1 && i == 11 && intent != null && intent.getData() != null) {
             try {
                 Point c1 = gl.c1();
-                u07 k0 = k0(null, 0, 0, 0, hq5.G(null, intent.getData(), c1.x, c1.y, true));
+                v07 k0 = k0(null, 0, 0, 0, iq5.G(null, intent.getData(), c1.x, c1.y, true));
                 if (k0 != null) {
                     ya1 ya1Var = this.O;
                     if (ya1Var != null) {
@@ -651,7 +651,7 @@ public class za1 extends e {
                     finishFragment();
                 }
             } catch (Throwable th) {
-                zd4.g(th, true);
+                ae4.g(th, true);
             }
         }
     }
@@ -665,11 +665,11 @@ public class za1 extends e {
             this.d = null;
         }
         this.e.quitSafely();
-        li4 li4Var = this.a;
-        if (li4Var != null) {
-            jy7 jy7Var = (jy7) li4Var.b;
-            if (jy7Var.b.remove(li4Var)) {
-                jy7Var.a();
+        mi4 mi4Var = this.a;
+        if (mi4Var != null) {
+            my7 my7Var = (my7) mi4Var.b;
+            if (my7Var.b.remove(mi4Var)) {
+                my7Var.a();
             }
             this.a = null;
         }

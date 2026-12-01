@@ -28,11 +28,11 @@ public final class xy implements View.OnClickListener {
                 fz fzVar = (fz) obj;
                 e S = LaunchActivity.S();
                 if (S != null) {
-                    if (!lgc.C(j)) {
+                    if (!ogc.C(j)) {
                         Bundle bundle = new Bundle();
                         if (j > 0) {
                             bundle.putLong("user_id", j);
-                            if (j == yfc.h(fzVar.a).e()) {
+                            if (j == bgc.h(fzVar.a).e()) {
                                 bundle.putBoolean("my_profile", true);
                             }
                         } else {
@@ -64,33 +64,33 @@ public final class xy implements View.OnClickListener {
                 yk3Var.finishPreviewFragment();
                 return;
             case 2:
-                m05 m05Var = (m05) obj;
+                n05 n05Var = (n05) obj;
                 e S2 = LaunchActivity.S();
                 if (S2 != null) {
-                    m05Var.dismiss();
+                    n05Var.dismiss();
                     S2.presentFragment(ProfileActivity.P2(j));
                     return;
                 }
                 return;
             case 3:
-                lz5 lz5Var = (lz5) obj;
-                lz5Var.dismiss();
+                mz5 mz5Var = (mz5) obj;
+                mz5Var.dismiss();
                 TLRPC.TL_messages_importChatInvite tL_messages_importChatInvite = new TLRPC.TL_messages_importChatInvite();
-                tL_messages_importChatInvite.hash = lz5Var.i1;
-                ConnectionsManager.getInstance(lz5Var.a).sendRequestTyped(tL_messages_importChatInvite, null, new wx4(lz5Var, this.b, tL_messages_importChatInvite, (byte) 1), 2);
+                tL_messages_importChatInvite.hash = mz5Var.i1;
+                ConnectionsManager.getInstance(mz5Var.a).sendRequestTyped(tL_messages_importChatInvite, null, new xx4(mz5Var, this.b, tL_messages_importChatInvite, (byte) 1), 2);
                 return;
             case 4:
-                ua8 ua8Var = (ua8) obj;
+                xa8 xa8Var = (xa8) obj;
                 Bundle bundle2 = new Bundle();
                 if (j >= 0) {
                     bundle2.putLong("user_id", j);
                 } else {
                     bundle2.putLong("chat_id", -j);
                 }
-                ua8Var.z0.L(new ProfileActivity(bundle2, null));
+                xa8Var.z0.L(new ProfileActivity(bundle2, null));
                 return;
             default:
-                ((ea9) obj).f.a(Long.valueOf(j));
+                ((ha9) obj).f.a(Long.valueOf(j));
                 return;
         }
     }

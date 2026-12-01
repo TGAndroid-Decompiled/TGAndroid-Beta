@@ -1,76 +1,48 @@
 package defpackage;
 
 import java.util.Map;
-public final class shd extends n3 {
-    public final Object b;
-    public int c;
-    public final oq2 d;
+import java.util.Set;
+public abstract class shd implements bpd {
+    public transient ofd a;
+    public transient e3 b;
 
-    public shd(oq2 oq2Var, int i) {
-        super((byte) 2, false);
-        this.d = oq2Var;
-        Object[] objArr = oq2Var.d;
-        objArr.getClass();
-        this.b = objArr[i];
-        this.c = i;
+    public final Map a() {
+        e3 e3Var = this.b;
+        if (e3Var == null) {
+            uhd uhdVar = (uhd) this;
+            e3 e3Var2 = new e3(uhdVar, uhdVar.c, (byte) 2);
+            this.b = e3Var2;
+            return e3Var2;
+        }
+        return e3Var;
     }
 
-    public final void a() {
-        int i = this.c;
-        Object obj = this.b;
-        oq2 oq2Var = this.d;
-        if (i != -1 && i < oq2Var.size()) {
-            int i2 = this.c;
-            Object[] objArr = oq2Var.d;
-            objArr.getClass();
-            if (vbf.a(obj, objArr[i2])) {
-                return;
-            }
+    public final Set b() {
+        ofd ofdVar = this.a;
+        if (ofdVar == null) {
+            uhd uhdVar = (uhd) this;
+            ofd ofdVar2 = new ofd(uhdVar, uhdVar.c);
+            this.a = ofdVar2;
+            return ofdVar2;
         }
-        Object obj2 = oq2.w;
-        this.c = oq2Var.s(obj);
+        return ofdVar;
     }
 
-    @Override
-    public final Object getKey() {
-        return this.b;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof bpd)) {
+            return false;
+        }
+        return a().equals(((shd) ((bpd) obj)).a());
     }
 
-    @Override
-    public final Object getValue() {
-        oq2 oq2Var = this.d;
-        Map m = oq2Var.m();
-        if (m != null) {
-            return m.get(this.b);
-        }
-        a();
-        int i = this.c;
-        if (i == -1) {
-            return null;
-        }
-        Object[] objArr = oq2Var.e;
-        objArr.getClass();
-        return objArr[i];
+    public final int hashCode() {
+        return ((oq2) ((e3) a()).d).hashCode();
     }
 
-    @Override
-    public final Object setValue(Object obj) {
-        oq2 oq2Var = this.d;
-        Map m = oq2Var.m();
-        Object obj2 = this.b;
-        if (m != null) {
-            return m.put(obj2, obj);
-        }
-        a();
-        int i = this.c;
-        if (i == -1) {
-            oq2Var.put(obj2, obj);
-            return null;
-        }
-        Object[] objArr = oq2Var.e;
-        objArr.getClass();
-        Object obj3 = objArr[i];
-        objArr[i] = obj;
-        return obj3;
+    public final String toString() {
+        return ((oq2) ((e3) a()).d).toString();
     }
 }

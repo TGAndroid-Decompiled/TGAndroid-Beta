@@ -1,59 +1,159 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-public final class qmb extends a0b {
-    public Paint[] r;
-    public final byte s;
-    public final boolean w;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.view.View;
+import com.google.firebase.datatransport.TransportRegistrar;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.TimestampAligner;
+import org.webrtc.TurnCustomizer;
+public final class qmb implements Vector.TLDeserializer, oq5, NativeLifecycleLock.NativeDisposer, ed, xtb, ytb, g26, lac, wr2 {
+    public final byte a;
 
-    public qmb(Context context, int i, int i2) {
-        super(context);
-        this.s = i;
-        this.w = i2;
-        c();
+    public qmb(byte b) {
+        this.a = b;
+    }
+
+    public static void c() {
+        throw new IllegalStateException();
+    }
+
+    public static void f(Object obj, String str) {
+        throw new RuntimeException(str + obj);
+    }
+
+    public static void g(String str) {
+        throw new IllegalStateException(str);
+    }
+
+    public static void h(Throwable th) {
+        throw new RuntimeException(th);
     }
 
     @Override
-    public final void a() {
-        zza zzaVar = new zza(this.s);
-        this.a = zzaVar;
-        zzaVar.N = 106;
-        int i = 0;
-        zzaVar.L = false;
-        zzaVar.G = false;
-        zzaVar.J = true;
-        zzaVar.H = true;
-        zzaVar.I = false;
-        zzaVar.m = true;
-        zzaVar.h = true;
-        if (this.w) {
-            zzaVar.k = gl.M(24.0f);
+    public final Object X(dn2 dn2Var) {
+        hac lambda$getComponents$0;
+        hac lambda$getComponents$1;
+        hac lambda$getComponents$2;
+        switch (this.a) {
+            case 22:
+                lambda$getComponents$0 = TransportRegistrar.lambda$getComponents$0(dn2Var);
+                return lambda$getComponents$0;
+            case 23:
+                lambda$getComponents$1 = TransportRegistrar.lambda$getComponents$1(dn2Var);
+                return lambda$getComponents$1;
+            default:
+                lambda$getComponents$2 = TransportRegistrar.lambda$getComponents$2(dn2Var);
+                return lambda$getComponents$2;
         }
-        this.r = new Paint[20];
-        while (true) {
-            Paint[] paintArr = this.r;
-            if (i < paintArr.length) {
-                paintArr[i] = new Paint(1);
-                this.r[i].setColorFilter(new PorterDuffColorFilter(yn2.f(i / (this.r.length - 1), -13729319, -14238726), PorterDuff.Mode.SRC_IN));
-                i++;
-            } else {
-                zza zzaVar2 = this.a;
-                zzaVar2.l = new l22(this, (byte) 10);
-                zzaVar2.r = (byte) 17;
-                zzaVar2.s = (byte) 18;
-                zzaVar2.t = (byte) 19;
-                zzaVar2.P = zsb.G6;
-                zzaVar2.c();
+    }
+
+    @Override
+    public final void a(int i, View view) {
+        o7c o7cVar = (o7c) view;
+        ShapeDrawable shapeDrawable = o7cVar.j0;
+        if (shapeDrawable != null) {
+            shapeDrawable.getPaint().setColor(i);
+            o7cVar.j0.invalidateSelf();
+        }
+    }
+
+    @Override
+    public final void b0(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        boolean z4;
+        if (!(imageReceiver.k0 instanceof w84) && !(imageReceiver.T instanceof w84) && !(imageReceiver.b0 instanceof w84) && !(imageReceiver.n0 instanceof w84)) {
+            z4 = false;
+        } else {
+            z4 = true;
+        }
+        if (!z4) {
+            return;
+        }
+        imageReceiver.p1 = new ColorMatrixColorFilter(new float[]{-1.0f, 0.0f, 0.0f, 0.0f, 255.0f, 0.0f, -1.0f, 0.0f, 0.0f, 255.0f, 0.0f, 0.0f, -1.0f, 0.0f, 255.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f});
+    }
+
+    @Override
+    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        switch (this.a) {
+            case 0:
+                return TLRPC.PeerLocated.TLdeserialize(inputSerializedData, i, z);
+            case 1:
+                return TL_wallet.cardSticker.TLdeserialize(inputSerializedData, i, z);
+            case 2:
+                return TL_wallet.currencyRate.TLdeserialize(inputSerializedData, i, z);
+            case 3:
+                return TL_wallet.holderDc.TLdeserialize(inputSerializedData, i, z);
+            case 4:
+                return TL_wallet.nftAttribute.TLdeserialize(inputSerializedData, i, z);
+            case 5:
+                return TL_wallet.nftItem.TLdeserialize(inputSerializedData, i, z);
+            case 6:
+                return TL_wallet.tonConnectRequest.TLdeserialize(inputSerializedData, i, z);
+            case 7:
+                return TL_wallet.tonConnectSession.TLdeserialize(inputSerializedData, i, z);
+            case 8:
+                return TL_wallet.walletUserAddress.TLdeserialize(inputSerializedData, i, z);
+            case 9:
+                return TL_wallet.walletTransaction.TLdeserialize(inputSerializedData, i, z);
+            default:
+                return TLRPC.PollAnswer.TLdeserialize(inputSerializedData, i, z);
+        }
+    }
+
+    @Override
+    public final void dispose(long j) {
+        switch (this.a) {
+            case 13:
+                TimestampAligner.lambda$dispose$1(j);
                 return;
-            }
+            default:
+                TurnCustomizer.lambda$dispose$0(j);
+                return;
         }
     }
 
     @Override
-    public final int getStarsRectWidth() {
-        return getMeasuredWidth();
+    public final int e(View view) {
+        ShapeDrawable shapeDrawable = ((o7c) view).j0;
+        if (shapeDrawable != null) {
+            return shapeDrawable.getPaint().getColor();
+        }
+        return 0;
+    }
+
+    @Override
+    public final void o(Exception exc) {
+        ae4.g(exc, true);
+    }
+
+    @Override
+    public final void r(hd hdVar, int i) {
+        switch (this.a) {
+            case 14:
+                hdVar.dismiss();
+                return;
+            default:
+                hdVar.dismiss();
+                return;
+        }
+    }
+
+    @Override
+    public final void L(ImageReceiver imageReceiver) {
+    }
+
+    @Override
+    public final void d(Exception exc) {
+    }
+
+    @Override
+    public final void B0(int i, Drawable drawable) {
     }
 }

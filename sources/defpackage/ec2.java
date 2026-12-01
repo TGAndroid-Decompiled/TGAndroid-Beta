@@ -23,12 +23,12 @@ public final class ec2 implements Comparator {
                 spanStart2 = spanned.getSpanStart((ml2) obj);
                 break;
             case 1:
-                spanStart = spanned.getSpanStart((grb) obj2);
-                spanStart2 = spanned.getSpanStart((grb) obj);
+                spanStart = spanned.getSpanStart((jrb) obj2);
+                spanStart2 = spanned.getSpanStart((jrb) obj);
                 break;
             default:
-                spanStart = spanned.getSpanStart((vo9) obj2);
-                spanStart2 = spanned.getSpanStart((vo9) obj);
+                spanStart = spanned.getSpanStart((yo9) obj2);
+                spanStart2 = spanned.getSpanStart((yo9) obj);
                 break;
         }
         return spanStart - spanStart2;

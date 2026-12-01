@@ -1,205 +1,42 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.messenger.Utilities;
-public abstract class rq8 extends qb9 implements gr7, az7 {
-    public final ArrayList f3;
-    public final a86 g3;
-    public boolean h3;
-    public boolean i3;
-    public final int j3;
-    public boolean k3;
-    public boolean l3;
-    public final f87 m3;
-    public final q53 n3;
-    public final ArrayList o3;
-    public final wp7 p3;
-    public View q3;
-    public boolean r3;
-    public int s3;
-    public int t3;
-    public boolean u3;
-    public boolean v3;
+import org.telegram.tgnet.TLRPC;
+public final class rq8 extends sb9 {
+    public final hp8 c;
 
-    public rq8(Context context, int i) {
-        super(context, null);
-        ArrayList arrayList = new ArrayList();
-        this.f3 = arrayList;
-        this.h3 = true;
-        this.i3 = true;
-        ep8 ep8Var = (ep8) this;
-        this.m3 = new f87(ep8Var, (byte) 11);
-        this.n3 = new q53(0.0f, 0.5f, 0.5f, 1.0f);
-        this.o3 = new ArrayList();
-        this.p3 = new wp7((byte) 8);
-        this.t3 = -1;
-        this.j3 = i;
-        a86 a86Var = new a86();
-        this.g3 = a86Var;
-        setLayoutManager(a86Var);
-        setAdapter(new oq8(ep8Var));
-        setClipChildren(false);
-        setOnScrollListener(new st7(ep8Var, (byte) 5));
-        setOnItemClickListener(new aj4(ep8Var, (byte) 23));
-        nv6.d0(i).q1();
-        arrayList.clear();
-        arrayList.addAll(nv6.d0(i).C0);
-        getAdapter().f();
-        invalidate();
+    public rq8(hp8 hp8Var) {
+        this.c = hp8Var;
     }
 
-    public final void F1(View view, boolean z) {
-        boolean z2;
-        if (view != null) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        this.k3 = z2;
-        for (int i = 0; i < getChildCount(); i++) {
-            qq8 qq8Var = (qq8) getChildAt(i);
-            if (qq8Var == view) {
-                qq8Var.a(true, true, z);
-            } else {
-                qq8Var.a(!this.k3, false, z);
-            }
-        }
+    @Override
+    public final boolean D(yc9 yc9Var) {
+        return false;
     }
 
-    public final void G1() {
-        if (!this.v3) {
+    @Override
+    public final int b() {
+        return Integer.MAX_VALUE;
+    }
+
+    @Override
+    public final void t(yc9 yc9Var, int i) {
+        hp8 hp8Var = this.c;
+        ArrayList arrayList = hp8Var.f3;
+        if (arrayList.isEmpty()) {
             return;
         }
-        f87 f87Var = this.m3;
-        gl.r(f87Var);
-        gl.e3(f87Var, 2700L);
+        tq8 tq8Var = (tq8) yc9Var.a;
+        tq8Var.r = (TLRPC.Document) arrayList.get(i % arrayList.size());
+        tq8Var.s = true;
+        tq8Var.a(!hp8Var.k3, false, false);
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == kr7.o5) {
-            ArrayList arrayList = this.f3;
-            arrayList.clear();
-            arrayList.addAll(nv6.d0(this.j3).C0);
-            getAdapter().f();
-            invalidate();
-        }
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.u3) {
-            ArrayList arrayList = this.o3;
-            arrayList.clear();
-            for (int i = 0; i < getChildCount(); i++) {
-                qq8 qq8Var = (qq8) getChildAt(i);
-                float measuredHeight = ((qq8Var.getMeasuredHeight() + qq8Var.getTop()) + (qq8Var.getMeasuredHeight() >> 1)) / (qq8Var.getMeasuredHeight() + (getMeasuredHeight() >> 1));
-                if (measuredHeight > 1.0f) {
-                    measuredHeight = 2.0f - measuredHeight;
-                }
-                float i2 = Utilities.i(measuredHeight, 1.0f, 0.0f);
-                qq8Var.a = i2;
-                qq8Var.b.setTranslationX((1.0f - this.n3.getInterpolation(i2)) * (-getMeasuredWidth()) * 2.0f);
-                arrayList.add(qq8Var);
-            }
-            Collections.sort(arrayList, this.p3);
-            if ((this.i3 || this.r3) && arrayList.size() > 0 && !this.f3.isEmpty()) {
-                View view = (View) m00.g(1, arrayList);
-                this.q3 = view;
-                F1(view, !this.i3);
-                this.i3 = false;
-                this.r3 = false;
-            } else if (this.q3 != m00.g(1, arrayList)) {
-                this.q3 = (View) m00.g(1, arrayList);
-                if (this.l3) {
-                    try {
-                        performHapticFeedback(3);
-                    } catch (Exception unused) {
-                    }
-                }
-            }
-            for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                canvas.save();
-                canvas.translate(((qq8) arrayList.get(i3)).getX(), ((qq8) arrayList.get(i3)).getY());
-                ((qq8) arrayList.get(i3)).draw(canvas);
-                canvas.restore();
-            }
-        }
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        return true;
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        kr7.f(this.j3).b(this, kr7.o5);
-        G1();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        kr7.f(this.j3).n(this, kr7.o5);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        if (this.h3 && !this.f3.isEmpty() && getChildCount() > 0) {
-            this.h3 = false;
-            gl.d3(new xi8(this, (byte) 7));
-        }
-        int i5 = this.t3;
-        if (i5 > 0) {
-            vc9 L = L(i5);
-            if (L != null) {
-                F1(L.a, false);
-            }
-            this.t3 = -1;
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        if (View.MeasureSpec.getSize(i2) > View.MeasureSpec.getSize(i)) {
-            this.s3 = View.MeasureSpec.getSize(i);
-        } else {
-            this.s3 = View.MeasureSpec.getSize(i2);
-        }
-        super.onMeasure(i, i2);
-    }
-
-    public void setAutoPlayEnabled(boolean z) {
-        if (this.v3 != z) {
-            this.v3 = z;
-            if (z) {
-                G1();
-                this.r3 = true;
-                invalidate();
-                return;
-            }
-            gl.r(this.m3);
-            F1(null, true);
-        }
-    }
-
-    public void setOffset(float f) {
-        boolean z;
-        if (Math.abs(f / getMeasuredWidth()) < 1.0f) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (this.u3 != z) {
-            this.u3 = z;
-            invalidate();
-        }
+    public final yc9 x(ViewGroup viewGroup, int i) {
+        tq8 tq8Var = new tq8(this.c, viewGroup.getContext());
+        tq8Var.setLayoutParams(new kc9(-1, -2));
+        return new yc9(tq8Var);
     }
 }

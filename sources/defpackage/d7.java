@@ -5,10 +5,10 @@ public final class d7 extends uk2 {
     public final byte h;
     public final Object i;
 
-    public d7(k34 k34Var) {
+    public d7(l34 l34Var) {
         super(1.25f);
         this.h = (byte) 2;
-        this.i = k34Var;
+        this.i = l34Var;
         this.f = gl.M(7.0f);
     }
 
@@ -20,13 +20,13 @@ public final class d7 extends uk2 {
             case 0:
                 return ((r7) obj).c.b.s0;
             case 1:
-                return zsb.v0(zsb.Bf, (vsb) obj);
+                return ctb.v0(ctb.Bf, (ysb) obj);
             case 2:
-                return zsb.v0(zsb.Bf, ((k34) obj).H.a2);
+                return ctb.v0(ctb.Bf, ((l34) obj).H.a2);
             case 3:
-                return zsb.v0(zsb.Q5, ((t0a) obj).e);
+                return ctb.v0(ctb.Q5, ((v0a) obj).e);
             default:
-                return zsb.v0(zsb.Bf, ((v4a) obj).G.a1);
+                return ctb.v0(ctb.Bf, ((y4a) obj).G.a1);
         }
     }
 
@@ -35,17 +35,17 @@ public final class d7 extends uk2 {
         this.i = frameLayout;
     }
 
-    public d7(vsb vsbVar) {
+    public d7(ysb ysbVar) {
         super(1.25f);
         this.h = (byte) 1;
-        this.i = vsbVar;
+        this.i = ysbVar;
         this.f = gl.M(7.0f);
     }
 
-    public d7(v4a v4aVar) {
+    public d7(y4a y4aVar) {
         super(1.25f);
         this.h = (byte) 4;
-        this.i = v4aVar;
+        this.i = y4aVar;
         this.f = gl.M(7.0f);
     }
 }

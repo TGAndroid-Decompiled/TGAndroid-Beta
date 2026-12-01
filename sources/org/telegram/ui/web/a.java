@@ -10,36 +10,36 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import java.io.InputStream;
 import org.telegram.ui.LaunchActivity;
-public final class a implements phc {
-    public final pxb a;
+public final class a implements shc {
+    public final sxb a;
     public final boolean[] b;
-    public final qxb c;
-    public final g3d d;
-    public final phc e;
+    public final txb c;
+    public final j3d d;
+    public final shc e;
 
-    public a(pxb pxbVar, boolean[] zArr, qxb qxbVar, g3d g3dVar, phc phcVar) {
-        this.a = pxbVar;
+    public a(sxb sxbVar, boolean[] zArr, txb txbVar, j3d j3dVar, shc shcVar) {
+        this.a = sxbVar;
         this.b = zArr;
-        this.c = qxbVar;
-        this.d = g3dVar;
-        this.e = phcVar;
+        this.c = txbVar;
+        this.d = j3dVar;
+        this.e = shcVar;
     }
 
     @Override
     public final void a(Object obj) {
-        pxb pxbVar = this.a;
+        sxb sxbVar = this.a;
         boolean[] zArr = this.b;
-        qxb qxbVar = this.c;
-        g3d g3dVar = this.d;
-        phc phcVar = this.e;
+        txb txbVar = this.c;
+        j3d j3dVar = this.d;
+        shc shcVar = this.e;
         InputStream inputStream = (InputStream) obj;
-        qxb.a(pxbVar);
+        txb.a(sxbVar);
         if (zArr[0]) {
             return;
         }
-        pxb d = qxb.d(qxbVar, "readHTML");
-        String str = g3dVar.a;
-        final tu0 tu0Var = new tu0(d, zArr, qxbVar, g3dVar, phcVar, (byte) 9);
+        sxb d = txb.d(txbVar, "readHTML");
+        String str = j3dVar.a;
+        final tu0 tu0Var = new tu0(d, zArr, txbVar, j3dVar, shcVar, (byte) 9);
         if (inputStream == null) {
             tu0Var.a(null);
             return;
@@ -58,8 +58,8 @@ public final class a implements phc {
             tu0Var.a(null);
             return;
         }
-        final xv8 xv8Var = new xv8(context, (byte) 23);
-        ((ViewGroup) rootView).addView(xv8Var);
+        final aw8 aw8Var = new aw8(context, (byte) 23);
+        ((ViewGroup) rootView).addView(aw8Var);
         final WebView webView = new WebView(context);
         WebSettings settings = webView.getSettings();
         settings.setAllowContentAccess(false);
@@ -71,14 +71,14 @@ public final class a implements phc {
         settings.setDomStorageEnabled(false);
         settings.setAllowFileAccessFromFileURLs(false);
         settings.setAllowUniversalAccessFromFileURLs(false);
-        webView.setWebViewClient(new b3d(g3dVar, inputStream));
+        webView.setWebViewClient(new e3d(j3dVar, inputStream));
         webView.setWebChromeClient(new WebChromeClient());
-        xv8Var.addView(webView, rxe.c(-1.0f, -1));
+        aw8Var.addView(webView, uxe.c(-1.0f, -1));
         final boolean[] zArr2 = {false};
         webView.addJavascriptInterface(new Object() {
             @JavascriptInterface
             public void done(String str2) {
-                gl.d3(new p1b(zArr2, webView, xv8Var, str2, tu0Var, (byte) 11));
+                gl.d3(new s1b(zArr2, webView, aw8Var, str2, tu0Var, (byte) 11));
             }
         }, "Instant");
         webView.loadUrl(str);

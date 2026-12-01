@@ -1,35 +1,53 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.RemoteException;
-public final class rfd {
-    public final ae1 a;
+import android.content.Context;
+import android.os.Build;
+import android.os.UserManager;
+public abstract class rfd {
+    public static volatile UserManager a;
+    public static volatile boolean b;
 
-    public rfd(ae1 ae1Var) {
-        this.a = ae1Var;
+    static {
+        boolean z;
+        if (Build.VERSION.SDK_INT >= 24) {
+            z = true;
+        } else {
+            z = false;
+        }
+        b = !z;
     }
 
-    public final void a() {
-        ae1 ae1Var = this.a;
-        nid nidVar = ae1Var.e;
-        if (nidVar != null) {
-            try {
-                le9 le9Var = ae1Var.j;
-                if (le9Var != null) {
-                    le9Var.u();
+    public static boolean a(Context context) {
+        if (Build.VERSION.SDK_INT >= 24) {
+            boolean z = b;
+            if (!z) {
+                UserManager userManager = a;
+                if (userManager == null) {
+                    synchronized (rfd.class) {
+                        userManager = a;
+                        if (userManager == null) {
+                            UserManager userManager2 = (UserManager) context.getSystemService(UserManager.class);
+                            a = userManager2;
+                            if (userManager2 == null) {
+                                b = true;
+                                z = true;
+                            } else {
+                                userManager = userManager2;
+                            }
+                        }
+                    }
                 }
-                cid cidVar = (cid) nidVar;
-                Parcel R = cidVar.R();
-                int i = pqd.a;
-                R.writeInt(0);
-                cidVar.V(R, 1);
-            } catch (RemoteException e) {
-                ae1.m.a(e, "Unable to call %s on %s.", "onConnected", nid.class.getSimpleName());
+                z = userManager.isUserUnlocked();
+                b = z;
+                if (z) {
+                    a = null;
+                }
             }
-            ksd ksdVar = ae1Var.l;
-            if (ksdVar != null) {
-                dn2.L((dn2) ksdVar.b, new bsf(new bj8(3)));
+            if (!z) {
+                return true;
             }
+            return false;
         }
+        return false;
     }
 }

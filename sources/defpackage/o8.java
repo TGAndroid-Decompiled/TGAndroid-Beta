@@ -24,13 +24,13 @@ public final class o8 implements ed {
                     u8Var.getParentActivity().startActivity(intent);
                     return;
                 } catch (Exception e) {
-                    zd4.g(e, true);
+                    ae4.g(e, true);
                     return;
                 }
             default:
-                xk6 xk6Var = new xk6();
-                xk6Var.G = (byte) 2;
-                u8Var.presentFragment(xk6Var, true);
+                yk6 yk6Var = new yk6();
+                yk6Var.G = (byte) 2;
+                u8Var.presentFragment(yk6Var, true);
                 return;
         }
     }

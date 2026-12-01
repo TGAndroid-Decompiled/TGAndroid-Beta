@@ -1,41 +1,35 @@
 package defpackage;
-public final class mhf {
-    public Object a;
-    public mof b;
-    public jqf c;
-    public boolean d;
+public final class mhf extends cpf {
+    private static final mhf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
 
-    public final void a(Object obj) {
-        this.d = true;
-        mof mofVar = this.b;
-        if (mofVar != null) {
-            ymf ymfVar = mofVar.b;
-            ymfVar.getClass();
-            if (obj == null) {
-                obj = dff.h;
-            }
-            if (dff.f.d(ymfVar, null, obj)) {
-                dff.d(ymfVar);
-                this.a = null;
-                this.b = null;
-                this.c = null;
-            }
-        }
+    static {
+        ?? cpfVar = new cpf();
+        zzb = cpfVar;
+        cpf.e(mhf.class, cpfVar);
     }
 
-    public final void finalize() {
-        jqf jqfVar;
-        mof mofVar = this.b;
-        if (mofVar != null) {
-            ymf ymfVar = mofVar.b;
-            if (!ymfVar.isDone()) {
-                if (dff.f.d(ymfVar, null, new fge(new j2("The completer object was garbage collected - this future would otherwise never complete. The tag was: ".concat(String.valueOf(this.a)), (byte) 4)))) {
-                    dff.d(ymfVar);
+    @Override
+    public final Object h(int i, cpf cpfVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new bpf(zzb);
                 }
+                return new cpf();
             }
+            return new zqf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002", new Object[]{"zzd", "zze", qcf.s, "zzf", "zzg"});
         }
-        if (!this.d && (jqfVar = this.c) != null) {
-            jqfVar.i(null);
-        }
+        return (byte) 1;
     }
 }

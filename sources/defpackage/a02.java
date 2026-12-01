@@ -14,8 +14,8 @@ public final class a02 extends tc0 {
     public final void invalidate() {
         switch (this.e) {
             case 1:
-                if (sl5.c) {
-                    sl5.b.add(this);
+                if (tl5.c) {
+                    tl5.b.add(this);
                     return;
                 } else {
                     super.invalidate();
@@ -50,8 +50,8 @@ public final class a02 extends tc0 {
     public final void invalidate(int i, int i2, int i3, int i4) {
         switch (this.e) {
             case 1:
-                if (sl5.c) {
-                    sl5.b.add(this);
+                if (tl5.c) {
+                    tl5.b.add(this);
                     return;
                 } else {
                     super.invalidate(i, i2, i3, i4);

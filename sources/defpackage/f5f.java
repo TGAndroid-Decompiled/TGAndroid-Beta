@@ -1,18 +1,20 @@
 package defpackage;
+public final class f5f implements gv7 {
+    public static final f5f a = new Object();
+    public static final qc4 b = new qc4("inferenceCommonLogEvent", m00.n(nsb.q(qsd.class, new kqd(1))));
+    public static final qc4 c = new qc4("imageInfo", m00.n(nsb.q(qsd.class, new kqd(2))));
+    public static final qc4 d = new qc4("subjectSegmenterOptions", m00.n(nsb.q(qsd.class, new kqd(3))));
+    public static final qc4 e = new qc4("subjectInfos", m00.n(nsb.q(qsd.class, new kqd(4))));
+    public static final qc4 f = new qc4("qualityScores", m00.n(nsb.q(qsd.class, new kqd(5))));
 
-import java.util.concurrent.Executor;
-public abstract class f5f {
-    public static rxd a(djb djbVar) {
-        mrd mrdVar = (mrd) uj7.c().a(mrd.class);
-        wof b = epf.b();
-        ?? zj7Var = new zj7((bxe) mrdVar.a.c(djbVar), (Executor) mrdVar.b.a.get());
-        ?? obj = new Object();
-        obj.c = aff.TYPE_THIN;
-        thb thbVar = new thb((byte) 20, false);
-        thbVar.c = djbVar.a();
-        thbVar.b = rff.NO_ERROR;
-        obj.d = new clf(thbVar);
-        ksb.c(1, new rd1(b, new px((df4) obj, 1), uff.ON_DEVICE_SUBJECT_SEGMENTATION_CREATE, b.c(), (byte) 5));
-        return zj7Var;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        qlf qlfVar = (qlf) obj;
+        hv7 hv7Var = (hv7) obj2;
+        hv7Var.a(b, qlfVar.a);
+        hv7Var.a(c, qlfVar.b);
+        hv7Var.a(d, qlfVar.c);
+        hv7Var.a(e, qlfVar.d);
+        hv7Var.a(f, qlfVar.e);
     }
 }

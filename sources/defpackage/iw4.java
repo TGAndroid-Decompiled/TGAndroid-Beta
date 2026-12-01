@@ -1,31 +1,54 @@
 package defpackage;
+
+import java.util.Arrays;
 public final class iw4 {
-    public final String a;
-    public final String b;
+    public final byte a;
+    public final int b;
     public final String c;
-    public final String d;
-    public final bi2 e;
+    public final lv4 d;
+    public lv4[] e;
+    public int f;
+    public int g = -1;
 
-    public iw4(String str, String str2, String str3, String str4, bi2 bi2Var) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = str4;
-        this.e = bi2Var;
+    public iw4(int i, int i2, String str, lv4 lv4Var, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = str;
+        this.d = lv4Var;
+        this.e = new lv4[Math.max(1, i3)];
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof iw4) {
-            iw4 iw4Var = (iw4) obj;
-            if (this.a.equals(iw4Var.a) && this.b.equals(iw4Var.b) && this.c.equals(iw4Var.c) && this.d.equals(iw4Var.d) && this.e == iw4Var.e) {
-                return true;
-            }
-            return false;
+    public final void a(lv4 lv4Var) {
+        if (lv4Var.c && this.g < 0) {
+            this.g = this.f;
         }
-        return false;
+        int i = this.f;
+        lv4[] lv4VarArr = this.e;
+        if (i == lv4VarArr.length) {
+            lv4VarArr = (lv4[]) Arrays.copyOf(lv4VarArr, i << 1);
+            this.e = lv4VarArr;
+        }
+        int i2 = this.f;
+        this.f = i2 + 1;
+        lv4VarArr[i2] = lv4Var;
     }
 
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a.hashCode() * 31);
+    public final iv4 b(boolean z) {
+        lv4[] lv4VarArr;
+        int i;
+        int i2;
+        if (z && (i = this.g) > 0 && i < (i2 = this.f)) {
+            lv4[] lv4VarArr2 = this.e;
+            lv4VarArr = kw4.e(lv4VarArr2, i, lv4VarArr2, i, i2);
+        } else {
+            int i3 = this.f;
+            lv4[] lv4VarArr3 = this.e;
+            if (i3 == lv4VarArr3.length) {
+                lv4VarArr = lv4VarArr3;
+            } else {
+                lv4VarArr = (lv4[]) Arrays.copyOf(lv4VarArr3, i3);
+            }
+        }
+        return new iv4(this.a, this.b, this.c, this.d, lv4VarArr);
     }
 }

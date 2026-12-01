@@ -6,7 +6,7 @@ import android.graphics.Paint;
 import android.graphics.RectF;
 import android.view.View;
 import java.util.HashSet;
-public final class ay2 extends View implements ssb {
+public final class ay2 extends View implements vsb {
     public final Paint a;
     public final Paint b;
     public final RectF c;
@@ -32,17 +32,17 @@ public final class ay2 extends View implements ssb {
         paint2.setStrokeWidth(gl.M(2.0f));
         paint2.setStrokeCap(Paint.Cap.ROUND);
         if (i == 0) {
-            this.f = zsb.B7;
-            this.h = zsb.C7;
+            this.f = ctb.B7;
+            this.h = ctb.C7;
         } else if (i == 1) {
-            this.f = zsb.D7;
-            this.h = zsb.E7;
+            this.f = ctb.D7;
+            this.h = ctb.E7;
         } else if (i == 2) {
-            this.f = zsb.F7;
-            this.h = zsb.G7;
+            this.f = ctb.F7;
+            this.h = ctb.G7;
         } else if (i == 3) {
-            this.f = zsb.H7;
-            this.h = zsb.I7;
+            this.f = ctb.H7;
+            this.h = ctb.I7;
         }
         updateColors();
     }
@@ -92,14 +92,14 @@ public final class ay2 extends View implements ssb {
         int i = this.f;
         Paint paint = this.a;
         if (i >= 0) {
-            paint.setColor(zsb.w0(null, i, false));
+            paint.setColor(ctb.w0(null, i, false));
         } else {
             paint.setColor(this.n);
         }
         int i2 = this.h;
         Paint paint2 = this.b;
         if (i2 >= 0) {
-            paint2.setColor(zsb.w0(null, i2, false));
+            paint2.setColor(ctb.w0(null, i2, false));
         } else {
             paint2.setColor(this.r);
         }

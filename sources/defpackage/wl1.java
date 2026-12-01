@@ -21,7 +21,7 @@ public final class wl1 implements Runnable {
         int i2;
         int i3;
         yc2 yc2Var;
-        z77 messageObject;
+        a87 messageObject;
         byte b = this.a;
         boolean z = this.c;
         ov1 ov1Var = this.b;

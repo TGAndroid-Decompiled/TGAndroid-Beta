@@ -1,30 +1,40 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public final class kfb implements DialogInterface.OnDismissListener {
+import android.animation.ValueAnimator;
+public final class kfb implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final rgb b;
+    public final ugb b;
 
-    public kfb(rgb rgbVar, byte b) {
+    public kfb(ugb ugbVar, byte b) {
         this.a = b;
-        this.b = rgbVar;
+        this.b = ugbVar;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        rgb rgbVar = this.b;
+        ugb ugbVar = this.b;
         switch (b) {
             case 0:
-                rgbVar.Y0.x(3, false);
-                rgbVar.r0 = null;
+                ugbVar.N0.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 1:
+                ugbVar.s1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 2:
+                ugbVar.s1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 3:
+                ugbVar.t1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 4:
+                ugbVar.t1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 return;
             default:
-                ggb ggbVar = rgbVar.Y0;
-                if (ggbVar != null) {
-                    ggbVar.x(4, false);
-                    return;
-                }
+                ugbVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ugbVar.m();
+                ugbVar.r.invalidate();
+                ugbVar.n.invalidate();
                 return;
         }
     }

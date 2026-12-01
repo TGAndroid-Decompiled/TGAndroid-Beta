@@ -1,12 +1,24 @@
 package defpackage;
-public final class xs9 extends bd0 {
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
 
-    public xs9(boolean r8, boolean r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xs9.<init>(boolean, boolean):void");
+import android.opengl.GLES20;
+public class xs9 extends bd0 {
+    public final int d;
+
+    public xs9(String str, byte b) {
+        super("uniform mat4 uTextureMatrix;\nattribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvarying vec2 vScreenTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = (uTextureMatrix * vec4(aTextureCoord.xy, 0.0, 1.0)).xy;\n    vScreenTextureCoord = aPosition.xy * 0.5 + 0.5;\n}\n", str);
+        switch (b) {
+            case 1:
+                super("attribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = aTextureCoord.xy;\n}\n", str);
+                this.d = GLES20.glGetUniformLocation(this.a, "texOffset");
+                return;
+            default:
+                this.d = GLES20.glGetUniformLocation(this.a, "uTextureMatrix");
+                return;
+        }
+    }
+
+    public xs9() {
+        super("attribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = aTextureCoord.xy;\n}\n", ct9.G);
+        this.d = GLES20.glGetUniformLocation(this.a, "texOffset");
     }
 }

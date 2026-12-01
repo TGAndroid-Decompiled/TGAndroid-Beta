@@ -1,8 +1,17 @@
 package defpackage;
+public final class yse implements gv7 {
+    public static final yse a = new Object();
 
-import android.view.View;
-public abstract class yse {
-    public abstract View b(int i);
+    static {
+        nsb.z(nsb.r(uud.class, nsb.v(nsb.r(uud.class, new mtd(1)), 2)));
+    }
 
-    public abstract boolean c();
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

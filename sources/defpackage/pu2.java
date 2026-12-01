@@ -6,13 +6,13 @@ public final class pu2 {
         this.a = str;
     }
 
-    public static pu2 a(j28 j28Var) {
+    public static pu2 a(m28 m28Var) {
         String str;
         String str2;
-        j28Var.O(2);
-        int A = j28Var.A();
+        m28Var.O(2);
+        int A = m28Var.A();
         int i = A >> 1;
-        int A2 = ((A & 1) << 5) | ((j28Var.A() >> 3) & 31);
+        int A2 = ((A & 1) << 5) | ((m28Var.A() >> 3) & 31);
         if (i != 4 && i != 5 && i != 7 && i != 8) {
             if (i == 9) {
                 str = "dvav";

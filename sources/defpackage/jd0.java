@@ -10,6 +10,6 @@ public final class jd0 extends ey2 {
     public final Object invokeSuspend(Object obj) {
         this.d = obj;
         this.e |= Integer.MIN_VALUE;
-        return byd.c(null, this);
+        return eyd.c(null, this);
     }
 }

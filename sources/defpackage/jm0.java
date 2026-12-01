@@ -78,8 +78,8 @@ public final class jm0 {
                 f4 = 0.0f;
             }
             GLES20.glUniform1f(i5, f4);
-            jha.a(fm0Var.h, this.l);
-            jha.a(fm0Var.i, this.m);
+            mha.a(fm0Var.h, this.l);
+            mha.a(fm0Var.i, this.m);
             synchronized (this.k) {
                 GLES20.glUniformMatrix4fv(fm0Var.d, 1, false, this.j, 0);
             }
@@ -97,8 +97,8 @@ public final class jm0 {
                 GLES20.glUniform2f(fm0Var.f, this.a, this.b);
                 GLES20.glUniform2f(fm0Var.g, f2, f3);
                 GLES20.glUniform1i(fm0Var.j, 0);
-                jha.a(fm0Var.h, this.l);
-                jha.a(fm0Var.i, this.m);
+                mha.a(fm0Var.h, this.l);
+                mha.a(fm0Var.i, this.m);
                 GLES20.glUniform1f(fm0Var.k, 0.0f);
                 synchronized (this.k) {
                     GLES20.glUniformMatrix4fv(fm0Var.d, 1, false, this.j, 0);
@@ -209,8 +209,8 @@ public final class jm0 {
                     if (i9 == 1) {
                         w22 = "#extension GL_OES_EGL_image_external : require\n" + w22.replace("sampler2D tex", "samplerExternalOES tex");
                     }
-                    int h = uh4.h(35633, w2);
-                    int h2 = uh4.h(35632, w22);
+                    int h = vh4.h(35633, w2);
+                    int h2 = vh4.h(35632, w22);
                     if (h == 0 || h2 == 0) {
                         break;
                     }

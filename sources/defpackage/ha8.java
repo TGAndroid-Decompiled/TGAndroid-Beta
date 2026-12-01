@@ -1,34 +1,42 @@
 package defpackage;
-
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 public final class ha8 implements Runnable {
     public final byte a;
-    public final ActionBarPopupWindow$ActionBarPopupWindowLayout b;
-    public final int c;
+    public final ra8 b;
 
-    public ha8(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int i, byte b) {
+    public ha8(ra8 ra8Var, byte b) {
         this.a = b;
-        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        this.c = i;
+        this.b = ra8Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        int i = this.c;
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.b;
+        ra8 ra8Var = this.b;
         switch (b) {
             case 0:
-                if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().e(i);
-                    return;
+                xa8 xa8Var = ra8Var.x;
+                sa8 sa8Var = xa8Var.G1;
+                if (sa8Var != null) {
+                    nhb nhbVar = ((ehb) sa8Var).d;
+                    nhbVar.Z0 = false;
+                    nhbVar.U();
                 }
+                xa8Var.c1(false);
+                xa8Var.X2 = true;
+                xa8Var.A0.E(true);
+                return;
+            case 1:
+                xa8 xa8Var2 = ra8Var.x;
+                xa8Var2.J3 = true;
+                xa8Var2.setActive(false);
+                return;
+            case 2:
+                xa8 xa8Var3 = ra8Var.x;
+                xa8Var3.J3 = true;
+                xa8Var3.setActive(false);
                 return;
             default:
-                if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().e(i);
-                    return;
-                }
+                ((ehb) ra8Var.x.G1).g(false);
                 return;
         }
     }

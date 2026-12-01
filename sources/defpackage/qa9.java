@@ -1,14 +1,14 @@
 package defpackage;
 public final class qa9 {
-    public final kz6 a;
-    public final int b;
-    public final int c;
-    public final boolean d;
+    public float a;
+    public float b;
+    public float c;
+    public float d;
 
-    public qa9(kz6 kz6Var, int i, int i2, boolean z) {
-        this.a = kz6Var;
-        this.b = i;
-        this.c = i2;
-        this.d = z;
+    public qa9(float f, float f2, float f3, float f4) {
+        this.a = f;
+        this.b = f2;
+        this.c = f3;
+        this.d = f4;
     }
 }

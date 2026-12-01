@@ -12,7 +12,7 @@ public final class a9 extends kp implements c9 {
         setFocusable(true);
         setVisibility(0);
         setEnabled(true);
-        f6f.a(this, getContentDescription());
+        i6f.a(this, getContentDescription());
         setOnTouchListener(new w8(this, this));
     }
 

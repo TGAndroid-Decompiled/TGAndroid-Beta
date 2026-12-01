@@ -105,7 +105,7 @@ public class SurfaceTextureHelper {
                 throw e;
             }
         }
-        nmb.g("SurfaceTextureHelper must be created on the handler thread");
+        qmb.g("SurfaceTextureHelper must be created on the handler thread");
         throw null;
     }
 
@@ -185,14 +185,14 @@ public class SurfaceTextureHelper {
                 }
                 return;
             }
-            nmb.g("Unexpected release.");
+            qmb.g("Unexpected release.");
             return;
         }
-        nmb.g("Wrong thread.");
+        qmb.g("Wrong thread.");
     }
 
     public void returnTextureFrame() {
-        this.handler.post(new wkb(this, (byte) 2));
+        this.handler.post(new zkb(this, (byte) 2));
     }
 
     private void tryDeliverTextureFrame() {
@@ -224,7 +224,7 @@ public class SurfaceTextureHelper {
             }
             return;
         }
-        nmb.g("Wrong thread.");
+        qmb.g("Wrong thread.");
     }
 
     public void updateTexImage() {
@@ -239,11 +239,11 @@ public class SurfaceTextureHelper {
 
     public void dispose() {
         Logging.d("SurfaceTextureHelper", "dispose()");
-        ThreadUtils.invokeAtFrontUninterruptibly(this.handler, new wkb(this, (byte) 1));
+        ThreadUtils.invokeAtFrontUninterruptibly(this.handler, new zkb(this, (byte) 1));
     }
 
     public void forceFrame() {
-        this.handler.post(new wkb(this, (byte) 3));
+        this.handler.post(new zkb(this, (byte) 3));
     }
 
     public Handler getHandler() {
@@ -259,7 +259,7 @@ public class SurfaceTextureHelper {
     }
 
     public void setFrameRotation(int i) {
-        this.handler.post(new yh7(this, i, (byte) 22));
+        this.handler.post(new zh7(this, i, (byte) 22));
     }
 
     public void setTextureSize(int i, int i2) {
@@ -269,10 +269,10 @@ public class SurfaceTextureHelper {
                 this.handler.post(new zs(this, i, i2, (byte) 14));
                 return;
             }
-            te6.j(jm9.j(i2, "Texture height must be positive, but was "));
+            ue6.j(mm9.j(i2, "Texture height must be positive, but was "));
             return;
         }
-        te6.j(jm9.j(i, "Texture width must be positive, but was "));
+        ue6.j(mm9.j(i, "Texture width must be positive, but was "));
     }
 
     public void startListening(VideoSink videoSink) {
@@ -281,13 +281,13 @@ public class SurfaceTextureHelper {
             this.handler.post(this.setListenerRunnable);
             return;
         }
-        nmb.g("SurfaceTextureHelper listener has already been set.");
+        qmb.g("SurfaceTextureHelper listener has already been set.");
     }
 
     public void stopListening() {
         Logging.d("SurfaceTextureHelper", "stopListening()");
         this.handler.removeCallbacks(this.setListenerRunnable);
-        ThreadUtils.invokeAtFrontUninterruptibly(this.handler, new wkb(this, (byte) 0));
+        ThreadUtils.invokeAtFrontUninterruptibly(this.handler, new zkb(this, (byte) 0));
     }
 
     @Deprecated

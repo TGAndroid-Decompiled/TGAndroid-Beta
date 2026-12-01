@@ -1,4 +1,5 @@
 package defpackage;
-public abstract class yjd {
-    public static final gpf a = new gpf((byte) 19);
+
+import android.os.IInterface;
+public interface yjd extends IInterface {
 }

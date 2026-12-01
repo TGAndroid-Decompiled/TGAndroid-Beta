@@ -15,7 +15,7 @@ public final class sd0 extends ImageView {
 
     @Override
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        phc phcVar;
+        shc shcVar;
         int action = motionEvent.getAction();
         td0 td0Var = this.b;
         if (action == 0) {
@@ -28,8 +28,8 @@ public final class sd0 extends ImageView {
             gl.e3(new yd(td0Var, 350, (byte) 8), 350L);
         } else if (motionEvent.getAction() == 3 || motionEvent.getAction() == 1) {
             td0Var.b = false;
-            if (!td0Var.c && (phcVar = td0Var.d) != null) {
-                phcVar.a(Boolean.FALSE);
+            if (!td0Var.c && (shcVar = td0Var.d) != null) {
+                shcVar.a(Boolean.FALSE);
                 try {
                     td0Var.a.performHapticFeedback(3);
                 } catch (Exception unused) {

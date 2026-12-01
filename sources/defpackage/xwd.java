@@ -1,12 +1,8 @@
 package defpackage;
 
-import java.io.IOException;
-public abstract class xwd {
-    public static void a(Appendable appendable, char c) {
-        try {
-            appendable.append(c);
-        } catch (IOException e) {
-            nmb.h(e);
-        }
-    }
+import java.util.List;
+public interface xwd extends List {
+    List c();
+
+    xwd g();
 }

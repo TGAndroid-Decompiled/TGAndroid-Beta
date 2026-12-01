@@ -23,19 +23,19 @@ public final class hv2 implements Runnable {
                 contactsActivity.f0 = null;
                 return;
             default:
-                z94 z94Var = contactsActivity.a;
+                aa4 aa4Var = contactsActivity.a;
                 if (contactsActivity.r) {
                     f = 0.0f;
                 } else {
                     f = 1.0f;
                 }
-                z94Var.c(f);
+                aa4Var.c(f);
                 mv2 mv2Var = contactsActivity.b;
-                float f2 = z94Var.f;
+                float f2 = aa4Var.f;
                 ArrayList arrayList = mv2Var.O;
                 mv2Var.M = f2;
                 for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    ((v56) arrayList.get(i2)).setLetterProgress(f2);
+                    ((w56) arrayList.get(i2)).setLetterProgress(f2);
                 }
                 mv2 mv2Var2 = contactsActivity.b;
                 if (contactsActivity.r) {
@@ -49,8 +49,8 @@ public final class hv2 implements Runnable {
                 contactsActivity.f0 = withEndAction;
                 withEndAction.start();
                 if (contactsActivity.r) {
-                    z94Var.e = (byte) 80;
-                    z94Var.a(1.0f);
+                    aa4Var.e = (byte) 80;
+                    aa4Var.a(1.0f);
                     return;
                 }
                 return;

@@ -1,11 +1,22 @@
 package defpackage;
 public final class std {
-    public static final std b = new std(new rtd("Failure occurred while trying to finish a future.", (byte) 0));
-    public static final std c = new std(new rtd("Failure.exception is unexpectedly null.", (byte) 1));
-    public final Throwable a;
+    public static final std c;
+    public static final std d;
+    public final boolean a;
+    public final RuntimeException b;
 
-    public std(Throwable th) {
-        th.getClass();
-        this.a = th;
+    static {
+        if (kud.f) {
+            d = null;
+            c = null;
+            return;
+        }
+        d = new std(false, null);
+        c = new std(true, null);
+    }
+
+    public std(boolean z, RuntimeException runtimeException) {
+        this.a = z;
+        this.b = runtimeException;
     }
 }

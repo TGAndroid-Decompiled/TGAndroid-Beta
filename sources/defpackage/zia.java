@@ -1,26 +1,19 @@
 package defpackage;
-public final class zia implements Runnable {
-    public final byte a;
-    public final cja b;
-    public final int c;
-    public final String d;
 
-    public zia(cja cjaVar, int i, String str) {
-        this.a = (byte) 1;
-        this.b = cjaVar;
-        this.c = i;
-        this.d = str;
+import android.content.Context;
+public final class zia extends lja {
+    public final bja O;
+
+    public zia(bja bjaVar, Context context, ysb ysbVar) {
+        super(0, ysbVar, context);
+        this.O = bjaVar;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zia.run():void");
-    }
-
-    public zia(cja cjaVar, String str, int i, byte b) {
-        this.a = b;
-        this.b = cjaVar;
-        this.d = str;
-        this.c = i;
+    public final String a() {
+        if (this.O.f.R1) {
+            return ve6.M0(2131745903, null);
+        }
+        return ve6.M0(2131750441, null);
     }
 }

@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.os.Looper;
-public final class wr extends m5f {
+public final class wr extends p5f {
     public static volatile wr b;
     public final de3 a = new de3();
 

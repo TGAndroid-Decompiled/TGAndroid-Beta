@@ -1,19 +1,24 @@
 package defpackage;
 
 import java.util.Map;
-public final class vn6 implements cu4 {
-    public final xn6 a;
+public final class vn6 extends n3 {
+    public final Map.Entry b;
+    public final yn6 c;
 
-    public vn6(xn6 xn6Var) {
-        this.a = xn6Var;
+    public vn6(Map.Entry entry, yn6 yn6Var) {
+        super((byte) 0, false);
+        this.b = entry;
+        this.c = yn6Var;
     }
 
     @Override
-    public final Object apply(Object obj) {
-        Map.Entry entry = (Map.Entry) obj;
-        xn6 xn6Var = this.a;
-        xn6Var.getClass();
-        entry.getClass();
-        return new un6(entry, xn6Var);
+    public final Object getKey() {
+        return this.b.getKey();
+    }
+
+    @Override
+    public final Object getValue() {
+        Map.Entry entry = this.b;
+        return this.c.d(entry.getKey(), entry.getValue());
     }
 }

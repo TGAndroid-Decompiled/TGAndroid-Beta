@@ -1,63 +1,30 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-public final class au7 {
-    public final int a;
+import android.view.View;
+import org.telegram.ui.NotificationsSettingsActivity;
+public final class au7 implements ib9, ed {
+    public final NotificationsSettingsActivity a;
 
-    public au7(int i) {
-        this.a = i;
+    public au7(NotificationsSettingsActivity notificationsSettingsActivity) {
+        this.a = notificationsSettingsActivity;
     }
 
-    public final void a(org.telegram.tgnet.TLRPC.NotificationSound r17, android.content.SharedPreferences.Editor r18, long r19, long r21, int r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.au7.a(org.telegram.tgnet.TLRPC$NotificationSound, android.content.SharedPreferences$Editor, long, long, int):void");
+    @Override
+    public final boolean f0(View view) {
+        return false;
     }
 
-    public final SharedPreferences b() {
-        return fg7.s1(this.a).X3;
+    @Override
+    public final void h(float f, float f2, int i, View view) {
+        this.a.y0(f, i, view);
     }
 
-    public final int c(int i, long j, long j2, String str) {
-        String p = lt7.p(j, j2, true);
-        SharedPreferences b = b();
-        if (b.contains(str + p)) {
-            return rw6.g(str, p, b(), i);
-        }
-        return rw6.g(str, lt7.p(j, 0L, true), b(), i);
+    @Override
+    public final void r(hd hdVar, int i) {
+        this.a.A0();
     }
 
-    public final long d(long j, long j2) {
-        String p = lt7.p(j, j2, true);
-        SharedPreferences b = b();
-        if (b.contains("sound_document_id_" + p)) {
-            SharedPreferences b2 = b();
-            return b2.getLong("sound_document_id_" + p, 0L);
-        }
-        String p2 = lt7.p(j, 0L, true);
-        SharedPreferences b3 = b();
-        return b3.getLong("sound_document_id_" + p2, 0L);
-    }
-
-    public final boolean e(long j, long j2) {
-        String p = lt7.p(j, j2, false);
-        SharedPreferences b = b();
-        if (b.contains("custom_" + p)) {
-            SharedPreferences b2 = b();
-            return b2.getBoolean("custom_" + p, false);
-        }
-        String p2 = lt7.p(j, 0L, false);
-        SharedPreferences b3 = b();
-        return b3.getBoolean("custom_" + p2, false);
-    }
-
-    public final String f(long j, long j2) {
-        String p = lt7.p(j, j2, false);
-        SharedPreferences b = b();
-        if (b.contains("sound_path_" + p)) {
-            SharedPreferences b2 = b();
-            return b2.getString("sound_path_" + p, null);
-        }
-        String p2 = lt7.p(j, 0L, false);
-        SharedPreferences b3 = b();
-        return b3.getString("sound_path_" + p2, null);
+    @Override
+    public final void H(View view, float f, float f2) {
     }
 }

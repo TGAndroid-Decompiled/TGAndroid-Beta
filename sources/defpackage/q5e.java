@@ -1,15 +1,15 @@
 package defpackage;
-public final class q5e implements dv7 {
+public final class q5e implements gv7 {
     public static final q5e a = new Object();
 
     static {
-        ksb.z(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, new jhd(1)), 2)), 3)), 4)));
+        nsb.z(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, new ogd(1)), 2)));
     }
 
     @Override
     public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
+            hv7 hv7Var = (hv7) obj2;
             throw null;
         }
         throw new ClassCastException();

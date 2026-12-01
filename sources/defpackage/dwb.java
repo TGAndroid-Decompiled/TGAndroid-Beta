@@ -1,71 +1,63 @@
 package defpackage;
 
-import java.util.Arrays;
-public abstract class dwb {
-    public static final long b = dx.a.objectFieldOffset(dwb.class.getDeclaredField("_size$volatile"));
-    private volatile int _size$volatile;
-    public i64[] a;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class dwb extends FrameLayout {
+    public TextView a;
+    public ImageView b;
+    public boolean c;
 
-    public final void a(i64 i64Var) {
-        i64Var.d((j64) this);
-        i64[] i64VarArr = this.a;
-        if (i64VarArr == null) {
-            i64VarArr = new i64[4];
-            this.a = i64VarArr;
-        } else if (b() >= i64VarArr.length) {
-            i64VarArr = (i64[]) Arrays.copyOf(i64VarArr, b() << 1);
-            this.a = i64VarArr;
+    public final void a(String str, boolean z, boolean z2) {
+        int i;
+        this.a.setText(str);
+        ImageView imageView = this.b;
+        if (z) {
+            i = 0;
+        } else {
+            i = 4;
         }
-        int b2 = b();
-        dx.a.putIntVolatile(this, b, b2 + 1);
-        i64VarArr[b2] = i64Var;
-        i64Var.b = b2;
-        e(b2);
+        imageView.setVisibility(i);
+        this.c = z2;
     }
 
-    public final int b() {
-        return dx.a.getIntVolatile(this, b);
-    }
-
-    public final void c(i64 i64Var) {
-        synchronized (this) {
-            if (i64Var.b() != null) {
-                d(i64Var.b);
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        if (this.c) {
+            if (ve6.a0) {
+                M = 0.0f;
+            } else {
+                M = gl.M(20.0f);
             }
-        }
-    }
-
-    public final defpackage.i64 d(int r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dwb.d(int):i64");
-    }
-
-    public final void e(int i) {
-        while (i > 0) {
-            i64[] i64VarArr = this.a;
-            i64VarArr.getClass();
-            int i2 = (i - 1) / 2;
-            i64 i64Var = i64VarArr[i2];
-            i64Var.getClass();
-            i64 i64Var2 = i64VarArr[i];
-            i64Var2.getClass();
-            if (i64Var.compareTo(i64Var2) <= 0) {
-                return;
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (ve6.a0) {
+                i = gl.M(20.0f);
+            } else {
+                i = 0;
             }
-            f(i, i2);
-            i = i2;
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, ctb.j0);
         }
     }
 
-    public final void f(int i, int i2) {
-        i64[] i64VarArr = this.a;
-        i64VarArr.getClass();
-        i64 i64Var = i64VarArr[i2];
-        i64Var.getClass();
-        i64 i64Var2 = i64VarArr[i];
-        i64Var2.getClass();
-        i64VarArr[i] = i64Var;
-        i64VarArr[i2] = i64Var2;
-        i64Var.b = i;
-        i64Var2.b = i2;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(50.0f) + (this.c ? 1 : 0), 1073741824));
+    }
+
+    public void setTypeChecked(boolean z) {
+        int i;
+        ImageView imageView = this.b;
+        if (z) {
+            i = 0;
+        } else {
+            i = 4;
+        }
+        imageView.setVisibility(i);
     }
 }

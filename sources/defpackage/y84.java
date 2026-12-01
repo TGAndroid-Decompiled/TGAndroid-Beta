@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class y84 extends dg0 {
+public interface y84 {
 }

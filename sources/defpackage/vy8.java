@@ -1,173 +1,35 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.animation.DecelerateInterpolator;
-import android.view.animation.LinearInterpolator;
-import java.util.ArrayList;
-import java.util.HashSet;
-public final class vy8 extends View implements gr7 {
-    public final lm E;
-    public float F;
-    public w1b G;
-    public final ArrayList H;
-    public final ArrayList I;
-    public final HashSet J;
-    public int K;
-    public final DecelerateInterpolator L;
-    public final LinearInterpolator M;
-    public uy8 N;
-    public final int a;
-    public final long b;
-    public final f56 c;
-    public boolean d;
-    public float e;
-    public float f;
-    public boolean h;
-    public float n;
-    public float r;
-    public float s;
-    public float w;
-    public float x;
-    public float y;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.tl.TL_stars;
+public final class vy8 extends yx0 {
+    public long h1;
 
-    public vy8(Context context, int i, long j, f56 f56Var) {
-        super(context);
-        this.d = true;
-        this.E = new lm(this, 0L, 350L, q53.h);
-        this.F = 1.0f;
-        this.H = new ArrayList();
-        this.I = new ArrayList();
-        this.J = new HashSet();
-        this.L = new DecelerateInterpolator();
-        this.M = new LinearInterpolator();
-        this.a = i;
-        this.b = j;
-        this.c = f56Var;
-    }
-
-    public final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vy8.a():void");
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == kr7.H3 && ((Long) objArr[0]).longValue() == this.b) {
-            a();
-        }
-    }
-
-    @Override
-    public final void dispatchDraw(android.graphics.Canvas r32) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vy8.dispatchDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        kr7.f(this.a).b(this, kr7.H3);
-        ArrayList arrayList = this.I;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((uy8) obj).j.b(this);
-        }
-        a();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        kr7.f(this.a).n(this, kr7.H3);
-        ArrayList arrayList = this.I;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((uy8) obj).j.o(this);
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        uy8 uy8Var;
-        uy8 uy8Var2;
-        uy8 uy8Var3;
-        if (this.d) {
-            float x = motionEvent.getX();
-            float y = motionEvent.getY();
-            int i = 0;
-            while (true) {
-                ArrayList arrayList = this.I;
-                if (i < arrayList.size()) {
-                    if (((uy8) arrayList.get(i)).l.contains(x, y)) {
-                        uy8Var = (uy8) arrayList.get(i);
-                        break;
-                    }
-                    i++;
-                } else {
-                    uy8Var = null;
-                    break;
-                }
-            }
-            if (motionEvent.getAction() == 0) {
-                this.N = uy8Var;
-                if (uy8Var != null) {
-                    uy8Var.m.c(true);
-                }
-            } else if (motionEvent.getAction() == 2) {
-                uy8 uy8Var4 = this.N;
-                if (uy8Var4 != uy8Var && uy8Var4 != null) {
-                    uy8Var4.m.c(false);
-                    this.N = null;
-                }
-            } else if (motionEvent.getAction() == 1) {
-                if (this.N != null) {
-                    y01.u(getContext(), "https://t.me/nft/" + uy8Var3.e);
-                    this.N.m.c(false);
-                    this.N = null;
-                }
-            } else if (motionEvent.getAction() == 3 && (uy8Var2 = this.N) != null) {
-                uy8Var2.m.c(false);
-                this.N = null;
-            }
-            if (this.N != null) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public void setActionBarActionMode(float f) {
-        this.n = f;
-        invalidate();
-    }
-
-    public void setActive(boolean z) {
-        this.d = z;
-    }
-
-    public void setExpandCoords(float f) {
-        this.x = f;
-        invalidate();
-    }
-
-    public void setExpandProgress(float f) {
-        if (this.e != f) {
-            this.e = f;
-            invalidate();
-        }
-    }
-
-    public void setProgressToStoriesInsets(float f) {
-        if (this.F == f) {
-            return;
-        }
-        this.F = f;
-        invalidate();
+    public vy8(Context context, long j, TL_stars.SavedStarGift savedStarGift, ysb ysbVar, khc khcVar) {
+        super(1, ysbVar, context, false);
+        this.h1 = 0L;
+        G();
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        TextView b = u5f.b(context, 20.0f, ctb.G6, true, ysbVar);
+        b.setText(ve6.M0(2131749819, null));
+        linearLayout.addView(b, uxe.k(22.0f, 12.0f, 22.0f, 0.0f, -1, -2));
+        TextView b2 = u5f.b(context, 14.0f, ctb.y6, false, ysbVar);
+        b2.setText(ve6.M0(2131749820, null));
+        linearLayout.addView(b2, uxe.k(22.0f, 4.33f, 22.0f, 10.0f, -1, -2));
+        o51 o51Var = new o51(ysbVar, context, true);
+        z1b D = i2b.v(this.a, false).D(j, true);
+        tec tecVar = new tec(context, this.a, 0, false, new td7(this, D, (byte) 9), new vc8(this, o51Var, (byte) 16), null, ysbVar);
+        tecVar.setSpanCount(3);
+        tecVar.setOverScrollMode(2);
+        tecVar.setScrollEnabled(false);
+        linearLayout.addView(tecVar, uxe.k(11.0f, 0.0f, 11.0f, 0.0f, -1, -2));
+        o51Var.i(ve6.M0(2131749821, null), false, true);
+        linearLayout.addView(o51Var, uxe.k(22.0f, 9.0f, 22.0f, 9.0f, -1, 48));
+        o51Var.setEnabled(false);
+        o51Var.setOnClickListener(new bg(this, D, savedStarGift, khcVar, (byte) 15));
+        this.N = linearLayout;
     }
 }

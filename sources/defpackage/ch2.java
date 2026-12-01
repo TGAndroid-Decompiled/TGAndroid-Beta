@@ -49,7 +49,7 @@ public final class ch2 implements Runnable {
                 } else {
                     po1Var = new po1(dh2Var2, str, arrayList, arrayList2, (byte) 11);
                 }
-                i0a i0aVar = dh2Var2.h;
+                l0a l0aVar = dh2Var2.h;
                 if (i != 0) {
                     z = true;
                 } else {
@@ -60,7 +60,7 @@ public final class ch2 implements Runnable {
                 } else {
                     j = 0;
                 }
-                i0aVar.h(str, z, false, true, false, false, j, false, eh2Var.O, 1, 0L, po1Var);
+                l0aVar.h(str, z, false, true, false, false, j, false, eh2Var.O, 1, 0L, po1Var);
                 return;
         }
     }

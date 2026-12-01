@@ -51,13 +51,13 @@ public final class ok implements PixelCopy.OnPixelCopyFinishedListener {
                 }
                 return;
             default:
-                pn6 pn6Var = (pn6) this.b;
+                qn6 qn6Var = (qn6) this.b;
                 Bitmap bitmap2 = (Bitmap) this.c;
-                pn6Var.h = false;
-                if (!pn6Var.i && i == 0) {
-                    pn6Var.f = pn6Var.e;
-                    pn6Var.e = bitmap2;
-                    pn6Var.a.run();
+                qn6Var.h = false;
+                if (!qn6Var.i && i == 0) {
+                    qn6Var.f = qn6Var.e;
+                    qn6Var.e = bitmap2;
+                    qn6Var.a.run();
                     return;
                 }
                 return;

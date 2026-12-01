@@ -1,45 +1,46 @@
 package defpackage;
+public final class med extends ned {
+    public final transient int r;
+    public final transient int s;
+    public final ned w;
 
-import j$.util.Objects;
-public final class med extends ked {
-    public static final med w = new med(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient boolean s;
-
-    public med(int i, Object[] objArr) {
+    public med(ned nedVar, int i, int i2) {
         super((byte) 1);
-        this.r = objArr;
-        this.s = i;
+        this.w = nedVar;
+        this.r = i;
+        this.s = i2;
     }
 
     @Override
     public final Object get(int i) {
-        j9f.a(i, this.s ? 1 : 0);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override
-    public final int l(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        boolean z = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, z ? 1 : 0);
-        return z ? 1 : 0;
+        m9f.a(i, this.s);
+        return this.w.get(i + this.r);
     }
 
     @Override
     public final int m() {
-        return this.s ? 1 : 0;
+        return this.w.n() + this.r + this.s;
+    }
+
+    @Override
+    public final int n() {
+        return this.w.n() + this.r;
     }
 
     @Override
     public final Object[] o() {
-        return this.r;
+        return this.w.o();
     }
 
     @Override
     public final int size() {
-        return this.s ? 1 : 0;
+        return this.s;
+    }
+
+    @Override
+    public final ned subList(int i, int i2) {
+        m9f.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

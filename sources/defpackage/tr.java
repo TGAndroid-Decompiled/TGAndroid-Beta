@@ -30,14 +30,14 @@ public final class tr implements Application.ActivityLifecycleCallbacks {
                 this.b = false;
             }
             if (r11.a) {
-                zd4.b("switch to foreground");
+                ae4.b("switch to foreground");
             }
             Iterator it = this.d.iterator();
             while (it.hasNext()) {
                 try {
-                    ((hq4) it.next()).b();
+                    ((iq4) it.next()).b();
                 } catch (Exception e) {
-                    zd4.g(e, true);
+                    ae4.g(e, true);
                 }
             }
         }
@@ -91,14 +91,14 @@ public final class tr implements Application.ActivityLifecycleCallbacks {
             this.c = SystemClock.elapsedRealtime();
             this.b = true;
             if (r11.a) {
-                zd4.b("switch to background");
+                ae4.b("switch to background");
             }
             Iterator it = this.d.iterator();
             while (it.hasNext()) {
                 try {
-                    ((hq4) it.next()).a();
+                    ((iq4) it.next()).a();
                 } catch (Exception e) {
-                    zd4.g(e, true);
+                    ae4.g(e, true);
                 }
             }
         }

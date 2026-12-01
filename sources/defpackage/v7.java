@@ -7,8 +7,8 @@ public final class v7 extends w7 {
     public final u7 h0;
     public String i0;
 
-    public v7(Context context, vsb vsbVar) {
-        super(context, vsbVar);
+    public v7(Context context, ysb ysbVar) {
+        super(context, ysbVar);
         this.i0 = null;
         setFocusable(true);
         setFocusableInTouchMode(true);

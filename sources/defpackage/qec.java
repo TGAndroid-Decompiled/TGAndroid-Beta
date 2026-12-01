@@ -1,225 +1,154 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.os.Build;
+import android.os.Bundle;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.e;
-public class qec extends qb9 {
-    public a86 f3;
-    public final lec g3;
-    public nx5 h3;
-    public boolean i3;
-    public boolean j3;
-    public boolean k3;
-    public vc9 l3;
-    public boolean m3;
+public abstract class qec extends e {
+    public va a;
+    public i94 b;
+    public int c;
+    public int d;
 
-    public qec(Context context, int i, int i2, boolean z, ihc ihcVar, nhc nhcVar, ohc ohcVar, vsb vsbVar, int i3, int i4) {
-        super(context, vsbVar);
-        this.m3 = true;
-        if (i3 == -1) {
-            rg2 rg2Var = new rg2(this, i4);
-            this.f3 = rg2Var;
-            setLayoutManager(rg2Var);
-        } else {
-            oec oecVar = new oec(this, i3, (byte) 0);
-            oecVar.O = new wla(this, oecVar, (byte) 1);
-            this.f3 = oecVar;
-            setLayoutManager(oecVar);
-        }
-        lec lecVar = new lec(this, context, i, i2, z, ihcVar, vsbVar);
-        this.g3 = lecVar;
-        setAdapter(lecVar);
-        if (nhcVar != null) {
-            setOnItemClickListener(new q1a(this, nhcVar, (byte) 18));
-        }
-        if (ohcVar != null) {
-            setOnItemLongClickListener(new q1a(this, ohcVar, (byte) 19));
-        }
-        pec pecVar = new pec(this);
-        pecVar.m = false;
-        pecVar.C = false;
-        pecVar.o(q53.h);
-        pecVar.n(350L);
-        setItemAnimator(pecVar);
+    public qec() {
+        super(null);
+        this.c = -1;
     }
 
-    public final void F1(boolean z) {
-        if (this.k3 == z) {
-            return;
+    public void Y(ArrayList arrayList, oec oecVar) {
+        arrayList.add(fdc.v("Contacts and chats"));
+        arrayList.add(fdc.e(1, ve6.M0(2131751586, null)));
+        arrayList.add(fdc.e(2, ve6.M0(2131751580, null)));
+        arrayList.add(fdc.e(3, ve6.M0(2131751579, null)));
+        arrayList.add(fdc.e(4, ve6.M0(2131751578, null)));
+        arrayList.add(fdc.e(5, ve6.M0(2131751581, null)));
+        arrayList.add(fdc.D(null));
+        arrayList.add(fdc.v("Data"));
+        arrayList.add(fdc.e(8, ve6.M0(2131751600, null)));
+        arrayList.add(fdc.e(45, "Forget all hints"));
+        arrayList.add(fdc.e(35, "Reload app config"));
+        boolean z = r11.a;
+        arrayList.add(fdc.e(29, "Clear Mini Apps Permissions and Files"));
+        arrayList.add(fdc.D(null));
+        arrayList.add(fdc.v("App"));
+        a.t();
+        a.m();
+        arrayList.add(fdc.e(10, ve6.M0(2131751601, null)));
+        arrayList.add(fdc.e(37, "Make Memory Dump"));
+        fdc i = fdc.i(42, "Experimental settings");
+        tm0 tm0Var = knd.a;
+        tm0Var.a();
+        i.M(tm0Var.e);
+        arrayList.add(i);
+        arrayList.add(fdc.D(null));
+        arrayList.add(fdc.v("Interface"));
+        gl.Q1();
+        int i2 = Build.VERSION.SDK_INT;
+        if (i2 >= 28) {
+            fdc i3 = fdc.i(34, ve6.M0(2131751577, null));
+            i3.M(vja.R0);
+            arrayList.add(i3);
         }
-        this.k3 = z;
-        this.g3.O = z;
-        gl.e0(this, new hm9(this, (byte) 23));
+        if (vja.e() && i2 >= 31) {
+            fdc i4 = fdc.i(31, "New GPU blur");
+            i4.M(vja.X);
+            arrayList.add(i4);
+        }
+        fdc i5 = fdc.i(36, "Force Forum Tabs");
+        i5.M(vja.m);
+        arrayList.add(i5);
+        fdc i6 = fdc.i(39, "Frame metrics");
+        i6.M(vja.o);
+        arrayList.add(i6);
+        fdc i7 = fdc.i(46, ve6.M0(2131751789, null));
+        i7.M(vja.D0);
+        arrayList.add(i7);
+        arrayList.add(fdc.D(null));
+        arrayList.add(fdc.v("Camera and media"));
+        fdc i8 = fdc.i(7, ve6.M0(2131751589, null));
+        i8.M(vja.v0);
+        arrayList.add(i8);
+        fdc i9 = fdc.i(23, ve6.M0(2131751591, null));
+        i9.M(jt3.g0(getParentActivity()));
+        arrayList.add(i9);
+        fdc i10 = fdc.i(24, "SurfaceView in stories");
+        i10.M(vja.Y);
+        arrayList.add(i10);
+        fdc i11 = fdc.i(33, "Video qualities debug");
+        i11.M(vja.N0);
+        arrayList.add(i11);
+        arrayList.add(fdc.D(null));
+        arrayList.add(fdc.v("Calls"));
+        arrayList.add(fdc.e(9, ve6.M0(2131751602, null)));
+        arrayList.add(fdc.D(null));
+        arrayList.add(fdc.v("WebView"));
+        arrayList.add(fdc.e(15, ve6.M0(2131751598, null)));
+        fdc i12 = fdc.i(16, ve6.M0(2131751587, null));
+        i12.M(vja.F0);
+        arrayList.add(i12);
+        fdc i13 = fdc.i(32, "Adaptive browser colors");
+        i13.M(vja.s0);
+        arrayList.add(i13);
+        fdc i14 = fdc.i(26, "Invoice Payment");
+        i14.M(vja.a0);
+        arrayList.add(i14);
+        arrayList.add(fdc.D(null));
     }
 
-    public final int G1(int i) {
-        int i2 = 0;
-        while (true) {
-            lec lecVar = this.g3;
-            if (i2 < lecVar.E.size()) {
-                cdc G = lecVar.G(i2);
-                if (G != null && G.d == i) {
-                    return i2;
-                }
-                i2++;
-            } else {
-                return -1;
+    public CharSequence Z() {
+        return ve6.M0(2131742489, null);
+    }
+
+    public void a0(fdc fdcVar, View view) {
+        if (fdcVar.d == 1) {
+            d51 d = d51.d(this.currentAccount);
+            TL_account.createBusinessChatLink createbusinesschatlink = new TL_account.createBusinessChatLink();
+            TL_account.TL_inputBusinessChatLink tL_inputBusinessChatLink = new TL_account.TL_inputBusinessChatLink();
+            createbusinesschatlink.link = tL_inputBusinessChatLink;
+            tL_inputBusinessChatLink.message = "";
+            ConnectionsManager.getInstance(d.a).sendRequest(createbusinesschatlink, new b51(d, (byte) 1));
+        } else if (fdcVar.a == 29) {
+            Object obj = fdcVar.H;
+            if (obj instanceof y41) {
+                Bundle j = sw6.j(6, "chatMode");
+                j.putString("business_link", ((y41) obj).a.link);
+                presentFragment(new ov1(j));
             }
         }
     }
 
-    public final View H1(int i) {
-        int i2 = 0;
-        while (true) {
-            lec lecVar = this.g3;
-            if (i2 < lecVar.E.size()) {
-                cdc G = lecVar.G(i2);
-                if (G != null && G.d == i) {
-                    break;
-                }
-                i2++;
-            } else {
-                i2 = -1;
-                break;
-            }
-        }
-        return Y0(i2);
-    }
-
-    public final View I1(Object obj) {
-        int i = 0;
-        while (true) {
-            lec lecVar = this.g3;
-            if (i < lecVar.E.size()) {
-                cdc G = lecVar.G(i);
-                if (G != null && G.H == obj) {
-                    break;
-                }
-                i++;
-            } else {
-                i = -1;
-                break;
-            }
-        }
-        return Y0(i);
-    }
-
-    public boolean J1() {
+    public boolean b0(fdc fdcVar, View view) {
         return false;
     }
 
-    public final void K1(ihc ihcVar, boolean z) {
-        this.j3 = z;
-        nx5 nx5Var = new nx5(new c20(this, (byte) 8));
-        this.h3 = nx5Var;
-        nx5Var.h(this);
-        this.g3.N = ihcVar;
-    }
-
     @Override
-    public void dispatchDraw(Canvas canvas) {
-        int i;
-        if (!g1()) {
-            lec lecVar = this.g3;
-            ArrayList arrayList = lecVar.H;
-            for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                iec iecVar = (iec) arrayList.get(i2);
-                int i3 = iecVar.b;
-                if (i3 >= 0) {
-                    int i4 = iecVar.a;
-                    if (lecVar.n) {
-                        i = zsb.h5;
-                    } else {
-                        i = zsb.d6;
-                    }
-                    int v0 = zsb.v0(i, lecVar.x);
-                    if (i3 >= i4 && i4 >= 0 && i3 >= 0) {
-                        int i5 = Integer.MAX_VALUE;
-                        int i6 = Integer.MIN_VALUE;
-                        for (int i7 = 0; i7 < getChildCount(); i7++) {
-                            View childAt = getChildAt(i7);
-                            if (childAt != null) {
-                                int S = RecyclerView.S(childAt);
-                                int top = childAt.getTop();
-                                if (S >= i4 && S <= i3) {
-                                    i5 = Math.min(top, i5);
-                                    i6 = Math.max((int) ((childAt.getAlpha() * childAt.getHeight()) + top), i6);
-                                }
-                            }
-                        }
-                        if (i5 < i6) {
-                            Paint paint = this.t2;
-                            if (paint == null) {
-                                paint = new Paint(1);
-                                this.t2 = paint;
-                            }
-                            paint.setColor(v0);
-                            canvas.drawRect(0.0f, i5, getWidth(), i6, this.t2);
-                        }
-                    }
-                }
-            }
+    public View createView(Context context) {
+        ls8 ls8Var = new ls8(this, (byte) 24);
+        kqa kqaVar = this.simpleActionBar;
+        if (kqaVar != null) {
+            kqaVar.setBackButtonDrawable(new qd0(false));
+            this.simpleActionBar.setTitle(Z());
+            this.simpleActionBar.setActionBarMenuOnItemClick(ls8Var);
+        } else {
+            this.actionBar.setBackButtonDrawable(new qd0(false));
+            this.actionBar.setAllowOverlayTitle(true);
+            this.actionBar.setTitle(Z());
+            this.actionBar.setActionBarMenuOnItemClick(ls8Var);
         }
-        super.dispatchDraw(canvas);
-    }
-
-    public int getSpanCount() {
-        a86 a86Var = this.f3;
-        if (a86Var instanceof w84) {
-            return ((w84) a86Var).J;
+        this.b = new i94(context, null, (byte) 3);
+        if (!useSimpleActionBar()) {
+            aub.h(ctb.a7, null, this.b);
         }
-        return -1;
-    }
-
-    public void setReorderLongPressEnabled(boolean z) {
-        this.m3 = z;
-    }
-
-    public void setSpanCount(int i) {
-        a86 a86Var = this.f3;
-        if (a86Var instanceof w84) {
-            ((w84) a86Var).x1(i);
-        } else if (a86Var != null && i != -1) {
-            getContext();
-            oec oecVar = new oec(this, i, (byte) 1);
-            oecVar.O = new wla(this, oecVar, (byte) 2);
-            this.f3 = oecVar;
-            setLayoutManager(oecVar);
-        }
-    }
-
-    @Override
-    public final void y1(int i, float f, boolean z) {
-        z1(new l22(this, (byte) 11), new rb((byte) 13), i, f, z);
-    }
-
-    public void L1() {
-    }
-
-    public void M1() {
-    }
-
-    public void Q1() {
-    }
-
-    public void N1(vc9 vc9Var) {
-    }
-
-    public void O1(vc9 vc9Var) {
-    }
-
-    public void P1(vc9 vc9Var) {
-    }
-
-    public qec(Context context, int i, int i2, boolean z, ihc ihcVar, nhc nhcVar, ohc ohcVar, vsb vsbVar) {
-        this(context, i, i2, z, ihcVar, nhcVar, ohcVar, vsbVar, -1, 1);
-    }
-
-    public qec(e eVar, ihc ihcVar, nhc nhcVar, ohc ohcVar) {
-        this(eVar.getContext(), eVar.getCurrentAccount(), eVar.getClassGuid(), false, ihcVar, nhcVar, ohcVar, eVar.getResourceProvider());
+        va vaVar = new va(this, this, new g9b(this, (byte) 10), new pec(this), new pec(this));
+        this.a = vaVar;
+        this.b.addView(vaVar, uxe.c(-1.0f, -1));
+        i94 i94Var = this.b;
+        this.fragmentView = i94Var;
+        return i94Var;
     }
 }

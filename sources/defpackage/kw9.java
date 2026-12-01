@@ -1,21 +1,10 @@
 package defpackage;
 
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.RtpReceiver;
-public final class kw9 implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativeDisposer {
-    public final RtpReceiver a;
+import android.view.Surface;
+public interface kw9 {
+    void a(int i, int i2);
 
-    public kw9(RtpReceiver rtpReceiver) {
-        this.a = rtpReceiver;
-    }
+    boolean b();
 
-    @Override
-    public final void dispose(long j) {
-        RtpReceiver.f(this.a, j);
-    }
-
-    @Override
-    public final void run(long j) {
-        RtpReceiver.e(this.a, j);
-    }
+    Surface getSurface();
 }

@@ -1,47 +1,30 @@
 package defpackage;
-
-import android.content.Context;
-import com.google.android.gms.tasks.Task;
-import java.util.HashMap;
-public final class kbf {
-    public static opf j;
-    public static final esf k;
-    public final String a;
-    public final String b;
-    public final bbf c;
-    public final hoa d;
-    public final Task e;
-    public final Task f;
-    public final String g;
-    public final int h;
-    public final HashMap i = new HashMap();
-
-    static {
-        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
-        objArr[0].getClass();
-        objArr[1].getClass();
-        k = new esf(objArr);
+public abstract class kbf {
+    public wtd a(bzd bzdVar) {
+        return (wtd) bud.d.getAndSet(bzdVar, wtd.d);
     }
 
-    public kbf(Context context, hoa hoaVar, bbf bbfVar) {
-        int i;
-        this.a = context.getPackageName();
-        this.b = ko2.a(context);
-        this.d = hoaVar;
-        this.c = bbfVar;
-        ncf.O3();
-        this.g = "vision-common";
-        xl6.I0();
-        this.e = xl6.O0(new ek7(this, (byte) 6));
-        xl6.I0();
-        hoaVar.getClass();
-        this.f = xl6.O0(new n7f(hoaVar, (byte) 1));
-        esf esfVar = k;
-        if (esfVar.containsKey("vision-common")) {
-            i = du3.d(context, (String) esfVar.get("vision-common"), false);
-        } else {
-            i = -1;
-        }
-        this.h = i;
+    public eud b(bzd bzdVar) {
+        return (eud) bud.c.getAndSet(bzdVar, eud.c);
+    }
+
+    public void c(eud eudVar, eud eudVar2) {
+        bud.b.lazySet(eudVar, eudVar2);
+    }
+
+    public void d(eud eudVar, Thread thread) {
+        bud.a.lazySet(eudVar, thread);
+    }
+
+    public boolean e(bzd bzdVar, wtd wtdVar, wtd wtdVar2) {
+        return mbf.a(bud.d, bzdVar, wtdVar, wtdVar2);
+    }
+
+    public boolean f(kud kudVar, Object obj, Object obj2) {
+        return mbf.a(bud.e, kudVar, obj, obj2);
+    }
+
+    public boolean g(kud kudVar, eud eudVar, eud eudVar2) {
+        return mbf.a(bud.c, kudVar, eudVar, eudVar2);
     }
 }

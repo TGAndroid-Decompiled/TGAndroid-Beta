@@ -1,71 +1,192 @@
 package defpackage;
 
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.RectF;
-import android.text.style.ReplacementSpan;
-public final class k88 extends ReplacementSpan {
-    public final byte a;
-    public int b;
-    public final Object c;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+public final class k88 extends Drawable {
+    public static final int j = 0;
+    public float a = gl.O(10.6665f);
+    public final boolean b;
+    public Paint c;
+    public final Paint d;
+    public final Paint e;
+    public final Paint f;
+    private final Path g;
+    private final Path h;
+    public final tl i;
 
-    public k88(int i) {
-        this.a = (byte) 1;
+    public k88(int i, int i2, int i3, long j2) {
         Paint paint = new Paint(1);
-        this.c = paint;
-        this.b = i;
-        paint.setColor(zsb.p1(0.3f, zsb.w0(null, zsb.ee, false)));
+        this.d = paint;
+        Paint paint2 = new Paint(1);
+        this.e = paint2;
+        Paint paint3 = new Paint(1);
+        this.f = paint3;
+        this.g = new Path();
+        this.h = new Path();
+        this.b = i3 != i;
+        paint.setColor(i);
+        paint2.setColor(i2);
+        paint3.setColor(i3);
+        d();
+        tl tlVar = new tl(gl.M(14.0f), null);
+        this.i = tlVar;
+        tlVar.j(j2, false);
     }
 
-    public final void a(int i) {
-        h88 h88Var = (h88) this.c;
-        if (h88Var != null) {
-            h88Var.a = i / 2.0f;
-            h88Var.d();
-            this.b = i;
+    public static k88 a(int i, int i2) {
+        vf7 vf7Var = null;
+        if (i2 < 7) {
+            int[] iArr = ctb.r8;
+            return new k88(ctb.w0(null, iArr[i2], false), ctb.w0(null, iArr[i2], false), ctb.w0(null, iArr[i2], false));
         }
+        wf7 wf7Var = fg7.s1(i).F3;
+        if (wf7Var != null) {
+            vf7Var = wf7Var.d(i2);
+        }
+        return b(vf7Var, false);
+    }
+
+    public static k88 b(vf7 vf7Var, boolean z) {
+        int g;
+        int i;
+        if (vf7Var == null) {
+            return new k88(0, 0, 0);
+        }
+        int f = vf7Var.f();
+        if (z && !vf7Var.o(ctb.I.o())) {
+            g = vf7Var.f();
+        } else {
+            g = vf7Var.g();
+        }
+        if (z) {
+            i = vf7Var.f();
+        } else {
+            i = vf7Var.i();
+        }
+        return new k88(f, g, i);
+    }
+
+    public static k88 c(int i, int i2) {
+        vf7 d;
+        wf7 wf7Var = fg7.s1(i).G3;
+        if (wf7Var == null) {
+            d = null;
+        } else {
+            d = wf7Var.d(i2);
+        }
+        return b(d, true);
+    }
+
+    public final void d() {
+        this.h.rewind();
+        Path path = this.h;
+        float f = this.a;
+        path.addCircle(f, f, f, Path.Direction.CW);
+        this.g.rewind();
+        this.g.moveTo(this.a * 2.0f, 0.0f);
+        Path path2 = this.g;
+        float f2 = this.a;
+        path2.lineTo(f2 * 2.0f, f2 * 2.0f);
+        this.g.lineTo(0.0f, this.a * 2.0f);
+        this.g.close();
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        byte b = this.a;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                h88 h88Var = (h88) obj;
-                if (h88Var != null) {
-                    int i6 = (i3 + i5) / 2;
-                    int i7 = this.b;
-                    h88Var.setBounds((int) (gl.M(3.0f) + f), i6 - this.b, (int) (f + gl.M(5.0f) + i7), i6 + i7);
-                    h88Var.draw(canvas);
-                    return;
-                }
-                return;
-            default:
-                float M = ((i3 + i5) / 2.0f) + gl.M(1.33f);
-                RectF rectF = gl.P;
-                float M2 = gl.M(6.66f) / 2.0f;
-                rectF.set(f, M - M2, this.b + f, M + M2);
-                Paint paint2 = (Paint) obj;
-                paint2.setColor(zsb.p1(0.3f, zsb.w0(null, zsb.ee, false)));
-                canvas.drawRoundRect(rectF, M2, M2, paint2);
-                return;
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(getBounds().centerX() - this.a, getBounds().centerY() - this.a);
+        Paint paint = this.c;
+        if (paint != null) {
+            float f = this.a;
+            canvas.drawCircle(f, f, f, paint);
         }
+        canvas.clipPath(this.h);
+        canvas.drawPaint(this.d);
+        canvas.drawPath(this.g, this.e);
+        if (this.b) {
+            RectF rectF = gl.P;
+            rectF.set(this.a - gl.M(3.66f), this.a - gl.M(3.66f), this.a + gl.M(3.66f), this.a + gl.M(3.66f));
+            float f2 = this.a;
+            canvas.rotate(45.0f, f2, f2);
+            canvas.drawRoundRect(rectF, gl.M(2.33f), gl.M(2.33f), this.f);
+        }
+        canvas.restore();
+        tl tlVar = this.i;
+        if (tlVar != null) {
+            int M = gl.M(14.0f) / 2;
+            tlVar.setBounds(getBounds().centerX() - M, getBounds().centerY() - M, getBounds().centerX() + M, getBounds().centerY() + M);
+            tlVar.draw(canvas);
+        }
+    }
+
+    public final void e(View view) {
+        tl tlVar = this.i;
+        if (view == null) {
+            if (tlVar != null) {
+                tlVar.b();
+                tlVar.l(null);
+                return;
+            }
+            return;
+        }
+        if (tlVar != null) {
+            tlVar.l(view);
+        }
+        view.addOnAttachStateChangeListener(new wc(this, (byte) 13));
+    }
+
+    public final void f(float f, int i) {
+        if (this.c == null) {
+            Paint paint = new Paint(1);
+            this.c = paint;
+            paint.setStyle(Paint.Style.STROKE);
+        }
+        this.c.setStrokeWidth(f);
+        this.c.setColor(i);
     }
 
     @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        switch (this.a) {
-            case 0:
-                return gl.M(3.0f) + gl.M(3.0f) + this.b;
-            default:
-                return this.b;
-        }
+    public final int getIntrinsicHeight() {
+        return (int) (this.a * 2.0f);
     }
 
-    public k88(boolean z, int i, int i2) {
-        this.a = (byte) 0;
-        this.b = gl.M(21.0f);
-        this.c = z ? h88.c(i, i2) : h88.a(i, i2);
+    @Override
+    public final int getIntrinsicWidth() {
+        return (int) (this.a * 2.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+    }
+
+    public k88(int i, int i2, int i3) {
+        Paint paint = new Paint(1);
+        this.d = paint;
+        Paint paint2 = new Paint(1);
+        this.e = paint2;
+        Paint paint3 = new Paint(1);
+        this.f = paint3;
+        this.g = new Path();
+        this.h = new Path();
+        this.b = i3 != i;
+        paint.setColor(i);
+        paint2.setColor(i2);
+        paint3.setColor(i3);
+        this.i = null;
+        d();
     }
 }

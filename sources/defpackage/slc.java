@@ -1,92 +1,121 @@
 package defpackage;
 
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 import android.view.View;
-import org.telegram.messenger.Utilities;
-public final class slc extends View implements om4 {
-    public Paint a;
-    public Paint b;
-    public gn c;
-    public boolean d;
-    public lm e;
+public final class slc extends View {
+    public ShapeDrawable a;
+    public Drawable b;
+    public StaticLayout c;
+    public TextPaint d;
+    public long e;
+    public float f;
+    public float h;
+    public boolean n;
+    public int r;
 
-    public final void a(long j, boolean z) {
-        long j2 = j % 60;
-        long j3 = (j - j2) / 60;
-        StringBuilder sb = new StringBuilder(5);
-        if (j3 < 10) {
-            sb.append('0');
-        }
-        sb.append(j3);
-        sb.append(':');
-        if (j2 < 10) {
-            sb.append('0');
-        }
-        sb.append(j2);
-        this.c.t(sb, z, true);
+    public final void a(boolean z) {
+        this.n = z;
+        invalidate();
     }
 
-    public final void b(boolean z, boolean z2) {
-        float f;
-        this.d = z;
-        if (!z2) {
-            lm lmVar = this.e;
-            if (z) {
-                f = 1.0f;
-            } else {
-                f = 0.0f;
-            }
-            lmVar.e(true, f);
+    public final void b() {
+        int i;
+        Drawable drawable = this.b;
+        this.d.setColor(ctb.w0(null, ctb.gg, false));
+        ShapeDrawable shapeDrawable = this.a;
+        if (shapeDrawable != null) {
+            i = ctb.hg;
+            ctb.A1(ctb.w0(null, i, false), shapeDrawable);
+        } else {
+            int M = gl.M(5.0f);
+            i = ctb.hg;
+            this.a = ctb.b0(M, ctb.w0(null, i, false));
         }
-        invalidate();
+        int w0 = ctb.w0(null, i, false);
+        if (w0 == this.r && drawable.getColorFilter() != null) {
+            return;
+        }
+        this.r = w0;
+        drawable.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.MULTIPLY));
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
         float f;
-        Paint paint = this.b;
-        gn gnVar = this.c;
-        super.onDraw(canvas);
-        lm lmVar = this.e;
-        if (this.d) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
+        Drawable drawable = this.b;
+        if (this.c != null) {
+            boolean z = this.n;
+            float f2 = this.h;
+            if (z) {
+                if (f2 != 1.0f) {
+                    float f3 = f2 + 0.12f;
+                    this.h = f3;
+                    if (f3 > 1.0f) {
+                        this.h = 1.0f;
+                    }
+                    invalidate();
+                }
+            } else {
+                if (f2 != 0.0f) {
+                    float f4 = f2 - 0.12f;
+                    this.h = f4;
+                    if (f4 < 0.0f) {
+                        this.h = 0.0f;
+                    }
+                    invalidate();
+                }
+                if (this.h == 0.0f) {
+                    return;
+                }
+            }
+            float f5 = this.h;
+            if (f5 > 0.5f) {
+                f = 1.0f;
+            } else {
+                f = f5 / 0.5f;
+            }
+            int i = (int) (f * 255.0f);
+            canvas.save();
+            float f6 = this.h;
+            canvas.scale(f6, f6, this.f, getMeasuredHeight());
+            canvas.translate(this.f - (this.c.getWidth() / 2.0f), 0.0f);
+            this.a.setBounds(-gl.M(8.0f), 0, gl.M(8.0f) + this.c.getWidth(), (int) (gl.O(4.0f) + this.c.getHeight()));
+            drawable.setBounds(pp1.A(2, this.c.getWidth() / 2, drawable), (int) (gl.O(4.0f) + this.c.getHeight()), pp1.w(2, this.c.getWidth() / 2, drawable), drawable.getIntrinsicHeight() + ((int) (gl.O(4.0f) + this.c.getHeight())));
+            drawable.setAlpha(i);
+            this.a.setAlpha(i);
+            this.d.setAlpha(i);
+            drawable.draw(canvas);
+            this.a.draw(canvas);
+            canvas.translate(0.0f, gl.O(1.0f));
+            this.c.draw(canvas);
+            canvas.restore();
         }
-        float e = lmVar.e(false, f);
-        float M = gl.M(12.66f) * e;
-        float c = gnVar.c() + M;
-        RectF rectF = gl.P;
-        rectF.set(((getWidth() - c) / 2.0f) - gl.M(8.0f), gl.M(18.0f), ((getWidth() + c) / 2.0f) + gl.M(8.0f), gl.M(40.0f));
-        canvas.drawRoundRect(rectF, gl.M(18.0f), gl.M(18.0f), this.a);
-        if (e > 0.0f) {
-            paint.setAlpha((int) (Utilities.i((((float) Math.sin((((float) (System.currentTimeMillis() % 2000)) / 1000.0f) * 3.141592653589793d)) / 4.0f) + 0.75f, 1.0f, 0.0f) * 255.0f));
-            invalidate();
-            canvas.drawCircle(rectF.left + gl.M(10.66f), rectF.centerY(), gl.M(4.0f) * e, paint);
-        }
-        gnVar.setBounds((int) (rectF.left + M), ((int) rectF.top) - gl.M(1.0f), (int) rectF.right, (int) rectF.bottom);
-        gnVar.draw(canvas);
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(45.0f), 1073741824));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(this.b.getIntrinsicHeight() + gl.M(4.0f) + this.c.getHeight(), 1073741824));
     }
 
-    @Override
-    public void setInvert(float f) {
-        this.a.setColor(yn2.f(f, 1056964608, 268435456));
-        this.c.u(yn2.f(f, -1, -16777216));
+    public void setCx(float f) {
+        this.f = f;
+        invalidate();
     }
 
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (this.c != drawable && !super.verifyDrawable(drawable)) {
-            return false;
+    public void setTime(int i) {
+        long j = i;
+        if (j != this.e) {
+            this.e = j;
+            String h0 = gl.h0(i, false, false);
+            TextPaint textPaint = this.d;
+            this.c = new StaticLayout(h0, textPaint, (int) textPaint.measureText(h0), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, true);
         }
-        return true;
     }
 }

@@ -1,54 +1,34 @@
 package defpackage;
+public final class zd9 {
+    public le9 a;
+    public le9 b;
+    public eb6 c;
+    public ha4[] d;
+    public boolean e;
+    public short f;
 
-import j$.util.Objects;
-public final class zd9 extends or5 {
-    public static final zd9 e = new zd9(0, new Object[0]);
-    public final transient Object[] c;
-    public final transient int d;
-
-    public zd9(int i, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
-    }
-
-    @Override
-    public final Object get(int i) {
-        u1f.j(i, this.d);
-        Object obj = this.c[i];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override
-    public final int i(int i, Object[] objArr) {
-        Object[] objArr2 = this.c;
-        int i2 = this.d;
-        System.arraycopy(objArr2, 0, objArr, i, i2);
-        return i + i2;
-    }
-
-    @Override
-    public final Object[] j() {
-        return this.c;
-    }
-
-    @Override
-    public final int k() {
-        return this.d;
-    }
-
-    @Override
-    public final int l() {
-        return 0;
-    }
-
-    @Override
-    public final boolean m() {
-        return false;
-    }
-
-    @Override
-    public final int size() {
-        return this.d;
+    public final ap4 a() {
+        boolean z;
+        boolean z2;
+        boolean z3 = false;
+        if (this.a != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        w1f.a("Must set register function", z);
+        if (this.b != null) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        w1f.a("Must set unregister function", z2);
+        if (this.c != null) {
+            z3 = true;
+        }
+        w1f.a("Must set holder", z3);
+        cb6 cb6Var = this.c.b;
+        w1f.i(cb6Var, "Key must not be null");
+        return new ap4(new qcd(this, this.c, this.d, this.e, this.f), new whb(this, cb6Var, (byte) 9), (byte) 22);
     }
 }

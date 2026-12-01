@@ -1,61 +1,97 @@
 package defpackage;
 
-import java.util.HashMap;
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.tl.TL_stories;
-public final class fab implements phc {
-    public final byte a;
-    public final abb b;
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class fab extends FrameLayout implements vsb {
+    public trb E;
+    public float F;
+    public float G;
+    public ValueAnimator H;
+    public ValueAnimator I;
+    public wj4 J;
+    public float K;
+    public boolean L;
+    public te1 M;
+    public Paint a;
+    public Paint b;
+    public Paint c;
+    public Paint d;
+    public boolean e;
+    public hv8 f;
+    public TextView h;
+    public TextView n;
+    public TextView r;
+    public TextView s;
+    public TextView w;
+    public View x;
+    public int y;
 
-    public fab(abb abbVar, byte b) {
-        this.a = b;
-        this.b = abbVar;
+    @Override
+    public final void invalidate() {
+        TextView textView = this.s;
+        TextView textView2 = this.r;
+        TextView textView3 = this.n;
+        TextView textView4 = this.h;
+        super.invalidate();
+        this.f.invalidate();
+        int i = this.y;
+        int i2 = ctb.Mj;
+        if (i != ctb.w0(null, i2, false)) {
+            this.y = ctb.w0(null, i2, false);
+            textView4.setCompoundDrawablesWithIntrinsicBounds(ctb.K(gl.M(10.0f), this.y), (Drawable) null, (Drawable) null, (Drawable) null);
+            textView4.setCompoundDrawablePadding(gl.M(6.0f));
+            textView3.setCompoundDrawablesWithIntrinsicBounds(ctb.K(gl.M(10.0f), this.y), (Drawable) null, (Drawable) null, (Drawable) null);
+            textView3.setCompoundDrawablePadding(gl.M(6.0f));
+            textView2.setCompoundDrawablesWithIntrinsicBounds(ctb.K(gl.M(10.0f), yn2.o(this.y, 64)), (Drawable) null, (Drawable) null, (Drawable) null);
+            textView2.setCompoundDrawablePadding(gl.M(6.0f));
+            textView.setCompoundDrawablesWithIntrinsicBounds(ctb.K(gl.M(10.0f), yn2.o(this.y, 127)), (Drawable) null, (Drawable) null, (Drawable) null);
+            textView.setCompoundDrawablePadding(gl.M(6.0f));
+        }
+        aub.X(this.E.getTextView(), ctb.G6, null);
+        aub.h(ctb.d7, null, this.x);
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        abb abbVar = this.b;
-        switch (b) {
-            case 0:
-                tab tabVar = (tab) obj;
-                HashMap hashMap = abbVar.H;
-                byte b2 = tabVar.e;
-                int i = tabVar.f;
-                long j = tabVar.d;
-                if (b2 == 0 && i > 0) {
-                    HashMap hashMap2 = (HashMap) hashMap.get(Long.valueOf(j));
-                    if (hashMap2 != null) {
-                        hashMap2.remove(Integer.valueOf(i));
-                        if (hashMap2.isEmpty()) {
-                            hashMap.remove(Long.valueOf(j));
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                HashMap hashMap3 = abbVar.G[b2];
-                if (hashMap3 != null) {
-                    hashMap3.remove(Long.valueOf(j));
-                    return;
-                }
-                return;
-            case 1:
-                abbVar.f = (LongSparseIntArray) obj;
-                return;
-            default:
-                TL_stories.TL_stories_allStories tL_stories_allStories = (TL_stories.TL_stories_allStories) obj;
-                abbVar.n = false;
-                if (tL_stories_allStories != null) {
-                    abbVar.a0(tL_stories_allStories, false, true, false);
-                    abbVar.S(false);
-                    abbVar.S(true);
-                    return;
-                }
-                abbVar.p();
-                abbVar.V();
-                return;
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        wj4 wj4Var = this.J;
+        if (wj4Var != null) {
+            wj4Var.a = true;
+            AnimatorSet animatorSet = (AnimatorSet) wj4Var.d;
+            if (!animatorSet.isRunning()) {
+                animatorSet.start();
+            }
         }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        wj4 wj4Var = this.J;
+        if (wj4Var != null) {
+            wj4Var.a = false;
+            ((AnimatorSet) wj4Var.d).cancel();
+        }
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            if (this.f != null && this.h != null && this.y != ctb.w0(null, ctb.Mj, false)) {
+                invalidate();
+            }
+        } catch (Exception e) {
+            ae4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

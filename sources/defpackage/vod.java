@@ -1,60 +1,24 @@
 package defpackage;
+public abstract class vod {
+    public static final ha4 a;
+    public static final ha4 b;
+    public static final ha4 c;
+    public static final ha4 d;
+    public static final ha4[] e;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class vod extends c4 implements Parcelable {
-    public static final Parcelable.Creator<vod> CREATOR = new rjd((byte) 25);
-    public final String a;
-    public final String b;
-    public final String c;
-
-    public vod(String str, String str2, String str3) {
-        t1f.h(str);
-        this.a = str;
-        t1f.h(str2);
-        this.b = str2;
-        t1f.h(str3);
-        this.c = str3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof vod)) {
-            return false;
-        }
-        vod vodVar = (vod) obj;
-        if (this.a.equals(vodVar.a) && o0f.a(vodVar.b, this.b) && o0f.a(vodVar.c, this.c)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        String str = this.a;
-        int i = 0;
-        for (char c : str.toCharArray()) {
-            i += c;
-        }
-        String trim = str.trim();
-        int length = trim.length();
-        if (length > 25) {
-            trim = trim.substring(0, 10) + "..." + trim.substring(length - 10, length) + "::" + i;
-        }
-        return m00.k(ksb.m("Channel{token=", trim, ", nodeId=", this.b, ", path="), this.c, "}");
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u3f.r(parcel, 20293);
-        u3f.l(parcel, 2, this.a);
-        u3f.l(parcel, 3, this.b);
-        u3f.l(parcel, 4, this.c);
-        u3f.s(parcel, r);
+    static {
+        ha4 ha4Var = new ha4("client_side_logging", 1L);
+        ha4 ha4Var2 = new ha4("cxless_client_minimal", 1L);
+        a = ha4Var2;
+        ha4 ha4Var3 = new ha4("cxless_caf_control", 1L);
+        ha4 ha4Var4 = new ha4("module_flag_control", 1L);
+        b = ha4Var4;
+        ha4 ha4Var5 = new ha4("discovery_hint_supply", 1L);
+        ha4 ha4Var6 = new ha4("relay_casting_set_active_account", 1L);
+        ha4 ha4Var7 = new ha4("analytics_proto_enum_translation", 1L);
+        c = ha4Var7;
+        ha4 ha4Var8 = new ha4("integer_to_integer_map", 1L);
+        d = ha4Var8;
+        e = new ha4[]{ha4Var, ha4Var2, ha4Var3, ha4Var4, ha4Var5, ha4Var6, ha4Var7, ha4Var8, new ha4("relay_casting_set_remote_casting_mode", 1L), new ha4("get_relay_access_token", 1L), new ha4("get_cast_settings", 1L), new ha4("set_bundle_setting", 1L), new ha4("get_client_updated_info", 1L)};
     }
 }

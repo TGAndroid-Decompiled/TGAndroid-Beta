@@ -19,18 +19,18 @@ public final class ua3 extends dg0 {
     @Override
     public final void b(ByteBuffer byteBuffer) {
         dg0 a;
-        this.d = tve.a(byteBuffer.get());
-        int a2 = tve.a(byteBuffer.get());
+        this.d = wve.a(byteBuffer.get());
+        int a2 = wve.a(byteBuffer.get());
         this.e = a2 >>> 2;
         this.f = (a2 >> 1) & 1;
-        this.g = tve.a(byteBuffer.get()) + (tve.f(byteBuffer) << 8);
-        this.h = tve.g(byteBuffer);
-        this.i = tve.g(byteBuffer);
+        this.g = wve.a(byteBuffer.get()) + (wve.f(byteBuffer) << 8);
+        this.h = wve.g(byteBuffer);
+        this.i = wve.g(byteBuffer);
         int remaining = byteBuffer.remaining();
         Logger logger = m;
         if (remaining > 2) {
             int position = byteBuffer.position();
-            dg0 a3 = cv7.a(this.d, byteBuffer);
+            dg0 a3 = fv7.a(this.d, byteBuffer);
             int position2 = byteBuffer.position() - position;
             logger.finer(a3 + " - DecoderConfigDescr1 read: " + position2 + ", size: " + Integer.valueOf(a3.a()));
             int a4 = a3.a();
@@ -45,7 +45,7 @@ public final class ua3 extends dg0 {
         }
         while (byteBuffer.remaining() > 2) {
             long position3 = byteBuffer.position();
-            logger.finer(cv7.a(this.d, byteBuffer) + " - DecoderConfigDescr2 read: " + (byteBuffer.position() - position3) + ", size: " + Integer.valueOf(a.a()));
+            logger.finer(fv7.a(this.d, byteBuffer) + " - DecoderConfigDescr2 read: " + (byteBuffer.position() - position3) + ", size: " + Integer.valueOf(a.a()));
         }
     }
 
@@ -70,7 +70,7 @@ public final class ua3 extends dg0 {
         if (bArr == null) {
             bArr = new byte[0];
         }
-        sb.append(nkd.a(0, bArr));
+        sb.append(qkd.a(0, bArr));
         sb.append(", profileLevelIndicationDescriptors=");
         ArrayList arrayList = this.k;
         if (arrayList == null) {

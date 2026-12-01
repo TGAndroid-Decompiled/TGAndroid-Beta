@@ -1,37 +1,49 @@
 package defpackage;
-public final class u0f extends ice {
-    private static final u0f zzb;
-    private int zzd;
-    private int zze;
 
-    static {
-        ?? iceVar = new ice();
-        zzb = iceVar;
-        ice.k(u0f.class, iceVar);
-    }
-
-    public static u0f n() {
-        return zzb;
-    }
-
-    @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new kae(zzb);
-                }
-                return new ice();
+import java.nio.BufferUnderflowException;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+public abstract class u0f {
+    public static int a(ByteBuffer byteBuffer) {
+        int i = 0;
+        for (int i2 = 0; i2 < 8; i2++) {
+            byte b = byteBuffer.get();
+            i |= (b & Byte.MAX_VALUE) << (i2 * 7);
+            if ((b & 128) == 0) {
+                return i;
             }
-            return new ale(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", d1e.i});
         }
-        return (byte) 1;
+        return i;
+    }
+
+    public static ArrayList b(ByteBuffer byteBuffer) {
+        int remaining;
+        ByteBuffer asReadOnlyBuffer = byteBuffer.asReadOnlyBuffer();
+        ArrayList arrayList = new ArrayList();
+        while (asReadOnlyBuffer.hasRemaining()) {
+            ByteBuffer duplicate = asReadOnlyBuffer.duplicate();
+            try {
+                byte b = asReadOnlyBuffer.get();
+                int i = (b >> 3) & 15;
+                if (((b >> 2) & 1) != 0) {
+                    asReadOnlyBuffer.get();
+                }
+                if (((b >> 1) & 1) != 0) {
+                    remaining = a(asReadOnlyBuffer);
+                } else {
+                    remaining = asReadOnlyBuffer.remaining();
+                }
+                if (asReadOnlyBuffer.position() + remaining > asReadOnlyBuffer.limit()) {
+                    break;
+                }
+                duplicate.limit(asReadOnlyBuffer.position());
+                ByteBuffer duplicate2 = asReadOnlyBuffer.duplicate();
+                duplicate2.limit(asReadOnlyBuffer.position() + remaining);
+                arrayList.add(new lv7(i, duplicate2));
+                asReadOnlyBuffer.position(asReadOnlyBuffer.position() + remaining);
+            } catch (BufferUnderflowException unused) {
+            }
+        }
+        return arrayList;
     }
 }

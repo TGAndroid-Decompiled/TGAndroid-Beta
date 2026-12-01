@@ -1,118 +1,137 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.PorterDuff;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.view.MotionEvent;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class g18 extends LinearLayout {
-    public final TextView a;
-    public final f18 b;
-    public ImageView c;
-    public ImageView d;
-    public float e;
-    public boolean f;
-    public ValueAnimator h;
-    public final ImageView n;
-    public final i18 r;
+public final class g18 extends i54 {
+    public final Paint h;
+    public long n;
+    public float r;
+    public float s;
+    public int w;
+    public int x;
+    public final yfb y;
 
-    public g18(i18 i18Var, Context context) {
-        super(context);
-        this.r = i18Var;
-        setOrientation(0);
-        int i = zsb.i6;
-        un5 un5Var = i18Var.w1;
-        setBackground(zsb.f0(zsb.v0(i, un5Var), 2, -1));
-        f18 f18Var = new f18(this, context);
-        this.b = f18Var;
-        addView(f18Var, rxe.t(-2, -2, 19, 16, 0, 16, 0));
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
-        imageView.setScaleType(scaleType);
-        ImageView imageView2 = this.c;
-        int i2 = zsb.E8;
-        PorterDuff.Mode mode = PorterDuff.Mode.SRC_ATOP;
-        xtb.s(imageView2, i2, un5Var, mode);
-        f18Var.addView(this.c, rxe.e(-2, -2, 17));
-        ImageView imageView3 = new ImageView(context);
-        this.d = imageView3;
-        imageView3.setScaleType(scaleType);
-        xtb.s(this.d, i2, un5Var, mode);
-        this.d.setVisibility(8);
-        f18Var.addView(this.d, rxe.e(-2, -2, 17));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        xtb.X(textView, i2, un5Var);
-        textView.setTextSize(1, 16.0f);
-        addView(textView, rxe.t(-2, -2, 19, 0, 0, 16, 0));
-        ImageView imageView4 = new ImageView(context);
-        this.n = imageView4;
-        imageView4.setImageResource(2131232406);
-        imageView4.setScaleType(scaleType);
-        xtb.s(imageView4, zsb.h7, un5Var, PorterDuff.Mode.MULTIPLY);
-        imageView4.setVisibility(8);
-        addView(imageView4, rxe.o(50, -1));
+    public g18(yfb yfbVar, Context context, tq3 tq3Var) {
+        super(context, tq3Var);
+        this.y = yfbVar;
+        Paint paint = new Paint();
+        this.h = paint;
+        setWillNotDraw(false);
+        paint.setStrokeWidth(gl.M(2.0f));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setColor(-1);
     }
 
-    public final void a(int i, boolean z, boolean z2) {
-        if (z2) {
-            ValueAnimator valueAnimator = this.h;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.h = null;
-                a(i, false, false);
-                return;
-            }
-            this.f = z;
-            this.d.setImageResource(i);
-            this.d.setVisibility(0);
-            this.d.setAlpha(1.0f);
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.h = ofFloat;
-            ofFloat.addUpdateListener(new n20((byte) 7, this, z));
-            this.h.addListener(new fd5(this, (byte) 24));
-            this.h.setInterpolator(q53.h);
-            this.h.setDuration(420L);
-            this.h.start();
-            return;
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (this.y.g2) {
+            return false;
         }
-        this.c.setImageResource(i);
+        return super.dispatchTouchEvent(motionEvent);
     }
 
     @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return true;
-    }
-
-    @Override
-    public final boolean performClick() {
-        i18 i18Var = this.r;
-        m8 m8Var = i18Var.x1;
-        if (m8Var != null && m8Var.isShowing()) {
-            i18Var.x1.d(true);
-        }
-        return super.performClick();
-    }
-
-    public void setIcon(int i) {
-        a(i, true, false);
-    }
-
-    @Override
-    public void setSelected(boolean z) {
+    public final void onDraw(Canvas canvas) {
         int i;
-        if (z) {
-            i = 0;
+        int i2;
+        Canvas canvas2;
+        int measuredWidth;
+        float measuredWidth2;
+        int measuredHeight;
+        float measuredHeight2;
+        super.onDraw(canvas);
+        long min = Math.min(16L, System.currentTimeMillis() - this.n);
+        this.n = System.currentTimeMillis();
+        yfb yfbVar = this.y;
+        p54 p54Var = yfbVar.z0;
+        if (p54Var != null && !p54Var.r && p54Var.n) {
+            i = p54Var.getStickyX();
+            i2 = yfbVar.z0.getStickyY();
         } else {
-            i = 8;
+            i = 0;
+            i2 = 0;
         }
-        this.n.setVisibility(i);
+        if (i != 0) {
+            this.w = i;
+        }
+        if (i2 != 0) {
+            this.x = i2;
+        }
+        float f = this.r;
+        if (i != 0) {
+            if (f != 1.0f) {
+                this.r = sw6.A((float) min, 150.0f, f, 1.0f);
+                invalidate();
+            }
+        } else if (f != 0.0f) {
+            this.r = pp1.x((float) min, 150.0f, f, 0.0f);
+            invalidate();
+        }
+        float f2 = this.s;
+        if (i2 != 0) {
+            if (f2 != 1.0f) {
+                this.s = sw6.A((float) min, 150.0f, f2, 1.0f);
+                invalidate();
+            }
+        } else if (f2 != 0.0f) {
+            this.s = pp1.x((float) min, 150.0f, f2, 0.0f);
+            invalidate();
+        }
+        float f3 = this.s;
+        int i3 = (f3 > 0.0f ? 1 : (f3 == 0.0f ? 0 : -1));
+        Paint paint = this.h;
+        if (i3 != 0) {
+            paint.setAlpha((int) (f3 * 255.0f));
+            int i4 = this.x;
+            if (i4 == 1) {
+                measuredHeight = gl.M(64.0f);
+            } else if (i4 == 2) {
+                measuredHeight2 = getMeasuredHeight() / 2.0f;
+                float f4 = measuredHeight2;
+                canvas2 = canvas;
+                canvas2.drawLine(0.0f, f4, getMeasuredWidth(), f4, paint);
+            } else {
+                measuredHeight = getMeasuredHeight() - gl.M(64.0f);
+            }
+            measuredHeight2 = measuredHeight;
+            float f42 = measuredHeight2;
+            canvas2 = canvas;
+            canvas2.drawLine(0.0f, f42, getMeasuredWidth(), f42, paint);
+        } else {
+            canvas2 = canvas;
+        }
+        float f5 = this.r;
+        if (f5 != 0.0f) {
+            paint.setAlpha((int) (f5 * 255.0f));
+            int i5 = this.w;
+            if (i5 == 1) {
+                measuredWidth = gl.M(8.0f);
+            } else if (i5 == 2) {
+                measuredWidth2 = getMeasuredWidth() / 2.0f;
+                float f6 = measuredWidth2;
+                canvas2.drawLine(f6, 0.0f, f6, getMeasuredHeight(), paint);
+            } else {
+                measuredWidth = getMeasuredWidth() - gl.M(8.0f);
+            }
+            measuredWidth2 = measuredWidth;
+            float f62 = measuredWidth2;
+            canvas2.drawLine(f62, 0.0f, f62, getMeasuredHeight(), paint);
+        }
     }
 
-    public void setText(CharSequence charSequence) {
-        this.a.setText(charSequence);
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        yfb yfbVar = this.y;
+        g18 g18Var = yfbVar.H0;
+        if (yfbVar.H1 <= 0) {
+            yfbVar.H1 = g18Var.getMeasuredWidth();
+        }
+        if (yfbVar.I1 <= 0) {
+            yfbVar.I1 = g18Var.getMeasuredHeight();
+        }
+        yfbVar.G0();
     }
 }

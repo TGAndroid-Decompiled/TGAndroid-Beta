@@ -1,75 +1,71 @@
 package defpackage;
-public abstract class y8d extends fs2 {
-    public final ch0 k;
 
-    public y8d(ch0 ch0Var) {
-        this.k = ch0Var;
+import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
+import java.util.concurrent.atomic.AtomicReferenceArray;
+import sun.misc.Unsafe;
+public final class y8d {
+    public static final AtomicIntegerFieldUpdater b;
+    public static final AtomicIntegerFieldUpdater c;
+    public static final long d;
+    public static final long e;
+    public static final long f;
+    public static final long g;
+    public final AtomicReferenceArray a = new AtomicReferenceArray(128);
+    private volatile int blockingTasksInBuffer$volatile;
+    private volatile int consumerIndex$volatile;
+    private volatile Object lastScheduledTask$volatile;
+    private volatile int producerIndex$volatile;
+
+    static {
+        Unsafe unsafe = dx.a;
+        f = unsafe.objectFieldOffset(y8d.class.getDeclaredField("lastScheduledTask$volatile"));
+        b = AtomicIntegerFieldUpdater.newUpdater(y8d.class, "producerIndex$volatile");
+        g = unsafe.objectFieldOffset(y8d.class.getDeclaredField("producerIndex$volatile"));
+        e = unsafe.objectFieldOffset(y8d.class.getDeclaredField("consumerIndex$volatile"));
+        c = AtomicIntegerFieldUpdater.newUpdater(y8d.class, "blockingTasksInBuffer$volatile");
+        d = unsafe.objectFieldOffset(y8d.class.getDeclaredField("blockingTasksInBuffer$volatile"));
     }
 
-    public void A(zwb zwbVar) {
-        n(new il6(zwbVar, (byte) 0));
+    public final int a() {
+        return dx.a.getIntVolatile(this, g) - dx.a.getIntVolatile(this, e);
     }
 
-    public void B() {
-        y(null, this.k);
+    public final yob b() {
+        yob yobVar;
+        while (true) {
+            Unsafe unsafe = dx.a;
+            long j = e;
+            int intVolatile = unsafe.getIntVolatile(this, j);
+            if (intVolatile - unsafe.getIntVolatile(this, g) == 0) {
+                return null;
+            }
+            int i = intVolatile & 127;
+            y8d y8dVar = this;
+            if (unsafe.compareAndSwapInt(y8dVar, j, intVolatile, intVolatile + 1) && (yobVar = (yob) y8dVar.a.getAndSet(i, null)) != null) {
+                if (yobVar.b) {
+                    c.decrementAndGet(y8dVar);
+                }
+                return yobVar;
+            }
+            this = y8dVar;
+        }
     }
 
-    @Override
-    public boolean a(iw6 iw6Var) {
-        return this.k.a(iw6Var);
-    }
-
-    @Override
-    public zwb h() {
-        return this.k.h();
-    }
-
-    @Override
-    public final iw6 i() {
-        return this.k.i();
-    }
-
-    @Override
-    public boolean j() {
-        return this.k.j();
-    }
-
-    @Override
-    public final void m(v7c v7cVar) {
-        this.j = ghc.q(null);
-        B();
-    }
-
-    @Override
-    public void t(iw6 iw6Var) {
-        this.k.t(iw6Var);
-    }
-
-    @Override
-    public final y27 u(Integer num, y27 y27Var) {
-        Void r1 = (Void) num;
-        return z(y27Var);
-    }
-
-    @Override
-    public final long v(long j, Integer num) {
-        Void r3 = (Void) num;
-        return j;
-    }
-
-    @Override
-    public final int w(int i, Integer num) {
-        Void r2 = (Void) num;
-        return i;
-    }
-
-    @Override
-    public final void x(Integer num, ch0 ch0Var, zwb zwbVar) {
-        Void r1 = (Void) num;
-        A(zwbVar);
-    }
-
-    public y27 z(y27 y27Var) {
-        return y27Var;
+    public final yob c(int i, boolean z) {
+        int i2 = i & 127;
+        AtomicReferenceArray atomicReferenceArray = this.a;
+        yob yobVar = (yob) atomicReferenceArray.get(i2);
+        if (yobVar == null || yobVar.b != z) {
+            return null;
+        }
+        while (!atomicReferenceArray.compareAndSet(i2, yobVar, null)) {
+            if (atomicReferenceArray.get(i2) != yobVar) {
+                return null;
+            }
+        }
+        if (z) {
+            c.decrementAndGet(this);
+        }
+        return yobVar;
     }
 }

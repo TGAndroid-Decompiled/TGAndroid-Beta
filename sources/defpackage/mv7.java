@@ -2,102 +2,178 @@ package defpackage;
 
 import java.nio.ByteBuffer;
 public final class mv7 {
-    public static final byte[] d = {79, 103, 103, 83, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 28, -43, -59, -9, 1, 19, 79, 112, 117, 115, 72, 101, 97, 100, 1, 2, 56, 1, Byte.MIN_VALUE, -69, 0, 0, 0, 0, 0};
-    public static final byte[] e = {79, 103, 103, 83, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 11, -103, 87, 83, 1, 16, 79, 112, 117, 115, 84, 97, 103, 115, 0, 0, 0, 0, 0, 0, 0, 0};
-    public ByteBuffer a;
-    public int b;
-    public int c;
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
+    public final int f;
+    public final int g;
+    public final boolean h;
 
-    public mv7(ByteBuffer byteBuffer, byte b) {
-        switch (b) {
-            case 2:
-                this.c = 0;
-                this.a = byteBuffer;
-                this.b = byteBuffer.position();
-                return;
-            default:
-                this.a = byteBuffer;
-                this.b = byteBuffer.position();
-                return;
-        }
-    }
-
-    public static void d(ByteBuffer byteBuffer, long j, int i, int i2, boolean z) {
+    public mv7(lv7 lv7Var) {
+        boolean z;
+        boolean z2;
+        boolean e;
+        boolean z3;
+        boolean z4;
         byte b;
-        byteBuffer.put((byte) 79);
-        byteBuffer.put((byte) 103);
-        byteBuffer.put((byte) 103);
-        byteBuffer.put((byte) 83);
-        byteBuffer.put((byte) 0);
-        if (z) {
-            b = 2;
+        byte b2;
+        byte b3;
+        byte b4 = lv7Var.a;
+        ByteBuffer byteBuffer = lv7Var.b;
+        boolean z5 = true;
+        if (b4 == 1) {
+            z = true;
+        } else {
+            z = false;
+        }
+        x1f.f(z);
+        int remaining = byteBuffer.remaining();
+        byte[] bArr = new byte[remaining];
+        byteBuffer.asReadOnlyBuffer().get(bArr);
+        ne1 ne1Var = new ne1(remaining, bArr);
+        this.g = ne1Var.f(3);
+        ne1Var.m();
+        boolean e2 = ne1Var.e();
+        this.a = e2;
+        if (e2) {
+            ne1Var.f(5);
+            this.b = false;
+            this.h = false;
+        } else {
+            if (ne1Var.e()) {
+                ne1Var.n(64);
+                if (ne1Var.e()) {
+                    int i = 0;
+                    while (!ne1Var.e()) {
+                        i++;
+                    }
+                    if (i < 32) {
+                        ne1Var.n(i);
+                    }
+                }
+                boolean e3 = ne1Var.e();
+                this.b = e3;
+                if (e3) {
+                    ne1Var.n(47);
+                }
+            } else {
+                this.b = false;
+            }
+            this.h = ne1Var.e();
+            int f = ne1Var.f(5);
+            for (int i2 = 0; i2 <= f; i2++) {
+                ne1Var.n(12);
+                if (i2 == 0) {
+                    if (ne1Var.f(5) > 7) {
+                        ne1Var.e();
+                    }
+                } else if (ne1Var.f(5) > 7) {
+                    ne1Var.m();
+                }
+                if (this.b) {
+                    ne1Var.m();
+                }
+                if (this.h && ne1Var.e()) {
+                    if (i2 == 0) {
+                        ne1Var.f(4);
+                    } else {
+                        ne1Var.n(4);
+                    }
+                }
+            }
+        }
+        int f2 = ne1Var.f(4);
+        int f3 = ne1Var.f(4);
+        ne1Var.n(f2 + 1);
+        ne1Var.n(f3 + 1);
+        if (!this.a) {
+            z2 = ne1Var.e();
+            this.c = z2;
+        } else {
+            this.c = false;
+            z2 = false;
+        }
+        if (z2) {
+            ne1Var.n(4);
+            ne1Var.n(3);
+        }
+        ne1Var.n(3);
+        if (this.a) {
+            this.e = true;
+            this.d = true;
+            this.f = 0;
+        } else {
+            ne1Var.n(4);
+            boolean e4 = ne1Var.e();
+            if (e4) {
+                ne1Var.n(2);
+            }
+            if (ne1Var.e()) {
+                this.d = true;
+                e = true;
+            } else {
+                e = ne1Var.e();
+                this.d = e;
+            }
+            if (e) {
+                if (ne1Var.e()) {
+                    this.e = true;
+                } else {
+                    this.e = ne1Var.e();
+                }
+            } else {
+                this.e = true;
+            }
+            if (e4) {
+                this.f = ne1Var.f(3) + 1;
+            } else {
+                this.f = 0;
+            }
+        }
+        ne1Var.n(3);
+        boolean e5 = ne1Var.e();
+        if (this.g == 2 && e5) {
+            z3 = ne1Var.e();
+        } else {
+            z3 = false;
+        }
+        if (this.g != 1) {
+            z4 = ne1Var.e();
+        } else {
+            z4 = false;
+        }
+        if (ne1Var.e()) {
+            b2 = (byte) ne1Var.f(8);
+            b3 = (byte) ne1Var.f(8);
+            b = (byte) ne1Var.f(8);
         } else {
             b = 0;
+            b2 = 0;
+            b3 = 0;
         }
-        byteBuffer.put(b);
-        byteBuffer.putLong(j);
-        byteBuffer.putInt(0);
-        byteBuffer.putInt(i);
-        byteBuffer.putInt(0);
-        byteBuffer.put(v7f.a(i2));
-    }
-
-    public final int a(int i) {
-        int a;
-        ByteBuffer byteBuffer = this.a;
-        int i2 = this.b;
-        int i3 = byteBuffer.get((this.c / 8) + i2);
-        if (i3 < 0) {
-            i3 += 256;
-        }
-        int i4 = this.c;
-        int i5 = 8 - (i4 % 8);
-        if (i <= i5) {
-            a = ((i3 << (i4 % 8)) & 255) >> ((i5 - i) + (i4 % 8));
-            this.c = i4 + i;
-        } else {
-            int i6 = i - i5;
-            a = (a(i5) << i6) + a(i6);
-        }
-        byteBuffer.position(i2 + ((int) Math.ceil(this.c / 8.0d)));
-        return a;
-    }
-
-    public final boolean b() {
-        if (a(1) == 1) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void c(int i, int i2) {
-        int i3 = this.b;
-        ByteBuffer byteBuffer = this.a;
-        int i4 = this.c;
-        int i5 = 8 - (i4 % 8);
-        int i6 = 1;
-        if (i2 <= i5) {
-            int i7 = byteBuffer.get((i4 / 8) + i3);
-            if (i7 < 0) {
-                i7 += 256;
+        if (z4) {
+            ne1Var.m();
+        } else if (b2 != 1 || b3 != 13 || b != 0) {
+            ne1Var.m();
+            int i3 = this.g;
+            if (i3 == 0) {
+                r1 = true;
+            } else if (i3 == 1) {
+                z5 = false;
+            } else if (z3) {
+                boolean e6 = ne1Var.e();
+                z5 = e6 ? ne1Var.e() : false;
+                r1 = e6;
+            } else {
+                z5 = false;
+                r1 = true;
             }
-            int i8 = i7 + (i << (i5 - i2));
-            int i9 = (this.c / 8) + i3;
-            if (i8 > 127) {
-                i8 -= 256;
+            if (r1 && z5) {
+                ne1Var.f(2);
             }
-            byteBuffer.put(i9, (byte) i8);
-            this.c += i2;
-        } else {
-            int i10 = i2 - i5;
-            c(i >> i10, i5);
-            c(i & ((1 << i10) - 1), i10);
         }
-        int i11 = this.c;
-        int i12 = (i11 / 8) + i3;
-        if (i11 % 8 <= 0) {
-            i6 = 0;
-        }
-        byteBuffer.position(i12 + i6);
+        ne1Var.m();
     }
 }

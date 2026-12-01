@@ -1,70 +1,76 @@
 package defpackage;
 
-import java.io.ByteArrayOutputStream;
-import java.util.HashMap;
-public final class g19 implements u44 {
-    public final byte a;
-    public final HashMap b;
-    public final HashMap c;
+import j$.util.concurrent.ConcurrentHashMap;
+public final class g19 {
+    public static final g19 c = new g19();
+    public final ConcurrentHashMap b = new ConcurrentHashMap();
+    public final red a = new red((byte) 1);
 
-    public g19(byte b) {
-        this.a = b;
-        switch (b) {
-            case 2:
-                this.b = new HashMap();
-                this.c = new HashMap();
-                return;
-            case 3:
-                this.b = new HashMap();
-                this.c = new HashMap();
-                return;
-            default:
-                this.b = new HashMap();
-                this.c = new HashMap();
-                return;
+    public final yy9 a(Class cls) {
+        boolean z;
+        d94 d94Var;
+        yy9 w;
+        Class cls2;
+        qu5.a(cls, "messageType");
+        ConcurrentHashMap concurrentHashMap = this.b;
+        yy9 yy9Var = (yy9) concurrentHashMap.get(cls);
+        if (yy9Var == null) {
+            Class cls3 = bz9.a;
+            d94 d94Var2 = null;
+            if (!yw4.class.isAssignableFrom(cls) && (cls2 = bz9.a) != null && !cls2.isAssignableFrom(cls)) {
+                ue6.j("Message classes must extend GeneratedMessage or GeneratedMessageLite");
+                return null;
+            }
+            l79 a = ((kn6) this.a.a).a(cls);
+            if ((a.d & 2) == 2) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (z) {
+                if (yw4.class.isAssignableFrom(cls)) {
+                    w = new ba7(bz9.c, e94.a, a.a);
+                } else {
+                    wec wecVar = bz9.b;
+                    d94 d94Var3 = e94.b;
+                    if (d94Var3 != null) {
+                        w = new ba7(wecVar, d94Var3, a.a);
+                    } else {
+                        qmb.g("Protobuf runtime is not correctly loaded.");
+                        return null;
+                    }
+                }
+            } else if (yw4.class.isAssignableFrom(cls)) {
+                fp7 fp7Var = gp7.b;
+                la6 la6Var = ma6.b;
+                wec wecVar2 = bz9.c;
+                if (yo8.F(a.a()) != 1) {
+                    d94Var2 = e94.a;
+                }
+                w = f97.w(a, fp7Var, la6Var, wecVar2, d94Var2, pn6.b);
+            } else {
+                fp7 fp7Var2 = gp7.a;
+                la6 la6Var2 = ma6.a;
+                wec wecVar3 = bz9.b;
+                if (yo8.F(a.a()) != 1) {
+                    d94 d94Var4 = e94.b;
+                    if (d94Var4 != null) {
+                        d94Var = d94Var4;
+                    } else {
+                        qmb.g("Protobuf runtime is not correctly loaded.");
+                        return null;
+                    }
+                } else {
+                    d94Var = null;
+                }
+                w = f97.w(a, fp7Var2, la6Var2, wecVar3, d94Var, pn6.a);
+            }
+            yy9 yy9Var2 = (yy9) concurrentHashMap.putIfAbsent(cls, w);
+            if (yy9Var2 != null) {
+                return yy9Var2;
+            }
+            return w;
         }
-    }
-
-    @Override
-    public final u44 a(Class cls, dv7 dv7Var) {
-        byte b = this.a;
-        HashMap hashMap = this.c;
-        HashMap hashMap2 = this.b;
-        switch (b) {
-            case 1:
-                hashMap2.put(cls, dv7Var);
-                hashMap.remove(cls);
-                return this;
-            case 2:
-                hashMap2.put(cls, dv7Var);
-                hashMap.remove(cls);
-                return this;
-            default:
-                hashMap2.put(cls, dv7Var);
-                hashMap.remove(cls);
-                return this;
-        }
-    }
-
-    public final void b(Object obj, ByteArrayOutputStream byteArrayOutputStream) {
-        HashMap hashMap = this.c;
-        HashMap hashMap2 = this.b;
-        f19 f19Var = new f19(byteArrayOutputStream, hashMap2, hashMap);
-        if (obj == null) {
-            return;
-        }
-        dv7 dv7Var = (dv7) hashMap2.get(obj.getClass());
-        if (dv7Var != null) {
-            dv7Var.a(obj, f19Var);
-            return;
-        }
-        Class<?> cls = obj.getClass();
-        throw new RuntimeException("No encoder for " + cls);
-    }
-
-    public g19(HashMap hashMap, HashMap hashMap2) {
-        this.a = (byte) 0;
-        this.b = hashMap;
-        this.c = hashMap2;
+        return yy9Var;
     }
 }

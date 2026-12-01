@@ -1,500 +1,347 @@
 package defpackage;
 
 import android.content.Context;
-import android.content.IntentFilter;
-import android.os.Looper;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.RemoteException;
 import android.util.Log;
-import com.google.android.gms.common.api.internal.BasePendingResult;
+import java.io.PrintWriter;
+import java.io.StringWriter;
 import java.util.ArrayList;
-import java.util.Collection;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
-import java.util.LinkedList;
-import java.util.Map;
 import java.util.Set;
-import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.Future;
 import java.util.concurrent.locks.ReentrantLock;
-public final class sbd extends b35 implements ecd {
-    public plb E;
-    public final os F;
-    public Set G;
-    public final df4 H;
-    public final os I;
-    public final ru5 J;
-    public final eo3 K;
-    public final ArrayList L;
-    public Integer M;
-    public final t07 N;
+public final class sbd implements ybd {
+    public boolean E;
+    public xl5 F;
+    public boolean G;
+    public boolean H;
+    public final ef4 I;
+    public final os J;
+    public final su5 K;
+    public final acd a;
     public final ReentrantLock b;
-    public final jdd c;
-    public fcd d;
-    public final int e;
-    public final Context f;
-    public final Looper h;
-    public final LinkedList n;
-    public volatile boolean r;
-    public final int s;
-    public final short w;
-    public final qbd x;
-    public final x25 y;
+    public final Context c;
+    public final z25 d;
+    public zt2 e;
+    public int f;
+    public int n;
+    public xpa w;
+    public boolean x;
+    public boolean y;
+    public boolean h = false;
+    public final Bundle r = new Bundle();
+    public final HashSet s = new HashSet();
+    public final ArrayList L = new ArrayList();
 
-    public sbd(Context context, ReentrantLock reentrantLock, Looper looper, df4 df4Var, os osVar, ArrayList arrayList, ArrayList arrayList2, os osVar2, int i, ArrayList arrayList3) {
-        x25 x25Var = x25.e;
-        ru5 ru5Var = tcd.a;
-        this.d = null;
-        this.n = new LinkedList();
-        this.s = 120000;
-        this.w = (short) 5000;
-        this.G = new HashSet();
-        this.K = new eo3((byte) 15);
-        this.M = null;
-        tm8 tm8Var = new tm8(this, (byte) 27);
-        this.f = context;
+    public sbd(acd acdVar, ef4 ef4Var, os osVar, z25 z25Var, su5 su5Var, ReentrantLock reentrantLock, Context context) {
+        this.a = acdVar;
+        this.I = ef4Var;
+        this.J = osVar;
+        this.d = z25Var;
+        this.K = su5Var;
         this.b = reentrantLock;
-        this.c = new jdd(looper, tm8Var);
-        this.h = looper;
-        int i2 = 0;
-        this.x = new qbd(this, looper, (byte) 0);
-        this.y = x25Var;
-        this.e = -1;
-        this.I = osVar;
-        this.F = osVar2;
-        this.L = arrayList3;
-        this.N = new t07((byte) 2);
-        int size = arrayList.size();
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            i3++;
-            z25 z25Var = (z25) obj;
-            jdd jddVar = this.c;
-            jddVar.getClass();
-            t1f.h(z25Var);
-            synchronized (jddVar.r) {
-                ArrayList arrayList4 = jddVar.b;
-                if (arrayList4.contains(z25Var)) {
-                    String valueOf = String.valueOf(z25Var);
-                    StringBuilder sb = new StringBuilder(valueOf.length() + 62);
-                    sb.append("registerConnectionCallbacks(): listener ");
-                    sb.append(valueOf);
-                    sb.append(" is already registered");
-                    Log.w("GmsClientEvents", sb.toString());
-                } else {
-                    arrayList4.add(z25Var);
-                }
-            }
-            if (jddVar.a.t()) {
-                rd9 rd9Var = jddVar.n;
-                rd9Var.sendMessage(rd9Var.obtainMessage(1, z25Var));
-            }
-        }
-        int size2 = arrayList2.size();
-        while (i2 < size2) {
-            Object obj2 = arrayList2.get(i2);
-            i2++;
-            this.c.a((a35) obj2);
-        }
-        this.H = df4Var;
-        this.J = ru5Var;
+        this.c = context;
     }
 
-    public static int f(Collection collection, boolean z) {
-        Iterator it = collection.iterator();
-        boolean z2 = false;
-        boolean z3 = false;
+    @Override
+    public final void A1(zt2 zt2Var, yn ynVar, boolean z) {
+        if (i(1)) {
+            e(zt2Var, ynVar, z);
+            if (j()) {
+                d();
+            }
+        }
+    }
+
+    @Override
+    public final void I0(int i) {
+        g(new zt2(8, null, null));
+    }
+
+    @Override
+    public final void J(Bundle bundle) {
+        if (i(1)) {
+            if (bundle != null) {
+                this.r.putAll(bundle);
+            }
+            if (j()) {
+                d();
+            }
+        }
+    }
+
+    @Override
+    public final void K1() {
+        acd acdVar = this.a;
+        HashMap hashMap = acdVar.i;
+        os osVar = acdVar.f;
+        hashMap.clear();
+        this.y = false;
+        this.e = null;
+        this.h = false;
+        this.x = true;
+        this.E = false;
+        this.G = false;
+        HashMap hashMap2 = new HashMap();
+        os osVar2 = this.J;
+        Iterator it = ((ms) osVar2.keySet()).iterator();
         while (it.hasNext()) {
-            s25 s25Var = (s25) it.next();
-            z2 |= s25Var.w();
-            z3 |= s25Var instanceof fed;
-        }
-        if (z2) {
-            if (z3 && z) {
-                return 2;
-            }
-            return 1;
-        }
-        return 3;
-    }
-
-    @Override
-    public final void C0(int i) {
-        if (i == 1) {
-            if (!this.r) {
-                this.r = true;
-                if (this.E == null) {
-                    try {
-                        x25 x25Var = this.y;
-                        Context applicationContext = this.f.getApplicationContext();
-                        rbd rbdVar = new rbd(this);
-                        x25Var.getClass();
-                        IntentFilter intentFilter = new IntentFilter("android.intent.action.PACKAGE_ADDED");
-                        intentFilter.addDataScheme("package");
-                        plb plbVar = new plb(rbdVar);
-                        qr.n(applicationContext, plbVar, intentFilter);
-                        plbVar.b = applicationContext;
-                        if (!r35.d(applicationContext)) {
-                            rbdVar.a();
-                            plbVar.b();
-                            plbVar = null;
-                        }
-                        this.E = plbVar;
-                    } catch (SecurityException unused) {
-                    }
-                }
-                qbd qbdVar = this.x;
-                qbdVar.sendMessageDelayed(qbdVar.obtainMessage(1), this.s);
-                qbdVar.sendMessageDelayed(qbdVar.obtainMessage(2), this.w);
-            }
-            i = 1;
-        }
-        for (BasePendingResult basePendingResult : (BasePendingResult[]) ((Set) this.N.b).toArray(new BasePendingResult[0])) {
-            basePendingResult.e(t07.f);
-        }
-        jdd jddVar = this.c;
-        rd9 rd9Var = jddVar.n;
-        if (Looper.myLooper() == rd9Var.getLooper()) {
-            rd9Var.removeMessages(1);
-            synchronized (jddVar.r) {
-                jddVar.h = true;
-                ArrayList arrayList = jddVar.b;
-                ArrayList arrayList2 = new ArrayList(arrayList);
-                AtomicInteger atomicInteger = jddVar.f;
-                int i2 = atomicInteger.get();
-                int size = arrayList2.size();
-                int i3 = 0;
-                while (i3 < size) {
-                    Object obj = arrayList2.get(i3);
-                    i3++;
-                    z25 z25Var = (z25) obj;
-                    if (!jddVar.e || atomicInteger.get() != i2) {
-                        break;
-                    } else if (arrayList.contains(z25Var)) {
-                        z25Var.onConnectionSuspended(i);
-                    }
-                }
-                jddVar.c.clear();
-                jddVar.h = false;
-            }
-            jddVar.e = false;
-            jddVar.f.incrementAndGet();
-            if (i == 2) {
-                i();
-                return;
-            }
-            return;
-        }
-        nmb.g("onUnintentionalDisconnection must only be called on the Handler thread");
-    }
-
-    @Override
-    public final boolean a(bed bedVar) {
-        fcd fcdVar = this.d;
-        if (fcdVar != null && fcdVar.b(bedVar)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void b() {
-        fcd fcdVar = this.d;
-        if (fcdVar != null) {
-            fcdVar.f();
-        }
-    }
-
-    public final void c() {
-        boolean z;
-        ReentrantLock reentrantLock = this.b;
-        reentrantLock.lock();
-        try {
-            int i = this.e;
-            Integer num = this.M;
-            int i2 = 2;
-            boolean z2 = false;
-            if (i >= 0) {
-                if (num != null) {
-                    z = true;
+            yn ynVar = (yn) it.next();
+            t25 t25Var = (t25) osVar.get(ynVar.b);
+            w1f.h(t25Var);
+            boolean booleanValue = ((Boolean) osVar2.get(ynVar)).booleanValue();
+            if (t25Var.w()) {
+                this.y = true;
+                if (booleanValue) {
+                    this.s.add(ynVar.b);
                 } else {
-                    z = false;
+                    this.x = false;
                 }
-                t1f.j("Sign-in mode should have been set explicitly by auto-manage.", z);
-            } else if (num == null) {
-                this.M = Integer.valueOf(f(this.F.values(), false));
-            } else if (num.intValue() == 2) {
-                throw new IllegalStateException("Cannot call connect() when SignInMode is set to SIGN_IN_MODE_OPTIONAL. Call connect(SIGN_IN_MODE_OPTIONAL) instead.");
             }
-            Integer num2 = this.M;
-            t1f.h(num2);
-            int intValue = num2.intValue();
-            reentrantLock.lock();
-            if (intValue != 3 && intValue != 1) {
-                if (intValue != 2) {
-                    i2 = intValue;
-                    StringBuilder sb = new StringBuilder(String.valueOf(i2).length() + 22);
-                    sb.append("Illegal sign-in mode: ");
-                    sb.append(i2);
-                    t1f.a(sb.toString(), z2);
-                    h(i2);
-                    i();
-                    reentrantLock.unlock();
-                }
-            } else {
-                i2 = intValue;
-            }
-            z2 = true;
-            StringBuilder sb2 = new StringBuilder(String.valueOf(i2).length() + 22);
-            sb2.append("Illegal sign-in mode: ");
-            sb2.append(i2);
-            t1f.a(sb2.toString(), z2);
-            h(i2);
-            i();
-            reentrantLock.unlock();
-        } finally {
-            reentrantLock.unlock();
+            hashMap2.put(t25Var, new nbd(this, ynVar, booleanValue));
         }
+        if (this.y) {
+            ef4 ef4Var = this.I;
+            w1f.h(ef4Var);
+            su5 su5Var = this.K;
+            w1f.h(su5Var);
+            vbd vbdVar = acdVar.o;
+            ef4Var.h = Integer.valueOf(System.identityHashCode(vbdVar));
+            rbd rbdVar = new rbd(this);
+            this.w = (xpa) su5Var.a(this.c, vbdVar.h, ef4Var, (zpa) ef4Var.f, rbdVar, rbdVar);
+        }
+        this.n = osVar.c;
+        this.L.add(bcd.a.submit(new pbd(this, hashMap2, (byte) 0)));
+    }
+
+    public final void b() {
+        if (this.n == 0) {
+            if (!this.y || this.E) {
+                ArrayList arrayList = new ArrayList();
+                this.h = true;
+                acd acdVar = this.a;
+                os osVar = acdVar.f;
+                this.n = osVar.c;
+                Iterator it = ((ms) osVar.keySet()).iterator();
+                while (it.hasNext()) {
+                    wn wnVar = (wn) it.next();
+                    if (acdVar.i.containsKey(wnVar)) {
+                        if (j()) {
+                            d();
+                        }
+                    } else {
+                        arrayList.add((t25) osVar.get(wnVar));
+                    }
+                }
+                if (!arrayList.isEmpty()) {
+                    this.L.add(bcd.a.submit(new pbd(this, arrayList, (byte) 1)));
+                }
+            }
+        }
+    }
+
+    @Override
+    public final ug0 c(ug0 ug0Var) {
+        throw new IllegalStateException("GoogleApiClient is not connected yet.");
     }
 
     public final void d() {
-        ReentrantLock reentrantLock = this.b;
-        reentrantLock.lock();
+        acd acdVar = this.a;
+        acdVar.a.lock();
         try {
-            this.N.Y();
-            fcd fcdVar = this.d;
-            if (fcdVar != null) {
-                fcdVar.d();
+            acdVar.o.e();
+            acdVar.m = new mbd(acdVar);
+            acdVar.m.K1();
+            acdVar.b.signalAll();
+            acdVar.a.unlock();
+            bcd.a.execute(new zoa(this, (byte) 21));
+            xpa xpaVar = this.w;
+            if (xpaVar != null) {
+                if (this.G) {
+                    xl5 xl5Var = this.F;
+                    w1f.h(xl5Var);
+                    boolean z = this.H;
+                    try {
+                        add addVar = (add) xpaVar.k();
+                        Integer num = xpaVar.I;
+                        w1f.h(num);
+                        int intValue = num.intValue();
+                        Parcel c = addVar.c();
+                        ncd.c(c, xl5Var);
+                        c.writeInt(intValue);
+                        c.writeInt(z ? 1 : 0);
+                        addVar.d(c, 9);
+                    } catch (RemoteException unused) {
+                        Log.w("SignInClientImpl", "Remote service probably died when saveDefaultAccount is called");
+                    }
+                }
+                h(false);
             }
-            Set<eb6> set = (Set) this.K.b;
-            for (eb6 eb6Var : set) {
-                eb6Var.b = null;
+            for (wn wnVar : acdVar.i.keySet()) {
+                t25 t25Var = (t25) acdVar.f.get(wnVar);
+                w1f.h(t25Var);
+                t25Var.c();
             }
-            set.clear();
-            LinkedList<ug0> linkedList = this.n;
-            for (ug0 ug0Var : linkedList) {
-                ug0Var.g.set(null);
-                ug0Var.c();
+            Bundle bundle = this.r;
+            if (true == bundle.isEmpty()) {
+                bundle = null;
             }
-            linkedList.clear();
-            if (this.d != null) {
-                e();
-                jdd jddVar = this.c;
-                jddVar.e = false;
-                jddVar.f.incrementAndGet();
-            }
-            reentrantLock.unlock();
+            acdVar.p.j1(bundle);
         } catch (Throwable th) {
-            this.b.unlock();
+            acdVar.a.unlock();
             throw th;
         }
     }
 
-    public final boolean e() {
-        if (!this.r) {
-            return false;
+    public final void e(defpackage.zt2 r3, defpackage.yn r4, boolean r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sbd.e(zt2, yn, boolean):void");
+    }
+
+    public final void f() {
+        this.y = false;
+        acd acdVar = this.a;
+        acdVar.o.G = Collections.EMPTY_SET;
+        Iterator it = this.s.iterator();
+        while (it.hasNext()) {
+            wn wnVar = (wn) it.next();
+            HashMap hashMap = acdVar.i;
+            if (!hashMap.containsKey(wnVar)) {
+                hashMap.put(wnVar, new zt2(17, null, null));
+            }
         }
-        this.r = false;
-        qbd qbdVar = this.x;
-        qbdVar.removeMessages(2);
-        qbdVar.removeMessages(1);
-        plb plbVar = this.E;
-        if (plbVar != null) {
-            plbVar.b();
-            this.E = null;
+    }
+
+    public final void g(zt2 zt2Var) {
+        ArrayList arrayList = this.L;
+        int size = arrayList.size();
+        for (int i = 0; i < size; i++) {
+            ((Future) arrayList.get(i)).cancel(true);
+        }
+        arrayList.clear();
+        h(!zt2Var.b());
+        acd acdVar = this.a;
+        acdVar.h();
+        acdVar.p.v(zt2Var);
+    }
+
+    public final void h(boolean z) {
+        xpa xpaVar = this.w;
+        if (xpaVar != null) {
+            if (xpaVar.q() && z) {
+                try {
+                    add addVar = (add) xpaVar.k();
+                    Integer num = xpaVar.I;
+                    w1f.h(num);
+                    int intValue = num.intValue();
+                    Parcel c = addVar.c();
+                    c.writeInt(intValue);
+                    addVar.d(c, 7);
+                } catch (RemoteException unused) {
+                    Log.w("SignInClientImpl", "Remote service probably died when clearAccountFromSessionStore is called");
+                }
+            }
+            xpaVar.c();
+            w1f.h(this.I);
+            this.F = null;
+        }
+    }
+
+    public final boolean i(int i) {
+        String str;
+        if (this.h != i) {
+            vbd vbdVar = this.a.o;
+            vbdVar.getClass();
+            StringWriter stringWriter = new StringWriter();
+            PrintWriter printWriter = new PrintWriter(stringWriter);
+            printWriter.append((CharSequence) "").append((CharSequence) "mContext=").println(vbdVar.f);
+            printWriter.append((CharSequence) "").append((CharSequence) "mResuming=").print(vbdVar.r);
+            printWriter.append((CharSequence) " mWorkQueue.size()=").print(vbdVar.n.size());
+            printWriter.append((CharSequence) " mUnconsumedApiCalls.size()=").println(((Set) vbdVar.N.b).size());
+            icd icdVar = vbdVar.d;
+            if (icdVar != null) {
+                icdVar.e("", null, printWriter, null);
+            }
+            Log.w("GACConnecting", stringWriter.toString());
+            Log.w("GACConnecting", "Unexpected callback in ".concat(toString()));
+            int i2 = this.n;
+            StringBuilder sb = new StringBuilder(String.valueOf(i2).length() + 22);
+            sb.append("mRemainingConnections=");
+            sb.append(i2);
+            Log.w("GACConnecting", sb.toString());
+            String str2 = "STEP_SERVICE_BINDINGS_AND_SIGN_IN";
+            if (!this.h) {
+                str = "STEP_SERVICE_BINDINGS_AND_SIGN_IN";
+            } else {
+                str = "STEP_GETTING_REMOTE_SERVICE";
+            }
+            if (i != 0) {
+                str2 = "STEP_GETTING_REMOTE_SERVICE";
+            }
+            StringBuilder sb2 = new StringBuilder(str2.length() + str.length() + 70);
+            sb2.append("GoogleApiClient connecting is in step ");
+            sb2.append(str);
+            sb2.append(" but received callback for step ");
+            sb2.append(str2);
+            Log.e("GACConnecting", sb2.toString(), new Exception());
+            g(new zt2(8, null, null));
+            return false;
         }
         return true;
     }
 
-    public final void g() {
-        this.b.lock();
-        try {
-            if (this.r) {
-                i();
-            }
-        } finally {
-            this.b.unlock();
+    public final boolean j() {
+        acd acdVar = this.a;
+        int i = this.n - 1;
+        this.n = i;
+        if (i > 0) {
+            return false;
         }
+        if (i < 0) {
+            vbd vbdVar = acdVar.o;
+            vbdVar.getClass();
+            StringWriter stringWriter = new StringWriter();
+            PrintWriter printWriter = new PrintWriter(stringWriter);
+            printWriter.append((CharSequence) "").append((CharSequence) "mContext=").println(vbdVar.f);
+            printWriter.append((CharSequence) "").append((CharSequence) "mResuming=").print(vbdVar.r);
+            printWriter.append((CharSequence) " mWorkQueue.size()=").print(vbdVar.n.size());
+            printWriter.append((CharSequence) " mUnconsumedApiCalls.size()=").println(((Set) vbdVar.N.b).size());
+            icd icdVar = vbdVar.d;
+            if (icdVar != null) {
+                icdVar.e("", null, printWriter, null);
+            }
+            Log.w("GACConnecting", stringWriter.toString());
+            Log.wtf("GACConnecting", "GoogleApiClient received too many callbacks for the given step. Clients may be in an unexpected state; GoogleApiClient will now disconnect.", new Exception());
+            g(new zt2(8, null, null));
+            return false;
+        }
+        zt2 zt2Var = this.e;
+        if (zt2Var != null) {
+            acdVar.n = this.f;
+            g(zt2Var);
+            return false;
+        }
+        return true;
     }
 
-    public final void h(int i) {
-        String str;
-        ReentrantLock reentrantLock;
-        Integer num = this.M;
-        if (num == null) {
-            this.M = Integer.valueOf(i);
-        } else if (num.intValue() != i) {
-            int intValue = this.M.intValue();
-            String str2 = "SIGN_IN_MODE_REQUIRED";
-            if (intValue == 1) {
-                str = "SIGN_IN_MODE_REQUIRED";
-            } else if (intValue == 2) {
-                str = "SIGN_IN_MODE_OPTIONAL";
-            } else if (intValue == 3) {
-                str = "SIGN_IN_MODE_NONE";
-            } else {
-                str = "UNKNOWN";
-            }
-            if (i != 1) {
-                if (i == 2) {
-                    str2 = "SIGN_IN_MODE_OPTIONAL";
-                } else if (i == 3) {
-                    str2 = "SIGN_IN_MODE_NONE";
-                } else {
-                    str2 = "UNKNOWN";
-                }
-            }
-            StringBuilder sb = new StringBuilder(str.length() + str2.length() + 51);
-            sb.append("Cannot use sign-in mode: ");
-            sb.append(str2);
-            sb.append(". Mode was already set to ");
-            sb.append(str);
-            throw new IllegalStateException(sb.toString());
-        }
-        if (this.d != null) {
-            return;
-        }
-        os osVar = this.F;
-        Iterator it = ((is) osVar.values()).iterator();
-        boolean z = false;
-        boolean z2 = false;
-        while (it.hasNext()) {
-            s25 s25Var = (s25) it.next();
-            z |= s25Var.w();
-            z2 |= s25Var instanceof fed;
-        }
-        int intValue2 = this.M.intValue();
+    @Override
+    public final boolean p1() {
         ArrayList arrayList = this.L;
-        ReentrantLock reentrantLock2 = this.b;
-        if (intValue2 != 1) {
-            if (intValue2 == 2 && z) {
-                ?? rqaVar = new rqa(0);
-                ?? rqaVar2 = new rqa(0);
-                Iterator it2 = ((ks) osVar.entrySet()).iterator();
-                s25 s25Var2 = null;
-                while (it2.hasNext()) {
-                    Map.Entry entry = (Map.Entry) it2.next();
-                    s25 s25Var3 = (s25) entry.getValue();
-                    s25 s25Var4 = s25Var3;
-                    s25Var4.getClass();
-                    if (true == (s25Var4 instanceof fed)) {
-                        s25Var2 = s25Var3;
-                    }
-                    if (s25Var3.w()) {
-                        rqaVar.put((wn) entry.getKey(), s25Var3);
-                    } else {
-                        rqaVar2.put((wn) entry.getKey(), s25Var3);
-                    }
-                }
-                t1f.j("CompositeGoogleApiClient should not be used without any APIs that require sign-in.", !rqaVar.isEmpty());
-                ?? rqaVar3 = new rqa(0);
-                ?? rqaVar4 = new rqa(0);
-                os osVar2 = this.I;
-                Iterator it3 = ((ms) osVar2.keySet()).iterator();
-                while (it3.hasNext()) {
-                    yn ynVar = (yn) it3.next();
-                    wn wnVar = ynVar.b;
-                    if (rqaVar.containsKey(wnVar)) {
-                        rqaVar3.put(ynVar, (Boolean) osVar2.get(ynVar));
-                    } else if (rqaVar2.containsKey(wnVar)) {
-                        rqaVar4.put(ynVar, (Boolean) osVar2.get(ynVar));
-                    } else {
-                        nmb.g("Each API in the isOptionalMap must have a corresponding client in the clients map.");
-                        return;
-                    }
-                }
-                ArrayList arrayList2 = new ArrayList();
-                ArrayList arrayList3 = new ArrayList();
-                int size = arrayList.size();
-                for (int i2 = 0; i2 < size; i2++) {
-                    ndd nddVar = (ndd) arrayList.get(i2);
-                    yn ynVar2 = nddVar.a;
-                    if (rqaVar3.containsKey(ynVar2)) {
-                        arrayList2.add(nddVar);
-                    } else if (rqaVar4.containsKey(ynVar2)) {
-                        arrayList3.add(nddVar);
-                    } else {
-                        nmb.g("Each ClientCallbacks must have a corresponding API in the isOptionalMap");
-                        return;
-                    }
-                }
-                this.d = new qdd(this.f, this, reentrantLock2, this.h, this.y, rqaVar, rqaVar2, this.H, this.J, s25Var2, arrayList2, arrayList3, rqaVar3, rqaVar4);
-                return;
-            }
-            reentrantLock = reentrantLock2;
-        } else {
-            reentrantLock = reentrantLock2;
-            if (z) {
-                if (!z2) {
-                    osVar = osVar;
-                } else {
-                    nmb.g("Cannot use SIGN_IN_MODE_REQUIRED with GOOGLE_SIGN_IN_API. Use connect(SIGN_IN_MODE_OPTIONAL) instead.");
-                    return;
-                }
-            } else {
-                nmb.g("SIGN_IN_MODE_REQUIRED cannot be used on a GoogleApiClient that does not contain any authenticated APIs. Use connect() instead.");
-                return;
-            }
+        int size = arrayList.size();
+        for (int i = 0; i < size; i++) {
+            ((Future) arrayList.get(i)).cancel(true);
         }
-        this.d = new xbd(this.f, this, reentrantLock, this.h, this.y, osVar, this.H, this.I, this.J, arrayList, this);
-    }
-
-    public final void i() {
-        this.c.e = true;
-        fcd fcdVar = this.d;
-        t1f.h(fcdVar);
-        fcdVar.a();
+        arrayList.clear();
+        h(true);
+        this.a.h();
+        return true;
     }
 
     @Override
-    public final void j1(android.os.Bundle r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sbd.j1(android.os.Bundle):void");
-    }
-
-    @Override
-    public final void v(zt2 zt2Var) {
-        boolean z;
-        x25 x25Var = this.y;
-        Context context = this.f;
-        int i = zt2Var.b;
-        x25Var.getClass();
-        int i2 = r35.e;
-        if (i == 18) {
-            z = true;
-        } else if (i == 1) {
-            z = r35.d(context);
-        } else {
-            z = false;
-        }
-        if (!z) {
-            e();
-        }
-        if (!this.r) {
-            jdd jddVar = this.c;
-            rd9 rd9Var = jddVar.n;
-            if (Looper.myLooper() == rd9Var.getLooper()) {
-                rd9Var.removeMessages(1);
-                synchronized (jddVar.r) {
-                    ArrayList arrayList = jddVar.d;
-                    ArrayList arrayList2 = new ArrayList(arrayList);
-                    AtomicInteger atomicInteger = jddVar.f;
-                    int i3 = atomicInteger.get();
-                    int size = arrayList2.size();
-                    int i4 = 0;
-                    while (i4 < size) {
-                        Object obj = arrayList2.get(i4);
-                        i4++;
-                        a35 a35Var = (a35) obj;
-                        if (!jddVar.e || atomicInteger.get() != i3) {
-                            break;
-                        } else if (arrayList.contains(a35Var)) {
-                            a35Var.onConnectionFailed(zt2Var);
-                        }
-                    }
-                }
-                jddVar.e = false;
-                jddVar.f.incrementAndGet();
-                return;
-            }
-            nmb.g("onConnectionFailure must only be called on the Handler thread");
-        }
+    public final void a() {
     }
 }

@@ -1,49 +1,75 @@
 package defpackage;
-public abstract class uhb {
-    public x6c b;
-    public m94 c;
-    public pv7 d;
-    public long e;
-    public long f;
-    public long g;
-    public byte h;
-    public int i;
-    public long k;
-    public boolean l;
-    public boolean m;
-    public final nv7 a = new nv7();
-    public thb j = new thb((byte) 0, false);
 
-    public void a(long j) {
-        this.g = j;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class uhb implements Comparable, Parcelable {
+    public static final Parcelable.Creator<uhb> CREATOR = new q07((byte) 20);
+    public static final String d;
+    public static final String e;
+    public static final String f;
+    public final int a;
+    public final int b;
+    public final int c;
+
+    static {
+        String str = jhc.a;
+        d = "0";
+        e = "1";
+        f = "2";
     }
 
-    public long b(j28 j28Var) {
-        byte[] bArr = j28Var.a;
-        if (bArr[0] == -1) {
-            int i = (bArr[2] & 255) >> 4;
-            if (i == 6 || i == 7) {
-                j28Var.O(4);
-                j28Var.I();
+    public uhb(Parcel parcel) {
+        this.a = parcel.readInt();
+        this.b = parcel.readInt();
+        this.c = parcel.readInt();
+    }
+
+    @Override
+    public final int compareTo(Object obj) {
+        uhb uhbVar = (uhb) obj;
+        int i = this.a - uhbVar.a;
+        if (i == 0 && (i = this.b - uhbVar.b) == 0) {
+            return this.c - uhbVar.c;
+        }
+        return i;
+    }
+
+    @Override
+    public final int describeContents() {
+        return 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && uhb.class == obj.getClass()) {
+            uhb uhbVar = (uhb) obj;
+            if (this.a == uhbVar.a && this.b == uhbVar.b && this.c == uhbVar.c) {
+                return true;
             }
-            int b = hre.b(i, j28Var);
-            j28Var.N(0);
-            return b;
         }
-        return -1L;
+        return false;
     }
 
-    public abstract boolean c(j28 j28Var, long j, thb thbVar);
+    public final int hashCode() {
+        return (((this.a * 31) + this.b) * 31) + this.c;
+    }
 
-    public void d(boolean z) {
-        if (z) {
-            this.j = new thb((byte) 0, false);
-            this.f = 0L;
-            this.h = (byte) 0;
-        } else {
-            this.h = (byte) 1;
-        }
-        this.e = -1L;
-        this.g = 0L;
+    public final String toString() {
+        return this.a + "." + this.b + "." + this.c;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeInt(this.a);
+        parcel.writeInt(this.b);
+        parcel.writeInt(this.c);
+    }
+
+    public uhb(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 }

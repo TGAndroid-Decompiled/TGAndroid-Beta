@@ -1,6 +1,4 @@
 package defpackage;
-
-import android.os.Parcelable;
-public interface gx9 extends Parcelable {
-    public static final String NULL = "SAFE_PARCELABLE_NULL_STRING";
+public abstract class gx9 {
+    public abstract void a(ex9 ex9Var);
 }

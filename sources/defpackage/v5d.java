@@ -1,24 +1,31 @@
 package defpackage;
-public final class v5d implements j85 {
-    public final x5d a;
-    public final g6d b;
-    public final long c;
-    public final byte[] d;
 
-    public v5d(x5d x5dVar, g6d g6dVar, long j, byte[] bArr) {
-        this.a = x5dVar;
-        this.b = g6dVar;
-        this.c = j;
-        this.d = bArr;
+import android.graphics.Canvas;
+public abstract class v5d {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+
+    public v5d(int i, int i2, int i3, int i4) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
     }
 
-    @Override
-    public final void a() {
-        this.b.b(5, null, this.c);
+    public abstract Canvas a();
+
+    public abstract void b();
+
+    public abstract void c(Canvas canvas, float f);
+
+    public abstract void d();
+
+    public boolean e() {
+        return true;
     }
 
-    @Override
-    public final void b() {
-        this.b.b(3, null, this.c);
+    public void f() {
     }
 }

@@ -21,7 +21,7 @@ import android.widget.FrameLayout;
 import java.util.ArrayList;
 import org.telegram.messenger.Utilities;
 import org.telegram.messenger.camera.CameraView;
-public abstract class nm2 extends FrameLayout implements gx5 {
+public abstract class nm2 extends FrameLayout implements hx5 {
     public final int E;
     public final LinearGradient F;
     public final Matrix G;
@@ -45,7 +45,7 @@ public abstract class nm2 extends FrameLayout implements gx5 {
     public float a0;
     public final d73 b;
     public float b0;
-    public final c39 c;
+    public final f39 c;
     public float c0;
     public CameraView d;
     public float d0;
@@ -69,8 +69,8 @@ public abstract class nm2 extends FrameLayout implements gx5 {
     public mm2 r;
     public boolean r0;
     public mm2 s;
-    public kxb s0;
-    public ar8 t0;
+    public nxb s0;
+    public dr8 t0;
     public boolean u0;
     public long v0;
     public final Paint w;
@@ -81,7 +81,7 @@ public abstract class nm2 extends FrameLayout implements gx5 {
 
     public nm2(Activity activity, em0 em0Var, FrameLayout frameLayout, d73 d73Var) {
         super(activity);
-        this.c = new c39(new jm2(this, (byte) 1));
+        this.c = new f39(new jm2(this, (byte) 1));
         this.f = new dm2(".");
         ArrayList arrayList = new ArrayList();
         this.h = arrayList;
@@ -143,7 +143,7 @@ public abstract class nm2 extends FrameLayout implements gx5 {
         drawable.setBounds(0, 0, intrinsicWidth, intrinsicHeight);
         drawable.draw(canvas);
         if (f > 0.0f) {
-            canvas.drawColor(zsb.p1(drawable.getAlpha() * f, -16777216));
+            canvas.drawColor(ctb.p1(drawable.getAlpha() * f, -16777216));
         }
         canvas.restore();
     }
@@ -216,8 +216,8 @@ public abstract class nm2 extends FrameLayout implements gx5 {
             float f11 = lmVar.c;
             dm2 dm2Var = this.f;
             if (f11 == dm2Var.c && lmVarArr[0].c == dm2Var.d[0]) {
-                c39 c39Var = this.c;
-                if (!c39Var.b && c39Var.d.c <= 0.0f) {
+                f39 f39Var = this.c;
+                if (!f39Var.b && f39Var.d.c <= 0.0f) {
                     setCameraNeedsBlur(false);
                     h(canvas);
                     return;
@@ -488,7 +488,7 @@ public abstract class nm2 extends FrameLayout implements gx5 {
     }
 
     public final void g(float f, Canvas canvas, RectF rectF, View view) {
-        c39 c39Var;
+        f39 f39Var;
         TextureView textureView;
         Bitmap bitmap;
         if (view != null) {
@@ -514,11 +514,11 @@ public abstract class nm2 extends FrameLayout implements gx5 {
                 view.draw(canvas);
             }
             if (f > 0.0f) {
-                canvas.drawColor(zsb.p1(view.getAlpha() * f, -16777216));
+                canvas.drawColor(ctb.p1(view.getAlpha() * f, -16777216));
             }
             canvas.restore();
-            if (view == this.d && (c39Var = this.c) != null) {
-                c39Var.a(canvas, rectF);
+            if (view == this.d && (f39Var = this.c) != null) {
+                f39Var.a(canvas, rectF);
             }
         }
     }
@@ -535,17 +535,17 @@ public abstract class nm2 extends FrameLayout implements gx5 {
         return this.P;
     }
 
-    public ArrayList<zcb> getContent() {
-        ArrayList<zcb> arrayList = new ArrayList<>();
+    public ArrayList<cdb> getContent() {
+        ArrayList<cdb> arrayList = new ArrayList<>();
         ArrayList arrayList2 = this.h;
         int size = arrayList2.size();
         int i = 0;
         while (i < size) {
             Object obj = arrayList2.get(i);
             i++;
-            zcb zcbVar = ((mm2) obj).n;
-            if (zcbVar != null) {
-                arrayList.add(zcbVar);
+            cdb cdbVar = ((mm2) obj).n;
+            if (cdbVar != null) {
+                arrayList.add(cdbVar);
             }
         }
         return arrayList;
@@ -557,11 +557,11 @@ public abstract class nm2 extends FrameLayout implements gx5 {
 
     public long getDuration() {
         mm2 mainPart;
-        zcb zcbVar;
-        if (!this.o0 || (mainPart = getMainPart()) == null || (zcbVar = mainPart.n) == null) {
+        cdb cdbVar;
+        if (!this.o0 || (mainPart = getMainPart()) == null || (cdbVar = mainPart.n) == null) {
             return 1L;
         }
-        return Math.max(Math.min((zcbVar.W - zcbVar.V) * ((float) zcbVar.h0), 59500L), 1L);
+        return Math.max(Math.min((cdbVar.W - cdbVar.V) * ((float) cdbVar.h0), 59500L), 1L);
     }
 
     public int getFilledCount() {
@@ -601,9 +601,9 @@ public abstract class nm2 extends FrameLayout implements gx5 {
             Object obj = arrayList.get(i);
             i++;
             mm2 mm2Var2 = (mm2) obj;
-            zcb zcbVar = mm2Var2.n;
-            if (zcbVar != null && zcbVar.K) {
-                long j2 = zcbVar.h0;
+            cdb cdbVar = mm2Var2.n;
+            if (cdbVar != null && cdbVar.K) {
+                long j2 = cdbVar.h0;
                 lm2 lm2Var = mm2Var2.d;
                 if (lm2Var != null && lm2Var.getDuration() > 0) {
                     j2 = mm2Var2.d.getDuration();
@@ -627,7 +627,7 @@ public abstract class nm2 extends FrameLayout implements gx5 {
         while (true) {
             ArrayList arrayList2 = this.h;
             if (i < arrayList2.size()) {
-                i = nf4.g(((mm2) arrayList2.get(i)).a, i, 1, arrayList);
+                i = of4.g(((mm2) arrayList2.get(i)).a, i, 1, arrayList);
             } else {
                 return arrayList;
             }
@@ -657,8 +657,8 @@ public abstract class nm2 extends FrameLayout implements gx5 {
         getPosition();
         mm2 mainPart = getMainPart();
         if (mainPart != null) {
-            zcb zcbVar = mainPart.n;
-            j = zcbVar.X + (zcbVar.V * ((float) zcbVar.h0));
+            cdb cdbVar = mainPart.n;
+            j = cdbVar.X + (cdbVar.V * ((float) cdbVar.h0));
         }
         return getPosition() + j;
     }
@@ -756,8 +756,8 @@ public abstract class nm2 extends FrameLayout implements gx5 {
         }
     }
 
-    public final boolean l(zcb zcbVar) {
-        if (zcbVar.K) {
+    public final boolean l(cdb cdbVar) {
+        if (cdbVar.K) {
             ArrayList arrayList = this.h;
             int size = arrayList.size();
             int i = 0;
@@ -767,16 +767,16 @@ public abstract class nm2 extends FrameLayout implements gx5 {
                 }
                 Object obj = arrayList.get(i);
                 i++;
-                zcb zcbVar2 = ((mm2) obj).n;
-                if (zcbVar2 != null && zcbVar2.K && zcbVar2.P > 0.0f) {
-                    zcbVar.P = 0.0f;
+                cdb cdbVar2 = ((mm2) obj).n;
+                if (cdbVar2 != null && cdbVar2.K && cdbVar2.P > 0.0f) {
+                    cdbVar.P = 0.0f;
                     break;
                 }
             }
         }
         mm2 mm2Var = this.r;
         if (mm2Var != null) {
-            mm2Var.a(zcbVar);
+            mm2Var.a(cdbVar);
         }
         q();
         requestLayout();
@@ -802,14 +802,14 @@ public abstract class nm2 extends FrameLayout implements gx5 {
         }
     }
 
-    public final void n(zcb zcbVar) {
-        if (zcbVar != null && zcbVar.T != null) {
-            o(zcbVar.S);
+    public final void n(cdb cdbVar) {
+        if (cdbVar != null && cdbVar.T != null) {
+            o(cdbVar.S);
             int i = 0;
             while (true) {
                 ArrayList arrayList = this.h;
                 if (i < arrayList.size()) {
-                    ((mm2) arrayList.get(i)).a((zcb) zcbVar.T.get(i));
+                    ((mm2) arrayList.get(i)).a((cdb) cdbVar.T.get(i));
                     i++;
                 } else {
                     return;
@@ -906,7 +906,7 @@ public abstract class nm2 extends FrameLayout implements gx5 {
     @Override
     public final void onMeasure(int i, int i2) {
         mm2 mm2Var;
-        zcb zcbVar;
+        cdb cdbVar;
         int i3;
         int i4;
         int size = View.MeasureSpec.getSize(i);
@@ -931,8 +931,8 @@ public abstract class nm2 extends FrameLayout implements gx5 {
                         break;
                     }
                 }
-                if (mm2Var != null && (zcbVar = mm2Var.n) != null && (i3 = zcbVar.k0) > 0 && (i4 = zcbVar.l0) > 0) {
-                    if (zcbVar.Q % 90 == 1) {
+                if (mm2Var != null && (cdbVar = mm2Var.n) != null && (i3 = cdbVar.k0) > 0 && (i4 = cdbVar.l0) > 0) {
+                    if (cdbVar.Q % 90 == 1) {
                         i4 = i3;
                         i3 = i4;
                     }
@@ -1030,7 +1030,7 @@ public abstract class nm2 extends FrameLayout implements gx5 {
         }
         this.d = cameraView;
         if (cameraView != null) {
-            addView(cameraView, rxe.e(-1, -1, 119));
+            addView(cameraView, uxe.e(-1, -1, 119));
         }
         CameraView cameraView3 = this.d;
         if (cameraView3 != null) {
@@ -1119,8 +1119,8 @@ public abstract class nm2 extends FrameLayout implements gx5 {
         }
     }
 
-    public void setPreviewView(ar8 ar8Var) {
-        this.t0 = ar8Var;
+    public void setPreviewView(dr8 dr8Var) {
+        this.t0 = dr8Var;
     }
 
     public void setResetState(Runnable runnable) {
@@ -1129,10 +1129,10 @@ public abstract class nm2 extends FrameLayout implements gx5 {
 
     @Override
     public void setScrimHidden(boolean z) {
-        nf4.a(this, z);
+        of4.a(this, z);
     }
 
-    public void setTimelineView(kxb kxbVar) {
-        this.s0 = kxbVar;
+    public void setTimelineView(nxb nxbVar) {
+        this.s0 = nxbVar;
     }
 }

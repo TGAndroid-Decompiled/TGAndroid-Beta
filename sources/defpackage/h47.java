@@ -1,325 +1,135 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.app.Dialog;
-import android.content.res.Resources;
-import android.graphics.Bitmap;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.Rect;
-import android.graphics.drawable.BitmapDrawable;
+import android.graphics.Path;
+import android.graphics.Point;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.os.Build;
-import android.os.Bundle;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.WindowManager;
 import android.widget.TextView;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class h47 extends Dialog {
-    public final g47 E;
-    public final i47 F;
-    public final int a;
-    public final int b;
-    public final Drawable c;
-    public final TextView d;
-    public final TextView e;
-    public final ActionBarPopupWindow$ActionBarPopupWindowLayout f;
-    public final tx8 h;
-    public final e47 n;
-    public TLRPC.TL_chatInviteImporter r;
-    public ValueAnimator s;
-    public ne0 w;
-    public BitmapDrawable x;
-    public float y;
+public final class h47 extends ViewGroup {
+    public final GestureDetector a;
+    private final Path b;
+    public final RectF c;
+    public boolean d;
+    public final i47 e;
 
-    public h47(i47 i47Var, Activity activity, qb9 qb9Var, vsb vsbVar, boolean z) {
-        super(activity, 2131755353);
-        int i;
-        this.F = i47Var;
-        Drawable mutate = getContext().getResources().getDrawable(2131232584).mutate();
-        this.c = mutate;
-        TextView textView = new TextView(getContext());
-        this.d = textView;
-        TextView textView2 = new TextView(getContext());
-        this.e = textView2;
-        g47 g47Var = new g47(this, getContext());
-        this.E = g47Var;
-        setCancelable(true);
-        g47Var.setVisibility(4);
-        int i2 = zsb.G8;
-        e eVar = i47Var.g;
-        zsb.v0(i2, eVar.getResourceProvider());
-        xtb.x(g47Var, mutate, i2, eVar.getResourceProvider(), PorterDuff.Mode.MULTIPLY);
-        mutate.setCallback(g47Var);
-        Rect rect = new Rect();
-        mutate.getPadding(rect);
-        this.a = rect.top;
-        this.b = rect.left;
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(activity, vsbVar);
-        this.f = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        xtb.h(i2, eVar.getResourceProvider(), actionBarPopupWindow$ActionBarPopupWindowLayout);
-        g47Var.addView(actionBarPopupWindow$ActionBarPopupWindowLayout);
-        ?? cc0Var = new cc0(getContext());
-        this.n = cc0Var;
-        tx8 tx8Var = new tx8(activity, eVar.getActionBar(), qb9Var, cc0Var);
-        this.h = tx8Var;
-        tx8Var.setCreateThumbFromParent(true);
-        g47Var.addView(tx8Var);
-        cc0Var.setProfileGalleryView(tx8Var);
-        g47Var.addView(cc0Var);
-        textView.setMaxLines(1);
-        xtb.X(textView, zsb.G6, eVar.getResourceProvider());
-        textView.setTextSize(16.0f);
-        textView.setTypeface(gl.o());
-        g47Var.addView(textView);
-        xtb.X(textView2, zsb.y6, eVar.getResourceProvider());
-        textView2.setTextSize(14.0f);
-        g47Var.addView(textView2);
-        a8 a8Var = new a8(0, vsbVar, activity, true, false);
-        int i3 = zsb.E8;
-        int i4 = zsb.F8;
-        a8Var.c(i3, i4);
-        int i5 = zsb.I5;
-        a8Var.h(1.0f, i5);
-        if (z) {
-            i = 2131754371;
-        } else {
-            i = 2131754366;
-        }
-        a8Var.j(ue6.M0(i, null), 2131232348, null);
-        a8Var.setOnClickListener(new View.OnClickListener(this) {
-            public final h47 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                h47 h47Var = this.b;
-                switch (b) {
-                    case 0:
-                        i47 i47Var2 = h47Var.F;
-                        TLRPC.TL_chatInviteImporter tL_chatInviteImporter = h47Var.r;
-                        if (tL_chatInviteImporter != null) {
-                            i47Var2.d(tL_chatInviteImporter, true);
-                        }
-                        i47Var2.s.e(false);
-                        i47Var2.r = null;
-                        return;
-                    case 1:
-                        h47Var.d();
-                        return;
-                    default:
-                        i47 i47Var3 = h47Var.F;
-                        TLRPC.TL_chatInviteImporter tL_chatInviteImporter2 = h47Var.r;
-                        if (tL_chatInviteImporter2 != null) {
-                            i47Var3.d(tL_chatInviteImporter2, false);
-                        }
-                        i47Var3.s.e(false);
-                        i47Var3.r = null;
-                        return;
-                }
-            }
-        });
-        actionBarPopupWindow$ActionBarPopupWindowLayout.addView(a8Var);
-        a8 a8Var2 = new a8(0, vsbVar, activity, false, false);
-        a8Var2.c(i3, i4);
-        a8Var2.h(1.0f, i5);
-        a8Var2.j(ue6.M0(2131745321, null), 2131232263, null);
-        a8Var2.setOnClickListener(new View.OnClickListener(this) {
-            public final h47 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                h47 h47Var = this.b;
-                switch (b) {
-                    case 0:
-                        i47 i47Var2 = h47Var.F;
-                        TLRPC.TL_chatInviteImporter tL_chatInviteImporter = h47Var.r;
-                        if (tL_chatInviteImporter != null) {
-                            i47Var2.d(tL_chatInviteImporter, true);
-                        }
-                        i47Var2.s.e(false);
-                        i47Var2.r = null;
-                        return;
-                    case 1:
-                        h47Var.d();
-                        return;
-                    default:
-                        i47 i47Var3 = h47Var.F;
-                        TLRPC.TL_chatInviteImporter tL_chatInviteImporter2 = h47Var.r;
-                        if (tL_chatInviteImporter2 != null) {
-                            i47Var3.d(tL_chatInviteImporter2, false);
-                        }
-                        i47Var3.s.e(false);
-                        i47Var3.r = null;
-                        return;
-                }
-            }
-        });
-        actionBarPopupWindow$ActionBarPopupWindowLayout.addView(a8Var2);
-        a8 a8Var3 = new a8(0, vsbVar, activity, false, true);
-        a8Var3.c(zsb.q7, zsb.p7);
-        a8Var3.h(1.0f, i5);
-        a8Var3.j(ue6.M0(2131751325, null), 2131232336, null);
-        a8Var3.setOnClickListener(new View.OnClickListener(this) {
-            public final h47 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                h47 h47Var = this.b;
-                switch (b) {
-                    case 0:
-                        i47 i47Var2 = h47Var.F;
-                        TLRPC.TL_chatInviteImporter tL_chatInviteImporter = h47Var.r;
-                        if (tL_chatInviteImporter != null) {
-                            i47Var2.d(tL_chatInviteImporter, true);
-                        }
-                        i47Var2.s.e(false);
-                        i47Var2.r = null;
-                        return;
-                    case 1:
-                        h47Var.d();
-                        return;
-                    default:
-                        i47 i47Var3 = h47Var.F;
-                        TLRPC.TL_chatInviteImporter tL_chatInviteImporter2 = h47Var.r;
-                        if (tL_chatInviteImporter2 != null) {
-                            i47Var3.d(tL_chatInviteImporter2, false);
-                        }
-                        i47Var3.s.e(false);
-                        i47Var3.r = null;
-                        return;
-                }
-            }
-        });
-        actionBarPopupWindow$ActionBarPopupWindowLayout.addView(a8Var3);
-    }
-
-    public final int c() {
-        int measuredHeight = this.d.getMeasuredHeight() + gl.M(12.0f) + this.h.getMeasuredHeight();
-        TextView textView = this.e;
-        if (textView.getVisibility() != 8) {
-            measuredHeight += textView.getMeasuredHeight() + gl.M(4.0f);
-        }
-        return this.f.getMeasuredHeight() + gl.M(12.0f) + measuredHeight;
-    }
-
-    public final void d() {
-        i47 i47Var = this.F;
-        e eVar = i47Var.g;
-        if (this.r != null) {
-            i47Var.b = true;
-            super.dismiss();
-            eVar.dismissCurrentDialog();
-            Bundle bundle = new Bundle();
-            bundle.putLong("user_id", this.r.user_id);
-            eVar.presentFragment(new ov1(bundle));
-        }
+    public h47(i47 i47Var, Context context) {
+        super(context);
+        this.e = i47Var;
+        this.a = new GestureDetector(getContext(), new dn3(this, (byte) 1));
+        this.b = new Path();
+        this.c = new RectF();
+        this.d = true;
     }
 
     @Override
-    public final void dismiss() {
-        e(false);
-    }
-
-    public final void e(boolean z) {
-        ValueAnimator valueAnimator = this.s;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        int[] iArr = new int[2];
-        this.w.getLocationOnScreen(iArr);
-        float f = 1.0f;
-        tx8 tx8Var = this.h;
-        float width = (this.w.getWidth() * 1.0f) / tx8Var.getMeasuredWidth();
-        float width2 = (this.w.getWidth() / 2.0f) / width;
-        float f2 = 1.0f - width;
-        float left = iArr[0] - (tx8Var.getLeft() + ((int) ((tx8Var.getMeasuredWidth() * f2) / 2.0f)));
-        float top = iArr[1] - (tx8Var.getTop() + ((int) ((c() * f2) / 2.0f)));
-        int i = (-this.f.getTop()) / 2;
-        float f3 = 0.0f;
-        if (!z) {
-            f3 = 1.0f;
-            f = 0.0f;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(f3, f);
-        this.s = ofFloat;
-        ofFloat.addUpdateListener(new c47(this, width, left, top, width2, i, (byte) 0));
-        this.s.addListener(new f47(this, z, width, (byte) 0));
-        this.s.setDuration(220L);
-        this.s.setInterpolator(q53.f);
-        this.s.start();
-    }
-
-    public final void f() {
-        int i;
-        BitmapDrawable bitmapDrawable = this.x;
-        if (bitmapDrawable != null) {
-            i = bitmapDrawable.getAlpha();
-        } else {
-            i = 255;
-        }
-        Resources resources = getContext().getResources();
-        g47 g47Var = this.E;
-        int measuredWidth = (int) (g47Var.getMeasuredWidth() / 6.0f);
-        int measuredHeight = (int) (g47Var.getMeasuredHeight() / 6.0f);
-        Bitmap createBitmap = Bitmap.createBitmap(measuredWidth, measuredHeight, Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(createBitmap);
-        canvas.scale(0.16666667f, 0.16666667f);
+    public final void dispatchDraw(Canvas canvas) {
         canvas.save();
-        e eVar = this.F.g;
-        ((LaunchActivity) eVar.getParentActivity()).N().getView().draw(canvas);
-        canvas.drawColor(yn2.o(-16777216, 76));
-        Dialog visibleDialog = eVar.getVisibleDialog();
-        if (visibleDialog != null) {
-            visibleDialog.getWindow().getDecorView().draw(canvas);
-        }
-        Utilities.stackBlurBitmap(createBitmap, Math.max(7, Math.max(measuredWidth, measuredHeight) / 180));
-        BitmapDrawable bitmapDrawable2 = new BitmapDrawable(resources, createBitmap);
-        this.x = bitmapDrawable2;
-        bitmapDrawable2.setAlpha(i);
-        getWindow().setBackgroundDrawable(this.x);
+        canvas.clipPath(this.b);
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 
     @Override
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        getWindow().setWindowAnimations(2131755178);
-        setContentView(this.E, new ViewGroup.LayoutParams(-1, -1));
-        WindowManager.LayoutParams attributes = getWindow().getAttributes();
-        attributes.width = -1;
-        attributes.height = -1;
-        attributes.dimAmount = 0.0f;
-        attributes.gravity = 51;
-        attributes.flags = (attributes.flags & (-3)) | (-2147417856);
-        if (Build.VERSION.SDK_INT >= 28) {
-            attributes.layoutInDisplayCutoutMode = 1;
-        }
-        getWindow().setAttributes(attributes);
+    public final void onDraw(Canvas canvas) {
+        this.e.c.draw(canvas);
+        super.onDraw(canvas);
     }
 
     @Override
-    public final void show() {
-        super.show();
-        gl.e3(new f96(this, (byte) 24), 80L);
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int height = getHeight();
+        i47 i47Var = this.e;
+        int i5 = i47Var.a;
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = i47Var.f;
+        int i6 = i47Var.b;
+        int c = (height - i47Var.c()) / 2;
+        int width = getWidth();
+        wx8 wx8Var = i47Var.h;
+        int measuredWidth = (width - wx8Var.getMeasuredWidth()) / 2;
+        wx8Var.layout(measuredWidth, c, wx8Var.getMeasuredWidth() + measuredWidth, wx8Var.getMeasuredHeight() + c);
+        f47 f47Var = i47Var.n;
+        f47Var.layout(wx8Var.getLeft(), wx8Var.getTop(), wx8Var.getRight(), f47Var.getMeasuredHeight() + wx8Var.getTop());
+        int v = mm9.v(12.0f, wx8Var.getMeasuredHeight(), c);
+        TextView textView = i47Var.d;
+        textView.layout(gl.M(16.0f) + wx8Var.getLeft(), v, wx8Var.getRight() - gl.M(16.0f), textView.getMeasuredHeight() + v);
+        int measuredHeight = textView.getMeasuredHeight() + v;
+        TextView textView2 = i47Var.e;
+        int i7 = 8;
+        if (textView2.getVisibility() != 8) {
+            int M = gl.M(4.0f) + measuredHeight;
+            textView2.layout(textView.getLeft(), M, textView.getRight(), textView2.getMeasuredHeight() + M);
+            measuredHeight = textView2.getMeasuredHeight() + M;
+        }
+        int M2 = gl.M(12.0f) + measuredHeight;
+        i47Var.c.setBounds(wx8Var.getLeft() - i6, wx8Var.getTop() - i5, wx8Var.getRight() + i6, i5 + M2);
+        actionBarPopupWindow$ActionBarPopupWindowLayout.layout((wx8Var.getRight() - actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredWidth()) + i6, M2, wx8Var.getRight() + i6, actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredHeight() + M2);
+        if (actionBarPopupWindow$ActionBarPopupWindowLayout.getBottom() < i4) {
+            i7 = 0;
+        }
+        actionBarPopupWindow$ActionBarPopupWindowLayout.setVisibility(i7);
+        int M3 = gl.M(6.0f);
+        RectF rectF = this.c;
+        rectF.set(wx8Var.getLeft(), wx8Var.getTop(), wx8Var.getRight(), wx8Var.getTop() + (M3 << 1));
+        this.b.reset();
+        Path path = this.b;
+        float f = M3;
+        Path.Direction direction = Path.Direction.CW;
+        path.addRoundRect(rectF, f, f, direction);
+        rectF.set(i, wx8Var.getTop() + M3, i3, i4);
+        this.b.addRect(rectF, direction);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setWillNotDraw(false);
+        super.onMeasure(i, i2);
+        int min = Math.min(Math.min(getMeasuredWidth(), getMeasuredHeight()), (int) (getMeasuredHeight() * 0.66d)) - (gl.M(12.0f) << 1);
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(min, Integer.MIN_VALUE);
+        i47 i47Var = this.e;
+        wx8 wx8Var = i47Var.h;
+        wx8Var.measure(makeMeasureSpec, makeMeasureSpec);
+        i47Var.n.measure(makeMeasureSpec, makeMeasureSpec);
+        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(min - (gl.M(16.0f) << 1), 1073741824);
+        i47Var.d.measure(makeMeasureSpec2, 0);
+        i47Var.e.measure(makeMeasureSpec2, 0);
+        i47Var.f.measure(View.MeasureSpec.makeMeasureSpec(wx8Var.getMeasuredWidth() + (i47Var.b << 1), Integer.MIN_VALUE), 0);
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        Point point = gl.q;
+        int i5 = point.x;
+        int i6 = point.y;
+        i47 i47Var = this.e;
+        if (i5 > i6) {
+            super/*android.app.Dialog*/.dismiss();
+        }
+        if (i != i3 && i2 != i4) {
+            if (!this.d) {
+                i47Var.f();
+            }
+            this.d = false;
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return this.a.onTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.e.c && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
     }
 }

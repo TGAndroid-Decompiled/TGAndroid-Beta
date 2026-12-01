@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.tl.TL_account;
-public final class xh3 implements phc {
+public final class xh3 implements shc {
     public final byte a;
     public final yk3 b;
 

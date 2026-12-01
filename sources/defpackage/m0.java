@@ -12,7 +12,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_aicompose;
 import org.telegram.tgnet.tl.TL_bots;
 import org.telegram.ui.m;
-public final class m0 implements ed, rv7, k8, ez2, fb9, iu7, ju7, ba6, h3a, c32, nq5, zgc, gj {
+public final class m0 implements ed, uv7, k8, ez2, ib9, lu7, mu7, ba6, k3a, c32, oq5, chc, gj {
     public final byte a;
     public final Object b;
 
@@ -82,13 +82,13 @@ public final class m0 implements ed, rv7, k8, ez2, fb9, iu7, ju7, ba6, h3a, c32,
     }
 
     @Override
-    public final void e(lu7 lu7Var, int i) {
+    public final void e(ou7 ou7Var, int i) {
         ri riVar = (ri) this.b;
         try {
             if (i == 0) {
-                riVar.setText(ue6.M0(2131751391, null));
+                riVar.setText(ve6.M0(2131751391, null));
             } else {
-                riVar.setText(ue6.M0(2131745260, null));
+                riVar.setText(ve6.M0(2131745260, null));
             }
         } catch (Exception unused) {
         }
@@ -102,11 +102,11 @@ public final class m0 implements ed, rv7, k8, ez2, fb9, iu7, ju7, ba6, h3a, c32,
     @Override
     public final void g(float f) {
         au auVar = (au) this.b;
-        z77 z77Var = auVar.N;
-        if (z77Var == null) {
+        a87 a87Var = auVar.N;
+        if (a87Var == null) {
             return;
         }
-        z77Var.b0 = f;
+        a87Var.b0 = f;
         MediaController.z().k0(auVar.N, f);
     }
 
@@ -149,8 +149,8 @@ public final class m0 implements ed, rv7, k8, ez2, fb9, iu7, ju7, ba6, h3a, c32,
     }
 
     @Override
-    public final defpackage.b8d q0(android.view.View r22, defpackage.b8d r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.m0.q0(android.view.View, b8d):b8d");
+    public final defpackage.e8d q0(android.view.View r22, defpackage.e8d r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.m0.q0(android.view.View, e8d):e8d");
     }
 
     @Override
@@ -235,18 +235,14 @@ public final class m0 implements ed, rv7, k8, ez2, fb9, iu7, ju7, ba6, h3a, c32,
         j70Var.E(i4, i3);
     }
 
-    @Override
-    public final void d() {
-    }
-
-    @Override
-    public final void t() {
-    }
-
     private final void k(ImageReceiver imageReceiver) {
     }
 
     private final void o(ImageReceiver imageReceiver) {
+    }
+
+    @Override
+    public final void d() {
     }
 
     @Override
@@ -255,6 +251,10 @@ public final class m0 implements ed, rv7, k8, ez2, fb9, iu7, ju7, ba6, h3a, c32,
 
     @Override
     public final void l(boolean z) {
+    }
+
+    @Override
+    public final void t() {
     }
 
     private final void f(int i, Drawable drawable) {

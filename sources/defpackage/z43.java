@@ -44,7 +44,7 @@ public final class z43 extends FrameLayout {
         ImageView imageView = new ImageView(context);
         this.e = imageView;
         imageView.setImageResource(2131232289);
-        imageView.setBackgroundDrawable(zsb.f0(1090519039, 1, -1));
+        imageView.setBackgroundDrawable(ctb.f0(1090519039, 1, -1));
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
         imageView.setScaleType(scaleType);
         imageView.setOnClickListener(new View.OnClickListener(this) {
@@ -84,12 +84,12 @@ public final class z43 extends FrameLayout {
             }
         });
         imageView.setOnLongClickListener(new xs(this, (byte) 3));
-        imageView.setContentDescription(ue6.M0(2131754835, null));
-        addView(imageView, rxe.e(70, 64, 19));
+        imageView.setContentDescription(ve6.M0(2131754835, null));
+        addView(imageView, uxe.e(70, 64, 19));
         ImageView imageView2 = new ImageView(context);
         this.c = imageView2;
         imageView2.setImageResource(2131232287);
-        imageView2.setBackgroundDrawable(zsb.f0(1090519039, 1, -1));
+        imageView2.setBackgroundDrawable(ctb.f0(1090519039, 1, -1));
         imageView2.setScaleType(scaleType);
         imageView2.setOnClickListener(new View.OnClickListener(this) {
             public final z43 b;
@@ -128,12 +128,12 @@ public final class z43 extends FrameLayout {
             }
         });
         imageView2.setVisibility(8);
-        imageView2.setContentDescription(ue6.M0(2131754918, null));
-        addView(imageView2, rxe.e(70, 64, 19));
+        imageView2.setContentDescription(ve6.M0(2131754918, null));
+        addView(imageView2, uxe.e(70, 64, 19));
         ImageView imageView3 = new ImageView(context);
         this.d = imageView3;
         imageView3.setImageResource(2131232290);
-        imageView3.setBackgroundDrawable(zsb.f0(1090519039, 1, -1));
+        imageView3.setBackgroundDrawable(ctb.f0(1090519039, 1, -1));
         imageView3.setScaleType(scaleType);
         imageView3.setOnClickListener(new View.OnClickListener(this) {
             public final z43 b;
@@ -171,8 +171,8 @@ public final class z43 extends FrameLayout {
                 }
             }
         });
-        imageView3.setContentDescription(ue6.M0(2131754778, null));
-        addView(imageView3, rxe.e(70, 64, 21));
+        imageView3.setContentDescription(ve6.M0(2131754778, null));
+        addView(imageView3, uxe.e(70, 64, 21));
         TextPaint textPaint = new TextPaint(1);
         this.h = textPaint;
         textPaint.setColor(-1);
@@ -273,7 +273,7 @@ public final class z43 extends FrameLayout {
                 paint3.setAlpha(255);
                 RectF rectF = z43Var2.r;
                 rectF.left = (width - gl.M(2.5f)) / 2;
-                rectF.top = vo8.D(22.0f, height, 2);
+                rectF.top = yo8.D(22.0f, height, 2);
                 rectF.right = (gl.M(2.5f) + width) / 2;
                 rectF.bottom = (gl.M(22.0f) + height) / 2;
                 canvas3.drawRoundRect(rectF, gl.M(2.0f), gl.M(2.0f), paint3);
@@ -303,7 +303,7 @@ public final class z43 extends FrameLayout {
             }
         } else if (actionMasked != 1 && actionMasked != 3) {
             if (actionMasked == 2) {
-                float f = ksb.f(this.n, (float) ((((this.s - x) / gl.p) / 3.141592653589793d) / 1.649999976158142d), 45.0f, -45.0f);
+                float f = nsb.f(this.n, (float) ((((this.s - x) / gl.p) / 3.141592653589793d) / 1.649999976158142d), 45.0f, -45.0f);
                 if (Build.VERSION.SDK_INT >= 27) {
                     try {
                         if ((Math.abs(f - 45.0f) < 0.001f && Math.abs(this.n - 45.0f) >= 0.001f) || (Math.abs(f - (-45.0f)) < 0.001f && Math.abs(this.n - (-45.0f)) >= 0.001f)) {
@@ -354,7 +354,7 @@ public final class z43 extends FrameLayout {
     public void setMirrored(boolean z) {
         PorterDuffColorFilter porterDuffColorFilter = null;
         if (z) {
-            porterDuffColorFilter = new PorterDuffColorFilter(zsb.w0(null, zsb.qg, false), PorterDuff.Mode.MULTIPLY);
+            porterDuffColorFilter = new PorterDuffColorFilter(ctb.w0(null, ctb.qg, false), PorterDuff.Mode.MULTIPLY);
         }
         this.e.setColorFilter(porterDuffColorFilter);
     }
@@ -362,7 +362,7 @@ public final class z43 extends FrameLayout {
     public void setRotated(boolean z) {
         PorterDuffColorFilter porterDuffColorFilter = null;
         if (z) {
-            porterDuffColorFilter = new PorterDuffColorFilter(zsb.w0(null, zsb.qg, false), PorterDuff.Mode.MULTIPLY);
+            porterDuffColorFilter = new PorterDuffColorFilter(ctb.w0(null, ctb.qg, false), PorterDuff.Mode.MULTIPLY);
         }
         this.d.setColorFilter(porterDuffColorFilter);
     }

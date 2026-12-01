@@ -1,53 +1,37 @@
 package defpackage;
 
-import android.content.res.Resources;
-import android.content.res.TypedArray;
-import android.content.res.XmlResourceParser;
-import android.util.AttributeSet;
-import android.util.Log;
-import android.util.TypedValue;
-import org.xmlpull.v1.XmlPullParser;
+import java.util.Map;
 public abstract class i7f {
-    public static jp a(TypedArray typedArray, XmlPullParser xmlPullParser, Resources.Theme theme, String str, int i) {
-        jp jpVar;
-        if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", str) != null) {
-            TypedValue typedValue = new TypedValue();
-            typedArray.getValue(i, typedValue);
-            int i2 = typedValue.type;
-            if (i2 >= 28 && i2 <= 31) {
-                return new jp((Object) null, (Object) null, typedValue.data, (byte) 3);
+    public static tbc a(tbc tbcVar, String[] strArr, Map map) {
+        int i = 0;
+        if (tbcVar == null) {
+            if (strArr == null) {
+                return null;
             }
-            try {
-                jpVar = jp.g(typedArray.getResources(), typedArray.getResourceId(i, 0), theme);
-            } catch (Exception e) {
-                Log.e("ComplexColorCompat", "Failed to inflate ComplexColor.", e);
-                jpVar = null;
+            if (strArr.length == 1) {
+                return (tbc) map.get(strArr[0]);
             }
-            if (jpVar != null) {
-                return jpVar;
+            if (strArr.length > 1) {
+                tbc tbcVar2 = new tbc();
+                int length = strArr.length;
+                while (i < length) {
+                    tbcVar2.a((tbc) map.get(strArr[i]));
+                    i++;
+                }
+                return tbcVar2;
+            }
+        } else if (strArr != null) {
+            if (strArr.length == 1) {
+                tbcVar.a((tbc) map.get(strArr[0]));
+                return tbcVar;
+            } else if (strArr.length > 1) {
+                int length2 = strArr.length;
+                while (i < length2) {
+                    tbcVar.a((tbc) map.get(strArr[i]));
+                    i++;
+                }
             }
         }
-        return new jp((Object) null, (Object) null, 0, (byte) 3);
-    }
-
-    public static String b(TypedArray typedArray, XmlResourceParser xmlResourceParser, String str, int i) {
-        if (xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", str) != null) {
-            return typedArray.getString(i);
-        }
-        return null;
-    }
-
-    public static boolean c(XmlPullParser xmlPullParser, String str) {
-        if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", str) != null) {
-            return true;
-        }
-        return false;
-    }
-
-    public static TypedArray d(Resources resources, Resources.Theme theme, AttributeSet attributeSet, int[] iArr) {
-        if (theme == null) {
-            return resources.obtainAttributes(attributeSet, iArr);
-        }
-        return theme.obtainStyledAttributes(attributeSet, iArr, 0, 0);
+        return tbcVar;
     }
 }

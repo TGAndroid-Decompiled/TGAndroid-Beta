@@ -1,23 +1,31 @@
 package defpackage;
-public abstract class skd {
-    public static final yd3 a = new yd3("COMPLETING_ALREADY", (byte) 2);
-    public static final yd3 b = new yd3("COMPLETING_WAITING_CHILDREN", (byte) 2);
-    public static final yd3 c = new yd3("COMPLETING_RETRY", (byte) 2);
-    public static final yd3 d = new yd3("TOO_LATE_TO_CANCEL", (byte) 2);
-    public static final yd3 e = new yd3("SEALED", (byte) 2);
-    public static final y34 f = new y34(false);
-    public static final y34 g = new y34(true);
 
-    public static final Object a(Object obj) {
-        hs5 hs5Var;
-        if (obj instanceof hs5) {
-            hs5Var = (hs5) obj;
-        } else {
-            hs5Var = null;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class skd extends c4 {
+    public static final Parcelable.Creator<skd> CREATOR = new ujd((byte) 7);
+    public final String a;
+
+    public skd(String str) {
+        this.a = str;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof skd)) {
+            return false;
         }
-        if (hs5Var != null) {
-            return hs5Var.a;
-        }
-        return obj;
+        return r0f.a(this.a, ((skd) obj).a);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.l(parcel, 1, this.a);
+        x3f.s(parcel, r);
     }
 }

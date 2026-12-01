@@ -1,141 +1,172 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
 import java.util.ArrayList;
 import java.util.regex.Pattern;
-public final class kz3 extends ms3 {
-    public int N;
-    public ArrayList O;
-    public final ArrayList P = new ArrayList();
-    public final lz3 Q;
+import org.telegram.tgnet.TLRPC;
+public final class kz3 extends sb9 {
+    public final uz3 c;
 
-    public kz3(lz3 lz3Var) {
-        this.Q = lz3Var;
+    public kz3(uz3 uz3Var) {
+        this.c = uz3Var;
     }
 
     @Override
-    public final void a(Canvas canvas, long j, int i, int i2, float f) {
-        boolean z;
-        ArrayList arrayList = this.O;
-        if (arrayList == null) {
-            return;
+    public final boolean D(yc9 yc9Var) {
+        if (yc9Var.f == 1) {
+            return true;
         }
-        boolean z2 = true;
-        if (arrayList.size() > 3 && sja.o() != 0) {
-            z = false;
+        return false;
+    }
+
+    public final int E(int i) {
+        int i2;
+        uz3 uz3Var = this.c;
+        gz3 gz3Var = uz3Var.k1;
+        if (uz3Var.y1) {
+            i2 = 2;
         } else {
-            z = true;
+            i2 = 1;
         }
-        if (!z) {
-            for (int i3 = 0; i3 < this.O.size(); i3++) {
-                mz3 mz3Var = (mz3) this.O.get(i3);
-                if (mz3Var.e != 0.0f || mz3Var.d != null || mz3Var.getTranslationX() != 0.0f || mz3Var.getTranslationY() != 0.0f || mz3Var.getAlpha() != 1.0f) {
+        int i3 = 0;
+        while (true) {
+            ArrayList[] arrayListArr = gz3Var.c;
+            if (i3 >= arrayListArr.length || i3 == i) {
+                break;
+            }
+            int size = arrayListArr[i3].size();
+            if (gz3Var.c.length > 1) {
+                size = Math.min(uz3Var.t1.J << 1, size);
+            }
+            i2 += size + 2;
+            i3++;
+        }
+        return i2;
+    }
+
+    @Override
+    public final int b() {
+        ?? r1;
+        int i;
+        int min;
+        ArrayList arrayList;
+        uz3 uz3Var = this.c;
+        gz3 gz3Var = uz3Var.k1;
+        if (!bgc.h(uz3Var.a).p() && (arrayList = gz3Var.b) != null && arrayList.size() == 1 && a87.U3((TLRPC.TL_messages_stickerSet) gz3Var.b.get(0))) {
+            r1 = 1;
+        } else {
+            r1 = 0;
+        }
+        uz3Var.y1 = r1;
+        int i2 = r1 + 1;
+        if (gz3Var.c == null) {
+            i = 0;
+        } else {
+            int i3 = 0;
+            i = 0;
+            while (true) {
+                ArrayList[] arrayListArr = gz3Var.c;
+                if (i3 >= arrayListArr.length) {
                     break;
                 }
-            }
-        }
-        z2 = z;
-        if (z2) {
-            i(System.currentTimeMillis());
-            d(canvas, 1.0f);
-            k();
-            return;
-        }
-        super.a(canvas, j, i, i2, 1.0f);
-    }
-
-    @Override
-    public final void c(Canvas canvas) {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.P;
-            if (i < arrayList.size()) {
-                mz3 mz3Var = (mz3) arrayList.get(i);
-                mz3Var.b.h(canvas, mz3Var.a[this.L]);
-                i++;
-            } else {
-                return;
-            }
-        }
-    }
-
-    @Override
-    public final void d(Canvas canvas, float f) {
-        vl vlVar;
-        if (this.O != null) {
-            for (int i = 0; i < this.O.size(); i++) {
-                mz3 mz3Var = (mz3) this.O.get(i);
-                gm gmVar = mz3Var.c;
-                if (gmVar != null && (vlVar = (vl) this.Q.E.h1.get(gmVar.getDocumentId())) != null && vlVar.k != null && mz3Var.b != null) {
-                    vlVar.setAlpha((int) (mz3Var.getAlpha() * 255.0f * f));
-                    float width = ((mz3Var.getWidth() - mz3Var.getPaddingLeft()) - mz3Var.getPaddingRight()) / 2.0f;
-                    float height = ((mz3Var.getHeight() - mz3Var.getPaddingTop()) - mz3Var.getPaddingBottom()) / 2.0f;
-                    float right = (mz3Var.getRight() + mz3Var.getLeft()) / 2.0f;
-                    float paddingTop = mz3Var.getPaddingTop() + height;
-                    float f2 = mz3Var.e;
-                    float f3 = 1.0f;
-                    if (f2 != 0.0f) {
-                        f3 = 1.0f * (((1.0f - f2) * 0.2f) + 0.8f);
+                ArrayList arrayList2 = arrayListArr[i3];
+                if (arrayList2 != null) {
+                    if (arrayListArr.length == 1) {
+                        min = arrayList2.size();
+                    } else {
+                        min = Math.min(gz3Var.f.t1.J << 1, arrayList2.size());
                     }
-                    vlVar.setBounds((int) (right - ((mz3Var.getScaleX() * width) * f3)), (int) (paddingTop - ((mz3Var.getScaleY() * height) * f3)), (int) ((mz3Var.getScaleX() * width * f3) + right), (int) ((mz3Var.getScaleY() * height * f3) + paddingTop));
-                    vlVar.draw(canvas);
+                    i = min + i + 1;
                 }
+                i3++;
             }
         }
+        return Math.max(0, gz3Var.c.length - 1) + i2 + i;
     }
 
     @Override
-    public final void g() {
-        int i = 0;
+    public final int d(int i) {
+        uz3 uz3Var = this.c;
+        gz3 gz3Var = uz3Var.k1;
+        int i2 = 0;
+        if (i == 0) {
+            return 0;
+        }
+        int i3 = i - 1;
+        if (uz3Var.y1) {
+            if (i3 == 1) {
+                return 3;
+            }
+            if (i3 > 0) {
+                i3 = i - 2;
+            }
+        }
+        int i4 = 0;
         while (true) {
-            ArrayList arrayList = this.P;
-            if (i < arrayList.size()) {
-                ((mz3) arrayList.get(i)).a[this.L].c();
-                i++;
-            } else {
-                tz3 tz3Var = this.Q.E;
-                Pattern pattern = tz3.L1;
-                tz3Var.b.invalidate();
-                return;
+            ArrayList[] arrayListArr = gz3Var.c;
+            if (i2 >= arrayListArr.length) {
+                return 1;
             }
+            if (i3 == i4) {
+                return 2;
+            }
+            int size = arrayListArr[i2].size();
+            if (gz3Var.c.length > 1) {
+                size = Math.min(uz3Var.t1.J << 1, size);
+            }
+            int i5 = size + 1 + i4;
+            if (i3 == i5) {
+                return 4;
+            }
+            i4 = i5 + 1;
+            i2++;
         }
     }
 
     @Override
-    public final void i(long j) {
-        vl vlVar;
-        PorterDuffColorFilter porterDuffColorFilter;
-        tz3 tz3Var = this.Q.E;
-        ArrayList arrayList = this.P;
-        arrayList.clear();
-        for (int i = 0; i < this.O.size(); i++) {
-            mz3 mz3Var = (mz3) this.O.get(i);
-            gm gmVar = mz3Var.c;
-            kq5[] kq5VarArr = mz3Var.a;
-            if (gmVar != null && (vlVar = (vl) tz3Var.h1.get(gmVar.getDocumentId())) != null && vlVar.k != null) {
-                vlVar.s(j);
-                ml mlVar = vlVar.k;
-                int i2 = this.L;
-                kq5 Q = mlVar.Q(kq5VarArr[i2], i2);
-                kq5VarArr[i2] = Q;
-                Q.c = j;
-                vlVar.setAlpha(255);
-                Rect rect = gl.Q;
-                rect.set(mz3Var.getPaddingLeft() + mz3Var.getLeft(), mz3Var.getPaddingTop(), mz3Var.getRight() - mz3Var.getPaddingRight(), mz3Var.getMeasuredHeight() - mz3Var.getPaddingBottom());
-                kq5VarArr[i2].d(rect);
-                int v0 = zsb.v0(zsb.G6, tz3Var.H0);
-                if (v0 != tz3Var.K1 || (porterDuffColorFilter = tz3Var.J1) == null) {
-                    tz3Var.K1 = v0;
-                    porterDuffColorFilter = new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN);
-                    tz3Var.J1 = porterDuffColorFilter;
+    public final void t(defpackage.yc9 r17, int r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kz3.t(yc9, int):void");
+    }
+
+    @Override
+    public final yc9 x(ViewGroup viewGroup, int i) {
+        View view;
+        View view2;
+        uz3 uz3Var = this.c;
+        if (i == 0) {
+            view = uz3Var.j1;
+        } else {
+            boolean z = true;
+            if (i == 1) {
+                ?? view3 = new View(uz3Var.getContext());
+                view3.a = new lq5[2];
+                view = view3;
+            } else {
+                if (i == 2) {
+                    Context context = uz3Var.getContext();
+                    if (uz3Var.k1.c.length > 1) {
+                        z = false;
+                    }
+                    view2 = new qz3(uz3Var, context, z);
+                } else if (i == 3) {
+                    view2 = new TextView(uz3Var.getContext());
+                } else if (i == 4) {
+                    view2 = new View(uz3Var.getContext());
+                    int i2 = ctb.Cf;
+                    Pattern pattern = uz3.L1;
+                    aub.h(i2, uz3Var.H0, view2);
+                    kc9 kc9Var = new kc9(-1, gl.f1());
+                    ((ViewGroup.MarginLayoutParams) kc9Var).topMargin = gl.M(14.0f);
+                    view2.setLayoutParams(kc9Var);
+                } else {
+                    view = null;
                 }
-                vlVar.setColorFilter(porterDuffColorFilter);
-                mz3Var.b = vlVar.k;
-                arrayList.add(mz3Var);
+                view = view2;
             }
         }
+        return new yc9(view);
     }
 }

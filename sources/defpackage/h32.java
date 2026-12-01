@@ -53,7 +53,7 @@ public final class h32 extends x12 {
             this.d.h2.getTitleTextView().setBuildFullLayout(true);
         } catch (Exception unused) {
         }
-        setHeaderTitle(ue6.M0(2131745383, null));
+        setHeaderTitle(ve6.M0(2131745383, null));
         this.L.g1(0, 0);
     }
 
@@ -70,10 +70,10 @@ public final class h32 extends x12 {
             return Integer.MAX_VALUE;
         }
         View childAt = euVar.getChildAt(0);
-        ab9 ab9Var = (ab9) euVar.H(childAt);
+        db9 db9Var = (db9) euVar.H(childAt);
         int top = childAt.getTop();
         int M = gl.M(7.0f);
-        if (top < gl.M(7.0f) || ab9Var == null || ab9Var.b() != 0) {
+        if (top < gl.M(7.0f) || db9Var == null || db9Var.b() != 0) {
             top = M;
         }
         euVar.setTopGlowOffset(top);

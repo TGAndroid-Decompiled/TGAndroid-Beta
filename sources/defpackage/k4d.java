@@ -1,82 +1,32 @@
 package defpackage;
 
-import java.io.BufferedOutputStream;
-public final class k4d extends BufferedOutputStream {
-    public final void a(j4d j4dVar) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int length;
-        int i5;
-        int length2;
-        byte[] bArr;
-        if (j4dVar.a) {
-            i = 128;
-        } else {
-            i = 0;
-        }
-        if (j4dVar.b) {
-            i2 = 64;
-        } else {
-            i2 = 0;
-        }
-        int i6 = i | i2;
-        if (j4dVar.c) {
-            i3 = 32;
-        } else {
-            i3 = 0;
-        }
-        int i7 = i6 | i3;
-        if (j4dVar.d) {
-            i4 = 16;
-        } else {
-            i4 = 0;
-        }
-        write(i7 | i4 | (j4dVar.e & 15));
-        byte[] bArr2 = j4dVar.g;
-        if (bArr2 == null) {
-            length = 0;
-        } else {
-            length = bArr2.length;
-        }
-        if (length <= 125) {
-            i5 = length | 128;
-        } else if (length <= 65535) {
-            i5 = 254;
-        } else {
-            i5 = 255;
-        }
-        write(i5);
-        byte[] bArr3 = j4dVar.g;
-        if (bArr3 == null) {
-            length2 = 0;
-        } else {
-            length2 = bArr3.length;
-        }
-        if (length2 > 125) {
-            if (length2 <= 65535) {
-                bArr = new byte[]{(byte) ((length2 >> 8) & 255), (byte) (length2 & 255)};
-            } else {
-                bArr = new byte[8];
-                for (int i8 = 7; i8 >= 0; i8--) {
-                    bArr[i8] = (byte) (length2 & 255);
-                    length2 >>>= 8;
-                }
-            }
-            write(bArr);
-        }
-        byte[] bArr4 = new byte[4];
-        sj7.a.nextBytes(bArr4);
-        write(bArr4);
-        byte[] bArr5 = j4dVar.g;
-        if (bArr5 == null) {
+import java.util.LinkedHashMap;
+import java.util.Map;
+public class k4d {
+    public final String a;
+    public final LinkedHashMap b;
+
+    public k4d(String str) {
+        if (d6f.a(str)) {
+            this.a = str;
+            this.b = new LinkedHashMap();
             return;
         }
-        byte[] bArr6 = new byte[bArr5.length];
-        for (int i9 = 0; i9 < bArr5.length; i9++) {
-            bArr6[i9] = (byte) ((bArr5[i9] ^ bArr4[i9 % 4]) & 255);
+        ue6.j("'name' is not a valid token.");
+        throw null;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(this.a);
+        for (Map.Entry entry : this.b.entrySet()) {
+            sb.append("; ");
+            sb.append((String) entry.getKey());
+            String str = (String) entry.getValue();
+            if (str != null && str.length() != 0) {
+                sb.append("=");
+                sb.append(str);
+            }
         }
-        write(bArr6);
+        return sb.toString();
     }
 }

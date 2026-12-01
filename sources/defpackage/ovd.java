@@ -1,15 +1,15 @@
 package defpackage;
-public final class ovd implements dv7 {
+public final class ovd implements gv7 {
     public static final ovd a = new Object();
 
     static {
-        ksb.z(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, new lgd(1)), 2)), 3)), 4)));
+        nsb.z(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, new ogd(1)), 2)), 3)));
     }
 
     @Override
     public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
+            hv7 hv7Var = (hv7) obj2;
             throw null;
         }
         throw new ClassCastException();

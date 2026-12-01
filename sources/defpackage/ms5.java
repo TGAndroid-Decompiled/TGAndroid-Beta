@@ -1,33 +1,59 @@
 package defpackage;
-public final class ms5 extends or5 {
-    public final xr5 c;
+public final class ms5 implements y3a {
+    public final long a;
+    public final long b;
+    public final int c;
+    public final ls5 d;
 
-    public ms5(xr5 xr5Var) {
-        this.c = xr5Var;
+    public ms5(long j, long j2, long j3) {
+        this.d = new ls5(j, new long[]{j2}, new long[]{0});
+        this.a = j2;
+        this.b = j3;
+        this.c = a0f.a(j3 - j2, j);
     }
 
     @Override
-    public final Object get(int i) {
-        xr5 xr5Var = this.c;
-        switch (xr5Var.d) {
-            case 0:
-                av7 av7Var = ((fe9) xr5Var.e).e;
-                u1f.j(i, av7Var.c);
-                return new zu7(av7Var, i);
-            default:
-                av7 av7Var2 = ((fe9) xr5Var.e).e;
-                u1f.j(i, av7Var2.c);
-                return av7Var2.a[i];
+    public final long a() {
+        return this.b;
+    }
+
+    @Override
+    public final long b() {
+        return this.a;
+    }
+
+    @Override
+    public final boolean c() {
+        return this.d.c();
+    }
+
+    @Override
+    public final boolean d() {
+        return false;
+    }
+
+    @Override
+    public final s3a e(long j) {
+        return this.d.e(j);
+    }
+
+    @Override
+    public final long f(long j) {
+        ls5 ls5Var = this.d;
+        dd ddVar = ls5Var.b;
+        if (ddVar.b == 0) {
+            return -9223372036854775807L;
         }
+        return ddVar.h0(jhc.c(ls5Var.a, j));
     }
 
     @Override
-    public final boolean m() {
-        return this.c.m();
+    public final int g() {
+        return this.c;
     }
 
     @Override
-    public final int size() {
-        return this.c.size();
+    public final long h() {
+        return this.d.c;
     }
 }

@@ -1,6 +1,6 @@
 package defpackage;
 public final class s93 extends ey2 {
-    public dd9 a;
+    public gd9 a;
     public Object b;
     public final u93 c;
     public int d;

@@ -1,249 +1,231 @@
 package defpackage;
 
-import android.content.Context;
-import android.util.SparseArray;
-import android.view.View;
-import android.view.ViewGroup;
-import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-public class wna extends ya9 {
-    public final Context c;
-    public boolean d;
-    public as2 e;
-    public final coa f;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class wna implements jr7 {
+    public boolean E;
+    public final rda F;
+    public boolean f;
+    public boolean h;
+    public final tna[] n;
+    public final long r;
+    public final long s;
+    public long w;
+    public final e x;
+    public int[] a = {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1};
+    public int[] b = {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1};
+    public final int[] c = {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1};
+    public final int[] d = {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1};
+    public final int[] e = {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1};
+    public final ArrayList y = new ArrayList();
 
-    public wna(coa coaVar, Context context) {
-        this.f = coaVar;
-        this.c = context;
-    }
-
-    @Override
-    public boolean D(vc9 vc9Var) {
-        return false;
-    }
-
-    @Override
-    public final boolean E(qb9 qb9Var) {
+    public wna(e eVar) {
         int i;
-        coa coaVar = this.f;
-        if (!coaVar.q0()) {
-            if (this != coaVar.K && coaVar.x1(this) == -1) {
-                i = coaVar.t1;
-            } else {
-                i = coaVar.p1[0];
-            }
-            int ceil = (int) Math.ceil(e() / i);
-            if (qb9Var.getChildCount() != 0 && qb9Var.getChildAt(0).getMeasuredHeight() * ceil > qb9Var.getMeasuredHeight()) {
-                return true;
-            }
-        }
-        return false;
-    }
+        TLRPC.ChatFull N0;
+        this.x = eVar;
+        if (eVar instanceof yz1) {
+            yz1 yz1Var = (yz1) eVar;
+            long a = yz1Var.a();
+            this.r = a;
+            this.w = yz1Var.M();
+            this.s = yz1Var.c();
+            if (a != eVar.getUserConfig().e()) {
+                eVar.getMessagesController().F1().f(a, new shc(this) {
+                    public final wna b;
 
-    @Override
-    public String F(int i) {
-        ArrayList arrayList = this.f.w1[0].e;
-        if (!arrayList.isEmpty()) {
-            for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                if (i <= ((bna) arrayList.get(i2)).b) {
-                    return ((bna) arrayList.get(i2)).a;
+                    {
+                        this.b = this;
+                    }
+
+                    @Override
+                    public final void a(Object obj) {
+                        byte b = r2;
+                        int i2 = 0;
+                        wna wnaVar = this.b;
+                        Boolean bool = (Boolean) obj;
+                        switch (b) {
+                            case 0:
+                                ArrayList arrayList = wnaVar.y;
+                                boolean booleanValue = bool.booleanValue();
+                                wnaVar.f = booleanValue;
+                                wnaVar.h = true;
+                                if (booleanValue) {
+                                    int size = arrayList.size();
+                                    while (i2 < size) {
+                                        ((xna) arrayList.get(i2)).Q();
+                                        i2++;
+                                    }
+                                    return;
+                                }
+                                return;
+                            default:
+                                ArrayList arrayList2 = wnaVar.y;
+                                boolean booleanValue2 = bool.booleanValue();
+                                wnaVar.f = booleanValue2;
+                                wnaVar.h = true;
+                                if (booleanValue2) {
+                                    int size2 = arrayList2.size();
+                                    while (i2 < size2) {
+                                        ((xna) arrayList2.get(i2)).Q();
+                                        i2++;
+                                    }
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
+            }
+        } else if (eVar instanceof ProfileActivity) {
+            ProfileActivity profileActivity = (ProfileActivity) eVar;
+            if (profileActivity.h1) {
+                this.r = profileActivity.getUserConfig().e();
+                this.s = profileActivity.a();
+            } else {
+                long a2 = profileActivity.a();
+                this.r = a2;
+                this.s = profileActivity.g1;
+                TLRPC.ChatFull chatFull = profileActivity.v2;
+                if (chatFull != null) {
+                    c(chatFull);
+                }
+                if (a2 != eVar.getUserConfig().e()) {
+                    eVar.getMessagesController().F1().f(a2, new shc(this) {
+                        public final wna b;
+
+                        {
+                            this.b = this;
+                        }
+
+                        @Override
+                        public final void a(Object obj) {
+                            byte b = r2;
+                            int i2 = 0;
+                            wna wnaVar = this.b;
+                            Boolean bool = (Boolean) obj;
+                            switch (b) {
+                                case 0:
+                                    ArrayList arrayList = wnaVar.y;
+                                    boolean booleanValue = bool.booleanValue();
+                                    wnaVar.f = booleanValue;
+                                    wnaVar.h = true;
+                                    if (booleanValue) {
+                                        int size = arrayList.size();
+                                        while (i2 < size) {
+                                            ((xna) arrayList.get(i2)).Q();
+                                            i2++;
+                                        }
+                                        return;
+                                    }
+                                    return;
+                                default:
+                                    ArrayList arrayList2 = wnaVar.y;
+                                    boolean booleanValue2 = bool.booleanValue();
+                                    wnaVar.f = booleanValue2;
+                                    wnaVar.h = true;
+                                    if (booleanValue2) {
+                                        int size2 = arrayList2.size();
+                                        while (i2 < size2) {
+                                            ((xna) arrayList2.get(i2)).Q();
+                                            i2++;
+                                        }
+                                        return;
+                                    }
+                                    return;
+                            }
+                        }
+                    });
                 }
             }
-            return ((bna) m00.g(1, arrayList)).a;
+        } else if (eVar instanceof kp6) {
+            this.r = ((kp6) eVar).e;
+        } else if (eVar instanceof yk3) {
+            this.r = eVar.getUserConfig().e();
         }
-        return "";
-    }
-
-    @Override
-    public final void G(qb9 qb9Var, float f, int[] iArr) {
-        int i;
-        int measuredHeight = qb9Var.getChildAt(0).getMeasuredHeight();
-        coa coaVar = this.f;
-        if (coaVar.y1(this) == -1 && this != coaVar.L) {
-            int x1 = coaVar.x1(this);
-            int[] iArr2 = coaVar.p1;
-            if (x1 != -1) {
-                i = iArr2[1];
-            } else {
-                i = iArr2[0];
+        if (this.w == 0 && bh3.y(this.r) && (N0 = eVar.getMessagesController().N0(-this.r)) != null) {
+            long j = N0.migrated_from_chat_id;
+            if (j != 0) {
+                this.w = -j;
             }
-        } else {
-            i = coaVar.t1;
         }
-        int ceil = (int) (Math.ceil(e() / i) * measuredHeight);
-        int measuredHeight2 = qb9Var.getMeasuredHeight() - qb9Var.getPaddingTop();
-        if (measuredHeight == 0) {
-            iArr[1] = 0;
-            iArr[0] = 0;
+        this.n = new tna[9];
+        int i2 = 0;
+        while (true) {
+            tna[] tnaVarArr = this.n;
+            if (i2 >= tnaVarArr.length) {
+                break;
+            }
+            tnaVarArr[i2] = new tna();
+            tna tnaVar = this.n[i2];
+            if (bh3.B(this.r)) {
+                i = Integer.MIN_VALUE;
+            } else {
+                i = Integer.MAX_VALUE;
+            }
+            tnaVar.j[0] = i;
+            this.n[i2].j[1] = Integer.MAX_VALUE;
+            i2++;
+        }
+        a();
+        e eVar2 = this.x;
+        if (eVar2 == null) {
+            this.F = null;
             return;
         }
-        float f2 = f * (ceil - measuredHeight2);
-        iArr[0] = ((int) (f2 / measuredHeight)) * i;
-        iArr[1] = ((int) f2) % measuredHeight;
+        nr7 notificationCenter = eVar2.getNotificationCenter();
+        notificationCenter.getClass();
+        rda rdaVar = new rda(notificationCenter, this);
+        rdaVar.b(nr7.X);
+        rdaVar.b(nr7.W);
+        rdaVar.b(1);
+        rdaVar.b(nr7.J);
+        rdaVar.b(nr7.V);
+        rdaVar.b(nr7.v);
+        rdaVar.b(nr7.m0);
+        rdaVar.b(nr7.T);
+        rdaVar.b(nr7.Y1);
+        rdaVar.b(nr7.A5);
+        rdaVar.b(nr7.h3);
+        this.F = rdaVar;
     }
 
-    @Override
-    public final float H(qb9 qb9Var) {
-        int i;
-        coa coaVar = this.f;
-        if (this != coaVar.L && coaVar.y1(this) == -1) {
-            int x1 = coaVar.x1(this);
-            int[] iArr = coaVar.p1;
-            if (x1 != -1) {
-                i = iArr[1];
-            } else {
-                i = iArr[0];
+    public final void a() {
+        e eVar = this.x;
+        if (eVar != null) {
+            ov6 mediaDataController = eVar.getMediaDataController();
+            long j = this.s;
+            mediaDataController.g0(this.r, eVar.getClassGuid(), j);
+            if (this.w != 0) {
+                eVar.getMediaDataController().g0(this.w, eVar.getClassGuid(), this.s);
             }
-        } else {
-            i = coaVar.t1;
         }
-        int ceil = (int) Math.ceil(e() / i);
-        if (qb9Var.getChildCount() != 0) {
-            int measuredHeight = qb9Var.getChildAt(0).getMeasuredHeight();
-            View childAt = qb9Var.getChildAt(0);
-            int S = RecyclerView.S(childAt);
-            if (S < 0) {
-                return 0.0f;
+    }
+
+    public final void b(e eVar) {
+        if (eVar == this.x) {
+            this.y.clear();
+            rda rdaVar = this.F;
+            if (rdaVar != null) {
+                rdaVar.a();
             }
-            return (((S / i) * measuredHeight) - (childAt.getTop() - qb9Var.getPaddingTop())) / ((ceil * measuredHeight) - (qb9Var.getMeasuredHeight() - qb9Var.getPaddingTop()));
         }
-        return 0.0f;
     }
 
-    @Override
-    public void I() {
-        this.f.n1(0, true);
-    }
-
-    @Override
-    public final void J(qb9 qb9Var) {
-        if (this.d) {
-            this.d = false;
-            int i = 0;
-            for (int i2 = 0; i2 < qb9Var.getChildCount(); i2++) {
-                View childAt = qb9Var.getChildAt(i2);
-                if (childAt instanceof foa) {
-                    i = ((foa) childAt).getMessageId();
-                }
-                if (i != 0) {
-                    break;
-                }
-            }
-            if (i == 0) {
-                this.f.L(0, qb9Var, true);
+    public final void c(TLRPC.ChatFull chatFull) {
+        e eVar = this.x;
+        if (eVar != null && chatFull != null) {
+            long j = chatFull.migrated_from_chat_id;
+            if (j != 0 && this.w == 0) {
+                this.w = -j;
+                eVar.getMediaDataController().g0(this.w, eVar.getClassGuid(), this.s);
             }
         }
     }
 
     @Override
-    public final void K() {
-        this.d = true;
-        wma P = this.f.P(0);
-        if (P != null) {
-            coa.m1(P, null, false);
-        }
-    }
-
-    @Override
-    public int b() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wna.b():int");
-    }
-
-    @Override
-    public int d(int i) {
-        rna[] rnaVarArr = this.f.w1;
-        if (!this.d && rnaVarArr[0].c().size() == 0) {
-            rna rnaVar = rnaVarArr[0];
-            if (!rnaVar.g && rnaVar.l) {
-                return 2;
-            }
-        }
-        rnaVarArr[0].getClass();
-        rnaVarArr[0].c().size();
-        rnaVarArr[0].getClass();
-        return 0;
-    }
-
-    @Override
-    public int e() {
-        return this.f.w1[0].e();
-    }
-
-    @Override
-    public void t(vc9 vc9Var, int i) {
-        int i2;
-        boolean z;
-        char c;
-        coa coaVar = this.f;
-        int[] iArr = coaVar.p1;
-        rna[] rnaVarArr = coaVar.w1;
-        if (vc9Var.f == 0) {
-            ArrayList c2 = rnaVarArr[0].c();
-            int d = i - rnaVarArr[0].d();
-            View view = vc9Var.a;
-            if (view instanceof foa) {
-                foa foaVar = (foa) view;
-                int messageId = foaVar.getMessageId();
-                boolean z2 = true;
-                if (this == coaVar.K) {
-                    i2 = iArr[0];
-                } else if (coaVar.x1(this) != -1) {
-                    i2 = iArr[1];
-                } else {
-                    i2 = coaVar.t1;
-                }
-                if (d >= 0 && d < c2.size()) {
-                    z77 z77Var = (z77) c2.get(d);
-                    if (z77Var.e1() == messageId) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    if (coaVar.F1) {
-                        SparseArray[] sparseArrayArr = coaVar.c1;
-                        if (z77.B0(z77Var.k) == coaVar.m1) {
-                            c = 0;
-                        } else {
-                            c = 1;
-                        }
-                        if (sparseArrayArr[c].indexOfKey(z77Var.e1()) < 0) {
-                            z2 = false;
-                        }
-                        foaVar.i(z2, z);
-                    } else {
-                        foaVar.i(false, z);
-                    }
-                    foaVar.k(i2, z77Var, false);
-                    return;
-                }
-                foaVar.k(i2, null, false);
-                foaVar.i(false, false);
-            }
-        }
-    }
-
-    @Override
-    public vc9 x(ViewGroup viewGroup, int i) {
-        coa coaVar = this.f;
-        vsb vsbVar = coaVar.I1;
-        Context context = this.c;
-        if (i != 0 && i != 19) {
-            bi G = coa.G(0, coaVar.m1, vsbVar, context);
-            G.setLayoutParams(new hc9(-1, -1));
-            return new vc9(G);
-        }
-        if (this.e == null) {
-            this.e = new as2(viewGroup.getContext(), vsbVar);
-        }
-        foa foaVar = new foa(context, this.e, coaVar.y1.getCurrentAccount());
-        if (i == 19) {
-            foaVar.x0 = true;
-        }
-        foaVar.setGradientView(coaVar.E);
-        if (coaVar.x1(this) != -1) {
-            foaVar.e0 = true;
-        }
-        foaVar.setLayoutParams(new hc9(-1, -2));
-        return new vc9(foaVar);
+    public final void didReceivedNotification(int r27, int r28, java.lang.Object... r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wna.didReceivedNotification(int, int, java.lang.Object[]):void");
     }
 }

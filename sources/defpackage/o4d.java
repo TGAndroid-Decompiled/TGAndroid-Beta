@@ -1,43 +1,55 @@
 package defpackage;
 
-import android.content.pm.PackageInfo;
-import android.os.Build;
-import java.lang.reflect.InvocationTargetException;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public final class o4d extends co {
-    public final Pattern d;
+import java.util.ArrayList;
+public abstract class o4d extends Thread {
+    public final i4d a;
 
-    public o4d() {
-        super("ALGORITHMIC_DARKENING", "ALGORITHMIC_DARKENING");
-        this.d = Pattern.compile("\\A\\d+");
+    public o4d(String str, i4d i4dVar, int i) {
+        super(str);
+        this.a = i4dVar;
     }
 
+    public abstract void a();
+
     @Override
-    public final boolean b() {
-        int i;
-        PackageInfo packageInfo;
-        boolean b = super.b();
-        if (b && (i = Build.VERSION.SDK_INT) < 29) {
-            boolean z = n4d.a;
-            if (i >= 26) {
-                packageInfo = pt5.c();
-            } else {
+    public final void run() {
+        wj4 wj4Var = this.a.d;
+        int i = 0;
+        if (wj4Var != null) {
+            ArrayList arrayList = (ArrayList) wj4Var.u();
+            int size = arrayList.size();
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                r65 r65Var = (r65) obj;
                 try {
-                    packageInfo = n4d.b();
-                } catch (ClassNotFoundException | IllegalAccessException | NoSuchMethodException | InvocationTargetException unused) {
-                    packageInfo = null;
+                    try {
+                        r65Var.getClass();
+                    } catch (Throwable unused) {
+                        r65Var.getClass();
+                    }
+                } catch (Throwable unused2) {
                 }
             }
-            if (packageInfo == null) {
-                return false;
-            }
-            Matcher matcher = this.d.matcher(packageInfo.versionName);
-            if (!matcher.find() || Integer.parseInt(packageInfo.versionName.substring(matcher.start(), matcher.end())) < 105) {
-                return false;
-            }
-            return true;
         }
-        return b;
+        a();
+        if (wj4Var != null) {
+            ArrayList arrayList2 = (ArrayList) wj4Var.u();
+            int size2 = arrayList2.size();
+            while (i < size2) {
+                Object obj2 = arrayList2.get(i);
+                i++;
+                r65 r65Var2 = (r65) obj2;
+                try {
+                    try {
+                        r65Var2.getClass();
+                    } catch (Throwable unused3) {
+                        r65Var2.getClass();
+                    }
+                } catch (Throwable unused4) {
+                }
+            }
+        }
     }
 }

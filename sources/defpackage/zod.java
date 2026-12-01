@@ -1,79 +1,76 @@
 package defpackage;
 
-import java.util.ListIterator;
-public final class zod extends vec implements ListIterator {
-    public final int b;
-    public int c;
-    public final lpd d;
-
-    public zod(lpd lpdVar, int i) {
-        super((byte) 9);
-        int size = lpdVar.size();
-        naf.b(i, size);
-        this.b = size;
-        this.c = i;
-        this.d = lpdVar;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
+import java.util.List;
+import java.util.Map;
+public abstract class zod {
+    public static final void a(StringBuilder sb, int i, String str, Object obj) {
+        if (obj instanceof List) {
+            for (Object obj2 : (List) obj) {
+                a(sb, i, str, obj2);
+            }
+        } else if (obj instanceof Map) {
+            for (Map.Entry entry : ((Map) obj).entrySet()) {
+                a(sb, i, str, entry);
+            }
+        } else {
+            sb.append('\n');
+            int i2 = 0;
+            for (int i3 = 0; i3 < i; i3++) {
+                sb.append(' ');
+            }
+            sb.append(str);
+            if (obj instanceof String) {
+                sb.append(": \"");
+                ond ondVar = ond.c;
+                sb.append(acf.a(new ond(((String) obj).getBytes(otd.a))));
+                sb.append('\"');
+            } else if (obj instanceof ond) {
+                sb.append(": \"");
+                sb.append(acf.a((ond) obj));
+                sb.append('\"');
+            } else {
+                if (obj instanceof ftd) {
+                    sb.append(" {");
+                    b((ftd) obj, sb, i + 2);
+                    sb.append("\n");
+                    while (i2 < i) {
+                        sb.append(' ');
+                        i2++;
+                    }
+                } else if (obj instanceof Map.Entry) {
+                    sb.append(" {");
+                    Map.Entry entry2 = (Map.Entry) obj;
+                    int i4 = i + 2;
+                    a(sb, i4, "key", entry2.getKey());
+                    a(sb, i4, "value", entry2.getValue());
+                    sb.append("\n");
+                    while (i2 < i) {
+                        sb.append(' ');
+                        i2++;
+                    }
+                } else {
+                    sb.append(": ");
+                    sb.append(obj.toString());
+                    return;
+                }
+                sb.append("}");
+            }
         }
-        return false;
     }
 
-    @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
+    public static void b(defpackage.ftd r17, java.lang.StringBuilder r18, int r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zod.b(ftd, java.lang.StringBuilder, int):void");
+    }
+
+    public static final String c(String str) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < str.length(); i++) {
+            char charAt = str.charAt(i);
+            if (Character.isUpperCase(charAt)) {
+                sb.append("_");
+            }
+            sb.append(Character.toLowerCase(charAt));
         }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        a95.m();
-        return null;
-    }
-
-    @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        a95.m();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+        return sb.toString();
     }
 }

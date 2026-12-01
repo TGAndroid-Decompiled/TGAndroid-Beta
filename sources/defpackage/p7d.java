@@ -1,19 +1,15 @@
 package defpackage;
-public class p7d extends o7d {
-    public p7d() {
-    }
 
-    @Override
-    public void c(int i, kt5 kt5Var) {
-        this.c.setInsets(z7d.a(i), kt5Var.d());
-    }
+import android.os.Build;
+import android.view.animation.Interpolator;
+public final class p7d {
+    public o7d a;
 
-    @Override
-    public void i(int i, boolean z) {
-        this.c.setVisible(z7d.a(i), z);
-    }
-
-    public p7d(b8d b8dVar) {
-        super(b8dVar);
+    public p7d(int i, Interpolator interpolator, long j) {
+        if (Build.VERSION.SDK_INT >= 30) {
+            this.a = new n7d(ae3.b(i, interpolator, j));
+        } else {
+            this.a = new o7d(i, interpolator, j);
+        }
     }
 }

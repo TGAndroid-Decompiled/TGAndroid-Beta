@@ -1,27 +1,27 @@
 package defpackage;
 
-import android.media.AudioManager;
 import org.telegram.messenger.voip.VoIPService;
-import org.telegram.messenger.voip.VoipAudioManager;
-public final class brc implements Runnable {
+public final class brc implements lhc {
     public final byte a;
-    public final AudioManager b;
+    public final VoIPService b;
 
-    public brc(AudioManager audioManager, byte b) {
+    public brc(VoIPService voIPService, byte b) {
         this.a = b;
-        this.b = audioManager;
+        this.b = voIPService;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        AudioManager audioManager = this.b;
+        VoIPService voIPService = this.b;
+        Boolean bool = (Boolean) obj;
+        Boolean bool2 = (Boolean) obj2;
         switch (b) {
             case 0:
-                VoIPService.E(audioManager);
+                voIPService.lambda$switchToSpeaker$88(bool, bool2);
                 return;
             default:
-                VoipAudioManager.a(audioManager);
+                voIPService.lambda$toggleSpeakerphoneOrShowRouteSheet$92(bool, bool2);
                 return;
         }
     }

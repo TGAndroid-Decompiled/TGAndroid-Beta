@@ -1,75 +1,36 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.text.TextUtils;
-import j$.util.Objects;
-public final class bea {
-    public static final zd9 d;
-    public static final zd9 e;
-    public static final zd9 f;
-    public static final zd9 g;
-    public static final String h;
-    public static final String i;
-    public static final String j;
-    public final int a;
-    public final String b;
-    public final Bundle c;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.SessionsActivity;
+public final class bea implements View.OnClickListener {
+    public final rfa a;
+    public final TLRPC.TL_authorization b;
+    public final SessionsActivity c;
+    public final cea d;
 
-    static {
-        mr5 mr5Var = or5.b;
-        zd9 zd9Var = zd9.e;
-        d = zd9Var;
-        e = or5.u(40010);
-        Object[] objArr = {50000, 50001, 50002, 50003, 50004, 50005, 50006};
-        k0f.a(7, objArr);
-        f = or5.o(7, objArr);
-        g = zd9Var;
-        String str = ghc.a;
-        h = "0";
-        i = "1";
-        j = "2";
+    public bea(cea ceaVar, rfa rfaVar, TLRPC.TL_authorization tL_authorization, SessionsActivity sessionsActivity) {
+        this.d = ceaVar;
+        this.a = rfaVar;
+        this.b = tL_authorization;
+        this.c = sessionsActivity;
     }
 
-    public bea(int i2) {
-        boolean z;
-        if (i2 != 0) {
-            z = true;
-        } else {
-            z = false;
+    @Override
+    public final void onClick(View view) {
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this.d.i1.getParentActivity());
+        String M0 = ve6.M0(2131743849, null);
+        hd hdVar = alertDialog$Builder.a;
+        hdVar.U = M0;
+        hdVar.S = ve6.M0(2131754058, null);
+        alertDialog$Builder.j(ve6.M0(2131743854, null), new x88(this, this.a, this.b, (byte) 12));
+        alertDialog$Builder.g(ve6.M0(2131752562, null), null);
+        this.c.showDialog(hdVar);
+        TextView textView = (TextView) hdVar.c(-1);
+        if (textView != null) {
+            aub.X(textView, ctb.q7, null);
         }
-        u1f.e("commandCode shouldn't be COMMAND_CODE_CUSTOM", z);
-        this.a = i2;
-        this.b = "";
-        this.c = Bundle.EMPTY;
-    }
-
-    public final Bundle a() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(h, this.a);
-        bundle.putString(i, this.b);
-        bundle.putBundle(j, this.c);
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof bea) {
-            bea beaVar = (bea) obj;
-            if (this.a == beaVar.a && TextUtils.equals(this.b, beaVar.b)) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.b, Integer.valueOf(this.a));
-    }
-
-    public bea(String str, Bundle bundle) {
-        this.a = 0;
-        this.b = str;
-        bundle.getClass();
-        this.c = new Bundle(bundle);
     }
 }

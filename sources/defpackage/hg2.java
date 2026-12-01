@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.view.View;
-public final class hg2 implements pi7, ed, fb9, gb9 {
+public final class hg2 implements qi7, ed, ib9, jb9 {
     public final byte a;
     public final eh2 b;
 
@@ -14,7 +14,7 @@ public final class hg2 implements pi7, ed, fb9, gb9 {
     public final boolean c(int i, View view) {
         eh2 eh2Var = this.b;
         if (eh2Var.getParentActivity() != null) {
-            yb9 adapter = eh2Var.c.getAdapter();
+            bc9 adapter = eh2Var.c.getAdapter();
             ah2 ah2Var = eh2Var.a;
             if (adapter == ah2Var) {
                 return eh2Var.h0(ah2Var.E(i), false, view);

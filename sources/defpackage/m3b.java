@@ -1,13 +1,22 @@
 package defpackage;
-public final class m3b extends x01 {
-    public final o51 d;
 
-    public m3b(o51 o51Var) {
-        this.d = o51Var;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+public final class m3b extends ClickableSpan {
+    public final p2b a;
+
+    public m3b(p2b p2bVar) {
+        this.a = p2bVar;
     }
 
     @Override
-    public final void b() {
-        this.d.setLoading(false);
+    public final void onClick(View view) {
+        this.a.run();
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
     }
 }

@@ -1,211 +1,102 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.text.TextUtils;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.HashSet;
-public abstract class te5 extends FrameLayout implements ssb {
-    public ara a;
-    public ara b;
-    public ImageView c;
-    public ImageView d;
-    public byte e;
-    public boolean f;
-    public int h;
-    public byte n;
-    public Paint r;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+public final class te5 extends sb9 {
+    public yd2 c;
+    public final int d;
+    public ArrayList f;
+    public fa5 h;
+    public final jc5 n;
+    public final ArrayList e = new ArrayList();
+    public boolean r = false;
 
-    public final void a(int i, int i2) {
-        ara araVar = this.a;
-        xtb.q(araVar);
-        ImageView imageView = this.c;
-        xtb.q(imageView);
-        araVar.setTextColor(i2);
-        araVar.setTag(null);
-        imageView.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
-        imageView.setTag(null);
-    }
-
-    public final void b(int i, String str, boolean z) {
-        this.a.l(str, false);
-        ara araVar = this.b;
-        araVar.l(null, false);
-        ImageView imageView = this.c;
-        imageView.setImageResource(i);
-        imageView.setVisibility(0);
-        araVar.setVisibility(8);
-        this.d.setVisibility(8);
-        imageView.setPadding(0, gl.M(7.0f), 0, 0);
-        this.f = z;
-        setWillNotDraw(!z);
-    }
-
-    public ara getTextView() {
-        return this.a;
-    }
-
-    public ImageView getValueImageView() {
-        return this.d;
-    }
-
-    public ara getValueTextView() {
-        return this.b;
+    public te5(yd2 yd2Var, int i, jc5 jc5Var) {
+        this.c = yd2Var;
+        this.d = i;
+        this.n = jc5Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        float M;
-        int i;
-        ImageView imageView = this.c;
-        if (this.f) {
-            float f2 = 20.0f;
-            if (ue6.a0) {
-                M = 0.0f;
-            } else {
-                if (imageView.getVisibility() == 0) {
-                    f = 68.0f;
-                } else {
-                    f = 20.0f;
+    public final boolean D(yc9 yc9Var) {
+        return false;
+    }
+
+    public final void E(rc5 rc5Var, boolean z) {
+        if (z) {
+            if (rc5Var.getRenderer() == null) {
+                rc5Var.setRenderer(ld5.c(this.f, this.h, null, null, rc5Var, rc5Var.getParticipant(), this.c, this.n));
+            }
+        } else if (rc5Var.getRenderer() != null) {
+            rc5Var.getRenderer().setTabletGridView(null);
+            rc5Var.setRenderer(null);
+        }
+    }
+
+    public final int F() {
+        tb9 tb9Var = this.n.b4;
+        int size = this.e.size();
+        if (size <= 1) {
+            return tb9Var.getMeasuredHeight();
+        }
+        if (size <= 4) {
+            return tb9Var.getMeasuredHeight() / 2;
+        }
+        return (int) (tb9Var.getMeasuredHeight() / 2.5f);
+    }
+
+    public final void G(ArrayList arrayList, fa5 fa5Var) {
+        this.f = arrayList;
+        this.h = fa5Var;
+    }
+
+    public final void H(tb9 tb9Var, boolean z, boolean z2) {
+        this.r = z;
+        if (z2) {
+            for (int i = 0; i < tb9Var.getChildCount(); i++) {
+                View childAt = tb9Var.getChildAt(i);
+                if (childAt instanceof rc5) {
+                    rc5 rc5Var = (rc5) childAt;
+                    if (rc5Var.getParticipant() != null) {
+                        E(rc5Var, z);
+                    }
                 }
-                M = gl.M(f);
             }
-            float f3 = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (ue6.a0) {
-                if (imageView.getVisibility() == 0) {
-                    f2 = 68.0f;
-                }
-                i = gl.M(f2);
-            } else {
-                i = 0;
-            }
-            canvas.drawLine(f3, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, this.r);
         }
+    }
+
+    public final void I(tb9 tb9Var, boolean z) {
+        if (this.c == null) {
+            return;
+        }
+        ArrayList arrayList = this.e;
+        if (z) {
+            ArrayList arrayList2 = new ArrayList();
+            arrayList2.addAll(arrayList);
+            arrayList.clear();
+            arrayList.addAll(this.c.f);
+            k28.a(new h62(this, arrayList2, (byte) 3), true).c(this);
+            gl.W3(tb9Var);
+            return;
+        }
+        arrayList.clear();
+        arrayList.addAll(this.c.f);
+        f();
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        CharSequence text = this.a.getText();
-        if (!TextUtils.isEmpty(text)) {
-            CharSequence text2 = this.b.getText();
-            if (!TextUtils.isEmpty(text2)) {
-                accessibilityNodeInfo.setText(((Object) text) + ": " + ((Object) text2));
-                return;
-            }
-            accessibilityNodeInfo.setText(text);
-        }
+    public final int b() {
+        return this.e.size();
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        float f;
-        int M;
-        int measuredWidth;
-        int measuredWidth2;
-        float f2;
-        byte b = this.n;
-        byte b2 = this.e;
-        ara araVar = this.a;
-        ImageView imageView = this.d;
-        ImageView imageView2 = this.c;
-        int i6 = i4 - i2;
-        int i7 = i3 - i;
-        ara araVar2 = this.b;
-        int textHeight = (i6 - araVar2.getTextHeight()) / 2;
-        if (ue6.a0) {
-            i5 = gl.M(b2);
-        } else {
-            i5 = 0;
-        }
-        araVar2.layout(i5, textHeight, araVar2.getMeasuredWidth() + i5, araVar2.getMeasuredHeight() + textHeight);
-        int textHeight2 = (i6 - araVar.getTextHeight()) / 2;
-        if (ue6.a0) {
-            int measuredWidth3 = getMeasuredWidth() - araVar.getMeasuredWidth();
-            if (imageView2.getVisibility() == 0) {
-                f2 = this.h;
-            } else {
-                f2 = b2;
-            }
-            M = measuredWidth3 - gl.M(f2);
-        } else {
-            if (imageView2.getVisibility() == 0) {
-                f = this.h;
-            } else {
-                f = b2;
-            }
-            M = gl.M(f);
-        }
-        araVar.layout(M, textHeight2, araVar.getMeasuredWidth() + M, araVar.getMeasuredHeight() + textHeight2);
-        if (imageView2.getVisibility() == 0) {
-            int M2 = gl.M(5.0f);
-            if (!ue6.a0) {
-                measuredWidth2 = gl.M(b);
-            } else {
-                measuredWidth2 = (i7 - imageView2.getMeasuredWidth()) - gl.M(b);
-            }
-            imageView2.layout(measuredWidth2, M2, imageView2.getMeasuredWidth() + measuredWidth2, imageView2.getMeasuredHeight() + M2);
-        }
-        if (imageView.getVisibility() == 0) {
-            int measuredHeight = (i6 - imageView.getMeasuredHeight()) / 2;
-            if (ue6.a0) {
-                measuredWidth = gl.M(23.0f);
-            } else {
-                measuredWidth = (i7 - imageView.getMeasuredWidth()) - gl.M(23.0f);
-            }
-            imageView.layout(measuredWidth, measuredHeight, imageView.getMeasuredWidth() + measuredWidth, imageView.getMeasuredHeight() + measuredHeight);
-        }
+    public final void t(defpackage.yc9 r6, int r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.te5.t(yc9, int):void");
     }
 
     @Override
-    public void onMeasure(int i, int i2) {
-        ImageView imageView = this.d;
-        int size = View.MeasureSpec.getSize(i);
-        int M = gl.M(48.0f);
-        ara araVar = this.b;
-        byte b = this.e;
-        araVar.measure(vo8.f(b, size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(gl.M(20.0f), 1073741824));
-        this.a.measure(View.MeasureSpec.makeMeasureSpec((size - gl.M(b + 71)) - araVar.getTextWidth(), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(gl.M(20.0f), 1073741824));
-        ImageView imageView2 = this.c;
-        if (imageView2.getVisibility() == 0) {
-            imageView2.measure(View.MeasureSpec.makeMeasureSpec(size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(M, Integer.MIN_VALUE));
-        }
-        if (imageView.getVisibility() == 0) {
-            imageView.measure(View.MeasureSpec.makeMeasureSpec(size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(M, Integer.MIN_VALUE));
-        }
-        setMeasuredDimension(size, gl.M(50.0f) + (this.f ? 1 : 0));
-    }
-
-    public void setOffsetFromImage(int i) {
-        this.h = i;
-    }
-
-    public void setTextColor(int i) {
-        ara araVar = this.a;
-        xtb.q(araVar);
-        araVar.setTextColor(i);
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            this.r.setColor(zsb.w0(null, zsb.Xg, false));
-            invalidate();
-        } catch (Exception e) {
-            zd4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final yc9 x(ViewGroup viewGroup, int i) {
+        return new yc9(new dc5(this, viewGroup.getContext()));
     }
 }

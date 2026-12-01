@@ -1,3 +1,10 @@
 package defpackage;
-public abstract class fib extends eib {
+
+import java.util.regex.Pattern;
+public abstract class fib {
+    public static final int a = 0;
+
+    static {
+        Pattern.compile("\\$\\{(.*?)\\}");
+    }
 }

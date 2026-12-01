@@ -1,5 +1,5 @@
 package defpackage;
-public final class or implements dj7 {
+public final class or implements ej7 {
     public final int a;
     public final String b;
 
@@ -9,7 +9,7 @@ public final class or implements dj7 {
     }
 
     @Override
-    public final jq4 a() {
+    public final kq4 a() {
         return null;
     }
 
@@ -26,6 +26,6 @@ public final class or implements dj7 {
     }
 
     @Override
-    public final void b(ow6 ow6Var) {
+    public final void b(pw6 pw6Var) {
     }
 }

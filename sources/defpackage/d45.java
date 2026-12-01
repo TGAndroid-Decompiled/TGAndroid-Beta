@@ -1,135 +1,109 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
+import android.graphics.Color;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import org.telegram.messenger.Utilities;
-public class d45 {
-    public boolean a;
-    public boolean b;
-    public int d;
-    public int e;
-    public int f;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
+import android.view.animation.PathInterpolator;
+public final class d45 extends Drawable {
+    public static final PathInterpolator i = new PathInterpolator(0.42f, 0.0f, 0.58f, 1.0f);
+    public final PathInterpolator a;
+    public final GradientDrawable b;
+    public final byte e;
+    public final int[] f;
     public int g;
-    public Shader i;
-    public boolean m;
     public final Paint c = new Paint(1);
-    public final RectF h = new RectF();
-    public final Matrix j = new Matrix();
-    public Bitmap k = null;
-    public final int[] l = new int[4];
+    public final Rect d = new Rect();
+    public int h = 255;
 
-    public final int a() {
-        int i = this.d;
-        int i2 = this.e;
-        if (i2 != 0) {
-            i = yn2.f(0.5f, i, i2);
-        }
-        int i3 = this.f;
-        if (i3 != 0) {
-            i = yn2.f(0.5f, i, i3);
-        }
-        int i4 = this.g;
-        if (i4 != 0) {
-            return yn2.f(0.5f, i, i4);
-        }
-        return i;
-    }
-
-    public final void b(float f, float f2, float f3, float f4) {
-        RectF rectF = gl.P;
-        rectF.set(f, f2, f3, f4);
-        c(rectF);
-    }
-
-    public final void c(RectF rectF) {
-        RectF rectF2 = this.h;
-        if (rectF2.top == rectF.top && rectF2.bottom == rectF.bottom && rectF2.left == rectF.left && rectF2.right == rectF.right) {
-            return;
-        }
-        rectF2.set(rectF);
-        e();
-    }
-
-    public final void d(int i, int i2, int i3, int i4) {
-        float f;
-        float f2;
-        if (this.i != null && this.d == i && this.e == i2 && this.f == i3 && this.g == i4) {
-            return;
-        }
-        this.d = i;
-        int[] iArr = this.l;
-        iArr[0] = i;
+    public d45(int i2) {
+        GradientDrawable gradientDrawable = new GradientDrawable();
+        this.b = gradientDrawable;
+        this.a = i;
+        this.f = new int[8];
         this.e = i2;
-        iArr[1] = i2;
-        this.f = i3;
-        iArr[2] = i3;
-        this.g = i4;
-        iArr[3] = i4;
-        Paint paint = this.c;
-        if (i2 == 0) {
-            this.i = null;
-            paint.setShader(null);
-            paint.setColor(i);
-        } else if (i3 == 0) {
-            if (this.a && this.b) {
-                LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 80.0f, 80.0f, new int[]{i, i2}, (float[]) null, Shader.TileMode.CLAMP);
-                this.i = linearGradient;
-                paint.setShader(linearGradient);
-            } else {
-                if (this.a) {
-                    f2 = 80.0f;
+        if (i2 != 1) {
+            if (i2 != 2) {
+                if (i2 != 4) {
+                    if (i2 == 8) {
+                        gradientDrawable.setOrientation(GradientDrawable.Orientation.BOTTOM_TOP);
+                    }
                 } else {
-                    f2 = 0.0f;
+                    gradientDrawable.setOrientation(GradientDrawable.Orientation.RIGHT_LEFT);
                 }
-                LinearGradient linearGradient2 = new LinearGradient(f2, 0.0f, 0.0f, 80.0f, new int[]{i, i2}, (float[]) null, Shader.TileMode.CLAMP);
-                this.i = linearGradient2;
-                paint.setShader(linearGradient2);
-            }
-        } else if (this.m) {
-            if (this.a && this.b) {
-                LinearGradient linearGradient3 = new LinearGradient(0.0f, 0.0f, 80.0f, 80.0f, new int[]{i, i2, i3}, (float[]) null, Shader.TileMode.CLAMP);
-                this.i = linearGradient3;
-                paint.setShader(linearGradient3);
             } else {
-                if (this.a) {
-                    f = 80.0f;
-                } else {
-                    f = 0.0f;
-                }
-                LinearGradient linearGradient4 = new LinearGradient(f, 0.0f, 0.0f, 80.0f, new int[]{i, i2, i3}, (float[]) null, Shader.TileMode.CLAMP);
-                this.i = linearGradient4;
-                paint.setShader(linearGradient4);
+                gradientDrawable.setOrientation(GradientDrawable.Orientation.TOP_BOTTOM);
             }
         } else {
-            Bitmap bitmap = this.k;
-            if (bitmap == null) {
-                bitmap = Bitmap.createBitmap(60, 80, Bitmap.Config.ARGB_8888);
-                this.k = bitmap;
-            }
-            Utilities.generateGradient(bitmap, 0, 0.0f, iArr);
-            Bitmap bitmap2 = this.k;
-            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-            BitmapShader bitmapShader = new BitmapShader(bitmap2, tileMode, tileMode);
-            this.i = bitmapShader;
-            paint.setShader(bitmapShader);
+            gradientDrawable.setOrientation(GradientDrawable.Orientation.LEFT_RIGHT);
         }
-        e();
+        b(0);
     }
 
-    public void e() {
-        if (this.i == null) {
+    public static void a(PathInterpolator pathInterpolator, int i2, int[] iArr) {
+        int length = iArr.length - 1;
+        int alpha = Color.alpha(i2);
+        for (int i3 = length; i3 >= 0; i3--) {
+            iArr[i3] = yn2.o(i2, (int) (pathInterpolator.getInterpolation((length - i3) / length) * alpha));
+        }
+    }
+
+    public final void b(int i2) {
+        if (this.g == i2) {
             return;
         }
-        RectF rectF = this.h;
-        Matrix matrix = this.j;
-        matrix.reset();
-        matrix.postTranslate(rectF.left, rectF.top);
-        matrix.preScale(rectF.width() / 60.0f, rectF.height() / 80.0f);
-        this.i.setLocalMatrix(matrix);
+        this.g = i2;
+        PathInterpolator pathInterpolator = this.a;
+        int[] iArr = this.f;
+        a(pathInterpolator, i2, iArr);
+        this.b.setColors(iArr);
+        this.c.setColor(ctb.p1(this.h / 255.0f, this.g));
+    }
+
+    public final void c(int i2, int i3) {
+        Rect rect = this.d;
+        if (rect.left == 0 && rect.top == i2 && rect.right == 0 && rect.bottom == i3) {
+            return;
+        }
+        rect.set(0, i2, 0, i3);
+        onBoundsChange(getBounds());
+    }
+
+    @Override
+    public final void draw(android.graphics.Canvas r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.d45.draw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final int getAlpha() {
+        return this.h;
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        int i2 = rect.left;
+        Rect rect2 = this.d;
+        this.b.setBounds(i2 + rect2.left, rect.top + rect2.top, rect.right - rect2.right, rect.bottom - rect2.bottom);
+    }
+
+    @Override
+    public final void setAlpha(int i2) {
+        this.h = i2;
+        this.b.setAlpha(i2);
+        this.c.setColor(ctb.p1(this.h / 255.0f, this.g));
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.b.setColorFilter(colorFilter);
+        this.c.setColorFilter(colorFilter);
     }
 }

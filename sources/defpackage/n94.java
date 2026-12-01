@@ -1,7 +1,10 @@
 package defpackage;
-
-import android.net.Uri;
-import java.util.Map;
 public interface n94 {
-    k94[] f(Uri uri, Map map);
+    public static final qcf v = new qcf((byte) 19);
+
+    void B();
+
+    a7c c0(int i, int i2);
+
+    void f0(t3a t3aVar);
 }

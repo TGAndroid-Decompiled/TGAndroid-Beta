@@ -1,37 +1,44 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_account;
-public final class kdb implements Runnable {
-    public final byte a;
-    public final odb b;
+import android.graphics.Insets;
+import android.graphics.Rect;
+import android.os.Build;
+import android.view.View;
+import android.view.WindowInsets;
+public final class kdb implements View.OnApplyWindowInsetsListener {
+    public final ldb a;
 
-    public kdb(odb odbVar, byte b) {
-        this.a = b;
-        this.b = odbVar;
+    public kdb(ldb ldbVar) {
+        this.a = ldbVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        odb odbVar = this.b;
-        switch (b) {
-            case 0:
-                TL_account.getWebPagePreview getwebpagepreview = new TL_account.getWebPagePreview();
-                getwebpagepreview.message = odbVar.P1.d.getText().toString();
-                odbVar.Z1 = ConnectionsManager.getInstance(odbVar.a).sendRequest(getwebpagepreview, new ou9(odbVar, (byte) 13));
-                return;
-            case 1:
-                odbVar.X0();
-                return;
-            default:
-                hv3 hv3Var = odbVar.P1;
-                if (odbVar.isShowing()) {
-                    hv3Var.d.requestFocus();
-                    gl.F3(hv3Var.d);
-                    return;
-                }
-                return;
+    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
+        WindowInsets windowInsets2;
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        ldb ldbVar = this.a;
+        hdb hdbVar = ldbVar.b;
+        Rect rect = ldbVar.h;
+        int i5 = Build.VERSION.SDK_INT;
+        if (i5 >= 30) {
+            Insets insets = windowInsets.getInsets(647);
+            i = insets.left;
+            i2 = insets.top;
+            i3 = insets.right;
+            i4 = insets.bottom;
+            rect.set(i, i2, i3, i4);
+        } else {
+            rect.set(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
         }
+        hdbVar.setPadding(rect.left, rect.top, rect.right, rect.bottom);
+        hdbVar.requestLayout();
+        if (i5 >= 30) {
+            windowInsets2 = WindowInsets.CONSUMED;
+            return windowInsets2;
+        }
+        return windowInsets.consumeSystemWindowInsets();
     }
 }

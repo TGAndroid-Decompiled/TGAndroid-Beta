@@ -1,23 +1,20 @@
 package defpackage;
-public final class uec extends ty2 {
-    public static final uec c = new ty2();
 
-    @Override
-    public final void c(qy2 qy2Var, Runnable runnable) {
-        wd3.d.c.b(runnable, true);
+import java.nio.ByteBuffer;
+import java.util.logging.Logger;
+public final class uec extends dg0 {
+    public ByteBuffer d;
+
+    static {
+        Logger.getLogger(uec.class.getName());
     }
 
     @Override
-    public final ty2 e(int i) {
-        eye.a(i);
-        if (i >= zob.d) {
-            return this;
-        }
-        return super.e(i);
+    public final void b(ByteBuffer byteBuffer) {
+        this.d = (ByteBuffer) byteBuffer.slice().limit(this.b);
     }
 
-    @Override
     public final String toString() {
-        return "Dispatchers.IO";
+        return "UnknownDescriptor{tag=" + this.a + ", sizeOfInstance=" + this.b + ", data=" + this.d + '}';
     }
 }

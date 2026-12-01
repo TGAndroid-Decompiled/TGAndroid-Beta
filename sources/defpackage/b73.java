@@ -2,11 +2,11 @@ package defpackage;
 public final class b73 extends hd {
     @Override
     public final int e(int i) {
-        if (i == zsb.h5) {
+        if (i == ctb.h5) {
             return -14277082;
         }
-        if (i != zsb.j5 && i != zsb.H5 && i != zsb.A5) {
-            return zsb.v0(i, this.S0);
+        if (i != ctb.j5 && i != ctb.H5 && i != ctb.A5) {
+            return ctb.v0(i, this.S0);
         }
         return -1;
     }

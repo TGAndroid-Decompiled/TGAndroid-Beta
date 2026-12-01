@@ -1,19 +1,17 @@
 package defpackage;
-public abstract class l9f {
-    public static String a(int i) {
-        if (i != 100) {
-            if (i != 102) {
-                if (i != 104) {
-                    if (i == 105) {
-                        return "PASSIVE";
-                    }
-                    we8.d();
-                    return null;
-                }
-                return "LOW_POWER";
-            }
-            return "BALANCED_POWER_ACCURACY";
+public final class l9f implements gv7 {
+    public static final l9f a = new Object();
+
+    static {
+        nsb.z(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, new kqd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
         }
-        return "HIGH_ACCURACY";
+        throw new ClassCastException();
     }
 }

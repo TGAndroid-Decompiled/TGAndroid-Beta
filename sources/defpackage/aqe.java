@@ -1,17 +1,38 @@
 package defpackage;
-public final class aqe implements dv7 {
-    public static final aqe a = new Object();
 
-    static {
-        ksb.z(ksb.r(rud.class, ksb.v(ksb.r(rud.class, ksb.v(ksb.r(rud.class, new jtd(1)), 2)), 3)));
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.util.Arrays;
+public abstract class aqe implements Comparable {
+    public static int c(byte b) {
+        return (b >> 5) & 7;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
+    public static aqe d(byte... bArr) {
+        bArr.getClass();
+        pqe pqeVar = new pqe(new ByteArrayInputStream(Arrays.copyOf(bArr, bArr.length)));
+        try {
+            return xcf.a(pqeVar);
+        } finally {
+            try {
+                pqeVar.close();
+            } catch (IOException unused) {
+            }
         }
-        throw new ClassCastException();
+    }
+
+    public int a() {
+        return 0;
+    }
+
+    public final aqe b(Class cls) {
+        if (cls.isInstance(this)) {
+            return (aqe) cls.cast(this);
+        }
+        throw new Exception(of4.r("Expected a ", cls.getName(), " value, but got ", getClass().getName()));
+    }
+
+    public int zza() {
+        return c(Byte.MIN_VALUE);
     }
 }

@@ -4,12 +4,12 @@ import android.content.Context;
 import android.view.ActionMode;
 import android.view.Menu;
 import java.util.ArrayList;
-public final class w72 extends lm8 {
+public final class w72 extends om8 {
     public final int G;
     public final c30 H;
 
-    public w72(c30 c30Var, Context context, int i, vsb vsbVar, int i2) {
-        super(context, i, null, vsbVar);
+    public w72(c30 c30Var, Context context, int i, ysb ysbVar, int i2) {
+        super(context, i, null, ysbVar);
         this.H = c30Var;
         this.G = i2;
     }
@@ -32,9 +32,9 @@ public final class w72 extends lm8 {
     }
 
     @Override
-    public final void k(lm8 lm8Var) {
+    public final void k(om8 om8Var) {
         q53 q53Var = b82.E1;
-        ((b82) this.H.e).q0(lm8Var);
+        ((b82) this.H.e).q0(om8Var);
     }
 
     @Override

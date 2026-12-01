@@ -1,17 +1,17 @@
 package defpackage;
-public final class i4f implements dv7 {
-    public static final i4f a = new Object();
-
-    static {
-        ksb.z(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, new hqd(1)), 2)), 3)), 4)), 5)));
+public abstract class i4f {
+    public static final b4a a(Object obj) {
+        if (obj != af3.a) {
+            return (b4a) obj;
+        }
+        qmb.g("Does not contain segment");
+        return null;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
+    public static final boolean b(Object obj) {
+        if (obj == af3.a) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
     }
 }

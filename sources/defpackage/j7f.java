@@ -1,17 +1,10 @@
 package defpackage;
-public final class j7f implements dv7 {
-    public static final j7f a = new Object();
+public final class j7f {
+    public final s7f a;
+    public final rpd b;
 
-    static {
-        ksb.z(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, new hqd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public j7f(pob pobVar) {
+        this.a = (s7f) pobVar.b;
+        this.b = (rpd) pobVar.c;
     }
 }

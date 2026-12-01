@@ -2,7 +2,7 @@ package defpackage;
 
 import java.util.AbstractList;
 import java.util.ListIterator;
-public final class jb6 extends x7c implements ListIterator {
+public final class jb6 extends a8c implements ListIterator {
     public final byte b;
     public final AbstractList c;
 

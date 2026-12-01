@@ -1,23 +1,22 @@
 package defpackage;
 
 import org.telegram.ui.PhotoViewer;
-public final class rf8 implements ug5 {
-    public final PhotoViewer a;
+public final class rf8 extends d6 {
+    public final ysb a;
+    public final PhotoViewer b;
 
-    public rf8(PhotoViewer photoViewer) {
-        this.a = photoViewer;
+    public rf8(PhotoViewer photoViewer, ysb ysbVar) {
+        this.b = photoViewer;
+        this.a = ysbVar;
     }
 
-    public final void a(int i) {
-        PhotoViewer photoViewer = this.a;
-        photoViewer.O4 = -1;
-        lq5 lq5Var = photoViewer.i5;
-        if (lq5Var != null) {
-            lq5Var.a();
-            photoViewer.i5 = null;
-        }
-        photoViewer.k5 = true;
-        photoViewer.K1(i);
-        photoViewer.k5 = false;
+    @Override
+    public final boolean a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rf8.a():boolean");
+    }
+
+    @Override
+    public final void b(int r39) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rf8.b(int):void");
     }
 }

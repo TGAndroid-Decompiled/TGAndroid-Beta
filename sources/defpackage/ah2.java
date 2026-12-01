@@ -6,7 +6,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.e;
-public final class ah2 extends pb9 {
+public final class ah2 extends sb9 {
     public final Context c;
     public final eh2 d;
 
@@ -16,16 +16,16 @@ public final class ah2 extends pb9 {
     }
 
     @Override
-    public final void A(vc9 vc9Var) {
-        View view = vc9Var.a;
-        if (view instanceof rm6) {
-            ((rm6) view).a();
+    public final void A(yc9 yc9Var) {
+        View view = yc9Var.a;
+        if (view instanceof sm6) {
+            ((sm6) view).a();
         }
     }
 
     @Override
-    public final boolean D(defpackage.vc9 r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ah2.D(vc9):boolean");
+    public final boolean D(defpackage.yc9 r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ah2.D(yc9):boolean");
     }
 
     public final TLObject E(int i) {
@@ -117,17 +117,17 @@ public final class ah2 extends pb9 {
     }
 
     @Override
-    public final void t(defpackage.vc9 r25, int r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ah2.t(vc9, int):void");
+    public final void t(defpackage.yc9 r25, int r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ah2.t(yc9, int):void");
     }
 
     @Override
-    public final vc9 x(ViewGroup viewGroup, int i) {
+    public final yc9 x(ViewGroup viewGroup, int i) {
         int i2;
         boolean z;
-        vsb vsbVar;
-        vra vraVar;
-        vra vraVar2;
+        ysb ysbVar;
+        yra yraVar;
+        yra yraVar2;
         int i3 = 2;
         int i4 = 0;
         Context context = this.c;
@@ -148,110 +148,110 @@ public final class ah2 extends pb9 {
                 } else {
                     z = false;
                 }
-                rm6 rm6Var = new rm6(this.c, i2, i3, z, null);
-                rm6Var.setDelegate(new zg2(this, (byte) 0));
-                vraVar2 = rm6Var;
-                vraVar = vraVar2;
+                sm6 sm6Var = new sm6(this.c, i2, i3, z, null);
+                sm6Var.setDelegate(new zg2(this, (byte) 0));
+                yraVar2 = sm6Var;
+                yraVar = yraVar2;
                 break;
             case 1:
-                vraVar = new iqb(context);
+                yraVar = new lqb(context);
                 break;
             case 2:
-                vraVar = new om6(context);
+                yraVar = new pm6(context);
                 break;
             case 3:
-                vraVar = new lha(context, (jm9) null);
+                yraVar = new oha(context, (mm9) null);
                 break;
             case 4:
-                iqb iqbVar = new iqb(context);
+                lqb lqbVar = new lqb(context);
                 if (eh2Var.s) {
-                    iqbVar.setText(ue6.M0(2131747961, null));
-                    vraVar = iqbVar;
+                    lqbVar.setText(ve6.M0(2131747961, null));
+                    yraVar = lqbVar;
                     break;
                 } else if (eh2Var.w) {
-                    iqbVar.setText(ue6.M0(2131747960, null));
-                    vraVar = iqbVar;
+                    lqbVar.setText(ve6.M0(2131747960, null));
+                    yraVar = lqbVar;
                     break;
                 } else {
-                    iqbVar.setText(ue6.M0(2131747959, null));
-                    vraVar = iqbVar;
+                    lqbVar.setText(ve6.M0(2131747959, null));
+                    yraVar = lqbVar;
                     break;
                 }
             case 5:
-                li5 li5Var = new li5(this.c, zsb.L6, 21, 11, false, null);
-                li5Var.setHeight(43);
-                vraVar2 = li5Var;
-                vraVar = vraVar2;
+                mi5 mi5Var = new mi5(this.c, ctb.L6, 21, 11, false, null);
+                mi5Var.setHeight(43);
+                yraVar2 = mi5Var;
+                yraVar = yraVar2;
                 break;
             case 6:
-                vraVar = new qrb(context);
+                yraVar = new trb(context);
                 break;
             case 7:
             case 14:
-                vraVar = new vpb(context);
+                yraVar = new ypb(context);
                 break;
             case 8:
-                vsbVar = ((e) eh2Var).resourceProvider;
-                View m85Var = new m85(26, vsbVar, context);
-                m85Var.setBackground(null);
-                vraVar = m85Var;
+                ysbVar = ((e) eh2Var).resourceProvider;
+                View n85Var = new n85(26, ysbVar, context);
+                n85Var.setBackground(null);
+                yraVar = n85Var;
                 break;
             case 9:
             default:
-                vra vraVar3 = new vra(context, null);
-                vraVar3.b(eh2Var.p1, null, ue6.M0(2131745025, "SlowmodeOff"), ue6.a0(null, null, 2131745024, 5), ue6.a0(null, null, 2131745024, 10), ue6.a0(null, null, 2131745024, 30), ue6.a0(null, null, 2131745026, 1), ue6.a0(null, null, 2131745026, 5), ue6.a0(null, null, 2131745026, 15), ue6.a0(null, null, 2131745029, 1));
-                vraVar3.setCallback(new zg2(this, (byte) 1));
-                vraVar = vraVar3;
+                yra yraVar3 = new yra(context, null);
+                yraVar3.b(eh2Var.p1, null, ve6.M0(2131745025, "SlowmodeOff"), ve6.a0(null, null, 2131745024, 5), ve6.a0(null, null, 2131745024, 10), ve6.a0(null, null, 2131745024, 30), ve6.a0(null, null, 2131745026, 1), ve6.a0(null, null, 2131745026, 5), ve6.a0(null, null, 2131745026, 15), ve6.a0(null, null, 2131745029, 1));
+                yraVar3.setCallback(new zg2(this, (byte) 1));
+                yraVar = yraVar3;
                 break;
             case 10:
-                vraVar = new zd6(context, gl.M(40.0f), gl.M(120.0f));
+                yraVar = new ae6(context, gl.M(40.0f), gl.M(120.0f));
                 break;
             case 11:
-                rm4 rm4Var = new rm4(context, null);
-                rm4Var.setIsSingleCell(true);
-                rm4Var.setViewType(6);
-                rm4Var.x = false;
-                rm4Var.setUseHeaderOffset(false);
-                rm4Var.setPaddingLeft(gl.M(5.0f));
-                hc9 hc9Var = new hc9(-1, -1);
+                sm4 sm4Var = new sm4(context, null);
+                sm4Var.setIsSingleCell(true);
+                sm4Var.setViewType(6);
+                sm4Var.x = false;
+                sm4Var.setUseHeaderOffset(false);
+                sm4Var.setPaddingLeft(gl.M(5.0f));
+                kc9 kc9Var = new kc9(-1, -1);
                 int M = gl.M(12.0f);
-                ((ViewGroup.MarginLayoutParams) hc9Var).rightMargin = M;
-                ((ViewGroup.MarginLayoutParams) hc9Var).leftMargin = M;
-                ((ViewGroup.MarginLayoutParams) hc9Var).topMargin = gl.M(30.0f);
-                rm4Var.setLayoutParams(hc9Var);
-                vraVar = rm4Var;
+                ((ViewGroup.MarginLayoutParams) kc9Var).rightMargin = M;
+                ((ViewGroup.MarginLayoutParams) kc9Var).leftMargin = M;
+                ((ViewGroup.MarginLayoutParams) kc9Var).topMargin = gl.M(30.0f);
+                sm4Var.setLayoutParams(kc9Var);
+                yraVar = sm4Var;
                 break;
             case 12:
-                spb spbVar = new spb(23, eh2Var.getResourceProvider(), this.c, false, true);
-                spbVar.w = (byte) 50;
-                vraVar = spbVar;
+                vpb vpbVar = new vpb(23, eh2Var.getResourceProvider(), this.c, false, true);
+                vpbVar.w = (byte) 50;
+                yraVar = vpbVar;
                 break;
             case 13:
                 vh2 vh2Var = new vh2(this.c, 4, 21, false, eh2Var.getResourceProvider());
                 vh2Var.getCheckBoxRound().setDrawBackgroundAsArc(14);
-                vh2Var.getCheckBoxRound().b(zsb.V6, zsb.g7, zsb.k7);
+                vh2Var.getCheckBoxRound().b(ctb.V6, ctb.g7, ctb.k7);
                 vh2Var.setEnabled(true);
-                vraVar = vh2Var;
+                yraVar = vh2Var;
                 break;
             case 15:
-                vra vraVar4 = new vra(context, null);
+                yra yraVar4 = new yra(context, null);
                 Drawable[] drawableArr = {eh2Var.getParentActivity().getDrawable(2131231937), eh2Var.getParentActivity().getDrawable(2131231938), eh2Var.getParentActivity().getDrawable(2131231938), eh2Var.getParentActivity().getDrawable(2131231938), eh2Var.getParentActivity().getDrawable(2131231938)};
                 int i6 = eh2Var.s1;
                 if (i6 > 0) {
                     i4 = i6 - 1;
                 }
-                vraVar4.b(i4, drawableArr, "1", "2", "3", "4", "5");
-                vraVar4.setCallback(new zg2(this, (byte) 2));
-                vraVar2 = vraVar4;
-                vraVar = vraVar2;
+                yraVar4.b(i4, drawableArr, "1", "2", "3", "4", "5");
+                yraVar4.setCallback(new zg2(this, (byte) 2));
+                yraVar2 = yraVar4;
+                yraVar = yraVar2;
                 break;
             case 16:
-                vraVar = new wpb(context, eh2Var.getResourceProvider());
+                yraVar = new zpb(context, eh2Var.getResourceProvider());
                 break;
             case 17:
-                vraVar = new xra(context, eh2Var.getResourceProvider());
+                yraVar = new asa(context, eh2Var.getResourceProvider());
                 break;
         }
-        return new vc9(vraVar);
+        return new yc9(yraVar);
     }
 }

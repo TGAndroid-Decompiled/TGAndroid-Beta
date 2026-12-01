@@ -1,33 +1,33 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class kt1 extends hh8 {
-    public final z77 a;
-    public final rr6 b;
+public final class kt1 extends kh8 {
+    public final a87 a;
+    public final sr6 b;
     public final ov1 c;
 
-    public kt1(ov1 ov1Var, z77 z77Var, rr6 rr6Var) {
+    public kt1(ov1 ov1Var, a87 a87Var, sr6 sr6Var) {
         this.c = ov1Var;
-        this.a = z77Var;
-        this.b = rr6Var;
+        this.a = a87Var;
+        this.b = sr6Var;
     }
 
     @Override
-    public final void L(int i, pjc pjcVar, boolean z, int i2, int i3, boolean z2) {
+    public final void L(int i, sjc sjcVar, boolean z, int i2, int i3, boolean z2) {
         ov1 ov1Var = this.c;
         if (ov1Var.H5 != this.a) {
             return;
         }
-        rr6 rr6Var = this.b;
-        if (!rr6Var.w && !rr6Var.v && !rr6Var.u && pjcVar == null) {
+        sr6 sr6Var = this.b;
+        if (!sr6Var.w && !sr6Var.v && !sr6Var.u && sjcVar == null) {
             ov1Var.a0.w0();
         } else {
-            ov1Var.G(rr6Var, pjcVar, z, i2, z2, 0L);
+            ov1Var.G(sr6Var, sjcVar, z, i2, z2, 0L);
         }
     }
 
     @Override
-    public final oh8 M(z77 z77Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+    public final rh8 M(a87 a87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
         return this.c.b7(this.a, null, i, z, true);
     }
 
@@ -42,11 +42,11 @@ public final class kt1 extends hh8 {
     }
 
     @Override
-    public final z77 V() {
-        z77 z77Var = this.c.H5;
-        z77 z77Var2 = this.a;
-        if (z77Var == z77Var2) {
-            return z77Var2;
+    public final a87 V() {
+        a87 a87Var = this.c.H5;
+        a87 a87Var2 = this.a;
+        if (a87Var == a87Var2) {
+            return a87Var2;
         }
         return null;
     }

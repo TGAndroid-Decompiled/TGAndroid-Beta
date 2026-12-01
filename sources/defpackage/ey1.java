@@ -18,11 +18,11 @@ public final class ey1 extends Property {
             case 1:
                 return Float.valueOf(((yc2) obj).xd);
             case 2:
-                return Float.valueOf(((th8) obj).a);
+                return Float.valueOf(((wh8) obj).a);
             case 3:
-                return Float.valueOf(((w89) obj).w);
+                return Float.valueOf(((y89) obj).w);
             default:
-                return Float.valueOf(((tvb) obj).h);
+                return Float.valueOf(((wvb) obj).h);
         }
     }
 
@@ -36,15 +36,15 @@ public final class ey1 extends Property {
                 ((yc2) obj).setAnimationOffsetX(((Float) obj2).floatValue());
                 return;
             case 2:
-                ((th8) obj).b(((Float) obj2).floatValue());
+                ((wh8) obj).b(((Float) obj2).floatValue());
                 return;
             case 3:
-                ((w89) obj).setTransitionProgress(((Float) obj2).floatValue());
+                ((y89) obj).setTransitionProgress(((Float) obj2).floatValue());
                 return;
             default:
-                tvb tvbVar = (tvb) obj;
-                tvbVar.h = ((Float) obj2).floatValue();
-                tvbVar.invalidate();
+                wvb wvbVar = (wvb) obj;
+                wvbVar.h = ((Float) obj2).floatValue();
+                wvbVar.invalidate();
                 return;
         }
     }

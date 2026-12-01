@@ -16,9 +16,9 @@ public final class m82 implements Runnable {
             case 0:
                 w82 w82Var2 = this.b;
                 w82Var2.W(true, 2147483646, 0, 0L, false);
-                z97 z97Var = w82Var2.l0;
-                if (z97Var != null) {
-                    z97Var.f(false);
+                aa7 aa7Var = w82Var2.l0;
+                if (aa7Var != null) {
+                    aa7Var.f(false);
                     w82Var2.l0 = null;
                     return;
                 }
@@ -26,16 +26,16 @@ public final class m82 implements Runnable {
             case 1:
                 w82 w82Var3 = this.b;
                 w82Var3.W(false, 0, 0, 0L, false);
-                z97 z97Var2 = w82Var3.l0;
-                if (z97Var2 != null) {
-                    z97Var2.f(true);
+                aa7 aa7Var2 = w82Var3.l0;
+                if (aa7Var2 != null) {
+                    aa7Var2.f(true);
                     w82Var3.l0 = null;
                     return;
                 }
                 return;
             case 2:
-                if (!yfc.h(w82Var.J).p()) {
-                    new kp8(w82Var.d.k1, w82Var.getContext(), w82Var.J, 43, true).show();
+                if (!bgc.h(w82Var.J).p()) {
+                    new np8(w82Var.d.k1, w82Var.getContext(), w82Var.J, 43, true).show();
                     return;
                 }
                 return;
@@ -46,9 +46,9 @@ public final class m82 implements Runnable {
                 }
                 return;
             case 4:
-                jn9 jn9Var = w82Var.L;
-                if (jn9Var != null) {
-                    jn9Var.setSendEnabled(w82Var.K.O3());
+                mn9 mn9Var = w82Var.L;
+                if (mn9Var != null) {
+                    mn9Var.setSendEnabled(w82Var.K.O3());
                     return;
                 }
                 return;

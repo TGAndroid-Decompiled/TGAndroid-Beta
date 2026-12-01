@@ -1,3 +1,3 @@
 package defpackage;
-public class od1 extends qib {
+public class od1 extends tib {
 }

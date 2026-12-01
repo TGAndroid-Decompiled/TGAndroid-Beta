@@ -49,7 +49,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.RadialProgress2;
 import org.telegram.ui.Components.RadialProgressView;
 import org.telegram.ui.LaunchActivity;
-public class rl1 extends tf0 implements qr3, gr7, pn5 {
+public class rl1 extends tf0 implements rr3, jr7, qn5 {
     public static final HashMap y2;
     public float A0;
     public TextPaint A1;
@@ -59,11 +59,11 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
     public float C1;
     public boolean D0;
     public StaticLayout D1;
-    public iua E;
+    public lua E;
     public boolean E0;
     public float E1;
     public boolean F;
-    public final l99 F0;
+    public final n99 F0;
     public final TextPaint F1;
     public boolean G;
     public float G0;
@@ -72,10 +72,10 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
     public float H0;
     public final TextPaint H1;
     public final int I;
-    public vza I0;
+    public yza I0;
     public TLRPC.Document I1;
     public final ImageReceiver J;
-    public duc J0;
+    public guc J0;
     public TLRPC.VideoSize J1;
     public Drawable K;
     public boolean K0;
@@ -93,10 +93,10 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
     public final RectF O0;
     public final fe1 O1;
     public int P;
-    public ujb P0;
+    public xjb P0;
     public boolean P1;
     public StaticLayout Q;
-    public z77 Q0;
+    public a87 Q0;
     public ColorMatrixColorFilter Q1;
     public int R;
     public int R0;
@@ -105,8 +105,8 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
     public CharSequence S0;
     private Path S1;
     public int T;
-    public d05 T0;
-    public ppb T1;
+    public e05 T0;
+    public spb T1;
     public int U;
     public int U0;
     public final View U1;
@@ -115,7 +115,7 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
     private Path V1;
     public int W;
     public Paint W0;
-    public final zza W1;
+    public final c0b W1;
     public TextPaint X0;
     public int X1;
     public final ArrayList Y0;
@@ -134,7 +134,7 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
     public float d0;
     public final RectF d1;
     public boolean d2;
-    public final obb e0;
+    public final qbb e0;
     public boolean e1;
     public int e2;
     public int f;
@@ -143,10 +143,10 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
     public boolean f2;
     public boolean g0;
     public ol1 g1;
-    public j05 g2;
+    public k05 g2;
     public int h;
     public boolean h0;
-    public final vsb h1;
+    public final ysb h1;
     public float h2;
     public boolean i0;
     public int i1;
@@ -161,13 +161,13 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
     public Paint l1;
     public int l2;
     public int m0;
-    public ppb m1;
+    public spb m1;
     private final Path m2;
     public final h51 n;
     public boolean n0;
     public StaticLayout n1;
     public final float[] n2;
-    public d3c o0;
+    public g3c o0;
     public boolean o1;
     public final float[] o2;
     public final RectF p0;
@@ -176,13 +176,13 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
     public final ArrayList q0;
     public int q1;
     public final int[] q2;
-    public ae6 r;
+    public be6 r;
     public final Stack r0;
     public final lm r1;
     public int r2;
     public final boolean s;
     public cm s0;
-    public un3 s1;
+    public vn3 s1;
     public SpannableStringBuilder s2;
     public TextPaint t0;
     public pl1 t1;
@@ -199,10 +199,10 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
     public int w2;
     public final int x;
     public boolean x0;
-    public ppb x1;
+    public spb x1;
     public final ql1 x2;
     public URLSpan y;
-    public iq5 y0;
+    public jq5 y0;
     public StaticLayout y1;
     public float z0;
     public boolean z1;
@@ -215,18 +215,18 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
         hashMap.put(24, "5⃣");
     }
 
-    public rl1(vsb vsbVar, Context context, boolean z) {
+    public rl1(ysb ysbVar, Context context, boolean z) {
         super(context);
         this.n = new h51(this);
-        int i = yfc.t0;
+        int i = bgc.t0;
         this.I = i;
-        obb obbVar = new obb(null, false);
-        this.e0 = obbVar;
+        qbb qbbVar = new qbb(null, false);
+        this.e0 = qbbVar;
         this.n0 = true;
         this.p0 = new RectF();
         this.q0 = new ArrayList();
         this.r0 = new Stack();
-        this.F0 = new l99(this);
+        this.F0 = new n99(this);
         this.O0 = new RectF();
         this.U0 = -1;
         this.V0 = -1;
@@ -259,39 +259,39 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
         this.p2 = new Path();
         this.q2 = new int[]{16842910, 16842919};
         this.x2 = new ql1(this);
-        obbVar.a = false;
+        qbbVar.a = false;
         this.s = z;
-        this.h1 = vsbVar;
+        this.h1 = ysbVar;
         ImageReceiver imageReceiver = new ImageReceiver(this);
         this.J = imageReceiver;
         imageReceiver.q0(gl.u / 2);
-        this.M = new bc0((vsb) null);
-        this.x = sr3.q(i).k();
+        this.M = new bc0((ysb) null);
+        this.x = tr3.q(i).k();
         textPaint.setTextSize(TypedValue.applyDimension(1, 16.0f, getResources().getDisplayMetrics()));
         textPaint3.setTextSize(TypedValue.applyDimension(1, 15.0f, getResources().getDisplayMetrics()));
         textPaint2.setTextSize(TypedValue.applyDimension(1, 15.0f, getResources().getDisplayMetrics()));
         View view = new View(context);
         this.U1 = view;
-        view.setBackground(zsb.f0(zsb.p1(0.1f, -16777216), 7, gl.M(16.0f)));
+        view.setBackground(ctb.f0(ctb.p1(0.1f, -16777216), 7, gl.M(16.0f)));
         view.setVisibility(8);
         addView(view);
-        zza zzaVar = new zza(10);
-        this.W1 = zzaVar;
-        zzaVar.N = 100;
-        zzaVar.I = false;
-        zzaVar.L = true;
-        zzaVar.G = false;
-        zzaVar.J = true;
-        zzaVar.H = true;
-        zzaVar.r = (byte) 1;
-        zzaVar.w = 0.98f;
-        zzaVar.v = 0.98f;
-        zzaVar.u = 0.98f;
-        zzaVar.g = false;
-        zzaVar.o = 0.0f;
-        zzaVar.x = (short) 750;
-        zzaVar.y = (short) 750;
-        zzaVar.c();
+        c0b c0bVar = new c0b(10);
+        this.W1 = c0bVar;
+        c0bVar.N = 100;
+        c0bVar.I = false;
+        c0bVar.L = true;
+        c0bVar.G = false;
+        c0bVar.J = true;
+        c0bVar.H = true;
+        c0bVar.r = (byte) 1;
+        c0bVar.w = 0.98f;
+        c0bVar.v = 0.98f;
+        c0bVar.u = 0.98f;
+        c0bVar.g = false;
+        c0bVar.o = 0.0f;
+        c0bVar.x = (short) 750;
+        c0bVar.y = (short) 750;
+        c0bVar.c();
     }
 
     public static SpannableStringBuilder F(String str) {
@@ -322,20 +322,20 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
     }
 
     private void setStarsPaused(boolean z) {
-        zza zzaVar = this.W1;
-        boolean z2 = zzaVar.g;
-        ArrayList arrayList = zzaVar.n;
+        c0b c0bVar = this.W1;
+        boolean z2 = c0bVar.g;
+        ArrayList arrayList = c0bVar.n;
         if (z == z2) {
             return;
         }
-        zzaVar.g = z;
+        c0bVar.g = z;
         if (z) {
-            zzaVar.Q = System.currentTimeMillis();
+            c0bVar.Q = System.currentTimeMillis();
             return;
         }
         for (int i = 0; i < arrayList.size(); i++) {
-            yza yzaVar = (yza) arrayList.get(i);
-            yzaVar.a = (System.currentTimeMillis() - zzaVar.Q) + yzaVar.a;
+            b0b b0bVar = (b0b) arrayList.get(i);
+            b0bVar.a = (System.currentTimeMillis() - c0bVar.Q) + b0bVar.a;
         }
         invalidate();
     }
@@ -361,38 +361,38 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
         }
         boolean z = tL_messageActionGiftCode.via_giveaway;
         if (tL_messageActionGiftCode.unclaimed) {
-            M0 = ue6.M0(2131753161, "BoostingUnclaimedPrize");
+            M0 = ve6.M0(2131753161, "BoostingUnclaimedPrize");
         } else {
-            M0 = ue6.M0(2131753527, "BoostingCongratulations");
+            M0 = ve6.M0(2131753527, "BoostingCongratulations");
         }
         if (i == 12) {
-            G = ue6.G(1, "BoldYears", new Object[0]);
+            G = ve6.G(1, "BoldYears", new Object[0]);
         } else {
-            G = ue6.G(i, "BoldMonths", new Object[0]);
+            G = ve6.G(i, "BoldMonths", new Object[0]);
         }
         if (z) {
             if (tL_messageActionGiftCode.unclaimed) {
-                spannableStringBuilder = new SpannableStringBuilder(gl.T2(ue6.a0(null, null, 2131753151, str)));
+                spannableStringBuilder = new SpannableStringBuilder(gl.T2(ve6.a0(null, null, 2131753151, str)));
                 spannableStringBuilder.append((CharSequence) "\n\n");
-                rw6.t(null, null, 2131753160, new Object[]{G}, spannableStringBuilder);
+                sw6.t(null, null, 2131753160, new Object[]{G}, spannableStringBuilder);
             } else {
-                spannableStringBuilder = new SpannableStringBuilder(gl.T2(ue6.a0(null, null, 2131753292, str)));
+                spannableStringBuilder = new SpannableStringBuilder(gl.T2(ve6.a0(null, null, 2131753292, str)));
                 spannableStringBuilder.append((CharSequence) "\n\n");
-                rw6.t(null, null, 2131753293, new Object[]{G}, spannableStringBuilder);
+                sw6.t(null, null, 2131753293, new Object[]{G}, spannableStringBuilder);
             }
         } else {
             if (str == null) {
-                a0 = ue6.M0(2131753295, null);
+                a0 = ve6.M0(2131753295, null);
             } else {
-                a0 = ue6.a0("BoostingReceivedGiftFrom", null, 2131753296, str);
+                a0 = ve6.a0("BoostingReceivedGiftFrom", null, 2131753296, str);
             }
             spannableStringBuilder = new SpannableStringBuilder(gl.T2(a0));
             spannableStringBuilder.append((CharSequence) "\n\n");
-            rw6.t(null, null, 2131753297, new Object[]{G}, spannableStringBuilder);
+            sw6.t(null, null, 2131753297, new Object[]{G}, spannableStringBuilder);
         }
-        String M03 = ue6.M0(2131753294, "BoostingReceivedGiftOpenBtn");
+        String M03 = ve6.M0(2131753294, "BoostingReceivedGiftOpenBtn");
         SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(M0);
-        valueOf.setSpan(new zcc(gl.o()), 0, valueOf.length(), 33);
+        valueOf.setSpan(new cdc(gl.o()), 0, valueOf.length(), 33);
         Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
         this.k1 = new StaticLayout(valueOf, textPaint, M, alignment, 1.1f, 0.0f, false);
         this.n1 = null;
@@ -405,7 +405,7 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
         this.t1 = pl1Var2;
         pl1Var2.a(M, textPaint2, spannableStringBuilder);
         SpannableStringBuilder valueOf2 = SpannableStringBuilder.valueOf(M03);
-        valueOf2.setSpan(new zcc(gl.o()), 0, valueOf2.length(), 33);
+        valueOf2.setSpan(new cdc(gl.o()), 0, valueOf2.length(), 33);
         this.p1 = false;
         this.q1 = 0;
         this.x1 = null;
@@ -421,21 +421,21 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
         int a;
         CharSequence charSequence4 = charSequence2;
         int M = i2 - gl.M(16.0f);
-        z77 z77Var = this.Q0;
-        if (z77Var != null && z77Var.D == 30) {
+        a87 a87Var = this.Q0;
+        if (a87Var != null && a87Var.D == 30) {
             M -= gl.M(16.0f);
         }
         int i4 = M;
         if (charSequence != null) {
-            z77 z77Var2 = this.Q0;
+            a87 a87Var2 = this.Q0;
             TextPaint textPaint = this.F1;
-            if (z77Var2 != null && z77Var2.D == 30) {
+            if (a87Var2 != null && a87Var2.D == 30) {
                 textPaint.setTextSize(gl.M(14.0f));
             } else {
                 textPaint.setTextSize(gl.M(16.0f));
             }
             SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(charSequence);
-            valueOf.setSpan(new zcc(gl.o()), 0, valueOf.length(), 33);
+            valueOf.setSpan(new cdc(gl.o()), 0, valueOf.length(), 33);
             r4 = 0;
             this.k1 = new StaticLayout(valueOf, textPaint, i4, Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
         } else {
@@ -444,9 +444,9 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
         }
         this.n1 = null;
         if (spannableStringBuilder != null) {
-            ppb ppbVar = new ppb(spannableStringBuilder, 10.0f, null);
-            this.m1 = ppbVar;
-            ppbVar.a.linkColor = -1;
+            spb spbVar = new spb(spannableStringBuilder, 10.0f, null);
+            this.m1 = spbVar;
+            spbVar.a.linkColor = -1;
         } else {
             this.m1 = null;
         }
@@ -455,9 +455,9 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
         if (tL_messageActionStarGiftOnchainOffer != null) {
             textPaint2.setTextSize(P("paintChatActionText").getTextSize());
         } else {
-            z77 z77Var3 = this.Q0;
-            if (z77Var3 != null) {
-                if (z77Var3.D == 35) {
+            a87 a87Var3 = this.Q0;
+            if (a87Var3 != null) {
+                if (a87Var3.D == 35) {
                     textPaint2.setTextSize(gl.M(14.3f));
                 } else if (X() || (i3 = this.Q0.D) == 30 || i3 == 18 || i3 == 31 || i3 == 37 || i3 == 33) {
                     textPaint2.setTextSize(gl.M(13.0f));
@@ -466,8 +466,8 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
             textPaint2.setTextSize(gl.M(15.0f));
         }
         int M2 = i4 - gl.M(12.0f);
-        z77 z77Var4 = this.Q0;
-        if (z77Var4 != null && z77Var4.D == 22 && z77.B0(z77Var4.k) >= 0 && (a = kj5.a(charSequence4, textPaint2)) < M2 && a > M2 / 5.0f) {
+        a87 a87Var4 = this.Q0;
+        if (a87Var4 != null && a87Var4.D == 22 && a87.B0(a87Var4.k) >= 0 && (a = lj5.a(charSequence4, textPaint2)) < M2 && a > M2 / 5.0f) {
             M2 = a;
         }
         pl1 pl1Var = this.t1;
@@ -482,14 +482,14 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
                 this.t1 = new pl1(this);
             }
             try {
-                charSequence4 = yw3.m(charSequence4, textPaint2.getFontMetricsInt(), r4, null, r4);
+                charSequence4 = zw3.m(charSequence4, textPaint2.getFontMetricsInt(), r4, null, r4);
             } catch (Exception unused) {
             }
             this.t1.a(M2, textPaint2, charSequence4);
             if (z && this.t1.d.getLineCount() > 3) {
                 this.p1 = !this.o1;
                 this.q1 = this.t1.d.getLineBottom(2);
-                this.x1 = new ppb(ue6.M0(2131750216, null), textPaint2.getTextSize() / gl.p, gl.o());
+                this.x1 = new spb(ve6.M0(2131750216, null), textPaint2.getTextSize() / gl.p, gl.o());
                 int lineBottom = this.t1.d.getLineBottom(2);
                 this.v1 = lineBottom;
                 this.w1 = lineBottom - this.t1.d.getLineTop(2);
@@ -510,7 +510,7 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
         }
         if (charSequence3 != null) {
             SpannableStringBuilder valueOf2 = SpannableStringBuilder.valueOf(charSequence3);
-            valueOf2.setSpan(new zcc(gl.o()), r4, valueOf2.length(), 33);
+            valueOf2.setSpan(new cdc(gl.o()), r4, valueOf2.length(), 33);
             boolean z3 = true;
             StaticLayout staticLayout = new StaticLayout(valueOf2, (TextPaint) P("paintChatActionText"), i4, Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
             this.y1 = staticLayout;
@@ -531,11 +531,11 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
             if (this.S1 == null) {
                 Path path = new Path();
                 this.S1 = path;
-                j05.d(path, 1.35f, r4);
+                k05.d(path, 1.35f, r4);
             }
-            ppb ppbVar2 = new ppb(str, i, gl.o());
-            this.T1 = ppbVar2;
-            ppbVar2.p = gl.M(62.0f);
+            spb spbVar2 = new spb(str, i, gl.o());
+            this.T1 = spbVar2;
+            spbVar2.p = gl.M(62.0f);
             return;
         }
         this.S1 = null;
@@ -550,12 +550,12 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
         rl1 rl1Var;
         Paint paint;
         Paint paint2;
-        vsb vsbVar;
+        ysb ysbVar;
         float f;
         float f2;
         float f3;
         float f4;
-        vsb vsbVar2;
+        ysb ysbVar2;
         float f5;
         Paint paint3;
         Paint paint4;
@@ -570,7 +570,7 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
         pl1 pl1Var;
         int i4;
         float M;
-        duc ducVar;
+        guc gucVar;
         int M2;
         int lineCount;
         RectF rectF2;
@@ -607,9 +607,9 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
         Paint P2 = rl1Var2.P("paintChatActionBackgroundDarken");
         rl1Var2.t0 = (TextPaint) rl1Var2.P("paintChatActionText");
         int i19 = rl1Var2.U0;
-        vsb vsbVar3 = rl1Var2.h1;
+        ysb ysbVar3 = rl1Var2.h1;
         if (i19 >= 0) {
-            int v0 = zsb.v0(i19, vsbVar3);
+            int v0 = ctb.v0(i19, ysbVar3);
             if (rl1Var2.W0 == null) {
                 Paint paint6 = new Paint(1);
                 rl1Var2.W0 = paint6;
@@ -617,8 +617,8 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
                 TextPaint textPaint = new TextPaint(1);
                 rl1Var2.X0 = textPaint;
                 textPaint.setTypeface(gl.o());
-                rl1Var2.X0.setTextSize(gl.M(Math.max(16, sja.S0) - 2));
-                rl1Var2.X0.setColor(zsb.v0(rl1Var2.V0, vsbVar3));
+                rl1Var2.X0.setTextSize(gl.M(Math.max(16, vja.S0) - 2));
+                rl1Var2.X0.setColor(ctb.v0(rl1Var2.V0, ysbVar3));
             }
             P = rl1Var2.W0;
             rl1Var2.t0 = rl1Var2.X0;
@@ -647,25 +647,25 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
             f4 = 2.0f;
             int i21 = 0;
             while (i20 < lineCount) {
-                vsb vsbVar4 = vsbVar3;
+                ysb ysbVar4 = ysbVar3;
                 int ceil = (int) Math.ceil(staticLayout2.getLineWidth(i20));
                 if (i20 != 0 && (i18 = i21 - ceil) > 0) {
                     i16 = ceil;
                     if (i18 <= (M4 * 1.5f) + M5) {
                         i17 = i21;
-                        i20 = nf4.g(i17, i20, 1, arrayList3);
+                        i20 = of4.g(i17, i20, 1, arrayList3);
                         i21 = i17;
-                        vsbVar3 = vsbVar4;
+                        ysbVar3 = ysbVar4;
                     }
                 } else {
                     i16 = ceil;
                 }
                 i17 = i16;
-                i20 = nf4.g(i17, i20, 1, arrayList3);
+                i20 = of4.g(i17, i20, 1, arrayList3);
                 i21 = i17;
-                vsbVar3 = vsbVar4;
+                ysbVar3 = ysbVar4;
             }
-            vsbVar = vsbVar3;
+            ysbVar = ysbVar3;
             for (int i22 = lineCount - 2; i22 >= 0; i22--) {
                 int intValue = ((Integer) arrayList3.get(i22)).intValue();
                 int i23 = i21 - intValue;
@@ -859,7 +859,7 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
             rl1Var = rl1Var2;
             paint = P;
             paint2 = P2;
-            vsbVar = vsbVar3;
+            ysbVar = ysbVar3;
             f = 4.0f;
             f2 = 6.0f;
             f3 = 8.0f;
@@ -868,15 +868,15 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
         if (!rl1Var.x0) {
             rl1Var.w0 = ((ViewGroup) rl1Var.getParent()).getMeasuredHeight();
         }
-        if (vsbVar != null) {
-            vsbVar2 = vsbVar;
-            vsbVar2.c(rl1Var.v0, rl1Var.u0 + gl.M(f), rl1Var.getMeasuredWidth(), rl1Var.w0);
+        if (ysbVar != null) {
+            ysbVar2 = ysbVar;
+            ysbVar2.c(rl1Var.v0, rl1Var.u0 + gl.M(f), rl1Var.getMeasuredWidth(), rl1Var.w0);
         } else {
-            vsbVar2 = vsbVar;
-            zsb.q(rl1Var.v0, rl1Var.u0 + gl.M(f), rl1Var.getMeasuredWidth(), rl1Var.w0);
+            ysbVar2 = ysbVar;
+            ctb.q(rl1Var.v0, rl1Var.u0 + gl.M(f), rl1Var.getMeasuredWidth(), rl1Var.w0);
         }
         boolean z2 = rl1Var instanceof rr1;
-        if (z2 && !zsb.g1(vsbVar2)) {
+        if (z2 && !ctb.g1(ysbVar2)) {
             f5 = 0.75f;
         } else {
             f5 = 1.0f;
@@ -901,9 +901,9 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
                 i2 = -1;
             }
         }
-        z77 z77Var = rl1Var.Q0;
+        a87 a87Var = rl1Var.Q0;
         Paint paint8 = rl1Var.i2;
-        if (z77Var != null && z77Var.j2) {
+        if (a87Var != null && a87Var.j2) {
             canvas2 = canvas;
         } else {
             canvas2 = canvas;
@@ -934,7 +934,7 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
             } else {
                 f6 = 140.0f;
                 f7 = 20.0f;
-                M2 = gl.M(150.0f) + ((int) Math.ceil(ducVar.q0.h()));
+                M2 = gl.M(150.0f) + ((int) Math.ceil(gucVar.q0.h()));
             }
             RectF rectF3 = rl1Var.O0;
             rectF3.set(M8, walletActionTop, M9, M2 + walletActionTop);
@@ -959,7 +959,7 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
             f7 = 20.0f;
             f8 = 0.0f;
         }
-        z77 z77Var2 = rl1Var.Q0;
+        a87 a87Var2 = rl1Var.Q0;
         if (rl1Var.S()) {
             float M10 = rl1Var.I0.T.f + gl.M(f3);
             float width2 = (rl1Var.getWidth() - M10) / f4;
@@ -982,10 +982,10 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
             }
         } else if (rl1Var.P0 != null) {
             float M11 = gl.M(174.0f);
-            ujb ujbVar = rl1Var.P0;
-            ujbVar.getClass();
-            int M12 = gl.M(f6) + ((int) ujbVar.f.h());
-            if (ujbVar.i) {
+            xjb xjbVar = rl1Var.P0;
+            xjbVar.getClass();
+            int M12 = gl.M(f6) + ((int) xjbVar.f.h());
+            if (xjbVar.i) {
                 i4 = gl.M(40.0f);
             } else {
                 i4 = 0;
@@ -1002,7 +1002,7 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
             if (rl1Var.R()) {
                 canvas2.drawRoundRect(rl1Var.N1, gl.M(16.0f), gl.M(16.0f), paint3);
             }
-        } else if (rl1Var.V(z77Var2)) {
+        } else if (rl1Var.V(a87Var2)) {
             float width4 = (rl1Var.getWidth() - rl1Var.j1) / f4;
             float f19 = rl1Var.T + rl1Var.P;
             if (rl1Var.X()) {
@@ -1015,8 +1015,8 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
                 float f20 = rl1Var.j1;
                 rectF.set(width4, M14, width4 + f20, f20 + M14 + rl1Var.L1);
             }
-            if (z77Var2 != null && z77Var2.D == 18 && !rl1Var.p1 && (pl1Var = rl1Var.t1) != null && rl1Var.q1 > 0) {
-                rectF.bottom = rw6.B(1.0f, rl1Var.r1.c, pl1Var.d.getHeight() - rl1Var.q1, rectF.bottom);
+            if (a87Var2 != null && a87Var2.D == 18 && !rl1Var.p1 && (pl1Var = rl1Var.t1) != null && rl1Var.q1 > 0) {
+                rectF.bottom = sw6.B(1.0f, rl1Var.r1.c, pl1Var.d.getHeight() - rl1Var.q1, rectF.bottom);
             }
             RectF rectF7 = rl1Var.N1;
             if (rectF7 == null) {
@@ -1024,7 +1024,7 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
                 rl1Var.N1 = rectF7;
             }
             rectF7.set(rectF);
-            if (z77Var2 != null && (((i3 = z77Var2.D) == 33 || i3 == 35) && rl1Var.Z1 != null)) {
+            if (a87Var2 != null && (((i3 = a87Var2.D) == 33 || i3 == 35) && rl1Var.Z1 != null)) {
                 float[] fArr = rl1Var.n2;
                 Arrays.fill(fArr, gl.M(16.0f));
                 float M15 = gl.M(f2);
@@ -1090,9 +1090,9 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
         float f5 = 4.0f;
         if (S()) {
             canvas2.save();
-            vza vzaVar = this.I0;
-            float width = (getWidth() - vzaVar.T.f) / 2.0f;
-            if (vzaVar.p) {
+            yza yzaVar = this.I0;
+            float width = (getWidth() - yzaVar.T.f) / 2.0f;
+            if (yzaVar.p) {
                 M = gl.M(4.0f);
             } else {
                 M = gl.M(16.0f) + this.T + this.P;
@@ -1102,24 +1102,24 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
             canvas2.restore();
         }
         canvas2.restore();
-        d3c d3cVar = this.o0;
-        vsb vsbVar = this.h1;
-        if (d3cVar != null) {
+        g3c g3cVar = this.o0;
+        ysb ysbVar = this.h1;
+        if (g3cVar != null) {
             float alpha = getAlpha();
-            if (vsbVar != null) {
-                vsbVar.c(this.v0, this.u0 + 0.0f, getMeasuredWidth(), this.w0);
+            if (ysbVar != null) {
+                ysbVar.c(this.v0, this.u0 + 0.0f, getMeasuredWidth(), this.w0);
             } else {
-                zsb.q(this.v0, this.u0 + 0.0f, getMeasuredWidth(), this.w0);
+                ctb.q(this.v0, this.u0 + 0.0f, getMeasuredWidth(), this.w0);
             }
             this.o0.c(canvas, getWidth(), this.k0, 0.0f, 1.0f, alpha, this.n0);
             canvas2 = canvas;
         }
         ArrayList arrayList = this.Y1;
         if (arrayList != null && !arrayList.isEmpty()) {
-            if (vsbVar != null) {
-                vsbVar.c(this.v0, this.u0 + gl.M(4.0f), getMeasuredWidth(), this.w0);
+            if (ysbVar != null) {
+                ysbVar.c(this.v0, this.u0 + gl.M(4.0f), getMeasuredWidth(), this.w0);
             } else {
-                zsb.q(this.v0, this.u0 + gl.M(4.0f), getMeasuredWidth(), this.w0);
+                ctb.q(this.v0, this.u0 + gl.M(4.0f), getMeasuredWidth(), this.w0);
             }
             float width2 = (getWidth() - this.j1) / 2.0f;
             float M2 = gl.M(4.0f) + gl.M(4.0f) + this.T + this.P + this.f;
@@ -1140,14 +1140,14 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
                     f = f5;
                 }
                 float[] fArr = this.o2;
-                Arrays.fill(fArr, gl.M(Math.min(6.75f, sja.U0)));
+                Arrays.fill(fArr, gl.M(Math.min(6.75f, vja.U0)));
                 if ((hp0Var.g & 9) == 9) {
-                    float M5 = gl.M(sja.U0);
+                    float M5 = gl.M(vja.U0);
                     fArr[7] = M5;
                     fArr[6] = M5;
                 }
                 if ((hp0Var.g & 10) == 10) {
-                    float M6 = gl.M(sja.U0);
+                    float M6 = gl.M(vja.U0);
                     fArr[5] = M6;
                     fArr[4] = M6;
                 }
@@ -1155,7 +1155,7 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
                 this.p2.addRoundRect(rectF, fArr, Path.Direction.CW);
                 canvas2.drawPath(this.p2, P("paintChatActionBackground"));
                 if (R()) {
-                    canvas2.drawPath(this.p2, zsb.h2);
+                    canvas2.drawPath(this.p2, ctb.h2);
                 }
                 canvas2.save();
                 canvas2.clipPath(this.p2);
@@ -1199,14 +1199,14 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
                     f2 = f4;
                 }
                 hp0Var.h.p = Math.max(1, (((int) M3) - gl.M(15.0f)) - i);
-                ppb ppbVar = hp0Var.h;
+                spb spbVar = hp0Var.h;
                 float M7 = (gl.M(40.0f) / f2) + M2;
                 if (hp0Var.m) {
                     f3 = 0.5f;
                 } else {
                     f3 = 1.0f;
                 }
-                ppbVar.f(canvas2, z, M7, f3);
+                spbVar.f(canvas2, z, M7, f3);
                 canvas2.restore();
                 canvas2.restore();
                 i4++;
@@ -1239,17 +1239,17 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
             f = 1.0f;
         }
         if (f > 0.0f) {
-            vsb vsbVar = this.h1;
-            if (vsbVar != null) {
-                vsbVar.c(this.v0, this.u0 + gl.M(4.0f), getMeasuredWidth(), this.w0);
+            ysb ysbVar = this.h1;
+            if (ysbVar != null) {
+                ysbVar.c(this.v0, this.u0 + gl.M(4.0f), getMeasuredWidth(), this.w0);
             } else {
-                zsb.q(this.v0, this.u0 + gl.M(4.0f), getMeasuredWidth(), this.w0);
+                ctb.q(this.v0, this.u0 + gl.M(4.0f), getMeasuredWidth(), this.w0);
             }
-            z77 z77Var = this.Q0;
-            if (z77Var != null && z77Var.N5()) {
-                l99 l99Var = this.F0;
-                l99Var.getClass();
-                l99Var.a = 1.0f;
+            a87 a87Var = this.Q0;
+            if (a87Var != null && a87Var.N5()) {
+                n99 n99Var = this.F0;
+                n99Var.getClass();
+                n99Var.a = 1.0f;
                 int i = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
                 if (i < 0) {
                     canvas2 = canvas;
@@ -1261,7 +1261,7 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
                 if (ql1Var.b) {
                     f2 = ql1Var.c;
                 }
-                l99Var.d(canvas2, f2, num);
+                n99Var.d(canvas2, f2, num);
                 if (i < 0) {
                     canvas2.restore();
                 }
@@ -1283,13 +1283,13 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
     @Override
     public final void N(String str) {
         TLRPC.PhotoSize photoSize;
-        z77 z77Var = this.Q0;
-        if (z77Var != null && z77Var.D == 11) {
-            int size = z77Var.p0.size();
+        a87 a87Var = this.Q0;
+        if (a87Var != null && a87Var.D == 11) {
+            int size = a87Var.p0.size();
             int i = 0;
             while (true) {
                 if (i < size) {
-                    photoSize = (TLRPC.PhotoSize) z77Var.p0.get(i);
+                    photoSize = (TLRPC.PhotoSize) a87Var.p0.get(i);
                     if (photoSize instanceof TLRPC.TL_photoStrippedSize) {
                         break;
                     }
@@ -1299,21 +1299,21 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
                     break;
                 }
             }
-            this.J.Z(this.y0, "g", iq5.f(photoSize, z77Var.n0), "50_50_b", this.M, 0L, null, z77Var, 1);
-            sr3.q(this.I).v(this);
+            this.J.Z(this.y0, "g", jq5.f(photoSize, a87Var.n0), "50_50_b", this.M, 0L, null, a87Var, 1);
+            tr3.q(this.I).v(this);
         }
     }
 
-    public final int O(z77 z77Var) {
+    public final int O(a87 a87Var) {
         int i;
         int i2 = this.i1;
-        int i3 = z77Var.D;
+        int i3 = a87Var.D;
         if (i3 == 37) {
             i2 = gl.M(52.0f);
         } else if (i3 == 21 || X()) {
             i2 = gl.M(78.0f);
         }
-        if (!W() && (i = z77Var.D) != 34 && i != 35) {
+        if (!W() && (i = a87Var.D) != 34 && i != 35) {
             return i2;
         }
         return 0;
@@ -1321,29 +1321,29 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
 
     public Paint P(String str) {
         Paint paint;
-        vsb vsbVar = this.h1;
-        if (vsbVar != null) {
-            paint = vsbVar.e(str);
+        ysb ysbVar = this.h1;
+        if (ysbVar != null) {
+            paint = ysbVar.e(str);
         } else {
             paint = null;
         }
         if (paint != null) {
             return paint;
         }
-        return zsb.T0(str);
+        return ctb.T0(str);
     }
 
-    public final float Q(z77 z77Var) {
+    public final float Q(a87 a87Var) {
         fg7 s1;
         String str;
-        if (z77Var != null) {
+        if (a87Var != null) {
             try {
-                if (z77Var.D == 22 && (str = (s1 = fg7.s1(this.I)).J2) != null && TextUtils.equals(z77Var.k.action.wallpaper.uploadingImage, str)) {
+                if (a87Var.D == 22 && (str = (s1 = fg7.s1(this.I)).J2) != null && TextUtils.equals(a87Var.k.action.wallpaper.uploadingImage, str)) {
                     return s1.K2.r;
                 }
                 return 1.0f;
             } catch (Exception e) {
-                zd4.g(e, true);
+                ae4.g(e, true);
                 return 1.0f;
             }
         }
@@ -1352,13 +1352,13 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
 
     public final boolean R() {
         if (this.W0 == null) {
-            vsb vsbVar = this.h1;
-            if (vsbVar != null) {
-                if (vsbVar.h()) {
+            ysb ysbVar = this.h1;
+            if (ysbVar != null) {
+                if (ysbVar.h()) {
                     return true;
                 }
                 return false;
-            } else if (zsb.b1()) {
+            } else if (ctb.b1()) {
                 return true;
             } else {
                 return false;
@@ -1368,8 +1368,8 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
     }
 
     public final boolean S() {
-        vza vzaVar = this.I0;
-        if (vzaVar != null && vzaVar.Q != null) {
+        yza yzaVar = this.I0;
+        if (yzaVar != null && yzaVar.Q != null) {
             return true;
         }
         return false;
@@ -1377,8 +1377,8 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
 
     public final boolean T() {
         TLRPC.Message message;
-        z77 z77Var = this.Q0;
-        if (z77Var != null && (message = z77Var.k) != null && (message.action instanceof TLRPC.TL_messageActionGramTransfer)) {
+        a87 a87Var = this.Q0;
+        if (a87Var != null && (message = a87Var.k) != null && (message.action instanceof TLRPC.TL_messageActionGramTransfer)) {
             return true;
         }
         return false;
@@ -1393,9 +1393,9 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
         }
     }
 
-    public final boolean V(z77 z77Var) {
-        if (z77Var != null) {
-            int i = z77Var.D;
+    public final boolean V(a87 a87Var) {
+        if (a87Var != null) {
+            int i = a87Var.D;
             if (i == 30 || i == 18 || i == 25 || X()) {
                 return true;
             }
@@ -1406,17 +1406,17 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
 
     public final boolean W() {
         TLRPC.Message message;
-        z77 z77Var = this.Q0;
-        if (z77Var != null && (message = z77Var.k) != null && (message.action instanceof TLRPC.TL_messageActionSuggestedPostApproval)) {
+        a87 a87Var = this.Q0;
+        if (a87Var != null && (message = a87Var.k) != null && (message.action instanceof TLRPC.TL_messageActionSuggestedPostApproval)) {
             return true;
         }
         return false;
     }
 
     public final boolean X() {
-        z77 z77Var;
+        a87 a87Var;
         int i;
-        if (!S() && this.P0 == null && (i = (z77Var = this.Q0).D) != 31 && i != 37 && i != 33 && i != 35 && i != 34 && i != 21 && i != 22 && !z77Var.y4()) {
+        if (!S() && this.P0 == null && (i = (a87Var = this.Q0).D) != 31 && i != 37 && i != 33 && i != 35 && i != 34 && i != 21 && i != 22 && !a87Var.y4()) {
             TLRPC.Message message = this.Q0.k;
             if (message != null) {
                 TLRPC.MessageAction messageAction = message.action;
@@ -1434,12 +1434,12 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
     }
 
     public final boolean Y() {
-        z77 z77Var = this.Q0;
-        if (z77Var != null) {
-            TLRPC.Message message = z77Var.k;
+        a87 a87Var = this.Q0;
+        if (a87Var != null) {
+            TLRPC.Message message = a87Var.k;
             TLRPC.MessageAction messageAction = message.action;
             if (((messageAction instanceof TLRPC.TL_messageActionGiftCode) || (messageAction instanceof TLRPC.TL_messageActionGiftStars)) && (message.from_id instanceof TLRPC.TL_peerUser)) {
-                return lgc.D(fg7.s1(this.I).X1(Long.valueOf(this.Q0.k.from_id.user_id)));
+                return ogc.D(fg7.s1(this.I).X1(Long.valueOf(this.Q0.k.from_id.user_id)));
             }
             return false;
         }
@@ -1455,10 +1455,10 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
         TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer = this.c2;
         if (tL_messageActionStarGiftOnchainOffer != null && this.d2) {
             long j = tL_messageActionStarGiftOnchainOffer.offer_id;
-            Long l = (Long) zw7.a.get(Long.valueOf(j));
-            if (l == null || l.longValue() <= SystemClock.elapsedRealtime() || !zw7.b.contains(Long.valueOf(j))) {
+            Long l = (Long) cx7.a.get(Long.valueOf(j));
+            if (l == null || l.longValue() <= SystemClock.elapsedRealtime() || !cx7.b.contains(Long.valueOf(j))) {
                 int i = this.I;
-                if (zw7.k(i, j) || zw7.m(i, j)) {
+                if (cx7.k(i, j) || cx7.m(i, j)) {
                     return true;
                 }
                 return false;
@@ -1477,18 +1477,18 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
     }
 
     public final CharSequence c0(SpannableStringBuilder spannableStringBuilder, TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer) {
-        HashMap hashMap = zw7.a;
+        HashMap hashMap = cx7.a;
         CharSequence charSequence = null;
         if (tL_messageActionStarGiftOnchainOffer.settled && !tL_messageActionStarGiftOnchainOffer.accepted) {
-            charSequence = ue6.M0(2131749512, null);
+            charSequence = ve6.M0(2131749512, null);
         } else if (!tL_messageActionStarGiftOnchainOffer.accepted && !tL_messageActionStarGiftOnchainOffer.declined) {
             if (tL_messageActionStarGiftOnchainOffer.cancelled) {
-                charSequence = ue6.M0(2131749511, null);
+                charSequence = ve6.M0(2131749511, null);
             } else if (tL_messageActionStarGiftOnchainOffer.cancelling) {
-                charSequence = ue6.M0(2131749516, null);
+                charSequence = ve6.M0(2131749516, null);
             } else {
                 int max = Math.max(0, tL_messageActionStarGiftOnchainOffer.expires_at - ConnectionsManager.getInstance(this.I).getCurrentTime());
-                charSequence = tL_messageActionStarGiftOnchainOffer.expired ? ue6.M0(2131749514, null) : max == 0 ? ue6.M0(2131749513, null) : gl.T2(ue6.a0(null, null, 2131749550, String.format(Locale.US, "%02d:%02d:%02d", Integer.valueOf(max / 3600), Integer.valueOf((max / 60) % 60), Integer.valueOf(max % 60))));
+                charSequence = tL_messageActionStarGiftOnchainOffer.expired ? ve6.M0(2131749514, null) : max == 0 ? ve6.M0(2131749513, null) : gl.T2(ve6.a0(null, null, 2131749550, String.format(Locale.US, "%02d:%02d:%02d", Integer.valueOf(max / 3600), Integer.valueOf((max / 60) % 60), Integer.valueOf(max % 60))));
             }
         }
         if (charSequence == null) {
@@ -1509,10 +1509,10 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
             }
             if (url.startsWith("topic")) {
                 URLSpan uRLSpan = this.y;
-                if (uRLSpan instanceof gdc) {
-                    TLObject tLObject = ((gdc) uRLSpan).c;
+                if (uRLSpan instanceof jdc) {
+                    TLObject tLObject = ((jdc) uRLSpan).c;
                     if (tLObject instanceof TLRPC.TL_forumTopic) {
-                        qq4.n(this.g1.w(), -this.g1.a(), (TLRPC.TL_forumTopic) tLObject, 0);
+                        rq4.n(this.g1.w(), -this.g1.a(), (TLRPC.TL_forumTopic) tLObject, 0);
                         return;
                     }
                     return;
@@ -1520,8 +1520,8 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
             }
             if (url.startsWith("invite")) {
                 URLSpan uRLSpan2 = this.y;
-                if (uRLSpan2 instanceof gdc) {
-                    TLObject tLObject2 = ((gdc) uRLSpan2).c;
+                if (uRLSpan2 instanceof jdc) {
+                    TLObject tLObject2 = ((jdc) uRLSpan2).c;
                     if (tLObject2 instanceof TLRPC.TL_chatInviteExported) {
                         this.g1.x((TLRPC.TL_chatInviteExported) tLObject2);
                         return;
@@ -1541,27 +1541,27 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        z77 z77Var;
-        if (i == kr7.m1) {
+        a87 a87Var;
+        if (i == nr7.m1) {
             setSpoilersSuppressed(false);
-        } else if (i != kr7.l4 && i != kr7.K3) {
-            if (i == kr7.l1) {
+        } else if (i != nr7.l4 && i != nr7.K3) {
+            if (i == nr7.l1) {
                 setSpoilersSuppressed(true);
-            } else if (i != kr7.X2 && i != kr7.G3 && i != kr7.Y2) {
-                if (i == kr7.y0) {
-                    if (Objects.equals(objArr[0], yfc.h(this.I).c0) && (z77Var = this.Q0) != null) {
-                        i0(z77Var, true);
+            } else if (i != nr7.X2 && i != nr7.G3 && i != nr7.Y2) {
+                if (i == nr7.y0) {
+                    if (Objects.equals(objArr[0], bgc.h(this.I).c0) && (a87Var = this.Q0) != null) {
+                        i0(a87Var, true);
                     }
-                } else if (i == kr7.c4 && T()) {
+                } else if (i == nr7.c4 && T()) {
                     this.s2 = null;
                     this.W = 0;
                     requestLayout();
                     invalidate();
                 }
             } else {
-                z77 z77Var2 = this.Q0;
-                if (z77Var2 != null) {
-                    i0(z77Var2, true);
+                a87 a87Var2 = this.Q0;
+                if (a87Var2 != null) {
+                    i0(a87Var2, true);
                 }
             }
         } else {
@@ -1584,13 +1584,13 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
 
     public final void e0() {
         TLRPC.TL_premiumGiftOption tL_premiumGiftOption = new TLRPC.TL_premiumGiftOption();
-        z77 z77Var = this.Q0;
-        TLRPC.MessageAction messageAction = z77Var.k.action;
+        a87 a87Var = this.Q0;
+        TLRPC.MessageAction messageAction = a87Var.k.action;
         tL_premiumGiftOption.amount = messageAction.amount;
         tL_premiumGiftOption.months = messageAction.months;
         tL_premiumGiftOption.currency = messageAction.currency;
         String str = null;
-        if (z77Var != null && (messageAction instanceof TLRPC.TL_messageActionGiftCode) && !Y()) {
+        if (a87Var != null && (messageAction instanceof TLRPC.TL_messageActionGiftCode) && !Y()) {
             str = ((TLRPC.TL_messageActionGiftCode) this.Q0.k.action).slug;
         }
         if (this.g1 != null) {
@@ -1600,11 +1600,11 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
 
     public final void f0() {
         TLRPC.Message message;
-        z77 z77Var = this.Q0;
-        if (z77Var != null && (message = z77Var.k) != null) {
+        a87 a87Var = this.Q0;
+        if (a87Var != null && (message = a87Var.k) != null) {
             TLRPC.MessageAction messageAction = message.action;
             boolean z = messageAction instanceof TLRPC.TL_messageActionGiftStars;
-            obb obbVar = this.e0;
+            qbb qbbVar = this.e0;
             if (z) {
                 Context context = getContext();
                 TLRPC.Message message2 = this.Q0.k;
@@ -1612,7 +1612,7 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
                 TLRPC.Peer peer = message2.from_id;
                 TLRPC.Peer peer2 = message2.peer_id;
                 TLRPC.TL_messageActionGiftStars tL_messageActionGiftStars = (TLRPC.TL_messageActionGiftStars) message2.action;
-                vsb vsbVar = obbVar.J;
+                ysb ysbVar = qbbVar.J;
                 TL_stars.StarsTransaction starsTransaction = new TL_stars.StarsTransaction();
                 starsTransaction.title = null;
                 starsTransaction.description = null;
@@ -1626,7 +1626,7 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
                 starsTransaction.gift = true;
                 starsTransaction.sent_by = peer;
                 starsTransaction.received_by = peer2;
-                i4b.k1(context, false, 0L, this.I, starsTransaction, vsbVar);
+                l4b.k1(context, false, 0L, this.I, starsTransaction, ysbVar);
             } else if (messageAction instanceof TLRPC.TL_messageActionPrizeStars) {
                 Context context2 = getContext();
                 TLRPC.Message message3 = this.Q0.k;
@@ -1634,7 +1634,7 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
                 TLRPC.Peer peer3 = message3.from_id;
                 TLRPC.Peer peer4 = message3.peer_id;
                 TLRPC.TL_messageActionPrizeStars tL_messageActionPrizeStars = (TLRPC.TL_messageActionPrizeStars) message3.action;
-                vsb vsbVar2 = obbVar.J;
+                ysb ysbVar2 = qbbVar.J;
                 TL_stars.StarsTransaction starsTransaction2 = new TL_stars.StarsTransaction();
                 starsTransaction2.title = null;
                 starsTransaction2.description = null;
@@ -1650,7 +1650,7 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
                 starsTransaction2.giveaway_post_id = tL_messageActionPrizeStars.giveaway_msg_id;
                 starsTransaction2.sent_by = peer3;
                 starsTransaction2.received_by = peer4;
-                i4b.k1(context2, false, 0L, this.I, starsTransaction2, vsbVar2);
+                l4b.k1(context2, false, 0L, this.I, starsTransaction2, ysbVar2);
             } else if (messageAction instanceof TLRPC.TL_messageActionGiftTon) {
                 Context context3 = getContext();
                 TLRPC.Message message4 = this.Q0.k;
@@ -1658,7 +1658,7 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
                 TLRPC.Peer peer5 = message4.from_id;
                 TLRPC.Peer peer6 = message4.peer_id;
                 TLRPC.TL_messageActionGiftTon tL_messageActionGiftTon = (TLRPC.TL_messageActionGiftTon) message4.action;
-                vsb vsbVar3 = obbVar.J;
+                ysb ysbVar3 = qbbVar.J;
                 TL_stars.StarsTransaction starsTransaction3 = new TL_stars.StarsTransaction();
                 starsTransaction3.title = null;
                 starsTransaction3.description = null;
@@ -1674,12 +1674,12 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
                 starsTransaction3.gift = true;
                 starsTransaction3.sent_by = peer5;
                 starsTransaction3.received_by = peer6;
-                i4b.k1(context3, false, 0L, this.I, starsTransaction3, vsbVar3);
+                l4b.k1(context3, false, 0L, this.I, starsTransaction3, ysbVar3);
             } else if (messageAction instanceof TLRPC.TL_messageActionStarGift) {
                 if (!((TLRPC.TL_messageActionStarGift) messageAction).forceIn) {
-                    tza tzaVar = new tza(getContext(), this.I, z77.B0(this.Q0.k), this.h1, null);
-                    tzaVar.g2(this.Q0, null);
-                    tzaVar.show();
+                    wza wzaVar = new wza(getContext(), this.I, a87.B0(this.Q0.k), this.h1, null);
+                    wzaVar.g2(this.Q0, null);
+                    wzaVar.show();
                 }
             } else if (messageAction instanceof TLRPC.TL_messageActionStarGiftUnique) {
                 if (((TLRPC.TL_messageActionStarGiftUnique) messageAction).gift.burned) {
@@ -1690,17 +1690,17 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
                     }
                     return;
                 }
-                tza tzaVar2 = new tza(getContext(), this.I, z77.B0(this.Q0.k), this.h1, null);
-                tzaVar2.g2(this.Q0, null);
-                tzaVar2.show();
+                wza wzaVar2 = new wza(getContext(), this.I, a87.B0(this.Q0.k), this.h1, null);
+                wzaVar2.g2(this.Q0, null);
+                wzaVar2.show();
             } else if (messageAction instanceof TLRPC.TL_messageActionSetChatTheme) {
                 TLRPC.ChatTheme chatTheme = ((TLRPC.TL_messageActionSetChatTheme) messageAction).theme;
                 if (chatTheme instanceof TLRPC.TL_chatThemeUniqueGift) {
                     TL_stars.StarGift starGift = ((TLRPC.TL_chatThemeUniqueGift) chatTheme).gift;
                     if (starGift instanceof TL_stars.TL_starGiftUnique) {
-                        tza tzaVar3 = new tza(getContext(), this.I, 0L, this.h1, null);
-                        tzaVar3.h2(starGift.slug, (TL_stars.TL_starGiftUnique) starGift, null);
-                        tzaVar3.show();
+                        wza wzaVar3 = new wza(getContext(), this.I, 0L, this.h1, null);
+                        wzaVar3.h2(starGift.slug, (TL_stars.TL_starGiftUnique) starGift, null);
+                        wzaVar3.show();
                     }
                 }
             }
@@ -1711,32 +1711,32 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
         if (T() && !this.Q0.O3() && !this.Q0.k.premiumEffectWasPlayed) {
             float y = getY() + getPaddingTop() + getWalletActionTop();
             if (y >= f && y + gl.M(140.0f) <= f2) {
-                duc ducVar = this.J0;
-                o69 o69Var = ducVar.l;
-                if (ducVar.i0 && ducVar.j0 == null) {
-                    ducVar.i0 = false;
-                    ducVar.k0 = un1Var;
-                    ducVar.K.e(true, 0.0f);
-                    ducVar.M = false;
-                    ducVar.N = 0L;
-                    ducVar.b();
-                    ducVar.g();
-                    ducVar.t = 18.0f;
-                    ducVar.u.f();
-                    o69Var.O(true, 0.0f);
-                    o69Var.start();
-                    ducVar.H = true;
-                    float f3 = ducVar.R;
+                guc gucVar = this.J0;
+                r69 r69Var = gucVar.l;
+                if (gucVar.i0 && gucVar.j0 == null) {
+                    gucVar.i0 = false;
+                    gucVar.k0 = un1Var;
+                    gucVar.K.e(true, 0.0f);
+                    gucVar.M = false;
+                    gucVar.N = 0L;
+                    gucVar.b();
+                    gucVar.g();
+                    gucVar.t = 18.0f;
+                    gucVar.u.f();
+                    r69Var.O(true, 0.0f);
+                    r69Var.start();
+                    gucVar.H = true;
+                    float f3 = gucVar.R;
                     ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                    ducVar.j0 = ofFloat;
+                    gucVar.j0 = ofFloat;
                     ofFloat.setDuration(2400L);
-                    ducVar.j0.setInterpolator(q53.h);
-                    ducVar.j0.addUpdateListener(new en1(ducVar, f3, (byte) 8));
-                    ducVar.j0.addListener(new neb(ducVar, (byte) 26));
-                    ducVar.j0.start();
-                    ducVar.a.invalidate();
+                    gucVar.j0.setInterpolator(q53.h);
+                    gucVar.j0.addUpdateListener(new en1(gucVar, f3, (byte) 8));
+                    gucVar.j0.addListener(new qeb(gucVar, (byte) 26));
+                    gucVar.j0.start();
+                    gucVar.a.invalidate();
                     this.Q0.k.premiumEffectWasPlayed = true;
-                    ui7.a0(this.I).Z1(z77.B0(this.Q0.k), this.Q0.k);
+                    vi7.a0(this.I).Z1(a87.B0(this.Q0.k), this.Q0.k);
                     return true;
                 }
             }
@@ -1757,7 +1757,7 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
             }
             return Math.min(this.b1, width);
         } else if (V(this.Q0)) {
-            return vo8.g(getWidth(), this.j1, 2, this.k0 / 2);
+            return yo8.g(getWidth(), this.j1, 2, this.k0 / 2);
         } else {
             int i = this.b1;
             ImageReceiver imageReceiver = this.J;
@@ -1793,7 +1793,7 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
         return 0.0f;
     }
 
-    public r77 getCurrentPosition() {
+    public s77 getCurrentPosition() {
         return null;
     }
 
@@ -1827,7 +1827,7 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
     }
 
     @Override
-    public z77 getMessageObject() {
+    public a87 getMessageObject() {
         return this.Q0;
     }
 
@@ -1840,7 +1840,7 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
         return this.J;
     }
 
-    public l99 getReactionsLayout() {
+    public n99 getReactionsLayout() {
         return this.F0;
     }
 
@@ -1863,12 +1863,12 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
         if (i2 != i && i2 / 3600 != i / 3600) {
             if (z) {
                 if (i == 2147483646) {
-                    u = ue6.M0(2131748238, "MessageScheduledUntilOnline");
+                    u = ve6.M0(2131748238, "MessageScheduledUntilOnline");
                 } else {
-                    u = ue6.a0("MessageScheduledOn", null, 2131748274, ue6.u(i, false));
+                    u = ve6.a0("MessageScheduledOn", null, 2131748274, ve6.u(i, false));
                 }
             } else {
-                u = ue6.u(i, false);
+                u = ve6.u(i, false);
             }
             this.R0 = i;
             CharSequence charSequence = this.S0;
@@ -1880,8 +1880,8 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
         }
     }
 
-    public final void i0(defpackage.z77 r37, boolean r38) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rl1.i0(z77, boolean):void");
+    public final void i0(defpackage.a87 r37, boolean r38) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rl1.i0(a87, boolean):void");
     }
 
     @Override
@@ -1922,7 +1922,7 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
             boolean z = this.f2;
             if (a0 != z) {
                 this.f2 = !z;
-                final z77 z77Var = this.Q0;
+                final a87 a87Var = this.Q0;
                 post(new Runnable(this) {
                     public final rl1 b;
 
@@ -1933,19 +1933,19 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
                     @Override
                     public final void run() {
                         byte b = r3;
-                        z77 z77Var2 = z77Var;
+                        a87 a87Var2 = a87Var;
                         rl1 rl1Var = this.b;
                         switch (b) {
                             case 0:
-                                if (rl1Var.Q0 == z77Var2) {
-                                    rl1Var.i0(z77Var2, true);
+                                if (rl1Var.Q0 == a87Var2) {
+                                    rl1Var.i0(a87Var2, true);
                                     rl1Var.requestLayout();
                                     return;
                                 }
                                 return;
                             default:
-                                if (rl1Var.Q0 == z77Var2) {
-                                    rl1Var.i0(z77Var2, true);
+                                if (rl1Var.Q0 == a87Var2) {
+                                    rl1Var.i0(a87Var2, true);
                                     rl1Var.requestLayout();
                                     return;
                                 }
@@ -1957,7 +1957,7 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
         }
         TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer = this.c2;
         if (tL_messageActionStarGiftOnchainOffer != null && this.d2 && this.Q0 != null && this.t1 != null) {
-            HashMap hashMap = zw7.a;
+            HashMap hashMap = cx7.a;
             int i = tL_messageActionStarGiftOnchainOffer.expires_at;
             int i2 = this.I;
             int max = Math.max(0, i - ConnectionsManager.getInstance(i2).getCurrentTime());
@@ -1965,8 +1965,8 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
             if (max <= 0) {
                 if (i3 != 0) {
                     this.e2 = 0;
-                    this.d2 = zw7.i(i2, this.c2);
-                    final z77 z77Var2 = this.Q0;
+                    this.d2 = cx7.i(i2, this.c2);
+                    final a87 a87Var2 = this.Q0;
                     post(new Runnable(this) {
                         public final rl1 b;
 
@@ -1977,19 +1977,19 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
                         @Override
                         public final void run() {
                             byte b = r3;
-                            z77 z77Var22 = z77Var2;
+                            a87 a87Var22 = a87Var2;
                             rl1 rl1Var = this.b;
                             switch (b) {
                                 case 0:
-                                    if (rl1Var.Q0 == z77Var22) {
-                                        rl1Var.i0(z77Var22, true);
+                                    if (rl1Var.Q0 == a87Var22) {
+                                        rl1Var.i0(a87Var22, true);
                                         rl1Var.requestLayout();
                                         return;
                                     }
                                     return;
                                 default:
-                                    if (rl1Var.Q0 == z77Var22) {
-                                        rl1Var.i0(z77Var22, true);
+                                    if (rl1Var.Q0 == a87Var22) {
+                                        rl1Var.i0(a87Var22, true);
                                         rl1Var.requestLayout();
                                         return;
                                     }
@@ -2003,7 +2003,7 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
             }
             if (max != i3) {
                 this.e2 = max;
-                this.t1.a(this.t1.c, this.G1, c0(zw7.d(this.c2), this.c2));
+                this.t1.a(this.t1.c, this.G1, c0(cx7.d(this.c2), this.c2));
             }
             postInvalidateDelayed(1016 - (System.currentTimeMillis() % 1000));
         }
@@ -2055,34 +2055,34 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
             pl1Var.h = gm.update(0, (View) pl1Var.i, false, pl1Var.h, pl1Var.d);
         }
         int i = this.I;
-        kr7.f(i).b(this, kr7.X2);
-        kr7.f(i).b(this, kr7.Y2);
-        kr7.f(i).b(this, kr7.G3);
-        kr7.f(i).b(this, kr7.y0);
-        kr7.f(i).b(this, kr7.c4);
-        kr7.e().b(this, kr7.l4);
-        kr7.e().b(this, kr7.K3);
-        z77 z77Var = this.Q0;
-        if (z77Var != null && z77Var.D == 21) {
-            i0(z77Var, true);
+        nr7.f(i).b(this, nr7.X2);
+        nr7.f(i).b(this, nr7.Y2);
+        nr7.f(i).b(this, nr7.G3);
+        nr7.f(i).b(this, nr7.y0);
+        nr7.f(i).b(this, nr7.c4);
+        nr7.e().b(this, nr7.l4);
+        nr7.e().b(this, nr7.K3);
+        a87 a87Var = this.Q0;
+        if (a87Var != null && a87Var.D == 21) {
+            i0(a87Var, true);
         }
-        vza vzaVar = this.I0;
-        if (vzaVar != null) {
-            vzaVar.a();
+        yza yzaVar = this.I0;
+        if (yzaVar != null) {
+            yzaVar.a();
         }
-        l99 l99Var = this.F0;
-        ArrayList arrayList = l99Var.s;
-        l99Var.D = true;
+        n99 n99Var = this.F0;
+        ArrayList arrayList = n99Var.s;
+        n99Var.D = true;
         for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            ((i99) arrayList.get(i2)).a();
+            ((k99) arrayList.get(i2)).a();
         }
-        d3c d3cVar = this.o0;
-        if (d3cVar != null) {
-            d3cVar.a();
+        g3c g3cVar = this.o0;
+        if (g3cVar != null) {
+            g3cVar.a();
         }
-        ujb ujbVar = this.P0;
-        if (ujbVar != null) {
-            ujbVar.d.M(ujbVar.b);
+        xjb xjbVar = this.P0;
+        if (xjbVar != null) {
+            xjbVar.d.M(xjbVar.b);
         }
     }
 
@@ -2091,7 +2091,7 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
         super.onDetachedFromWindow();
         this.j2 = false;
         int i = this.I;
-        sr3.q(i).v(this);
+        tr3.q(i).v(this);
         this.J.K();
         setStarsPaused(true);
         this.D0 = false;
@@ -2100,33 +2100,33 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
         if (pl1Var != null) {
             gm.release(pl1Var.i, pl1Var.h);
         }
-        kr7.f(i).n(this, kr7.X2);
-        kr7.f(i).n(this, kr7.Y2);
-        kr7.f(i).n(this, kr7.G3);
-        kr7.f(i).n(this, kr7.y0);
-        kr7.f(i).n(this, kr7.c4);
-        kr7.e().n(this, kr7.l4);
-        kr7.e().n(this, kr7.K3);
+        nr7.f(i).n(this, nr7.X2);
+        nr7.f(i).n(this, nr7.Y2);
+        nr7.f(i).n(this, nr7.G3);
+        nr7.f(i).n(this, nr7.y0);
+        nr7.f(i).n(this, nr7.c4);
+        nr7.e().n(this, nr7.l4);
+        nr7.e().n(this, nr7.K3);
         this.e0.g();
         this.x2.a = false;
-        vza vzaVar = this.I0;
-        if (vzaVar != null) {
-            vzaVar.S = false;
-            vzaVar.d.K();
-            vzaVar.e.b();
-            wy4 wy4Var = vzaVar.y;
-            wy4Var.d.K();
-            gm.release((View) null, wy4Var.q);
-            wy4Var.q = null;
+        yza yzaVar = this.I0;
+        if (yzaVar != null) {
+            yzaVar.S = false;
+            yzaVar.d.K();
+            yzaVar.e.b();
+            xy4 xy4Var = yzaVar.y;
+            xy4Var.d.K();
+            gm.release((View) null, xy4Var.q);
+            xy4Var.q = null;
         }
         this.F0.p();
-        d3c d3cVar = this.o0;
-        if (d3cVar != null) {
-            d3cVar.b();
+        g3c g3cVar = this.o0;
+        if (g3cVar != null) {
+            g3cVar.b();
         }
-        ujb ujbVar = this.P0;
-        if (ujbVar != null) {
-            ujbVar.d.M(null);
+        xjb xjbVar = this.P0;
+        if (xjbVar != null) {
+            xjbVar.d.M(null);
         }
     }
 
@@ -2140,8 +2140,8 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
         CharSequence charSequence;
         CharacterStyle[] characterStyleArr;
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        z77 z77Var = this.Q0;
-        if (TextUtils.isEmpty(this.S0) && z77Var == null) {
+        a87 a87Var = this.Q0;
+        if (TextUtils.isEmpty(this.S0) && a87Var == null) {
             return;
         }
         SpannableStringBuilder spannableStringBuilder = this.s2;
@@ -2149,7 +2149,7 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
             if (!TextUtils.isEmpty(this.S0)) {
                 charSequence = this.S0;
             } else {
-                charSequence = z77Var.v;
+                charSequence = a87Var.v;
             }
             spannableStringBuilder = new SpannableStringBuilder(charSequence);
             for (CharacterStyle characterStyle : (CharacterStyle[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), ClickableSpan.class)) {
@@ -2170,17 +2170,17 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
 
     @Override
     public void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        cuc cucVar;
+        fuc fucVar;
         RectF rectF = this.p0;
         this.U1.layout((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-        duc ducVar = this.J0;
-        if (ducVar == null) {
-            cucVar = null;
+        guc gucVar = this.J0;
+        if (gucVar == null) {
+            fucVar = null;
         } else {
-            cucVar = ducVar.m;
+            fucVar = gucVar.m;
         }
-        if (cucVar != null) {
-            cucVar.layout(0, 0, gl.M(42.0f), gl.M(42.0f));
+        if (fucVar != null) {
+            fucVar.layout(0, 0, gl.M(42.0f), gl.M(42.0f));
         }
     }
 
@@ -2234,8 +2234,8 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
         this.t2 = z;
     }
 
-    public void setMessageObject(z77 z77Var) {
-        i0(z77Var, false);
+    public void setMessageObject(a87 a87Var) {
+        i0(a87Var, false);
     }
 
     public void setOnActionClickListener(View.OnClickListener onClickListener) {
@@ -2260,9 +2260,9 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
 
     public void setSpoilersSuppressed(boolean z) {
         this.K0 = z;
-        duc ducVar = this.J0;
-        if (ducVar != null) {
-            ducVar.n(z);
+        guc gucVar = this.J0;
+        if (gucVar != null) {
+            gucVar.n(z);
         }
         ArrayList arrayList = this.q0;
         int size = arrayList.size();
@@ -2270,7 +2270,7 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            ((iua) obj).invalidateSelf();
+            ((lua) obj).invalidateSelf();
         }
     }
 
@@ -2296,11 +2296,11 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
         int i2;
         tq0 tq0Var;
         e eVar;
-        z77 z77Var;
+        a87 a87Var;
         TLRPC.Message message;
         int i3;
         e eVar2;
-        z77 z77Var2;
+        a87 a87Var2;
         TLRPC.Message message2;
         int i4;
         TLRPC.Message message3;
@@ -2325,7 +2325,7 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
             float M = gl.M(4.0f) + gl.M(4.0f) + this.T + this.P + this.f;
             float M2 = (this.j1 - gl.M(4.0f)) / 2.0f;
             int action = motionEvent.getAction();
-            vsb vsbVar = this.h1;
+            ysb ysbVar = this.h1;
             if (action == 0) {
                 this.r2 = -1;
                 int i7 = 0;
@@ -2340,7 +2340,7 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
                         this.r2 = i7;
                         U();
                         if (hp0Var.s == null) {
-                            rf0 Y = zsb.Y(zsb.v0(zsb.ed, vsbVar), 6, 6);
+                            rf0 Y = ctb.Y(ctb.v0(ctb.ed, ysbVar), 6, 6);
                             hp0Var.s = Y;
                             Y.setCallback(this);
                         }
@@ -2373,19 +2373,19 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
                                     eVar3 = null;
                                 }
                                 if (eVar3 != null && this.Q0 != null) {
-                                    ij.s0(eVar3, ue6.M0(2131749644, null), gl.T2(ue6.a0(null, null, 2131749645, bh3.s(z77.B0(this.Q0.k)))), ue6.M0(2131749646, null), true, new xj1(this, eVar3, (byte) 2));
+                                    ij.s0(eVar3, ve6.M0(2131749644, null), gl.T2(ve6.a0(null, null, 2131749645, bh3.s(a87.B0(this.Q0.k)))), ve6.M0(2131749646, null), true, new xj1(this, eVar3, (byte) 2));
                                 }
                             } else if (b == 6) {
-                                z77 z77Var3 = this.Q0;
-                                if (z77Var3 != null && (message3 = z77Var3.k) != null) {
+                                a87 a87Var3 = this.Q0;
+                                if (a87Var3 != null && (message3 = a87Var3.k) != null) {
                                     TLRPC.MessageAction messageAction = message3.action;
                                     if (messageAction instanceof TLRPC.TL_messageActionStarGiftPurchaseOffer) {
                                         TLRPC.TL_messageActionStarGiftPurchaseOffer tL_messageActionStarGiftPurchaseOffer = (TLRPC.TL_messageActionStarGiftPurchaseOffer) messageAction;
                                         e Q = LaunchActivity.Q();
                                         Context context2 = getContext();
-                                        long B0 = z77.B0(this.Q0.k);
+                                        long B0 = a87.B0(this.Q0.k);
                                         int e1 = this.Q0.e1();
-                                        int[] iArr = cz4.C1;
+                                        int[] iArr = dz4.C1;
                                         nj n = nj.n(tL_messageActionStarGiftPurchaseOffer.price);
                                         oj ojVar = n.a;
                                         int i8 = this.I;
@@ -2400,7 +2400,7 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
                                         StringBuilder sb = new StringBuilder();
                                         sb.append(starGift.title);
                                         sb.append(" #");
-                                        String m = rw6.m(starGift.num, ',', sb);
+                                        String m = sw6.m(starGift.num, ',', sb);
                                         if (B0 >= 0) {
                                             j = 0;
                                             M0 = fg7.s1(i8).X1(Long.valueOf(B0));
@@ -2419,32 +2419,32 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
                                             context = context2;
                                             z = false;
                                         }
-                                        LinearLayout i9 = jm9.i(context, 1);
-                                        i9.addView(new uya(context, starGift, M0), rxe.t(-1, -2, 48, 0, -4, 0, 0));
+                                        LinearLayout i9 = mm9.i(context, 1);
+                                        i9.addView(new xya(context, starGift, M0), uxe.t(-1, -2, 48, 0, -4, 0, 0));
                                         TextView textView = new TextView(context);
-                                        xtb.X(textView, zsb.j5, vsbVar);
+                                        aub.X(textView, ctb.j5, ysbVar);
                                         textView.setTextSize(1, 16.0f);
                                         if (ojVar == ojVar2) {
-                                            a0 = ue6.a0(null, null, 2131749622, d, bh3.s(B0), str, d2);
+                                            a0 = ve6.a0(null, null, 2131749622, d, bh3.s(B0), str, d2);
                                         } else {
-                                            a0 = ue6.a0(null, null, 2131749621, d, bh3.s(B0), str, d2);
+                                            a0 = ve6.a0(null, null, 2131749621, d, bh3.s(B0), str, d2);
                                         }
                                         textView.setText(gl.T2(a0));
-                                        i9.addView(textView, rxe.t(-1, -2, 48, 24, 4, 24, 4));
+                                        i9.addView(textView, uxe.t(-1, -2, 48, 24, 4, 24, 4));
                                         FrameLayout frameLayout = new FrameLayout(context);
                                         frameLayout.setClipChildren(false);
                                         frameLayout.setClipToPadding(false);
-                                        hob hobVar = new hob(context, vsbVar);
-                                        frameLayout.addView(hobVar, rxe.e(-1, -1, 119));
-                                        tza.U0(hobVar, f2b.i(starGift.attributes, TL_stars.starGiftAttributeModel.class));
-                                        tza.U0(hobVar, f2b.i(starGift.attributes, TL_stars.starGiftAttributeBackdrop.class));
-                                        tza.U0(hobVar, f2b.i(starGift.attributes, TL_stars.starGiftAttributePattern.class));
-                                        i9.addView(frameLayout, rxe.t(-1, -2, 48, 23, 16, 23, 4));
+                                        kob kobVar = new kob(context, ysbVar);
+                                        frameLayout.addView(kobVar, uxe.e(-1, -1, 119));
+                                        wza.U0(kobVar, i2b.i(starGift.attributes, TL_stars.starGiftAttributeModel.class));
+                                        wza.U0(kobVar, i2b.i(starGift.attributes, TL_stars.starGiftAttributeBackdrop.class));
+                                        wza.U0(kobVar, i2b.i(starGift.attributes, TL_stars.starGiftAttributePattern.class));
+                                        i9.addView(frameLayout, uxe.t(-1, -2, 48, 23, 16, 23, 4));
                                         nj k = nj.k(starGift.value_usd_amount / Math.pow(10.0d, ni0.h().g("USD")), ojVar);
                                         if (k.c() > 0.0d && starGift.value_usd_amount > j) {
                                             if (k.b >= j2.b) {
                                                 int round = (int) Math.round((1.0d - (j2.c() / k.c())) * 100.0d);
-                                                T2 = gl.T2(ue6.a0(null, null, 2131749671, pp1.n(round, "%"), starGift.title));
+                                                T2 = gl.T2(ve6.a0(null, null, 2131749671, pp1.n(round, "%"), starGift.title));
                                                 if (round > 10) {
                                                     z2 = true;
                                                 } else {
@@ -2453,7 +2453,7 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
                                                 i5 = 1;
                                             } else {
                                                 i5 = 1;
-                                                T2 = gl.T2(ue6.a0(null, null, 2131749674, pp1.n((int) Math.round(((j2.c() / k.c()) - 1.0d) * 100.0d), "%"), starGift.title));
+                                                T2 = gl.T2(ve6.a0(null, null, 2131749674, pp1.n((int) Math.round(((j2.c() / k.c()) - 1.0d) * 100.0d), "%"), starGift.title));
                                                 z2 = false;
                                             }
                                             TextView textView2 = new TextView(context);
@@ -2461,17 +2461,17 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
                                             textView2.setGravity(17);
                                             textView2.setText(T2);
                                             if (z2) {
-                                                i6 = zsb.p7;
+                                                i6 = ctb.p7;
                                             } else {
-                                                i6 = zsb.y6;
+                                                i6 = ctb.y6;
                                             }
-                                            xtb.X(textView2, i6, vsbVar);
-                                            i9.addView(textView2, rxe.t(-1, -2, 49, 40, 12, 40, 9));
+                                            aub.X(textView2, i6, ysbVar);
+                                            i9.addView(textView2, uxe.t(-1, -2, 49, 40, 12, 40, 9));
                                         }
-                                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, vsbVar, context);
+                                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ysbVar, context);
                                         alertDialog$Builder.n(i9);
-                                        alertDialog$Builder.j(i4b.U0(ue6.a0(null, null, 2131749639, d2), z), new et3(e1, i8, Q));
-                                        alertDialog$Builder.g(ue6.M0(2131752562, null), null);
+                                        alertDialog$Builder.j(l4b.U0(ve6.a0(null, null, 2131749639, d2), z), new ft3(e1, i8, Q));
+                                        alertDialog$Builder.g(ve6.M0(2131752562, null), null);
                                         alertDialog$Builder.a.show();
                                     }
                                 }
@@ -2484,20 +2484,20 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
                                     } else {
                                         eVar2 = null;
                                     }
-                                    if (eVar2 != null && (z77Var2 = this.Q0) != null && (message2 = z77Var2.k) != null) {
+                                    if (eVar2 != null && (a87Var2 = this.Q0) != null && (message2 = a87Var2.k) != null) {
                                         TLRPC.MessageAction messageAction2 = message2.action;
                                         if (messageAction2 instanceof TLRPC.TL_messageActionNoForwardsRequest) {
                                             final TLRPC.TL_messageActionNoForwardsRequest tL_messageActionNoForwardsRequest = (TLRPC.TL_messageActionNoForwardsRequest) messageAction2;
                                             if (tL_messageActionNoForwardsRequest.prev_value) {
                                                 i10 = 2131745105;
                                             }
-                                            String M02 = ue6.M0(i10, null);
+                                            String M02 = ve6.M0(i10, null);
                                             if (tL_messageActionNoForwardsRequest.prev_value) {
                                                 i4 = 2131745106;
                                             } else {
                                                 i4 = 2131745095;
                                             }
-                                            ij.s0(eVar2, M02, ue6.M0(i4, null), ue6.M0(2131745111, null), false, new Runnable(this) {
+                                            ij.s0(eVar2, M02, ve6.M0(i4, null), ve6.M0(2131745111, null), false, new Runnable(this) {
                                                 public final rl1 b;
 
                                                 {
@@ -2511,10 +2511,10 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
                                                     rl1 rl1Var = this.b;
                                                     switch (b2) {
                                                         case 0:
-                                                            fg7.s1(rl1Var.I).r5(z77.B0(rl1Var.Q0.k), rl1Var.Q0.e1(), tL_messageActionNoForwardsRequest2.prev_value, null);
+                                                            fg7.s1(rl1Var.I).r5(a87.B0(rl1Var.Q0.k), rl1Var.Q0.e1(), tL_messageActionNoForwardsRequest2.prev_value, null);
                                                             return;
                                                         default:
-                                                            fg7.s1(rl1Var.I).r5(z77.B0(rl1Var.Q0.k), rl1Var.Q0.e1(), tL_messageActionNoForwardsRequest2.new_value, null);
+                                                            fg7.s1(rl1Var.I).r5(a87.B0(rl1Var.Q0.k), rl1Var.Q0.e1(), tL_messageActionNoForwardsRequest2.new_value, null);
                                                             return;
                                                     }
                                                 }
@@ -2528,20 +2528,20 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
                                     } else {
                                         eVar = null;
                                     }
-                                    if (eVar != null && (z77Var = this.Q0) != null && (message = z77Var.k) != null) {
+                                    if (eVar != null && (a87Var = this.Q0) != null && (message = a87Var.k) != null) {
                                         TLRPC.MessageAction messageAction3 = message.action;
                                         if (messageAction3 instanceof TLRPC.TL_messageActionNoForwardsRequest) {
                                             final TLRPC.TL_messageActionNoForwardsRequest tL_messageActionNoForwardsRequest2 = (TLRPC.TL_messageActionNoForwardsRequest) messageAction3;
                                             if (tL_messageActionNoForwardsRequest2.new_value) {
                                                 i10 = 2131745105;
                                             }
-                                            String M03 = ue6.M0(i10, null);
+                                            String M03 = ve6.M0(i10, null);
                                             if (tL_messageActionNoForwardsRequest2.new_value) {
                                                 i3 = 2131745104;
                                             } else {
                                                 i3 = 2131745093;
                                             }
-                                            ij.s0(eVar, M03, ue6.M0(i3, null), ue6.M0(2131745111, null), false, new Runnable(this) {
+                                            ij.s0(eVar, M03, ve6.M0(i3, null), ve6.M0(2131745111, null), false, new Runnable(this) {
                                                 public final rl1 b;
 
                                                 {
@@ -2555,10 +2555,10 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
                                                     rl1 rl1Var = this.b;
                                                     switch (b2) {
                                                         case 0:
-                                                            fg7.s1(rl1Var.I).r5(z77.B0(rl1Var.Q0.k), rl1Var.Q0.e1(), tL_messageActionNoForwardsRequest22.prev_value, null);
+                                                            fg7.s1(rl1Var.I).r5(a87.B0(rl1Var.Q0.k), rl1Var.Q0.e1(), tL_messageActionNoForwardsRequest22.prev_value, null);
                                                             return;
                                                         default:
-                                                            fg7.s1(rl1Var.I).r5(z77.B0(rl1Var.Q0.k), rl1Var.Q0.e1(), tL_messageActionNoForwardsRequest22.new_value, null);
+                                                            fg7.s1(rl1Var.I).r5(a87.B0(rl1Var.Q0.k), rl1Var.Q0.e1(), tL_messageActionNoForwardsRequest22.new_value, null);
                                                             return;
                                                     }
                                                 }
@@ -2601,12 +2601,12 @@ public class rl1 extends tf0 implements qr3, gr7, pn5 {
     }
 
     public final boolean z(float f, int i) {
-        l99 l99Var = this.F0;
-        if (!l99Var.H) {
+        n99 n99Var = this.F0;
+        if (!n99Var.H) {
             return false;
         }
-        float y = getY() + l99Var.c;
-        if (y <= f || (y + l99Var.m) - gl.M(16.0f) >= i) {
+        float y = getY() + n99Var.c;
+        if (y <= f || (y + n99Var.m) - gl.M(16.0f) >= i) {
             return false;
         }
         return true;

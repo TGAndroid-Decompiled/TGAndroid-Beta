@@ -1,38 +1,68 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class i58 implements bcc {
-    public final byte a;
-    public final int b;
-    public final qhc c;
-    public final zu0 d;
-    public final n58 e;
-    public final khc f;
-    public final boolean h;
-    public final boolean n;
-    public final k44 r;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class i58 extends FrameLayout {
+    public TextView a;
+    public TextView b;
+    public ImageView c;
+    public boolean d;
 
-    public i58(int i, qhc qhcVar, zu0 zu0Var, n58 n58Var, khc khcVar, boolean z, boolean z2, k44 k44Var, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = qhcVar;
-        this.d = zu0Var;
-        this.e = n58Var;
-        this.f = khcVar;
-        this.h = z;
-        this.n = z2;
-        this.r = k44Var;
+    public final void a(String str, boolean z) {
+        this.a.setText(str);
+        this.b.setText("");
+        this.d = z;
+        setWillNotDraw(!z);
     }
 
     @Override
-    public final void g(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
-        switch (this.a) {
-            case 0:
-                o58.a(this.b, this.c, this.d, tL_inputCheckPasswordSRP, this.e, this.f, this.h, this.n, this.r);
-                return;
-            default:
-                o58.a(this.b, this.c, this.d, tL_inputCheckPasswordSRP, this.e, this.f, this.h, this.n, this.r);
-                return;
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        if (this.d) {
+            if (ve6.a0) {
+                M = 0.0f;
+            } else {
+                M = gl.M(20.0f);
+            }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (ve6.a0) {
+                i = gl.M(20.0f);
+            } else {
+                i = 0;
+            }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, ctb.j0);
         }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(64.0f) + (this.d ? 1 : 0), 1073741824));
+    }
+
+    public void setChecked(boolean z) {
+        int i;
+        ImageView imageView = this.c;
+        if (z) {
+            i = 0;
+        } else {
+            i = 4;
+        }
+        imageView.setVisibility(i);
+    }
+
+    public void setNeedDivider(boolean z) {
+        this.d = z;
+        setWillNotDraw(!z);
+        invalidate();
+    }
+
+    public void setValue(CharSequence charSequence) {
+        this.b.setText(charSequence);
     }
 }

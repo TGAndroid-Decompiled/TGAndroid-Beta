@@ -1,45 +1,32 @@
 package defpackage;
-public final class x97 extends cc2 {
-    public Runnable W;
+public final class x97 implements Runnable {
+    public final byte a;
+    public final y97 b;
 
-    @Override
-    public final void N() {
-        super.N();
-        Runnable runnable = this.W;
-        if (runnable != null) {
-            gl.r(runnable);
-            this.W = null;
-        }
-        w97 w97Var = new w97(this, (byte) 0);
-        this.W = w97Var;
-        gl.d3(w97Var);
+    public x97(y97 y97Var, byte b) {
+        this.a = b;
+        this.b = y97Var;
     }
 
     @Override
-    public final void V() {
-        Runnable runnable = this.W;
-        if (runnable != null) {
-            gl.r(runnable);
-            this.W = null;
+    public final void run() {
+        byte b = this.a;
+        y97 y97Var = this.b;
+        switch (b) {
+            case 0:
+                y97Var.W = null;
+                if (r11.a) {
+                    ae4.b("chatItemAnimator enable notifications");
+                    return;
+                }
+                return;
+            default:
+                y97Var.W = null;
+                if (r11.a) {
+                    ae4.b("chatItemAnimator enable notifications");
+                    return;
+                }
+                return;
         }
-        if (r11.a) {
-            zd4.b("chatItemAnimator disable notifications");
-        }
-    }
-
-    @Override
-    public final void g() {
-        super.g();
-        Runnable runnable = this.W;
-        if (runnable != null) {
-            gl.r(runnable);
-        }
-        w97 w97Var = new w97(this, (byte) 1);
-        this.W = w97Var;
-        gl.d3(w97Var);
-    }
-
-    @Override
-    public final void F() {
     }
 }

@@ -22,13 +22,13 @@ public final class du0 implements View.OnFocusChangeListener {
         Object obj = this.b;
         switch (b) {
             case 0:
-                ((oy7) obj).c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
+                ((ry7) obj).c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
                 return;
             case 1:
-                ((oy7) obj).c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
+                ((ry7) obj).c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
                 return;
             case 2:
-                ((oy7) obj).c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
+                ((ry7) obj).c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
                 return;
             default:
                 PasscodeActivity passcodeActivity = (PasscodeActivity) obj;

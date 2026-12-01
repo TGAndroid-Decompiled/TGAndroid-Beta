@@ -1,11 +1,7 @@
 package defpackage;
-public final class ipd {
-    public static final int a = 0;
 
-    static {
-        try {
-            Class.forName("com.google.protobuf.Extension");
-        } catch (ClassNotFoundException unused) {
-        }
-    }
+import java.util.Collection;
+import java.util.Set;
+public interface ipd extends Collection {
+    Set zza();
 }

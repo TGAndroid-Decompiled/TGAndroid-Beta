@@ -1,36 +1,19 @@
 package defpackage;
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public abstract class yad implements Runnable {
-    private final TaskCompletionSource a;
-
-    public yad() {
-        this.a = null;
-    }
-
-    public void a(Exception exc) {
-        TaskCompletionSource taskCompletionSource = this.a;
-        if (taskCompletionSource != null) {
-            taskCompletionSource.trySetException(exc);
-        }
-    }
-
-    public abstract void b();
-
-    public final TaskCompletionSource c() {
-        return this.a;
-    }
-
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class yad extends cad {
     @Override
-    public final void run() {
-        try {
-            b();
-        } catch (Exception e) {
-            a(e);
+    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i == 2) {
+            Parcelable.Creator creator = Bundle.CREATOR;
+            had.b(parcel);
+            b((Bundle) had.a(parcel));
+            return true;
         }
+        return false;
     }
 
-    public yad(TaskCompletionSource taskCompletionSource) {
-        this.a = taskCompletionSource;
-    }
+    public abstract void b(Bundle bundle);
 }

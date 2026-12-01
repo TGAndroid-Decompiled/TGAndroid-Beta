@@ -1,157 +1,163 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class pma extends pb9 {
-    public final Context c;
-    public final ArrayList d = new ArrayList();
-    public boolean e;
-    public boolean f;
-    public boolean h;
-    public int n;
-    public final coa r;
+import org.telegram.messenger.Utilities;
+public final class pma extends lx5 {
+    public jla e;
+    public final eoa f;
 
-    public pma(coa coaVar, Context context) {
-        this.r = coaVar;
-        this.c = context;
+    public pma(eoa eoaVar) {
+        this.f = eoaVar;
     }
 
     @Override
-    public final boolean D(vc9 vc9Var) {
-        int i = vc9Var.f;
-        if (i != 14 && i != 25) {
-            return false;
+    public final void a(RecyclerView recyclerView, yc9 yc9Var) {
+        super.a(recyclerView, yc9Var);
+        yc9Var.a.setPressed(false);
+    }
+
+    @Override
+    public final int f(RecyclerView recyclerView, yc9 yc9Var) {
+        boa boaVar;
+        bc9 adapter = recyclerView.getAdapter();
+        jla jlaVar = null;
+        if (adapter instanceof boa) {
+            boaVar = (boa) adapter;
+        } else {
+            boaVar = null;
+        }
+        if (l() && boaVar != null && boaVar.M(yc9Var.b())) {
+            zma zmaVar = this.f.n0[0];
+            if (zmaVar != null) {
+                jlaVar = zmaVar.h;
+            }
+            this.e = jlaVar;
+            if (jlaVar != null) {
+                jlaVar.setItemAnimator(zmaVar.d);
+            }
+            return lx5.m(15, 0);
+        }
+        return lx5.m(0, 0);
+    }
+
+    @Override
+    public final boolean l() {
+        eoa eoaVar = this.f;
+        if (!eoaVar.F1) {
+            fla flaVar = eoaVar.c0;
+            if (flaVar == null || !flaVar.f) {
+                return false;
+            }
+            return true;
         }
         return true;
     }
 
-    public final void E(long j) {
-        e eVar = this.r.y1;
-        if (!this.e) {
-            TLRPC.TL_messages_getCommonChats tL_messages_getCommonChats = new TLRPC.TL_messages_getCommonChats();
-            TLRPC.InputUser o1 = eVar.getMessagesController().o1(F());
-            tL_messages_getCommonChats.user_id = o1;
-            if (o1 instanceof TLRPC.TL_inputUserEmpty) {
+    @Override
+    public final boolean o(RecyclerView recyclerView, yc9 yc9Var, yc9 yc9Var2) {
+        boa boaVar;
+        wab wabVar;
+        ArrayList arrayList;
+        bc9 adapter = recyclerView.getAdapter();
+        if (adapter instanceof boa) {
+            boaVar = (boa) adapter;
+        } else {
+            boaVar = null;
+        }
+        if (boaVar == null || !boaVar.M(yc9Var.b()) || !boaVar.M(yc9Var2.b())) {
+            return false;
+        }
+        int b = yc9Var.b();
+        int b2 = yc9Var2.b();
+        ArrayList arrayList2 = boaVar.E;
+        if (!boaVar.h && (wabVar = boaVar.s) != null && b >= 0 && b < wabVar.i.size() && b2 >= 0 && b2 < boaVar.s.i.size()) {
+            if (!(boaVar.s instanceof qab) && boaVar.n <= 0) {
+                arrayList = new ArrayList(boaVar.s.g);
+            } else {
+                arrayList = new ArrayList();
+                for (int i = 0; i < boaVar.s.i.size(); i++) {
+                    arrayList.add(Integer.valueOf(((a87) boaVar.s.i.get(i)).e1()));
+                }
+            }
+            if (!boaVar.F) {
+                arrayList2.clear();
+                arrayList2.addAll(arrayList);
+                boaVar.F = true;
+            }
+            a87 a87Var = (a87) boaVar.s.i.get(b);
+            a87 a87Var2 = (a87) boaVar.s.i.get(b2);
+            arrayList.remove(Integer.valueOf(a87Var.e1()));
+            arrayList.add(Utilities.j(b2, arrayList.size(), 0), Integer.valueOf(a87Var.e1()));
+            boaVar.s.C(arrayList, false);
+            boaVar.j(b, b2);
+        }
+        return true;
+    }
+
+    @Override
+    public final void q(yc9 yc9Var, int i) {
+        wab wabVar;
+        ArrayList arrayList;
+        boolean z;
+        jla jlaVar = this.e;
+        if (jlaVar != null && yc9Var != null) {
+            jlaVar.i1(false);
+        }
+        jla jlaVar2 = this.e;
+        if (i == 0) {
+            if (jlaVar2 != null && (jlaVar2.getAdapter() instanceof boa)) {
+                boa boaVar = (boa) this.e.getAdapter();
+                ArrayList arrayList2 = boaVar.E;
+                if (!boaVar.h && (wabVar = boaVar.s) != null && boaVar.F) {
+                    if (!(wabVar instanceof qab) && boaVar.n <= 0) {
+                        arrayList = wabVar.g;
+                    } else {
+                        arrayList = new ArrayList();
+                        for (int i2 = 0; i2 < boaVar.s.i.size(); i2++) {
+                            arrayList.add(Integer.valueOf(((a87) boaVar.s.i.get(i2)).e1()));
+                        }
+                    }
+                    if (arrayList2.size() != arrayList.size()) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    if (!z) {
+                        int i3 = 0;
+                        while (true) {
+                            if (i3 >= arrayList2.size()) {
+                                break;
+                            } else if (arrayList2.get(i3) != arrayList.get(i3)) {
+                                z = true;
+                                break;
+                            } else {
+                                i3++;
+                            }
+                        }
+                    }
+                    if (z) {
+                        boaVar.s.C(arrayList, true);
+                    }
+                    boaVar.F = false;
+                }
+            }
+            jla jlaVar3 = this.e;
+            if (jlaVar3 != null) {
+                jlaVar3.setItemAnimator(null);
                 return;
             }
-            tL_messages_getCommonChats.limit = 100;
-            tL_messages_getCommonChats.max_id = j;
-            this.e = true;
-            f();
-            this.n = eVar.getConnectionsManager().sendRequest(tL_messages_getCommonChats, new ou9(this, (byte) 2));
-            eVar.getConnectionsManager().bindRequestToGuid(this.n, eVar.getClassGuid());
+            return;
         }
-    }
-
-    public final long F() {
-        coa coaVar = this.r;
-        long j = coaVar.m1;
-        if (bh3.B(j)) {
-            return coaVar.y1.getMessagesController().a1(Integer.valueOf((int) (j & 4294967295L))).user_id;
+        if (jlaVar2 != null) {
+            jlaVar2.M0(false);
         }
-        return j;
-    }
-
-    public final boolean G() {
-        TLRPC.User X1;
-        if (!this.d.isEmpty() && (X1 = this.r.y1.getMessagesController().X1(Long.valueOf(F()))) != null && !X1.bot && !X1.self && !lgc.z(X1)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int b() {
-        ArrayList arrayList = this.d;
-        if (arrayList.isEmpty() && !this.e) {
-            return 1;
-        }
-        int size = arrayList.size();
-        if (!arrayList.isEmpty()) {
-            if (G()) {
-                size++;
-            }
-            if (!this.h) {
-                return size + 1;
-            }
-            return size;
-        }
-        return size;
-    }
-
-    @Override
-    public final int d(int i) {
-        ArrayList arrayList = this.d;
-        if (arrayList.isEmpty() && !this.e) {
-            return 15;
-        }
-        if (G()) {
-            if (i == 0) {
-                return 25;
-            }
-            i--;
-        }
-        if (i < arrayList.size()) {
-            return 14;
-        }
-        return 16;
-    }
-
-    @Override
-    public final void t(vc9 vc9Var, int i) {
-        int i2 = vc9Var.f;
-        View view = vc9Var.a;
-        boolean z = false;
-        if (i2 == 14) {
-            if (view instanceof qz8) {
-                qz8 qz8Var = (qz8) view;
-                if (G()) {
-                    i--;
-                }
-                ArrayList arrayList = this.d;
-                qz8Var.y((TLRPC.Chat) arrayList.get(i), null, null, null, false, false);
-                if (i != arrayList.size() - 1 || !this.h) {
-                    z = true;
-                }
-                qz8Var.N = z;
-            }
-        } else if (i2 == 25 && (view instanceof om6)) {
-            ((om6) view).b(2131232184, 5, ue6.a0(null, null, 2131751702, lgc.k(this.r.y1.getMessagesController().X1(Long.valueOf(F())), true)), true);
+        if (yc9Var != null) {
+            yc9Var.a.setPressed(true);
         }
     }
 
     @Override
-    public final vc9 x(ViewGroup viewGroup, int i) {
-        qz8 qz8Var;
-        coa coaVar = this.r;
-        vsb vsbVar = coaVar.I1;
-        Context context = this.c;
-        if (i != 14) {
-            if (i != 15) {
-                if (i != 25) {
-                    rm4 rm4Var = new rm4(context, vsbVar);
-                    rm4Var.setIsSingleCell(true);
-                    rm4Var.x = false;
-                    rm4Var.setViewType(1);
-                    qz8Var = rm4Var;
-                } else {
-                    om6 om6Var = new om6(context);
-                    om6Var.a(zsb.v6, zsb.u6);
-                    om6Var.setTextLeft(gl.C);
-                    qz8Var = om6Var;
-                }
-            } else {
-                bi G = coa.G(6, coaVar.m1, vsbVar, context);
-                G.setLayoutParams(new hc9(-1, -1));
-                return new vc9(G);
-            }
-        } else {
-            qz8Var = new qz8(context, vsbVar);
-        }
-        return rw6.h(qz8Var, qz8Var, -1, -2);
+    public final void r(yc9 yc9Var) {
     }
 }

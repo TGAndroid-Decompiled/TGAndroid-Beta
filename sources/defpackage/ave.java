@@ -1,17 +1,25 @@
 package defpackage;
-public final class ave implements dv7 {
-    public static final ave a = new Object();
+
+import java.util.Collections;
+import java.util.Map;
+public final class ave {
+    public static volatile ave a;
+    public static volatile ave b;
+    public static final ave c;
 
     static {
-        ksb.z(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, new hqd(1)), 2)));
+        ?? obj = new Object();
+        Map map = Collections.EMPTY_MAP;
+        c = obj;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
+    public static void a() {
+        if (a == null) {
+            synchronized (ave.class) {
+                if (a == null) {
+                    a = c;
+                }
+            }
         }
-        throw new ClassCastException();
     }
 }

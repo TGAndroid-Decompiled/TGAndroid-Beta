@@ -19,7 +19,7 @@ public final class tm0 {
         }
         synchronized (this) {
             if (!this.c) {
-                SharedPreferences sharedPreferences = tga.a;
+                SharedPreferences sharedPreferences = wga.a;
                 this.d = sharedPreferences.contains(this.a);
                 this.e = sharedPreferences.getBoolean(this.a, this.b);
                 this.c = true;
@@ -30,7 +30,7 @@ public final class tm0 {
     public final synchronized boolean b() {
         boolean z;
         if (!this.c) {
-            SharedPreferences sharedPreferences = tga.a;
+            SharedPreferences sharedPreferences = wga.a;
             this.d = sharedPreferences.contains(this.a);
             this.e = sharedPreferences.getBoolean(this.a, this.b);
             this.c = true;
@@ -39,7 +39,7 @@ public final class tm0 {
         this.e = z;
         this.d = true;
         this.c = true;
-        tga.a.edit().putBoolean(this.a, z).apply();
+        wga.a.edit().putBoolean(this.a, z).apply();
         return z;
     }
 }

@@ -1,32 +1,67 @@
 package defpackage;
 
-import android.content.Context;
-public final class wka extends zna {
-    public final coa H;
+import android.content.DialogInterface;
+import org.telegram.tgnet.ConnectionsManager;
+public final class wka implements Runnable {
+    public final byte a;
+    public final hd[] b;
+    public final int c;
+    public final int d;
 
-    public wka(coa coaVar, Context context) {
-        super(coaVar, context, 0, true);
-        this.H = coaVar;
+    public wka(hd[] hdVarArr, int i, int i2, byte b) {
+        this.a = b;
+        this.b = hdVarArr;
+        this.c = i;
+        this.d = i2;
     }
 
     @Override
-    public final void f() {
-        boolean z;
-        super.f();
-        coa coaVar = this.H;
-        wma P = coaVar.P(9);
-        if (P != null && P.n.getVisibility() == 0) {
-            coaVar.i0.f();
-        }
-        if (P != null) {
-            sla slaVar = P.w;
-            tab tabVar = this.s;
-            if (tabVar != null && (tabVar.k() || (coaVar.d0() && this.s.g() > 0))) {
-                z = true;
-            } else {
-                z = false;
-            }
-            slaVar.e(z, true);
+    public final void run() {
+        byte b = this.a;
+        final int i = this.d;
+        final int i2 = this.c;
+        hd[] hdVarArr = this.b;
+        switch (b) {
+            case 0:
+                hd hdVar = hdVarArr[0];
+                if (hdVar != null) {
+                    hdVar.setOnCancelListener(new DialogInterface.OnCancelListener() {
+                        @Override
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            switch (r3) {
+                                case 0:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    return;
+                                default:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    return;
+                            }
+                        }
+                    });
+                    hdVarArr[0].show();
+                    return;
+                }
+                return;
+            default:
+                hd hdVar2 = hdVarArr[0];
+                if (hdVar2 != null) {
+                    hdVar2.setOnCancelListener(new DialogInterface.OnCancelListener() {
+                        @Override
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            switch (r3) {
+                                case 0:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    return;
+                                default:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    return;
+                            }
+                        }
+                    });
+                    hdVarArr[0].show();
+                    return;
+                }
+                return;
         }
     }
 }

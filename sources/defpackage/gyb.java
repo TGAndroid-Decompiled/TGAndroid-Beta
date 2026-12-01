@@ -1,19 +1,27 @@
 package defpackage;
 public final class gyb implements Runnable {
     public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
+    public final oyb b;
 
-    public gyb(Object obj, Object obj2, Object obj3, byte b) {
+    public gyb(oyb oybVar, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+        this.b = oybVar;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gyb.run():void");
+        byte b = this.a;
+        oyb oybVar = this.b;
+        switch (b) {
+            case 0:
+                oybVar.b(false);
+                return;
+            case 1:
+                oybVar.c();
+                return;
+            default:
+                oybVar.b(false);
+                return;
+        }
     }
 }

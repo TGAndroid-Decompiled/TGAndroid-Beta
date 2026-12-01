@@ -1,27 +1,26 @@
 package defpackage;
 public final class pxa implements Runnable {
     public final byte a;
-    public final tza b;
+    public final Object b;
+    public final Object c;
+    public final Object d;
 
-    public pxa(tza tzaVar, byte b) {
+    public pxa(Object obj, Object obj2, Object obj3, byte b) {
         this.a = b;
-        this.b = tzaVar;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        tza tzaVar = this.b;
-        switch (b) {
-            case 0:
-                tzaVar.V1();
-                return;
-            case 1:
-                tzaVar.onBackPressed();
-                return;
-            default:
-                new wg5(tzaVar.getContext()).show();
-                return;
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pxa.run():void");
+    }
+
+    public pxa(Object obj, Object obj2, Runnable runnable, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = runnable;
     }
 }

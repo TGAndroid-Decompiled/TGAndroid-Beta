@@ -1,16 +1,13 @@
 package defpackage;
-
-import android.content.Context;
-public final class rwc extends ywc {
-    public final twc E;
-
-    public rwc(twc twcVar, Context context, pwc pwcVar) {
-        super(context, pwcVar, 2);
-        this.E = twcVar;
-    }
-
-    @Override
-    public final void a() {
-        this.E.s = true;
-    }
+public final class rwc {
+    public boolean a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public long h;
+    public long i;
+    public long j;
 }

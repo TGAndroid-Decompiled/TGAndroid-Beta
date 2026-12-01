@@ -1,41 +1,15 @@
 package defpackage;
+public final class ojb implements Comparable {
+    public final long a;
+    public final byte[] b;
 
-import java.util.List;
-public abstract class ojb extends ab3 implements hjb {
-    public hjb a;
-    public long b;
-
-    @Override
-    public final void clear() {
-        super.clear();
-        this.a = null;
+    public ojb(long j, byte[] bArr) {
+        this.a = j;
+        this.b = bArr;
     }
 
     @Override
-    public final int h(long j) {
-        hjb hjbVar = this.a;
-        hjbVar.getClass();
-        return hjbVar.h(j - this.b);
-    }
-
-    @Override
-    public final long u(int i) {
-        hjb hjbVar = this.a;
-        hjbVar.getClass();
-        return hjbVar.u(i) + this.b;
-    }
-
-    @Override
-    public final List w(long j) {
-        hjb hjbVar = this.a;
-        hjbVar.getClass();
-        return hjbVar.w(j - this.b);
-    }
-
-    @Override
-    public final int y() {
-        hjb hjbVar = this.a;
-        hjbVar.getClass();
-        return hjbVar.y();
+    public final int compareTo(Object obj) {
+        return Long.compare(this.a, ((ojb) obj).a);
     }
 }

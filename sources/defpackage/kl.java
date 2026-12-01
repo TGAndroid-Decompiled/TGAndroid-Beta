@@ -40,7 +40,7 @@ public final class kl {
             this.e = false;
         }
         if (this.h) {
-            float a = xye.a(((float) (elapsedRealtime - this.i)) / ((float) j), 0.0f, 1.0f);
+            float a = aze.a(((float) (elapsedRealtime - this.i)) / ((float) j), 0.0f, 1.0f);
             if (elapsedRealtime - this.i >= 0) {
                 int i2 = this.j;
                 int i3 = this.d;

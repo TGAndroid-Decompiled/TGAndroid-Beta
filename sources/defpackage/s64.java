@@ -1,35 +1,36 @@
 package defpackage;
+public final class s64 {
+    public final double a;
+    public final r64 b = new r64(9.0d);
+    public final r64 c = new r64(3.0d);
+    public final r64 d = new r64(9.0d);
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class s64 extends c4 {
-    public static final Parcelable.Creator<s64> CREATOR = new rjd((byte) 12);
-    public String a;
-    public String b;
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof s64) {
-            s64 s64Var = (s64) obj;
-            if (o0f.a(this.a, s64Var.a) && o0f.a(this.b, s64Var.b)) {
-                return true;
-            }
-        }
-        return false;
+    public s64(double d) {
+        this.a = d;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
+    public final double a() {
+        r64 r64Var = this.c;
+        if (r64Var.c >= 0.001d) {
+            return Math.min(r64Var.a(), this.b.a());
+        }
+        return this.a;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u3f.r(parcel, 20293);
-        u3f.l(parcel, 1, this.a);
-        u3f.l(parcel, 2, this.b);
-        u3f.s(parcel, r);
+    public final double b() {
+        r64 r64Var = this.d;
+        if (r64Var.c >= 0.001d) {
+            return r64Var.a();
+        }
+        return 100.0d;
+    }
+
+    public final void c(double d, long j) {
+        if (j <= 0) {
+            return;
+        }
+        double max = (j * 8.0d) / (Math.max(d, 50.0d) / 1000.0d);
+        this.c.b(1.0d, max);
+        this.b.b(1.0d, max);
     }
 }

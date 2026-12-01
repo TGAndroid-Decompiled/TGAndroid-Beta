@@ -179,7 +179,7 @@ public final class us implements View.OnClickListener {
                 if (awVar != null) {
                     gl.g(awVar.d.getText());
                     if (gl.D3()) {
-                        Toast.makeText(oVar.M, ue6.M0(2131743839, null), 0).show();
+                        Toast.makeText(oVar.M, ve6.M0(2131743839, null), 0).show();
                     }
                 }
                 m8 m8Var = oVar.I;

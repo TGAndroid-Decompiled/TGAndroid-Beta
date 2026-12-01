@@ -1,260 +1,212 @@
 package defpackage;
-public final class bta {
-    public final int a;
-    public final int b;
-    public final float c;
-    public final float d;
-    public final float e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final zsa i;
-    public int j;
-    public int k;
-    public int l;
-    public int m;
-    public int n;
-    public int o;
-    public int p;
-    public double q;
 
-    public bta(int i, int i2, float f, float f2, int i3, boolean z) {
-        zsa ataVar;
-        this.a = i;
-        this.b = i2;
-        this.c = f;
-        this.d = f2;
-        this.e = i / i3;
-        this.f = i / 400;
-        int i4 = i / 65;
-        this.g = i4;
-        this.h = i4 << 1;
-        if (z) {
-            ataVar = new ysa(this);
-        } else {
-            ataVar = new ata(this);
+import java.nio.ByteBuffer;
+import java.nio.FloatBuffer;
+import java.util.Arrays;
+public final class bta implements cta {
+    public final float[] a;
+    public float[] b;
+    public float[] c;
+    public float[] d;
+    public double e;
+    public double f;
+    public double g;
+    public final eta h;
+
+    public bta(eta etaVar) {
+        this.h = etaVar;
+        int i = etaVar.h;
+        this.a = new float[i];
+        int i2 = i * etaVar.b;
+        this.b = new float[i2];
+        this.c = new float[i2];
+        this.d = new float[i2];
+    }
+
+    @Override
+    public final void a(int i, ByteBuffer byteBuffer) {
+        FloatBuffer asFloatBuffer = byteBuffer.asFloatBuffer();
+        float[] fArr = this.b;
+        eta etaVar = this.h;
+        asFloatBuffer.get(fArr, etaVar.j * etaVar.b, i / 4);
+        byteBuffer.position(byteBuffer.position() + i);
+    }
+
+    @Override
+    public final void b(int i, ByteBuffer byteBuffer) {
+        FloatBuffer asFloatBuffer = byteBuffer.asFloatBuffer();
+        float[] fArr = this.c;
+        int i2 = this.h.b;
+        asFloatBuffer.put(fArr, 0, i * i2);
+        byteBuffer.position(((i << 2) * i2) + byteBuffer.position());
+    }
+
+    @Override
+    public final void c(int i, int i2) {
+        for (int i3 = 0; i3 < this.h.b * i2; i3++) {
+            this.b[i + i3] = 0.0f;
         }
-        this.i = ataVar;
     }
 
-    public final void a(int i, int i2) {
-        zsa zsaVar = this.i;
-        zsaVar.i(i2);
-        Object g = zsaVar.g();
-        int i3 = this.b;
-        System.arraycopy(g, i * i3, zsaVar.h(), this.k * i3, i3 * i2);
-        this.k += i2;
+    @Override
+    public final void d(int i, int i2) {
+        eta etaVar = this.h;
+        int i3 = etaVar.h / i2;
+        int i4 = etaVar.b;
+        int i5 = i2 * i4;
+        int i6 = i * i4;
+        for (int i7 = 0; i7 < i3; i7++) {
+            double d = 0.0d;
+            for (int i8 = 0; i8 < i5; i8++) {
+                d += this.b[(i7 * i5) + i6 + i8];
+            }
+            this.a[i7] = (float) (d / i5);
+        }
     }
 
-    public final void b() {
-        int i;
-        float f;
-        int i2;
-        int i3;
-        double d;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        int i9;
-        int i10;
-        long j;
-        long j2;
-        int i11;
-        boolean z;
-        int i12 = this.k;
-        float f2 = this.c;
-        float f3 = this.d;
-        double d2 = f2 / f3;
-        float f4 = this.e * f3;
-        int i13 = (d2 > 1.0000100135803223d ? 1 : (d2 == 1.0000100135803223d ? 0 : -1));
-        int i14 = this.a;
-        int i15 = 1;
-        zsa zsaVar = this.i;
-        int i16 = this.b;
-        if (i13 <= 0 && d2 >= 0.9999899864196777d) {
-            a(0, this.j);
-            this.j = 0;
-        } else {
-            int i17 = this.j;
-            int i18 = this.h;
-            if (i17 >= i18) {
-                int i19 = 0;
-                while (true) {
-                    int i20 = this.o;
-                    if (i20 > 0) {
-                        int min = Math.min(i18, i20);
-                        a(i19, min);
-                        this.o -= min;
-                        i19 += min;
-                        f = f4;
-                        d = d2;
-                        i6 = i15;
-                        i4 = i18;
-                    } else {
-                        if (i14 > 4000) {
-                            i = i14 / 4000;
-                        } else {
-                            i = i15;
-                        }
-                        int i21 = this.g;
-                        int i22 = this.f;
-                        if (i16 == i15 && i == i15) {
-                            i2 = zsaVar.e(i19, i22, i21);
-                            f = f4;
-                        } else {
-                            zsaVar.d(i19, i);
-                            f = f4;
-                            int q = zsaVar.q(i22 / i, i21 / i);
-                            if (i != i15) {
-                                int i23 = q * i;
-                                int i24 = i << 2;
-                                int i25 = i23 - i24;
-                                int i26 = i23 + i24;
-                                if (i25 >= i22) {
-                                    i22 = i25;
-                                }
-                                if (i26 <= i21) {
-                                    i21 = i26;
-                                }
-                                if (i16 == i15) {
-                                    i2 = zsaVar.e(i19, i22, i21);
-                                } else {
-                                    zsaVar.d(i19, i15);
-                                    i2 = zsaVar.q(i22, i21);
-                                }
-                            } else {
-                                i2 = q;
-                            }
-                        }
-                        if (zsaVar.j()) {
-                            i3 = this.p;
-                        } else {
-                            i3 = i2;
-                        }
-                        zsaVar.f();
-                        this.p = i2;
-                        int i27 = (d2 > 1.0d ? 1 : (d2 == 1.0d ? 0 : -1));
-                        double d3 = this.q;
-                        if (i27 > 0) {
-                            if (d2 >= 2.0d) {
-                                i7 = i15;
-                                double d4 = (i3 / (d2 - 1.0d)) + d3;
-                                i8 = (int) Math.round(d4);
-                                d = d2;
-                                this.q = d4 - i8;
-                                zsaVar = zsaVar;
-                            } else {
-                                d = d2;
-                                i7 = i15;
-                                double d5 = (((2.0d - d) * i3) / (d - 1.0d)) + d3;
-                                int round = (int) Math.round(d5);
-                                this.o = round;
-                                this.q = d5 - round;
-                                i8 = i3;
-                            }
-                            zsaVar.i(i8);
-                            int i28 = i18;
-                            int i29 = i8;
-                            zsaVar.m(i29, this.b, this.k, i19, i19 + i3);
-                            this.k += i29;
-                            i19 = i3 + i29 + i19;
-                            i4 = i28;
-                            i6 = i7;
-                        } else {
-                            d = d2;
-                            int i30 = i15;
-                            i4 = i18;
-                            if (d < 0.5d) {
-                                double d6 = ((i3 * d) / (1.0d - d)) + d3;
-                                i5 = (int) Math.round(d6);
-                                this.q = d6 - i5;
-                            } else {
-                                double d7 = ((((2.0d * d) - 1.0d) * i3) / (1.0d - d)) + d3;
-                                int round2 = (int) Math.round(d7);
-                                this.o = round2;
-                                this.q = d7 - round2;
-                                i5 = i3;
-                            }
-                            int i31 = i3 + i5;
-                            zsaVar.i(i31);
-                            i6 = i30;
-                            System.arraycopy(zsaVar.g(), i19 * i16, zsaVar.h(), this.k * i16, i3 * i16);
-                            int i32 = i19;
-                            zsaVar.m(i5, this.b, this.k + i3, i3 + i19, i32);
-                            this.k += i31;
-                            i19 = i32 + i5;
-                        }
-                    }
-                    if (i19 + i4 > i17) {
-                        break;
-                    }
-                    i18 = i4;
-                    f4 = f;
-                    i15 = i6;
-                    d2 = d;
-                }
-                int i33 = this.j - i19;
-                System.arraycopy(zsaVar.g(), i19 * i16, zsaVar.g(), 0, i33 * i16);
-                this.j = i33;
-                if (f == 1.0f && this.k != i12) {
-                    long j3 = i14 / f;
-                    long j4 = i14;
-                    while (j3 != 0 && j4 != 0 && j3 % 2 == 0 && j4 % 2 == 0) {
-                        j3 /= 2;
-                        j4 /= 2;
-                    }
-                    int i34 = this.k - i12;
-                    zsaVar.n(i34);
-                    System.arraycopy(zsaVar.h(), i12 * i16, zsaVar.l(), this.l * i16, i34 * i16);
-                    this.k = i12;
-                    this.l += i34;
-                    int i35 = 0;
-                    while (true) {
-                        i9 = this.l - 1;
-                        if (i35 >= i9) {
-                            break;
-                        }
-                        while (true) {
-                            i10 = this.m + 1;
-                            j = i10;
-                            j2 = this.n;
-                            i11 = i6;
-                            if (j * j3 <= j2 * j4) {
-                                break;
-                            }
-                            zsaVar.i(i11);
-                            zsaVar.k(j4, i35, j3);
-                            this.n += i11;
-                            this.k += i11;
-                        }
-                        this.m = i10;
-                        if (j == j4) {
-                            this.m = 0;
-                            if (j2 == j3) {
-                                z = i11;
-                            } else {
-                                z = 0;
-                            }
-                            u1f.p(z);
-                            this.n = 0;
-                        }
-                        i35++;
-                        i6 = i11;
-                    }
-                    if (i9 != 0) {
-                        System.arraycopy(zsaVar.l(), i9 * i16, zsaVar.l(), 0, (this.l - i9) * i16);
-                        this.l -= i9;
-                        return;
-                    }
-                    return;
-                }
+    @Override
+    public final int e(int i, int i2, int i3) {
+        return s(i, i2, i3, this.b);
+    }
+
+    @Override
+    public final void f() {
+        this.g = this.e;
+    }
+
+    @Override
+    public final void flush() {
+        this.g = 0.0d;
+        this.e = 0.0d;
+        this.f = 0.0d;
+    }
+
+    @Override
+    public final Object g() {
+        return this.b;
+    }
+
+    @Override
+    public final Object h() {
+        return this.c;
+    }
+
+    @Override
+    public final void i(int i) {
+        this.c = r(this.h.k, i, this.c);
+    }
+
+    @Override
+    public final boolean j() {
+        double d = this.e;
+        if (d != 0.0d && this.h.p != 0 && this.f <= d * 3.0d && d * 2.0d > this.g * 3.0d) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void k(long j, int i, long j2) {
+        int i2 = 0;
+        while (true) {
+            eta etaVar = this.h;
+            int i3 = etaVar.b;
+            if (i2 < i3) {
+                float[] fArr = this.d;
+                int i4 = (i * i3) + i2;
+                float f = fArr[i4];
+                float f2 = fArr[i4 + i3];
+                int i5 = etaVar.m;
+                long j3 = (i5 + 1) * j2;
+                long j4 = j3 - (etaVar.n * j);
+                long j5 = j3 - (i5 * j2);
+                this.c[(etaVar.k * i3) + i2] = ((((float) (j5 - j4)) * f2) + (((float) j4) * f)) / ((float) j5);
+                i2++;
+            } else {
+                return;
             }
         }
-        f = f4;
-        i6 = 1;
-        if (f == 1.0f) {
+    }
+
+    @Override
+    public final Object l() {
+        return this.d;
+    }
+
+    @Override
+    public final void m(int i, int i2, int i3, int i4, int i5) {
+        float[] fArr = this.c;
+        float[] fArr2 = this.b;
+        for (int i6 = 0; i6 < i2; i6++) {
+            int i7 = (i3 * i2) + i6;
+            int i8 = (i5 * i2) + i6;
+            int i9 = (i4 * i2) + i6;
+            for (int i10 = 0; i10 < i; i10++) {
+                fArr[i7] = ((fArr2[i8] * i10) + (fArr2[i9] * (i - i10))) / i;
+                i7 += i2;
+                i9 += i2;
+                i8 += i2;
+            }
         }
+    }
+
+    @Override
+    public final void n(int i) {
+        this.d = r(this.h.l, i, this.d);
+    }
+
+    @Override
+    public final int o() {
+        return 4;
+    }
+
+    @Override
+    public final void p(int i) {
+        this.b = r(this.h.j, i, this.b);
+    }
+
+    @Override
+    public final int q(int i, int i2) {
+        return s(0, i, i2, this.a);
+    }
+
+    public final float[] r(int i, int i2, float[] fArr) {
+        int length = fArr.length;
+        int i3 = this.h.b;
+        int i4 = length / i3;
+        if (i + i2 <= i4) {
+            return fArr;
+        }
+        return Arrays.copyOf(fArr, (((i4 * 3) / 2) + i2) * i3);
+    }
+
+    public final int s(int i, int i2, int i3, float[] fArr) {
+        int i4 = this.h.b * i;
+        double d = 1.0d;
+        int i5 = 0;
+        double d2 = 0.0d;
+        int i6 = 255;
+        int i7 = i2;
+        while (i7 <= i3) {
+            double d3 = 0.0d;
+            for (int i8 = 0; i8 < i7; i8++) {
+                d3 += Math.abs(fArr[i4 + i8] - fArr[(i4 + i7) + i8]);
+            }
+            int i9 = i4;
+            double d4 = i7;
+            if (i5 * d3 < d * d4) {
+                i5 = i7;
+                d = d3;
+            }
+            if (i6 * d3 > d4 * d2) {
+                i6 = i7;
+                d2 = d3;
+            }
+            i7++;
+            i4 = i9;
+        }
+        this.e = d / i5;
+        this.f = d2 / i6;
+        return i5;
     }
 }

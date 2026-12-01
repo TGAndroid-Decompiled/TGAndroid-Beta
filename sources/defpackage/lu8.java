@@ -1,37 +1,51 @@
 package defpackage;
 
 import android.graphics.RectF;
+import j$.util.function.Consumer$CC;
 import java.util.ArrayList;
-import java.util.Arrays;
-import org.telegram.tgnet.TLRPC;
+import java.util.HashSet;
+import java.util.List;
+import java.util.function.Consumer;
 import org.telegram.ui.ProfileActivity;
-public final class lu8 implements Runnable {
+public final class lu8 implements Consumer {
     public final byte a;
-    public final TLRPC.User b;
+    public final Object b;
 
-    public lu8(TLRPC.User user, byte b) {
+    public lu8(Object obj, byte b) {
         this.a = b;
-        this.b = user;
+        this.b = obj;
     }
 
     @Override
-    public final void run() {
+    public final void accept(Object obj) {
         byte b = this.a;
-        TLRPC.User user = this.b;
+        Object obj2 = this.b;
         switch (b) {
             case 0:
+                ProfileActivity profileActivity = (ProfileActivity) obj2;
                 RectF rectF = ProfileActivity.Z6;
-                gl.g("@" + lgc.p(user));
-                return;
-            case 1:
-                nq8.b1(new ArrayList(Arrays.asList(user)));
-                return;
-            case 2:
-                nq8.b1(new ArrayList(Arrays.asList(user)));
+                HashSet hashSet = profileActivity.n5;
+                ArrayList arrayList = new ArrayList((HashSet) obj);
+                int i = 0;
+                while (i < arrayList.size()) {
+                    if (profileActivity.getMessagesController().h4.f(profileActivity.f1, ((Integer) arrayList.get(i)).intValue()) == null) {
+                        arrayList.remove(i);
+                        i--;
+                    }
+                    i++;
+                }
+                hashSet.clear();
+                hashSet.addAll(arrayList);
+                profileActivity.a4(true);
                 return;
             default:
-                nq8.b1(new ArrayList(Arrays.asList(user)));
+                gl.d3(new y1b((sab) obj2, (List) obj, (byte) 10));
                 return;
         }
+    }
+
+    public final Consumer andThen(Consumer consumer) {
+        byte b = this.a;
+        return Consumer$CC.$default$andThen(this, consumer);
     }
 }

@@ -1,43 +1,60 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class k4a implements ValueAnimator.AnimatorUpdateListener {
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.concurrent.CountDownLatch;
+public final class k4a implements Runnable {
     public final byte a;
-    public final e6a b;
-    public final boolean c;
+    public final h6a b;
 
-    public k4a(e6a e6aVar, boolean z, byte b) {
+    public k4a(h6a h6aVar, byte b) {
         this.a = b;
-        this.b = e6aVar;
-        this.c = z;
+        this.b = h6aVar;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
         byte b = this.a;
-        boolean z = this.c;
-        e6a e6aVar = this.b;
+        h6a h6aVar = this.b;
         switch (b) {
             case 0:
-                b5a b5aVar = e6aVar.i0;
-                r4a r4aVar = e6aVar.j0;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (!z) {
-                    floatValue = 1.0f - floatValue;
+                h6aVar.getClass();
+                HashSet hashSet = sl5.a;
+                wx2 wx2Var = iq5.z().p;
+                if (((CountDownLatch) wx2Var.c) == null) {
+                    wx2Var.c = new CountDownLatch(1);
                 }
-                float f = 1.0f - floatValue;
-                b5aVar.setAlpha(f);
-                b5aVar.setTranslationY(gl.M(8.0f) * floatValue);
-                r4aVar.setAlpha(floatValue);
-                r4aVar.setTranslationY(gl.M(8.0f) * f);
-                e6aVar.k0.setAlpha(r4aVar.getAlpha() * floatValue);
+                sl5.b = true;
+                sl5.e = false;
+                sl5.g = false;
+                gl.e3(new k4a(h6aVar, (byte) 2), 0L);
+                return;
+            case 1:
+                ArrayList arrayList = h6aVar.C1;
+                if (arrayList != null) {
+                    arrayList.clear();
+                }
+                ArrayList arrayList2 = h6aVar.D1;
+                if (arrayList2 != null) {
+                    arrayList2.clear();
+                }
+                ArrayList arrayList3 = h6aVar.F1;
+                if (arrayList3 != null) {
+                    arrayList3.clear();
+                }
+                h6aVar.r0.E(true);
+                return;
+            case 2:
+                h6aVar.W1.start();
+                return;
+            case 3:
+                h6aVar.B(true, true, true);
                 return;
             default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (!z) {
-                    floatValue2 = 1.0f - floatValue2;
-                }
-                e6aVar.k0.setAlpha(e6aVar.j0.getAlpha() * floatValue2);
+                nr7 e = nr7.e();
+                k4a k4aVar = h6aVar.T1;
+                e.e.remove(k4aVar);
+                nr7.e().d(k4aVar);
                 return;
         }
     }

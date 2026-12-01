@@ -1,78 +1,52 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-public final class cy8 extends Drawable {
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
+public final class cy8 implements View.OnClickListener {
     public final byte a;
-    public final ShapeDrawable b;
-    public final Rect c;
+    public final boolean b;
+    public final int c;
+    public final FrameLayout d;
 
-    public cy8(bla blaVar) {
-        this.a = (byte) 1;
-        int M = gl.M(16.0f);
-        int M2 = gl.M(16.0f);
-        int i = zsb.d6;
-        vsb vsbVar = blaVar.c;
-        this.b = zsb.c0(M, M2, zsb.v(zsb.v0(i, vsbVar), zsb.p1(0.04f, zsb.v0(zsb.G6, vsbVar))));
-        this.c = new Rect();
+    public cy8(FrameLayout frameLayout, boolean z, int i, byte b) {
+        this.a = b;
+        this.d = frameLayout;
+        this.b = z;
+        this.c = i;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
+    public final void onClick(View view) {
         byte b = this.a;
-        ShapeDrawable shapeDrawable = this.b;
-        Rect rect = this.c;
+        boolean z = this.b;
+        FrameLayout frameLayout = this.d;
         switch (b) {
             case 0:
-                rect.set(getBounds());
-                rect.inset(gl.M(2.0f), gl.M(8.0f));
-                shapeDrawable.setBounds(rect);
-                shapeDrawable.draw(canvas);
+                bla blaVar = (bla) frameLayout;
+                if (blaVar.e.h() && blaVar.h.getCurrentPosition() != 0) {
+                    blaVar.a();
+                    return;
+                }
+                int i = this.c;
+                if (z) {
+                    n05 n05Var = new n05(blaVar.getContext(), i, blaVar.c, null, null);
+                    n05Var.V0(ak0.a(i).c(blaVar.c));
+                    n05Var.show();
+                    return;
+                }
+                qz4.a1(false, ak0.a(i).b());
                 return;
             default:
-                rect.set(getBounds());
-                rect.inset(gl.M(2.0f), gl.M(8.0f));
-                shapeDrawable.setBounds(rect);
-                shapeDrawable.draw(canvas);
+                eoa eoaVar = (eoa) frameLayout;
+                e eVar = eoaVar.y1;
+                if (z) {
+                    eoaVar.U0(this.c, eoaVar.m1, eVar);
+                    return;
+                }
+                eVar.getMessagesController().Y3.edit().putBoolean("story_keep", true).apply();
+                ugb.D(eVar.getParentActivity(), eVar.getCurrentAccount()).R(null);
                 return;
         }
-    }
-
-    @Override
-    public final int getOpacity() {
-        byte b = this.a;
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        switch (this.a) {
-            case 0:
-                this.b.setAlpha(i);
-                return;
-            default:
-                this.b.setAlpha(i);
-                return;
-        }
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.a;
-    }
-
-    private final void a(ColorFilter colorFilter) {
-    }
-
-    private final void b(ColorFilter colorFilter) {
-    }
-
-    public cy8(yka ykaVar) {
-        this.a = (byte) 0;
-        this.b = zsb.c0(gl.M(16.0f), gl.M(16.0f), 0);
-        this.c = new Rect();
     }
 }

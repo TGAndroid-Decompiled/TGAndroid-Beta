@@ -32,8 +32,8 @@ public final class b51 implements RequestDelegate {
                                 if (tLObject2 instanceof TL_account.TL_businessChatLink) {
                                     TL_account.TL_businessChatLink tL_businessChatLink = (TL_account.TL_businessChatLink) tLObject2;
                                     d51Var2.b.add(tL_businessChatLink);
-                                    kr7.f(i).k(126, new Object[0]);
-                                    kr7.f(i).k(127, tL_businessChatLink);
+                                    nr7.f(i).k(126, new Object[0]);
+                                    nr7.f(i).k(127, tL_businessChatLink);
                                     d51Var2.f();
                                     return;
                                 }
@@ -47,11 +47,11 @@ public final class b51 implements RequestDelegate {
                                     arrayList.addAll(businesschatlinks.links);
                                     fg7.s1(i2).j4(businesschatlinks.users, false);
                                     fg7.s1(i2).c4(businesschatlinks.chats, false);
-                                    ui7.a0(i2).n1(businesschatlinks.users, businesschatlinks.chats, true, true);
-                                    kr7.f(i2).k(126, new Object[0]);
+                                    vi7.a0(i2).n1(businesschatlinks.users, businesschatlinks.chats, true, true);
+                                    nr7.f(i2).k(126, new Object[0]);
                                     d51Var2.f();
                                 } else {
-                                    zd4.g(new RuntimeException("Unexpected response from server!"), true);
+                                    ae4.g(new RuntimeException("Unexpected response from server!"), true);
                                 }
                                 d51Var2.c = false;
                                 d51Var2.d = true;
@@ -73,8 +73,8 @@ public final class b51 implements RequestDelegate {
                                 if (tLObject2 instanceof TL_account.TL_businessChatLink) {
                                     TL_account.TL_businessChatLink tL_businessChatLink = (TL_account.TL_businessChatLink) tLObject2;
                                     d51Var2.b.add(tL_businessChatLink);
-                                    kr7.f(i).k(126, new Object[0]);
-                                    kr7.f(i).k(127, tL_businessChatLink);
+                                    nr7.f(i).k(126, new Object[0]);
+                                    nr7.f(i).k(127, tL_businessChatLink);
                                     d51Var2.f();
                                     return;
                                 }
@@ -88,11 +88,11 @@ public final class b51 implements RequestDelegate {
                                     arrayList.addAll(businesschatlinks.links);
                                     fg7.s1(i2).j4(businesschatlinks.users, false);
                                     fg7.s1(i2).c4(businesschatlinks.chats, false);
-                                    ui7.a0(i2).n1(businesschatlinks.users, businesschatlinks.chats, true, true);
-                                    kr7.f(i2).k(126, new Object[0]);
+                                    vi7.a0(i2).n1(businesschatlinks.users, businesschatlinks.chats, true, true);
+                                    nr7.f(i2).k(126, new Object[0]);
                                     d51Var2.f();
                                 } else {
-                                    zd4.g(new RuntimeException("Unexpected response from server!"), true);
+                                    ae4.g(new RuntimeException("Unexpected response from server!"), true);
                                 }
                                 d51Var2.c = false;
                                 d51Var2.d = true;

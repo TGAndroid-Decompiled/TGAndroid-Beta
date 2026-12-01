@@ -1,152 +1,154 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.view.animation.DecelerateInterpolator;
-public final class adc extends z6b {
-    public final int a = yfc.t0;
-    public boolean b = false;
-    public final float[] c = new float[3];
-    public final float[] d = {0.0f, 150.0f, 300.0f};
-    public final float[] e = {0.0f, 0.0f, 0.0f};
-    public long f = 0;
-    public boolean g = false;
-    public final DecelerateInterpolator h = new DecelerateInterpolator();
-    public boolean i;
-    public final Paint j;
-
-    public adc(boolean z) {
-        if (z) {
-            this.j = new Paint(1);
-        }
-    }
-
-    @Override
-    public final void b(int i) {
-        Paint paint = this.j;
-        if (paint != null) {
-            paint.setColor(i);
-        }
-    }
-
-    @Override
-    public final void c(boolean z) {
-        this.b = z;
-    }
-
-    @Override
-    public final void d() {
-        this.f = System.currentTimeMillis();
-        this.g = true;
-        invalidateSelf();
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        int M;
-        int i;
-        int i2 = getBounds().left;
-        if (this.b) {
-            M = gl.M(8.5f);
-            i = getBounds().top;
+import android.content.ContentResolver;
+import android.content.Context;
+import android.content.res.Resources;
+import android.graphics.Typeface;
+import android.graphics.fonts.Font;
+import android.graphics.fonts.FontFamily;
+import android.graphics.fonts.FontStyle;
+import android.os.ParcelFileDescriptor;
+import android.util.Log;
+import java.io.IOException;
+import java.util.List;
+public final class adc extends o7f {
+    public static Font f(FontFamily fontFamily, int i) {
+        int i2;
+        int i3;
+        if ((i & 1) != 0) {
+            i2 = 700;
         } else {
-            M = gl.M(9.3f);
-            i = getBounds().top;
+            i2 = 400;
         }
-        int i3 = M + i;
-        Paint paint = this.j;
-        if (paint == null) {
-            paint = zsb.c2;
-            paint.setAlpha(255);
+        if ((i & 2) != 0) {
+            i3 = 1;
+        } else {
+            i3 = 0;
         }
-        float f = i3;
-        float[] fArr = this.c;
-        canvas.drawCircle(gl.M(3.0f) + i2, f, fArr[0] * gl.p, paint);
-        canvas.drawCircle(gl.M(9.0f) + i2, f, fArr[1] * gl.p, paint);
-        canvas.drawCircle(gl.M(15.0f) + i2, f, fArr[2] * gl.p, paint);
-        f();
+        FontStyle fontStyle = new FontStyle(i2, i3);
+        Font font = fontFamily.getFont(0);
+        int h = h(fontStyle, font.getStyle());
+        for (int i4 = 1; i4 < fontFamily.getSize(); i4++) {
+            Font font2 = fontFamily.getFont(i4);
+            int h2 = h(fontStyle, font2.getStyle());
+            if (h2 < h) {
+                font = font2;
+                h = h2;
+            }
+        }
+        return font;
     }
 
-    @Override
-    public final void e() {
-        for (int i = 0; i < 3; i++) {
-            this.e[i] = 0.0f;
-            this.c[i] = 1.33f;
-        }
-        float[] fArr = this.d;
-        fArr[0] = 0.0f;
-        fArr[1] = 150.0f;
-        fArr[2] = 300.0f;
-        this.g = false;
-    }
-
-    public final void f() {
-        if (this.g) {
-            if (kr7.f(this.a).g() && !this.i) {
-                gl.e3(new cxb(this, (byte) 13), 100L);
-                return;
+    public static FontFamily g(gq4[] gq4VarArr, ContentResolver contentResolver) {
+        ParcelFileDescriptor openFileDescriptor;
+        FontFamily.Builder builder = null;
+        for (gq4 gq4Var : gq4VarArr) {
+            try {
+                openFileDescriptor = contentResolver.openFileDescriptor(gq4Var.a, "r", null);
+            } catch (IOException e) {
+                Log.w("TypefaceCompatApi29Impl", "Font load failed", e);
             }
-            long currentTimeMillis = System.currentTimeMillis();
-            long j = currentTimeMillis - this.f;
-            this.f = currentTimeMillis;
-            if (j > 50) {
-                j = 50;
-            }
-            for (int i = 0; i < 3; i++) {
-                float[] fArr = this.e;
-                float f = fArr[i] + ((float) j);
-                fArr[i] = f;
-                float[] fArr2 = this.d;
-                float f2 = f - fArr2[i];
-                int i2 = (f2 > 0.0f ? 1 : (f2 == 0.0f ? 0 : -1));
-                float[] fArr3 = this.c;
-                if (i2 > 0) {
-                    int i3 = (f2 > 320.0f ? 1 : (f2 == 320.0f ? 0 : -1));
-                    DecelerateInterpolator decelerateInterpolator = this.h;
-                    if (i3 <= 0) {
-                        fArr3[i] = decelerateInterpolator.getInterpolation(f2 / 320.0f) + 1.33f;
-                    } else if (f2 <= 640.0f) {
-                        fArr3[i] = (1.0f - decelerateInterpolator.getInterpolation((f2 - 320.0f) / 320.0f)) + 1.33f;
-                    } else if (f2 >= 800.0f) {
-                        fArr[i] = 0.0f;
-                        fArr2[i] = 0.0f;
-                        fArr3[i] = 1.33f;
-                    } else {
-                        fArr3[i] = 1.33f;
-                    }
+            if (openFileDescriptor == null) {
+                if (openFileDescriptor == null) {
+                }
+            } else {
+                Font build = new Font.Builder(openFileDescriptor).setWeight(gq4Var.c).setSlant(gq4Var.d ? 1 : 0).setTtcIndex(gq4Var.b).build();
+                if (builder == null) {
+                    builder = new FontFamily.Builder(build);
                 } else {
-                    fArr3[i] = 1.33f;
+                    builder.addFont(build);
                 }
             }
-            a();
+            openFileDescriptor.close();
+        }
+        if (builder == null) {
+            return null;
+        }
+        return builder.build();
+    }
+
+    public static int h(FontStyle fontStyle, FontStyle fontStyle2) {
+        int i;
+        int abs = Math.abs(fontStyle.getWeight() - fontStyle2.getWeight()) / 100;
+        if (fontStyle.getSlant() == fontStyle2.getSlant()) {
+            i = 0;
+        } else {
+            i = 2;
+        }
+        return abs + i;
+    }
+
+    @Override
+    public final Typeface a(Context context, cq4 cq4Var, Resources resources, int i) {
+        dq4[] dq4VarArr;
+        try {
+            FontFamily.Builder builder = null;
+            for (dq4 dq4Var : cq4Var.a) {
+                try {
+                    Font build = new Font.Builder(resources, dq4Var.f).setWeight(dq4Var.b).setSlant(dq4Var.c ? 1 : 0).setTtcIndex(dq4Var.e).setFontVariationSettings(dq4Var.d).build();
+                    if (builder == null) {
+                        builder = new FontFamily.Builder(build);
+                    } else {
+                        builder.addFont(build);
+                    }
+                } catch (IOException unused) {
+                }
+            }
+            if (builder == null) {
+                return null;
+            }
+            FontFamily build2 = builder.build();
+            return new Typeface.CustomFallbackBuilder(build2).setStyle(f(build2, i).getStyle()).build();
+        } catch (Exception e) {
+            Log.w("TypefaceCompatApi29Impl", "Font load failed", e);
+            return null;
         }
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        return gl.M(18.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return gl.M(18.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        Paint paint = this.j;
-        if (paint != null) {
-            paint.setColorFilter(colorFilter);
+    public final Typeface b(Context context, gq4[] gq4VarArr, int i) {
+        try {
+            FontFamily g = g(gq4VarArr, context.getContentResolver());
+            if (g == null) {
+                return null;
+            }
+            return new Typeface.CustomFallbackBuilder(g).setStyle(f(g, i).getStyle()).build();
+        } catch (Exception e) {
+            Log.w("TypefaceCompatApi29Impl", "Font load failed", e);
+            return null;
         }
     }
 
     @Override
-    public final void setAlpha(int i) {
+    public final Typeface c(Context context, List list, int i) {
+        ContentResolver contentResolver = context.getContentResolver();
+        try {
+            FontFamily g = g((gq4[]) list.get(0), contentResolver);
+            if (g == null) {
+                return null;
+            }
+            Typeface.CustomFallbackBuilder customFallbackBuilder = new Typeface.CustomFallbackBuilder(g);
+            for (int i2 = 1; i2 < list.size(); i2++) {
+                FontFamily g2 = g((gq4[]) list.get(i2), contentResolver);
+                if (g2 != null) {
+                    customFallbackBuilder.addCustomFallback(g2);
+                }
+            }
+            return customFallbackBuilder.setStyle(f(g, i).getStyle()).build();
+        } catch (Exception e) {
+            Log.w("TypefaceCompatApi29Impl", "Font load failed", e);
+            return null;
+        }
+    }
+
+    @Override
+    public final Typeface d(Context context, Resources resources, int i, String str, int i2) {
+        try {
+            Font build = new Font.Builder(resources, i).build();
+            return new Typeface.CustomFallbackBuilder(new FontFamily.Builder(build).build()).setStyle(build.getStyle()).build();
+        } catch (Exception e) {
+            Log.w("TypefaceCompatApi29Impl", "Font load failed", e);
+            return null;
+        }
     }
 }

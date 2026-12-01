@@ -1,22 +1,27 @@
 package defpackage;
 
-import android.content.Context;
-public final class jrc extends bsb {
-    public final krc M;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class jrc extends AnimatorListenerAdapter {
+    public final byte a;
+    public final krc b;
 
-    public jrc(krc krcVar, Context context) {
-        super(context);
-        this.M = krcVar;
+    public jrc(krc krcVar, byte b) {
+        this.a = b;
+        this.b = krcVar;
     }
 
     @Override
-    public final void onFirstFrameRendered() {
-        super.onFirstFrameRendered();
-        this.M.b();
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        krc krcVar = this.b;
+        switch (b) {
+            case 0:
+                krcVar.b.setVisibility(8);
+                return;
+            default:
+                krcVar.c.setVisibility(8);
+                return;
+        }
     }
 }

@@ -1,25 +1,32 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-public final class wgc extends ps4 {
-    public final l7 L;
-    public final xgc M;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class wgc extends c4 {
+    public static final Parcelable.Creator<wgc> CREATOR = new ujd((byte) 20);
+    public final boolean a;
 
-    public wgc(xgc xgcVar, Context context, vsb vsbVar) {
-        super(context, vsbVar);
-        this.M = xgcVar;
-        l7 l7Var = this.r;
-        this.L = l7Var;
-        l7Var.setImeOptions(268435459);
-        l7Var.setHint(ue6.M0(2131742983, null));
-        l7Var.addTextChangedListener(new uk6(this, (byte) 22));
-        l7Var.setOnEditorActionListener(new j(this, (byte) 28));
+    public wgc(boolean z) {
+        this.a = z;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof wgc) || this.a != ((wgc) obj).a) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
     }
 
     @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        this.M.z0(motionEvent, this.L);
-        return super.onInterceptTouchEvent(motionEvent);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        x3f.s(parcel, r);
     }
 }

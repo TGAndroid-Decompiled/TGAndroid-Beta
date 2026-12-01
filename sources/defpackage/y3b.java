@@ -1,102 +1,92 @@
 package defpackage;
 
-import android.widget.FrameLayout;
+import android.content.Context;
+import android.text.SpannableString;
+import android.text.TextUtils;
+import android.view.View;
 import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class y3b extends zy0 implements gr7 {
-    public final long O1;
-    public final or0 P1;
-    public final FrameLayout Q1;
-    public final rl4 R1;
-    public Runnable S1;
-    public final TLRPC.InputPeer T1;
-    public final boolean U1;
-    public lec V1;
-    public boolean W1;
+import org.telegram.tgnet.tl.TL_stars;
+public final class y3b extends edc {
+    public static final int b = 0;
 
-    public y3b(android.content.Context r17, defpackage.vsb r18, long r19, int r21, java.lang.String r22, java.lang.Runnable r23, long r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.y3b.<init>(android.content.Context, vsb, long, int, java.lang.String, java.lang.Runnable, long):void");
+    static {
+        edc.h(new edc());
     }
 
-    @Override
-    public final pb9 B0(qb9 qb9Var) {
-        lec lecVar = new lec(this.j1, getContext(), this.a, 0, true, new ym8(this, (byte) 27), this.H0);
-        this.V1 = lecVar;
-        return lecVar;
-    }
-
-    @Override
-    public final CharSequence E0() {
-        or0 or0Var = this.P1;
-        if (or0Var == null) {
-            return null;
-        }
-        return ((TextView) or0Var.b).getText();
-    }
-
-    @Override
-    public final void F() {
-        super.F();
-        kr7.f(this.a).n(this, kr7.w3);
-        kr7.f(this.a).n(this, kr7.z3);
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        Runnable runnable;
-        if (i == kr7.w3 || i == kr7.z3) {
-            lec lecVar = this.V1;
-            if (lecVar != null) {
-                lecVar.O(true);
-            }
-            long j = f2b.v(this.a, false).m().amount;
-            long j2 = this.O1;
-            ((TextView) this.P1.b).setText(ue6.H(',', "StarsNeededTitle", (int) (j2 - j)));
-            vy0 vy0Var = this.k1;
-            if (vy0Var != null) {
-                vy0Var.setTitle(E0());
-            }
-            if (j >= j2 && (runnable = this.S1) != null) {
-                runnable.run();
-                this.S1 = null;
-                dismiss();
-            }
-        }
-    }
-
-    @Override
-    public final void dismiss() {
-        super.dismiss();
-        or0 or0Var = this.P1;
-        if (or0Var != null) {
-            ((gv4) or0Var.c).setPaused(true);
-        }
-    }
-
-    @Override
-    public final void show() {
-        as1 as1Var;
-        if (!this.U1) {
-            et2.u(null, 2131747116, new p31(a21.a(getContext()), this.H0), 2131624223, 36);
-        } else if (f2b.v(this.a, false).m().amount >= this.O1) {
-            Runnable runnable = this.S1;
-            if (runnable != null) {
-                runnable.run();
-                this.S1 = null;
-            }
+    public static fdc i(int i, int i2, TL_stars.TL_starsTopupOption tL_starsTopupOption) {
+        String e;
+        fdc L = fdc.L(y3b.class);
+        L.d = i;
+        L.A = i2;
+        long j = tL_starsTopupOption.stars;
+        L.C = j;
+        L.m = ve6.H(' ', "StarsCount", (int) j);
+        if (tL_starsTopupOption.loadingStorePrice) {
+            e = null;
         } else {
-            e Q = LaunchActivity.Q();
-            if (Q instanceof ov1) {
-                ov1 ov1Var = (ov1) Q;
-                if (ov1Var.W7() && (as1Var = ov1Var.a0) != null) {
-                    as1Var.V();
-                }
-            }
-            super.show();
-            kr7.f(this.a).b(this, kr7.w3);
-            kr7.f(this.a).b(this, kr7.z3);
+            e = ni0.h().e(tL_starsTopupOption.amount, tL_starsTopupOption.currency);
         }
+        L.n = e;
+        L.H = tL_starsTopupOption;
+        return L;
+    }
+
+    @Override
+    public final void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
+        float f;
+        z3b z3bVar = (z3b) view;
+        int i = fdcVar.A;
+        CharSequence charSequence = fdcVar.m;
+        CharSequence charSequence2 = fdcVar.n;
+        hn hnVar = z3bVar.e;
+        TextView textView = z3bVar.d;
+        boolean equals = TextUtils.equals(textView.getText(), charSequence);
+        z3bVar.n = i;
+        if (!equals) {
+            z3bVar.r.e(true, i);
+        }
+        textView.setText(charSequence);
+        if (charSequence2 == null) {
+            if (z3bVar.f == null) {
+                SpannableString spannableString = new SpannableString("x");
+                z3bVar.f = spannableString;
+                spannableString.setSpan(new ee6(gl.M(55.0f), hnVar), 0, z3bVar.f.length(), 33);
+            }
+            charSequence2 = z3bVar.f;
+        }
+        hnVar.setText(charSequence2);
+        if (ve6.a0) {
+            f = -1.0f;
+        } else {
+            f = 1.0f;
+        }
+        if (equals) {
+            textView.animate().translationX(f * (i - 1) * gl.M(2.66f)).setDuration(320L).setInterpolator(q53.h).start();
+        } else {
+            textView.setTranslationX(f * (i - 1) * gl.M(2.66f));
+        }
+        z3bVar.h = z;
+        z3bVar.invalidate();
+    }
+
+    @Override
+    public final boolean c(fdc fdcVar, fdc fdcVar2) {
+        if (fdcVar.A == fdcVar2.A && fdcVar.d == fdcVar2.d && TextUtils.equals(fdcVar.n, fdcVar2.n)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
+        return new z3b(context, ysbVar);
+    }
+
+    @Override
+    public final boolean e(fdc fdcVar, fdc fdcVar2) {
+        if (fdcVar.d == fdcVar2.d) {
+            return true;
+        }
+        return false;
     }
 }

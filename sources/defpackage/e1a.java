@@ -1,63 +1,48 @@
 package defpackage;
 
+import android.view.KeyEvent;
 import android.view.View;
+import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
-public final class e1a extends i99 {
-    public final f1a g0;
+public final class e1a implements TextView.OnEditorActionListener {
+    public final d1a a;
+    public final int b;
+    public final TLRPC.Reaction c;
+    public final hd[] d;
+    public final View e;
 
-    public e1a(f1a f1aVar, int i, View view, TLRPC.TL_reactionCount tL_reactionCount, vsb vsbVar) {
-        super(null, i, view, tL_reactionCount, true, vsbVar);
-        this.g0 = f1aVar;
+    public e1a(d1a d1aVar, int i, TLRPC.Reaction reaction, hd[] hdVarArr, View view) {
+        this.a = d1aVar;
+        this.b = i;
+        this.c = reaction;
+        this.d = hdVarArr;
+        this.e = view;
     }
 
     @Override
-    public final boolean e() {
-        if (this.v <= 0 && !this.t && this.E.l == 1.0f) {
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        if (i != 6) {
             return false;
         }
+        d1a d1aVar = this.a;
+        String obj = d1aVar.getText().toString();
+        if (obj.length() > 12) {
+            gl.A3(d1aVar);
+            return true;
+        }
+        fg7.s1(this.b).w4(m99.d(this.c), obj);
+        hd[] hdVarArr = this.d;
+        hd hdVar = hdVarArr[0];
+        if (hdVar != null) {
+            hdVar.dismiss();
+        }
+        if (hdVarArr[0] == j1a.I) {
+            j1a.I = null;
+        }
+        View view = this.e;
+        if (view != null) {
+            view.requestFocus();
+        }
         return true;
-    }
-
-    @Override
-    public final boolean h() {
-        return !e();
-    }
-
-    @Override
-    public final int i() {
-        return 18;
-    }
-
-    @Override
-    public final void r(float f) {
-        int i;
-        int i2;
-        int v0;
-        int i3 = this.h;
-        f1a f1aVar = this.g0;
-        boolean z = f1aVar.e;
-        g1a g1aVar = f1aVar.s;
-        if (z) {
-            i = zsb.wk;
-        } else {
-            i = zsb.mb;
-        }
-        this.M = yn2.f(f, i3, zsb.v0(i, g1aVar.c));
-        int i4 = this.f;
-        if (f1aVar.e) {
-            i2 = zsb.v0(zsb.tk, g1aVar.c);
-        } else {
-            i2 = 0;
-        }
-        int f2 = yn2.f(f, i4, i2);
-        this.N = f2;
-        this.M = zsb.v(f2, this.M);
-        int i5 = this.g;
-        if (f1aVar.e) {
-            v0 = 1526726655;
-        } else {
-            v0 = zsb.v0(zsb.nb, g1aVar.c);
-        }
-        this.O = yn2.f(f, i5, v0);
     }
 }

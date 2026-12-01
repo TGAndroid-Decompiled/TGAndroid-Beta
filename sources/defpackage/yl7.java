@@ -1,44 +1,62 @@
 package defpackage;
 
 import android.content.Context;
-public final class yl7 extends o51 {
-    public final byte m0;
-    public final zy0 n0;
+public final class yl7 extends w7a {
+    public final byte L;
+    public boolean M;
+    public final zy0 N;
 
-    public yl7(zy0 zy0Var, Context context, vsb vsbVar, byte b) {
-        super(vsbVar, context, true);
-        this.m0 = b;
-        this.n0 = zy0Var;
+    public yl7(zy0 zy0Var, Context context, ysb ysbVar, byte b) {
+        super(context, ysbVar);
+        this.L = b;
+        this.N = zy0Var;
     }
 
     @Override
-    public final float b(float f, float f2) {
-        byte b = this.m0;
-        boolean z = true;
-        zy0 zy0Var = this.n0;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        byte b = this.L;
+        zy0 zy0Var = this.N;
         switch (b) {
             case 0:
-                am7 am7Var = (am7) zy0Var;
-                if (am7Var.e2 != 0.0f) {
-                    z = false;
+                super.onLayout(z, i, i2, i3, i4);
+                bm7 bm7Var = (bm7) zy0Var;
+                bm7Var.c2 = gl.M(64.0f) + getMeasuredHeight();
+                bm7Var.b2.G();
+                boolean z2 = this.M;
+                boolean z3 = bm7Var.d;
+                if (z2 != z3) {
+                    this.M = z3;
+                    if (z3) {
+                        tb9 tb9Var = bm7Var.j1;
+                        d86 d86Var = new d86(bm7Var.getContext(), 2, 0.6f);
+                        d86Var.a = 1;
+                        d86Var.p = gl.M(36.0f);
+                        tb9Var.getLayoutManager().v0(d86Var);
+                        return;
+                    }
+                    return;
                 }
-                am7Var.e2 = f;
-                if (z) {
-                    am7Var.f2 = new wh2(am7Var, (byte) 2);
-                    am7Var.U0(false);
-                }
-                return f;
+                return;
             default:
-                sgc sgcVar = (sgc) zy0Var;
-                if (sgcVar.j2 != 0.0f) {
-                    z = false;
+                super.onLayout(z, i, i2, i3, i4);
+                vgc vgcVar = (vgc) zy0Var;
+                vgcVar.g2 = gl.M(64.0f) + getMeasuredHeight();
+                vgcVar.f2.G();
+                boolean z4 = this.M;
+                boolean z5 = vgcVar.d;
+                if (z4 != z5) {
+                    this.M = z5;
+                    if (z5) {
+                        tb9 tb9Var2 = vgcVar.j1;
+                        d86 d86Var2 = new d86(vgcVar.getContext(), 2, 0.6f);
+                        d86Var2.a = 1;
+                        d86Var2.p = gl.M(36.0f);
+                        tb9Var2.getLayoutManager().v0(d86Var2);
+                        return;
+                    }
+                    return;
                 }
-                sgcVar.j2 = f;
-                if (z) {
-                    sgcVar.k2 = new wh2(sgcVar, (byte) 4);
-                    sgcVar.Z0(false);
-                }
-                return f;
+                return;
         }
     }
 }

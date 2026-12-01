@@ -1,15 +1,15 @@
 package defpackage;
-public final class iie implements dv7 {
+public final class iie implements gv7 {
     public static final iie a = new Object();
 
     static {
-        ksb.z(ksb.o(ohd.class, new lgd(1)));
+        nsb.z(nsb.r(uud.class, new mtd(1)));
     }
 
     @Override
     public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
+            hv7 hv7Var = (hv7) obj2;
             throw null;
         }
         throw new ClassCastException();

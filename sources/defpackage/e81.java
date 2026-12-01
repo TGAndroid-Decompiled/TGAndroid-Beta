@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class e81 extends qja {
+public final class e81 extends tja {
     public final z71 m0;
     public final f81 n0;
 

@@ -1,13 +1,9 @@
 package defpackage;
-
-import android.opengl.GLES20;
-import android.opengl.GLUtils;
-import android.util.Log;
 public abstract class c8f {
-    public static void a() {
-        int glGetError = GLES20.glGetError();
-        if (glGetError != 0) {
-            Log.d("Paint", GLUtils.getEGLErrorString(glGetError));
+    public static boolean a(byte b) {
+        if (b > -65) {
+            return true;
         }
+        return false;
     }
 }

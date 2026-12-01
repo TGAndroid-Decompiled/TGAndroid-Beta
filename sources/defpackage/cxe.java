@@ -1,69 +1,95 @@
 package defpackage;
 
-import android.os.IInterface;
-import android.os.Parcel;
+import android.content.Context;
+import android.os.Bundle;
+import android.os.Message;
+import android.os.Messenger;
 import android.os.RemoteException;
 import android.util.Log;
-import java.io.UnsupportedEncodingException;
-import java.util.Arrays;
-public abstract class cxe extends j9d implements IInterface {
-    public final int b;
+import android.util.SparseArray;
+import java.util.ArrayDeque;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
+public final class cxe implements Runnable {
+    public final byte a;
+    public final thf b;
 
-    public cxe(byte[] bArr) {
-        super("com.google.android.gms.common.internal.ICertData", (byte) 6);
-        boolean z;
-        if (bArr.length == 25) {
-            z = true;
-        } else {
-            z = false;
-        }
-        t1f.b(z);
-        this.b = Arrays.hashCode(bArr);
+    public cxe(thf thfVar, byte b) {
+        this.a = b;
+        this.b = thfVar;
     }
 
-    public static byte[] U(String str) {
-        try {
-            return str.getBytes("ISO-8859-1");
-        } catch (UnsupportedEncodingException e) {
-            h27.c(e);
-            return null;
+    private final void a() {
+        while (true) {
+            thf thfVar = this.b;
+            synchronized (thfVar) {
+                if (thfVar.a == 2) {
+                    ArrayDeque arrayDeque = thfVar.d;
+                    if (arrayDeque.isEmpty()) {
+                        thfVar.d();
+                        return;
+                    }
+                    llf llfVar = (llf) arrayDeque.poll();
+                    SparseArray sparseArray = thfVar.e;
+                    int i = llfVar.a;
+                    sparseArray.put(i, llfVar);
+                    ((ScheduledExecutorService) thfVar.f.c).schedule(new wu4(thfVar, llfVar, (byte) 22), 30L, TimeUnit.SECONDS);
+                    if (Log.isLoggable("MessengerIpcClient", 3)) {
+                        Log.d("MessengerIpcClient", "Sending ".concat(String.valueOf(llfVar)));
+                    }
+                    pqf pqfVar = thfVar.f;
+                    Messenger messenger = thfVar.b;
+                    byte b = llfVar.c;
+                    Message obtain = Message.obtain();
+                    obtain.what = b;
+                    obtain.arg1 = i;
+                    obtain.replyTo = messenger;
+                    Bundle bundle = new Bundle();
+                    bundle.putBoolean("oneWay", llfVar.a());
+                    bundle.putString("pkg", ((Context) pqfVar.b).getPackageName());
+                    bundle.putBundle("data", llfVar.d);
+                    obtain.setData(bundle);
+                    try {
+                        pob pobVar = thfVar.c;
+                        Messenger messenger2 = (Messenger) pobVar.b;
+                        if (messenger2 != null) {
+                            messenger2.send(obtain);
+                        } else {
+                            rxd rxdVar = (rxd) pobVar.c;
+                            if (rxdVar != null) {
+                                rxdVar.a.send(obtain);
+                            } else {
+                                throw new IllegalStateException("Both messengers are null");
+                                break;
+                            }
+                        }
+                    } catch (RemoteException e) {
+                        thfVar.b(e.getMessage());
+                    }
+                } else {
+                    return;
+                }
+            }
         }
     }
-
-    public abstract byte[] T();
 
     @Override
-    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        if (i != 1) {
-            if (i != 2) {
-                return false;
-            }
-            parcel2.writeNoException();
-            parcel2.writeInt(this.b);
-            return true;
-        }
-        fv7 fv7Var = new fv7(T());
-        parcel2.writeNoException();
-        sqd.b(parcel2, fv7Var);
-        return true;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof cxe) {
-            try {
-                cxe cxeVar = (cxe) obj;
-                if (cxeVar.b == this.b) {
-                    return Arrays.equals(T(), (byte[]) fv7.U(new fv7(cxeVar.T())));
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                thf thfVar = this.b;
+                synchronized (thfVar) {
+                    if (thfVar.a == 1) {
+                        thfVar.b("Timed out while binding");
+                    }
                 }
-            } catch (RemoteException e) {
-                Log.e("GoogleCertificates", "Failed to get Google certificates from remote", e);
-                return false;
-            }
+                return;
+            case 1:
+                a();
+                return;
+            default:
+                this.b.b("Service disconnected");
+                return;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.b;
     }
 }

@@ -1,20 +1,13 @@
 package defpackage;
+public final class es4 implements ns4 {
+    public final gr4 a;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class es4 implements Parcelable {
-    public static final Parcelable.Creator<es4> CREATOR = new s31((byte) 18);
-    public String a;
-    public int b;
-
-    @Override
-    public final int describeContents() {
-        return 0;
+    public es4(gr4 gr4Var) {
+        this.a = gr4Var;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
-        parcel.writeInt(this.b);
+    public final void a() {
+        this.a.getClass();
     }
 }

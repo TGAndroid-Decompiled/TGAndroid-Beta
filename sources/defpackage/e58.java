@@ -1,33 +1,22 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import java.util.HashSet;
-public final class e58 extends View implements ssb {
-    public Paint a;
-    public Paint b;
-    public float c;
+import java.util.TimerTask;
+public final class e58 extends TimerTask {
+    public final f58 a;
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float measuredWidth = (int) (getMeasuredWidth() * this.c);
-        canvas.drawRect(0.0f, 0.0f, measuredWidth, getMeasuredHeight(), this.b);
-        canvas.drawRect(measuredWidth, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.a);
+    public e58(f58 f58Var) {
+        this.a = f58Var;
     }
 
     @Override
-    public final void updateColors() {
-        try {
-            this.a.setColor(zsb.w0(null, zsb.Xi, false));
-            this.b.setColor(zsb.w0(null, zsb.Yi, false));
-            invalidate();
-        } catch (Exception e) {
-            zd4.g(e, true);
+    public final void run() {
+        f58 f58Var = this.a;
+        if (f58Var.w == null) {
+            return;
         }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+        double currentTimeMillis = System.currentTimeMillis();
+        f58Var.E = (int) (f58Var.E - (currentTimeMillis - f58Var.G));
+        f58Var.G = currentTimeMillis;
+        gl.d3(new gg7(this, (byte) 28));
     }
 }

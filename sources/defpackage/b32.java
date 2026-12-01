@@ -91,11 +91,11 @@ public final class b32 extends GestureDetector.SimpleOnGestureListener {
             default:
                 return super.onFling(motionEvent, motionEvent2, f, f2);
             case 2:
-                tn8 tn8Var = (tn8) viewGroup;
-                if (!tn8Var.f && !tn8Var.h && f >= 600.0f) {
-                    tn8Var.e = false;
-                    tn8Var.h = false;
-                    tn8Var.a(0.0f, f / 6000.0f);
+                wn8 wn8Var = (wn8) viewGroup;
+                if (!wn8Var.f && !wn8Var.h && f >= 600.0f) {
+                    wn8Var.e = false;
+                    wn8Var.h = false;
+                    wn8Var.a(0.0f, f / 6000.0f);
                 }
                 return false;
         }

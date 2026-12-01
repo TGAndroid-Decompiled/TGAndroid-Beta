@@ -13,9 +13,9 @@ public class qh2 extends View {
     public Drawable b;
     public int c;
 
-    public qh2(int i, vsb vsbVar, Context context) {
+    public qh2(int i, ysb ysbVar, Context context) {
         super(context);
-        this.a = new CheckBoxBase(i, vsbVar, this);
+        this.a = new CheckBoxBase(i, ysbVar, this);
     }
 
     public final void a(boolean z, boolean z2) {
@@ -61,7 +61,7 @@ public class qh2 extends View {
             Paint paint = new Paint();
             paint.setStyle(Paint.Style.STROKE);
             paint.setStrokeWidth(gl.M(1.2f));
-            paint.setColor(zsb.w0(null, zsb.U6, false));
+            paint.setColor(ctb.w0(null, ctb.U6, false));
             canvas.drawCircle(measuredWidth, measuredHeight, measuredWidth - gl.M(1.5f), paint);
             return;
         }
@@ -82,12 +82,12 @@ public class qh2 extends View {
         this.a.e(0, 0, i3 - i, i4 - i2);
     }
 
-    public void setCirclePaintProvider(bx4 bx4Var) {
+    public void setCirclePaintProvider(cx4 cx4Var) {
         CheckBoxBase checkBoxBase = this.a;
-        if (checkBoxBase.G == bx4Var) {
+        if (checkBoxBase.G == cx4Var) {
             return;
         }
-        checkBoxBase.G = bx4Var;
+        checkBoxBase.G = cx4Var;
         checkBoxBase.b();
     }
 
@@ -131,7 +131,7 @@ public class qh2 extends View {
             }
             Drawable mutate = getContext().getDrawable(i).mutate();
             this.b = mutate;
-            xtb.x(this, mutate, zsb.U6, null, PorterDuff.Mode.MULTIPLY);
+            aub.x(this, mutate, ctb.U6, null, PorterDuff.Mode.MULTIPLY);
         }
     }
 

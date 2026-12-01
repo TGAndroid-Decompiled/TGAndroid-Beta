@@ -1,34 +1,13 @@
 package defpackage;
+public final class lla extends kh8 {
+    public final eoa a;
 
-import android.os.Bundle;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class lla implements wf5 {
-    public final coa a;
-
-    public lla(coa coaVar) {
-        this.a = coaVar;
+    public lla(eoa eoaVar) {
+        this.a = eoaVar;
     }
 
     @Override
-    public final void a(xf5 xf5Var, long j) {
-        Bundle bundle = new Bundle();
-        bundle.putLong("chat_id", j);
-        bundle.putBoolean("just_created_chat", true);
-        xf5Var.presentFragment(new ov1(bundle), true);
-        pma pmaVar = this.a.S;
-        e eVar = pmaVar.r.y1;
-        if (pmaVar.n != 0) {
-            eVar.getConnectionsManager().cancelRequest(pmaVar.n, true);
-            pmaVar.n = 0;
-        }
-        pmaVar.d.clear();
-        pmaVar.e = false;
-        pmaVar.h = false;
-        pmaVar.E(0L);
-        TLRPC.User X1 = eVar.getMessagesController().X1(Long.valueOf(pmaVar.F()));
-        if (X1 != null) {
-            eVar.getMessagesController().f3(X1, eVar.getClassGuid(), true, null);
-        }
+    public final defpackage.rh8 M(defpackage.a87 r18, org.telegram.tgnet.TLRPC.FileLocation r19, int r20, boolean r21, boolean r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lla.M(a87, org.telegram.tgnet.TLRPC$FileLocation, int, boolean, boolean):rh8");
     }
 }

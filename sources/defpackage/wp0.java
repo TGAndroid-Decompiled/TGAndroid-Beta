@@ -31,11 +31,11 @@ public final class wp0 {
         this.c = str2;
         TLRPC.User X1 = fg7.s1(xp0Var.b).X1(Long.valueOf(xp0Var.c));
         DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str));
-        request.setTitle(lgc.r(X1));
+        request.setTitle(ogc.r(X1));
         if (TextUtils.isEmpty(str2)) {
             o = "Downloading file...";
         } else {
-            o = rw6.o("Downloading ", str2, "...");
+            o = sw6.o("Downloading ", str2, "...");
         }
         request.setDescription(o);
         request.setNotificationVisibility(0);

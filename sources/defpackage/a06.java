@@ -1,8 +1,6 @@
 package defpackage;
-
-import java.lang.annotation.Retention;
-import java.lang.annotation.RetentionPolicy;
-@Retention(RetentionPolicy.RUNTIME)
-public @interface a06 {
-    String[] names();
+public class a06 extends oda {
+    public a06(int i) {
+        super(mm9.j(i, "An unknown field for index "));
+    }
 }

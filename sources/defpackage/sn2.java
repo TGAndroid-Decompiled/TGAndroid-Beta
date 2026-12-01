@@ -48,7 +48,7 @@ public final class sn2 extends View {
                     if (i2 < 6) {
                         f = yn2.f(((5 - i2) / 4.0f) * 0.5f, iArr[i], -16777216);
                     } else {
-                        f = yn2.f(jm9.x(9 - i2, 5.0f, 0.5f, 0.5f), iArr[i], -1);
+                        f = yn2.f(mm9.x(9 - i2, 5.0f, 0.5f, 0.5f), iArr[i], -1);
                     }
                     this.n.put(Long.valueOf((i << 16) + i2), Integer.valueOf(f));
                 }

@@ -1,4 +1,10 @@
 package defpackage;
 public interface np6 {
-    op6 a(dp dpVar);
+    void c(ck8 ck8Var);
+
+    ck8 i();
+
+    long j();
+
+    boolean k();
 }

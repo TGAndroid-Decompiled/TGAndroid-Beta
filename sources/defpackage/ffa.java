@@ -1,64 +1,22 @@
 package defpackage;
-
-import android.media.session.MediaSession;
-import android.os.Bundle;
-import android.text.TextUtils;
-import j$.util.Objects;
 public final class ffa {
-    public static final String f;
-    public static final String g;
-    public static final String h;
-    public static final String i;
-    public static final String j;
-    public static final String k;
-    public static final String l;
-    public static final String m;
-    public static final String n;
-    public static final String o;
-    public final int a;
-    public final String b;
-    public final v27 c;
-    public final Bundle d;
-    public final MediaSession.Token e;
+    public static final ffa a;
+    public static final ffa b;
+    public static final ffa[] c;
 
     static {
-        String str = ghc.a;
-        f = "0";
-        g = "1";
-        h = "2";
-        i = "3";
-        j = "4";
-        k = "5";
-        l = "6";
-        m = "7";
-        n = "8";
-        o = "9";
+        ?? r0 = new Enum("CRASHLYTICS", 0);
+        a = r0;
+        ?? r1 = new Enum("PERFORMANCE", 1);
+        b = r1;
+        c = new ffa[]{r0, r1, new Enum("MATT_SAYS_HI", 2)};
     }
 
-    public ffa(int i2, String str, v27 v27Var, Bundle bundle, MediaSession.Token token) {
-        str.getClass();
-        this.a = i2;
-        this.b = str;
-        this.c = v27Var;
-        this.d = bundle;
-        this.e = token;
+    public static ffa valueOf(String str) {
+        return (ffa) Enum.valueOf(ffa.class, str);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof ffa) {
-            ffa ffaVar = (ffa) obj;
-            if (this.a == ffaVar.a && TextUtils.equals(this.b, ffaVar.b) && this.c == ffaVar.c && Objects.equals(this.e, ffaVar.e)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), 0, 1011001300, 10, this.b, "", null, this.c, this.e, null);
-    }
-
-    public final String toString() {
-        return "SessionToken {pkg=" + this.b + " type=0 libraryVersion=1011001300 interfaceVersion=10 service= IMediaSession=" + this.c + " extras=" + this.d + "}";
+    public static ffa[] values() {
+        return (ffa[]) c.clone();
     }
 }

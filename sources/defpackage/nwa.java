@@ -1,79 +1,69 @@
 package defpackage;
 
-import android.content.Context;
 import android.text.TextUtils;
-import j$.util.Objects;
 import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
-public final class nwa implements phc {
-    public final byte a;
-    public final tza b;
-    public final tx7[] c;
+public final class nwa implements shc {
+    public final wza a;
+    public final wy4 b;
+    public final oj c;
     public final TL_stars.TL_starGiftUnique d;
+    public final long e;
+    public final TLRPC.TL_textWithEntities f;
+    public final boolean g;
 
-    public nwa(tza tzaVar, tx7[] tx7VarArr, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
-        this.a = b;
-        this.b = tzaVar;
-        this.c = tx7VarArr;
+    public nwa(wza wzaVar, wy4 wy4Var, oj ojVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z) {
+        this.a = wzaVar;
+        this.b = wy4Var;
+        this.c = ojVar;
         this.d = tL_starGiftUnique;
+        this.e = j;
+        this.f = tL_textWithEntities;
+        this.g = z;
     }
 
     @Override
     public final void a(Object obj) {
-        Boolean bool;
-        byte b = this.a;
-        tx7[] tx7VarArr = this.c;
-        tza tzaVar = this.b;
-        Long l = (Long) obj;
-        switch (b) {
-            case 0:
-                tx7VarArr[0].dismiss();
-                Context context = tzaVar.getContext();
-                int i = tzaVar.a;
-                long longValue = l.longValue();
-                vsb vsbVar = tzaVar.H0;
-                o51 o51Var = tzaVar.b2;
-                Objects.requireNonNull(o51Var);
-                ul7 ul7Var = new ul7(o51Var, (byte) 7);
-                p31 j = tzaVar.j();
-                ewa ewaVar = new ewa(tzaVar, (byte) 11);
-                HashMap hashMap = mx7.a;
-                TL_stars.TL_starGiftUnique tL_starGiftUnique = this.d;
-                if (tL_starGiftUnique != null && !TextUtils.isEmpty(tL_starGiftUnique.slug)) {
-                    TL_stars.updateStarGiftOnchainPrice updatestargiftonchainprice = new TL_stars.updateStarGiftOnchainPrice();
-                    updatestargiftonchainprice.slug = tL_starGiftUnique.slug;
-                    updatestargiftonchainprice.amount = longValue;
-                    String i2 = mx7.i(tL_starGiftUnique);
-                    if (tL_starGiftUnique.onchain_sale) {
-                        bool = Boolean.valueOf(tL_starGiftUnique.fixed_sale);
-                    } else {
-                        bool = null;
-                    }
-                    mx7.q(context, i, updatestargiftonchainprice, bool, vsbVar, ul7Var, j, new ax7(longValue, tL_starGiftUnique, context, i, vsbVar, i2, ewaVar));
-                    return;
-                }
-                return;
-            default:
-                tx7VarArr[0].dismiss();
-                Context context2 = tzaVar.getContext();
-                int i3 = tzaVar.a;
-                long longValue2 = l.longValue();
-                vsb vsbVar2 = tzaVar.H0;
-                o51 o51Var2 = tzaVar.b2;
-                Objects.requireNonNull(o51Var2);
-                ul7 ul7Var2 = new ul7(o51Var2, (byte) 7);
-                p31 j2 = tzaVar.j();
-                ewa ewaVar2 = new ewa(tzaVar, (byte) 9);
-                HashMap hashMap2 = mx7.a;
-                TL_stars.TL_starGiftUnique tL_starGiftUnique2 = this.d;
-                if (!TextUtils.isEmpty(tL_starGiftUnique2.slug)) {
-                    TL_stars.updateStarGiftOnchainPrice updatestargiftonchainprice2 = new TL_stars.updateStarGiftOnchainPrice();
-                    updatestargiftonchainprice2.slug = tL_starGiftUnique2.slug;
-                    updatestargiftonchainprice2.amount = longValue2;
-                    mx7.q(context2, i3, updatestargiftonchainprice2, Boolean.TRUE, vsbVar2, ul7Var2, j2, new ax7(tL_starGiftUnique2, longValue2, context2, i3, vsbVar2, mx7.i(tL_starGiftUnique2), ewaVar2));
-                    return;
-                }
-                return;
+        final wza wzaVar = this.a;
+        final wy4 wy4Var = this.b;
+        oj ojVar = this.c;
+        final TL_stars.TL_starGiftUnique tL_starGiftUnique = this.d;
+        final long j = this.e;
+        final TLRPC.TL_textWithEntities tL_textWithEntities = this.f;
+        final boolean z = this.g;
+        TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift = (TLRPC.TL_payments_paymentFormStarGift) obj;
+        wzaVar.b2.setLoading(false);
+        if (wy4Var != null) {
+            wy4Var.A0(false);
         }
+        if (tL_payments_paymentFormStarGift == null) {
+            return;
+        }
+        bza bzaVar = new bza(wzaVar.getContext(), wzaVar.H0, tL_starGiftUnique, new zya(ojVar, tL_payments_paymentFormStarGift), wzaVar.a, j, wzaVar.n1(), false, new lhc() {
+            @Override
+            public final void a(Object obj2, Object obj3) {
+                zya zyaVar = (zya) obj2;
+                x01 x01Var = (x01) obj3;
+                x01Var.d();
+                wza wzaVar2 = wza.this;
+                i2b u = i2b.u(wzaVar2.a, zyaVar.a);
+                TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift2 = zyaVar.b;
+                TL_stars.TL_starGiftUnique tL_starGiftUnique2 = tL_starGiftUnique;
+                long j2 = j;
+                u.f(tL_payments_paymentFormStarGift2, tL_starGiftUnique2, j2, tL_textWithEntities, z, new q78(wzaVar2, x01Var, tL_starGiftUnique2, j2, wy4Var, (byte) 1));
+            }
+        });
+        bzaVar.p = tL_textWithEntities;
+        bzaVar.q = z;
+        int i = wzaVar.a;
+        HashMap hashMap = px7.a;
+        if (!TextUtils.isEmpty(tL_starGiftUnique.slug) && !tL_starGiftUnique.resale_ton_only && !px7.n(tL_starGiftUnique) && !tL_starGiftUnique.onchain_sale && !tL_starGiftUnique.fixed_sale && j >= 0) {
+            fr frVar = fg7.s1(i).l4;
+            if (frVar.x.f && frVar.v0.f && tL_starGiftUnique.getResellAmount(oj.a).a() > 0) {
+                bzaVar.k = new gt0(wzaVar, tL_starGiftUnique, j, tL_textWithEntities, z, wy4Var, (byte) 7);
+            }
+        }
+        bzaVar.b();
     }
 }

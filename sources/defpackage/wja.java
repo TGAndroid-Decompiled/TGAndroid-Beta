@@ -1,10 +1,11 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public interface wja {
-    void a(TLRPC.WebPage webPage, z77 z77Var);
+import androidx.datastore.core.NativeSharedCounter;
+public final class wja {
+    public static final NativeSharedCounter b = new Object();
+    public final long a;
 
-    boolean b();
-
-    void c(String str, boolean z);
+    public wja(long j) {
+        this.a = j;
+    }
 }

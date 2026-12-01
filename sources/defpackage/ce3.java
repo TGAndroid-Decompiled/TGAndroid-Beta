@@ -23,11 +23,11 @@ public final class ce3 implements ThreadFactory {
                 thread.setName("arch_disk_io_" + ((AtomicInteger) obj).getAndIncrement());
                 return thread;
             case 1:
-                Thread newThread = Executors.defaultThreadFactory().newThread(new x64(runnable, (byte) 0));
+                Thread newThread = Executors.defaultThreadFactory().newThread(new y64(runnable, (byte) 0));
                 newThread.setName("awaitEvenIfOnMainThread task continuation executor" + ((AtomicLong) obj).getAndIncrement());
                 return newThread;
             default:
-                return ((ThreadFactory) obj).newThread(new fx9(runnable, (byte) 4));
+                return ((ThreadFactory) obj).newThread(new ix9(runnable, (byte) 4));
         }
     }
 

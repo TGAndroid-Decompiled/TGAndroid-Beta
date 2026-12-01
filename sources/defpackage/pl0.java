@@ -8,7 +8,7 @@ import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.Shader;
 import java.lang.ref.WeakReference;
-public final class pl0 extends bzd {
+public final class pl0 extends ezd {
     public final Paint a;
     public final Paint b;
     public final Matrix c;
@@ -27,12 +27,12 @@ public final class pl0 extends bzd {
     }
 
     @Override
-    public final void b(Canvas canvas, b25 b25Var) {
-        c25 c25Var = (c25) ul0.w(b25Var);
+    public final void b(Canvas canvas, c25 c25Var) {
+        d25 d25Var = (d25) ul0.w(c25Var);
         ul0 ul0Var = this.f;
         tl0 tl0Var = ul0Var.S;
         int i = ul0Var.c;
-        Bitmap bitmap = c25Var.d;
+        Bitmap bitmap = d25Var.d;
         Object obj = this.d.get();
         Paint paint = this.a;
         if (bitmap != obj) {
@@ -51,7 +51,7 @@ public final class pl0 extends bzd {
             ul0Var.e0.c(canvas, 0);
         }
         if (this.e != null && bitmap != null && !bitmap.isRecycled() && i > 0) {
-            Matrix matrix = c25Var.b;
+            Matrix matrix = d25Var.b;
             Matrix matrix2 = this.c;
             matrix2.set(matrix);
             matrix2.postTranslate(-ul0Var.d, -ul0Var.e);
@@ -59,7 +59,7 @@ public final class pl0 extends bzd {
             paint.setAlpha(i);
             tl0Var.c(canvas, paint);
         }
-        int p1 = zsb.p1(i / 255.0f, ul0Var.y);
+        int p1 = ctb.p1(i / 255.0f, ul0Var.y);
         if (Color.alpha(p1) > 0) {
             Paint paint2 = this.b;
             paint2.setColor(p1);

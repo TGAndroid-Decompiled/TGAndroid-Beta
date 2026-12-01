@@ -1,34 +1,18 @@
 package defpackage;
+public final class zob {
+    public le9 a;
+    public boolean b;
+    public ha4[] c;
+    public char d;
 
-import java.util.concurrent.TimeUnit;
-public abstract class zob {
-    public static final String a;
-    public static final long b;
-    public static final int c;
-    public static final int d;
-    public static final long e;
-    public static final ncf f;
-
-    static {
-        String str;
-        int i = bmb.a;
-        try {
-            str = System.getProperty("kotlinx.coroutines.scheduler.default.name");
-        } catch (SecurityException unused) {
-            str = null;
+    public final scd a() {
+        boolean z;
+        if (this.a != null) {
+            z = true;
+        } else {
+            z = false;
         }
-        if (str == null) {
-            str = "DefaultDispatcher";
-        }
-        a = str;
-        b = j5f.a("kotlinx.coroutines.scheduler.resolution.ns", 100000L, 1L, Long.MAX_VALUE);
-        int i2 = bmb.a;
-        if (i2 < 2) {
-            i2 = 2;
-        }
-        c = j5f.b(i2, 8, "kotlinx.coroutines.scheduler.core.pool.size");
-        d = j5f.b(2097150, 4, "kotlinx.coroutines.scheduler.max.pool.size");
-        e = TimeUnit.SECONDS.toNanos(j5f.a("kotlinx.coroutines.scheduler.keep.alive.sec", 60L, 1L, Long.MAX_VALUE));
-        f = ncf.d;
+        w1f.a("execute parameter required", z);
+        return new scd(this, this.c, this.b, this.d);
     }
 }

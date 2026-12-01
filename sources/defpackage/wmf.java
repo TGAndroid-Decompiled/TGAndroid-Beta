@@ -1,83 +1,60 @@
 package defpackage;
 
-import java.util.ListIterator;
-public final class wmf extends vec implements ListIterator {
-    public final int b;
-    public int c;
-    public final npf d;
+import java.util.concurrent.Delayed;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Future;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
+public final class wmf extends hcf implements ScheduledFuture, bb6, Future {
+    public final cmf c;
+    public final ScheduledFuture d;
 
-    public wmf(npf npfVar, int i) {
-        super((byte) 4);
-        int size = npfVar.size();
-        if (i >= 0 && i <= size) {
-            this.b = size;
-            this.c = i;
-            this.d = npfVar;
-            return;
+    public wmf(cmf cmfVar, ScheduledFuture scheduledFuture) {
+        this.c = cmfVar;
+        this.d = scheduledFuture;
+    }
+
+    @Override
+    public final void b(Runnable runnable, Executor executor) {
+        this.c.b(runnable, executor);
+    }
+
+    @Override
+    public final boolean cancel(boolean z) {
+        boolean cancel = this.c.cancel(z);
+        if (cancel) {
+            this.d.cancel(z);
         }
-        dt3.g(kdf.c(i, size, "index"));
-        throw null;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
+        return cancel;
     }
 
     @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
+    public final int compareTo(Delayed delayed) {
+        return this.d.compareTo(delayed);
     }
 
     @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
-        }
-        return false;
+    public final Object get() {
+        return this.c.get();
     }
 
     @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
+    public final long getDelay(TimeUnit timeUnit) {
+        return this.d.getDelay(timeUnit);
     }
 
     @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        a95.m();
-        return null;
+    public final boolean isCancelled() {
+        return this.c.a instanceof ulf;
     }
 
     @Override
-    public final int nextIndex() {
-        return this.c;
+    public final boolean isDone() {
+        return this.c.isDone();
     }
 
     @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        a95.m();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    public final Object get(long j, TimeUnit timeUnit) {
+        return this.c.get(j, timeUnit);
     }
 }

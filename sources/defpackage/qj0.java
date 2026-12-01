@@ -42,20 +42,20 @@ public final class qj0 {
                 return 1;
             }
             return oj0.a(biometricManager, i);
-        } else if (!ayd.c(i)) {
+        } else if (!dyd.c(i)) {
             return -2;
         } else {
             if (i != 0) {
                 pj0 pj0Var = this.a;
                 Context context = pj0Var.a;
-                if (u06.a(context) != null) {
+                if (v06.a(context) != null) {
                     int i4 = 0;
-                    if (ayd.b(i)) {
-                        KeyguardManager a = u06.a(context);
+                    if (dyd.b(i)) {
+                        KeyguardManager a = v06.a(context);
                         if (a == null) {
                             b4 = false;
                         } else {
-                            b4 = u06.b(a);
+                            b4 = v06.b(a);
                         }
                         if (b4) {
                             return 0;
@@ -71,7 +71,7 @@ public final class qj0 {
                             return nj0.a(biometricManager2);
                         }
                         Method c = nj0.c();
-                        if (c != null && (b3 = qle.b(qle.a())) != null) {
+                        if (c != null && (b3 = tle.b(tle.a())) != null) {
                             try {
                                 Object invoke = c.invoke(this.b, b3);
                                 if (invoke instanceof Integer) {
@@ -97,11 +97,11 @@ public final class qj0 {
                             }
                         }
                         if (i3 == 0) {
-                            KeyguardManager a2 = u06.a(pj0Var.a);
+                            KeyguardManager a2 = v06.a(pj0Var.a);
                             if (a2 == null) {
                                 b2 = false;
                             } else {
-                                b2 = u06.b(a2);
+                                b2 = v06.b(a2);
                             }
                             if (!b2) {
                                 i4 = b();
@@ -112,14 +112,14 @@ public final class qj0 {
                         }
                         return i3;
                     } else if (i2 == 28) {
-                        if (context == null || context.getPackageManager() == null || !uy7.a(context.getPackageManager())) {
+                        if (context == null || context.getPackageManager() == null || !xy7.a(context.getPackageManager())) {
                             return 12;
                         }
-                        KeyguardManager a3 = u06.a(pj0Var.a);
+                        KeyguardManager a3 = v06.a(pj0Var.a);
                         if (a3 == null) {
                             b = false;
                         } else {
-                            b = u06.b(a3);
+                            b = v06.b(a3);
                         }
                         if (!b) {
                             return b();

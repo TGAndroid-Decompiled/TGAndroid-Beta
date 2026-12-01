@@ -1,48 +1,39 @@
 package defpackage;
 
-import java.util.UUID;
-public final class a64 implements qs3 {
-    public final ps3 a;
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.app.Dialog;
+import android.app.DialogFragment;
+import android.content.DialogInterface;
+import android.os.Bundle;
+public class a64 extends DialogFragment {
+    public AlertDialog a;
+    public DialogInterface.OnCancelListener b;
+    public AlertDialog c;
 
-    public a64(ps3 ps3Var) {
-        this.a = ps3Var;
+    @Override
+    public final void onCancel(DialogInterface dialogInterface) {
+        DialogInterface.OnCancelListener onCancelListener = this.b;
+        if (onCancelListener != null) {
+            onCancelListener.onCancel(dialogInterface);
+        }
     }
 
     @Override
-    public final UUID a() {
-        return a61.b;
-    }
-
-    @Override
-    public final boolean b() {
-        return false;
-    }
-
-    @Override
-    public final int e() {
-        return 1;
-    }
-
-    @Override
-    public final boolean f(String str) {
-        return false;
-    }
-
-    @Override
-    public final ps3 g() {
-        return this.a;
-    }
-
-    @Override
-    public final mt4 h() {
-        return null;
-    }
-
-    @Override
-    public final void c(ts3 ts3Var) {
-    }
-
-    @Override
-    public final void d(ts3 ts3Var) {
+    public final Dialog onCreateDialog(Bundle bundle) {
+        AlertDialog alertDialog = this.a;
+        if (alertDialog == null) {
+            setShowsDialog(false);
+            AlertDialog alertDialog2 = this.c;
+            if (alertDialog2 == null) {
+                Activity activity = getActivity();
+                w1f.h(activity);
+                AlertDialog create = new AlertDialog.Builder(activity).create();
+                this.c = create;
+                return create;
+            }
+            return alertDialog2;
+        }
+        return alertDialog;
     }
 }

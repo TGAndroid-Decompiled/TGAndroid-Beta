@@ -1,45 +1,34 @@
 package defpackage;
 
-import java.util.Collections;
-import java.util.List;
+import java.util.Arrays;
 public final class z6c {
-    public static final String c;
-    public static final String d;
-    public final t6c a;
-    public final or5 b;
+    public final byte a;
+    public final byte[] b;
+    public final int c;
+    public final int d;
 
-    static {
-        String str = ghc.a;
-        c = "0";
-        d = "1";
-    }
-
-    public z6c(t6c t6cVar, List list) {
-        if (!list.isEmpty() && (((Integer) Collections.min(list)).intValue() < 0 || ((Integer) Collections.max(list)).intValue() >= t6cVar.a)) {
-            throw new IndexOutOfBoundsException();
-        }
-        this.a = t6cVar;
-        this.b = or5.q(list);
+    public z6c(int i, int i2, int i3, byte[] bArr) {
+        this.a = i;
+        this.b = bArr;
+        this.c = i2;
+        this.d = i3;
     }
 
     public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && z6c.class == obj.getClass()) {
-            z6c z6cVar = (z6c) obj;
-            if (this.a.equals(z6cVar.a) && this.b.equals(z6cVar.b)) {
-                return true;
+        if (this != obj) {
+            if (obj != null && z6c.class == obj.getClass()) {
+                z6c z6cVar = (z6c) obj;
+                if (this.a == z6cVar.a && this.c == z6cVar.c && this.d == z6cVar.d && Arrays.equals(this.b, z6cVar.b)) {
+                    return true;
+                }
+                return false;
             }
+            return false;
         }
-        return false;
+        return true;
     }
 
     public final int hashCode() {
-        return (this.b.hashCode() * 31) + this.a.hashCode();
-    }
-
-    public z6c(t6c t6cVar, int i) {
-        this(t6cVar, or5.u(Integer.valueOf(i)));
+        return ((((Arrays.hashCode(this.b) + (this.a * 31)) * 31) + this.c) * 31) + this.d;
     }
 }

@@ -1,45 +1,69 @@
 package defpackage;
 
-import android.os.Build;
-public abstract class ayd {
-    public static int a(tj0 tj0Var, sj0 sj0Var) {
-        byte b = tj0Var.d;
-        if (b != 0) {
-            return b;
-        }
-        if (sj0Var != null) {
-            return 15;
-        }
-        return 255;
+import android.content.Context;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+public final class ayd extends t25 {
+    public final uqa F;
+    public final uqa G;
+    public final uqa H;
+
+    public ayd(ef4 ef4Var, a35 a35Var, b35 b35Var, Context context, Looper looper) {
+        super(23, ef4Var, a35Var, b35Var, context, looper);
+        this.F = new uqa(0);
+        this.G = new uqa(0);
+        this.H = new uqa(0);
     }
 
-    public static boolean b(int i) {
-        if ((i & 32768) != 0) {
-            return true;
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        return false;
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.location.internal.IGoogleLocationManagerService");
+        if (queryLocalInterface instanceof hdf) {
+            return (hdf) queryLocalInterface;
+        }
+        return new n9d(iBinder, "com.google.android.gms.location.internal.IGoogleLocationManagerService", (byte) 5);
     }
 
-    public static boolean c(int i) {
-        if (i != 15 && i != 255) {
-            if (i != 32768) {
-                if (i != 32783) {
-                    if (i != 33023 && i != 0) {
-                        return false;
-                    }
-                    return true;
-                }
-                int i2 = Build.VERSION.SDK_INT;
-                if (i2 >= 28 && i2 <= 29) {
-                    return false;
-                }
-                return true;
-            } else if (Build.VERSION.SDK_INT < 30) {
-                return false;
-            } else {
-                return true;
-            }
+    @Override
+    public final ha4[] f() {
+        return evd.a;
+    }
+
+    @Override
+    public final int i() {
+        return 11717000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.location.internal.IGoogleLocationManagerService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.location.internal.GoogleLocationManagerService.START";
+    }
+
+    @Override
+    public final void t(int i) {
+        super.t(i);
+        synchronized (this.F) {
+            this.F.clear();
         }
+        synchronized (this.G) {
+            this.G.clear();
+        }
+        synchronized (this.H) {
+            this.H.clear();
+        }
+    }
+
+    @Override
+    public final boolean x() {
         return true;
     }
 }

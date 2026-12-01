@@ -1,17 +1,8 @@
 package defpackage;
-public final class xoe implements dv7 {
-    public static final xoe a = new Object();
 
-    static {
-        ksb.z(ksb.r(rud.class, ksb.v(ksb.r(rud.class, ksb.v(ksb.r(rud.class, ksb.v(ksb.r(rud.class, ksb.v(ksb.r(rud.class, new jtd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+import java.io.IOException;
+public final class xoe extends IOException {
+    public xoe(Exception exc) {
+        super("Error in decoding CborValue from bytes", exc);
     }
 }

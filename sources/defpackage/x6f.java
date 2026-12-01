@@ -1,33 +1,28 @@
 package defpackage;
 public final class x6f {
-    public final vne a;
+    public final String a;
     public final String b;
-    public final Object[] c;
-    public final int d;
+    public final String c;
+    public final String d;
+    public final rpf e;
+    public final String f;
+    public final Boolean g;
+    public final Boolean h;
+    public final Boolean i;
+    public final Integer j;
+    public final Integer k;
 
-    public x6f(vne vneVar, String str, Object[] objArr) {
-        this.a = vneVar;
-        this.b = str;
-        this.c = objArr;
-        char charAt = str.charAt(0);
-        if (charAt < 55296) {
-            this.d = charAt;
-            return;
-        }
-        int i = charAt & 8191;
-        int i2 = 13;
-        int i3 = 1;
-        while (true) {
-            int i4 = i3 + 1;
-            char charAt2 = str.charAt(i3);
-            if (charAt2 >= 55296) {
-                i |= (charAt2 & 8191) << i2;
-                i2 += 13;
-                i3 = i4;
-            } else {
-                this.d = i | (charAt2 << i2);
-                return;
-            }
-        }
+    public x6f(y2f y2fVar) {
+        this.a = y2fVar.a;
+        this.b = y2fVar.b;
+        this.c = y2fVar.c;
+        this.d = y2fVar.d;
+        this.e = (rpf) y2fVar.k;
+        this.f = y2fVar.e;
+        this.g = y2fVar.f;
+        this.h = y2fVar.g;
+        this.i = y2fVar.h;
+        this.j = y2fVar.i;
+        this.k = y2fVar.j;
     }
 }

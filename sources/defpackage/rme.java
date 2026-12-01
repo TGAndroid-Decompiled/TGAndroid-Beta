@@ -1,16 +1,4 @@
 package defpackage;
-
-import android.os.IBinder;
-import android.os.IInterface;
-public final class rme implements IInterface {
-    public final IBinder a;
-
-    public rme(IBinder iBinder) {
-        this.a = iBinder;
-    }
-
-    @Override
-    public final IBinder asBinder() {
-        return this.a;
-    }
+public abstract class rme extends m9d implements fse {
+    public static final int b = 0;
 }

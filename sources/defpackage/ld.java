@@ -19,12 +19,12 @@ public final class ld implements Animation.AnimationListener {
                 ((nd) obj).o1.setAlpha(0.0f);
                 return;
             case 1:
-                ((io4) obj).f.post(new lj4(this, (byte) 6));
+                ((jo4) obj).f.post(new ql4(this, (byte) 4));
                 return;
             default:
-                zy6 zy6Var = ((xy6) obj).x;
-                zy6Var.P = false;
-                zy6Var.o();
+                az6 az6Var = ((yy6) obj).x;
+                az6Var.P = false;
+                az6Var.o();
                 return;
         }
     }
@@ -42,13 +42,13 @@ public final class ld implements Animation.AnimationListener {
             case 0:
                 return;
             case 1:
-                io4 io4Var = (io4) obj;
-                io4Var.i.setEnabled(false);
-                io4Var.g.setVisibility(0);
-                io4Var.h.setVisibility(0);
+                jo4 jo4Var = (jo4) obj;
+                jo4Var.i.setEnabled(false);
+                jo4Var.g.setVisibility(0);
+                jo4Var.h.setVisibility(0);
                 return;
             default:
-                ((xy6) obj).x.P = true;
+                ((yy6) obj).x.P = true;
                 return;
         }
     }

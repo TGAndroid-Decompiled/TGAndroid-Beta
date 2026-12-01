@@ -20,15 +20,15 @@ public final class ef3 implements if3 {
     }
 
     @Override
-    public final ScheduledFuture a(l25 l25Var) {
+    public final ScheduledFuture a(m25 m25Var) {
         byte b = this.a;
         Runnable runnable = this.c;
         hf3 hf3Var = this.b;
         switch (b) {
             case 0:
-                return hf3Var.b.scheduleAtFixedRate(new ff3(hf3Var, runnable, l25Var, (byte) 0), this.d, this.e, this.f);
+                return hf3Var.b.scheduleAtFixedRate(new ff3(hf3Var, runnable, m25Var, (byte) 0), this.d, this.e, this.f);
             default:
-                return hf3Var.b.scheduleWithFixedDelay(new ff3(hf3Var, runnable, l25Var, (byte) 2), this.d, this.e, this.f);
+                return hf3Var.b.scheduleWithFixedDelay(new ff3(hf3Var, runnable, m25Var, (byte) 2), this.d, this.e, this.f);
         }
     }
 }

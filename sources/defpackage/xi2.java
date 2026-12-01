@@ -1,15 +1,15 @@
 package defpackage;
-public final class xi2 implements qx9 {
+public final class xi2 implements tx9 {
     public final yi2 a;
-    public final ox9 b;
+    public final rx9 b;
     public final int c;
     public boolean d;
     public final yi2 e;
 
-    public xi2(yi2 yi2Var, yi2 yi2Var2, ox9 ox9Var, int i) {
+    public xi2(yi2 yi2Var, yi2 yi2Var2, rx9 rx9Var, int i) {
         this.e = yi2Var;
         this.a = yi2Var2;
-        this.b = ox9Var;
+        this.b = rx9Var;
         this.c = i;
     }
 
@@ -45,13 +45,13 @@ public final class xi2 implements qx9 {
             return 0;
         }
         boolean z = yi2Var.S;
-        ox9 ox9Var = this.b;
-        int x = ox9Var.x(j, z);
+        rx9 rx9Var = this.b;
+        int x = rx9Var.x(j, z);
         ah0 ah0Var = yi2Var.M;
         if (ah0Var != null) {
-            x = Math.min(x, ah0Var.d(this.c + 1) - ox9Var.v());
+            x = Math.min(x, ah0Var.d(this.c + 1) - rx9Var.v());
         }
-        ox9Var.L(x);
+        rx9Var.L(x);
         if (x > 0) {
             b();
         }
@@ -63,12 +63,12 @@ public final class xi2 implements qx9 {
         yi2 yi2Var = this.e;
         if (!yi2Var.y()) {
             ah0 ah0Var = yi2Var.M;
-            ox9 ox9Var = this.b;
-            if (ah0Var != null && ah0Var.d(this.c + 1) <= ox9Var.v()) {
+            rx9 rx9Var = this.b;
+            if (ah0Var != null && ah0Var.d(this.c + 1) <= rx9Var.v()) {
                 return -3;
             }
             b();
-            return ox9Var.F(jl4Var, ya3Var, i, yi2Var.S);
+            return rx9Var.F(jl4Var, ya3Var, i, yi2Var.S);
         }
         return -3;
     }

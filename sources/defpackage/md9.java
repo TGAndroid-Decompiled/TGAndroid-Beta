@@ -1,13 +1,10 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class md9 extends c4 {
-    public static final Parcelable.Creator<md9> CREATOR = new p07((byte) 15);
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        u3f.s(parcel, u3f.r(parcel, 20293));
+public final class md9 {
+    public static String a(ru4 ru4Var) {
+        String obj = ru4Var.getClass().getGenericInterfaces()[0].toString();
+        if (obj.startsWith("kotlin.jvm.functions.")) {
+            return obj.substring(21);
+        }
+        return obj;
     }
 }

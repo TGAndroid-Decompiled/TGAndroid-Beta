@@ -22,15 +22,15 @@ public final class ce7 implements Runnable {
     public final Object h;
     public final Object n;
 
-    public ce7(n48 n48Var, TLObject tLObject, String str, TLRPC.TL_secureRequiredType tL_secureRequiredType, o48 o48Var, TLRPC.TL_error tL_error, zo4 zo4Var) {
+    public ce7(q48 q48Var, TLObject tLObject, String str, TLRPC.TL_secureRequiredType tL_secureRequiredType, r48 r48Var, TLRPC.TL_error tL_error, ap4 ap4Var) {
         this.a = (byte) 16;
-        this.b = n48Var;
+        this.b = q48Var;
         this.f = tLObject;
         this.h = str;
         this.c = tL_secureRequiredType;
-        this.e = o48Var;
+        this.e = r48Var;
         this.d = tL_error;
-        this.n = zo4Var;
+        this.n = ap4Var;
     }
 
     private final void a() {
@@ -40,12 +40,12 @@ public final class ce7 implements Runnable {
         boolean z2;
         int i2;
         TLRPC.TL_messages_sendEncryptedFile tL_messages_sendEncryptedFile;
-        n2a n2aVar = (n2a) this.b;
+        q2a q2aVar = (q2a) this.b;
         TLRPC.EncryptedChat encryptedChat = (TLRPC.EncryptedChat) this.f;
         TLRPC.DecryptedMessage decryptedMessage = (TLRPC.DecryptedMessage) this.h;
         TLRPC.Message message = (TLRPC.Message) this.c;
         TLRPC.InputEncryptedFile inputEncryptedFile = (TLRPC.InputEncryptedFile) this.d;
-        z77 z77Var = (z77) this.e;
+        a87 a87Var = (a87) this.e;
         String str = (String) this.n;
         try {
             TLRPC.TL_decryptedMessageLayer tL_decryptedMessageLayer = new TLRPC.TL_decryptedMessageLayer();
@@ -61,7 +61,7 @@ public final class ce7 implements Runnable {
             if (i4 == 0) {
                 try {
                     if (encryptedChat.seq_out == 0) {
-                        if (encryptedChat.admin_id == n2aVar.getUserConfig().e()) {
+                        if (encryptedChat.admin_id == q2aVar.getUserConfig().e()) {
                             encryptedChat.seq_out = 1;
                             i4 = -2;
                             encryptedChat.seq_in = -2;
@@ -73,7 +73,7 @@ public final class ce7 implements Runnable {
                 } catch (Exception e) {
                     e = e;
                     z = true;
-                    zd4.g(e, z);
+                    ae4.g(e, z);
                     return;
                 }
             }
@@ -88,31 +88,31 @@ public final class ce7 implements Runnable {
                 encryptedChat.seq_out = i6 + 2;
                 int i7 = encryptedChat.key_create_date;
                 if (i7 == 0) {
-                    i7 = n2aVar.getConnectionsManager().getCurrentTime();
+                    i7 = q2aVar.getConnectionsManager().getCurrentTime();
                     encryptedChat.key_create_date = i7;
                 }
                 short s = (short) (encryptedChat.key_use_count_out + 1);
                 encryptedChat.key_use_count_out = s;
                 if (s < 100) {
-                    if (i7 >= n2aVar.getConnectionsManager().getCurrentTime() - 604800) {
+                    if (i7 >= q2aVar.getConnectionsManager().getCurrentTime() - 604800) {
                         secureRandom = secureRandom2;
-                        ui7 messagesStorage = n2aVar.getMessagesStorage();
-                        messagesStorage.a.c(new yu6((Object) messagesStorage, (Object) encryptedChat, false, (byte) 4));
+                        vi7 messagesStorage = q2aVar.getMessagesStorage();
+                        messagesStorage.a.c(new zu6((Object) messagesStorage, (Object) encryptedChat, false, (byte) 4));
                         message.seq_in = tL_decryptedMessageLayer.in_seq_no;
                         message.seq_out = tL_decryptedMessageLayer.out_seq_no;
-                        ui7 messagesStorage2 = n2aVar.getMessagesStorage();
+                        vi7 messagesStorage2 = q2aVar.getMessagesStorage();
                         messagesStorage2.a.c(new km2(messagesStorage2, message.id, message.seq_in, message.seq_out, (byte) 1));
                     }
                 }
                 secureRandom = secureRandom2;
                 if (encryptedChat.exchange_id == 0 && encryptedChat.future_key_fingerprint == 0) {
-                    n2aVar.o(encryptedChat);
+                    q2aVar.o(encryptedChat);
                 }
-                ui7 messagesStorage3 = n2aVar.getMessagesStorage();
-                messagesStorage3.a.c(new yu6((Object) messagesStorage3, (Object) encryptedChat, false, (byte) 4));
+                vi7 messagesStorage3 = q2aVar.getMessagesStorage();
+                messagesStorage3.a.c(new zu6((Object) messagesStorage3, (Object) encryptedChat, false, (byte) 4));
                 message.seq_in = tL_decryptedMessageLayer.in_seq_no;
                 message.seq_out = tL_decryptedMessageLayer.out_seq_no;
-                ui7 messagesStorage22 = n2aVar.getMessagesStorage();
+                vi7 messagesStorage22 = q2aVar.getMessagesStorage();
                 messagesStorage22.a.c(new km2(messagesStorage22, message.id, message.seq_in, message.seq_out, (byte) 1));
             } else {
                 secureRandom = secureRandom2;
@@ -120,7 +120,7 @@ public final class ce7 implements Runnable {
                 tL_decryptedMessageLayer.out_seq_no = message.seq_out;
             }
             if (r11.a) {
-                zd4.b(decryptedMessage + " send message with in_seq = " + tL_decryptedMessageLayer.in_seq_no + " out_seq = " + tL_decryptedMessageLayer.out_seq_no);
+                ae4.b(decryptedMessage + " send message with in_seq = " + tL_decryptedMessageLayer.in_seq_no + " out_seq = " + tL_decryptedMessageLayer.out_seq_no);
             }
             int objectSize = tL_decryptedMessageLayer.getObjectSize();
             NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(objectSize + 4);
@@ -142,7 +142,7 @@ public final class ce7 implements Runnable {
                 nativeByteBuffer2.writeBytes(bArr2);
             }
             byte[] bArr3 = new byte[16];
-            if (encryptedChat.admin_id != n2aVar.getUserConfig().e()) {
+            if (encryptedChat.admin_id != q2aVar.getUserConfig().e()) {
                 z2 = true;
             } else {
                 z2 = false;
@@ -156,7 +156,7 @@ public final class ce7 implements Runnable {
             ByteBuffer byteBuffer = nativeByteBuffer2.buffer;
             System.arraycopy(Utilities.p(bArr4, 88 + i2, byteBuffer, 0, byteBuffer.limit()), 8, bArr3, 0, 16);
             nativeByteBuffer.reuse();
-            zo4 U = zo4.U(2, z2, encryptedChat.auth_key, bArr3);
+            ap4 U = ap4.U(2, z2, encryptedChat.auth_key, bArr3);
             Utilities.c(nativeByteBuffer2.buffer, (byte[]) U.b, (byte[]) U.c, true, false, 0, nativeByteBuffer2.limit());
             NativeByteBuffer nativeByteBuffer3 = new NativeByteBuffer(24 + nativeByteBuffer2.length());
             nativeByteBuffer2.position(0);
@@ -198,7 +198,7 @@ public final class ce7 implements Runnable {
                 tL_messages_sendEncryptedFile2.file = inputEncryptedFile;
                 tL_messages_sendEncryptedFile = tL_messages_sendEncryptedFile2;
             }
-            n2aVar.getConnectionsManager().sendRequest(tL_messages_sendEncryptedFile, new tn0(n2aVar, decryptedMessage, encryptedChat, message, z77Var, str), 64);
+            q2aVar.getConnectionsManager().sendRequest(tL_messages_sendEncryptedFile, new tn0(q2aVar, decryptedMessage, encryptedChat, message, a87Var, str), 64);
         } catch (Exception e2) {
             e = e2;
             z = true;
@@ -210,9 +210,9 @@ public final class ce7 implements Runnable {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.ce7.run():void");
     }
 
-    public ce7(gr7 gr7Var, TLRPC.TL_error tL_error, TLObject tLObject, Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+    public ce7(jr7 jr7Var, TLRPC.TL_error tL_error, TLObject tLObject, Object obj, Object obj2, Object obj3, Object obj4, byte b) {
         this.a = b;
-        this.b = gr7Var;
+        this.b = jr7Var;
         this.d = tL_error;
         this.f = tLObject;
         this.h = obj;
@@ -221,24 +221,24 @@ public final class ce7 implements Runnable {
         this.n = obj4;
     }
 
-    public ce7(yu1 yu1Var, hd hdVar, TLObject tLObject, HashSet hashSet, TLRPC.TL_inputGroupCallInviteMessage tL_inputGroupCallInviteMessage, z77 z77Var, TLRPC.TL_error tL_error) {
+    public ce7(yu1 yu1Var, hd hdVar, TLObject tLObject, HashSet hashSet, TLRPC.TL_inputGroupCallInviteMessage tL_inputGroupCallInviteMessage, a87 a87Var, TLRPC.TL_error tL_error) {
         this.a = (byte) 7;
         this.b = yu1Var;
         this.c = hdVar;
         this.f = tLObject;
         this.h = hashSet;
         this.e = tL_inputGroupCallInviteMessage;
-        this.n = z77Var;
+        this.n = a87Var;
         this.d = tL_error;
     }
 
-    public ce7(f2b f2bVar, TLObject tLObject, z77 z77Var, TLRPC.InputInvoice inputInvoice, phc phcVar, p31 p31Var, TLRPC.TL_error tL_error) {
+    public ce7(i2b i2bVar, TLObject tLObject, a87 a87Var, TLRPC.InputInvoice inputInvoice, shc shcVar, p31 p31Var, TLRPC.TL_error tL_error) {
         this.a = (byte) 20;
-        this.b = f2bVar;
+        this.b = i2bVar;
         this.f = tLObject;
-        this.h = z77Var;
+        this.h = a87Var;
         this.c = inputInvoice;
-        this.e = phcVar;
+        this.e = shcVar;
         this.n = p31Var;
         this.d = tL_error;
     }
@@ -254,15 +254,15 @@ public final class ce7 implements Runnable {
         this.n = obj7;
     }
 
-    public ce7(TLRPC.TL_error tL_error, phc phcVar, TLObject tLObject, fg7 fg7Var, TLRPC.TL_inputInvoicePremiumGiftCode tL_inputInvoicePremiumGiftCode, e eVar, phc phcVar2, byte b) {
+    public ce7(TLRPC.TL_error tL_error, shc shcVar, TLObject tLObject, fg7 fg7Var, TLRPC.TL_inputInvoicePremiumGiftCode tL_inputInvoicePremiumGiftCode, e eVar, shc shcVar2, byte b) {
         this.a = b;
         this.d = tL_error;
-        this.f = phcVar;
+        this.f = shcVar;
         this.h = tLObject;
         this.b = fg7Var;
         this.c = tL_inputInvoicePremiumGiftCode;
         this.e = eVar;
-        this.n = phcVar2;
+        this.n = shcVar2;
     }
 
     public ce7(LaunchActivity launchActivity, hd hdVar, TLRPC.TL_error tL_error, String str, Bundle bundle, TLObject tLObject, TL_account.sendConfirmPhoneCode sendconfirmphonecode) {

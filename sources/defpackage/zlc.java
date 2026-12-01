@@ -1,37 +1,20 @@
 package defpackage;
+public final class zlc {
+    public final int a;
+    public final Class b;
+    public final byte c;
+    public final byte d;
+    public final byte e;
 
-import android.os.Build;
-import android.view.View;
-import android.view.WindowInsets;
-import java.util.WeakHashMap;
-public final class zlc implements View.OnApplyWindowInsetsListener {
-    public b8d a = null;
-    public final View b;
-    public final rv7 c;
-
-    public zlc(View view, rv7 rv7Var) {
-        this.b = view;
-        this.c = rv7Var;
+    public zlc(int i, Class cls, int i2, int i3, byte b) {
+        this.e = b;
+        this.a = i;
+        this.b = cls;
+        this.d = i2;
+        this.c = i3;
     }
 
-    @Override
-    public WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
-        b8d h = b8d.h(view, windowInsets);
-        int i = Build.VERSION.SDK_INT;
-        rv7 rv7Var = this.c;
-        if (i < 30) {
-            amc.a(windowInsets, this.b);
-            if (h.equals(this.a)) {
-                return rv7Var.q0(view, h).g();
-            }
-        }
-        this.a = h;
-        b8d q0 = rv7Var.q0(view, h);
-        if (i >= 30) {
-            return q0.g();
-        }
-        WeakHashMap weakHashMap = imc.a;
-        ylc.c(view);
-        return q0.g();
+    public final void a(android.view.View r7, java.lang.Object r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zlc.a(android.view.View, java.lang.Object):void");
     }
 }

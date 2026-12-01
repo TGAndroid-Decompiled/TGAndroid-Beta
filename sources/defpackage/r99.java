@@ -1,39 +1,21 @@
 package defpackage;
-public final class r99 implements d21 {
-    @Override
-    public final boolean a() {
-        return true;
+public abstract class r99 extends Exception {
+    public static final boolean a;
+    public static final StackTraceElement[] b;
+
+    static {
+        boolean z;
+        if (System.getProperty("surefire.test.class.path") != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        a = z;
+        b = new StackTraceElement[0];
     }
 
     @Override
-    public final boolean d() {
-        return true;
-    }
-
-    @Override
-    public final int e(int i) {
-        return 0;
-    }
-
-    @Override
-    public final boolean f(int i) {
-        return false;
-    }
-
-    @Override
-    public final int h(int i) {
-        return gl.m;
-    }
-
-    @Override
-    public final void b(float f) {
-    }
-
-    @Override
-    public final void c(h31 h31Var) {
-    }
-
-    @Override
-    public final void g(h31 h31Var) {
+    public final synchronized Throwable fillInStackTrace() {
+        return null;
     }
 }

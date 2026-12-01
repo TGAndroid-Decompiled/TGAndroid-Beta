@@ -1,4 +1,3 @@
 package defpackage;
-public abstract class rad extends z9d implements sad {
-    public static final int i = 0;
+public final class rad extends n9d implements vad {
 }

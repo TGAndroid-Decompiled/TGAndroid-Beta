@@ -24,8 +24,8 @@ public final class y11 implements View.OnLayoutChangeListener {
             l21Var.onShow();
             e eVar = h31Var.g;
             boolean z = this.a;
-            if (z && (eVar instanceof hnc)) {
-                eVar = ((hnc) eVar).b0();
+            if (z && (eVar instanceof knc)) {
+                eVar = ((knc) eVar).b0();
             }
             FrameLayout frameLayout = h31Var.h;
             if (eVar == null || (d21Var = eVar.getBulletinDelegate()) == null) {
@@ -42,8 +42,8 @@ public final class y11 implements View.OnLayoutChangeListener {
                 d21Var = new jg0(eVar, (byte) 1);
                 h31Var.q = d21Var;
             }
-            qua quaVar = h31Var.d;
-            if (quaVar == null || !quaVar.f) {
+            tua tuaVar = h31Var.d;
+            if (tuaVar == null || !tuaVar.f) {
                 if (d21Var != null) {
                     i9 = d21Var.e(h31Var.a);
                 } else {

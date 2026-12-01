@@ -2,7 +2,7 @@ package defpackage;
 
 import android.animation.ObjectAnimator;
 import android.graphics.drawable.AnimationDrawable;
-public final class vm extends hwd {
+public final class vm extends kwd {
     public final ObjectAnimator a;
     public final boolean b;
 

@@ -18,56 +18,56 @@ public final class u72 extends View {
         float f = 0.0f;
         switch (this.a) {
             case 14:
-                if (!ue6.a0) {
+                if (!ve6.a0) {
                     f = gl.M(20.0f);
                 }
                 float f2 = f;
                 float measuredHeight = getMeasuredHeight() - 1;
                 int measuredWidth = getMeasuredWidth();
-                if (ue6.a0) {
+                if (ve6.a0) {
                     i = gl.M(20.0f);
                 }
-                canvas.drawLine(f2, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, zsb.j0);
+                canvas.drawLine(f2, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, ctb.j0);
                 return;
             case 15:
-                if (!ue6.a0) {
+                if (!ve6.a0) {
                     f = gl.M(20.0f);
                 }
                 float f3 = f;
                 float measuredHeight2 = getMeasuredHeight() - 1;
                 int measuredWidth2 = getMeasuredWidth();
-                if (ue6.a0) {
+                if (ve6.a0) {
                     i = gl.M(20.0f);
                 }
-                canvas.drawLine(f3, measuredHeight2, measuredWidth2 - i, getMeasuredHeight() - 1, zsb.j0);
+                canvas.drawLine(f3, measuredHeight2, measuredWidth2 - i, getMeasuredHeight() - 1, ctb.j0);
                 return;
             case 16:
-                if (!ue6.a0) {
+                if (!ve6.a0) {
                     f = gl.M(20.0f);
                 }
                 float f4 = f;
                 float measuredHeight3 = getMeasuredHeight() - 1;
                 int measuredWidth3 = getMeasuredWidth();
-                if (ue6.a0) {
+                if (ve6.a0) {
                     i = gl.M(20.0f);
                 }
-                canvas.drawLine(f4, measuredHeight3, measuredWidth3 - i, getMeasuredHeight() - 1, zsb.j0);
+                canvas.drawLine(f4, measuredHeight3, measuredWidth3 - i, getMeasuredHeight() - 1, ctb.j0);
                 return;
             case 17:
-                if (!ue6.a0) {
+                if (!ve6.a0) {
                     f = gl.M(20.0f);
                 }
                 float f5 = f;
                 float measuredHeight4 = getMeasuredHeight() - 1;
                 int measuredWidth4 = getMeasuredWidth();
-                if (ue6.a0) {
+                if (ve6.a0) {
                     i = gl.M(20.0f);
                 }
-                canvas.drawLine(f5, measuredHeight4, measuredWidth4 - i, getMeasuredHeight() - 1, zsb.j0);
+                canvas.drawLine(f5, measuredHeight4, measuredWidth4 - i, getMeasuredHeight() - 1, ctb.j0);
                 return;
             case 27:
                 super.onDraw(canvas);
-                canvas.drawLine(0.0f, gl.M(14.0f), 2.0f, getMeasuredHeight() - gl.M(14.0f), zsb.j0);
+                canvas.drawLine(0.0f, gl.M(14.0f), 2.0f, getMeasuredHeight() - gl.M(14.0f), ctb.j0);
                 return;
             default:
                 super.onDraw(canvas);

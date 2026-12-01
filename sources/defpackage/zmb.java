@@ -1,3 +1,3 @@
 package defpackage;
-public final class zmb extends ga6 {
+public abstract class zmb {
 }

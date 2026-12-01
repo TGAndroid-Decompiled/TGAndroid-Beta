@@ -1,21 +1,29 @@
 package defpackage;
 
-import android.media.MediaFormat;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
 import org.telegram.ui.PhotoViewer;
-public final class lg8 implements tjc {
-    public final PhotoViewer a;
+public final class lg8 extends glc {
+    public final PhotoViewer i0;
 
-    public lg8(PhotoViewer photoViewer) {
-        this.a = photoViewer;
+    public lg8(PhotoViewer photoViewer, Context context, pe8 pe8Var) {
+        super(context, pe8Var);
+        this.i0 = photoViewer;
     }
 
     @Override
-    public final void b(long j, long j2, jq4 jq4Var, MediaFormat mediaFormat) {
-        lkc lkcVar;
-        PhotoViewer photoViewer = this.a;
-        if (!photoViewer.I4 || (lkcVar = photoViewer.G2) == null) {
-            return;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        Drawable[] drawableArr = PhotoViewer.e9;
+        this.i0.R2();
+    }
+
+    @Override
+    public final void setVisibility(int i) {
+        super.setVisibility(i);
+        if (i == 0) {
+            Drawable[] drawableArr = PhotoViewer.e9;
+            this.i0.R2();
         }
-        gl.d3(new j68(this, lkcVar, (byte) 13));
     }
 }

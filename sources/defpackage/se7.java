@@ -35,18 +35,18 @@ public final class se7 implements RequestDelegate {
                 String str = (String) obj;
                 if (tLObject instanceof TLRPC.TL_boolTrue) {
                     if (r11.a) {
-                        zd4.b("account " + fg7Var.currentAccount + " registered for push, push type: " + i2);
+                        ae4.b("account " + fg7Var.currentAccount + " registered for push, push type: " + i2);
                     }
                     fg7Var.getUserConfig().d = true;
-                    sja.f = str;
-                    sja.e = i2;
+                    vja.f = str;
+                    vja.e = i2;
                     fg7Var.getUserConfig().u(false);
                 }
                 gl.d3(new ae7(fg7Var, (byte) 18));
                 return;
             case 1:
                 TLRPC.Chat chat = (TLRPC.Chat) obj2;
-                phc phcVar = (phc) obj;
+                shc shcVar = (shc) obj;
                 if (tLObject instanceof Vector) {
                     Vector vector = (Vector) tLObject;
                     ArrayList arrayList = new ArrayList();
@@ -66,83 +66,83 @@ public final class se7 implements RequestDelegate {
                     boolean isEmpty = arrayList2.isEmpty();
                     int i3 = this.b;
                     if (!isEmpty && zn0.j()) {
-                        ni0.h().o(arrayList2, new zm(arrayList, chat, i3, phcVar));
+                        ni0.h().o(arrayList2, new zm(arrayList, chat, i3, shcVar));
                         return;
                     } else {
-                        gl.d3(new rn0(chat, i3, arrayList, phcVar, (byte) 1));
+                        gl.d3(new rn0(chat, i3, arrayList, shcVar, (byte) 1));
                         return;
                     }
                 }
                 return;
             case 2:
-                gl.d3(new ks6((e) ((q91) obj2), tLObject, this.b, (Object) ((TLRPC.User) obj), (byte) 9));
+                gl.d3(new ls6((e) ((q91) obj2), tLObject, this.b, (Object) ((TLRPC.User) obj), (byte) 9));
                 return;
             case 3:
                 gl.d3(new va7(tLObject, this.b, (HashSet) obj2, tL_error, (e) obj, (byte) 6));
                 return;
             case 4:
-                y1a y1aVar = (y1a) obj2;
-                y1aVar.getClass();
-                gl.d3(new ks6((pb9) y1aVar, this.b, tLObject, (String) obj, (byte) 21));
+                ym3 ym3Var = (ym3) obj2;
+                ym3Var.getClass();
+                gl.d3(new ls6((sb9) ym3Var, this.b, tLObject, (String) obj, (byte) 21));
                 return;
             case 5:
-                gl.d3(new wb4((int[]) obj2, i2));
+                gl.d3(new xb4((int[]) obj2, i2));
                 ((RequestDelegate) obj).run(tLObject, tL_error);
                 return;
             case 6:
-                ed4 ed4Var = (ed4) obj2;
-                dd4 dd4Var = (dd4) obj;
-                ed4Var.z0 = false;
+                fd4 fd4Var = (fd4) obj2;
+                ed4 ed4Var = (ed4) obj;
+                fd4Var.z0 = false;
                 if (tLObject instanceof Vector) {
                     Vector vector2 = (Vector) tLObject;
                     if (!vector2.objects.isEmpty()) {
-                        if (ed4Var.q0 == null) {
-                            ed4Var.q0 = new HashMap();
+                        if (fd4Var.q0 == null) {
+                            fd4Var.q0 = new HashMap();
                         }
                         while (i < vector2.objects.size()) {
                             TLRPC.TL_fileHash tL_fileHash = (TLRPC.TL_fileHash) vector2.objects.get(i);
-                            ed4Var.q0.put(Long.valueOf(tL_fileHash.offset), tL_fileHash);
+                            fd4Var.q0.put(Long.valueOf(tL_fileHash.offset), tL_fileHash);
                             i++;
                         }
                     }
-                    ed4Var.q(i2);
+                    fd4Var.q(i2);
                     return;
                 } else if (tL_error != null) {
                     if (!tL_error.text.equals("FILE_TOKEN_INVALID") && !tL_error.text.equals("REQUEST_TOKEN_INVALID")) {
-                        ed4Var.h(0, false);
+                        fd4Var.h(0, false);
                         return;
                     }
-                    ed4Var.u0 = false;
-                    ed4Var.c(dd4Var, false, false);
-                    ed4Var.q(i2);
+                    fd4Var.u0 = false;
+                    fd4Var.c(ed4Var, false, false);
+                    fd4Var.q(i2);
                     return;
                 } else {
                     return;
                 }
             case 7:
-                gl.d3(new ks6((e) obj2, tLObject, this.b, (Object) ((phc) obj), (byte) 24));
+                gl.d3(new ls6((e) obj2, tLObject, this.b, (Object) ((shc) obj), (byte) 24));
                 return;
             case 8:
-                gl.d3(new ks6((pb9) ((di5) obj2), this.b, tLObject, (String) obj, (byte) 28));
+                gl.d3(new ls6((sb9) ((ei5) obj2), this.b, tLObject, (String) obj, (byte) 28));
                 return;
             case 9:
-                nv6 nv6Var = (nv6) obj2;
-                phc phcVar2 = (phc) obj;
+                ov6 ov6Var = (ov6) obj2;
+                shc shcVar2 = (shc) obj;
                 boolean z = tLObject instanceof TLRPC.TL_messages_stickerSet;
                 int i4 = this.b;
                 if (z) {
                     ArrayList arrayList3 = new ArrayList();
                     arrayList3.add((TLRPC.TL_messages_stickerSet) tLObject);
-                    nv6Var.B1(i4, arrayList3, false, (int) (System.currentTimeMillis() / 1000), nv6.s(arrayList3), new un0(phcVar2, (byte) 7));
+                    ov6Var.B1(i4, arrayList3, false, (int) (System.currentTimeMillis() / 1000), ov6.s(arrayList3), new un0(shcVar2, (byte) 7));
                     return;
                 }
-                nv6Var.B1(i4, null, false, (int) (System.currentTimeMillis() / 1000), 0L, new un0(phcVar2, (byte) 8));
+                ov6Var.B1(i4, null, false, (int) (System.currentTimeMillis() / 1000), 0L, new un0(shcVar2, (byte) 8));
                 return;
             case 10:
-                gl.d3(new a76((fg7) obj2, tLObject, this.b, (if7) obj, (byte) 11));
+                gl.d3(new b76((fg7) obj2, tLObject, this.b, (if7) obj, (byte) 11));
                 return;
             case 11:
-                gl.d3(new a76((nja) obj2, this.b, tLObject, (String) obj, (byte) 28));
+                gl.d3(new b76((qja) obj2, this.b, tLObject, (String) obj, (byte) 28));
                 return;
             case 12:
                 ((VoIPService) obj2).lambda$startConferenceGroupCall$37(i2, (String) obj, tLObject, tL_error);

@@ -1,17 +1,18 @@
 package defpackage;
 
 import android.content.Context;
-public final class sla extends w7b {
-    public final coa L;
+import org.telegram.ui.Components.ClippingImageView;
+public final class sla extends ClippingImageView {
+    public final jla S;
 
-    public sla(coa coaVar, Context context, qla qlaVar) {
-        super(context, qlaVar, 1, null);
-        this.L = coaVar;
+    public sla(Context context, jla jlaVar) {
+        super(context);
+        this.S = jlaVar;
     }
 
     @Override
-    public final void a() {
-        invalidate();
-        this.L.K0();
+    public final void invalidate() {
+        super.invalidate();
+        this.S.invalidate();
     }
 }

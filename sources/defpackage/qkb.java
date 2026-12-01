@@ -1,41 +1,39 @@
 package defpackage;
-
-import android.view.MenuItem;
-import java.lang.reflect.Method;
-public final class qkb implements MenuItem.OnMenuItemClickListener {
-    public static final Class[] d = {MenuItem.class};
-    public final byte a = 0;
-    public Object b;
+public final class qkb implements okb {
+    public static final v40 d = new v40((byte) 7);
+    public final Object a = new Object();
+    public volatile okb b;
     public Object c;
 
-    public qkb(r57 r57Var, MenuItem.OnMenuItemClickListener onMenuItemClickListener) {
-        this.c = r57Var;
-        this.b = onMenuItemClickListener;
+    public qkb(okb okbVar) {
+        this.b = okbVar;
     }
 
     @Override
-    public final boolean onMenuItemClick(MenuItem menuItem) {
-        switch (this.a) {
-            case 0:
-                Object obj = this.b;
-                Method method = (Method) this.c;
-                boolean z = false;
-                try {
-                    if (method.getReturnType() == Boolean.TYPE) {
-                        z = ((Boolean) method.invoke(obj, menuItem)).booleanValue();
-                    } else {
-                        method.invoke(obj, menuItem);
-                        z = true;
-                    }
-                } catch (Exception e) {
-                    nmb.h(e);
+    public final Object get() {
+        okb okbVar = this.b;
+        v40 v40Var = d;
+        if (okbVar != v40Var) {
+            synchronized (this.a) {
+                if (this.b != v40Var) {
+                    Object obj = this.b.get();
+                    this.c = obj;
+                    this.b = v40Var;
+                    return obj;
                 }
-                return z;
-            default:
-                return ((MenuItem.OnMenuItemClickListener) this.b).onMenuItemClick(((r57) this.c).f(menuItem));
+            }
         }
+        return this.c;
     }
 
-    public qkb() {
+    public final String toString() {
+        Object obj = this.b;
+        StringBuilder sb = new StringBuilder("Suppliers.memoize(");
+        if (obj == d) {
+            obj = "<supplier that returned " + this.c + ">";
+        }
+        sb.append(obj);
+        sb.append(")");
+        return sb.toString();
     }
 }

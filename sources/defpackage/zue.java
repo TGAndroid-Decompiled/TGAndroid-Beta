@@ -1,14 +1,17 @@
 package defpackage;
+public final class zue implements gv7 {
+    public static final zue a = new Object();
 
-import java.io.Closeable;
-import java.io.IOException;
-public abstract class zue {
-    public static void a(Closeable closeable) {
-        if (closeable != null) {
-            try {
-                closeable.close();
-            } catch (IOException unused) {
-            }
+    static {
+        nsb.z(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, new kqd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

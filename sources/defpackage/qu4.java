@@ -1,4 +1,4 @@
 package defpackage;
-public interface qu4 extends hu4 {
-    int getArity();
+public interface qu4 {
+    h31 a(p31 p31Var);
 }

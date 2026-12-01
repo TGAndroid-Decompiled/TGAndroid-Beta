@@ -27,9 +27,9 @@ public final class b43 {
         if (obj.equals("androidx.credentials.TYPE_CLEAR_RESTORE_CREDENTIAL")) {
             return b43Var.c();
         }
-        if (obj instanceof ox4) {
-            for (o33 o33Var : ((ox4) obj).a) {
-                if (o33Var instanceof qx4) {
+        if (obj instanceof px4) {
+            for (o33 o33Var : ((px4) obj).a) {
+                if (o33Var instanceof rx4) {
                     return b43Var.c();
                 }
             }

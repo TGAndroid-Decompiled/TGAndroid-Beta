@@ -1,54 +1,38 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
 import android.view.View;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stars;
-public final class yxa extends ClickableSpan {
-    public final boolean[] a;
-    public final int b;
-    public final Context c;
-    public final vsb d;
-    public final long e;
-    public final String f;
-    public final String h;
+public final class yxa implements View.OnClickListener {
+    public final byte a;
+    public final wza b;
 
-    public yxa(boolean[] zArr, int i, Context context, vsb vsbVar, long j, String str, String str2) {
-        this.a = zArr;
-        this.b = i;
-        this.c = context;
-        this.d = vsbVar;
-        this.e = j;
-        this.f = str;
-        this.h = str2;
+    public yxa(wza wzaVar, byte b) {
+        this.a = b;
+        this.b = wzaVar;
     }
 
     @Override
     public final void onClick(View view) {
-        boolean[] zArr = this.a;
-        if (zArr[0]) {
-            return;
+        byte b = this.a;
+        wza wzaVar = this.b;
+        switch (b) {
+            case 0:
+                wzaVar.Y1();
+                return;
+            case 1:
+                wzaVar.onBackPressed();
+                return;
+            case 2:
+                wzaVar.O1(false);
+                return;
+            case 3:
+                wzaVar.a2();
+                return;
+            case 4:
+                wzaVar.onBackPressed();
+                return;
+            default:
+                wzaVar.S1();
+                return;
         }
-        zArr[0] = true;
-        int i = this.b;
-        f fVar = new f(zArr, i, this.c, this.d, (byte) 9);
-        long j = this.e;
-        int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-        String str = this.f;
-        if (i2 != 0) {
-            fVar.a(Long.valueOf(j), str);
-            return;
-        }
-        TL_stars.getUniqueStarGift getuniquestargift = new TL_stars.getUniqueStarGift();
-        getuniquestargift.slug = this.h.concat("-1");
-        ConnectionsManager.getInstance(i).sendRequest(getuniquestargift, new cxa(fVar, str, (byte) 1));
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setColor(textPaint.linkColor);
-        textPaint.setUnderlineText(false);
     }
 }

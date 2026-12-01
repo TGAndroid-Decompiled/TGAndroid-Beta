@@ -216,7 +216,7 @@ abstract class CameraCapturer implements CameraVideoCapturer {
             if (asList.contains(this.cameraName)) {
                 return;
             }
-            te6.j(m00.k(new StringBuilder("Camera name "), this.cameraName, " does not match any known camera device."));
+            ue6.j(m00.k(new StringBuilder("Camera name "), this.cameraName, " does not match any known camera device."));
             throw null;
         }
         kk4.j("No cameras attached.");

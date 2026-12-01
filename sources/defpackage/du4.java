@@ -1,3 +1,6 @@
 package defpackage;
-public interface du4 extends hu4 {
+public interface du4 {
+    Object apply(Object obj);
+
+    boolean equals(Object obj);
 }

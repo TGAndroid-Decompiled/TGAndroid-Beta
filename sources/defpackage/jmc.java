@@ -1,37 +1,23 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Build;
-import android.util.Log;
-import android.util.TypedValue;
-import android.view.ViewConfiguration;
-import java.lang.reflect.Method;
+import android.view.ContentInfo;
+import android.view.View;
+import j$.util.Objects;
 public abstract class jmc {
-    public static final Method a;
-
-    static {
-        if (Build.VERSION.SDK_INT == 25) {
-            try {
-                a = ViewConfiguration.class.getDeclaredMethod("getScaledScrollFactor", null);
-            } catch (Exception unused) {
-                Log.i("ViewConfigCompat", "Could not find method getScaledScrollFactor() on ViewConfiguration");
-            }
-        }
+    public static String[] a(View view) {
+        return view.getReceiveContentMimeTypes();
     }
 
-    public static float a(ViewConfiguration viewConfiguration, Context context) {
-        Method method;
-        if (Build.VERSION.SDK_INT >= 25 && (method = a) != null) {
-            try {
-                return ((Integer) method.invoke(viewConfiguration, null)).intValue();
-            } catch (Exception unused) {
-                Log.i("ViewConfigCompat", "Could not find method getScaledScrollFactor() on ViewConfiguration");
-            }
+    public static fx2 b(View view, fx2 fx2Var) {
+        ContentInfo e = fx2Var.a.e();
+        Objects.requireNonNull(e);
+        ContentInfo performReceiveContent = view.performReceiveContent(e);
+        if (performReceiveContent == null) {
+            return null;
         }
-        TypedValue typedValue = new TypedValue();
-        if (context.getTheme().resolveAttribute(16842829, typedValue, true)) {
-            return typedValue.getDimension(context.getResources().getDisplayMetrics());
+        if (performReceiveContent == e) {
+            return fx2Var;
         }
-        return 0.0f;
+        return new fx2(new dx2(performReceiveContent));
     }
 }

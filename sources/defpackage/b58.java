@@ -1,15 +1,26 @@
 package defpackage;
-public final class b58 implements Runnable {
+public final class b58 implements ed {
     public final byte a;
-    public final Object b;
+    public final f58 b;
 
-    public b58(Object obj, byte b) {
+    public b58(f58 f58Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = f58Var;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.b58.run():void");
+    public final void r(hd hdVar, int i) {
+        byte b = this.a;
+        f58 f58Var = this.b;
+        switch (b) {
+            case 0:
+                f58Var.c(true);
+                f58Var.R.M1(null, 0, true);
+                return;
+            default:
+                f58Var.c(true);
+                f58Var.R.finishFragment();
+                return;
+        }
     }
 }

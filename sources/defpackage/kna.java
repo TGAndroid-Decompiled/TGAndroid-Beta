@@ -1,113 +1,61 @@
 package defpackage;
 
-import android.content.Context;
 import android.view.View;
-import android.view.ViewGroup;
 import java.util.ArrayList;
-import java.util.Calendar;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
-public final class kna extends pb9 {
-    public final Context c;
-    public final int d;
-    public final vsb e;
-    public final ina f;
-    public final ArrayList h = new ArrayList(10);
-    public final ArrayList n = new ArrayList();
-    public gla r;
-    public final coa s;
+public final class kna extends kh8 {
+    public final lna a;
 
-    public kna(coa coaVar, Context context, int i, vsb vsbVar) {
-        this.s = coaVar;
-        this.c = context;
-        this.d = i;
-        this.e = vsbVar;
-        this.f = new ina(this, i, vsbVar);
-        E();
+    public kna(lna lnaVar) {
+        this.a = lnaVar;
     }
 
     @Override
-    public final boolean D(vc9 vc9Var) {
-        return false;
-    }
-
-    public final void E() {
-        ArrayList arrayList = this.n;
-        arrayList.clear();
-        ArrayList c = this.s.w1[8].c();
-        int i = 0;
-        for (int i2 = 0; i2 < c.size(); i2++) {
-            z77 z77Var = (z77) c.get(i2);
-            if (z77Var.X != i) {
-                int i3 = z77Var.k.date;
-                TLRPC.TL_message tL_message = new TLRPC.TL_message();
-                long j = i3;
-                tL_message.message = ue6.u(j, false);
-                tL_message.id = 0;
-                Calendar calendar = Calendar.getInstance();
-                calendar.setTimeInMillis(j * 1000);
-                calendar.set(11, 0);
-                calendar.set(12, 0);
-                calendar.set(13, 0);
-                calendar.set(14, 0);
-                tL_message.date = (int) (calendar.getTimeInMillis() / 1000);
-                z77 z77Var2 = new z77(this.d, tL_message, false, false);
-                z77Var2.D = 10;
-                z77Var2.U = 1;
-                z77Var2.l0 = true;
-                arrayList.add(z77Var2);
-                i = z77Var.X;
-            }
-            arrayList.add(z77Var);
-        }
+    public final boolean K() {
+        return true;
     }
 
     @Override
-    public final int b() {
-        return this.n.size();
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i >= 0) {
-            ArrayList arrayList = this.n;
-            if (i < arrayList.size()) {
-                return ((z77) arrayList.get(i)).U;
-            }
-            return 0;
-        }
-        return 0;
-    }
-
-    @Override
-    public final void f() {
-        E();
-        super.f();
-    }
-
-    @Override
-    public final void t(vc9 vc9Var, int i) {
-        if (i >= 0) {
-            ArrayList arrayList = this.n;
-            if (i < arrayList.size()) {
-                z77 z77Var = (z77) arrayList.get(i);
-                int i2 = vc9Var.f;
-                View view = vc9Var.a;
-                if (i2 == 0) {
-                    ((yc2) view).z3(z77Var, null, false, false, false, false);
+    public final rh8 M(a87 a87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        ImageReceiver imageReceiver;
+        yc2 yc2Var;
+        a87 messageObject;
+        nna nnaVar = this.a.c;
+        jla jlaVar = nnaVar.r;
+        if (jlaVar != null) {
+            int childCount = jlaVar.getChildCount();
+            for (int i2 = 0; i2 < childCount; i2++) {
+                View childAt = nnaVar.r.getChildAt(i2);
+                if ((childAt instanceof yc2) && a87Var != null && (messageObject = (yc2Var = (yc2) childAt).getMessageObject()) != null && messageObject.e1() == a87Var.e1()) {
+                    ArrayList arrayList = messageObject.s0;
+                    if (arrayList != null && i >= 0 && i < arrayList.size()) {
+                        imageReceiver = yc2Var.V1(((Integer) messageObject.s0.get(i)).intValue());
+                    } else {
+                        imageReceiver = yc2Var.V1(i);
+                    }
                 } else {
-                    ((rl1) view).setMessageObject(z77Var);
+                    imageReceiver = null;
+                }
+                if (imageReceiver != null) {
+                    int[] iArr = new int[2];
+                    childAt.getLocationInWindow(iArr);
+                    rh8 rh8Var = new rh8();
+                    rh8Var.b = iArr[0];
+                    rh8Var.c = childAt.getPaddingTop() + iArr[1];
+                    rh8Var.d = nnaVar.r;
+                    rh8Var.m = null;
+                    rh8Var.a = imageReceiver;
+                    if (z) {
+                        rh8Var.e = imageReceiver.p();
+                    }
+                    rh8Var.h = imageReceiver.z();
+                    rh8Var.j = 0;
+                    rh8Var.i = 0;
+                    return rh8Var;
                 }
             }
         }
-    }
-
-    @Override
-    public final vc9 x(ViewGroup viewGroup, int i) {
-        if (i == 0) {
-            jna jnaVar = new jna(this.c, this.d, false, null, this.e);
-            jnaVar.setDelegate(this.f);
-            return new vc9(jnaVar);
-        }
-        return new vc9(new rl1(this.e, this.c, false));
+        return null;
     }
 }

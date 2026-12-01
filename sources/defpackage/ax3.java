@@ -42,7 +42,7 @@ public final class ax3 implements Runnable {
             if (yc2Var != null && (ov1Var = dx3Var.a) != null) {
                 ov1Var.hb(yc2Var);
                 String V12 = yc2Var.getMessageObject().V1();
-                if (!sy3.a(V12) && !"🍑".equals(V12) && !"⚰".equals(V12) && !yc2Var.getMessageObject().V3() && !yc2Var.getMessageObject().F2()) {
+                if (!ty3.a(V12) && !"🍑".equals(V12) && !"⚰".equals(V12) && !yc2Var.getMessageObject().V3() && !yc2Var.getMessageObject().F2()) {
                     try {
                         yc2Var.performHapticFeedback(3);
                     } catch (Exception unused) {

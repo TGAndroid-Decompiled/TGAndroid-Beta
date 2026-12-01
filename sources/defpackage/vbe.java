@@ -1,18 +1,56 @@
 package defpackage;
-public enum vbe implements hye {
-    FORMAT_UNKNOWN(0),
-    FORMAT_LUMINANCE(1),
-    FORMAT_RGB8(2),
-    FORMAT_MONOCHROME(3);
-    
-    public final byte a;
+public final class vbe extends wxe {
+    private static final vbe zzj;
+    private static volatile l6f zzk;
+    private int zzc;
+    private float zzd;
+    private float zze;
+    private float zzf;
+    private float zzg;
+    private float zzh;
+    private float zzi;
 
-    vbe(int i) {
-        this.a = i;
+    static {
+        ?? wxeVar = new wxe();
+        zzj = wxeVar;
+        wxe.g(vbe.class, wxeVar);
     }
 
     @Override
-    public final String toString() {
-        return "<" + vbe.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    public final Object d(int i) {
+        l6f l6fVar;
+        switch (uce.a[i - 1]) {
+            case 1:
+                return new wxe();
+            case 2:
+                return new sxe(zzj);
+            case 3:
+                return new a7f(zzj, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0000\u0000\u0001ခ\u0000\u0002ခ\u0001\u0003ခ\u0002\u0004ခ\u0003\u0005ခ\u0004\u0006ခ\u0005", new Object[]{"zzc", "zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
+            case 4:
+                return zzj;
+            case 5:
+                l6f l6fVar2 = zzk;
+                if (l6fVar2 == null) {
+                    synchronized (vbe.class) {
+                        l6f l6fVar3 = zzk;
+                        l6fVar = l6fVar3;
+                        if (l6fVar3 == null) {
+                            ?? obj = new Object();
+                            zzk = obj;
+                            l6fVar = obj;
+                        }
+                    }
+                    return l6fVar;
+                }
+                return l6fVar2;
+            case 6:
+                return (byte) 1;
+            case 7:
+                break;
+            default:
+                s5d.b();
+                break;
+        }
+        return null;
     }
 }

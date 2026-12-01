@@ -25,15 +25,15 @@ public final class fc0 extends FrameLayout {
     public Object f;
     public Object h;
 
-    public fc0(Context context, vsb vsbVar) {
+    public fc0(Context context, ysb ysbVar) {
         super(context);
         this.b = gl.M(64.0f);
         ne0 ne0Var = new ne0(context);
         this.d = ne0Var;
         ne0Var.setAspectFit(true);
         ne0Var.setRoundRadius(gl.M(12.0f));
-        addView(ne0Var, rxe.c(-1.0f, -1));
-        RadialProgress2 radialProgress2 = new RadialProgress2(this, vsbVar);
+        addView(ne0Var, uxe.c(-1.0f, -1));
+        RadialProgress2 radialProgress2 = new RadialProgress2(this, ysbVar);
         this.e = radialProgress2;
         radialProgress2.E = 0.0f;
         radialProgress2.setIcon(10, false, false);
@@ -42,7 +42,7 @@ public final class fc0 extends FrameLayout {
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
-        dp6 dp6Var;
+        ep6 ep6Var;
         byte b = this.a;
         float f = 1.0f;
         Object obj = this.e;
@@ -57,11 +57,11 @@ public final class fc0 extends FrameLayout {
                         if (valueAnimator != null) {
                             valueAnimator.cancel();
                             if (radialProgress2.c) {
-                                dp6Var = radialProgress2.j;
+                                ep6Var = radialProgress2.j;
                             } else {
-                                dp6Var = radialProgress2.i;
+                                ep6Var = radialProgress2.i;
                             }
-                            if (dp6Var.w < 1.0f) {
+                            if (ep6Var.w < 1.0f) {
                                 radialProgress2.o(true, 1.0f);
                             }
                             ValueAnimator ofFloat = ValueAnimator.ofFloat(((Float) ((ValueAnimator) this.h).getAnimatedValue()).floatValue(), 0.0f);
@@ -138,18 +138,18 @@ public final class fc0 extends FrameLayout {
                 return;
             default:
                 Paint paint = (Paint) obj;
-                pvb pvbVar = (pvb) this.h;
-                qub qubVar = pvbVar.a;
+                svb svbVar = (svb) this.h;
+                tub tubVar = svbVar.a;
                 if (this.c) {
                     RectF rectF = gl.P;
                     rectF.set(0.0f, 0.0f, getWidth(), getHeight());
                     canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
-                    zsb.s(this, pvbVar.z0, qubVar);
-                    Paint e = qubVar.e("paintChatActionBackground");
+                    ctb.s(this, svbVar.z0, tubVar);
+                    Paint e = tubVar.e("paintChatActionBackground");
                     ColorFilter colorFilter = e.getColorFilter();
                     e.setColorFilter((ColorMatrixColorFilter) this.f);
-                    fvb fvbVar = pvbVar.z0;
-                    if (fvbVar != null && (fvbVar.getBackground() instanceof sk7) && pvbVar.n1 < 0.0f) {
+                    ivb ivbVar = svbVar.z0;
+                    if (ivbVar != null && (ivbVar.getBackground() instanceof tk7) && svbVar.n1 < 0.0f) {
                         f = 0.33f;
                     }
                     int alpha = e.getAlpha();
@@ -157,10 +157,10 @@ public final class fc0 extends FrameLayout {
                     canvas.drawRect(rectF, e);
                     e.setAlpha(alpha);
                     e.setColorFilter(colorFilter);
-                    if (pvbVar.O1) {
-                        float f2 = pvbVar.p1;
+                    if (svbVar.O1) {
+                        float f2 = svbVar.p1;
                         if (f2 > 0.0f) {
-                            canvas.drawColor(yn2.o(-16777216, (int) (f2 * 255.0f * pvbVar.q1)));
+                            canvas.drawColor(yn2.o(-16777216, (int) (f2 * 255.0f * svbVar.q1)));
                         }
                     }
                     canvas.save();
@@ -214,9 +214,9 @@ public final class fc0 extends FrameLayout {
         }
     }
 
-    public fc0(pvb pvbVar, Context context, boolean z) {
+    public fc0(svb svbVar, Context context, boolean z) {
         super(context);
-        this.h = pvbVar;
+        this.h = svbVar;
         this.c = z;
         Paint paint = new Paint(3);
         this.e = paint;

@@ -1,43 +1,55 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class cdf {
-    public final String a;
-    public final String b;
-    public final boolean c;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import android.util.Log;
+import org.telegram.messenger.WearAuthListenerService;
+public final class cdf extends Handler {
+    public boolean a;
+    public final jaf b;
+    public final WearAuthListenerService c;
 
-    public cdf(String str, String str2, boolean z) {
-        t1f.f(str);
-        this.a = str;
-        t1f.f(str2);
-        this.b = str2;
-        this.c = z;
+    public cdf(WearAuthListenerService wearAuthListenerService, Looper looper) {
+        super(looper);
+        this.c = wearAuthListenerService;
+        this.b = new Object();
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final synchronized void a(String str) {
+        if (!this.a) {
+            return;
         }
-        if (!(obj instanceof cdf)) {
-            return false;
+        if (Log.isLoggable("WearableLS", 2)) {
+            String valueOf = String.valueOf(this.c.a);
+            Log.v("WearableLS", "unbindService: " + str + ", " + valueOf);
         }
-        cdf cdfVar = (cdf) obj;
-        if (o0f.a(this.a, cdfVar.a) && o0f.a(this.b, cdfVar.b) && o0f.a(null, null) && this.c == cdfVar.c) {
-            return true;
+        try {
+            this.c.unbindService(this.b);
+        } catch (RuntimeException e) {
+            Log.e("WearableLS", "Exception when unbinding from local service", e);
         }
-        return false;
+        this.a = false;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, 4225, Boolean.valueOf(this.c)});
-    }
-
-    public final String toString() {
-        String str = this.a;
-        if (str != null) {
-            return str;
+    @Override
+    public final void dispatchMessage(Message message) {
+        synchronized (this) {
+            if (!this.a) {
+                if (Log.isLoggable("WearableLS", 2)) {
+                    Log.v("WearableLS", "bindService: ".concat(String.valueOf(this.c.a)));
+                }
+                WearAuthListenerService wearAuthListenerService = this.c;
+                wearAuthListenerService.bindService(wearAuthListenerService.d, this.b, 1);
+                this.a = true;
+            }
         }
-        t1f.h(null);
-        throw null;
+        try {
+            super.dispatchMessage(message);
+        } finally {
+            if (!hasMessages(0)) {
+                a("dispatch");
+            }
+        }
     }
 }

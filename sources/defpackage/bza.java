@@ -1,171 +1,276 @@
 package defpackage;
 
-import android.graphics.Typeface;
+import android.content.Context;
+import android.text.Layout;
+import android.text.TextUtils;
+import android.view.ViewPropertyAnimator;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import java.util.HashMap;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 public final class bza {
-    public final Runnable a;
-    public aza b;
-    public aza c;
-    public aza d;
-    public int e;
-    public float f;
-    public final ArrayList g;
-    public final aza h;
-    public final aza i;
-    public final float j;
-    public final byte k;
-    public int l;
-    public final lm m;
-    public int n = -1;
+    public final TL_stars.TL_starGiftUnique a;
+    public final Context b;
+    public final int c;
+    public final long d;
+    public final String e;
+    public final boolean f;
+    public final ysb g;
+    public final hd h;
+    public final al5 i;
+    public final TextView j;
+    public gt0 k;
+    public se0 l;
+    public TextView m;
+    public FrameLayout n;
+    public x01 o;
+    public TLRPC.TL_textWithEntities p;
+    public boolean q = true;
+    public final HashMap r;
+    public final HashSet s;
+    public oj t;
+    public lj5 u;
 
-    public bza(Runnable runnable, ArrayList arrayList, aza azaVar, aza azaVar2, float f, int i) {
-        this.f = 0.0f;
-        this.a = runnable;
-        this.g = arrayList;
-        this.h = azaVar;
-        this.i = azaVar2;
-        this.j = f;
-        this.k = i;
-        lm lmVar = new lm(runnable, 300L, q53.h);
-        this.m = lmVar;
-        lmVar.a(true);
-        this.f = -0.5f;
-        this.e = 1;
-        this.l = i;
-        this.b = azaVar;
-        this.c = d(false);
-        this.d = d(false);
-    }
-
-    public final void a() {
-        this.h.a();
-        this.i.a();
-    }
-
-    public final boolean b(float f) {
-        if (this.c == this.i && this.f + f >= this.e + 0.5f) {
-            return true;
+    public bza(Context context, ysb ysbVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, zya zyaVar, int i, long j, String str, boolean z, lhc lhcVar) {
+        TLObject M0;
+        HashMap hashMap = new HashMap();
+        this.r = hashMap;
+        this.s = new HashSet();
+        this.b = context;
+        this.a = tL_starGiftUnique;
+        this.d = j;
+        this.c = i;
+        oj ojVar = zyaVar.a;
+        this.t = ojVar;
+        hashMap.put(ojVar, zyaVar);
+        this.g = ysbVar;
+        this.e = str;
+        boolean z2 = tL_starGiftUnique.resale_ton_only;
+        this.f = !z2;
+        if (j >= 0) {
+            M0 = fg7.s1(i).X1(Long.valueOf(j));
+        } else {
+            M0 = fg7.s1(i).M0(Long.valueOf(-j));
         }
-        return false;
-    }
-
-    public final boolean c() {
-        if (this.c == this.i && this.f >= this.e + 0.5f) {
-            return true;
+        LinearLayout i2 = mm9.i(context, 1);
+        aza azaVar = new aza(this, context);
+        azaVar.addView(i2, uxe.c(-2.0f, -1));
+        if (!z2) {
+            al5 al5Var = new al5(context, ysbVar);
+            this.i = al5Var;
+            ArrayList arrayList = new ArrayList();
+            arrayList.add(ve6.M0(2131750230, null));
+            arrayList.add(ve6.M0(2131750229, null));
+            al5Var.b(arrayList, new nf1(this, (byte) 6));
+            i2.addView(al5Var, uxe.t(-2, -2, 1, 18, 0, 18, 12));
+        } else {
+            this.i = null;
+            TextView textView = new TextView(context);
+            aub.X(textView, ctb.y6, ysbVar);
+            et2.q(14.0f, 1, 2131750228, textView, null);
+            textView.setGravity(17);
+            i2.addView(textView, uxe.t(-2, -2, 17, 24, 4, 24, 4));
         }
-        return false;
-    }
-
-    public final aza d(boolean z) {
-        ArrayList arrayList;
-        Object obj;
+        i2.addView(new xya(context, tL_starGiftUnique, M0), uxe.t(-1, -2, 48, 0, -4, 0, 0));
+        TextView textView2 = new TextView(context);
+        this.j = textView2;
+        aub.X(textView2, ctb.j5, ysbVar);
+        textView2.setTextSize(1, 16.0f);
+        i2.addView(textView2, uxe.t(-1, -2, 48, 24, 4, 24, 4));
         if (z) {
-            aza azaVar = this.i;
-            if (azaVar.b()) {
-                int i = this.l;
-                if (i <= 0) {
-                    return azaVar;
-                }
-                this.l = i - 1;
+            kob kobVar = new kob(context, ysbVar);
+            wza.U0(kobVar, i2b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributeModel.class));
+            wza.U0(kobVar, i2b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributeBackdrop.class));
+            wza.U0(kobVar, i2b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributePattern.class));
+            if (!TextUtils.isEmpty(tL_starGiftUnique.slug) && (tL_starGiftUnique.flags & 256) != 0) {
+                ni0.h();
+                kobVar.g(ve6.M0(2131749354, null), m00.i("~", ni0.f(tL_starGiftUnique.value_currency, ni0.h().g(tL_starGiftUnique.value_currency), tL_starGiftUnique.value_amount, true)), null, null);
             }
+            i2.addView(kobVar, uxe.t(-1, -2, 48, 23, 16, 23, 4));
         }
-        ArrayList arrayList2 = new ArrayList();
-        int i2 = 0;
-        while (true) {
-            arrayList = this.g;
-            if (i2 >= arrayList.size()) {
-                break;
-            }
-            if (i2 != this.n && ((aza) arrayList.get(i2)).b()) {
-                arrayList2.add(Integer.valueOf(i2));
-            }
-            i2++;
-        }
-        if (arrayList2.isEmpty()) {
-            for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                if (((aza) arrayList.get(i3)).b()) {
-                    arrayList2.add(Integer.valueOf(i3));
-                }
-            }
-            if (arrayList2.isEmpty()) {
-                return this.h;
-            }
-        }
-        Typeface typeface = gl.a;
-        if (arrayList2.isEmpty()) {
-            obj = null;
-        } else {
-            obj = arrayList2.get(Math.abs(((int) Utilities.c.nextLong()) % arrayList2.size()));
-        }
-        int intValue = ((Integer) obj).intValue();
-        this.n = intValue;
-        return (aza) arrayList.get(intValue);
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ysbVar, context);
+        alertDialog$Builder.n(azaVar);
+        alertDialog$Builder.j("_", new dg(this, context, i, ysbVar, lhcVar));
+        alertDialog$Builder.g(ve6.M0(2131752562, null), null);
+        this.h = alertDialog$Builder.a;
     }
 
-    public final void e() {
-        this.b = this.c;
-        this.c = this.i;
-        this.d = null;
-        int i = this.e + 1;
-        this.e = i;
-        this.f = i + 0.5f;
-    }
-
-    public final float f(boolean z, float f) {
-        int i;
-        long j;
+    public final void a(boolean z) {
         boolean z2;
-        float f2;
-        aza azaVar;
-        aza d;
-        int i2 = this.l;
-        byte b = this.k;
-        if (i2 >= b) {
-            j = 450;
-        } else {
-            if (b == 3) {
-                i = 4500;
-            } else {
-                i = 2500;
-            }
-            j = i;
-        }
-        lm lmVar = this.m;
-        lmVar.g = j;
-        if (i2 >= b) {
+        zya zyaVar;
+        float f;
+        boolean z3;
+        boolean z4;
+        boolean z5;
+        boolean z6;
+        boolean z7;
+        String a0;
+        String K;
+        boolean z8;
+        String a02;
+        lj5 lj5Var;
+        int i;
+        oj ojVar = this.t;
+        gt0 gt0Var = this.k;
+        oj ojVar2 = oj.b;
+        if (gt0Var != null && ojVar == ojVar2) {
             z2 = true;
         } else {
             z2 = false;
         }
-        float d2 = lmVar.d(z2);
-        if (b == 3) {
-            f2 = 0.75f;
+        if (z2) {
+            zyaVar = null;
         } else {
-            f2 = 2.0f;
+            zyaVar = (zya) this.r.get(ojVar);
         }
-        float S1 = (f * gl.S1(f2, 7.5f, d2) * this.j) + this.f;
-        this.f = S1;
-        int i3 = (S1 > 0.0f ? 1 : (S1 == 0.0f ? 0 : -1));
-        aza azaVar2 = this.i;
-        if (i3 >= 0) {
-            double d3 = S1;
-            if (Math.floor(d3) + 1.0d > this.e && (azaVar = this.c) != azaVar2) {
-                this.b = azaVar;
-                aza azaVar3 = this.d;
-                this.c = azaVar3;
-                if (azaVar3 == azaVar2) {
-                    d = null;
-                } else {
-                    d = d(z);
-                }
-                this.d = d;
-                this.e = ((int) Math.floor(d3)) + 1;
+        TextView textView = this.j;
+        ViewPropertyAnimator animate = textView.animate();
+        if (zyaVar == null && !z2) {
+            f = 0.25f;
+        } else {
+            f = 1.0f;
+        }
+        animate.alpha(f).start();
+        if (zyaVar == null && !z2) {
+            z3 = false;
+        } else {
+            z3 = true;
+        }
+        textView.setEnabled(z3);
+        TextView textView2 = this.m;
+        if (zyaVar == null && !z2) {
+            z4 = false;
+        } else {
+            z4 = true;
+        }
+        textView2.setEnabled(z4);
+        se0 se0Var = this.l;
+        if (this.k != null) {
+            z5 = true;
+        } else {
+            z5 = false;
+        }
+        if (se0Var.n != z5) {
+            se0Var.n = z5;
+            se0Var.b();
+        }
+        se0 se0Var2 = this.l;
+        if (se0Var2.e != ojVar) {
+            se0Var2.e = ojVar;
+            se0Var2.b();
+        }
+        al5 al5Var = this.i;
+        if (al5Var != null) {
+            if (ojVar == ojVar2) {
+                i = 1;
+            } else {
+                i = 0;
+            }
+            al5Var.a(i, z);
+        }
+        if (ojVar == ojVar2 && (lj5Var = this.u) != null && lj5Var.W) {
+            lj5Var.f(true);
+        }
+        se0 se0Var3 = this.l;
+        oj ojVar3 = oj.a;
+        if (se0Var3 != null) {
+            if (ojVar == ojVar3) {
+                se0Var3.setOnClickListener(new mxa(this, (byte) 2));
+            } else {
+                se0Var3.setOnClickListener(new i10((byte) 1));
             }
         }
-        if (this.c == azaVar2) {
-            return Math.min(S1, this.e + 0.5f);
+        x01 x01Var = this.o;
+        if (x01Var != null) {
+            x01Var.a(false);
+            this.o = null;
         }
-        return S1;
+        int i2 = this.c;
+        String str = this.e;
+        long j = this.d;
+        if (z2) {
+            String d = this.a.getResellAmount(ojVar2).d();
+            if (j == bgc.h(i2).e()) {
+                z8 = true;
+            } else {
+                z8 = false;
+            }
+            this.m.setText(l4b.U0(ve6.a0(null, null, 2131750233, d), true));
+            if (z8) {
+                a02 = ve6.a0(null, null, 2131750225, d, str);
+            } else {
+                a02 = ve6.a0(null, null, 2131750221, d, str, bh3.s(j));
+            }
+            textView.setText(gl.T2(a02));
+        } else if (zyaVar != null) {
+            oj ojVar4 = zyaVar.a;
+            nj njVar = zyaVar.c;
+            if (j == bgc.h(i2).e()) {
+                z6 = true;
+            } else {
+                z6 = false;
+            }
+            if (ojVar4 == ojVar3) {
+                boolean z9 = z6;
+                this.m.setText(l4b.S0(ve6.H(',', "Gift2BuyDoPrice2", (int) njVar.a())));
+                z7 = z9;
+                if (z9) {
+                    K = ve6.K("Gift2BuyPriceSelfText", (int) njVar.a(), ',', str);
+                } else {
+                    K = ve6.K("Gift2BuyPriceText", (int) njVar.a(), ',', str, bh3.s(j));
+                }
+                textView.setText(gl.T2(K));
+            } else {
+                z7 = z6;
+            }
+            if (ojVar4 == ojVar2) {
+                this.m.setText(l4b.U0(ve6.a0(null, null, 2131750233, njVar.d()), true));
+                if (z7) {
+                    a0 = ve6.a0(null, null, 2131750225, njVar.d(), str);
+                } else {
+                    a0 = ve6.a0(null, null, 2131750221, njVar.d(), str, bh3.s(j));
+                }
+                textView.setText(gl.T2(a0));
+            }
+        } else {
+            x01 g = this.h.g(-1, false, false);
+            this.o = g;
+            g.d();
+            if (this.s.add(ojVar)) {
+                i2b.u(i2, ojVar).E(this.a, this.d, this.p, this.q, new yv9(this, ojVar, (byte) 12));
+            }
+        }
+    }
+
+    public final void b() {
+        hd hdVar = this.h;
+        hdVar.Y0 = true;
+        hdVar.show();
+        this.m = (TextView) hdVar.c(-1);
+        this.l = hdVar.a1;
+        this.n = hdVar.Z0;
+        al5 al5Var = this.i;
+        if (al5Var != null && this.k == null) {
+            al5Var.setVisibility(8);
+            this.t = oj.a;
+        }
+        if (this.n != null && this.f && this.k != null) {
+            lj5 lj5Var = new lj5(this.b, 3);
+            lj5Var.q(true);
+            lj5Var.L = Layout.Alignment.ALIGN_NORMAL;
+            lj5Var.d = 5000L;
+            lj5Var.u(ve6.M0(2131750227, null));
+            lj5Var.w();
+            this.u = lj5Var;
+            lj5Var.setPadding(gl.M(7.33f), 0, gl.M(7.33f), 0);
+            this.n.addView(this.u, uxe.d(-2, 100.0f, 48, 0.0f, 26.0f, 0.0f, 0.0f));
+        }
+        a(false);
     }
 }

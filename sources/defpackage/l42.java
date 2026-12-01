@@ -19,15 +19,15 @@ public final class l42 extends AnimatorListenerAdapter {
                 ((o42) m42Var.d).V.e();
                 return;
             default:
-                rm4 rm4Var = m42Var.b;
-                rm4Var.setAlpha(1.0f);
-                gc9.w0(rm4Var);
-                ((o42) m42Var.d).Y.K.removeView(rm4Var);
+                sm4 sm4Var = m42Var.b;
+                sm4Var.setAlpha(1.0f);
+                jc9.w0(sm4Var);
+                ((o42) m42Var.d).Y.K.removeView(sm4Var);
                 return;
         }
     }
 
-    public l42(m42 m42Var, gc9 gc9Var) {
+    public l42(m42 m42Var, jc9 jc9Var) {
         this.b = m42Var;
     }
 }

@@ -1,200 +1,125 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.os.SystemClock;
+import java.security.SecureRandom;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class wxb extends e implements gr7 {
-    public qec a;
-    public LinearLayout b;
-    public z55 c;
-    public boolean d;
-    public String e;
-    public String f;
-    public boolean h;
-    public String n;
+import org.telegram.messenger.Utilities;
+public final class wxb {
+    public long a;
+    public boolean b;
+    public final ArrayList c;
+    public final ArrayList d;
+    public final byte e;
+    public boolean f;
+    public float g;
+    public float h;
 
-    public final void Y(ArrayList arrayList, lec lecVar) {
-        boolean z;
-        boolean z2;
-        if (this.d && !TextUtils.isEmpty(this.e)) {
-            z = true;
-        } else {
-            z = false;
+    public wxb(int i) {
+        this.c = new ArrayList();
+        this.d = new ArrayList();
+        this.e = i;
+        for (int i2 = 0; i2 < i; i2++) {
+            this.d.add(new Object());
         }
-        xxb b = xxb.b(this.currentAccount);
-        ArrayList arrayList2 = b.d;
-        if (!z) {
-            lecVar.V();
-            String M0 = ue6.M0(2131743765, null);
-            cdc cdcVar = new cdc(9);
-            cdcVar.d = -1;
-            cdcVar.m = M0;
-            cdcVar.L(this.h);
-            arrayList.add(cdcVar);
-            lecVar.U();
-            arrayList.add(cdc.C(ue6.a0(null, null, 2131743764, b.d(this.n, true))));
-        }
-        lecVar.V();
-        if (!z) {
-            pp1.o(2131743763, null, arrayList);
-        }
-        boolean z3 = true;
+    }
+
+    public final void a(float f, float f2, Canvas canvas, Paint paint, RectF rectF) {
+        vxb vxbVar;
+        ArrayList arrayList = this.c;
+        int size = arrayList.size();
         int i = 0;
-        while (true) {
-            b.g();
-            if (i >= arrayList2.size()) {
-                break;
-            }
-            b.g();
-            TLRPC.TL_timezone tL_timezone = (TLRPC.TL_timezone) arrayList2.get(i);
-            CharSequence e = xxb.e(tL_timezone, false);
-            if (z) {
-                String replace = gl.J3(tL_timezone.name).toLowerCase().replace("/", " ");
-                String lowerCase = gl.J3(this.e).toLowerCase();
-                if (jm9.s(" ", lowerCase, replace) || replace.startsWith(lowerCase)) {
-                    e = gl.v1(e, this.e, this.resourceProvider);
-                } else {
-                    i++;
-                }
-            }
-            String f = xxb.f(tL_timezone);
-            cdc cdcVar2 = new cdc(10);
-            cdcVar2.d = i;
-            cdcVar2.m = e;
-            cdcVar2.o = f;
-            cdcVar2.L(TextUtils.equals(tL_timezone.id, this.n));
-            if (this.h && !z) {
-                z2 = false;
+        for (int i2 = 0; i2 < size; i2++) {
+            vxb vxbVar2 = (vxb) arrayList.get(i2);
+            paint.setAlpha((int) (vxbVar2.f * 255.0f * f2));
+            canvas.drawPoint(vxbVar2.a, vxbVar2.b, paint);
+        }
+        double d = (f - 90.0f) * 0.017453292519943295d;
+        double sin = Math.sin(d);
+        double d2 = -Math.cos(d);
+        double width = rectF.width() / 2.0f;
+        float centerX = (float) (((-d2) * width) + rectF.centerX());
+        float centerY = (float) ((width * sin) + rectF.centerY());
+        ArrayList arrayList2 = this.d;
+        boolean z = true;
+        int j = Utilities.j(arrayList2.size() / 12, 3, 1);
+        int i3 = 0;
+        while (i3 < j) {
+            if (!arrayList2.isEmpty()) {
+                arrayList2.remove(i);
+                vxbVar = (vxb) arrayList2.get(i);
             } else {
-                z2 = true;
+                vxbVar = new Object();
             }
-            cdcVar2.g = z2;
-            arrayList.add(cdcVar2);
-            z3 = false;
-            i++;
+            if (this.b && this.f) {
+                float f3 = (i3 + 1) / j;
+                vxbVar.a = gl.S1(this.g, centerX, f3);
+                vxbVar.b = gl.S1(this.h, centerY, f3);
+            } else {
+                vxbVar.a = centerX;
+                vxbVar.b = centerY;
+            }
+            SecureRandom secureRandom = Utilities.b;
+            double d3 = sin;
+            double nextInt = (secureRandom.nextInt(140) - 70) * 0.017453292519943295d;
+            if (nextInt < 0.0d) {
+                nextInt += 6.283185307179586d;
+            }
+            vxbVar.c = (float) ((Math.cos(nextInt) * d3) - (Math.sin(nextInt) * d2));
+            double d4 = nextInt;
+            vxb vxbVar3 = vxbVar;
+            vxbVar3.d = (float) yo8.d(d4, d2, Math.sin(nextInt) * d3);
+            vxbVar3.f = 1.0f;
+            vxbVar3.h = 0.0f;
+            if (this.b) {
+                vxbVar3.g = secureRandom.nextInt(200) + 600;
+                vxbVar3.e = (secureRandom.nextFloat() * 20.0f) + 30.0f;
+            } else {
+                vxbVar3.g = secureRandom.nextInt(100) + 400;
+                vxbVar3.e = (secureRandom.nextFloat() * 4.0f) + 20.0f;
+            }
+            arrayList.add(vxbVar3);
+            i3++;
+            sin = d3;
+            i = 0;
+            z = true;
         }
-        lecVar.U();
-        if (z3) {
-            arrayList.add(cdc.m(this.b));
-        } else {
-            arrayList.add(cdc.C(null));
-        }
-    }
-
-    public final void Z(cdc cdcVar, View view) {
-        if (cdcVar.d == -1) {
-            boolean z = this.h;
-            this.h = !z;
-            if (!z) {
-                String str = this.f;
-                this.n = str;
-                z55 z55Var = this.c;
-                if (z55Var != null) {
-                    z55Var.a(str);
+        this.f = z;
+        this.g = centerX;
+        this.h = centerY;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long min = Math.min(20L, elapsedRealtime - this.a);
+        int size2 = arrayList.size();
+        int i4 = 0;
+        while (i4 < size2) {
+            vxb vxbVar4 = (vxb) arrayList.get(i4);
+            float f4 = vxbVar4.h;
+            float f5 = vxbVar4.g;
+            if (f4 >= f5) {
+                if (arrayList2.size() < this.e) {
+                    arrayList2.add(vxbVar4);
                 }
+                arrayList.remove(i4);
+                i4--;
+                size2--;
+            } else {
+                vxbVar4.f = 1.0f - gl.F.getInterpolation(f4 / f5);
+                float f6 = vxbVar4.a;
+                float f7 = vxbVar4.c;
+                float f8 = vxbVar4.e;
+                float f9 = (float) min;
+                vxbVar4.a = sw6.d(f7 * f8, f9, 200.0f, f6);
+                vxbVar4.b = (((vxbVar4.d * f8) * f9) / 200.0f) + vxbVar4.b;
+                vxbVar4.h += f9;
             }
-            ((wpb) view).setChecked(this.h);
-            this.a.g3.O(true);
-        } else if (view.isEnabled()) {
-            xxb b = xxb.b(this.currentAccount);
-            ArrayList arrayList = b.d;
-            int i = cdcVar.d;
-            if (i >= 0) {
-                b.g();
-                if (i < arrayList.size()) {
-                    b.g();
-                    this.h = false;
-                    String str2 = ((TLRPC.TL_timezone) arrayList.get(cdcVar.d)).id;
-                    this.n = str2;
-                    z55 z55Var2 = this.c;
-                    if (z55Var2 != null) {
-                        z55Var2.a(str2);
-                    }
-                    if (this.d) {
-                        this.simpleActionBar.x(true);
-                    }
-                    this.a.g3.O(true);
-                }
-            }
+            i4++;
         }
+        this.a = elapsedRealtime;
     }
 
-    @Override
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(2131231246);
-        this.simpleActionBar.setTitle(ue6.M0(2131743761, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new is8(this, (byte) 20));
-        oqa a = this.simpleActionBar.F().a(1, 2131232505);
-        a.N();
-        a.E0 = new b20(this, (byte) 23);
-        a.setSearchFieldHint(ue6.M0(2131745556, null));
-        FrameLayout frameLayout = new FrameLayout(context);
-        qec qecVar = new qec(this, new d9b(this, (byte) 7), new vxb(this, (byte) 0), null);
-        this.a = qecVar;
-        qecVar.x1();
-        this.a.setSectionsDrawBackground(true);
-        frameLayout.addView(this.a, rxe.c(-1.0f, -1));
-        this.a.setOnScrollListener(new t5b(this, (byte) 4));
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.b = linearLayout;
-        linearLayout.setOrientation(1);
-        this.b.setMinimumHeight(gl.M(500.0f));
-        ne0 ne0Var = new ne0(context);
-        ne0Var.getImageReceiver().A1 = false;
-        nv6.d0(this.currentAccount).f2(ne0Var, "RestrictedEmoji", "🌖", "130_130");
-        this.b.addView(ne0Var, rxe.t(130, 130, 49, 0, 42, 0, 12));
-        TextView textView = new TextView(context);
-        textView.setText(ue6.M0(2131743762, null));
-        xtb.X(textView, zsb.y6, this.resourceProvider);
-        textView.setTextSize(1, 15.0f);
-        this.b.addView(textView, rxe.t(-2, -2, 49, 0, 0, 0, 0));
-        this.fragmentView = frameLayout;
-        return frameLayout;
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        qec qecVar;
-        lec lecVar;
-        if (i == kr7.s3 && (qecVar = this.a) != null && (lecVar = qecVar.g3) != null) {
-            lecVar.O(true);
-        }
-    }
-
-    @Override
-    public final qb9 getListViewForSimpleGlass() {
-        return this.a;
-    }
-
-    @Override
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override
-    public final boolean onFragmentCreate() {
-        String c = xxb.b(this.currentAccount).c();
-        this.f = c;
-        this.h = TextUtils.equals(c, this.n);
-        getNotificationCenter().b(this, kr7.s3);
-        return super.onFragmentCreate();
-    }
-
-    @Override
-    public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, kr7.s3);
-        super.onFragmentDestroy();
-    }
-
-    @Override
-    public final boolean useSimpleActionBar() {
-        return true;
+    public wxb() {
+        this(40);
     }
 }

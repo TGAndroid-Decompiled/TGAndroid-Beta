@@ -1,26 +1,61 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class ik9 extends bdc {
-    public static final int b = 0;
+import android.graphics.Rect;
+import android.text.Layout;
+import org.telegram.tgnet.tl.TL_iv;
+public final class ik9 implements orb {
+    public final Layout a;
+    public final int b;
+    public final int c;
+    public final kk9 d;
 
-    static {
-        bdc.h(new bdc());
+    public ik9(kk9 kk9Var, Layout layout, int i, int i2) {
+        this.d = kk9Var;
+        this.a = layout;
+        this.b = i;
+        this.c = i2;
     }
 
     @Override
-    public final void b(View view, cdc cdcVar, boolean z, lec lecVar, qec qecVar) {
-        ((jk9) view).c = (xk0) cdcVar.H;
+    public final Layout a() {
+        return this.a;
     }
 
     @Override
-    public final View d(Context context, qb9 qb9Var, int i, vsb vsbVar) {
-        return new jk9(context, vsbVar);
+    public final Rect c() {
+        return null;
     }
 
     @Override
-    public final boolean f() {
-        return false;
+    public final CharSequence getPrefix() {
+        return null;
+    }
+
+    @Override
+    public final int getRow() {
+        return 0;
+    }
+
+    @Override
+    public final CharSequence getText() {
+        xk0 xk0Var = this.d.f;
+        if (xk0Var != null) {
+            TL_iv.PageBlock pageBlock = xk0Var.b;
+            if (pageBlock instanceof TL_iv.pageBlockDetails) {
+                return fr9.r(((TL_iv.pageBlockDetails) pageBlock).title, null, true);
+            }
+            return "";
+        }
+        return "";
+    }
+
+    @Override
+    public final int getX() {
+        return this.b;
+    }
+
+    @Override
+    public final int getY() {
+        return this.c;
     }
 }

@@ -5,7 +5,7 @@ import android.graphics.Paint;
 import android.graphics.drawable.Drawable;
 import android.util.SparseIntArray;
 import org.telegram.ui.ActionBar.e;
-public final class fd implements vsb {
+public final class fd implements ysb {
     public final byte a;
     public final Object b;
 
@@ -23,11 +23,11 @@ public final class fd implements vsb {
             case 1:
             case 2:
             default:
-                return zsb.I.o();
+                return ctb.I.o();
             case 3:
-                return ((n88) obj).T;
+                return ((q88) obj).T;
             case 4:
-                return ((lvb) obj).f.a.b();
+                return ((ovb) obj).f.a.b();
         }
     }
 
@@ -39,15 +39,15 @@ public final class fd implements vsb {
             case 2:
             case 3:
             default:
-                zsb.q(f, f2, i, i2);
+                ctb.q(f, f2, i, i2);
                 return;
             case 4:
-                qub qubVar = ((lvb) this.b).f.a;
-                if (qubVar != null) {
-                    qubVar.c(f, f2, i, i2);
+                tub tubVar = ((ovb) this.b).f.a;
+                if (tubVar != null) {
+                    tubVar.c(f, f2, i, i2);
                     return;
                 } else {
-                    zsb.q(f, f2, i, i2);
+                    ctb.q(f, f2, i, i2);
                     return;
                 }
         }
@@ -56,7 +56,7 @@ public final class fd implements vsb {
     @Override
     public final ColorFilter d() {
         byte b = this.a;
-        return zsb.v3;
+        return ctb.v3;
     }
 
     @Override
@@ -66,18 +66,18 @@ public final class fd implements vsb {
             case 1:
             case 2:
             default:
-                return zsb.T0(str);
+                return ctb.T0(str);
             case 3:
-                return zsb.T0(str);
+                return ctb.T0(str);
             case 4:
-                return ((lvb) this.b).f.a.e(str);
+                return ((ovb) this.b).f.a.e(str);
         }
     }
 
     @Override
     public final boolean f() {
         byte b = this.a;
-        return sja.D0;
+        return vja.D0;
     }
 
     @Override
@@ -94,9 +94,9 @@ public final class fd implements vsb {
             case 3:
                 return i(i);
             case 4:
-                return ((lvb) obj).f.a.i(i);
+                return ((ovb) obj).f.a.i(i);
             default:
-                return ((lec) obj).I(i);
+                return ((oec) obj).I(i);
         }
     }
 
@@ -110,37 +110,37 @@ public final class fd implements vsb {
             case 2:
                 return null;
             case 3:
-                n88 n88Var = (n88) obj;
+                q88 q88Var = (q88) obj;
                 if (str.equals("drawableMsgIn")) {
-                    return n88Var.x;
+                    return q88Var.x;
                 }
                 if (str.equals("drawableMsgInSelected")) {
-                    return n88Var.y;
+                    return q88Var.y;
                 }
-                vsb vsbVar = n88Var.s;
-                if (vsbVar != null) {
-                    return vsbVar.getDrawable(str);
+                ysb ysbVar = q88Var.s;
+                if (ysbVar != null) {
+                    return ysbVar.getDrawable(str);
                 }
-                return zsb.P0(str);
+                return ctb.P0(str);
             case 4:
-                pvb pvbVar = ((lvb) obj).f;
+                svb svbVar = ((ovb) obj).f;
                 if (str.equals("drawableMsgOut")) {
-                    return pvbVar.T;
+                    return svbVar.T;
                 }
                 if (str.equals("drawableMsgOutSelected")) {
-                    return pvbVar.U;
+                    return svbVar.U;
                 }
                 if (str.equals("drawableMsgOutMedia")) {
-                    return pvbVar.V;
+                    return svbVar.V;
                 }
                 if (str.equals("drawableMsgOutMediaSelected")) {
-                    return pvbVar.W;
+                    return svbVar.W;
                 }
-                qub qubVar = pvbVar.a;
-                if (qubVar != null) {
-                    return qubVar.getDrawable(str);
+                tub tubVar = svbVar.a;
+                if (tubVar != null) {
+                    return tubVar.getDrawable(str);
                 }
-                return zsb.P0(str);
+                return ctb.P0(str);
             default:
                 return null;
         }
@@ -155,7 +155,7 @@ public final class fd implements vsb {
             case 3:
                 return false;
             case 4:
-                return ((lvb) this.b).f.a.h();
+                return ((ovb) this.b).f.a.h();
             default:
                 return false;
         }
@@ -173,21 +173,21 @@ public final class fd implements vsb {
             case 2:
                 return ((ov1) obj).getThemedColor(i);
             case 3:
-                n88 n88Var = (n88) obj;
-                SparseIntArray sparseIntArray = n88Var.w;
+                q88 q88Var = (q88) obj;
+                SparseIntArray sparseIntArray = q88Var.w;
                 int indexOfKey = sparseIntArray.indexOfKey(i);
                 if (indexOfKey >= 0) {
                     return sparseIntArray.valueAt(indexOfKey);
                 }
-                vsb vsbVar = n88Var.s;
-                if (vsbVar != null) {
-                    return vsbVar.i(i);
+                ysb ysbVar = q88Var.s;
+                if (ysbVar != null) {
+                    return ysbVar.i(i);
                 }
-                return zsb.w0(null, i, false);
+                return ctb.w0(null, i, false);
             case 4:
-                return ((lvb) obj).f.a.i(i);
+                return ((ovb) obj).f.a.i(i);
             default:
-                return ((lec) obj).I(i);
+                return ((oec) obj).I(i);
         }
     }
 
@@ -210,9 +210,9 @@ public final class fd implements vsb {
             case 3:
                 return i(i);
             case 4:
-                return ((lvb) obj).f.a.k(i);
+                return ((ovb) obj).f.a.k(i);
             default:
-                return ((lec) obj).I(i);
+                return ((oec) obj).I(i);
         }
     }
 

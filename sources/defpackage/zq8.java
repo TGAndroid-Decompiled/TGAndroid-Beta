@@ -1,133 +1,177 @@
 package defpackage;
-public final class zq8 implements Runnable {
-    public final byte a;
-    public final ar8 b;
 
-    public zq8(ar8 ar8Var, byte b) {
-        this.a = b;
-        this.b = ar8Var;
+import android.animation.ValueAnimator;
+import android.view.View;
+import android.view.animation.LinearInterpolator;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+public final class zq8 extends FrameLayout {
+    public View a;
+    public ArrayList b;
+    public yq8 c;
+    public String d;
+    public boolean e;
+    public shc f;
+    public boolean h;
+    public float n;
+    public boolean r;
+    public ValueAnimator s;
+
+    public final void a(int i, int i2, String str) {
+        xq8 xq8Var = new xq8(this, getContext(), i, i2);
+        xq8Var.setContentDescription(str);
+        this.b.add(xq8Var);
+        addView(xq8Var);
+    }
+
+    public final void b(boolean z, boolean z2) {
+        if (this.r == z) {
+            return;
+        }
+        ValueAnimator valueAnimator = this.s;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        this.r = z;
+        float f = 0.0f;
+        if (z2) {
+            float f2 = this.n;
+            if (z) {
+                f = 1.0f;
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+            this.s = ofFloat;
+            ofFloat.addUpdateListener(new vs7(this, (byte) 16));
+            boolean z3 = this.r;
+            ValueAnimator valueAnimator2 = this.s;
+            if (z3) {
+                valueAnimator2.setDuration(450L);
+                this.s.setInterpolator(new LinearInterpolator());
+            } else {
+                valueAnimator2.setDuration(350L);
+                this.s.setInterpolator(q53.h);
+            }
+            this.s.start();
+            return;
+        }
+        if (z) {
+            f = 1.0f;
+        }
+        this.n = f;
+        e();
+    }
+
+    public final boolean c() {
+        ArrayList arrayList = this.b;
+        int i = 0;
+        while (true) {
+            if (i >= arrayList.size()) {
+                break;
+            }
+            xq8 xq8Var = (xq8) arrayList.get(i);
+            if (xq8Var.a == 4) {
+                if (xq8Var.getVisibility() == 0) {
+                    return true;
+                }
+            } else {
+                i++;
+            }
+        }
+        return false;
+    }
+
+    public final void d(int i, boolean z) {
+        int i2;
+        ArrayList arrayList = this.b;
+        for (int i3 = 0; i3 < arrayList.size(); i3++) {
+            xq8 xq8Var = (xq8) arrayList.get(i3);
+            if (xq8Var.a == i) {
+                if (z) {
+                    i2 = 0;
+                } else {
+                    i2 = 8;
+                }
+                xq8Var.setVisibility(i2);
+            }
+        }
+    }
+
+    public final void e() {
+        View view = this.a;
+        view.setAlpha(this.n);
+        view.setTranslationY((1.0f - this.n) * gl.M(16.0f));
+        for (int i = 1; i < getChildCount(); i++) {
+            View childAt = getChildAt(i);
+            float f = this.n;
+            if (this.r) {
+                f = q53.h.getInterpolation(gl.s(f, i - 1, getChildCount() - 1, 3.0f));
+            }
+            childAt.setAlpha(f);
+            childAt.setTranslationY((1.0f - f) * gl.M(24.0f));
+        }
     }
 
     @Override
-    public final void run() {
-        boolean z;
-        byte b = this.a;
-        boolean z2 = true;
-        ar8 ar8Var = this.b;
-        switch (b) {
-            case 0:
-                ar8Var.r();
-                return;
-            case 1:
-                ar8Var.m(0L);
-                return;
-            case 2:
-                zq8 zq8Var = ar8Var.L;
-                lkc lkcVar = ar8Var.e;
-                if (lkcVar != null && ar8Var.G != null) {
-                    long S = lkcVar.S();
-                    if (ar8Var.getDuration() > 1) {
-                        float duration = ((float) S) / ((float) ar8Var.getDuration());
-                        if (!ar8Var.G.n1) {
-                            zcb zcbVar = ar8Var.d;
-                            if ((duration < zcbVar.Z || duration > zcbVar.a0) && System.currentTimeMillis() - ar8Var.K > 500) {
-                                ar8Var.K = System.currentTimeMillis();
-                                lkc lkcVar2 = ar8Var.e;
-                                S = ar8Var.d.Z * ((float) ar8Var.getDuration());
-                                lkcVar2.p0(S, false);
-                                ar8Var.w(true);
-                                ar8Var.y(true);
-                                ar8Var.G.setProgress(ar8Var.e.S());
-                            }
-                        }
-                        if (S < ar8Var.J) {
-                            z = true;
-                        } else {
-                            z = false;
-                        }
-                        ar8Var.w(z);
-                        if (S >= ar8Var.J) {
-                            z2 = false;
-                        }
-                        ar8Var.y(z2);
-                        ar8Var.G.setProgress(ar8Var.e.S());
-                    } else {
-                        ar8Var.G.setProgress(ar8Var.e.S());
-                    }
-                    if (ar8Var.e.c0()) {
-                        gl.r(zq8Var);
-                        gl.e3(zq8Var, 1000.0f / gl.r);
-                    }
-                    ar8Var.J = S;
-                    return;
-                }
-                return;
-            case 3:
-                zq8 zq8Var2 = ar8Var.M;
-                if (ar8Var.E != null && ar8Var.e == null && ar8Var.y == null && ar8Var.G != null && !ar8Var.i()) {
-                    long S2 = ar8Var.E.S();
-                    zcb zcbVar2 = ar8Var.d;
-                    if (zcbVar2 != null) {
-                        float f = (float) S2;
-                        float f2 = zcbVar2.E;
-                        float f3 = (float) zcbVar2.C;
-                        if ((f < f2 * f3 || f > zcbVar2.F * f3) && System.currentTimeMillis() - ar8Var.K > 500) {
-                            ar8Var.K = System.currentTimeMillis();
-                            lkc lkcVar3 = ar8Var.E;
-                            zcb zcbVar3 = ar8Var.d;
-                            S2 = zcbVar3.E * ((float) zcbVar3.C);
-                            lkcVar3.p0(S2, false);
-                        }
-                    }
-                    ar8Var.G.setProgress(S2);
-                    if (ar8Var.E.c0()) {
-                        gl.r(zq8Var2);
-                        gl.e3(zq8Var2, 1000.0f / gl.r);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 4:
-                zq8 zq8Var3 = ar8Var.N;
-                if (ar8Var.y != null && ar8Var.e == null && !ar8Var.i() && ar8Var.G != null) {
-                    long S3 = ar8Var.y.S();
-                    zcb zcbVar4 = ar8Var.d;
-                    if (zcbVar4 != null) {
-                        float f4 = (float) S3;
-                        float f5 = zcbVar4.s0;
-                        float f6 = (float) zcbVar4.q0;
-                        if ((f4 < f5 * f6 || f4 > zcbVar4.t0 * f6) && System.currentTimeMillis() - ar8Var.K > 500) {
-                            ar8Var.K = System.currentTimeMillis();
-                            lkc lkcVar4 = ar8Var.y;
-                            zcb zcbVar5 = ar8Var.d;
-                            S3 = zcbVar5.s0 * ((float) zcbVar5.q0);
-                            lkcVar4.p0(S3, false);
-                            ar8Var.w(true);
-                        }
-                    }
-                    ar8Var.G.setProgress(S3);
-                    if (ar8Var.y.c0()) {
-                        gl.r(zq8Var3);
-                        gl.e3(zq8Var3, 1000.0f / gl.r);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                ljc ljcVar = ar8Var.n;
-                if (ljcVar != null) {
-                    qh4 qh4Var = ljcVar.b;
-                    if (qh4Var != null) {
-                        qh4Var.postRunnable(new oh4(qh4Var, (byte) 0));
-                    }
-                    ljcVar.a = null;
-                    ar8Var.removeView(ar8Var.n);
-                    ar8Var.n = null;
-                    return;
-                }
-                return;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int M;
+        float f;
+        int i5;
+        ArrayList arrayList = this.b;
+        int i6 = i3 - i;
+        int i7 = i4 - i2;
+        this.a.layout(0, 0, i6, i7);
+        yq8 yq8Var = this.c;
+        yq8Var.layout(i6 - yq8Var.getMeasuredWidth(), (i7 - this.c.getMeasuredHeight()) / 2, i6, (this.c.getMeasuredHeight() + i7) / 2);
+        int M2 = (i6 - gl.M(32.33f)) - this.c.getMeasuredWidth();
+        int i8 = 0;
+        for (int i9 = 0; i9 < arrayList.size(); i9++) {
+            if (((xq8) arrayList.get(i9)).getVisibility() == 0) {
+                i8++;
+            }
+        }
+        if (i8 < 2) {
+            M = 0;
+        } else {
+            M = (M2 - (gl.M(40.0f) * i8)) / (i8 - 1);
+        }
+        if (c()) {
+            f = 20.0f;
+        } else {
+            f = 30.0f;
+        }
+        int min = Math.min(gl.M(f), M);
+        int D = yo8.D(40.0f, i7, 2);
+        int M3 = (gl.M(40.0f) + i7) / 2;
+        int M4 = gl.M(12.33f);
+        if (!c()) {
+            i5 = ((M2 - (gl.M(40.0f) * i8)) - ((i8 - 1) * min)) / 2;
+        } else {
+            i5 = 0;
+        }
+        int i10 = M4 + i5;
+        for (int i11 = 0; i11 < arrayList.size(); i11++) {
+            if (((xq8) arrayList.get(i11)).getVisibility() == 0) {
+                ((xq8) arrayList.get(i11)).layout(i10, D, gl.M(40.0f) + i10, M3);
+                i10 = mm9.v(40.0f, min, i10);
+            }
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(52.0f), 1073741824));
+    }
+
+    public void setOnClickListener(shc shcVar) {
+        this.f = shcVar;
+    }
+
+    public void setShareEnabled(boolean z) {
+        if (this.h != z) {
+            this.h = z;
+            yq8 yq8Var = this.c;
+            yq8Var.s = z;
+            yq8Var.invalidate();
         }
     }
 }

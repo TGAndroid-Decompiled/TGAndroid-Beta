@@ -1,243 +1,74 @@
 package defpackage;
 
-import java.io.ByteArrayOutputStream;
-import java.io.OutputStream;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.nio.charset.Charset;
-import java.util.Collection;
-import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
-public final class avd implements ev7 {
-    public static final Charset e = Charset.forName("UTF-8");
-    public static final pc4 f = new pc4("key", m00.n(ksb.r(rud.class, new jtd(1))));
-    public static final pc4 g = new pc4("value", m00.n(ksb.r(rud.class, new jtd(2))));
-    public static final aid h = aid.h;
-    public OutputStream a;
-    public final HashMap b;
-    public final HashMap c;
-    public final h19 d = new h19(this, (byte) 4);
-
-    public avd(ByteArrayOutputStream byteArrayOutputStream, HashMap hashMap, HashMap hashMap2) {
-        this.a = byteArrayOutputStream;
-        this.b = hashMap;
-        this.c = hashMap2;
-    }
-
-    public static int j(pc4 pc4Var) {
-        rud rudVar = (rud) pc4Var.b(rud.class);
-        if (rudVar != null) {
-            return rudVar.zza();
+public abstract class avd {
+    public static final String a(String str) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < str.length(); i++) {
+            char charAt = str.charAt(i);
+            if (Character.isUpperCase(charAt)) {
+                sb.append("_");
+            }
+            sb.append(Character.toLowerCase(charAt));
         }
-        throw new RuntimeException("Field has no @Protobuf config");
+        return sb.toString();
     }
 
-    @Override
-    public final ev7 a(pc4 pc4Var, Object obj) {
-        c(pc4Var, obj, true);
-        return this;
-    }
-
-    public final void b(pc4 pc4Var, double d, boolean z) {
-        if (z && d == 0.0d) {
-            return;
-        }
-        l((j(pc4Var) << 3) | 1);
-        this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putDouble(d).array());
-    }
-
-    public final void c(pc4 pc4Var, Object obj, boolean z) {
-        if (obj != null) {
-            if (obj instanceof CharSequence) {
-                CharSequence charSequence = (CharSequence) obj;
-                if (!z || charSequence.length() != 0) {
-                    l((j(pc4Var) << 3) | 2);
-                    byte[] bytes = charSequence.toString().getBytes(e);
-                    l(bytes.length);
-                    this.a.write(bytes);
+    public static final void b(StringBuilder sb, int i, String str, Object obj) {
+        if (obj instanceof List) {
+            for (Object obj2 : (List) obj) {
+                b(sb, i, str, obj2);
+            }
+        } else if (obj instanceof Map) {
+            for (Map.Entry entry : ((Map) obj).entrySet()) {
+                b(sb, i, str, entry);
+            }
+        } else {
+            sb.append('\n');
+            int i2 = 0;
+            for (int i3 = 0; i3 < i; i3++) {
+                sb.append(' ');
+            }
+            sb.append(str);
+            if (obj instanceof String) {
+                sb.append(": \"");
+                ate ateVar = ate.c;
+                sb.append(zdf.a(new ate(((String) obj).getBytes(pye.a))));
+                sb.append('\"');
+            } else if (obj instanceof ate) {
+                sb.append(": \"");
+                sb.append(zdf.a((ate) obj));
+                sb.append('\"');
+            } else if (obj instanceof wxe) {
+                sb.append(" {");
+                c((wxe) obj, sb, i + 2);
+                sb.append("\n");
+                while (i2 < i) {
+                    sb.append(' ');
+                    i2++;
                 }
-            } else if (obj instanceof Collection) {
-                for (Object obj2 : (Collection) obj) {
-                    c(pc4Var, obj2, false);
+                sb.append("}");
+            } else if (obj instanceof Map.Entry) {
+                sb.append(" {");
+                Map.Entry entry2 = (Map.Entry) obj;
+                int i4 = i + 2;
+                b(sb, i4, "key", entry2.getKey());
+                b(sb, i4, "value", entry2.getValue());
+                sb.append("\n");
+                while (i2 < i) {
+                    sb.append(' ');
+                    i2++;
                 }
-            } else if (obj instanceof Map) {
-                for (Map.Entry entry : ((Map) obj).entrySet()) {
-                    k(h, pc4Var, entry, false);
-                }
-            } else if (obj instanceof Double) {
-                b(pc4Var, ((Double) obj).doubleValue(), z);
-            } else if (obj instanceof Float) {
-                float floatValue = ((Float) obj).floatValue();
-                if (!z || floatValue != 0.0f) {
-                    l((j(pc4Var) << 3) | 5);
-                    this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putFloat(floatValue).array());
-                }
-            } else if (obj instanceof Number) {
-                i(pc4Var, ((Number) obj).longValue(), z);
-            } else if (obj instanceof Boolean) {
-                h(pc4Var, ((Boolean) obj).booleanValue() ? 1 : 0, z);
-            } else if (obj instanceof byte[]) {
-                byte[] bArr = (byte[]) obj;
-                if (z && bArr.length == 0) {
-                    return;
-                }
-                l((j(pc4Var) << 3) | 2);
-                l(bArr.length);
-                this.a.write(bArr);
+                sb.append("}");
             } else {
-                dv7 dv7Var = (dv7) this.b.get(obj.getClass());
-                if (dv7Var != null) {
-                    k(dv7Var, pc4Var, obj, z);
-                    return;
-                }
-                yhc yhcVar = (yhc) this.c.get(obj.getClass());
-                if (yhcVar != null) {
-                    h19 h19Var = this.d;
-                    h19Var.b = false;
-                    h19Var.d = pc4Var;
-                    h19Var.c = z;
-                    yhcVar.a(obj, h19Var);
-                } else if (obj instanceof fud) {
-                    h(pc4Var, ((fud) obj).zza(), true);
-                } else if (obj instanceof Enum) {
-                    h(pc4Var, ((Enum) obj).ordinal(), true);
-                } else {
-                    k(aid.i, pc4Var, obj, z);
-                }
+                sb.append(": ");
+                sb.append(obj.toString());
             }
         }
     }
 
-    @Override
-    public final ev7 d(pc4 pc4Var, boolean z) {
-        h(pc4Var, z ? 1 : 0, true);
-        return this;
-    }
-
-    @Override
-    public final ev7 e(pc4 pc4Var, int i) {
-        h(pc4Var, i, true);
-        return this;
-    }
-
-    @Override
-    public final ev7 f(pc4 pc4Var, double d) {
-        b(pc4Var, d, true);
-        return this;
-    }
-
-    @Override
-    public final ev7 g(pc4 pc4Var, long j) {
-        i(pc4Var, j, true);
-        return this;
-    }
-
-    public final void h(pc4 pc4Var, int i, boolean z) {
-        if (!z || i != 0) {
-            rud rudVar = (rud) pc4Var.b(rud.class);
-            if (rudVar != null) {
-                int ordinal = rudVar.zzb().ordinal();
-                if (ordinal != 0) {
-                    if (ordinal != 1) {
-                        if (ordinal != 2) {
-                            return;
-                        }
-                        l((rudVar.zza() << 3) | 5);
-                        this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putInt(i).array());
-                        return;
-                    }
-                    l(rudVar.zza() << 3);
-                    l((i << 1) ^ (i >> 31));
-                    return;
-                }
-                l(rudVar.zza() << 3);
-                l(i);
-                return;
-            }
-            throw new RuntimeException("Field has no @Protobuf config");
-        }
-    }
-
-    public final void i(pc4 pc4Var, long j, boolean z) {
-        if (!z || j != 0) {
-            rud rudVar = (rud) pc4Var.b(rud.class);
-            if (rudVar != null) {
-                int ordinal = rudVar.zzb().ordinal();
-                if (ordinal != 0) {
-                    if (ordinal != 1) {
-                        if (ordinal != 2) {
-                            return;
-                        }
-                        l((rudVar.zza() << 3) | 1);
-                        this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putLong(j).array());
-                        return;
-                    }
-                    l(rudVar.zza() << 3);
-                    m((j << 1) ^ (j >> 63));
-                    return;
-                }
-                l(rudVar.zza() << 3);
-                m(j);
-                return;
-            }
-            throw new RuntimeException("Field has no @Protobuf config");
-        }
-    }
-
-    public final void k(dv7 dv7Var, pc4 pc4Var, Object obj, boolean z) {
-        t56 t56Var = new t56((byte) 4);
-        t56Var.b = 0L;
-        try {
-            OutputStream outputStream = this.a;
-            this.a = t56Var;
-            dv7Var.a(obj, this);
-            this.a = outputStream;
-            long j = t56Var.b;
-            t56Var.close();
-            if (z && j == 0) {
-                return;
-            }
-            l((j(pc4Var) << 3) | 2);
-            m(j);
-            dv7Var.a(obj, this);
-        } catch (Throwable th) {
-            try {
-                t56Var.close();
-            } catch (Throwable th2) {
-                try {
-                    Throwable.class.getDeclaredMethod("addSuppressed", Throwable.class).invoke(th, th2);
-                } catch (Exception unused) {
-                }
-            }
-            throw th;
-        }
-    }
-
-    public final void l(int i) {
-        while (true) {
-            int i2 = ((i & (-128)) > 0L ? 1 : ((i & (-128)) == 0L ? 0 : -1));
-            OutputStream outputStream = this.a;
-            if (i2 != 0) {
-                outputStream.write((i & 127) | 128);
-                i >>>= 7;
-            } else {
-                outputStream.write(i & 127);
-                return;
-            }
-        }
-    }
-
-    public final void m(long j) {
-        while (true) {
-            int i = (((-128) & j) > 0L ? 1 : (((-128) & j) == 0L ? 0 : -1));
-            OutputStream outputStream = this.a;
-            if (i != 0) {
-                outputStream.write((((int) j) & 127) | 128);
-                j >>>= 7;
-            } else {
-                outputStream.write(((int) j) & 127);
-                return;
-            }
-        }
+    public static void c(defpackage.wxe r13, java.lang.StringBuilder r14, int r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.avd.c(wxe, java.lang.StringBuilder, int):void");
     }
 }

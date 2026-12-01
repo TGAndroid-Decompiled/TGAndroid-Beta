@@ -1,16 +1,17 @@
 package defpackage;
-public enum ozb extends s1c {
+public enum ozb extends v1c {
     public ozb() {
-        super("ScriptDataEscapeStart", 19);
+        super("ScriptDataEndTagOpen", 17);
     }
 
     @Override
-    public final void c(czb czbVar, wk1 wk1Var) {
-        if (wk1Var.m('-')) {
-            czbVar.f('-');
-            czbVar.a(s1c.K);
+    public final void c(fzb fzbVar, wk1 wk1Var) {
+        if (wk1Var.o()) {
+            fzbVar.d(false);
+            fzbVar.c = v1c.I;
             return;
         }
-        czbVar.c = s1c.f;
+        fzbVar.h("</");
+        fzbVar.c = v1c.f;
     }
 }

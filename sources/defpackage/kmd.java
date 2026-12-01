@@ -1,83 +1,42 @@
 package defpackage;
+public final class kmd implements ch1 {
+    public final cjd a;
 
-import java.util.ListIterator;
-public final class kmd extends vec implements ListIterator {
-    public final int b;
-    public int c;
-    public final vmd d;
+    public kmd(cjd cjdVar) {
+        this.a = cjdVar;
+    }
 
-    public kmd(vmd vmdVar, int i) {
-        super((byte) 8);
-        int size = vmdVar.size();
-        if (i >= 0 && i <= size) {
-            this.b = size;
-            this.c = i;
-            this.d = vmdVar;
-            return;
+    @Override
+    public final void a(yod yodVar) {
+        w1f.i(yodVar, "channel must not be null");
+    }
+
+    @Override
+    public final void b(yod yodVar) {
+        w1f.i(yodVar, "channel must not be null");
+    }
+
+    @Override
+    public final void c(yod yodVar) {
+        w1f.i(yodVar, "channel must not be null");
+    }
+
+    @Override
+    public final void d(yod yodVar) {
+        w1f.i(yodVar, "channel must not be null");
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        dt3.g(wef.c(i, size, "index"));
-        throw null;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
+        if (obj != null && kmd.class == obj.getClass() && this.a == ((kmd) obj).a) {
             return true;
         }
         return false;
     }
 
-    @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        a95.m();
-        return null;
-    }
-
-    @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        a95.m();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

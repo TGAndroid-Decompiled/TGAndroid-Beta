@@ -31,9 +31,9 @@ public class WidgetEngineService extends Service {
     public static final class Forked extends WidgetEngineService {
     }
 
-    public static byte[] c(vxb vxbVar, String str) {
+    public static byte[] c(yxb yxbVar, String str) {
         if (!str.contains("..") && !str.startsWith("/")) {
-            InputStream p = vxbVar.p("WidgetJS/".concat(str));
+            InputStream p = yxbVar.p("WidgetJS/".concat(str));
             try {
                 ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
                 byte[] bArr = new byte[16384];
@@ -58,7 +58,7 @@ public class WidgetEngineService extends Service {
                 throw th;
             }
         } else {
-            te6.j("Invalid bundle path");
+            ue6.j("Invalid bundle path");
             return null;
         }
     }
@@ -93,7 +93,7 @@ public class WidgetEngineService extends Service {
         if (WidgetSandboxNative.available()) {
             ZipFile zipFile = new ZipFile(str);
             try {
-                f(new vxb(zipFile, (byte) 22));
+                f(new yxb(zipFile, (byte) 22));
                 zipFile.close();
                 String[] strArr = {"WidgetEngineBackend", "WidgetSandboxBackend", "WidgetSandboxIntl", "WidgetPng", "IWidgetEngine$Stub", "IWidgetEngineCallback$Stub$Proxy"};
                 for (int i = 0; i < 6; i++) {
@@ -113,15 +113,15 @@ public class WidgetEngineService extends Service {
                 throw th;
             }
         }
-        nmb.g("libtwidget is missing");
+        qmb.g("libtwidget is missing");
     }
 
     public static native void exitNow(int i);
 
-    public static synchronized String f(vxb vxbVar) {
+    public static synchronized String f(yxb yxbVar) {
         String[] strArr;
         int i;
-        vxb vxbVar2 = vxbVar;
+        yxb yxbVar2 = yxbVar;
         synchronized (WidgetEngineService.class) {
             String str = c;
             if (str != null) {
@@ -129,9 +129,9 @@ public class WidgetEngineService extends Service {
             }
             try {
                 try {
-                    InputStream p = vxbVar2.p("manifest.txt");
+                    InputStream p = yxbVar2.p("manifest.txt");
                     try {
-                        String a = m6d.a(p);
+                        String a = p6d.a(p);
                         p.close();
                         String[] split = a.split("\n");
                         int length = split.length;
@@ -146,7 +146,7 @@ public class WidgetEngineService extends Service {
                                 i = length;
                             } else {
                                 String[] split2 = str2.split(" ", 2);
-                                byte[] c2 = c(vxbVar2, split2[1]);
+                                byte[] c2 = c(yxbVar2, split2[1]);
                                 StringBuilder sb = new StringBuilder();
                                 byte[] digest = MessageDigest.getInstance("SHA-256").digest(c2);
                                 int length2 = digest.length;
@@ -178,7 +178,7 @@ public class WidgetEngineService extends Service {
                                 }
                             }
                             i2++;
-                            vxbVar2 = vxbVar;
+                            yxbVar2 = yxbVar;
                             split = strArr;
                             length = i;
                         }
@@ -231,10 +231,10 @@ public class WidgetEngineService extends Service {
                 f = true;
                 h = !z;
                 SystemClock.uptimeMillis();
-                znd.a();
+                cod.a();
                 d.prestartCoreThread();
                 try {
-                    f(new vxb(assets, (byte) 23));
+                    f(new yxb(assets, (byte) 23));
                 } catch (RuntimeException e2) {
                     Log.e("WidgetEngine", "bundles", e2);
                 }
@@ -266,7 +266,7 @@ public class WidgetEngineService extends Service {
         if (WidgetSandboxNative.available()) {
             SystemClock.uptimeMillis();
         } else {
-            nmb.g("libtwidget is missing");
+            qmb.g("libtwidget is missing");
         }
     }
 

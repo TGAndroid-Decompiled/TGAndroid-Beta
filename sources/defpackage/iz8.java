@@ -2,349 +2,161 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RadialGradient;
-import android.graphics.RectF;
-import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
 import android.view.View;
-import org.telegram.messenger.Utilities;
-public class iz8 extends View {
-    public final h51 E;
-    public int F;
-    public boolean G;
-    public float H;
-    public int I;
-    public boolean J;
-    public RadialGradient K;
-    public float L;
-    public final Paint M;
-    public final Matrix N;
-    public ul0 O;
-    public float P;
-    public float Q;
-    public final PorterDuffColorFilter a;
-    public final PorterDuffColorFilter b;
-    public ppb c;
-    public ppb d;
-    public iz8 e;
-    public iz8 f;
-    public final Paint h;
-    public final Paint n;
-    private final Path r;
-    public final Drawable s;
-    public final RectF w;
-    public final Paint x;
-    private final Path y;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class iz8 extends LinearLayout implements vsb {
+    public final ysb a;
+    public final be6 b;
+    public final ImageReceiver c;
+    public final TextView d;
+    public boolean e;
 
-    public iz8(Context context) {
+    public iz8(Context context, ysb ysbVar) {
         super(context);
-        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-        this.a = new PorterDuffColorFilter(-1, mode);
-        this.b = new PorterDuffColorFilter(-16777216, mode);
-        this.h = new Paint();
-        Paint paint = new Paint();
-        this.n = paint;
-        Path path = new Path();
-        this.r = path;
-        this.w = new RectF();
-        this.x = new Paint(1);
-        this.y = new Path();
-        this.E = new h51(this);
-        this.F = -1;
-        this.M = new Paint(1);
-        this.N = new Matrix();
-        this.s = m00.e(context, 2131231078);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        path.moveTo(0.0f, -gl.O(3.33f));
-        path.lineTo(gl.O(3.16f), 0.0f);
-        path.lineTo(0.0f, gl.O(3.33f));
-        setColor(null);
-        e("Author", " - Title");
-    }
-
-    public final void a() {
-        boolean z;
         int i;
-        PorterDuffColorFilter porterDuffColorFilter;
-        if (this.H < 0.8f && gl.B(this.I) > 0.72f) {
-            z = true;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.c = imageReceiver;
+        this.a = ysbVar;
+        setOrientation(1);
+        be6 be6Var = new be6();
+        this.b = be6Var;
+        int i6 = ctb.G6;
+        int v0 = ctb.v0(i6, ysbVar);
+        be6Var.g(ctb.p1(0.05f, v0), ctb.p1(0.15f, v0), ctb.p1(0.1f, v0), ctb.p1(0.3f, v0));
+        be6Var.j(4.0f);
+        be6Var.x.setStrokeWidth(gl.M(1.0f));
+        imageReceiver.q0(gl.M(4.0f));
+        TextView textView = new TextView(context);
+        this.d = textView;
+        if (ve6.a0) {
+            i = 5;
         } else {
-            z = false;
+            i = 3;
+        }
+        textView.setGravity(i);
+        aub.X(textView, i6, ysbVar);
+        textView.setTextSize(1, 16.0f);
+        boolean z = ve6.a0;
+        if (z) {
+            i2 = 70;
+        } else {
+            i2 = 18;
         }
         if (z) {
-            i = -16777216;
+            i3 = 18;
         } else {
-            i = -1;
+            i3 = 70;
         }
-        this.F = i;
-        if (z) {
-            porterDuffColorFilter = this.b;
+        addView(textView, uxe.t(-1, -2, 55, i2, 10, i3, 4));
+        TextView textView2 = new TextView(context);
+        textView2.setGravity(ve6.a0 ? 5 : 3);
+        yo8.x(textView2, ctb.z6, ysbVar, null, 2131752662);
+        textView2.setTextSize(1, 13.0f);
+        boolean z2 = ve6.a0;
+        if (z2) {
+            i4 = 70;
         } else {
-            porterDuffColorFilter = this.a;
+            i4 = 18;
         }
-        this.s.setColorFilter(porterDuffColorFilter);
-        this.h.setColor(this.F);
-        this.n.setColor(zsb.p1(0.85f, this.F));
-        invalidate();
+        if (z2) {
+            i5 = 18;
+        } else {
+            i5 = 70;
+        }
+        addView(textView2, uxe.t(-1, -2, 55, i4, 0, i5, 8));
+        setWillNotDraw(false);
     }
 
-    public void b(Canvas canvas, float f) {
-        float height = getHeight() / 2.0f;
-        int M = gl.M(13.0f);
-        int i = (int) height;
-        int i2 = M / 2;
-        int i3 = i - i2;
-        int i4 = i + i2;
-        Drawable drawable = this.s;
-        drawable.setBounds(0, i3, M, i4);
-        drawable.draw(canvas);
-        canvas.translate(gl.M(16.6f), 0.0f);
-        this.c.c(0.0f, height, f, this.F, canvas);
-        canvas.translate(this.c.j(), 0.0f);
-        this.d.c(0.0f, height, f * 0.85f, this.F, canvas);
-        canvas.translate(this.d.j(), 0.0f);
-        float O = gl.O(1.16f);
-        Paint paint = this.n;
-        paint.setStrokeWidth(O);
-        canvas.translate(gl.O(4.8f), height);
-        canvas.drawPath(this.r, paint);
-    }
-
-    public float c(float f) {
-        float max = Math.max(0.0f, ((f - gl.M(16.0f)) - gl.M(16.6f)) - gl.M(8.0f));
-        ppb ppbVar = this.c;
-        ppbVar.p = max / 2.0f;
-        this.d.p = Math.max(0.0f, max - ppbVar.j());
-        float j = this.c.j();
-        return this.d.j() + j + gl.M(16.6f) + gl.M(8.0f);
-    }
-
-    public final void d(int i, boolean z) {
-        iz8 iz8Var = this.e;
-        if (iz8Var != null) {
-            iz8Var.d(i, z);
-        }
-        if (this.I == i && this.J == z) {
-            return;
-        }
-        this.I = i;
-        this.J = z;
-        this.K = null;
-        this.x.setColor(i);
-        a();
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (Utilities.l(this.Q / gl.M(21.0f)) <= 0.0f) {
-            return false;
-        }
-        int action = motionEvent.getAction();
-        RectF rectF = this.w;
-        h51 h51Var = this.E;
-        if (action == 0) {
-            h51Var.c(rectF.contains(motionEvent.getX(), motionEvent.getY()));
-        } else if (motionEvent.getAction() == 2 && h51Var.i) {
-            if (!rectF.contains(motionEvent.getX(), motionEvent.getY())) {
-                h51Var.c(false);
+    public final void a(TLRPC.TL_businessLocation tL_businessLocation, boolean z) {
+        if (tL_businessLocation != null) {
+            this.d.setText(tL_businessLocation.address);
+            TLRPC.GeoPoint geoPoint = tL_businessLocation.geo_point;
+            ImageReceiver imageReceiver = this.c;
+            if (geoPoint != null) {
+                imageReceiver.c0(jq5.p(b3d.b(tL_businessLocation.geo_point, gl.M(44.0f), gl.M(44.0f), 15, Math.min(2, (int) Math.ceil(gl.p)))), "44_44", this.b, 0L, null, null, 0);
+            } else {
+                imageReceiver.g0(null);
             }
-        } else if (motionEvent.getAction() == 3) {
-            h51Var.c(false);
-        } else if (motionEvent.getAction() == 1) {
-            if (h51Var.i) {
-                performClick();
-            }
-            h51Var.c(false);
         }
-        return h51Var.i;
-    }
-
-    public final void e(String str, String str2) {
-        this.c = new ppb(str, 11.0f, gl.o());
-        this.d = new ppb(str2, 11.0f, null);
-        setContentDescription(ue6.M0(2131754794, null) + " " + ((Object) str) + " — " + ((Object) str2));
-    }
-
-    public final void f(float f, float f2) {
-        iz8 iz8Var = this.e;
-        if (iz8Var != null) {
-            iz8Var.f(f, f2);
-        }
-        this.Q = f2;
-        setTranslationY(f - gl.M(12.0f));
+        this.e = z;
+        setPadding(0, 0, 0, z ? 1 : 0);
         invalidate();
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        float c;
-        float width;
+        int width;
         float f;
-        if (this.c != null && this.d != null) {
-            float l = Utilities.l(this.Q / gl.M(21.0f));
-            float a = this.E.a(0.02f);
-            if (l <= 0.0f) {
-                ul0 ul0Var = this.O;
-                if (ul0Var != null) {
-                    ul0Var.setAlpha(0);
-                    return;
-                }
-                return;
+        if (ve6.a0) {
+            width = gl.M(16.0f);
+        } else {
+            width = getWidth() - gl.M(60.0f);
+        }
+        float f2 = width;
+        ImageReceiver imageReceiver = this.c;
+        imageReceiver.i0(f2, gl.M(8.0f), gl.M(44.0f), gl.M(44.0f));
+        imageReceiver.h(canvas, null);
+        super.onDraw(canvas);
+        if (this.e) {
+            Paint U0 = ctb.U0("paintDivider", this.a);
+            if (U0 == null) {
+                U0 = ctb.j0;
             }
-            int width2 = getWidth() - (gl.M(12.0f) << 1);
-            iz8 iz8Var = this.e;
-            if (iz8Var == null) {
-                iz8Var = this.f;
-            }
-            if (iz8Var != null && iz8Var.getVisibility() == 0) {
-                iz8 iz8Var2 = this.f;
-                if (iz8Var2 == null) {
-                    iz8Var2 = this;
-                }
-                iz8 iz8Var3 = this.e;
-                if (iz8Var3 == null) {
-                    iz8Var3 = this;
-                }
-                float f2 = width2;
-                c = iz8Var3.c(f2 / 2.0f) + gl.M(16.0f);
-                float c2 = iz8Var2.c(Math.max(0.0f, (f2 - c) - gl.M(6.0f))) + gl.M(16.0f);
-                width = (((getWidth() - c2) - gl.M(6.0f)) - c) / 2.0f;
-                if (this.f != null) {
-                    width += c2 + gl.M(6.0f);
-                } else {
-                    c = c2;
-                }
+            Paint paint = U0;
+            float f3 = 21.33f;
+            if (ve6.a0) {
+                f = 0.0f;
             } else {
-                c = c(width2) + gl.M(16.0f);
-                width = (getWidth() - c) / 2.0f;
+                f = 21.33f;
             }
-            RectF rectF = this.w;
-            rectF.set(width, gl.M(10.0f), c + width, (gl.M(17.0f) * l) + gl.M(10.0f));
-            canvas.save();
-            canvas.scale(a, a, rectF.centerX(), getHeight() / 2.0f);
-            if (this.O != null) {
-                float height = rectF.height() / 2.0f;
-                if (this.P != height) {
-                    this.P = height;
-                    this.O.s(height);
-                }
-                this.O.setBounds((int) rectF.left, (int) rectF.top, (int) Math.ceil(rectF.right), (int) Math.ceil(rectF.bottom));
-                this.O.setAlpha((int) (255.0f * l));
-                this.O.draw(canvas);
-            } else {
-                if (this.J) {
-                    f = 0.1f;
-                } else {
-                    f = 1.0f;
-                }
-                Paint paint = this.x;
-                paint.setShadowLayer(0.0f, 0.0f, 0.0f, 0);
-                int alpha = paint.getAlpha();
-                paint.setAlpha((int) (alpha * l * f));
-                canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, paint);
-                paint.setAlpha(alpha);
-                if (this.J && this.I != 0) {
-                    RadialGradient radialGradient = this.K;
-                    Paint paint2 = this.M;
-                    if (radialGradient == null || this.L != rectF.width()) {
-                        this.L = rectF.width();
-                        RadialGradient radialGradient2 = new RadialGradient(rectF.width() / 2.0f, gl.M(17.0f) / 2.0f, rectF.width() * 0.65f, zsb.p1(0.8f, this.I), this.I, Shader.TileMode.CLAMP);
-                        this.K = radialGradient2;
-                        paint2.setShader(radialGradient2);
-                    }
-                    float f3 = rectF.left;
-                    float f4 = rectF.top;
-                    Matrix matrix = this.N;
-                    matrix.setTranslate(f3, f4);
-                    this.K.setLocalMatrix(matrix);
-                    paint2.setAlpha((int) (255.0f * l));
-                    canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, paint2);
-                }
+            float M = gl.M(f);
+            float measuredHeight = getMeasuredHeight() - 1;
+            int width2 = getWidth();
+            if (!ve6.a0) {
+                f3 = 0.0f;
             }
-            this.y.rewind();
-            this.y.addRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, Path.Direction.CW);
-            canvas.save();
-            canvas.clipPath(this.y);
-            canvas.translate(rectF.left + gl.M(8.0f), 0.0f);
-            b(canvas, l);
-            canvas.restore();
-            canvas.restore();
+            canvas.drawRect(M, measuredHeight, width2 - gl.M(f3), getMeasuredHeight(), paint);
         }
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(37.0f), 1073741824));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
     }
 
     @Override
-    public void setAlpha(float f) {
-        super.setAlpha(f);
-        iz8 iz8Var = this.e;
-        if (iz8Var != null) {
-            iz8Var.setAlpha(f);
+    public final void updateColors() {
+        be6 be6Var = this.b;
+        if (be6Var != null) {
+            try {
+                int v0 = ctb.v0(ctb.G6, this.a);
+                be6Var.g(ctb.p1(0.05f, v0), ctb.p1(0.15f, v0), ctb.p1(0.1f, v0), ctb.p1(0.3f, v0));
+                invalidate();
+            } catch (Exception e) {
+                ae4.g(e, true);
+            }
         }
     }
 
-    public void setColor(vf7 vf7Var) {
-        boolean z;
-        if (vf7Var != null) {
-            z = true;
-        } else {
-            z = false;
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.b && !super.verifyDrawable(drawable)) {
+            return false;
         }
-        this.G = z;
-        iz8 iz8Var = this.e;
-        if (iz8Var != null) {
-            iz8Var.setColor(vf7Var);
-        }
-        invalidate();
+        return true;
     }
 
-    public void setGlassFactory(wl0 wl0Var) {
-        ul0 ul0Var;
-        iz8 iz8Var = this.e;
-        if (iz8Var != null) {
-            iz8Var.setGlassFactory(wl0Var);
-        }
-        if (wl0Var != null) {
-            ul0Var = wl0Var.c(this, fx8.o, false);
-        } else {
-            ul0Var = null;
-        }
-        this.O = ul0Var;
-        this.P = 0.0f;
-        invalidate();
-    }
-
-    public void setMusicDocument(org.telegram.tgnet.TLRPC.Document r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.iz8.setMusicDocument(org.telegram.tgnet.TLRPC$Document):void");
-    }
-
-    public void setParentExpanded(float f) {
-        iz8 iz8Var = this.e;
-        if (iz8Var != null) {
-            iz8Var.setParentExpanded(f);
-        }
-        if (this.H != f) {
-            this.H = f;
-            a();
-            invalidate();
-        }
-    }
-
-    public void setTrailingView(iz8 iz8Var) {
-        this.e = iz8Var;
-        iz8Var.f = this;
-        invalidate();
-        iz8Var.invalidate();
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

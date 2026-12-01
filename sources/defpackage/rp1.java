@@ -11,18 +11,18 @@ public final class rp1 extends AnimatorListenerAdapter {
     public final boolean b;
     public final ne0 c;
     public final nv1 d;
-    public final ara e;
+    public final dra e;
     public final boolean f;
     public final cv1 h;
     public final ov1 n;
 
-    public rp1(ov1 ov1Var, boolean z, boolean z2, ne0 ne0Var, nv1 nv1Var, ara araVar, boolean z3, cv1 cv1Var) {
+    public rp1(ov1 ov1Var, boolean z, boolean z2, ne0 ne0Var, nv1 nv1Var, dra draVar, boolean z3, cv1 cv1Var) {
         this.n = ov1Var;
         this.a = z;
         this.b = z2;
         this.c = ne0Var;
         this.d = nv1Var;
-        this.e = araVar;
+        this.e = draVar;
         this.f = z3;
         this.h = cv1Var;
     }

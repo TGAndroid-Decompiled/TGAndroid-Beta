@@ -1,61 +1,99 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.LinearLayout;
+import android.util.SparseIntArray;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class bn6 extends LinearLayout implements gr7 {
-    public final ne0 a;
-    public final int b;
+public final class bn6 extends soe {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public final SparseIntArray h = new SparseIntArray();
+    public final SparseIntArray i = new SparseIntArray();
+    public final ArrayList j = new ArrayList();
+    public final ArrayList k = new ArrayList();
+    public final jn6 l;
 
-    public bn6(Context context) {
-        super(context);
-        this.b = yfc.t0;
-        setPadding(0, gl.M(12.0f), 0, gl.M(12.0f));
-        setOrientation(1);
-        ne0 ne0Var = new ne0(context);
-        this.a = ne0Var;
-        addView(ne0Var, rxe.t(104, 104, 49, 0, 2, 0, 0));
+    public bn6(jn6 jn6Var) {
+        this.l = jn6Var;
     }
 
-    public final void a() {
-        boolean z;
-        int i = this.b;
-        TLRPC.TL_messages_stickerSet q0 = nv6.d0(i).q0("tg_placeholders_android");
-        if (q0 == null) {
-            q0 = nv6.d0(i).o0("tg_placeholders_android");
-        }
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = q0;
-        if (tL_messages_stickerSet != null && tL_messages_stickerSet.documents.size() >= 4) {
-            TLRPC.Document document = tL_messages_stickerSet.documents.get(3);
-            this.a.o(iq5.b(document), "104_104", "tgs", rq3.f(document, zsb.a7, 1.0f, null), tL_messages_stickerSet);
-            return;
-        }
-        nv6 d0 = nv6.d0(i);
-        if (tL_messages_stickerSet == null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        d0.e1("tg_placeholders_android", false, z);
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == kr7.y0 && "tg_placeholders_android".equals((String) objArr[0])) {
-            a();
+    public static void f(int i, int i2, SparseIntArray sparseIntArray) {
+        if (i2 >= 0) {
+            sparseIntArray.put(i2, i);
         }
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a();
-        kr7.f(this.b).b(this, kr7.y0);
+    public final boolean a(int i, int i2) {
+        return b(i, i2);
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        kr7.f(this.b).n(this, kr7.y0);
+    public final boolean b(int i, int i2) {
+        int i3;
+        int i4;
+        TLRPC.TL_chatInviteExported tL_chatInviteExported;
+        TLRPC.TL_chatInviteExported tL_chatInviteExported2;
+        int i5 = this.b;
+        jn6 jn6Var = this.l;
+        if (((i >= i5 && i < this.c) || (i >= this.d && i < this.e)) && ((i2 >= (i4 = jn6Var.E) && i2 < jn6Var.F) || (i2 >= jn6Var.I && i2 < jn6Var.J))) {
+            if (i2 >= i4 && i2 < jn6Var.F) {
+                tL_chatInviteExported = (TLRPC.TL_chatInviteExported) jn6Var.j0.get(i2 - i4);
+            } else {
+                tL_chatInviteExported = (TLRPC.TL_chatInviteExported) jn6Var.k0.get(i2 - jn6Var.I);
+            }
+            int i6 = this.b;
+            if (i >= i6 && i < this.c) {
+                tL_chatInviteExported2 = (TLRPC.TL_chatInviteExported) this.j.get(i - i6);
+            } else {
+                tL_chatInviteExported2 = (TLRPC.TL_chatInviteExported) this.k.get(i - this.d);
+            }
+            return tL_chatInviteExported2.link.equals(tL_chatInviteExported.link);
+        }
+        int i7 = this.f;
+        if (i >= i7 && i < this.g && i2 >= (i3 = jn6Var.V) && i2 < jn6Var.W) {
+            if (i - i7 == i2 - i3) {
+                return true;
+            }
+            return false;
+        }
+        int i8 = this.h.get(i, -1);
+        int i9 = this.i.get(i2, -1);
+        if (i8 >= 0 && i8 == i9) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final int c() {
+        return this.l.Y;
+    }
+
+    @Override
+    public final int d() {
+        return this.a;
+    }
+
+    public final void e(SparseIntArray sparseIntArray) {
+        sparseIntArray.clear();
+        jn6 jn6Var = this.l;
+        f(1, jn6Var.r, sparseIntArray);
+        f(2, jn6Var.s, sparseIntArray);
+        f(3, jn6Var.w, sparseIntArray);
+        f(4, jn6Var.x, sparseIntArray);
+        f(5, jn6Var.y, sparseIntArray);
+        f(6, jn6Var.M, sparseIntArray);
+        f(7, jn6Var.O, sparseIntArray);
+        f(8, jn6Var.P, sparseIntArray);
+        f(9, jn6Var.R, sparseIntArray);
+        f(10, jn6Var.S, sparseIntArray);
+        f(11, jn6Var.T, sparseIntArray);
+        f(12, jn6Var.Q, sparseIntArray);
+        f(13, jn6Var.G, sparseIntArray);
     }
 }

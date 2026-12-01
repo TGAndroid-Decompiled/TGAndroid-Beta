@@ -1,71 +1,22 @@
 package defpackage;
+public final class mqa {
+    public static final mqa a;
+    public static final mqa b;
+    public static final mqa[] c;
 
-import android.view.View;
-public final class mqa implements da6, bg3 {
-    public final View a;
-    public boolean b;
-    public float c = 1.0f;
-    public float d = 1.0f;
-    public float e = 1.0f;
-
-    public mqa(View view) {
-        this.a = view;
+    static {
+        ?? r0 = new Enum("GLASS", 0);
+        a = r0;
+        ?? r1 = new Enum("ACCENT", 1);
+        b = r1;
+        c = new mqa[]{r0, r1};
     }
 
-    @Override
-    public final void a() {
-        View view = this.a;
-        if (!nqa.g(view)) {
-            if (view instanceof oqa) {
-                ((oqa) view).X();
-            } else {
-                view.setVisibility(8);
-            }
-            c(1.0f, 1.0f);
-        }
+    public static mqa valueOf(String str) {
+        return (mqa) Enum.valueOf(mqa.class, str);
     }
 
-    @Override
-    public final int b(boolean z) {
-        return 0;
-    }
-
-    public final void c(float f, float f2) {
-        float f3 = this.c;
-        if (f3 == f && this.d == f2) {
-            return;
-        }
-        int i = (f3 > 1.0f ? 1 : (f3 == 1.0f ? 0 : -1));
-        View view = this.a;
-        if (i == 0) {
-            this.e = view.getAlpha();
-        }
-        this.c = f;
-        this.d = f2;
-        view.setAlpha(this.e * f);
-        float min = Math.min(gl.S1(0.6f, 1.0f, f), f2);
-        view.setScaleX(min);
-        view.setScaleY(min);
-    }
-
-    public final boolean equals(Object obj) {
-        if ((obj instanceof mqa) && ((mqa) obj).a == this.a) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int getHeight() {
-        return this.a.getMeasuredHeight();
-    }
-
-    @Override
-    public final int getWidth() {
-        return nqa.e(this.a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
+    public static mqa[] values() {
+        return (mqa[]) c.clone();
     }
 }

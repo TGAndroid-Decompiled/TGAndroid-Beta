@@ -7,10 +7,10 @@ import org.telegram.ui.Components.ChatActivityEnterView;
 public final class by1 implements View.OnTouchListener {
     public final byte a = 1;
     public final Rect b = new Rect();
-    public final gr7 c;
+    public final jr7 c;
 
-    public by1(cc8 cc8Var) {
-        this.c = cc8Var;
+    public by1(fc8 fc8Var) {
+        this.c = fc8Var;
     }
 
     @Override
@@ -19,11 +19,11 @@ public final class by1 implements View.OnTouchListener {
         m8 m8Var;
         m8 m8Var2;
         byte b = this.a;
-        gr7 gr7Var = this.c;
+        jr7 jr7Var = this.c;
         Rect rect = this.b;
         switch (b) {
             case 0:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) gr7Var;
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) jr7Var;
                 if (motionEvent.getActionMasked() == 0 && (cy1Var = chatActivityEnterView.O0) != null && cy1Var.isShowing()) {
                     view.getHitRect(rect);
                     if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
@@ -32,28 +32,28 @@ public final class by1 implements View.OnTouchListener {
                 }
                 return false;
             case 1:
-                cc8 cc8Var = (cc8) gr7Var;
-                if (motionEvent.getActionMasked() == 0 && (m8Var = cc8Var.L) != null && m8Var.isShowing()) {
+                fc8 fc8Var = (fc8) jr7Var;
+                if (motionEvent.getActionMasked() == 0 && (m8Var = fc8Var.L) != null && m8Var.isShowing()) {
                     view.getHitRect(rect);
                     if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                        cc8Var.L.d(true);
+                        fc8Var.L.d(true);
                     }
                 }
                 return false;
             default:
-                qd8 qd8Var = (qd8) gr7Var;
-                if (motionEvent.getActionMasked() == 0 && (m8Var2 = qd8Var.n0) != null && m8Var2.isShowing()) {
+                td8 td8Var = (td8) jr7Var;
+                if (motionEvent.getActionMasked() == 0 && (m8Var2 = td8Var.n0) != null && m8Var2.isShowing()) {
                     view.getHitRect(rect);
                     if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                        qd8Var.n0.d(true);
+                        td8Var.n0.d(true);
                     }
                 }
                 return false;
         }
     }
 
-    public by1(qd8 qd8Var) {
-        this.c = qd8Var;
+    public by1(td8 td8Var) {
+        this.c = td8Var;
     }
 
     public by1(ChatActivityEnterView chatActivityEnterView) {

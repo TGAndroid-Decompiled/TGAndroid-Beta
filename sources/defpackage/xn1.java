@@ -15,7 +15,7 @@ import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
-public final class xn1 implements gj, if3, bcc, ed, xq5, xcb, uy4, rlb {
+public final class xn1 implements gj, if3, ecc, ed, yq5, adb, vy4, ulb {
     public final byte a;
     public final long b;
     public final Object c;
@@ -59,7 +59,7 @@ public final class xn1 implements gj, if3, bcc, ed, xq5, xcb, uy4, rlb {
     }
 
     @Override
-    public final ScheduledFuture a(final l25 l25Var) {
+    public final ScheduledFuture a(final m25 m25Var) {
         byte b = this.a;
         Object obj = this.e;
         long j = this.b;
@@ -67,13 +67,13 @@ public final class xn1 implements gj, if3, bcc, ed, xq5, xcb, uy4, rlb {
         final hf3 hf3Var = (hf3) this.c;
         switch (b) {
             case 1:
-                return hf3Var.b.schedule(new ff3(hf3Var, (Runnable) obj2, l25Var, (byte) 1), j, (TimeUnit) obj);
+                return hf3Var.b.schedule(new ff3(hf3Var, (Runnable) obj2, m25Var, (byte) 1), j, (TimeUnit) obj);
             default:
                 final Callable callable = (Callable) obj2;
                 return hf3Var.b.schedule(new Callable() {
                     @Override
                     public final Object call() {
-                        return hf3.this.a.submit(new fw2(callable, l25Var, (byte) 29));
+                        return hf3.this.a.submit(new fw2(callable, m25Var, (byte) 29));
                     }
                 }, j, (TimeUnit) obj);
         }
@@ -81,14 +81,14 @@ public final class xn1 implements gj, if3, bcc, ed, xq5, xcb, uy4, rlb {
 
     @Override
     public final void b(TLRPC.TL_textWithEntities tL_textWithEntities, boolean z) {
-        tza tzaVar = (tza) this.c;
-        vy4 vy4Var = (vy4) this.d;
+        wza wzaVar = (wza) this.c;
+        wy4 wy4Var = (wy4) this.d;
         TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) this.e;
-        tzaVar.getClass();
-        if (vy4Var.B1) {
+        wzaVar.getClass();
+        if (wy4Var.B1) {
             return;
         }
-        tzaVar.Y0(tL_starGiftUnique, this.b, tL_textWithEntities, z, vy4Var);
+        wzaVar.Y0(tL_starGiftUnique, this.b, tL_textWithEntities, z, wy4Var);
     }
 
     @Override
@@ -102,16 +102,16 @@ public final class xn1 implements gj, if3, bcc, ed, xq5, xcb, uy4, rlb {
         TwoStepVerificationActivity twoStepVerificationActivity = (TwoStepVerificationActivity) this.d;
         ct0 ct0Var = (ct0) this.e;
         int currentAccount = eVar.getCurrentAccount();
-        boolean[] zArr = o45.a;
+        boolean[] zArr = p45.a;
         if (zArr[currentAccount]) {
             return;
         }
         zArr[currentAccount] = true;
-        o45.b(eVar, this.b, tL_inputCheckPasswordSRP, twoStepVerificationActivity, ct0Var, null);
+        p45.b(eVar, this.b, tL_inputCheckPasswordSRP, twoStepVerificationActivity, ct0Var, null);
     }
 
     @Override
-    public final oh8 getCloseIntoObject() {
+    public final rh8 getCloseIntoObject() {
         return null;
     }
 
@@ -122,19 +122,19 @@ public final class xn1 implements gj, if3, bcc, ed, xq5, xcb, uy4, rlb {
 
     @Override
     public final Bitmap h(BitmapFactory.Options options) {
-        ar8 ar8Var = (ar8) this.c;
-        zcb zcbVar = (zcb) this.d;
+        dr8 dr8Var = (dr8) this.c;
+        cdb cdbVar = (cdb) this.d;
         long j = this.b;
         String str = (String) this.e;
-        if (zcbVar.K) {
-            String str2 = zcbVar.N;
+        if (cdbVar.K) {
+            String str2 = cdbVar.N;
             if (str2 != null) {
                 return BitmapFactory.decodeFile(str2, options);
             }
             try {
-                return MediaStore.Video.Thumbnails.getThumbnail(ar8Var.getContext().getContentResolver(), j, 1, options);
+                return MediaStore.Video.Thumbnails.getThumbnail(dr8Var.getContext().getContentResolver(), j, 1, options);
             } catch (Throwable unused) {
-                ar8Var.invalidate();
+                dr8Var.invalidate();
                 return null;
             }
         }
@@ -146,18 +146,18 @@ public final class xn1 implements gj, if3, bcc, ed, xq5, xcb, uy4, rlb {
         la0 la0Var = (la0) this.c;
         Iterable iterable = (Iterable) this.d;
         db0 db0Var = (db0) this.e;
-        tw9 tw9Var = (tw9) la0Var.c;
-        tw9Var.getClass();
+        ww9 ww9Var = (ww9) la0Var.c;
+        ww9Var.getClass();
         if (iterable.iterator().hasNext()) {
-            String concat = "UPDATE events SET num_attempts = num_attempts + 1 WHERE _id in ".concat(tw9.g(iterable));
-            SQLiteDatabase a = tw9Var.a();
+            String concat = "UPDATE events SET num_attempts = num_attempts + 1 WHERE _id in ".concat(ww9.g(iterable));
+            SQLiteDatabase a = ww9Var.a();
             a.beginTransaction();
             try {
                 a.compileStatement(concat).execute();
                 Cursor rawQuery = a.rawQuery("SELECT COUNT(*), transport_name FROM events WHERE num_attempts >= 16 GROUP BY transport_name", null);
                 while (rawQuery.moveToNext()) {
                     int i = rawQuery.getInt(0);
-                    tw9Var.e(i, ih6.MAX_RETRIES_REACHED, rawQuery.getString(1));
+                    ww9Var.e(i, jh6.MAX_RETRIES_REACHED, rawQuery.getString(1));
                 }
                 rawQuery.close();
                 a.compileStatement("DELETE FROM events WHERE num_attempts >= 16").execute();
@@ -166,7 +166,7 @@ public final class xn1 implements gj, if3, bcc, ed, xq5, xcb, uy4, rlb {
                 a.endTransaction();
             }
         }
-        tw9Var.c(new u02(((rk2) la0Var.g).e() + this.b, db0Var));
+        ww9Var.c(new u02(((rk2) la0Var.g).e() + this.b, db0Var));
         return null;
     }
 
@@ -190,7 +190,7 @@ public final class xn1 implements gj, if3, bcc, ed, xq5, xcb, uy4, rlb {
                 return;
             default:
                 TLRPC.User user = (TLRPC.User) obj;
-                ProfileActivity profileActivity = ((rv8) obj3).b;
+                ProfileActivity profileActivity = ((uv8) obj3).b;
                 profileActivity.N1 = true;
                 Bundle l = et2.l("scrollToTopOnResume", true);
                 long j2 = -j;
@@ -220,18 +220,18 @@ public final class xn1 implements gj, if3, bcc, ed, xq5, xcb, uy4, rlb {
         Object obj3 = this.c;
         switch (b) {
             case 0:
-                ((ov1) obj3).Q8((ArrayList) obj2, this.b, (cz9) obj, z, i);
+                ((ov1) obj3).Q8((ArrayList) obj2, this.b, (fz9) obj, z, i);
                 return;
             default:
-                mq7 mq7Var = (mq7) obj3;
+                pq7 pq7Var = (pq7) obj3;
                 ArrayList arrayList = (ArrayList) obj2;
-                cz9 cz9Var = (cz9) obj;
+                fz9 fz9Var = (fz9) obj;
                 if (z) {
-                    kca B = kca.B(mq7Var.a.getCurrentAccount());
+                    nca B = nca.B(pq7Var.a.getCurrentAccount());
                     long j = this.b;
                     B.p0(arrayList, j, false, false, true, i, 0, null, -1, 0L, 0L, null);
-                    gl.e3(new kq7(mq7Var, j, (byte) 2), 400L);
-                    cz9Var.dismiss();
+                    gl.e3(new nq7(pq7Var, j, (byte) 2), 400L);
+                    fz9Var.dismiss();
                     return;
                 }
                 return;
@@ -255,11 +255,11 @@ public final class xn1 implements gj, if3, bcc, ed, xq5, xcb, uy4, rlb {
     }
 
     @Override
-    public final void T() {
+    public final void H(float f) {
     }
 
     @Override
-    public final void H(float f) {
+    public final void T() {
     }
 
     @Override

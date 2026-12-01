@@ -1,209 +1,98 @@
 package defpackage;
-
-import android.text.TextUtils;
-import android.view.View;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-public final class ia8 implements View.OnClickListener {
+public final class ia8 implements phc {
     public final byte a;
-    public final oa8 b;
+    public final ra8 b;
+    public final va8 c;
 
-    public ia8(oa8 oa8Var, byte b) {
+    public ia8(ra8 ra8Var, va8 va8Var, byte b) {
         this.a = b;
-        this.b = oa8Var;
+        this.b = ra8Var;
+        this.c = va8Var;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
         byte b = this.a;
-        oa8 oa8Var = this.b;
+        va8 va8Var = this.c;
+        ra8 ra8Var = this.b;
         switch (b) {
             case 0:
-                ua8 ua8Var = oa8Var.x;
-                zab zabVar = ua8Var.E1.b;
-                if (zabVar != null) {
-                    zabVar.a();
-                    ua8Var.h1();
-                }
-                oa8 oa8Var2 = ua8Var.j1;
-                if (oa8Var2 != null) {
-                    oa8Var2.a();
-                    return;
-                }
-                return;
-            case 1:
-                ua8 ua8Var2 = oa8Var.x;
-                ua8Var2.u0();
-                oa8 oa8Var3 = ua8Var2.j1;
-                if (oa8Var3 != null) {
-                    oa8Var3.a();
-                    return;
-                }
-                return;
-            case 2:
-                oa8Var.x.t3.b();
-                return;
-            case 3:
-                ua8 ua8Var3 = oa8Var.x;
-                nv6.d0(ua8Var3.s2).R1(ua8Var3.r1);
-                ua8Var3.I1.l0(ua8Var3.r1, true, false);
-                oa8 oa8Var4 = ua8Var3.j1;
-                if (oa8Var4 != null) {
-                    oa8Var4.a();
-                    return;
-                }
-                return;
-            case 4:
-                ua8 ua8Var4 = oa8Var.x;
-                ua8Var4.a1(ua8Var4.r1);
-                oa8 oa8Var5 = ua8Var4.j1;
-                if (oa8Var5 != null) {
-                    oa8Var5.a();
-                    return;
-                }
-                return;
-            case 5:
-                ua8 ua8Var5 = oa8Var.x;
-                ua8Var5.a1(ua8Var5.r1);
-                oa8 oa8Var6 = ua8Var5.j1;
-                if (oa8Var6 != null) {
-                    oa8Var6.a();
-                    return;
-                }
-                return;
-            case 6:
-                ua8 ua8Var6 = oa8Var.x;
-                ua8Var6.M0();
-                oa8 oa8Var7 = ua8Var6.j1;
-                if (oa8Var7 != null) {
-                    oa8Var7.a();
-                    return;
-                }
-                return;
-            case 7:
-                ua8 ua8Var7 = oa8Var.x;
-                gl.g(ua8Var7.E1.b());
-                ua8Var7.I0();
-                oa8 oa8Var8 = ua8Var7.j1;
-                if (oa8Var8 != null) {
-                    oa8Var8.a();
-                    return;
-                }
-                return;
-            case 8:
-                ua8 ua8Var8 = oa8Var.x;
-                ua8Var8.T0(false);
-                oa8 oa8Var9 = ua8Var8.j1;
-                if (oa8Var9 != null) {
-                    oa8Var9.a();
-                    return;
-                }
-                return;
-            case 9:
-                ua8 ua8Var9 = oa8Var.x;
-                ta8 ta8Var = ua8Var9.E1;
-                ta8Var.a.translated = false;
-                mbb mbbVar = fg7.s1(ua8Var9.s2).O1().k;
-                TL_stories.StoryItem storyItem = ta8Var.a;
-                mbbVar.k(storyItem.dialogId, storyItem);
-                ua8Var9.f0();
-                ua8Var9.c1(false);
-                oa8 oa8Var10 = ua8Var9.j1;
-                if (oa8Var10 != null) {
-                    oa8Var10.a();
-                    return;
-                }
-                return;
-            case 10:
-                ua8 ua8Var10 = oa8Var.x;
-                ta8 ta8Var2 = ua8Var10.E1;
-                ta8Var2.a.translated = true;
-                ua8Var10.f0();
-                pa8 pa8Var = ua8Var10.G1;
-                if (pa8Var != null) {
-                    khb khbVar = ((bhb) pa8Var).d;
-                    khbVar.Z0 = true;
-                    khbVar.U();
-                }
-                mbb mbbVar2 = fg7.s1(ua8Var10.s2).O1().k;
-                TL_stories.StoryItem storyItem2 = ta8Var2.a;
-                mbbVar2.k(storyItem2.dialogId, storyItem2);
+                Long l = (Long) obj;
+                Runnable runnable = (Runnable) obj2;
+                Boolean bool = (Boolean) obj3;
+                Long l2 = (Long) obj4;
                 long currentTimeMillis = System.currentTimeMillis();
-                ea8 ea8Var = new ea8(oa8Var, (byte) 0);
-                aac aacVar = fg7.s1(ua8Var10.s2).j4;
-                TL_stories.StoryItem storyItem3 = ta8Var2.a;
-                ht htVar = new ht(ea8Var, currentTimeMillis, (byte) 24);
-                HashSet hashSet = aacVar.K;
-                if (storyItem3 != null) {
-                    Object obj = new Object();
-                    String B0 = r8c.B0();
-                    if (storyItem3.translatedText != null && TextUtils.equals(storyItem3.translatedLng, B0)) {
-                        htVar.run();
-                    } else if (hashSet.contains(obj)) {
-                        htVar.run();
-                    } else {
-                        hashSet.add(obj);
-                        TLRPC.TL_messages_translateText tL_messages_translateText = new TLRPC.TL_messages_translateText();
-                        tL_messages_translateText.flags |= 2;
-                        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-                        tL_textWithEntities.text = storyItem3.caption;
-                        tL_textWithEntities.entities = storyItem3.entities;
-                        tL_messages_translateText.text.add(tL_textWithEntities);
-                        tL_messages_translateText.to_lang = aac.D(B0);
-                        aacVar.getConnectionsManager().sendRequest(tL_messages_translateText, new xn0(aacVar, storyItem3, B0, obj, htVar, tL_textWithEntities, (byte) 6));
+                xa8 xa8Var = ra8Var.x;
+                m30 m30Var = xa8Var.C2;
+                mhb mhbVar = (mhb) m30Var.c;
+                if (mhbVar == null) {
+                    ((ehb) xa8Var.G1).g(false);
+                    xa8Var.setActive(true);
+                    xa8Var.J3 = false;
+                    xa8Var.Y0 = new gu2(runnable, (byte) 6);
+                    if (bool.booleanValue()) {
+                        xa8Var.c1(false);
                     }
-                }
-                ua8Var10.c1(false);
-                ua8Var10.X2 = true;
-                ua8Var10.A0.E(true);
-                oa8 oa8Var11 = ua8Var10.j1;
-                if (oa8Var11 != null) {
-                    oa8Var11.a();
+                    gl.e3(runnable, 400L);
                     return;
                 }
-                return;
-            case 11:
-                ua8 ua8Var11 = oa8Var.x;
-                ua8Var11.M0();
-                oa8 oa8Var12 = ua8Var11.j1;
-                if (oa8Var12 != null) {
-                    oa8Var12.a();
-                    return;
+                mhbVar.firstFrameRendered = false;
+                m30Var.a = false;
+                mhbVar.setOnReadyListener(new i98(runnable, currentTimeMillis, (byte) 1));
+                ((ehb) xa8Var.G1).g(false);
+                u69 u69Var = xa8Var.p0;
+                if (u69Var != null) {
+                    u69Var.setAnimation(va8Var.u);
                 }
-                return;
-            case 12:
-                ua8 ua8Var12 = oa8Var.x;
-                gl.g(ua8Var12.E1.b());
-                ua8Var12.I0();
-                oa8 oa8Var13 = ua8Var12.j1;
-                if (oa8Var13 != null) {
-                    oa8Var13.a();
-                    return;
+                if (xa8Var.H2 > 0 && l.longValue() > xa8Var.H2 - 1400) {
+                    l = 0L;
                 }
-                return;
-            case 13:
-                ua8 ua8Var13 = oa8Var.x;
-                ua8Var13.T0(false);
-                oa8 oa8Var14 = ua8Var13.j1;
-                if (oa8Var14 != null) {
-                    oa8Var14.a();
-                    return;
-                }
-                return;
-            case 14:
-                cd6 cd6Var = cd6.N;
-                if (cd6Var != null) {
-                    cd6Var.H();
-                }
-                oa8 oa8Var15 = oa8Var.x.j1;
-                if (oa8Var15 != null) {
-                    oa8Var15.a();
+                xa8Var.O0(l.longValue(), true);
+                xa8Var.J3 = false;
+                gl.e3(runnable, 400L);
+                if (bool.booleanValue()) {
+                    xa8Var.c1(false);
                     return;
                 }
                 return;
             default:
-                oa8Var.x.u3.b();
+                Long l3 = (Long) obj;
+                Runnable runnable2 = (Runnable) obj2;
+                Boolean bool2 = (Boolean) obj3;
+                Long l4 = (Long) obj4;
+                long currentTimeMillis2 = System.currentTimeMillis();
+                xa8 xa8Var2 = ra8Var.x;
+                m30 m30Var2 = xa8Var2.C2;
+                mhb mhbVar2 = (mhb) m30Var2.c;
+                if (mhbVar2 == null) {
+                    ((ehb) xa8Var2.G1).g(false);
+                    xa8Var2.setActive(true);
+                    xa8Var2.J3 = false;
+                    xa8Var2.Y0 = new gu2(runnable2, (byte) 7);
+                    if (bool2.booleanValue()) {
+                        xa8Var2.c1(false);
+                    }
+                    gl.e3(runnable2, 400L);
+                    return;
+                }
+                mhbVar2.firstFrameRendered = false;
+                m30Var2.a = false;
+                mhbVar2.setOnReadyListener(new i98(runnable2, currentTimeMillis2, (byte) 2));
+                ((ehb) xa8Var2.G1).g(false);
+                u69 u69Var2 = xa8Var2.p0;
+                if (u69Var2 != null) {
+                    u69Var2.setAnimation(va8Var.u);
+                }
+                if (xa8Var2.H2 > 0 && l3.longValue() > xa8Var2.H2 - 1400) {
+                    l3 = 0L;
+                }
+                xa8Var2.O0(l3.longValue(), true);
+                xa8Var2.J3 = false;
+                gl.e3(runnable2, 400L);
+                if (bool2.booleanValue()) {
+                    xa8Var2.c1(false);
+                    return;
+                }
                 return;
         }
     }

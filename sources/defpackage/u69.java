@@ -1,145 +1,206 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.RadioButton;
-public final class u69 extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public final RadioButton c;
+import android.widget.ImageView;
+import java.util.HashMap;
+import java.util.Map;
+import org.telegram.messenger.ImageReceiver;
+public class u69 extends ImageView {
+    public HashMap a;
+    public r69 b;
+    public s69 c;
     public boolean d;
+    public boolean e;
+    public boolean f;
+    public Integer h;
+    public boolean n;
 
-    public u69(Context context, boolean z) {
-        super(context);
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        RadioButton radioButton = new RadioButton(context);
-        this.c = radioButton;
-        radioButton.setSize(gl.M(20.0f));
-        if (z) {
-            xtb.O(radioButton, zsb.D5, zsb.E5, null);
-        } else {
-            xtb.O(radioButton, zsb.g7, zsb.h7, null);
+    public final void a() {
+        r69 r69Var = this.b;
+        if (r69Var != null) {
+            r69Var.stop();
         }
-        boolean z2 = ue6.a0;
-        if (z2) {
-            i = 5;
-        } else {
-            i = 3;
+        s69 s69Var = this.c;
+        if (s69Var != null) {
+            s69Var.K();
+            this.c = null;
         }
-        int i8 = i | 48;
-        if (z2) {
-            i2 = 0;
-        } else {
-            i2 = 20;
-        }
-        addView(radioButton, rxe.d(22, 22.0f, i8, i2, 10.0f, z2 ? 20 : 0, 0.0f));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        if (z) {
-            xtb.X(textView, zsb.j5, null);
-        } else {
-            xtb.X(textView, zsb.G6, null);
-        }
-        vo8.w(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        if (ue6.a0) {
-            i3 = 5;
-        } else {
-            i3 = 3;
-        }
-        textView.setGravity(i3 | 16);
-        boolean z3 = ue6.a0;
-        if (z3) {
-            i4 = 5;
-        } else {
-            i4 = 3;
-        }
-        int i9 = i4 | 48;
-        if (z3) {
-            i5 = 23;
-        } else {
-            i5 = 61;
-        }
-        addView(textView, rxe.d(-2, -2.0f, i9, i5, 10.0f, z3 ? 61 : 23, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        if (z) {
-            xtb.X(textView2, zsb.q5, null);
-        } else {
-            xtb.X(textView2, zsb.z6, null);
-        }
-        textView2.setTextSize(1, 13.0f);
-        if (ue6.a0) {
-            i6 = 5;
-        } else {
-            i6 = 3;
-        }
-        textView2.setGravity(i6);
-        textView2.setLines(0);
-        textView2.setMaxLines(0);
-        textView2.setSingleLine(false);
-        textView2.setPadding(0, 0, 0, gl.M(12.0f));
-        boolean z4 = ue6.a0;
-        int i10 = (z4 ? 5 : 3) | 48;
-        if (z4) {
-            i7 = 17;
-        } else {
-            i7 = 61;
-        }
-        addView(textView2, rxe.d(-2, -2.0f, i10, i7, 35.0f, z4 ? 61 : 17, 0.0f));
+        this.b = null;
+        setImageDrawable(null);
     }
 
-    public final void a(boolean z) {
-        this.c.a(z, true);
+    public final boolean b() {
+        r69 r69Var = this.b;
+        if (r69Var != null && r69Var.l0) {
+            return true;
+        }
+        return false;
     }
 
-    public final void b(String str, String str2, boolean z, boolean z2) {
-        this.a.setText(str);
-        this.b.setText(str2);
-        this.c.a(z2, false);
+    public final void d() {
+        r69 r69Var = this.b;
+        if (r69Var != null || this.c != null) {
+            this.f = true;
+            if (this.e) {
+                if (r69Var != null) {
+                    r69Var.start();
+                }
+                s69 s69Var = this.c;
+                if (s69Var != null) {
+                    s69Var.w0(false);
+                }
+            }
+        }
+    }
+
+    public final void e(int i, int i2, int i3) {
+        f(i, i2, i3, null);
+    }
+
+    public final void f(int i, int i2, int i3, int[] iArr) {
+        setAnimation(new r69(i, gl.M(i2), gl.M(i3), false, iArr));
+    }
+
+    public final void g(int r19, int r20, org.telegram.tgnet.TLRPC.Document r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.u69.g(int, int, org.telegram.tgnet.TLRPC$Document):void");
+    }
+
+    public r69 getAnimatedDrawable() {
+        return this.b;
+    }
+
+    public ImageReceiver getImageReceiver() {
+        return this.c;
+    }
+
+    public final void h(int i, String str) {
+        HashMap hashMap = this.a;
+        if (hashMap == null) {
+            hashMap = new HashMap();
+            this.a = hashMap;
+        }
+        hashMap.put(str, Integer.valueOf(i));
+        r69 r69Var = this.b;
+        if (r69Var != null) {
+            r69Var.L(i, str);
+        }
+    }
+
+    public final void i() {
+        r69 r69Var = this.b;
+        if (r69Var != null || this.c != null) {
+            this.f = false;
+            if (this.e) {
+                if (r69Var != null) {
+                    r69Var.stop();
+                }
+                s69 s69Var = this.c;
+                if (s69Var != null) {
+                    s69Var.x0();
+                }
+            }
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.e = true;
+        s69 s69Var = this.c;
+        if (s69Var != null) {
+            s69Var.I();
+            if (this.f) {
+                this.c.w0(false);
+            }
+        }
+        r69 r69Var = this.b;
+        if (r69Var != null) {
+            r69Var.setCallback(this);
+            if (this.f) {
+                this.b.start();
+            }
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.e = false;
+        r69 r69Var = this.b;
+        if (r69Var != null) {
+            r69Var.stop();
+        }
+        s69 s69Var = this.c;
+        if (s69Var != null) {
+            s69Var.K();
+        }
+    }
+
+    public void setAnimation(r69 r69Var) {
+        if (this.b == r69Var) {
+            return;
+        }
+        s69 s69Var = this.c;
+        if (s69Var != null) {
+            s69Var.K();
+            this.c = null;
+        }
+        this.b = r69Var;
+        r69Var.M(this);
+        if (this.d) {
+            this.b.F(1);
+        }
+        HashMap hashMap = this.a;
+        if (hashMap != null) {
+            this.b.a0 = true;
+            for (Map.Entry entry : hashMap.entrySet()) {
+                r69 r69Var2 = this.b;
+                Integer num = (Integer) entry.getValue();
+                num.getClass();
+                r69Var2.s.put((String) entry.getKey(), num);
+                r69Var2.B();
+            }
+            this.b.j();
+        }
+        this.b.E(true);
+        setImageDrawable(this.b);
+    }
+
+    public void setAutoRepeat(boolean z) {
         this.d = z;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        if (this.d) {
-            float f2 = 60.0f;
-            if (ue6.a0) {
-                f = 0.0f;
-            } else {
-                f = 60.0f;
-            }
-            float M = gl.M(f);
-            float height = getHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (!ue6.a0) {
-                f2 = 0.0f;
-            }
-            canvas.drawLine(M, height, measuredWidth - gl.M(f2), getHeight() - 1, zsb.j0);
+    public void setImageResource(int i) {
+        super.setImageResource(i);
+        this.b = null;
+    }
+
+    public void setLayerNum(Integer num) {
+        this.h = num;
+        s69 s69Var = this.c;
+        if (s69Var != null) {
+            s69Var.m0(num.intValue());
         }
     }
 
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.c.f);
+    public void setOnAnimationEndListener(Runnable runnable) {
+        r69 r69Var = this.b;
+        if (r69Var != null) {
+            r69Var.u0 = runnable;
+        }
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), 0);
+    public void setOnlyLastFrame(boolean z) {
+        this.n = z;
+    }
+
+    public void setProgress(float f) {
+        r69 r69Var = this.b;
+        if (r69Var != null) {
+            r69Var.O(true, f);
+        }
+    }
+
+    public void c() {
     }
 }

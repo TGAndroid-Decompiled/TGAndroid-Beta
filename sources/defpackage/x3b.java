@@ -1,139 +1,184 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.text.SpannableString;
-import android.view.View;
-import android.view.animation.OvershootInterpolator;
-import android.widget.LinearLayout;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
 import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.a;
-public final class x3b extends LinearLayout implements gr7 {
-    public long a;
-    public final int b;
-    public final th2 c;
-    public SpannableString d;
-    public long e;
-    public ValueAnimator f;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class x3b extends zy0 implements jr7 {
+    public final uh2 O1;
+    public final FrameLayout P1;
+    public final TLRPC.User Q1;
+    public final Runnable R1;
+    public oec S1;
+    public boolean T1;
 
-    public x3b(int i, vsb vsbVar, Context context) {
-        super(context);
-        this.e = -1L;
-        this.b = i;
-        this.a = yfc.h(i).e();
-        setOrientation(1);
-        setGravity(21);
-        TextView textView = new TextView(context);
-        int i2 = zsb.G6;
-        xtb.X(textView, i2, vsbVar);
-        et2.q(13.0f, 1, 2131744804, textView, null);
-        textView.setGravity(5);
-        textView.setTypeface(gl.o());
-        addView(textView, rxe.r(-2, -2, 5));
-        th2 th2Var = new th2(this, context, context.getResources().getDrawable(2131232778).mutate());
-        this.c = th2Var;
-        th2Var.n = true;
-        th2Var.getDrawable().r(false, true);
-        th2Var.setTypeface(gl.o());
-        xtb.U(th2Var, i2, vsbVar);
-        th2Var.setTextSize(gl.M(13.0f));
-        th2Var.setGravity(5);
-        th2Var.setPadding(gl.M(19.0f), 0, 0, 0);
-        addView(th2Var, rxe.t(-2, 20, 5, 0, -2, 0, 0));
-        a(false);
-        setPadding(gl.M(15.0f), gl.M(4.0f), gl.M(15.0f), gl.M(4.0f));
+    public x3b(Context context, ysb ysbVar, TLRPC.User user, Runnable runnable) {
+        super(context, null, false, false, ysbVar);
+        this.Q1 = user;
+        this.R1 = runnable;
+        this.q1 = 0.2f;
+        nr7.f(this.a).b(this, nr7.x3);
+        nr7.f(this.a).b(this, nr7.z3);
+        G();
+        tb9 tb9Var = this.j1;
+        int i = this.s0;
+        tb9Var.setPadding(i, 0, i, 0);
+        this.j1.setOnItemClickListener(new k89(this, (byte) 12));
+        fd3 fd3Var = new fd3();
+        fd3Var.m = false;
+        fd3Var.C = false;
+        fd3Var.o(q53.h);
+        fd3Var.n(350L);
+        this.j1.setItemAnimator(fd3Var);
+        p0(ctb.i5);
+        uh2 uh2Var = new uh2(context, ysbVar, (byte) 6);
+        this.O1 = uh2Var;
+        ((TextView) uh2Var.c).setText(ve6.M0(2131749370, null));
+        t96 t96Var = (t96) uh2Var.d;
+        t96Var.setText(TextUtils.concat(gl.T2(ve6.a0(null, null, 2131749372, ogc.l(user))), " ", gl.E2(gl.Q2(ve6.M0(2131749371, null).replace(' ', (char) 160), new Runnable(this) {
+            public final x3b b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void run() {
+                e eVar;
+                byte b = r2;
+                x3b x3bVar = this.b;
+                switch (b) {
+                    case 0:
+                        uva uvaVar = new uva(x3bVar.getContext());
+                        if (!gl.P1() && !gl.t1(x3bVar.f1) && (eVar = x3bVar.f1) != null) {
+                            uvaVar.U(eVar);
+                        }
+                        uvaVar.show();
+                        return;
+                    default:
+                        y01.u(x3bVar.getContext(), ve6.M0(2131744615, null));
+                        return;
+                }
+            }
+        }), true)));
+        t96Var.setMaxWidth(lj5.a(t96Var.getText(), t96Var.getPaint()) + 1);
+        this.k1.setTitle(E0());
+        bc0 bc0Var = new bc0((ysb) null);
+        bc0Var.q(user);
+        ((ne0) uh2Var.b).g(user, bc0Var);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.P1 = frameLayout;
+        t96 t96Var2 = new t96(context, ysbVar);
+        frameLayout.setPadding(0, gl.M(11.0f), 0, gl.M(11.0f));
+        t96Var2.setTextSize(1, 12.0f);
+        aub.X(t96Var2, ctb.B6, ysbVar);
+        aub.G(t96Var2, ctb.Xc, ysbVar);
+        t96Var2.setText(gl.O2(ve6.M0(2131744616, null), -1, 0, new Runnable(this) {
+            public final x3b b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void run() {
+                e eVar;
+                byte b = r2;
+                x3b x3bVar = this.b;
+                switch (b) {
+                    case 0:
+                        uva uvaVar = new uva(x3bVar.getContext());
+                        if (!gl.P1() && !gl.t1(x3bVar.f1) && (eVar = x3bVar.f1) != null) {
+                            uvaVar.U(eVar);
+                        }
+                        uvaVar.show();
+                        return;
+                    default:
+                        y01.u(x3bVar.getContext(), ve6.M0(2131744615, null));
+                        return;
+                }
+            }
+        }, null));
+        t96Var2.setGravity(17);
+        t96Var2.setMaxWidth(lj5.a(t96Var2.getText(), t96Var2.getPaint()));
+        frameLayout.addView(t96Var2, uxe.e(-2, -1, 17));
+        aub.h(ctb.h5, ysbVar, frameLayout);
+        this.b.addView(new sl4(getContext()), uxe.c(-1.0f, -1));
+        oec oecVar = this.S1;
+        if (oecVar != null) {
+            oecVar.O(false);
+        }
     }
 
-    public final void a(boolean z) {
-        boolean z2;
-        long j;
-        boolean z3;
-        TLRPC.TL_starsRevenueStatus tL_starsRevenueStatus;
-        int i = this.b;
-        f2b v = f2b.v(i, false);
-        th2 th2Var = this.c;
-        th2Var.a();
-        if (this.a == yfc.h(i).e()) {
-            z3 = !v.e;
-            j = v.m().amount;
-        } else {
-            TLRPC.TL_payments_starsRevenueStats h = wt0.g(i).h(this.a, false);
-            if (h != null && h.status != null) {
-                z2 = false;
-            } else {
-                z2 = true;
-            }
-            if (h != null && (tL_starsRevenueStatus = h.status) != null) {
-                j = tL_starsRevenueStatus.current_balance.amount;
-            } else {
-                j = 0;
-            }
-            z3 = z2;
+    @Override
+    public final sb9 B0(tb9 tb9Var) {
+        oec oecVar = new oec(this.j1, getContext(), this.a, 0, true, new bn8(this, (byte) 26), this.H0);
+        this.S1 = oecVar;
+        return oecVar;
+    }
+
+    @Override
+    public final CharSequence E0() {
+        uh2 uh2Var = this.O1;
+        if (uh2Var == null) {
+            return null;
         }
-        long j2 = this.e;
-        if (j > j2 && j2 != -1) {
-            ValueAnimator valueAnimator = this.f;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
+        return ((TextView) uh2Var.c).getText();
+    }
+
+    @Override
+    public final void F() {
+        super.F();
+        nr7.f(this.a).n(this, nr7.x3);
+        nr7.f(this.a).n(this, nr7.z3);
+    }
+
+    public final void T0(fdc fdcVar, long j, Boolean bool, String str) {
+        Runnable runnable;
+        if (getContext() != null) {
+            if ((bool.booleanValue() || str != null) && (runnable = this.R1) != null) {
+                runnable.run();
             }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.9f, 1.0f);
-            this.f = ofFloat;
-            ofFloat.addUpdateListener(new jia(this, (byte) 11));
-            this.f.addListener(new va9(this, (byte) 21));
-            this.f.setDuration(320L);
-            this.f.setInterpolator(new OvershootInterpolator());
-            this.f.start();
-        }
-        if (z3) {
-            if (this.d == null) {
-                SpannableString spannableString = new SpannableString("x");
-                this.d = spannableString;
-                spannableString.setSpan(new de6(gl.M(48.0f), th2Var), 0, this.d.length(), 33);
+            super.dismiss();
+            e S = LaunchActivity.S();
+            b56 b56Var = LaunchActivity.H1.w0;
+            if (S != null) {
+                if (bool.booleanValue()) {
+                    h31 L = p31.b0(S).L(2131624222, ve6.M0(2131744749, null), gl.T2(ve6.G((int) fdcVar.C, "StarsGiftSentPopupInfo", ogc.l(this.Q1))), ve6.M0(2131743196, null), new x27((byte) 5, j));
+                    L.j = 5000;
+                    L.k(true);
+                    if (b56Var != null) {
+                        b56Var.c(true);
+                    }
+                    i2b.v(this.a, false).Q(true);
+                } else if (str != null) {
+                    p31.b0(S).Q(2131624012, 36, ve6.a0(null, null, 2131743525, str)).j();
+                }
             }
-            th2Var.c(this.d, z, true);
-            this.e = -1L;
-            return;
         }
-        th2Var.setText(ue6.E(j, ' '));
-        this.e = j;
     }
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == kr7.z3) {
-            a(true);
-        } else if (i == kr7.D3 && ((Long) objArr[0]).longValue() == this.a) {
-            a(true);
+        oec oecVar;
+        if ((i == nr7.x3 || i == nr7.z3) && (oecVar = this.S1) != null) {
+            oecVar.O(true);
         }
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a(false);
-        int i = this.b;
-        kr7.f(i).b(this, kr7.z3);
-        kr7.f(i).b(this, kr7.D3);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        int i = this.b;
-        kr7.f(i).n(this, kr7.z3);
-        kr7.f(i).n(this, kr7.D3);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(a.getCurrentActionBarHeight(), 1073741824));
-    }
-
-    public void setDialogId(long j) {
-        if (this.a != j) {
-            this.a = j;
-            a(true);
+    public final void show() {
+        as1 as1Var;
+        e Q = LaunchActivity.Q();
+        if (Q instanceof ov1) {
+            ov1 ov1Var = (ov1) Q;
+            if (ov1Var.W7() && (as1Var = ov1Var.a0) != null) {
+                as1Var.V();
+            }
         }
+        super.show();
     }
 }

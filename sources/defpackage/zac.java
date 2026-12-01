@@ -1,38 +1,25 @@
 package defpackage;
 
-import android.view.MotionEvent;
 import org.telegram.tgnet.TLRPC;
-public abstract class zac {
-    public String[] a = new String[0];
+public final class zac implements q9b {
+    public final fbc a;
 
-    public boolean a() {
-        return false;
+    public zac(fbc fbcVar) {
+        this.a = fbcVar;
     }
 
-    public String[] b() {
-        return this.a;
+    @Override
+    public final boolean b() {
+        return this.a.b.a();
     }
 
-    public boolean c() {
-        return false;
+    @Override
+    public final boolean c() {
+        return this.a.b.c();
     }
 
-    public boolean d(sac sacVar, MotionEvent motionEvent) {
-        return false;
-    }
-
-    public boolean e(sac sacVar, h89 h89Var, MotionEvent motionEvent) {
-        return false;
-    }
-
-    public abstract void g(TLRPC.StickerSetCovered stickerSetCovered, boolean z);
-
-    public abstract void h(TLRPC.StickerSetCovered stickerSetCovered);
-
-    public void i(String[] strArr) {
-        this.a = strArr;
-    }
-
-    public void f(int i, Object obj, TLRPC.Document document, boolean z) {
+    @Override
+    public final void e(TLRPC.Document document, String str, Object obj, w77 w77Var, boolean z, boolean z2, int i, int i2) {
+        this.a.b.f(i, obj, document, z2);
     }
 }

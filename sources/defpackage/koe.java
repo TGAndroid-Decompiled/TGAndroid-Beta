@@ -1,43 +1,55 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.Locale;
-import org.telegram.ui.Dictation.DictationAsr;
-public abstract class koe {
-    public static boolean a(Context context) {
-        if (context != null && DictationAsr.F()) {
-            ArrayList arrayList = new ArrayList();
-            HashMap hashMap = oo3.a;
-            LinkedHashMap linkedHashMap = new LinkedHashMap();
-            oo3.b(linkedHashMap, context);
-            ArrayList arrayList2 = new ArrayList(linkedHashMap.values());
-            int size = arrayList2.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList2.get(i);
-                i++;
-                String language = Locale.forLanguageTag((String) obj).getLanguage();
-                if (!TextUtils.isEmpty(language) && !arrayList.contains(language)) {
-                    arrayList.add(language);
-                }
-            }
-            if (arrayList.size() > 1) {
-                arrayList.remove("en");
-            }
-            int size2 = arrayList.size();
-            int i2 = 0;
-            while (i2 < size2) {
-                Object obj2 = arrayList.get(i2);
-                i2++;
-                if (DictationAsr.N((String) obj2) != null) {
-                    return true;
-                }
-            }
+import java.util.Arrays;
+public final class koe extends aqe {
+    public final boolean a;
+
+    public koe(boolean z) {
+        this.a = z;
+    }
+
+    @Override
+    public final int compareTo(Object obj) {
+        int i;
+        aqe aqeVar = (aqe) obj;
+        int zza = aqeVar.zza();
+        int c = aqe.c((byte) -32);
+        if (c != zza) {
+            return c - aqeVar.zza();
+        }
+        koe koeVar = (koe) aqeVar;
+        int i2 = 21;
+        if (true != this.a) {
+            i = 20;
+        } else {
+            i = 21;
+        }
+        if (true != koeVar.a) {
+            i2 = 20;
+        }
+        return i - i2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && koe.class == obj.getClass() && this.a == ((koe) obj).a) {
+            return true;
         }
         return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(aqe.c((byte) -32)), Boolean.valueOf(this.a)});
+    }
+
+    public final String toString() {
+        return Boolean.toString(this.a);
+    }
+
+    @Override
+    public final int zza() {
+        return aqe.c((byte) -32);
     }
 }

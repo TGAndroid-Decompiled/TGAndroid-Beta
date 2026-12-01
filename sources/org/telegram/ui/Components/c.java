@@ -29,9 +29,9 @@ public final class c {
     public final boolean b(float[] fArr) {
         float f;
         ChatActivityEnterView chatActivityEnterView = this.a;
-        ka9 ka9Var = chatActivityEnterView.i1;
+        na9 na9Var = chatActivityEnterView.i1;
         boolean z = false;
-        if (ka9Var != null && chatActivityEnterView.Q3 != null && ka9Var.getVisibility() == 0) {
+        if (na9Var != null && chatActivityEnterView.Q3 != null && na9Var.getVisibility() == 0) {
             fArr[0] = chatActivityEnterView.i1.getAudioLeft();
             z = true;
             fArr[1] = chatActivityEnterView.i1.getAudioRight();
@@ -58,8 +58,8 @@ public final class c {
         ChatActivityEnterView chatActivityEnterView = this.a;
         if (chatActivityEnterView.u3 && !chatActivityEnterView.N2 && !chatActivityEnterView.Y2) {
             if ((!chatActivityEnterView.T2 || !chatActivityEnterView.d1) && chatActivityEnterView.z0 && !chatActivityEnterView.l1 && chatActivityEnterView.E3 != null && chatActivityEnterView.F0 != null && !MediaController.z().J()) {
-                ho3 ho3Var = chatActivityEnterView.j1;
-                if ((ho3Var == null || !ho3Var.q()) && !chatActivityEnterView.T1) {
+                io3 io3Var = chatActivityEnterView.j1;
+                if ((io3Var == null || !io3Var.q()) && !chatActivityEnterView.T1) {
                     return true;
                 }
                 return false;
@@ -85,16 +85,16 @@ public final class c {
         }
     }
 
-    public final void f(Object obj, String str, phc phcVar) {
-        if (!(obj instanceof gn3)) {
-            phcVar.a(null);
+    public final void f(Object obj, String str, shc shcVar) {
+        if (!(obj instanceof hn3)) {
+            shcVar.a(null);
             return;
         }
         int i = ChatActivityEnterView.X7;
-        ho3 D0 = this.a.D0();
+        io3 D0 = this.a.D0();
         D0.n();
         long uptimeMillis = SystemClock.uptimeMillis();
-        D0.H.a((gn3) obj, str, new u02(D0, uptimeMillis, phcVar));
+        D0.H.a((hn3) obj, str, new u02(D0, uptimeMillis, shcVar));
     }
 
     public final void g(float f, float f2) {
@@ -105,13 +105,13 @@ public final class c {
         int[] iArr2;
         int i = ChatActivityEnterView.X7;
         ChatActivityEnterView chatActivityEnterView = this.a;
-        sra sraVar = chatActivityEnterView.b2;
+        vra vraVar = chatActivityEnterView.b2;
         RectF rectF = chatActivityEnterView.G4;
         if (chatActivityEnterView.D2 != null) {
             boolean z = true;
-            if (!Float.isNaN(f) && !rectF.isEmpty() && sraVar != null) {
+            if (!Float.isNaN(f) && !rectF.isEmpty() && vraVar != null) {
                 chatActivityEnterView.D2.getLocationInWindow(new int[2]);
-                sraVar.getLocationInWindow(new int[2]);
+                vraVar.getLocationInWindow(new int[2]);
                 f3 = Math.min(0.0f, f - (rectF.centerY() + (((iArr[1] - iArr2[1]) - chatActivityEnterView.D2.getTranslationY()) + chatActivityEnterView.b6)));
                 float i2 = Utilities.i(f2, 1.0f, 0.0f);
                 if (f3 > -1.0f) {

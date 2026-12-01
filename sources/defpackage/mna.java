@@ -1,34 +1,39 @@
 package defpackage;
 
 import android.content.Context;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-public final class mna extends tg3 {
-    public final nna b5;
+public final class mna extends yc2 {
+    public final byte Md = 1;
 
-    public mna(nna nnaVar, Context context) {
-        super(context, true);
-        this.b5 = nnaVar;
+    public mna(Context context, int i) {
+        super(context, i);
     }
 
     @Override
-    public final boolean X() {
-        return false;
-    }
-
-    @Override
-    public final boolean getIsPinned() {
-        nna nnaVar = this.b5;
-        ArrayList arrayList = nnaVar.f;
-        gla glaVar = nnaVar.s;
-        if (glaVar != null && glaVar.getAdapter() == nnaVar) {
-            nnaVar.s.getClass();
-            int S = RecyclerView.S(this);
-            if (S >= 0 && S < arrayList.size()) {
-                return ((cy9) arrayList.get(S)).b;
-            }
-            return false;
+    public final int getParentWidth() {
+        int i;
+        int M;
+        switch (this.Md) {
+            case 1:
+                if (getMeasuredWidth() != 0) {
+                    i = getMeasuredWidth();
+                    M = gl.M(24.0f);
+                } else {
+                    i = gl.q.x;
+                    M = gl.M(24.0f);
+                }
+                return i - M;
+            default:
+                return super.getParentWidth();
         }
+    }
+
+    @Override
+    public final boolean isPressed() {
+        byte b = this.Md;
         return false;
+    }
+
+    public mna(Context context, int i, boolean z, v07 v07Var, ysb ysbVar) {
+        super(context, i, z, v07Var, ysbVar);
     }
 }

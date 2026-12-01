@@ -1,6 +1,9 @@
 package defpackage;
 
 import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 public interface mf5 {
-    void a(ArrayList arrayList, boolean z, boolean z2);
+    void f(TLRPC.User user);
+
+    void g(int i, ArrayList arrayList);
 }

@@ -1,98 +1,35 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class s48 implements TextWatcher {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+public final class s48 extends AnimatorListenerAdapter {
     public final byte a;
-    public final h58 b;
+    public final boolean b;
+    public final j58 c;
 
-    public s48(h58 h58Var, byte b) {
+    public s48(j58 j58Var, boolean z, byte b) {
         this.a = b;
-        this.b = h58Var;
+        this.c = j58Var;
+        this.b = z;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        boolean z;
-        String str;
-        int indexOf;
+    public final void onAnimationCancel(Animator animator) {
         byte b = this.a;
-        h58 h58Var = this.b;
+        j58 j58Var = this.c;
         switch (b) {
             case 0:
-                if (!h58Var.a1 && h58Var.U0 != 0 && h58Var.Z[0].length() == h58Var.U0) {
-                    h58Var.M.callOnClick();
+                AnimatorSet animatorSet = j58Var.N;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    j58Var.N = null;
                     return;
                 }
                 return;
             default:
-                ArrayList arrayList = h58Var.V0;
-                HashMap hashMap = h58Var.X0;
-                if (!h58Var.a1) {
-                    h58Var.a1 = true;
-                    String h = lb8.h(h58Var.Z[1].getText().toString(), false);
-                    h58Var.Z[1].setText(h);
-                    fj5 fj5Var = (fj5) h58Var.Z[2];
-                    if (h.length() == 0) {
-                        fj5Var.setHintText((String) null);
-                        fj5Var.setHint(ue6.M0(2131747091, null));
-                        h58Var.Z[0].setText(ue6.M0(2131752091, null));
-                    } else {
-                        int i = 4;
-                        if (h.length() > 4) {
-                            while (true) {
-                                if (i >= 1) {
-                                    String substring = h.substring(0, i);
-                                    if (((String) hashMap.get(substring)) != null) {
-                                        h58Var.Z[1].setText(substring);
-                                        str = h.substring(i) + h58Var.Z[2].getText().toString();
-                                        h = substring;
-                                        z = true;
-                                    } else {
-                                        i--;
-                                    }
-                                } else {
-                                    z = false;
-                                    str = null;
-                                }
-                            }
-                            if (!z) {
-                                str = h.substring(1) + h58Var.Z[2].getText().toString();
-                                EditTextBoldCursor editTextBoldCursor = h58Var.Z[1];
-                                h = h.substring(0, 1);
-                                editTextBoldCursor.setText(h);
-                            }
-                        } else {
-                            z = false;
-                            str = null;
-                        }
-                        String str2 = (String) hashMap.get(h);
-                        if (str2 != null && (indexOf = arrayList.indexOf(str2)) != -1) {
-                            h58Var.Z[0].setText((CharSequence) arrayList.get(indexOf));
-                            String str3 = (String) h58Var.Y0.get(h);
-                            if (str3 != null) {
-                                fj5Var.setHintText(str3.replace('X', (char) 8211));
-                                fj5Var.setHint((CharSequence) null);
-                            }
-                        } else {
-                            fj5Var.setHintText((String) null);
-                            fj5Var.setHint(ue6.M0(2131747091, null));
-                            h58Var.Z[0].setText(ue6.M0(2131742409, null));
-                        }
-                        if (!z) {
-                            EditTextBoldCursor editTextBoldCursor2 = h58Var.Z[1];
-                            editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
-                        }
-                        if (str != null) {
-                            fj5Var.requestFocus();
-                            fj5Var.setText(str);
-                            fj5Var.setSelection(fj5Var.length());
-                        }
-                    }
-                    h58Var.a1 = false;
+                AnimatorSet animatorSet2 = j58Var.N;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    j58Var.N = null;
                     return;
                 }
                 return;
@@ -100,24 +37,35 @@ public final class s48 implements TextWatcher {
     }
 
     @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+        boolean z = this.b;
+        j58 j58Var = this.c;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = j58Var.N;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    if (!z) {
+                        j58Var.O.setVisibility(4);
+                        return;
+                    } else {
+                        j58Var.M.getContentView().setVisibility(4);
+                        return;
+                    }
+                }
+                return;
+            default:
+                AnimatorSet animatorSet2 = j58Var.N;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    if (!z) {
+                        j58Var.Q.setVisibility(4);
+                        return;
+                    } else {
+                        j58Var.P.setVisibility(4);
+                        return;
+                    }
+                }
+                return;
+        }
     }
 }

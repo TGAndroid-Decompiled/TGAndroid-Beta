@@ -1,33 +1,17 @@
 package defpackage;
-public final class s0e extends ice {
-    private static final s0e zzb;
-    private int zzd;
-    private String zze = "";
+public final class s0e implements gv7 {
+    public static final s0e a = new Object();
 
     static {
-        s0e s0eVar = new s0e();
-        zzb = s0eVar;
-        ice.k(s0e.class, s0eVar);
+        nsb.z(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, new ogd(1)), 2)));
     }
 
     @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new kae(zzb);
-                }
-                return new s0e();
-            }
-            return new ale(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001ဈ\u0000", new Object[]{"zzd", "zze"});
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
         }
-        return (byte) 1;
+        throw new ClassCastException();
     }
 }

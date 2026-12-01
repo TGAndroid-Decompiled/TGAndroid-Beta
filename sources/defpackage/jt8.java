@@ -1,18 +1,13 @@
 package defpackage;
+public final class jt8 extends ey2 {
+    public ye4 a;
+    public Object b;
+    public int c;
 
-import org.json.JSONObject;
-public final class jt8 {
-    public final String a;
-    public final long b;
-    public final String c;
-    public final String d;
-
-    public jt8(JSONObject jSONObject) {
-        this.d = jSONObject.optString("billingPeriod");
-        this.c = jSONObject.optString("priceCurrencyCode");
-        this.a = jSONObject.optString("formattedPrice");
-        this.b = jSONObject.optLong("priceAmountMicros");
-        jSONObject.optInt("recurrenceMode");
-        jSONObject.optInt("billingCycleCount");
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.c |= Integer.MIN_VALUE;
+        return c2f.a(null, null, this);
     }
 }

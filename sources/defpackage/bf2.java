@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.tl.TL_stories;
-public final class bf2 implements phc {
+public final class bf2 implements shc {
     public final byte a;
     public final rf2 b;
 
@@ -25,12 +25,12 @@ public final class bf2 implements phc {
                 kh1 kh1Var = (kh1) obj;
                 if (rf2Var.getContext() != null) {
                     ov1 ov1Var = rf2Var.q1;
-                    o76 o76Var = new o76(22, rf2Var.a, rf2Var.H0, rf2Var.getContext(), ov1Var);
-                    o76Var.m1(kh1Var);
-                    o76Var.l1(rf2Var.U1, true);
-                    o76Var.n1(rf2Var.q1.a());
-                    o76Var.H2 = new af2(rf2Var, (byte) 2);
-                    o76Var.show();
+                    p76 p76Var = new p76(22, rf2Var.a, rf2Var.H0, rf2Var.getContext(), ov1Var);
+                    p76Var.m1(kh1Var);
+                    p76Var.l1(rf2Var.U1, true);
+                    p76Var.n1(rf2Var.q1.a());
+                    p76Var.H2 = new af2(rf2Var, (byte) 2);
+                    p76Var.show();
                     return;
                 }
                 return;

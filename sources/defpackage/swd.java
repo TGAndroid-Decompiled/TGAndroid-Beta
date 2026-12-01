@@ -1,9 +1,17 @@
 package defpackage;
+public final class swd implements gv7 {
+    public static final swd a = new Object();
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-public abstract class swd {
-    public static Drawable a(Context context, int i) {
-        return ni9.d().g(context, i);
+    static {
+        nsb.z(nsb.p(tid.class, nsb.t(nsb.p(tid.class, new mhd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

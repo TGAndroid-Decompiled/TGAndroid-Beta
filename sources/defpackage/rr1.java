@@ -8,8 +8,8 @@ import org.telegram.ui.ActionBar.e;
 public final class rr1 extends rl1 {
     public final ov1 z2;
 
-    public rr1(ov1 ov1Var, vsb vsbVar, Context context) {
-        super(vsbVar, context, false);
+    public rr1(ov1 ov1Var, ysb ysbVar, Context context) {
+        super(ysbVar, context, false);
         this.z2 = ov1Var;
     }
 

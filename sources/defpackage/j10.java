@@ -7,25 +7,25 @@ import org.telegram.ui.LaunchActivity;
 public final class j10 implements Runnable {
     public final byte a;
     public final s20 b;
-    public final z77 c;
+    public final a87 c;
 
-    public j10(s20 s20Var, z77 z77Var, byte b) {
+    public j10(s20 s20Var, a87 a87Var, byte b) {
         this.a = b;
         this.b = s20Var;
-        this.c = z77Var;
+        this.c = a87Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        z77 z77Var = this.c;
+        a87 a87Var = this.c;
         s20 s20Var = this.b;
         switch (b) {
             case 0:
                 ag7 ag7Var = s20Var.l2;
                 if (ag7Var != null) {
                     TLRPC.Document a = ag7Var.a();
-                    ag7Var.c.remove(z77Var);
+                    ag7Var.c.remove(a87Var);
                     if (ag7Var.a() != a) {
                         ag7Var.e();
                     }
@@ -34,19 +34,19 @@ public final class j10 implements Runnable {
                         s20Var.dismiss();
                         return;
                     }
-                    kr7.f(s20Var.a).k(247, s20Var.l2);
+                    nr7.f(s20Var.a).k(247, s20Var.l2);
                     return;
                 }
                 return;
             default:
                 LaunchActivity launchActivity = s20Var.v2;
-                int i = yfc.t0;
+                int i = bgc.t0;
                 int i2 = s20Var.a;
                 if (i != i2) {
                     launchActivity.N0(i2);
                 }
                 Bundle bundle = new Bundle();
-                long B0 = z77.B0(z77Var.k);
+                long B0 = a87.B0(a87Var.k);
                 if (bh3.B(B0)) {
                     bundle.putInt("enc_id", (int) (B0 & 4294967295L));
                 } else if (bh3.D(B0)) {
@@ -59,8 +59,8 @@ public final class j10 implements Runnable {
                     }
                     bundle.putLong("chat_id", -B0);
                 }
-                bundle.putInt("message_id", z77Var.e1());
-                kr7.f(s20Var.a).k(4, new Object[0]);
+                bundle.putInt("message_id", a87Var.e1());
+                nr7.f(s20Var.a).k(4, new Object[0]);
                 launchActivity.u0(new ov1(bundle), false, false);
                 s20Var.dismiss();
                 return;

@@ -1,9 +1,24 @@
 package defpackage;
 
-import android.content.Context;
-import android.media.MediaRouter2;
-public abstract class ylb {
-    public static MediaRouter2 a(Context context) {
-        return MediaRouter2.getInstance(context);
+import android.os.Message;
+import java.util.ArrayList;
+public final class ylb {
+    public Message a;
+
+    public final void a() {
+        this.a = null;
+        ArrayList arrayList = zlb.b;
+        synchronized (arrayList) {
+            if (arrayList.size() < 50) {
+                arrayList.add(this);
+            }
+        }
+    }
+
+    public final void b() {
+        Message message = this.a;
+        message.getClass();
+        message.sendToTarget();
+        a();
     }
 }

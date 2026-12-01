@@ -8,12 +8,12 @@ import java.util.ListIterator;
 import java.util.RandomAccess;
 public final class kb6 extends AbstractList implements RandomAccess, Serializable {
     public final List a;
-    public final cu4 b;
+    public final du4 b;
 
-    public kb6(List list, cu4 cu4Var) {
+    public kb6(List list, du4 du4Var) {
         list.getClass();
         this.a = list;
-        this.b = cu4Var;
+        this.b = du4Var;
     }
 
     @Override

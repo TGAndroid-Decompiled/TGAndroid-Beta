@@ -34,7 +34,7 @@ public final class bx0 implements Runnable {
                 ix0 ix0Var3 = dx0Var.d;
                 e S = LaunchActivity.S();
                 if (S != null && S.getParentLayout() != null) {
-                    wn5 parentLayout = S.getParentLayout();
+                    xn5 parentLayout = S.getParentLayout();
                     S.presentFragment(ProfileActivity.P2(ix0Var3.J));
                     gl.g3(parentLayout, "botPermissionLocation");
                     ix0Var3.m(true);

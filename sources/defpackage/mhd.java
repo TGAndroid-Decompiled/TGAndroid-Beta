@@ -1,40 +1,48 @@
 package defpackage;
+public final class mhd implements tid {
+    public final byte a;
 
-import android.content.Context;
-import j$.util.DesugarCollections;
-import java.util.List;
-public final class mhd {
-    public final Context a;
-    public final String b;
-    public final zfd c;
-    public final zd1 d;
-    public final xmd e;
+    public mhd(int i) {
+        this.a = i;
+    }
 
-    public mhd(Context context, zd1 zd1Var, xmd xmdVar) {
-        String s;
-        boolean isEmpty = DesugarCollections.unmodifiableList(zd1Var.b).isEmpty();
-        String str = zd1Var.a;
-        if (isEmpty) {
-            s = y0e.a(str);
-        } else {
-            List unmodifiableList = DesugarCollections.unmodifiableList(zd1Var.b);
-            if (str != null) {
-                if (unmodifiableList != null) {
-                    s = thb.s(new thb(str, unmodifiableList));
-                } else {
-                    te6.j("namespaces cannot be null");
-                    throw null;
+    @Override
+    public final Class annotationType() {
+        return tid.class;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof tid) {
+                tid tidVar = (tid) obj;
+                if (this.a == tidVar.zza() && nid.a.equals(tidVar.zzb())) {
+                    return true;
                 }
-            } else {
-                te6.j("applicationId cannot be null");
-                throw null;
+                return false;
             }
+            return false;
         }
-        this.c = new zfd(this);
-        this.a = context.getApplicationContext();
-        t1f.f(s);
-        this.b = s;
-        this.d = zd1Var;
-        this.e = xmdVar;
+        return true;
+    }
+
+    @Override
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (nid.a.hashCode() ^ 2041407134);
+    }
+
+    @Override
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + nid.a + ')';
+    }
+
+    @Override
+    public final int zza() {
+        return this.a;
+    }
+
+    @Override
+    public final nid zzb() {
+        return nid.a;
     }
 }

@@ -1,71 +1,54 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.text.Layout;
-public class krb extends nrb {
-    public final dcb p0;
+import android.graphics.Path;
+import android.graphics.RectF;
+import java.util.ArrayList;
+public class krb extends Path {
+    public static ArrayList d;
+    public float a;
+    public final ArrayList b;
+    public int c;
 
-    public krb(dcb dcbVar, d73 d73Var) {
-        this.p0 = dcbVar;
-        this.g0 = d73Var;
-    }
-
-    public final void V(Canvas canvas) {
-        Layout staticTextLayout = this.p0.getStaticTextLayout();
-        int v0 = zsb.v0(zsb.De, this.g0);
-        this.o.setColor(v0);
-        this.p.setColor(v0);
-        g(canvas, staticTextLayout, this.u, this.v, true, true, 0.0f);
+    private krb() {
+        this.a = 0.0f;
+        this.b = new ArrayList(1);
+        this.c = 0;
     }
 
     @Override
-    public final void h(int i, fk2 fk2Var, boolean z) {
-        fk2Var.d = this.p0.getStaticTextLayout();
-        fk2Var.b = 0.0f;
-        fk2Var.c = 0.0f;
-        fk2Var.a = 0;
+    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
+        RectF rectF;
+        ArrayList arrayList = d;
+        if (arrayList != null && arrayList.size() > 0) {
+            rectF = (RectF) d.remove(0);
+        } else {
+            rectF = new RectF();
+        }
+        rectF.set(f, f2, f3, f4);
+        this.b.add(rectF);
+        this.c++;
+        super.addRect(f, f2, f3, f4, direction);
+        if (f4 > this.a) {
+            this.a = f4;
+        }
     }
 
     @Override
-    public final int j(int i, int i2, int i3, int i4, irb irbVar, boolean z) {
-        jrb jrbVar = (jrb) irbVar;
-        if (i2 < 0) {
-            i2 = 1;
+    public final void reset() {
+        super.reset();
+        ArrayList arrayList = d;
+        ArrayList arrayList2 = this.b;
+        if (arrayList == null) {
+            arrayList = new ArrayList(arrayList2.size());
+            d = arrayList;
         }
-        Layout staticTextLayout = jrbVar.getStaticTextLayout();
-        if (i2 > staticTextLayout.getLineBottom(staticTextLayout.getLineCount() - 1) + 0.0f) {
-            i2 = (int) ((staticTextLayout.getLineBottom(staticTextLayout.getLineCount() - 1) + 0.0f) - 1.0f);
-        }
-        fk2 fk2Var = this.a0;
-        Layout layout = (Layout) fk2Var.d;
-        if (layout != null) {
-            int i5 = (int) (i - fk2Var.c);
-            int i6 = 0;
-            while (true) {
-                if (i6 < layout.getLineCount()) {
-                    if (i2 > layout.getLineTop(i6) + i4 && i2 < layout.getLineBottom(i6) + i4) {
-                        break;
-                    }
-                    i6++;
-                } else {
-                    i6 = -1;
-                    break;
-                }
-            }
-            if (i6 >= 0) {
-                try {
-                    return fk2Var.a + layout.getOffsetForHorizontal(i6, i5);
-                } catch (Exception e) {
-                    zd4.g(e, true);
-                }
-            }
-        }
-        return -1;
+        arrayList.addAll(arrayList2);
+        arrayList2.clear();
+        this.c = 0;
+        this.a = 0.0f;
     }
 
-    @Override
-    public final int l() {
-        Layout staticTextLayout = this.p0.getStaticTextLayout();
-        return staticTextLayout.getLineBottom(0) - staticTextLayout.getLineTop(0);
+    public krb(int i) {
+        this();
     }
 }

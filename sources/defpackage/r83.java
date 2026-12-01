@@ -23,7 +23,7 @@ public final class r83 extends InputStream {
 
     @Override
     public final int read(byte[] bArr, int i, int i2) {
-        u1f.p(!this.e);
+        x1f.p(!this.e);
         boolean z = this.d;
         n83 n83Var = this.a;
         if (!z) {

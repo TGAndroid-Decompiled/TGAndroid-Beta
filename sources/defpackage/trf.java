@@ -1,104 +1,81 @@
 package defpackage;
 
-import android.content.Intent;
-import android.os.Bundle;
-import android.os.Looper;
-import android.os.Message;
-import android.os.Messenger;
-import android.os.Parcelable;
-import android.util.Log;
-import j$.util.Objects;
-import java.util.regex.Matcher;
-public final class trf extends rd9 {
-    public final ku9 a;
+import android.text.TextUtils;
+import com.google.android.gms.cast.CastDevice;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+public final class trf {
+    public static final ph6 n = new ph6("SessionFlowSummary", null);
+    public static final String o = "21.4.0";
+    public static long p = System.currentTimeMillis();
+    public final wx2 a;
+    public final List b;
+    public final List c;
+    public final List d;
+    public final Map e;
+    public final pge f;
+    public final String g;
+    public final long h;
+    public final long i;
+    public ae1 j;
+    public String k;
+    public String l;
+    public String m;
 
-    public trf(ku9 ku9Var, Looper looper) {
-        super(looper);
-        this.a = ku9Var;
-        Looper.getMainLooper();
+    public trf(pge pgeVar, String str) {
+        q9f q9fVar = q9f.F;
+        wx2 wx2Var = new wx2((byte) 2);
+        wx2Var.c = q9fVar;
+        this.a = wx2Var;
+        this.b = DesugarCollections.synchronizedList(new ArrayList());
+        this.c = DesugarCollections.synchronizedList(new ArrayList());
+        this.d = DesugarCollections.synchronizedList(new ArrayList());
+        this.e = DesugarCollections.synchronizedMap(new HashMap());
+        this.f = pgeVar;
+        this.g = str;
+        this.h = System.currentTimeMillis();
+        long j = p;
+        p = 1 + j;
+        this.i = j;
     }
 
-    @Override
-    public final void handleMessage(Message message) {
-        ku9 ku9Var = this.a;
-        ku9Var.getClass();
-        if (message != null) {
-            Object obj = message.obj;
-            if (obj instanceof Intent) {
-                Intent intent = (Intent) obj;
-                intent.setExtrasClassLoader(new ird());
-                if (intent.hasExtra("google.messenger")) {
-                    Parcelable parcelableExtra = intent.getParcelableExtra("google.messenger");
-                    if (parcelableExtra instanceof oxd) {
-                        ku9Var.g = (oxd) parcelableExtra;
-                    }
-                    if (parcelableExtra instanceof Messenger) {
-                        ku9Var.f = (Messenger) parcelableExtra;
-                    }
-                }
-                Intent intent2 = (Intent) message.obj;
-                String action = intent2.getAction();
-                if (!Objects.equals(action, "com.google.android.c2dm.intent.REGISTRATION")) {
-                    if (Log.isLoggable("Rpc", 3)) {
-                        Log.d("Rpc", "Unexpected response action: ".concat(String.valueOf(action)));
-                        return;
-                    }
-                    return;
-                }
-                String stringExtra = intent2.getStringExtra("registration_id");
-                if (stringExtra == null) {
-                    stringExtra = intent2.getStringExtra("unregistered");
-                }
-                if (stringExtra == null) {
-                    String stringExtra2 = intent2.getStringExtra("error");
-                    if (stringExtra2 == null) {
-                        Log.w("Rpc", "Unexpected response, no error or registration id ".concat(String.valueOf(intent2.getExtras())));
-                        return;
-                    }
-                    if (Log.isLoggable("Rpc", 3)) {
-                        Log.d("Rpc", "Received InstanceID error ".concat(stringExtra2));
-                    }
-                    if (stringExtra2.startsWith("|")) {
-                        String[] split = stringExtra2.split("\\|");
-                        if (split.length > 2 && Objects.equals(split[1], "ID")) {
-                            String str = split[2];
-                            String str2 = split[3];
-                            if (str2.startsWith(":")) {
-                                str2 = str2.substring(1);
-                            }
-                            ku9Var.b(str, intent2.putExtra("error", str2).getExtras());
-                            return;
-                        }
-                        Log.w("Rpc", "Unexpected structured response ".concat(stringExtra2));
-                        return;
-                    }
-                    rqa rqaVar = ku9Var.a;
-                    synchronized (rqaVar) {
-                        for (int i = 0; i < rqaVar.c; i++) {
-                            ku9Var.b((String) rqaVar.f(i), intent2.getExtras());
-                        }
-                    }
-                    return;
-                }
-                Matcher matcher = ku9.j.matcher(stringExtra);
-                if (!matcher.matches()) {
-                    if (Log.isLoggable("Rpc", 3)) {
-                        Log.d("Rpc", "Unexpected response string: ".concat(stringExtra));
-                        return;
-                    }
-                    return;
-                }
-                String group = matcher.group(1);
-                String group2 = matcher.group(2);
-                if (group != null) {
-                    Bundle extras = intent2.getExtras();
-                    extras.putString("registration_id", group2);
-                    ku9Var.b(group, extras);
-                    return;
-                }
-                return;
-            }
+    public final void a(ae1 ae1Var) {
+        if (ae1Var == null) {
+            b(2);
+            return;
         }
-        Log.w("Rpc", "Dropping invalid message");
+        w1f.e("Must be called from the main thread.");
+        CastDevice castDevice = ae1Var.k;
+        if (castDevice == null) {
+            b(3);
+            return;
+        }
+        this.j = ae1Var;
+        String str = this.l;
+        String str2 = castDevice.x;
+        if (str == null) {
+            this.l = str2;
+            this.m = castDevice.e;
+            ae1Var.e();
+        } else if (!TextUtils.equals(str, str2)) {
+            b(5);
+        }
+    }
+
+    public final void b(int i) {
+        Integer valueOf = Integer.valueOf(i - 1);
+        Map map = this.e;
+        lgd lgdVar = (lgd) map.get(valueOf);
+        if (lgdVar == null) {
+            lgd lgdVar2 = new lgd(new o00(i));
+            lgdVar2.c = this.h;
+            map.put(valueOf, lgdVar2);
+            return;
+        }
+        lgdVar.d.incrementAndGet();
+        lgdVar.b = System.currentTimeMillis();
     }
 }

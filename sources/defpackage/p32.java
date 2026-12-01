@@ -12,23 +12,23 @@ public final class p32 implements u32 {
 
     @Override
     public final String run() {
-        lb8 f;
+        ob8 f;
         StringBuilder sb;
         String str;
         byte b = this.a;
         TLRPC.User user = this.b;
         switch (b) {
             case 0:
-                f = lb8.f();
+                f = ob8.f();
                 sb = new StringBuilder("+");
                 str = user.phone;
                 break;
             default:
-                f = lb8.f();
+                f = ob8.f();
                 sb = new StringBuilder("+");
                 str = user.phone;
                 break;
         }
-        return ksb.l(sb, str, f);
+        return nsb.l(sb, str, f);
     }
 }

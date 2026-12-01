@@ -18,7 +18,7 @@ public final class en2 {
     public int g;
 
     static {
-        String str = ghc.a;
+        String str = jhc.a;
         i = "0";
         j = "1";
         k = "2";
@@ -40,7 +40,7 @@ public final class en2 {
         if (i2 != -1) {
             if (i2 != 1) {
                 if (i2 != 2) {
-                    return jm9.j(i2, "Undefined color range ");
+                    return mm9.j(i2, "Undefined color range ");
                 }
                 return "Limited range";
             }
@@ -54,7 +54,7 @@ public final class en2 {
             if (i2 != 6) {
                 if (i2 != 1) {
                     if (i2 != 2) {
-                        return jm9.j(i2, "Undefined color space ");
+                        return mm9.j(i2, "Undefined color space ");
                     }
                     return "BT601";
                 }
@@ -73,7 +73,7 @@ public final class en2 {
                         if (i2 != 3) {
                             if (i2 != 6) {
                                 if (i2 != 7) {
-                                    return jm9.j(i2, "Undefined color transfer ");
+                                    return mm9.j(i2, "Undefined color transfer ");
                                 }
                                 return "HLG";
                             }

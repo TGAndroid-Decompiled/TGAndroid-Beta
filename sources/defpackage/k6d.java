@@ -1,12 +1,16 @@
 package defpackage;
-public interface k6d {
-    void b(boolean z);
 
-    void d();
-
-    void i();
-
-    void k();
-
-    void setCursor(String str);
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+public final class k6d {
+    public Canvas a;
+    public int b;
+    public Object c;
+    public int d;
+    public int e;
+    public Bitmap f;
+    public final Matrix g = new Matrix();
+    public float h;
+    public dn2 i;
 }

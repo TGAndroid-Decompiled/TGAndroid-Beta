@@ -22,8 +22,8 @@ public final class fg1 implements ol1 {
             if (fg7.s1(kg1.m0(kg1Var)).C(bundle, kg1Var, null, null)) {
                 kg1Var.presentFragment(new ov1(bundle), true);
             }
-        } else if (j != yfc.h(kg1.n0(kg1Var)).e()) {
-            Bundle k = rw6.k(j, "user_id");
+        } else if (j != bgc.h(kg1.n0(kg1Var)).e()) {
+            Bundle k = sw6.k(j, "user_id");
             kg1Var.I0(k, j);
             ProfileActivity profileActivity = new ProfileActivity(k, null);
             profileActivity.x3(0);
@@ -56,7 +56,7 @@ public final class fg1 implements ol1 {
     @Override
     public final void o(rl1 rl1Var) {
         kg1 kg1Var = this.a.n;
-        z77 messageObject = rl1Var.getMessageObject();
+        a87 messageObject = rl1Var.getMessageObject();
         if (messageObject.D == 22) {
             ki1 ki1Var = new ki1(a());
             ki1Var.m0 = kg1Var;
@@ -64,9 +64,9 @@ public final class fg1 implements ol1 {
             return;
         }
         PhotoViewer.r0().T1(null, kg1Var, null);
-        TLRPC.PhotoSize x = ud4.x(messageObject.p0, 640, false, null, false);
+        TLRPC.PhotoSize x = vd4.x(messageObject.p0, 640, false, null, false);
         if (x != null) {
-            PhotoViewer.r0().k1(x.location, iq5.i(x, messageObject.k.action.photo), kg1Var.D0);
+            PhotoViewer.r0().k1(x.location, jq5.i(x, messageObject.k.action.photo), kg1Var.D0);
             return;
         }
         PhotoViewer.r0().l1(messageObject, null, 0L, 0L, 0L, kg1Var.D0);

@@ -1,21 +1,16 @@
 package defpackage;
-public final class ze4 extends ey2 {
-    public bf4 a;
-    public ie4 b;
-    public boolean c;
-    public Object d;
-    public final bf4 e;
-    public int f;
 
-    public ze4(bf4 bf4Var, ey2 ey2Var) {
-        super(ey2Var);
-        this.e = bf4Var;
-    }
+import java.util.LinkedHashSet;
+public final class ze4 {
+    public static final LinkedHashSet d = new LinkedHashSet();
+    public static final Object e = new Object();
+    public final pda a;
+    public final tt4 b;
+    public final rt4 c;
 
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.d = obj;
-        this.f |= Integer.MIN_VALUE;
-        return this.e.a(null, this);
+    public ze4(pda pdaVar, tt4 tt4Var, rt4 rt4Var) {
+        this.a = pdaVar;
+        this.b = tt4Var;
+        this.c = rt4Var;
     }
 }

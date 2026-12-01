@@ -1,12 +1,17 @@
 package defpackage;
+public final class nne implements gv7 {
+    public static final nne a = new Object();
 
-import java.util.Date;
-public abstract class nne {
-    public static long a(Date date) {
-        return (date.getTime() / 1000) + 2082844800;
+    static {
+        nsb.z(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, new ogd(1)), 2)), 3)));
     }
 
-    public static Date b(long j) {
-        return new Date((j - 2082844800) * 1000);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

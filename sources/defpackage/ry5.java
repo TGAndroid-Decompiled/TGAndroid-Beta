@@ -1,22 +1,30 @@
 package defpackage;
-public final class ry5 extends su4 implements iu4 {
-    public static final ry5 a = new su4(3, uy5.class, "onAwaitInternalRegFunc", "onAwaitInternalRegFunc(Lkotlinx/coroutines/selects/SelectInstance;Ljava/lang/Object;)V", 0);
+public final class ry5 extends aj9 implements hu4 {
+    public uq7 b;
+    public ai2 c;
+    public byte d;
+    public Object e;
+    public final vy5 f;
+
+    public ry5(dy2 dy2Var, vy5 vy5Var) {
+        super(2, dy2Var);
+        this.f = vy5Var;
+    }
 
     @Override
-    public final Object a(Object obj, Object obj2, Object obj3) {
-        Object v;
-        uy5 uy5Var = (uy5) obj;
-        if (obj2 == null) {
-            int i = uy5.c;
-            do {
-                v = uy5Var.v();
-                if (!(v instanceof gs5)) {
-                    throw null;
-                }
-            } while (uy5Var.K(v) < 0);
-            bwe.c(uy5Var, true, new oy5(uy5Var));
-            throw null;
-        }
-        throw new ClassCastException();
+    public final dy2 create(Object obj, dy2 dy2Var) {
+        ry5 ry5Var = new ry5(dy2Var, this.f);
+        ry5Var.e = obj;
+        return ry5Var;
+    }
+
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        return ((ry5) create((dda) obj, (dy2) obj2)).invokeSuspend(jec.a);
+    }
+
+    @Override
+    public final java.lang.Object invokeSuspend(java.lang.Object r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ry5.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 }

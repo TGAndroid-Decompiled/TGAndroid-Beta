@@ -1,30 +1,42 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PointF;
+import android.app.Activity;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.PhotoViewer;
-public final class o16 extends t8b {
-    public final y16 A0;
+public final class o16 extends ov1 {
+    public final z16 Nd;
 
-    public o16(y16 y16Var, Context context, PointF pointF, float f, float f2, mra mraVar, TLRPC.Document document, Object obj) {
-        super(context, pointF, f, f2, mraVar, document, obj);
-        this.A0 = y16Var;
+    public o16(z16 z16Var) {
+        super(null);
+        this.Nd = z16Var;
     }
 
     @Override
-    public final void q(o69 o69Var) {
-        PhotoViewer photoViewer = ((qg8) this.A0).j2;
-        lkc lkcVar = photoViewer.G2;
-        if (lkcVar == null) {
-            return;
-        }
-        long S = lkcVar.S();
-        long j = photoViewer.s8;
-        long j2 = 0;
-        if (j > 0) {
-            j2 = j / 1000;
-        }
-        o69Var.P(S - j2);
+    public final boolean W7() {
+        return false;
+    }
+
+    @Override
+    public final long a() {
+        return 0L;
+    }
+
+    @Override
+    public final Activity getParentActivity() {
+        return gl.X(this.Nd.getContext());
+    }
+
+    @Override
+    public final ysb getResourceProvider() {
+        return this.Nd.G1;
+    }
+
+    @Override
+    public final TLRPC.User i() {
+        return bgc.h(this.currentAccount).f();
+    }
+
+    @Override
+    public final boolean isLightStatusBar() {
+        return false;
     }
 }

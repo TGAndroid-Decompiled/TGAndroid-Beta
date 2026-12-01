@@ -1,13 +1,10 @@
 package defpackage;
-public final class hwb implements mo4 {
-    public final Throwable a;
+public final class hwb {
+    public final Object[] a;
+    public final my2[] b;
 
-    public hwb(Throwable th) {
-        this.a = th;
-    }
-
-    @Override
-    public final Object c(Object obj, dy2 dy2Var) {
-        throw this.a;
+    public hwb(int i, qy2 qy2Var) {
+        this.a = new Object[i];
+        this.b = new my2[i];
     }
 }

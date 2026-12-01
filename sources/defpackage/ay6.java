@@ -1,94 +1,112 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.net.Uri;
-import android.os.AsyncTask;
-import android.os.SystemClock;
-import android.support.v4.media.MediaDescriptionCompat;
+import android.app.PendingIntent;
+import android.content.Context;
+import android.support.v4.media.session.PlaybackStateCompat;
+import android.support.v4.media.session.a;
 import android.util.Log;
-import j$.util.Objects;
-import java.io.BufferedInputStream;
-import java.io.InputStream;
-import java.net.URL;
-import java.net.URLConnection;
-public final class ay6 extends AsyncTask {
-    public final Bitmap a;
-    public final Uri b;
-    public int c;
-    public long d;
-    public final ey6 e;
+import android.view.View;
+import android.view.accessibility.AccessibilityEvent;
+import android.view.accessibility.AccessibilityManager;
+import android.view.animation.Interpolator;
+public final class ay6 implements View.OnClickListener {
+    public final byte a;
+    public final fy6 b;
 
-    public ay6(ey6 ey6Var) {
-        Bitmap bitmap;
-        this.e = ey6Var;
-        MediaDescriptionCompat mediaDescriptionCompat = ey6Var.m0;
-        if (mediaDescriptionCompat == null) {
-            bitmap = null;
-        } else {
-            bitmap = mediaDescriptionCompat.e;
-        }
-        if (bitmap != null && bitmap.isRecycled()) {
-            Log.w("MediaRouteCtrlDialog", "Can't fetch the given art bitmap because it's already recycled.");
-            bitmap = null;
-        }
-        this.a = bitmap;
-        MediaDescriptionCompat mediaDescriptionCompat2 = ey6Var.m0;
-        this.b = mediaDescriptionCompat2 != null ? mediaDescriptionCompat2.f : null;
-    }
-
-    public final BufferedInputStream a(Uri uri) {
-        InputStream openInputStream;
-        String lowerCase = uri.getScheme().toLowerCase();
-        if (!"android.resource".equals(lowerCase) && !"content".equals(lowerCase) && !"file".equals(lowerCase)) {
-            URLConnection openConnection = new URL(uri.toString()).openConnection();
-            short s = ey6.G0;
-            openConnection.setConnectTimeout(s);
-            openConnection.setReadTimeout(s);
-            openInputStream = openConnection.getInputStream();
-        } else {
-            openInputStream = this.e.s.getContentResolver().openInputStream(uri);
-        }
-        if (openInputStream == null) {
-            return null;
-        }
-        return new BufferedInputStream(openInputStream);
+    public ay6(fy6 fy6Var, byte b) {
+        this.a = b;
+        this.b = fy6Var;
     }
 
     @Override
-    public final java.lang.Object doInBackground(java.lang.Object[] r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ay6.doInBackground(java.lang.Object[]):java.lang.Object");
-    }
-
-    @Override
-    public final void onPostExecute(Object obj) {
-        Bitmap bitmap = (Bitmap) obj;
-        ey6 ey6Var = this.e;
-        ey6Var.n0 = null;
-        Bitmap bitmap2 = ey6Var.o0;
-        Bitmap bitmap3 = this.a;
-        boolean equals = Objects.equals(bitmap2, bitmap3);
-        Uri uri = this.b;
-        if (equals && Objects.equals(ey6Var.p0, uri)) {
-            return;
+    public final void onClick(View view) {
+        PlaybackStateCompat playbackStateCompat;
+        PendingIntent sessionActivity;
+        Interpolator interpolator;
+        byte b = this.a;
+        int i = 0;
+        int i2 = 1;
+        fy6 fy6Var = this.b;
+        switch (b) {
+            case 0:
+                Context context = fy6Var.s;
+                AccessibilityManager accessibilityManager = fy6Var.E0;
+                int id = view.getId();
+                if (id != 16908313 && id != 16908314) {
+                    if (id == 2131296555) {
+                        ap4 ap4Var = fy6Var.j0;
+                        if (ap4Var != null && (playbackStateCompat = fy6Var.l0) != null) {
+                            if (playbackStateCompat.a == 3) {
+                                long j = playbackStateCompat.e;
+                                if ((514 & j) != 0) {
+                                    ap4Var.a0().a.pause();
+                                    i = 2131689658;
+                                } else if ((j & 1) != 0) {
+                                    ap4Var.a0().a.stop();
+                                    i = 2131689660;
+                                }
+                            } else if ((playbackStateCompat.e & 516) != 0) {
+                                ap4Var.a0().a.play();
+                                i = 2131689659;
+                            }
+                            if (accessibilityManager != null && accessibilityManager.isEnabled() && i != 0) {
+                                AccessibilityEvent obtain = AccessibilityEvent.obtain(16384);
+                                obtain.setPackageName(context.getPackageName());
+                                obtain.setClassName(ay6.class.getName());
+                                obtain.getText().add(context.getString(i));
+                                accessibilityManager.sendAccessibilityEvent(obtain);
+                                return;
+                            }
+                            return;
+                        }
+                        return;
+                    } else if (id == 2131296553) {
+                        fy6Var.dismiss();
+                        return;
+                    } else {
+                        return;
+                    }
+                }
+                if (fy6Var.r.g()) {
+                    pz6 pz6Var = fy6Var.h;
+                    if (id == 16908313) {
+                        i2 = 2;
+                    }
+                    pz6Var.getClass();
+                    pz6.j(i2);
+                }
+                fy6Var.dismiss();
+                return;
+            case 1:
+                fy6Var.dismiss();
+                return;
+            case 2:
+                ap4 ap4Var2 = fy6Var.j0;
+                if (ap4Var2 != null && (sessionActivity = ((a) ap4Var2.b).a.getSessionActivity()) != null) {
+                    try {
+                        sessionActivity.send();
+                        fy6Var.dismiss();
+                        return;
+                    } catch (PendingIntent.CanceledException unused) {
+                        Log.e("MediaRouteCtrlDialog", sessionActivity + " was not sent, it had been canceled.");
+                        return;
+                    }
+                }
+                return;
+            default:
+                boolean z = fy6Var.v0;
+                fy6Var.v0 = !z;
+                if (!z) {
+                    fy6Var.V.setVisibility(0);
+                }
+                if (fy6Var.v0) {
+                    interpolator = fy6Var.C0;
+                } else {
+                    interpolator = fy6Var.D0;
+                }
+                fy6Var.B0 = interpolator;
+                fy6Var.t(true);
+                return;
         }
-        ey6Var.o0 = bitmap3;
-        ey6Var.r0 = bitmap;
-        ey6Var.p0 = uri;
-        ey6Var.s0 = this.c;
-        boolean z = true;
-        ey6Var.q0 = true;
-        if (SystemClock.uptimeMillis() - this.d <= 120) {
-            z = false;
-        }
-        ey6Var.q(z);
-    }
-
-    @Override
-    public final void onPreExecute() {
-        this.d = SystemClock.uptimeMillis();
-        ey6 ey6Var = this.e;
-        ey6Var.q0 = false;
-        ey6Var.r0 = null;
-        ey6Var.s0 = 0;
     }
 }

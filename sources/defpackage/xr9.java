@@ -3,76 +3,120 @@ package defpackage;
 import android.os.Handler;
 public final class xr9 implements Runnable {
     public final byte a;
-    public final fs9 b;
-    public final is9 c;
+    public final is9 b;
 
-    public xr9(fs9 fs9Var, is9 is9Var, byte b) {
+    public xr9(is9 is9Var, byte b) {
         this.a = b;
-        this.b = fs9Var;
-        this.c = is9Var;
+        this.b = is9Var;
     }
 
     @Override
     public final void run() {
-        ps9 ps9Var;
-        switch (this.a) {
+        ss9 ss9Var;
+        ls9 ls9Var;
+        boolean z;
+        byte b = this.a;
+        is9 is9Var = this.b;
+        switch (b) {
             case 0:
-                fs9 fs9Var = this.b;
-                xr9 xr9Var = new xr9(fs9Var, this.c, (byte) 3);
-                Handler handler = fs9Var.n;
-                if (handler != null) {
-                    handler.post(xr9Var);
-                    return;
+                is9Var.U = false;
+                is9Var.f();
+                ls9 ls9Var2 = is9Var.w;
+                if (ls9Var2 != null) {
+                    long p = ls9Var2.p();
+                    ss9 ss9Var2 = is9Var.v;
+                    if (ss9Var2 != null && p != Long.MAX_VALUE) {
+                        ss9Var2.q = Math.max(0L, p) * 1000;
+                        Handler handler = ss9Var2.u;
+                        if (handler != null) {
+                            handler.removeCallbacks(ss9Var2.y0);
+                        }
+                    }
                 }
+                is9Var.j();
+                ls9 ls9Var3 = is9Var.w;
+                if (ls9Var3 != null) {
+                    ls9Var3.u();
+                    is9Var.w = null;
+                }
+                is9Var.Y = false;
+                cu9 cu9Var = (cu9) is9Var.k.b;
+                cu9Var.i.post(new nt9(cu9Var, (byte) 3));
                 return;
             case 1:
-                fs9 fs9Var2 = this.b;
-                xr9 xr9Var2 = new xr9(fs9Var2, this.c, (byte) 2);
-                Handler handler2 = fs9Var2.n;
-                if (handler2 != null) {
-                    handler2.post(xr9Var2);
+                is9Var.G();
+                return;
+            case 2:
+                is9Var.q();
+                return;
+            case 3:
+                int w = is9Var.w();
+                if (w != is9Var.B0 && (ss9Var = is9Var.v) != null) {
+                    is9Var.B0 = w;
+                    ss9Var.s0 = w;
+                    Handler handler2 = ss9Var.u;
+                    if (ss9Var.r0 && handler2 != null) {
+                        handler2.post(new zh7(ss9Var, w, (byte) 15));
+                    }
+                    ms9 ms9Var = is9Var.j;
+                    ms9Var.b("display rotation applied: degrees=" + w);
                     return;
                 }
                 return;
-            case 2:
-                fs9 fs9Var3 = this.b;
-                is9 is9Var = this.c;
-                if (fs9Var3.U && !fs9Var3.Y && fs9Var3.w == is9Var) {
-                    fs9Var3.f();
-                    if (fs9Var3.f0 == 0) {
-                        fs9Var3.f0 = is9Var.e;
+            case 4:
+                is9Var.a0();
+                return;
+            case 5:
+                Handler handler3 = is9Var.n;
+                if (handler3 != null) {
+                    handler3.post(new xr9(is9Var, (byte) 6));
+                    return;
+                }
+                return;
+            case 6:
+                if (is9Var.U && is9Var.z != null && (ls9Var = is9Var.w) != null) {
+                    synchronized (ls9Var) {
+                        z = ls9Var.E;
                     }
-                    js9 js9Var = fs9Var3.j;
-                    js9Var.b("common A/V start completed: segmentElapsedMs=" + fs9.x(fs9Var3.C0));
-                    zt9 zt9Var = (zt9) fs9Var3.k.b;
-                    zt9Var.i.post(new kt9(zt9Var, (byte) 2));
+                    if (!z) {
+                        try {
+                            ls9 ls9Var4 = is9Var.w;
+                            is9Var.x = ls9Var4;
+                            Handler handler4 = is9Var.n;
+                            if (handler4 != null) {
+                                handler4.removeCallbacks(is9Var.k1);
+                                handler4.postDelayed(is9Var.k1, 3000L);
+                            }
+                            ls9Var4.t(new as9(is9Var, ls9Var4, (byte) 0), new as9(is9Var, ls9Var4, (byte) 1));
+                            ms9 ms9Var2 = is9Var.j;
+                            ms9Var2.b("first camera frame received; audio startup requested: segmentElapsedMs=" + is9.x(is9Var.C0));
+                            return;
+                        } catch (RuntimeException e) {
+                            is9Var.f();
+                            is9Var.M(e);
+                            return;
+                        }
+                    }
+                    return;
+                }
+                return;
+            case 7:
+                ls9 ls9Var5 = is9Var.x;
+                if (is9Var.U && !is9Var.Y && ls9Var5 != null && is9Var.w == ls9Var5) {
+                    is9Var.x = null;
+                    is9Var.M(new IllegalStateException("Timed out waiting for synchronized audio and video start"));
                     return;
                 }
                 return;
             default:
-                fs9 fs9Var4 = this.b;
-                is9 is9Var2 = this.c;
-                if (fs9Var4.U && !fs9Var4.Y && fs9Var4.w == is9Var2 && fs9Var4.z != null && (ps9Var = fs9Var4.v) != null) {
-                    try {
-                        long j = is9Var2.F;
-                        if (j > 0) {
-                            ps9Var.p = j;
-                            ps9Var.Q = -1L;
-                            ps9Var.R = 0L;
-                            ps9Var.S = -1L;
-                            ps9Var.q = Long.MAX_VALUE;
-                            ps9Var.t0 = true;
-                            js9 js9Var2 = fs9Var4.j;
-                            js9Var2.b("common A/V start armed; waiting for next camera frame: segmentElapsedMs=" + fs9.x(fs9Var4.C0));
-                            return;
-                        }
-                        throw new IllegalArgumentException("Invalid recording time origin");
-                    } catch (RuntimeException e) {
-                        fs9Var4.f();
-                        fs9Var4.M(e);
+                if (is9Var.k0 && is9Var.M > 0.0f) {
+                    if (is9Var.U && !is9Var.V && is9Var.z != null && is9Var.l0) {
+                        is9Var.v("zoom requested", null, 5);
                         return;
                     }
+                    return;
                 }
+                is9Var.a();
                 return;
         }
     }

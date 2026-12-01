@@ -1,127 +1,77 @@
 package defpackage;
 
-import android.view.View;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-public final class g99 {
-    public static g99 B;
-    public static g99 C;
-    public static int D;
-    public static long E;
-    public boolean A;
-    public final int a;
-    public final e99 b;
-    public final e99 c;
-    public final e99 d;
-    public final FrameLayout e;
-    public final g99 f;
-    public float g;
-    public float h;
-    public final d99 i;
-    public WindowManager k;
-    public boolean l;
-    public float m;
-    public final int n;
-    public final long o;
-    public final k99 p;
-    public float q;
-    public float r;
-    public boolean s;
-    public final u89 t;
-    public boolean u;
-    public final View v;
-    public boolean w;
-    public long y;
-    public boolean z;
-    public final int[] j = new int[2];
-    public final ArrayList x = new ArrayList();
+import android.content.Context;
+import android.graphics.Canvas;
+public final class g99 extends ne0 {
+    public boolean H;
+    public vl I;
+    public xl J;
+    public boolean K;
+    public final i99 L;
 
-    public g99(android.content.Context r34, org.telegram.ui.ActionBar.e r35, defpackage.w89 r36, android.view.View r37, android.view.View r38, float r39, float r40, defpackage.k99 r41, int r42, int r43, boolean r44) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.g99.<init>(android.content.Context, org.telegram.ui.ActionBar.e, w89, android.view.View, android.view.View, float, float, k99, int, int, boolean):void");
+    public g99(i99 i99Var, Context context) {
+        super(context);
+        this.L = i99Var;
+        getImageReceiver().T(3);
     }
 
-    public static String a() {
-        return e() + "_" + e() + "_nolimit_pcache";
-    }
-
-    public static void b(boolean z) {
-        g99 g99Var;
-        for (int i = 0; i < 2; i++) {
-            if (i == 0) {
-                g99Var = B;
-            } else {
-                g99Var = C;
-            }
-            if (g99Var != null) {
-                if (z) {
-                    g99Var.c();
-                } else {
-                    g99Var.l = true;
-                }
-            }
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.K = true;
+        vl vlVar = this.I;
+        if (vlVar != null) {
+            vlVar.b(this);
         }
-        C = null;
-        B = null;
+        xl xlVar = this.J;
+        if (xlVar != null) {
+            xlVar.f(this);
+        }
     }
 
-    public static void d(org.telegram.ui.ActionBar.e r14, defpackage.w89 r15, defpackage.tf0 r16, android.view.View r17, float r18, float r19, defpackage.k99 r20, int r21, int r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.g99.d(org.telegram.ui.ActionBar.e, w89, tf0, android.view.View, float, float, k99, int, int):void");
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.K = false;
+        vl vlVar = this.I;
+        if (vlVar != null) {
+            vlVar.o(this);
+        }
+        xl xlVar = this.J;
+        if (xlVar != null) {
+            xlVar.d(this);
+        }
     }
 
-    public static int e() {
-        return (int) ((gl.M(40.0f) * 2.0f) / gl.p);
-    }
-
-    public static void f() {
-        g99 g99Var = B;
-        if (g99Var != null) {
-            g99Var.s = true;
-            g99Var.y = System.currentTimeMillis();
-            if (B.a == 0 && System.currentTimeMillis() - E > 200) {
-                E = System.currentTimeMillis();
-                B.v.performHapticFeedback(3);
-                return;
-            }
+    @Override
+    public final void onDraw(Canvas canvas) {
+        vl vlVar = this.I;
+        if (vlVar != null) {
+            vlVar.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
+            this.I.setAlpha(255);
+            this.I.draw(canvas);
+            this.H = true;
             return;
         }
-        g();
-        g99 g99Var2 = C;
-        if (g99Var2 != null) {
-            View view = g99Var2.v;
-            if (view instanceof yc2) {
-                ((yc2) view).O.b(g99Var2.p);
-            } else if (view instanceof rl1) {
-                ((rl1) view).F0.b(g99Var2.p);
-            }
+        xl xlVar = this.J;
+        if (xlVar != null) {
+            xlVar.e(0, 0, getMeasuredWidth(), getMeasuredHeight());
+            this.J.b(canvas);
+            this.H = true;
+            return;
         }
-    }
-
-    public static void g() {
-        g99 g99Var = C;
-        if (g99Var != null && !g99Var.s) {
-            g99Var.s = true;
-            g99Var.y = System.currentTimeMillis();
-            if (C.a == 1 && System.currentTimeMillis() - E > 200) {
-                E = System.currentTimeMillis();
-                View view = C.v;
-                if (view != null) {
-                    view.performHapticFeedback(3);
-                }
-            }
+        if (getImageReceiver().y() != null && getImageReceiver().y().l0) {
+            this.H = true;
         }
-    }
-
-    public final void c() {
-        try {
-            boolean z = this.w;
-            d99 d99Var = this.i;
-            if (z) {
-                this.k.removeView(d99Var);
+        if (!this.H && getImageReceiver().y() != null && !getImageReceiver().y().l0) {
+            i99 i99Var = this.L;
+            if (i99Var.a == 2 && !i99Var.z) {
+                getImageReceiver().y().I(getImageReceiver().y().e[0] - 1, false, false);
             } else {
-                gl.C2(d99Var);
+                getImageReceiver().y().I(0, false, false);
+                getImageReceiver().y().start();
             }
-        } catch (Exception unused) {
         }
+        super.onDraw(canvas);
     }
 }

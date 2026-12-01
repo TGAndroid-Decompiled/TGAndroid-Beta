@@ -13,9 +13,9 @@ public final class ck2 extends c4 {
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
         parcel.getClass();
-        int r = u3f.r(parcel, 20293);
-        u3f.q(parcel, 1, 4);
+        int r = x3f.r(parcel, 20293);
+        x3f.q(parcel, 1, 4);
         parcel.writeInt(this.a ? 1 : 0);
-        u3f.s(parcel, r);
+        x3f.s(parcel, r);
     }
 }

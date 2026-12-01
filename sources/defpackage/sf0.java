@@ -11,27 +11,27 @@ import android.view.View;
 import android.widget.FrameLayout;
 import org.telegram.ui.Components.RadioButton;
 public abstract class sf0 extends FrameLayout {
-    public final vsb a;
+    public final ysb a;
     public final bc0 b;
     public final ne0 c;
     public final pf0 d;
-    public final ara e;
+    public final dra e;
     public final RadioButton f;
     public final Paint h;
     public boolean n;
     public final View r;
 
-    public sf0(Context context, vsb vsbVar) {
+    public sf0(Context context, ysb ysbVar) {
         super(context);
         int i;
-        bc0 bc0Var = new bc0((vsb) null);
+        bc0 bc0Var = new bc0((ysb) null);
         this.b = bc0Var;
         this.h = new Paint(1);
-        this.a = vsbVar;
+        this.a = ysbVar;
         View view = new View(context);
         this.r = view;
-        addView(view, rxe.o(-1, -1));
-        xtb.h(zsb.h5, vsbVar, view);
+        addView(view, uxe.o(-1, -1));
+        aub.h(ctb.h5, ysbVar, view);
         bc0Var.r = gl.M(40.0f);
         ne0 ne0Var = new ne0(context);
         this.c = ne0Var;
@@ -39,28 +39,28 @@ public abstract class sf0 extends FrameLayout {
         addView(ne0Var);
         pf0 pf0Var = new pf0(context, (byte) 0);
         this.d = pf0Var;
-        kr7.i(pf0Var);
-        kr7.i(ne0Var);
+        nr7.i(pf0Var);
+        nr7.i(ne0Var);
         pf0Var.setTextSize(16);
-        int i2 = zsb.j5;
-        xtb.W(pf0Var, i2, vsbVar);
-        if (ue6.a0) {
+        int i2 = ctb.j5;
+        aub.W(pf0Var, i2, ysbVar);
+        if (ve6.a0) {
             i = 5;
         } else {
             i = 3;
         }
         pf0Var.setGravity(i);
         addView(pf0Var);
-        ara araVar = new ara(context);
-        this.e = araVar;
-        araVar.setTextSize(14);
-        xtb.W(araVar, i2, vsbVar);
-        araVar.setGravity(ue6.a0 ? 5 : 3);
-        addView(araVar);
+        dra draVar = new dra(context);
+        this.e = draVar;
+        draVar.setTextSize(14);
+        aub.W(draVar, i2, ysbVar);
+        draVar.setGravity(ve6.a0 ? 5 : 3);
+        addView(draVar);
         RadioButton radioButton = new RadioButton(context);
         this.f = radioButton;
         radioButton.setSize(gl.M(20.0f));
-        xtb.O(radioButton, zsb.j7, zsb.E5, vsbVar);
+        aub.O(radioButton, ctb.j7, ctb.E5, ysbVar);
         addView(radioButton);
         d();
         if (!b()) {
@@ -99,7 +99,7 @@ public abstract class sf0 extends FrameLayout {
         float f8;
         int i6;
         int i7 = 3;
-        if (ue6.a0) {
+        if (ve6.a0) {
             i = 5;
         } else {
             i = 3;
@@ -115,8 +115,8 @@ public abstract class sf0 extends FrameLayout {
         } else {
             f2 = 16.0f;
         }
-        this.c.setLayoutParams(rxe.d(40, 40.0f, i8, f, 0.0f, f2, 0.0f));
-        boolean z = ue6.a0;
+        this.c.setLayoutParams(uxe.d(40, 40.0f, i8, f, 0.0f, f2, 0.0f));
+        boolean z = ve6.a0;
         if (z) {
             i2 = 5;
         } else {
@@ -134,7 +134,7 @@ public abstract class sf0 extends FrameLayout {
             }
             f3 = i3;
         }
-        if (ue6.a0) {
+        if (ve6.a0) {
             if (b()) {
                 i6 = 105;
             } else {
@@ -144,8 +144,8 @@ public abstract class sf0 extends FrameLayout {
         } else {
             f4 = 20.0f;
         }
-        this.d.setLayoutParams(rxe.d(-1, -2.0f, i9, f3, 0.0f, f4, 0.0f));
-        boolean z2 = ue6.a0;
+        this.d.setLayoutParams(uxe.d(-1, -2.0f, i9, f3, 0.0f, f4, 0.0f));
+        boolean z2 = ve6.a0;
         if (z2) {
             i4 = 5;
         } else {
@@ -162,7 +162,7 @@ public abstract class sf0 extends FrameLayout {
             }
             f5 = i5;
         }
-        if (ue6.a0) {
+        if (ve6.a0) {
             if (b()) {
                 i10 = 105;
             }
@@ -170,8 +170,8 @@ public abstract class sf0 extends FrameLayout {
         } else {
             f6 = 20.0f;
         }
-        this.e.setLayoutParams(rxe.d(-1, -2.0f, i11, f5, 0.0f, f6, 0.0f));
-        boolean z3 = ue6.a0;
+        this.e.setLayoutParams(uxe.d(-1, -2.0f, i11, f5, 0.0f, f6, 0.0f));
+        boolean z3 = ve6.a0;
         if (z3) {
             i7 = 5;
         }
@@ -186,7 +186,7 @@ public abstract class sf0 extends FrameLayout {
         } else {
             f8 = 15.0f;
         }
-        this.f.setLayoutParams(rxe.d(22, 22.0f, i12, f7, 0.0f, f8, 0.0f));
+        this.f.setLayoutParams(uxe.d(22, 22.0f, i12, f7, 0.0f, f8, 0.0f));
     }
 
     @Override
@@ -194,7 +194,7 @@ public abstract class sf0 extends FrameLayout {
         int i;
         super.dispatchDraw(canvas);
         if (this.n) {
-            int v0 = zsb.v0(zsb.d7, this.a);
+            int v0 = ctb.v0(ctb.d7, this.a);
             Paint paint = this.h;
             paint.setColor(v0);
             if (b()) {
@@ -206,7 +206,7 @@ public abstract class sf0 extends FrameLayout {
                 i -= 40;
             }
             int a = a() + i;
-            if (ue6.a0) {
+            if (ve6.a0) {
                 canvas.drawRect(0.0f, getHeight() - 1, getWidth() - gl.M(a), getHeight(), paint);
             } else {
                 canvas.drawRect(gl.M(a), getHeight() - 1, getWidth(), getHeight(), paint);
@@ -251,29 +251,29 @@ public abstract class sf0 extends FrameLayout {
 
     public void setSubtitle(CharSequence charSequence) {
         boolean isEmpty = TextUtils.isEmpty(charSequence);
-        ara araVar = this.e;
+        dra draVar = this.e;
         pf0 pf0Var = this.d;
         if (isEmpty) {
             pf0Var.setTranslationY(0.0f);
-            araVar.setVisibility(8);
+            draVar.setVisibility(8);
         } else {
             pf0Var.setTranslationY(gl.M(-9.0f));
-            araVar.setTranslationY(gl.M(12.0f));
-            araVar.l(charSequence, false);
-            araVar.setVisibility(0);
+            draVar.setTranslationY(gl.M(12.0f));
+            draVar.l(charSequence, false);
+            draVar.setVisibility(0);
         }
         if (this.c.getVisibility() == 8) {
-            if (ue6.a0) {
+            if (ve6.a0) {
                 pf0Var.setTranslationX(gl.M(40.0f));
-                araVar.setTranslationX(gl.M(40.0f));
+                draVar.setTranslationX(gl.M(40.0f));
                 return;
             }
             pf0Var.setTranslationX(gl.M(-40.0f));
-            araVar.setTranslationX(gl.M(-40.0f));
+            draVar.setTranslationX(gl.M(-40.0f));
         }
     }
 
     public void setSubtitleColorKey(int i) {
-        xtb.W(this.e, i, this.a);
+        aub.W(this.e, i, this.a);
     }
 }

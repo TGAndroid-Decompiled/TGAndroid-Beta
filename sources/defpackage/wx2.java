@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.concurrent.CopyOnWriteArraySet;
-public final class wx2 implements x9e {
+public final class wx2 implements aae {
     public final byte a;
     public Object b;
     public volatile Object c;
@@ -14,11 +14,11 @@ public final class wx2 implements x9e {
     public final String toString() {
         switch (this.a) {
             case 2:
-                Object obj = (x9e) this.c;
+                Object obj = (aae) this.c;
                 if (obj == tk2.f) {
-                    obj = rw6.o("<supplier that returned ", String.valueOf(this.b), ">");
+                    obj = sw6.o("<supplier that returned ", String.valueOf(this.b), ">");
                 }
-                return rw6.o("Suppliers.memoize(", String.valueOf(obj), ")");
+                return sw6.o("Suppliers.memoize(", String.valueOf(obj), ")");
             default:
                 return super.toString();
         }
@@ -26,12 +26,12 @@ public final class wx2 implements x9e {
 
     @Override
     public final Object zza() {
-        x9e x9eVar = (x9e) this.c;
+        aae aaeVar = (aae) this.c;
         tk2 tk2Var = tk2.f;
-        if (x9eVar != tk2Var) {
+        if (aaeVar != tk2Var) {
             synchronized (this) {
-                if (((x9e) this.c) != tk2Var) {
-                    Object zza = ((x9e) this.c).zza();
+                if (((aae) this.c) != tk2Var) {
+                    Object zza = ((aae) this.c).zza();
                     this.b = zza;
                     this.c = tk2Var;
                     return zza;

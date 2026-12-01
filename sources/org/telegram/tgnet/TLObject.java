@@ -63,11 +63,11 @@ public class TLObject {
     }
 
     public static boolean hasFlag(int i, int i2) {
-        return xyd.a(i, i2);
+        return azd.a(i, i2);
     }
 
     public static int setFlag(int i, int i2, boolean z) {
-        return xyd.b(i, i2, z);
+        return azd.b(i, i2, z);
     }
 
     public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {

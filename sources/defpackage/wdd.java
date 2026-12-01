@@ -1,48 +1,47 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.Intent;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
-public final class wdd extends w25 {
-    public static final yn m = new yn("Auth.Api.Identity.SignIn.API", new ru5((byte) 8), new Object());
-    public final String l;
-
-    public wdd(Context context, qed qedVar) {
-        super(context, m, qedVar, v25.c);
-        this.l = ydd.a();
+import android.os.IBinder;
+import android.os.IInterface;
+public final class wdd extends t25 {
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.moduleinstall.internal.IModuleInstallService");
+        if (queryLocalInterface instanceof zcd) {
+            return (zcd) queryLocalInterface;
+        }
+        return new n9d(iBinder, "com.google.android.gms.common.moduleinstall.internal.IModuleInstallService", (byte) 1);
     }
 
-    public static vpa f(Intent intent) {
-        gx9 a;
-        Status status = Status.h;
-        if (intent != null) {
-            Parcelable.Creator<Status> creator = Status.CREATOR;
-            byte[] byteArrayExtra = intent.getByteArrayExtra("status");
-            gx9 gx9Var = null;
-            if (byteArrayExtra == null) {
-                a = null;
-            } else {
-                a = x3f.a(byteArrayExtra, creator);
-            }
-            Status status2 = (Status) a;
-            if (status2 != null) {
-                if (status2.b()) {
-                    Parcelable.Creator<vpa> creator2 = vpa.CREATOR;
-                    byte[] byteArrayExtra2 = intent.getByteArrayExtra("sign_in_credential");
-                    if (byteArrayExtra2 != null) {
-                        gx9Var = x3f.a(byteArrayExtra2, creator2);
-                    }
-                    vpa vpaVar = (vpa) gx9Var;
-                    if (vpaVar != null) {
-                        return vpaVar;
-                    }
-                    throw new zn(status);
-                }
-                throw new zn(status2);
-            }
-            throw new zn(Status.r);
-        }
-        throw new zn(status);
+    @Override
+    public final ha4[] f() {
+        return lod.b;
+    }
+
+    @Override
+    public final int i() {
+        return 17895000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.common.moduleinstall.internal.IModuleInstallService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.START";
+    }
+
+    @Override
+    public final boolean p() {
+        return true;
+    }
+
+    @Override
+    public final boolean x() {
+        return true;
     }
 }

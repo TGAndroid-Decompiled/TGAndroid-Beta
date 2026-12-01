@@ -1,10 +1,4 @@
 package defpackage;
-public final class n06 {
-    public final a8 a;
-    public final byte b;
-
-    public n06(a8 a8Var, int i) {
-        this.a = a8Var;
-        this.b = i;
-    }
+public interface n06 {
+    void a(int i);
 }

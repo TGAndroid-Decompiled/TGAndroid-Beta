@@ -1,82 +1,34 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.Iterator;
-public final class lfd extends zfa {
-    public final oq2 b;
-    public final rhd c;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class lfd extends c4 {
+    public static final Parcelable.Creator<lfd> CREATOR = new ujd((byte) 16);
+    public final String a;
 
-    public lfd(rhd rhdVar, oq2 oq2Var) {
-        super((byte) 2);
-        this.c = rhdVar;
-        oq2Var.getClass();
-        this.b = oq2Var;
+    public lfd(String str) {
+        this.a = str;
     }
 
-    @Override
-    public final void clear() {
-        Iterator it = iterator();
-        while (true) {
-            d3 d3Var = (d3) it;
-            if (d3Var.hasNext()) {
-                d3Var.next();
-                d3Var.remove();
-            } else {
-                return;
-            }
-        }
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        return this.b.containsKey(obj);
-    }
-
-    @Override
-    public final boolean containsAll(Collection collection) {
-        return this.b.keySet().containsAll(collection);
-    }
-
-    @Override
     public final boolean equals(Object obj) {
-        if (this != obj && !this.b.keySet().equals(obj)) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof lfd)) {
             return false;
         }
-        return true;
+        return ee1.d(this.a, ((lfd) obj).a);
     }
 
-    @Override
     public final int hashCode() {
-        return this.b.keySet().hashCode();
+        return Arrays.hashCode(new Object[]{this.a});
     }
 
     @Override
-    public final boolean isEmpty() {
-        return this.b.isEmpty();
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return new d3(this, this.b.entrySet().iterator(), (byte) 7);
-    }
-
-    @Override
-    public final boolean remove(Object obj) {
-        Collection collection = (Collection) this.b.remove(obj);
-        if (collection != null) {
-            int size = collection.size();
-            collection.clear();
-            this.c.d -= size;
-            if (size > 0) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final int size() {
-        return this.b.size();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.l(parcel, 2, this.a);
+        x3f.s(parcel, r);
     }
 }

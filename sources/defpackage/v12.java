@@ -4,7 +4,7 @@ import android.text.Editable;
 import java.util.ArrayList;
 import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
-public final class v12 implements od8 {
+public final class v12 implements rd8 {
     public boolean a;
     public final HashMap b;
     public final ArrayList c;
@@ -36,29 +36,29 @@ public final class v12 implements od8 {
                         Object obj = hashMap.get(arrayList2.get(i2));
                         ?? obj2 = new Object();
                         arrayList.add(obj2);
-                        vr6 vr6Var = (vr6) obj;
-                        String str2 = vr6Var.h;
+                        wr6 wr6Var = (wr6) obj;
+                        String str2 = wr6Var.h;
                         if (str2 != null) {
                             obj2.c = str2;
                         } else {
-                            obj2.l = vr6Var;
+                            obj2.l = wr6Var;
                         }
-                        obj2.e = vr6Var.c;
-                        obj2.k = vr6Var.s;
-                        CharSequence charSequence = vr6Var.I;
+                        obj2.e = wr6Var.c;
+                        obj2.k = wr6Var.s;
+                        CharSequence charSequence = wr6Var.I;
                         if (charSequence != null) {
                             str = charSequence.toString();
                         } else {
                             str = null;
                         }
                         obj2.d = str;
-                        obj2.i = vr6Var.n;
-                        obj2.j = vr6Var.r;
-                        obj2.h = vr6Var.x;
-                        TLRPC.BotInlineResult botInlineResult = vr6Var.N;
-                        if (botInlineResult != null && vr6Var.H) {
+                        obj2.i = wr6Var.n;
+                        obj2.j = wr6Var.r;
+                        obj2.h = wr6Var.x;
+                        TLRPC.BotInlineResult botInlineResult = wr6Var.N;
+                        if (botInlineResult != null && wr6Var.H) {
                             obj2.m = botInlineResult;
-                            obj2.n = vr6Var.O;
+                            obj2.n = wr6Var.O;
                         }
                         System.currentTimeMillis();
                         i2++;
@@ -76,10 +76,10 @@ public final class v12 implements od8 {
     }
 
     @Override
-    public final void o() {
+    public final void h(Editable editable) {
     }
 
     @Override
-    public final void h(Editable editable) {
+    public final void o() {
     }
 }

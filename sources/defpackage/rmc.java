@@ -1,14 +1,20 @@
 package defpackage;
 
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 public final class rmc {
-    public final LinkedHashMap a = new LinkedHashMap();
+    public final qi5 a = new qi5((byte) 27);
+    public final LinkedHashMap b = new LinkedHashMap();
+    public final LinkedHashSet c = new LinkedHashSet();
+    public volatile boolean d;
 
-    public final void a() {
-        LinkedHashMap linkedHashMap = this.a;
-        for (nmc nmcVar : linkedHashMap.values()) {
-            nmcVar.a();
+    public static void a(AutoCloseable autoCloseable) {
+        if (autoCloseable != null) {
+            try {
+                nsb.x(autoCloseable);
+            } catch (Exception e) {
+                qmb.h(e);
+            }
         }
-        linkedHashMap.clear();
     }
 }

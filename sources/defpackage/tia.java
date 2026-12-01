@@ -1,152 +1,133 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.graphics.Typeface;
 import android.view.View;
-import android.widget.FrameLayout;
-public final class tia extends FrameLayout {
-    public final View a;
-    public final ara b;
-    public final ara c;
-    public final ev8 d;
-    public boolean e;
-    public AnimatorSet f;
-    public final Paint h;
-    public final RectF n;
-    public final fja r;
+public final class tia extends gb {
+    public final uia x;
 
-    public tia(fja fjaVar, Context context) {
-        super(context);
-        this.r = fjaVar;
-        this.h = new Paint(1);
-        this.n = new RectF();
-        View view = new View(context);
-        this.a = view;
-        int M = gl.M(18.0f);
-        int i = zsb.O5;
-        int i2 = fja.P2;
-        Drawable b0 = zsb.b0(M, zsb.v0(i, fjaVar.H0));
-        ttb M2 = xtb.M(i);
-        vsb vsbVar = fjaVar.H0;
-        view.setBackground(b0);
-        xtb.j(view, b0, M2, null, vsbVar);
-        addView(view, rxe.d(-1, 36.0f, 51, 14.0f, 0.0f, 14.0f, 0.0f));
-        ev8 ev8Var = new ev8((byte) 7, context, this);
-        this.d = ev8Var;
-        addView(ev8Var, rxe.d(-1, 36.0f, 51, 14.0f, 0.0f, 14.0f, 0.0f));
-        ara araVar = new ara(context);
-        this.c = araVar;
-        int i3 = zsb.eh;
-        xtb.W(araVar, i3, fjaVar.H0);
-        araVar.setTextSize(13);
-        araVar.setLeftDrawable(2131232404);
-        araVar.l(ue6.M0(2131743019, null), false);
-        araVar.setGravity(17);
-        addView(araVar, rxe.d(-1, -1.0f, 51, 14.0f, 0.0f, 0.0f, 0.0f));
-        araVar.setOnClickListener(new View.OnClickListener(this) {
-            public final tia b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view2) {
-                byte b = r2;
-                tia tiaVar = this.b;
-                switch (b) {
-                    case 0:
-                        tiaVar.a(0);
-                        return;
-                    default:
-                        tiaVar.a(1);
-                        return;
-                }
-            }
-        });
-        ara araVar2 = new ara(context);
-        this.b = araVar2;
-        xtb.W(araVar2, i3, fjaVar.H0);
-        araVar2.setTextSize(13);
-        araVar2.setLeftDrawable(2131232405);
-        araVar2.l(ue6.M0(2131743018, null), false);
-        araVar2.setGravity(17);
-        addView(araVar2, rxe.d(-1, -1.0f, 51, 0.0f, 0.0f, 14.0f, 0.0f));
-        araVar2.setOnClickListener(new View.OnClickListener(this) {
-            public final tia b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view2) {
-                byte b = r2;
-                tia tiaVar = this.b;
-                switch (b) {
-                    case 0:
-                        tiaVar.a(0);
-                        return;
-                    default:
-                        tiaVar.a(1);
-                        return;
-                }
-            }
-        });
-    }
-
-    public final void a(int i) {
-        float measuredWidth;
-        if (this.e == i) {
-            return;
-        }
-        this.e = i;
-        AnimatorSet animatorSet = this.f;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-        }
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        this.f = animatorSet2;
-        boolean z = this.e;
-        ev8 ev8Var = this.d;
-        if (!z) {
-            measuredWidth = 0.0f;
-        } else {
-            measuredWidth = ev8Var.getMeasuredWidth();
-        }
-        animatorSet2.playTogether(ObjectAnimator.ofFloat(ev8Var, View.TRANSLATION_X, measuredWidth));
-        this.f.setDuration(180L);
-        this.f.setInterpolator(q53.g);
-        this.f.addListener(new va9(this, (byte) 13));
-        this.f.start();
-        this.r.Q0();
+    public tia(uia uiaVar, uia uiaVar2) {
+        super(uiaVar2);
+        this.x = uiaVar;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        float f;
-        int size = (View.MeasureSpec.getSize(i) - gl.M(28.0f)) / 2;
-        ((FrameLayout.LayoutParams) this.c.getLayoutParams()).width = size;
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.b.getLayoutParams();
-        layoutParams.width = size;
-        layoutParams.leftMargin = gl.M(14.0f) + size;
-        ev8 ev8Var = this.d;
-        FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) ev8Var.getLayoutParams();
-        layoutParams2.width = size;
-        AnimatorSet animatorSet = this.f;
-        if (animatorSet != null) {
-            animatorSet.cancel();
+    public final boolean b() {
+        ija ijaVar = this.x.w0;
+        if (!ijaVar.I && ijaVar.P1) {
+            return !ijaVar.j1.o();
         }
-        if (!this.e) {
-            f = 0.0f;
+        return false;
+    }
+
+    @Override
+    public final void e(float f, float f2, boolean z) {
+        uia uiaVar = this.x;
+        ija ijaVar = uiaVar.w0;
+        int i = ija.P2;
+        for (int i2 = 0; i2 < ijaVar.b.getChildCount(); i2++) {
+            View childAt = ijaVar.b.getChildAt(i2);
+            if (childAt != ijaVar.m1 && childAt != ijaVar.r1 && childAt != ijaVar.J1[1] && childAt != ijaVar.t1 && childAt != ijaVar.i1 && childAt != ijaVar.T1 && childAt != ijaVar.l1) {
+                childAt.setTranslationY(f);
+            }
+        }
+        iia iiaVar = ijaVar.w1;
+        ijaVar.k2 = f;
+        int i3 = uiaVar.r0;
+        if (i3 != -1) {
+            if (!z) {
+                f2 = 1.0f - f2;
+            }
+            float f3 = 1.0f - f2;
+            int i4 = uiaVar.s0;
+            ijaVar.g2 = (int) ((i4 * f2) + (i3 * f3));
+            float f4 = ((i3 - i4) * f3) + f;
+            iiaVar.setTranslationY(f4);
+            if (z) {
+                ijaVar.x1.setTranslationY(f4);
+            } else {
+                ijaVar.x1.setTranslationY(f4 + ijaVar.w1.getPaddingTop());
+            }
         } else {
-            f = layoutParams2.width;
+            int i5 = uiaVar.t0;
+            if (i5 != -1) {
+                float f5 = 1.0f - f2;
+                int i6 = uiaVar.u0;
+                ijaVar.g2 = (int) ((i6 * f2) + (i5 * f5));
+                if (!z) {
+                    f5 = f2;
+                }
+                if (z) {
+                    iiaVar.setTranslationY(f - ((i5 - i6) * f2));
+                } else {
+                    iiaVar.setTranslationY(((i6 - i5) * f5) + f);
+                }
+            }
         }
-        ev8Var.setTranslationX(f);
-        super.onMeasure(i, i2);
+        ijaVar.w1.setTopGlowOffset((int) (ijaVar.g2 + ijaVar.k2));
+        ijaVar.h1.setTranslationY(ijaVar.g2 + ijaVar.k2);
+        ijaVar.H1.setTranslationY(ijaVar.g2 + ijaVar.k2);
+        ijaVar.i1.invalidate();
+        ijaVar.D0 = ijaVar.k2;
+        ijaVar.c.invalidate();
+        ijaVar.O0();
+        uiaVar.invalidate();
+    }
+
+    @Override
+    public final void f() {
+        ija ijaVar = this.x.w0;
+        nia niaVar = ijaVar.j1;
+        if (niaVar == null || !niaVar.o()) {
+            Typeface typeface = gl.a;
+        }
+        ijaVar.i2 = false;
+        int i = ijaVar.g2;
+        ijaVar.h2 = i;
+        ijaVar.w1.setTopGlowOffset(i);
+        ijaVar.h1.setTranslationY(ijaVar.g2);
+        ijaVar.H1.setTranslationY(ijaVar.g2);
+        ijaVar.w1.setTranslationY(0.0f);
+        ijaVar.x1.setTranslationY(0.0f);
+        ijaVar.O0();
+    }
+
+    @Override
+    public final void g(boolean z) {
+        uia uiaVar = this.x;
+        ija ijaVar = uiaVar.w0;
+        int i = ijaVar.h2;
+        int i2 = ijaVar.g2;
+        if (i != i2) {
+            uiaVar.r0 = i;
+            uiaVar.s0 = i2;
+            ijaVar.i2 = true;
+            ijaVar.g2 = i;
+            i2 = i;
+        } else {
+            uiaVar.r0 = -1;
+            i = -1;
+        }
+        int i3 = uiaVar.p0;
+        int i4 = uiaVar.q0;
+        if (i3 != i4) {
+            uiaVar.t0 = 0;
+            uiaVar.u0 = 0;
+            ijaVar.i2 = true;
+            int i5 = i3 - i4;
+            if (!z) {
+                uiaVar.u0 = 0 - i5;
+                i = uiaVar.s0;
+            } else {
+                uiaVar.u0 = i5;
+            }
+            ijaVar.g2 = i;
+            i2 = i;
+        } else {
+            uiaVar.t0 = -1;
+        }
+        ijaVar.w1.setTopGlowOffset((int) (ijaVar.k2 + i2));
+        ijaVar.h1.setTranslationY(ijaVar.k2 + ijaVar.g2);
+        ijaVar.H1.setTranslationY(ijaVar.k2 + ijaVar.g2);
+        uiaVar.invalidate();
     }
 }

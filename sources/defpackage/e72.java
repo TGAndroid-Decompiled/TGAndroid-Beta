@@ -1,5 +1,5 @@
 package defpackage;
-public final class e72 implements phc {
+public final class e72 implements shc {
     public final byte a;
     public final b82 b;
     public final int c;
@@ -17,10 +17,10 @@ public final class e72 implements phc {
         b82 b82Var = this.b;
         switch (b) {
             case 0:
-                b82Var.v0(i, (ll8) obj);
+                b82Var.v0(i, (ol8) obj);
                 return;
             default:
-                b82Var.v0(i, new ql8((String) obj));
+                b82Var.v0(i, new tl8((String) obj));
                 return;
         }
     }

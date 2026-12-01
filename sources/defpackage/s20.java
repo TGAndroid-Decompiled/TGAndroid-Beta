@@ -28,7 +28,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.LaunchActivity;
-public final class s20 extends yx0 implements gr7, qr3 {
+public final class s20 extends yx0 implements jr7, rr3 {
     public static s20 O2;
     public static final float[] P2 = {0.5f, 1.0f, 1.2f, 1.5f, 1.7f, 2.0f};
     public final y10 A1;
@@ -45,15 +45,15 @@ public final class s20 extends yx0 implements gr7, qr3 {
     public long F2;
     public final boolean G1;
     public float G2;
-    public final q76 H1;
+    public final r76 H1;
     public final f20 H2;
     public final k20 I1;
     public ValueAnimator I2;
-    public final ara J1;
+    public final dra J1;
     public int J2;
     public final r7 K1;
     public boolean K2;
-    public final uta L1;
+    public final xta L1;
     public int L2;
     public final v7 M1;
     public int M2;
@@ -67,14 +67,14 @@ public final class s20 extends yx0 implements gr7, qr3 {
     public final a8 T1;
     public final a8 U1;
     public final ImageView V1;
-    public final yj8 W1;
+    public final ak8 W1;
     public final v10 X1;
     public final ne0 Y1;
     public final r7 Z1;
     public final r7 a2;
     public boolean b2;
     public final View[] c2;
-    public final qua d2;
+    public final tua d2;
     public long e2;
     public boolean f2;
     public boolean g2;
@@ -91,8 +91,8 @@ public final class s20 extends yx0 implements gr7, qr3 {
     public boolean m1;
     public ArrayList m2;
     public final a20 n1;
-    public z77 n2;
-    public final a86 o1;
+    public a87 n2;
+    public final b86 o1;
     public boolean o2;
     public final r20 p1;
     public int p2;
@@ -108,7 +108,7 @@ public final class s20 extends yx0 implements gr7, qr3 {
     public final int u2;
     public final o51 v1;
     public final LaunchActivity v2;
-    public final nx5 w1;
+    public final ox5 w1;
     public int w2;
     public final i20 x1;
     public float x2;
@@ -117,8 +117,8 @@ public final class s20 extends yx0 implements gr7, qr3 {
     public final x10 z1;
     public long z2;
 
-    public s20(Activity activity, final vsb vsbVar) {
-        super(1, vsbVar, (Context) activity, true);
+    public s20(Activity activity, final ysb ysbVar) {
+        super(1, ysbVar, (Context) activity, true);
         int i;
         boolean z;
         r6 r6Var;
@@ -139,48 +139,48 @@ public final class s20 extends yx0 implements gr7, qr3 {
         this.H2 = new f20(this);
         this.n = true;
         G();
-        z77 z77Var = MediaController.z().v0;
-        if (z77Var != null) {
-            i = z77Var.K1;
+        a87 a87Var = MediaController.z().v0;
+        if (a87Var != null) {
+            i = a87Var.K1;
             this.a = i;
         } else {
-            i = yfc.t0;
+            i = bgc.t0;
             this.a = i;
         }
         this.v2 = (LaunchActivity) activity;
-        this.u2 = sr3.q(i).k();
-        kr7.f(this.a).b(this, kr7.f2);
-        kr7.f(this.a).b(this, kr7.g2);
-        kr7.f(this.a).b(this, kr7.h2);
-        kr7.f(this.a).b(this, kr7.e2);
-        kr7.f(this.a).b(this, kr7.Y1);
-        kr7.f(this.a).b(this, kr7.X1);
-        kr7.f(this.a).b(this, kr7.K0);
-        kr7.f(this.a).b(this, kr7.L0);
-        kr7.f(this.a).b(this, kr7.W3);
-        kr7.e().b(this, kr7.M4);
+        this.u2 = tr3.q(i).k();
+        nr7.f(this.a).b(this, nr7.f2);
+        nr7.f(this.a).b(this, nr7.g2);
+        nr7.f(this.a).b(this, nr7.h2);
+        nr7.f(this.a).b(this, nr7.e2);
+        nr7.f(this.a).b(this, nr7.Y1);
+        nr7.f(this.a).b(this, nr7.X1);
+        nr7.f(this.a).b(this, nr7.K0);
+        nr7.f(this.a).b(this, nr7.L0);
+        nr7.f(this.a).b(this, nr7.W3);
+        nr7.e().b(this, nr7.M4);
         g20 g20Var = new g20(this, activity);
         this.b = g20Var;
         g20Var.setWillNotDraw(false);
         ViewGroup viewGroup = this.b;
         int i4 = this.s0;
         viewGroup.setPadding(i4, 0, i4, 0);
-        h20 h20Var = new h20(this, activity, vsbVar, (byte) 0);
+        h20 h20Var = new h20(this, activity, ysbVar, (byte) 0);
         this.i1 = h20Var;
         h20Var.setBackgroundColor(0);
         h20Var.setBackButtonImage(2131231246);
-        int i5 = zsb.Fj;
-        xtb.l(h20Var, 1, i5, vsbVar);
-        xtb.l(h20Var, 3, zsb.Ej, vsbVar);
-        xtb.l(h20Var, 5, i5, vsbVar);
-        xtb.l(h20Var, 6, zsb.Gj, vsbVar);
+        int i5 = ctb.Fj;
+        aub.l(h20Var, 1, i5, ysbVar);
+        aub.l(h20Var, 3, ctb.Ej, ysbVar);
+        aub.l(h20Var, 5, i5, ysbVar);
+        aub.l(h20Var, 6, ctb.Gj, ysbVar);
         h20Var.setOccupyStatusBar(true);
         r6 x = h20Var.x();
-        x.setLayoutParams(rxe.e(-1, -1, 119));
+        x.setLayoutParams(uxe.e(-1, -1, 119));
         View view = new View(activity);
         this.h1 = view;
-        xtb.h(zsb.h5, vsbVar, view);
-        h20Var.addView(view, 0, rxe.e(-1, -1, 119));
+        aub.h(ctb.h5, ysbVar, view);
+        h20Var.addView(view, 0, uxe.e(-1, -1, 119));
         view.setAlpha(0.0f);
         h20Var.setAlpha(0.0f);
         h20Var.setActionBarMenuOnItemClick(new r8(this, (byte) 3));
@@ -190,98 +190,98 @@ public final class s20 extends yx0 implements gr7, qr3 {
         view2.setBackgroundResource(2131231243);
         View view3 = new View(activity);
         this.k1 = view3;
-        xtb.h(zsb.V5, vsbVar, view3);
+        aub.h(ctb.V5, ysbVar, view3);
         v10 v10Var = new v10(this, activity, (byte) 2);
         this.t1 = v10Var;
         i20 i20Var = new i20(this, activity);
         this.x1 = i20Var;
-        v10Var.addView(i20Var, rxe.d(44, 44.0f, 53, 0.0f, 20.0f, 20.0f, 0.0f));
+        v10Var.addView(i20Var, uxe.d(44, 44.0f, 53, 0.0f, 20.0f, 20.0f, 0.0f));
         j20 j20Var = new j20(this, activity, activity, (byte) 0);
         this.y1 = j20Var;
-        v10Var.addView(j20Var, rxe.d(-1, -2.0f, 51, 20.0f, 20.0f, 20.0f, 0.0f));
+        v10Var.addView(j20Var, uxe.d(-1, -2.0f, 51, 20.0f, 20.0f, 20.0f, 0.0f));
         j20 j20Var2 = new j20(this, activity, activity, (byte) 1);
         this.B1 = j20Var2;
-        v10Var.addView(j20Var2, rxe.d(-1, -2.0f, 51, 14.0f, 47.0f, 20.0f, 0.0f));
-        k20 k20Var = new k20(this, activity, vsbVar);
+        v10Var.addView(j20Var2, uxe.d(-1, -2.0f, 51, 14.0f, 47.0f, 20.0f, 0.0f));
+        k20 k20Var = new k20(this, activity, ysbVar);
         this.I1 = k20Var;
         k20Var.setLineWidth(4);
-        k20Var.setDelegate(new qr9(this, (byte) 7));
+        k20Var.setDelegate(new tr9(this, (byte) 7));
         k20Var.setReportChanges(true);
-        v10Var.addView(k20Var, rxe.d(-1, 44.0f, 51, 5.0f, 67.0f, 5.0f, 0.0f));
-        qua quaVar = new qua(new vm4(0.0f));
-        rua ruaVar = new rua();
-        ruaVar.b(750.0f);
-        ruaVar.a(1.0f);
-        quaVar.m = ruaVar;
-        quaVar.b(new s10(this, (byte) 0));
-        this.d2 = quaVar;
-        q76 q76Var = new q76(activity);
-        this.H1 = q76Var;
-        q76Var.setVisibility(4);
-        xtb.h(zsb.Kj, vsbVar, q76Var);
-        q76Var.setProgressColor(zsb.v0(zsb.Mj, this.H0));
-        v10Var.addView(q76Var, rxe.d(-1, 2.0f, 51, 21.0f, 90.0f, 21.0f, 0.0f));
-        ara araVar = new ara(activity);
-        this.J1 = araVar;
-        araVar.setTextSize(12);
-        araVar.l("0:00", false);
-        int i6 = zsb.Jj;
-        xtb.W(araVar, i6, vsbVar);
-        araVar.setImportantForAccessibility(2);
-        v10Var.addView(araVar, rxe.d(100, -2.0f, 51, 20.0f, 98.0f, 0.0f, 0.0f));
+        v10Var.addView(k20Var, uxe.d(-1, 44.0f, 51, 5.0f, 67.0f, 5.0f, 0.0f));
+        tua tuaVar = new tua(new wm4(0.0f));
+        uua uuaVar = new uua();
+        uuaVar.b(750.0f);
+        uuaVar.a(1.0f);
+        tuaVar.m = uuaVar;
+        tuaVar.b(new s10(this, (byte) 0));
+        this.d2 = tuaVar;
+        r76 r76Var = new r76(activity);
+        this.H1 = r76Var;
+        r76Var.setVisibility(4);
+        aub.h(ctb.Kj, ysbVar, r76Var);
+        r76Var.setProgressColor(ctb.v0(ctb.Mj, this.H0));
+        v10Var.addView(r76Var, uxe.d(-1, 2.0f, 51, 21.0f, 90.0f, 21.0f, 0.0f));
+        dra draVar = new dra(activity);
+        this.J1 = draVar;
+        draVar.setTextSize(12);
+        draVar.l("0:00", false);
+        int i6 = ctb.Jj;
+        aub.W(draVar, i6, ysbVar);
+        draVar.setImportantForAccessibility(2);
+        v10Var.addView(draVar, uxe.d(100, -2.0f, 51, 20.0f, 98.0f, 0.0f, 0.0f));
         TextView textView = new TextView(activity);
         this.P1 = textView;
         textView.setTextSize(1, 12.0f);
-        xtb.X(textView, i6, vsbVar);
+        aub.X(textView, i6, ysbVar);
         textView.setGravity(17);
         textView.setImportantForAccessibility(2);
-        v10Var.addView(textView, rxe.d(-2, -2.0f, 53, 0.0f, 96.0f, 20.0f, 0.0f));
-        r7 r7Var = new r7(activity, null, 0, zsb.v0(i6, this.H0), false, vsbVar);
+        v10Var.addView(textView, uxe.d(-2, -2.0f, 53, 0.0f, 96.0f, 20.0f, 0.0f));
+        r7 r7Var = new r7(activity, null, 0, ctb.v0(i6, this.H0), false, ysbVar);
         this.K1 = r7Var;
         r7Var.setLongClickEnabled(false);
         r7Var.setShowSubmenuByMove(false);
         r7Var.setAdditionalYOffset(-gl.M(224.0f));
-        r7Var.setContentDescription(ue6.M0(2131754800, null));
+        r7Var.setContentDescription(ve6.M0(2131754800, null));
         r7Var.setDelegate(new f10(this, (byte) 0));
-        uta utaVar = new uta();
-        this.L1 = utaVar;
-        r7Var.setIcon(utaVar);
+        xta xtaVar = new xta();
+        this.L1 = xtaVar;
+        r7Var.setIcon(xtaVar);
         float[] fArr = {1.0f, 1.5f, 2.0f};
-        v7 v7Var = new v7(getContext(), vsbVar);
+        v7 v7Var = new v7(getContext(), ysbVar);
         this.M1 = v7Var;
         v7Var.setRoundRadiusDp(6.0f);
         v7Var.setDrawShadow(true);
         v7Var.setOnValueChange(new g10(this, (byte) 0));
-        a8VarArr[0] = r7Var.e(0, 2131232381, ue6.M0(2131744915, null));
-        a8VarArr[1] = r7Var.e(1, 2131232380, ue6.M0(2131744916, null));
-        a8VarArr[2] = r7Var.e(2, 2131232379, ue6.M0(2131744917, null));
-        a8VarArr[3] = r7Var.e(3, 2131232378, ue6.M0(2131744919, null));
-        a8VarArr[4] = r7Var.e(4, 2131232383, ue6.M0(2131744913, null));
-        a8VarArr[5] = r7Var.e(5, 2131232382, ue6.M0(2131744914, null));
+        a8VarArr[0] = r7Var.e(0, 2131232381, ve6.M0(2131744915, null));
+        a8VarArr[1] = r7Var.e(1, 2131232380, ve6.M0(2131744916, null));
+        a8VarArr[2] = r7Var.e(2, 2131232379, ve6.M0(2131744917, null));
+        a8VarArr[3] = r7Var.e(3, 2131232378, ve6.M0(2131744919, null));
+        a8VarArr[4] = r7Var.e(4, 2131232383, ve6.M0(2131744913, null));
+        a8VarArr[5] = r7Var.e(5, 2131232382, ve6.M0(2131744914, null));
         if (gl.p >= 3.0f) {
             r7Var.setPadding(0, 1, 0, 0);
         }
         r7Var.setAdditionalXOffset(gl.M(8.0f));
         r7Var.setAdditionalYOffset(-gl.M(400.0f));
         r7Var.setShowedFromBottom(true);
-        v10Var.addView(r7Var, rxe.d(36, 36.0f, 53, 0.0f, 86.0f, 20.0f, 0.0f));
+        v10Var.addView(r7Var, uxe.d(36, 36.0f, 53, 0.0f, 86.0f, 20.0f, 0.0f));
         r7Var.setOnClickListener(new t(this, fArr, (byte) 19));
-        r7Var.setOnLongClickListener(new v0(this, vsbVar, (byte) 1));
+        r7Var.setOnLongClickListener(new v0(this, ysbVar, (byte) 1));
         Q0(false);
         v10 v10Var2 = new v10(this, activity, (byte) 0);
-        v10Var.addView(v10Var2, rxe.d(-1, 66.0f, 51, 0.0f, 111.0f, 0.0f, 0.0f));
-        r7 r7Var2 = new r7(activity, null, 0, 0, false, vsbVar);
+        v10Var.addView(v10Var2, uxe.d(-1, 66.0f, 51, 0.0f, 111.0f, 0.0f, 0.0f));
+        r7 r7Var2 = new r7(activity, null, 0, 0, false, ysbVar);
         this.Q1 = r7Var2;
         viewArr[0] = r7Var2;
         r7Var2.setLongClickEnabled(false);
         r7Var2.setShowSubmenuByMove(false);
         r7Var2.setAdditionalYOffset(-gl.M(166.0f));
-        int i7 = zsb.i6;
-        rf0 f0 = zsb.f0(zsb.v0(i7, this.H0), 1, gl.M(18.0f));
-        ttb M = xtb.M(i7);
+        int i7 = ctb.i6;
+        rf0 f0 = ctb.f0(ctb.v0(i7, this.H0), 1, gl.M(18.0f));
+        wtb M = aub.M(i7);
         r7Var2.setBackground(f0);
-        xtb.j(r7Var2, f0, null, M, vsbVar);
-        v10Var2.addView(r7Var2, rxe.e(48, 48, 51));
+        aub.j(r7Var2, f0, null, M, ysbVar);
+        v10Var2.addView(r7Var2, uxe.e(48, 48, 51));
         r7Var2.setOnClickListener(new View.OnClickListener(this) {
             public final s20 b;
 
@@ -300,35 +300,35 @@ public final class s20 extends yx0 implements gr7, qr3 {
                         return;
                     default:
                         z10 z10Var = s20Var.F1;
-                        z77 z77Var2 = MediaController.z().v0;
-                        if (z77Var2 != null) {
+                        a87 a87Var2 = MediaController.z().v0;
+                        if (a87Var2 != null) {
                             boolean z3 = true;
-                            hx5 J = hx5.J(s20Var.c, s20Var.H0, view4, true);
-                            hx5 y0 = s20Var.y0(J, z77Var2);
+                            ix5 J = ix5.J(s20Var.c, s20Var.H0, view4, true);
+                            ix5 y0 = s20Var.y0(J, a87Var2);
                             if (!s20Var.D0()) {
-                                J.l(2131232398, ue6.M0(2131753901, null), new m10(J, y0, (byte) 0), !s20Var.o2);
+                                J.l(2131232398, ve6.M0(2131753901, null), new m10(J, y0, (byte) 0), !s20Var.o2);
                                 if (!s20Var.o2 && J.B() != null) {
                                     J.B().setRightIcon(2131232067);
                                 }
                                 J.k();
                             }
-                            J.l(2131232173, ue6.M0(2131750539, null), new n10(s20Var, J, (byte) 0), !s20Var.o2);
-                            J.l(2131232373, ue6.M0(2131745179, null), new n10(s20Var, J, (byte) 1), !s20Var.o2);
-                            if (z77Var2.e1() <= 0) {
+                            J.l(2131232173, ve6.M0(2131750539, null), new n10(s20Var, J, (byte) 0), !s20Var.o2);
+                            J.l(2131232373, ve6.M0(2131745179, null), new n10(s20Var, J, (byte) 1), !s20Var.o2);
+                            if (a87Var2.e1() <= 0) {
                                 z3 = false;
                             }
-                            J.l(2131232232, ue6.M0(2131745062, null), new n10(s20Var, J, (byte) 2), z3);
+                            J.l(2131232232, ve6.M0(2131745062, null), new n10(s20Var, J, (byte) 2), z3);
                             if (s20Var.G1) {
                                 a8 a8Var = new a8(0, J.d, J.e, false, false);
                                 J.c(a8Var);
                                 s20Var.E1 = a8Var;
-                                a8Var.j(ue6.M0(2131743236, null), 2131231919, null);
+                                a8Var.j(ve6.M0(2131743236, null), 2131231919, null);
                                 s20Var.E1.setOnClickListener(new t(s20Var, J, (byte) 20));
                                 gl.C2(z10Var);
-                                s20Var.E1.addView(z10Var, 0, rxe.c(-1.0f, -1));
+                                s20Var.E1.addView(z10Var, 0, uxe.c(-1.0f, -1));
                                 s20Var.updateColors();
                             }
-                            J.m(2131232116, new n10(s20Var, J, (byte) 3), ue6.M0(2131746364, null), s20Var.D0(), true);
+                            J.m(2131232116, new n10(s20Var, J, (byte) 3), ve6.M0(2131746364, null), s20Var.D0(), true);
                             J.a0(gl.M(64.0f));
                             J.c0();
                             return;
@@ -337,16 +337,16 @@ public final class s20 extends yx0 implements gr7, qr3 {
                 }
             }
         });
-        this.R1 = r7Var2.e(3, 2131232575, ue6.M0(2131745992, null));
-        this.S1 = r7Var2.e(4, 2131232574, ue6.M0(2131745995, null));
+        this.R1 = r7Var2.e(3, 2131232575, ve6.M0(2131745992, null));
+        this.S1 = r7Var2.e(4, 2131232574, ve6.M0(2131745995, null));
         r7Var2.a(-1).getLayoutParams().height = gl.M(4.0f);
-        this.T1 = r7Var2.e(2, 2131232576, ue6.M0(2131745042, null));
+        this.T1 = r7Var2.e(2, 2131232576, ve6.M0(2131745042, null));
         r7Var2.a(-1).getLayoutParams().height = gl.M(4.0f);
-        this.U1 = r7Var2.e(1, 2131232570, ue6.M0(2131745746, null));
+        this.U1 = r7Var2.e(1, 2131232570, ve6.M0(2131745746, null));
         r7Var2.setShowedFromBottom(true);
         r7Var2.setDelegate(new f10(this, (byte) 1));
-        int i8 = zsb.Nj;
-        int v0 = zsb.v0(i8, this.H0);
+        int i8 = ctb.Nj;
+        int v0 = ctb.v0(i8, this.H0);
         float scaledTouchSlop = ViewConfiguration.get(activity).getScaledTouchSlop();
         x10 x10Var = new x10(this, activity, scaledTouchSlop);
         this.z1 = x10Var;
@@ -357,26 +357,26 @@ public final class s20 extends yx0 implements gr7, qr3 {
         x10Var.h(v0, "Triangle 3");
         x10Var.h(v0, "Triangle 4");
         x10Var.h(v0, "Rectangle 4");
-        rf0 f02 = zsb.f0(zsb.v0(i7, this.H0), 1, gl.M(22.0f));
-        ttb M2 = xtb.M(i7);
+        rf0 f02 = ctb.f0(ctb.v0(i7, this.H0), 1, gl.M(22.0f));
+        wtb M2 = aub.M(i7);
         x10Var.setBackground(f02);
-        xtb.j(x10Var, f02, null, M2, vsbVar);
-        v10Var2.addView(x10Var, rxe.e(48, 48, 51));
-        x10Var.setContentDescription(ue6.M0(2131754795, null));
+        aub.j(x10Var, f02, null, M2, ysbVar);
+        v10Var2.addView(x10Var, uxe.e(48, 48, 51));
+        x10Var.setContentDescription(ve6.M0(2131754795, null));
         ImageView imageView = new ImageView(activity);
         this.V1 = imageView;
         viewArr[2] = imageView;
         imageView.setScaleType(scaleType);
-        yj8 yj8Var = new yj8(28);
-        this.W1 = yj8Var;
-        imageView.setImageDrawable(yj8Var);
-        yj8Var.a(!MediaController.z().G(), false);
-        xtb.s(imageView, i8, vsbVar, PorterDuff.Mode.MULTIPLY);
-        rf0 f03 = zsb.f0(zsb.v0(i7, this.H0), 1, gl.M(24.0f));
-        ttb M3 = xtb.M(i7);
+        ak8 ak8Var = new ak8(28);
+        this.W1 = ak8Var;
+        imageView.setImageDrawable(ak8Var);
+        ak8Var.a(!MediaController.z().G(), false);
+        aub.s(imageView, i8, ysbVar, PorterDuff.Mode.MULTIPLY);
+        rf0 f03 = ctb.f0(ctb.v0(i7, this.H0), 1, gl.M(24.0f));
+        wtb M3 = aub.M(i7);
         imageView.setBackground(f03);
-        xtb.j(imageView, f03, null, M3, vsbVar);
-        v10Var2.addView(imageView, rxe.e(48, 48, 51));
+        aub.j(imageView, f03, null, M3, ysbVar);
+        v10Var2.addView(imageView, uxe.e(48, 48, 51));
         imageView.setOnClickListener(new i10((byte) 0));
         y10 y10Var = new y10(this, activity, scaledTouchSlop);
         this.A1 = y10Var;
@@ -387,24 +387,24 @@ public final class s20 extends yx0 implements gr7, qr3 {
         y10Var.h(v0, "Triangle 4");
         y10Var.h(v0, "Rectangle 4");
         y10Var.setRotation(180.0f);
-        rf0 f04 = zsb.f0(zsb.v0(i7, this.H0), 1, gl.M(22.0f));
-        ttb M4 = xtb.M(i7);
+        rf0 f04 = ctb.f0(ctb.v0(i7, this.H0), 1, gl.M(22.0f));
+        wtb M4 = aub.M(i7);
         y10Var.setBackground(f04);
-        xtb.j(y10Var, f04, null, M4, vsbVar);
-        v10Var2.addView(y10Var, rxe.e(48, 48, 51));
-        y10Var.setContentDescription(ue6.M0(2131747973, null));
-        r7 r7Var3 = new r7(activity, null, 0, v0, false, vsbVar);
+        aub.j(y10Var, f04, null, M4, ysbVar);
+        v10Var2.addView(y10Var, uxe.e(48, 48, 51));
+        y10Var.setContentDescription(ve6.M0(2131747973, null));
+        r7 r7Var3 = new r7(activity, null, 0, v0, false, ysbVar);
         this.C1 = r7Var3;
         viewArr[4] = r7Var3;
-        gi2 gi2Var = new gi2(activity, 2131231250, vsbVar);
+        gi2 gi2Var = new gi2(activity, 2131231250, ysbVar);
         this.D1 = gi2Var;
         r7Var3.setIcon(gi2Var);
         r7Var3.setLongClickEnabled(false);
         r7Var3.setAdditionalYOffset(-gl.M(197.0f));
-        rf0 f05 = zsb.f0(zsb.v0(i7, this.H0), 1, gl.M(18.0f));
-        ttb M5 = xtb.M(i7);
+        rf0 f05 = ctb.f0(ctb.v0(i7, this.H0), 1, gl.M(18.0f));
+        wtb M5 = aub.M(i7);
         r7Var3.setBackground(f05);
-        xtb.j(r7Var3, f05, null, M5, vsbVar);
+        aub.j(r7Var3, f05, null, M5, ysbVar);
         r7Var3.setOnClickListener(new View.OnClickListener(this) {
             public final s20 b;
 
@@ -423,35 +423,35 @@ public final class s20 extends yx0 implements gr7, qr3 {
                         return;
                     default:
                         z10 z10Var = s20Var.F1;
-                        z77 z77Var2 = MediaController.z().v0;
-                        if (z77Var2 != null) {
+                        a87 a87Var2 = MediaController.z().v0;
+                        if (a87Var2 != null) {
                             boolean z3 = true;
-                            hx5 J = hx5.J(s20Var.c, s20Var.H0, view4, true);
-                            hx5 y0 = s20Var.y0(J, z77Var2);
+                            ix5 J = ix5.J(s20Var.c, s20Var.H0, view4, true);
+                            ix5 y0 = s20Var.y0(J, a87Var2);
                             if (!s20Var.D0()) {
-                                J.l(2131232398, ue6.M0(2131753901, null), new m10(J, y0, (byte) 0), !s20Var.o2);
+                                J.l(2131232398, ve6.M0(2131753901, null), new m10(J, y0, (byte) 0), !s20Var.o2);
                                 if (!s20Var.o2 && J.B() != null) {
                                     J.B().setRightIcon(2131232067);
                                 }
                                 J.k();
                             }
-                            J.l(2131232173, ue6.M0(2131750539, null), new n10(s20Var, J, (byte) 0), !s20Var.o2);
-                            J.l(2131232373, ue6.M0(2131745179, null), new n10(s20Var, J, (byte) 1), !s20Var.o2);
-                            if (z77Var2.e1() <= 0) {
+                            J.l(2131232173, ve6.M0(2131750539, null), new n10(s20Var, J, (byte) 0), !s20Var.o2);
+                            J.l(2131232373, ve6.M0(2131745179, null), new n10(s20Var, J, (byte) 1), !s20Var.o2);
+                            if (a87Var2.e1() <= 0) {
                                 z3 = false;
                             }
-                            J.l(2131232232, ue6.M0(2131745062, null), new n10(s20Var, J, (byte) 2), z3);
+                            J.l(2131232232, ve6.M0(2131745062, null), new n10(s20Var, J, (byte) 2), z3);
                             if (s20Var.G1) {
                                 a8 a8Var = new a8(0, J.d, J.e, false, false);
                                 J.c(a8Var);
                                 s20Var.E1 = a8Var;
-                                a8Var.j(ue6.M0(2131743236, null), 2131231919, null);
+                                a8Var.j(ve6.M0(2131743236, null), 2131231919, null);
                                 s20Var.E1.setOnClickListener(new t(s20Var, J, (byte) 20));
                                 gl.C2(z10Var);
-                                s20Var.E1.addView(z10Var, 0, rxe.c(-1.0f, -1));
+                                s20Var.E1.addView(z10Var, 0, uxe.c(-1.0f, -1));
                                 s20Var.updateColors();
                             }
-                            J.m(2131232116, new n10(s20Var, J, (byte) 3), ue6.M0(2131746364, null), s20Var.D0(), true);
+                            J.m(2131232116, new n10(s20Var, J, (byte) 3), ve6.M0(2131746364, null), s20Var.D0(), true);
                             J.a0(gl.M(64.0f));
                             J.c0();
                             return;
@@ -460,14 +460,14 @@ public final class s20 extends yx0 implements gr7, qr3 {
                 }
             }
         });
-        v10Var2.addView(r7Var3, rxe.e(48, 48, 51));
+        v10Var2.addView(r7Var3, uxe.e(48, 48, 51));
         z10 z10Var = new z10(this, activity, (byte) 0);
         this.F1 = z10Var;
         this.G1 = true;
         try {
             z10Var.setRouteSelector(wd1.c(activity).a());
         } catch (Exception e) {
-            zd4.g(e, true);
+            ae4.g(e, true);
             this.G1 = false;
         }
         this.F1.setVisibility(4);
@@ -477,60 +477,60 @@ public final class s20 extends yx0 implements gr7, qr3 {
         }
         this.C1.setShowedFromBottom(true);
         this.C1.setDelegate(new f10(this, (byte) 2));
-        this.C1.setContentDescription(ue6.M0(2131754834, null));
+        this.C1.setContentDescription(ve6.M0(2131754834, null));
         LinearLayout linearLayout = new LinearLayout(activity);
         this.q1 = linearLayout;
         linearLayout.setOrientation(1);
         linearLayout.setGravity(17);
         int i9 = 8;
         linearLayout.setVisibility(8);
-        this.b.addView(linearLayout, rxe.c(-1.0f, -1));
+        this.b.addView(linearLayout, uxe.c(-1.0f, -1));
         linearLayout.setOnTouchListener(new p8((byte) 15));
         ImageView imageView2 = new ImageView(activity);
         imageView2.setImageResource(2131232449);
-        xtb.s(imageView2, zsb.W5, vsbVar, PorterDuff.Mode.MULTIPLY);
-        linearLayout.addView(imageView2, rxe.o(-2, -2));
+        aub.s(imageView2, ctb.W5, ysbVar, PorterDuff.Mode.MULTIPLY);
+        linearLayout.addView(imageView2, uxe.o(-2, -2));
         TextView textView2 = new TextView(activity);
         this.r1 = textView2;
-        int i10 = zsb.X5;
-        xtb.X(textView2, i10, vsbVar);
+        int i10 = ctb.X5;
+        aub.X(textView2, i10, ysbVar);
         textView2.setGravity(17);
-        textView2.setText(ue6.M0(2131747966, null));
+        textView2.setText(ve6.M0(2131747966, null));
         textView2.setTypeface(gl.o());
         textView2.setTextSize(1, 17.0f);
         textView2.setPadding(gl.M(40.0f), 0, gl.M(40.0f), 0);
-        linearLayout.addView(textView2, rxe.t(-2, -2, 17, 0, 11, 0, 0));
+        linearLayout.addView(textView2, uxe.t(-2, -2, 17, 0, 11, 0, 0));
         TextView textView3 = new TextView(activity);
         this.s1 = textView3;
-        xtb.X(textView3, i10, vsbVar);
+        aub.X(textView3, i10, ysbVar);
         textView3.setGravity(17);
         textView3.setTextSize(1, 15.0f);
         textView3.setPadding(gl.M(40.0f), 0, gl.M(40.0f), 0);
-        linearLayout.addView(textView3, rxe.t(-2, -2, 17, 0, 6, 0, 0));
+        linearLayout.addView(textView3, uxe.t(-2, -2, 17, 0, 6, 0, 0));
         a20 a20Var = new a20(this, activity);
         this.n1 = a20Var;
         a20Var.setClipToPadding(false);
         getContext();
-        a86 a86Var = new a86(1, false);
-        this.o1 = a86Var;
-        a20Var.setLayoutManager(a86Var);
+        b86 b86Var = new b86(1, false);
+        this.o1 = b86Var;
+        a20Var.setLayoutManager(b86Var);
         a20Var.setHorizontalScrollBarEnabled(false);
         a20Var.setVerticalScrollBarEnabled(false);
-        this.b.addView(a20Var, rxe.e(-1, -1, 51));
+        this.b.addView(a20Var, uxe.e(-1, -1, 51));
         r20 r20Var = new r20(this, activity);
         this.p1 = r20Var;
         a20Var.setAdapter(r20Var);
-        xtb.l(a20Var, 21, zsb.A5, vsbVar);
+        aub.l(a20Var, 21, ctb.A5, ysbVar);
         a20Var.setOnItemClickListener(new m5((byte) 1));
         a20Var.setOnItemLongClickListener(new f10(this, (byte) 3));
         a20Var.setOnScrollListener(new y(this, (byte) 5));
-        o51 o51Var = new o51(vsbVar, activity, true);
+        o51 o51Var = new o51(ysbVar, activity, true);
         o51Var.setRoundRadius(24);
         this.u1 = o51Var;
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
         spannableStringBuilder.append((CharSequence) "+ ");
         spannableStringBuilder.setSpan(new zn2(2131231183, 0), 0, 1, 33);
-        spannableStringBuilder.append((CharSequence) ue6.M0(2131753910, null));
+        spannableStringBuilder.append((CharSequence) ve6.M0(2131753910, null));
         o51Var.setText(spannableStringBuilder);
         o51Var.setOnClickListener(new View.OnClickListener(this) {
             public final s20 b;
@@ -542,36 +542,36 @@ public final class s20 extends yx0 implements gr7, qr3 {
             @Override
             public final void onClick(View view4) {
                 byte b = r3;
-                vsb vsbVar2 = vsbVar;
+                ysb ysbVar2 = ysbVar;
                 s20 s20Var = this.b;
                 switch (b) {
                     case 0:
-                        z77 z77Var2 = MediaController.z().v0;
-                        if (z77Var2 != null && s20Var.v2 != null) {
-                            s20Var.G0(z77Var2, true, new jc((byte) 10), false);
+                        a87 a87Var2 = MediaController.z().v0;
+                        if (a87Var2 != null && s20Var.v2 != null) {
+                            s20Var.G0(a87Var2, true, new jc((byte) 10), false);
                             s20Var.J0(true);
-                            et2.u(null, 2131753897, new p31((FrameLayout) s20Var.b, vsbVar2), 2131624187, 36);
+                            et2.u(null, 2131753897, new p31((FrameLayout) s20Var.b, ysbVar2), 2131624187, 36);
                             return;
                         }
                         return;
                     default:
-                        z77 z77Var3 = MediaController.z().v0;
-                        if (z77Var3 != null && s20Var.v2 != null) {
-                            s20Var.G0(z77Var3, false, new jc((byte) 10), false);
+                        a87 a87Var3 = MediaController.z().v0;
+                        if (a87Var3 != null && s20Var.v2 != null) {
+                            s20Var.G0(a87Var3, false, new jc((byte) 10), false);
                             s20Var.J0(false);
-                            et2.u(null, 2131753896, new p31((FrameLayout) s20Var.b, vsbVar2), 2131624052, 36);
+                            et2.u(null, 2131753896, new p31((FrameLayout) s20Var.b, ysbVar2), 2131624052, 36);
                             return;
                         }
                         return;
                 }
             }
         });
-        this.t1.addView(o51Var, rxe.d(-1, 42.0f, 87, 12.0f, 12.0f, 12.0f, 12.0f));
-        o51 o51Var2 = new o51(vsbVar, activity, true);
+        this.t1.addView(o51Var, uxe.d(-1, 42.0f, 87, 12.0f, 12.0f, 12.0f, 12.0f));
+        o51 o51Var2 = new o51(ysbVar, activity, true);
         o51Var2.setRoundRadius(24);
         o51Var2.e();
         this.v1 = o51Var2;
-        o51Var2.setText(ue6.M0(2131753902, null));
+        o51Var2.setText(ve6.M0(2131753902, null));
         o51Var2.setOnClickListener(new View.OnClickListener(this) {
             public final s20 b;
 
@@ -582,31 +582,31 @@ public final class s20 extends yx0 implements gr7, qr3 {
             @Override
             public final void onClick(View view4) {
                 byte b = r3;
-                vsb vsbVar2 = vsbVar;
+                ysb ysbVar2 = ysbVar;
                 s20 s20Var = this.b;
                 switch (b) {
                     case 0:
-                        z77 z77Var2 = MediaController.z().v0;
-                        if (z77Var2 != null && s20Var.v2 != null) {
-                            s20Var.G0(z77Var2, true, new jc((byte) 10), false);
+                        a87 a87Var2 = MediaController.z().v0;
+                        if (a87Var2 != null && s20Var.v2 != null) {
+                            s20Var.G0(a87Var2, true, new jc((byte) 10), false);
                             s20Var.J0(true);
-                            et2.u(null, 2131753897, new p31((FrameLayout) s20Var.b, vsbVar2), 2131624187, 36);
+                            et2.u(null, 2131753897, new p31((FrameLayout) s20Var.b, ysbVar2), 2131624187, 36);
                             return;
                         }
                         return;
                     default:
-                        z77 z77Var3 = MediaController.z().v0;
-                        if (z77Var3 != null && s20Var.v2 != null) {
-                            s20Var.G0(z77Var3, false, new jc((byte) 10), false);
+                        a87 a87Var3 = MediaController.z().v0;
+                        if (a87Var3 != null && s20Var.v2 != null) {
+                            s20Var.G0(a87Var3, false, new jc((byte) 10), false);
                             s20Var.J0(false);
-                            et2.u(null, 2131753896, new p31((FrameLayout) s20Var.b, vsbVar2), 2131624052, 36);
+                            et2.u(null, 2131753896, new p31((FrameLayout) s20Var.b, ysbVar2), 2131624052, 36);
                             return;
                         }
                         return;
                 }
             }
         });
-        this.t1.addView(o51Var2, rxe.d(-1, 42.0f, 87, 12.0f, 12.0f, 12.0f, 12.0f));
+        this.t1.addView(o51Var2, uxe.d(-1, 42.0f, 87, 12.0f, 12.0f, 12.0f, 12.0f));
         ag7 ag7Var = MediaController.z().R0;
         this.l2 = ag7Var;
         if (ag7Var != null) {
@@ -628,16 +628,16 @@ public final class s20 extends yx0 implements gr7, qr3 {
         a.N();
         a.I = new b20(this, (byte) 0);
         this.a2 = a;
-        a.setContentDescription(ue6.M0(2131745556, null));
+        a.setContentDescription(ve6.M0(2131745556, null));
         EditTextBoldCursor searchField = a.getSearchField();
-        searchField.setHint(ue6.M0(2131745556, null));
-        int i11 = zsb.Fj;
-        xtb.X(searchField, i11, vsbVar);
-        xtb.D(searchField, zsb.Jj, vsbVar);
-        xtb.l(searchField, 30, i11, vsbVar);
+        searchField.setHint(ve6.M0(2131745556, null));
+        int i11 = ctb.Fj;
+        aub.X(searchField, i11, ysbVar);
+        aub.D(searchField, ctb.Jj, ysbVar);
+        aub.l(searchField, 30, i11, ysbVar);
         if (z) {
             a20Var.x1();
-            o0(zsb.v0(zsb.a7, vsbVar));
+            o0(ctb.v0(ctb.a7, ysbVar));
             this.i1.setAlpha(1.0f);
             this.h1.setAlpha(0.0f);
             f20 f20Var = this.H2;
@@ -660,18 +660,18 @@ public final class s20 extends yx0 implements gr7, qr3 {
             a20Var.setTranslationY(gl.q.y);
         }
         r20Var.f();
-        this.i1.setTitle(ue6.M0(2131753937, null));
+        this.i1.setTitle(ve6.M0(2131753937, null));
         ag7 ag7Var2 = this.l2;
         if (ag7Var2 != null) {
-            int i12 = (ag7Var2.b > yfc.h(this.a).e() ? 1 : (ag7Var2.b == yfc.h(this.a).e() ? 0 : -1));
+            int i12 = (ag7Var2.b > bgc.h(this.a).e() ? 1 : (ag7Var2.b == bgc.h(this.a).e() ? 0 : -1));
             h20 h20Var3 = this.i1;
             if (i12 == 0) {
-                h20Var3.setTitle(ue6.M0(2131746362, null));
+                h20Var3.setTitle(ve6.M0(2131746362, null));
             } else {
-                h20Var3.setTitle(ue6.a0(null, null, 2131746363, bh3.s(this.l2.b)));
+                h20Var3.setTitle(ve6.a0(null, null, 2131746363, bh3.s(this.l2.b)));
             }
-        } else if (z77Var != null && MediaController.z().D0 == null) {
-            long B0 = z77.B0(z77Var.k);
+        } else if (a87Var != null && MediaController.z().D0 == null) {
+            long B0 = a87.B0(a87Var.k);
             boolean B = bh3.B(B0);
             int i13 = this.a;
             if (B) {
@@ -679,13 +679,13 @@ public final class s20 extends yx0 implements gr7, qr3 {
                 if (a1 != null && (X1 = fg7.s1(this.a).X1(Long.valueOf(a1.user_id))) != null) {
                     this.i1.setTitle(pw2.m(0, X1.first_name, X1.last_name));
                 }
-            } else if (B0 == yfc.h(i13).e()) {
-                int i14 = (z77Var.P1() > 2666000L ? 1 : (z77Var.P1() == 2666000L ? 0 : -1));
+            } else if (B0 == bgc.h(i13).e()) {
+                int i14 = (a87Var.P1() > 2666000L ? 1 : (a87Var.P1() == 2666000L ? 0 : -1));
                 h20 h20Var4 = this.i1;
                 if (i14 == 0) {
-                    h20Var4.setTitle(ue6.M0(2131754237, null));
+                    h20Var4.setTitle(ve6.M0(2131754237, null));
                 } else {
-                    h20Var4.setTitle(ue6.M0(2131745621, null));
+                    h20Var4.setTitle(ve6.M0(2131745621, null));
                 }
             } else {
                 boolean D = bh3.D(B0);
@@ -706,9 +706,9 @@ public final class s20 extends yx0 implements gr7, qr3 {
         if (D0()) {
             o51Var.setVisibility(8);
             o51Var2.setVisibility(8);
-            nx5 nx5Var = new nx5(new c20(this, (byte) 0));
-            this.w1 = nx5Var;
-            nx5Var.h(a20Var);
+            ox5 ox5Var = new ox5(new c20(this, (byte) 0));
+            this.w1 = ox5Var;
+            ox5Var.h(a20Var);
         }
         ViewGroup viewGroup2 = this.b;
         v10 v10Var3 = this.t1;
@@ -718,7 +718,7 @@ public final class s20 extends yx0 implements gr7, qr3 {
         } else {
             i2 = 0;
         }
-        viewGroup2.addView(v10Var3, rxe.e(-1, i2 + 179, 83));
+        viewGroup2.addView(v10Var3, uxe.e(-1, i2 + 179, 83));
         this.b.addView(this.k1, new FrameLayout.LayoutParams(-1, gl.f1(), 83));
         FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.t1.getLayoutParams();
         if (!D0() && !this.o2) {
@@ -728,7 +728,7 @@ public final class s20 extends yx0 implements gr7, qr3 {
         }
         layoutParams.height = gl.M(i3 + 179);
         ((FrameLayout.LayoutParams) this.k1.getLayoutParams()).bottomMargin = gl.M(179 + ((D0() || this.o2) ? 0 : 0));
-        this.b.addView(this.j1, rxe.c(3.0f, -1));
+        this.b.addView(this.j1, uxe.c(3.0f, -1));
         this.b.addView(this.i1);
         v10 v10Var4 = new v10(this, activity, (byte) 1);
         this.X1 = v10Var4;
@@ -741,7 +741,7 @@ public final class s20 extends yx0 implements gr7, qr3 {
         ne0Var.setRoundRadius(gl.M(8.0f));
         ne0Var.setScaleX(0.9f);
         ne0Var.setScaleY(0.9f);
-        v10Var4.addView(ne0Var, rxe.d(-1, -1.0f, 51, 30.0f, 30.0f, 30.0f, 30.0f));
+        v10Var4.addView(ne0Var, uxe.d(-1, -1.0f, 51, 30.0f, 30.0f, 30.0f, 30.0f));
         V0(false);
         S0();
         if (this.m1 && r20Var.b() == 0) {
@@ -758,11 +758,11 @@ public final class s20 extends yx0 implements gr7, qr3 {
         return false;
     }
 
-    public static iq5 C0(z77 z77Var) {
+    public static jq5 C0(a87 a87Var) {
         TLRPC.PhotoSize photoSize;
-        TLRPC.Document F0 = z77Var.F0();
+        TLRPC.Document F0 = a87Var.F0();
         if (F0 != null) {
-            photoSize = ud4.x(F0.thumbs, 360, false, null, false);
+            photoSize = vd4.x(F0.thumbs, 360, false, null, false);
         } else {
             photoSize = null;
         }
@@ -770,13 +770,13 @@ public final class s20 extends yx0 implements gr7, qr3 {
             photoSize = null;
         }
         if (photoSize != null) {
-            return iq5.c(photoSize, F0);
+            return jq5.c(photoSize, F0);
         }
-        String u0 = z77Var.u0(true);
+        String u0 = a87Var.u0(true);
         if (u0 == null) {
             return null;
         }
-        return iq5.g(u0);
+        return jq5.g(u0);
     }
 
     @Override
@@ -784,36 +784,36 @@ public final class s20 extends yx0 implements gr7, qr3 {
         return false;
     }
 
-    public final void B0(z77 z77Var) {
+    public final void B0(a87 a87Var) {
         ArrayList u;
         TLRPC.TL_document tL_document;
-        int i = yfc.t0;
+        int i = bgc.t0;
         int i2 = this.a;
         LaunchActivity launchActivity = this.v2;
         if (i != i2) {
             launchActivity.N0(i2);
         }
-        Bundle j = nf4.j(3, "onlySelect", "dialogsType", true);
+        Bundle j = of4.j(3, "onlySelect", "dialogsType", true);
         j.putBoolean("canSelectTopics", true);
         yk3 yk3Var = new yk3(j);
-        if (z77Var.e1() < 0) {
-            if (!(z77Var.F0() instanceof TLRPC.TL_document)) {
+        if (a87Var.e1() < 0) {
+            if (!(a87Var.F0() instanceof TLRPC.TL_document)) {
                 return;
             }
-            tL_document = (TLRPC.TL_document) z77Var.F0();
+            tL_document = (TLRPC.TL_document) a87Var.F0();
             u = null;
         } else {
-            u = nf4.u(z77Var);
+            u = of4.u(a87Var);
             tL_document = null;
         }
-        yk3Var.E2 = new nt(this, u, tL_document, z77Var, (byte) 1);
+        yk3Var.E2 = new nt(this, u, tL_document, a87Var, (byte) 1);
         launchActivity.t0(yk3Var);
         dismiss();
     }
 
     public final boolean D0() {
         ag7 ag7Var = this.l2;
-        if (ag7Var != null && ag7Var.b == yfc.h(this.a).e()) {
+        if (ag7Var != null && ag7Var.b == bgc.h(this.a).e()) {
             return true;
         }
         return false;
@@ -821,20 +821,20 @@ public final class s20 extends yx0 implements gr7, qr3 {
 
     public final void E0(int i) {
         LaunchActivity launchActivity;
-        z77 z77Var = MediaController.z().v0;
-        if (z77Var != null && (launchActivity = this.v2) != null) {
+        a87 a87Var = MediaController.z().v0;
+        if (a87Var != null && (launchActivity = this.v2) != null) {
             if (i == 1) {
-                B0(z77Var);
+                B0(a87Var);
             } else if (i == 2) {
-                K0(z77Var);
+                K0(a87Var);
             } else if (i == 4) {
-                int i2 = yfc.t0;
+                int i2 = bgc.t0;
                 int i3 = this.a;
                 if (i2 != i3) {
                     launchActivity.N0(i3);
                 }
                 Bundle bundle = new Bundle();
-                long B0 = z77.B0(z77Var.k);
+                long B0 = a87.B0(a87Var.k);
                 if (bh3.B(B0)) {
                     bundle.putInt("enc_id", (int) (B0 & 4294967295L));
                 } else if (bh3.D(B0)) {
@@ -847,28 +847,28 @@ public final class s20 extends yx0 implements gr7, qr3 {
                     }
                     bundle.putLong("chat_id", -B0);
                 }
-                bundle.putInt("message_id", z77Var.e1());
-                kr7.f(this.a).k(kr7.s, new Object[0]);
+                bundle.putInt("message_id", a87Var.e1());
+                nr7.f(this.a).k(nr7.s, new Object[0]);
                 launchActivity.u0(new ov1(bundle), false, false);
                 dismiss();
             } else if (i == 5) {
-                F0(z77Var);
+                F0(a87Var);
             } else if (i == 6) {
                 ni2.u().N(MediaController.z().x());
                 this.F1.performClick();
             } else if (i == 7) {
-                G0(z77Var, false, new j10(this, z77Var, (byte) 0), false);
+                G0(a87Var, false, new j10(this, a87Var, (byte) 0), false);
             } else if (i == 8) {
-                i6a i6aVar = new i6a(getContext(), true, null, new l10(this, (byte) 0), null);
-                i6aVar.Y1 = true;
-                i6aVar.Q1 = false;
-                i6aVar.f2.O(true);
-                i6aVar.show();
+                l6a l6aVar = new l6a(getContext(), true, null, new l10(this, (byte) 0), null);
+                l6aVar.Y1 = true;
+                l6aVar.Q1 = false;
+                l6aVar.f2.O(true);
+                l6aVar.show();
             }
         }
     }
 
-    public final void F0(z77 z77Var) {
+    public final void F0(a87 a87Var) {
         String str;
         if (Build.VERSION.SDK_INT <= 28 || r11.b) {
             LaunchActivity launchActivity = this.v2;
@@ -877,21 +877,21 @@ public final class s20 extends yx0 implements gr7, qr3 {
                 return;
             }
         }
-        String C = ud4.C(z77Var.F0());
+        String C = vd4.C(a87Var.F0());
         if (TextUtils.isEmpty(C)) {
-            C = z77Var.S0();
+            C = a87Var.S0();
         }
         String str2 = C;
-        String str3 = z77Var.k.attachPath;
+        String str3 = a87Var.k.attachPath;
         if (str3 != null && str3.length() > 0 && !pp1.t(str3)) {
             str3 = null;
         }
         if (str3 == null || str3.length() == 0) {
-            ud4.H(this.a);
-            str3 = ud4.O(z77Var.k, false, true).toString();
+            vd4.H(this.a);
+            str3 = vd4.O(a87Var.k, false, true).toString();
         }
-        if (z77Var.F0() != null) {
-            str = z77Var.F0().mime_type;
+        if (a87Var.F0() != null) {
+            str = a87Var.F0().mime_type;
         } else {
             str = "";
         }
@@ -900,8 +900,8 @@ public final class s20 extends yx0 implements gr7, qr3 {
         MediaController.g0(str5, this.v2, 3, str2, str4, new l10(this, (byte) 1));
     }
 
-    public final void G0(z77 z77Var, boolean z, Runnable runnable, boolean z2) {
-        TLRPC.Document F0 = z77Var.F0();
+    public final void G0(a87 a87Var, boolean z, Runnable runnable, boolean z2) {
+        TLRPC.Document F0 = a87Var.F0();
         if (F0 == null) {
             return;
         }
@@ -917,7 +917,7 @@ public final class s20 extends yx0 implements gr7, qr3 {
         if (bArr == null) {
             tL_inputDocument.file_reference = new byte[0];
         }
-        ConnectionsManager.getInstance(this.a).sendRequest(tL_account_saveMusic, new p10(this, z2, z77Var, z, runnable, j, F0));
+        ConnectionsManager.getInstance(this.a).sendRequest(tL_account_saveMusic, new p10(this, z2, a87Var, z, runnable, j, F0));
     }
 
     public final boolean H0(boolean r7) {
@@ -926,14 +926,14 @@ public final class s20 extends yx0 implements gr7, qr3 {
 
     public final void I0(a8 a8Var, boolean z) {
         if (z) {
-            int i = zsb.Oj;
-            a8Var.setTextColor(zsb.v0(i, this.H0));
-            a8Var.setIconColor(zsb.v0(i, this.H0));
+            int i = ctb.Oj;
+            a8Var.setTextColor(ctb.v0(i, this.H0));
+            a8Var.setIconColor(ctb.v0(i, this.H0));
             return;
         }
-        int i2 = zsb.E8;
-        a8Var.setTextColor(zsb.v0(i2, this.H0));
-        a8Var.setIconColor(zsb.v0(i2, this.H0));
+        int i2 = ctb.E8;
+        a8Var.setTextColor(ctb.v0(i2, this.H0));
+        a8Var.setIconColor(ctb.v0(i2, this.H0));
     }
 
     public final void J0(final boolean z) {
@@ -1051,8 +1051,8 @@ public final class s20 extends yx0 implements gr7, qr3 {
         o51Var.setVisibility(8);
     }
 
-    public final void K0(defpackage.z77 r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.s20.K0(z77):void");
+    public final void K0(defpackage.a87 r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.s20.K0(a87):void");
     }
 
     @Override
@@ -1082,7 +1082,7 @@ public final class s20 extends yx0 implements gr7, qr3 {
                 i20 i20Var = this.x1;
                 ne0Var.setImageBitmap(i20Var.a[i20Var.b ? 1 : 0].getImageReceiver().n());
                 this.b2 = true;
-                cz9.d(new g10(this, (byte) 1));
+                fz9.d(new g10(this, (byte) 1));
                 v10Var.setVisibility(0);
                 v10Var.animate().alpha(1.0f).setDuration(180L).setListener(new e20(this, (byte) 0)).start();
                 ne0Var.animate().scaleX(1.0f).scaleY(1.0f).setDuration(180L).start();
@@ -1104,30 +1104,30 @@ public final class s20 extends yx0 implements gr7, qr3 {
         }
     }
 
-    public final void M0(t20 t20Var, z77 z77Var) {
+    public final void M0(t20 t20Var, a87 a87Var) {
         boolean z;
-        hx5 J = hx5.J(this.c, this.H0, t20Var, true);
+        ix5 J = ix5.J(this.c, this.H0, t20Var, true);
         int i = 5;
         if (D0()) {
-            J.l(2131232173, ue6.M0(2131750539, null), new o10(this, J, z77Var, (byte) 3), !this.o2);
-            J.l(2131232373, ue6.M0(2131745179, null), new o10(this, J, z77Var, (byte) 4), !this.o2);
-            J.b(2131232116, ue6.M0(2131751555, null), new o10(this, z77Var, J, (byte) 5), true);
+            J.l(2131232173, ve6.M0(2131750539, null), new o10(this, J, a87Var, (byte) 3), !this.o2);
+            J.l(2131232373, ve6.M0(2131745179, null), new o10(this, J, a87Var, (byte) 4), !this.o2);
+            J.b(2131232116, ve6.M0(2131751555, null), new o10(this, a87Var, J, (byte) 5), true);
         } else {
-            J.l(2131232398, ue6.M0(2131753901, null), new m10(J, y0(J, z77Var), (byte) 1), !this.o2);
+            J.l(2131232398, ve6.M0(2131753901, null), new m10(J, y0(J, a87Var), (byte) 1), !this.o2);
             if (!this.o2 && J.B() != null) {
                 J.B().setRightIcon(2131232067);
             }
             J.k();
-            J.l(2131232173, ue6.M0(2131750539, null), new o10(this, J, z77Var, (byte) 6), !this.o2);
-            J.l(2131232371, ue6.M0(2131745179, null), new o10(this, J, z77Var, (byte) 7), !this.o2);
-            if (z77Var.e1() > 0) {
+            J.l(2131232173, ve6.M0(2131750539, null), new o10(this, J, a87Var, (byte) 6), !this.o2);
+            J.l(2131232371, ve6.M0(2131745179, null), new o10(this, J, a87Var, (byte) 7), !this.o2);
+            if (a87Var.e1() > 0) {
                 z = true;
             } else {
                 z = false;
             }
-            J.l(2131232428, ue6.M0(2131745062, null), new j10(this, z77Var, (byte) 1), z);
+            J.l(2131232428, ve6.M0(2131745062, null), new j10(this, a87Var, (byte) 1), z);
         }
-        if (ue6.a0) {
+        if (ve6.a0) {
             i = 3;
         }
         J.Y(i);
@@ -1162,52 +1162,52 @@ public final class s20 extends yx0 implements gr7, qr3 {
     public final ArrayList P() {
         ArrayList arrayList = new ArrayList();
         e10 e10Var = new e10(this, (byte) 0);
-        int i = zsb.Fj;
-        arrayList.add(new ztb(this.i1, 1024, (Class[]) null, (Paint) null, (Drawable[]) null, (ytb) null, i));
-        int i2 = zsb.Jj;
-        arrayList.add(new ztb(this.i1, 67108864, (Class[]) null, (Paint) null, (Drawable[]) null, (ytb) null, i2));
-        arrayList.add(new ztb(this.b, 0, (Class[]) null, (Paint) null, new Drawable[]{this.q0}, (ytb) null, zsb.h5));
-        arrayList.add(new ztb(this.H1, 0, (Class[]) null, (Paint) null, (Drawable[]) null, (ytb) null, zsb.Mj));
-        int i3 = zsb.w7;
+        int i = ctb.Fj;
+        arrayList.add(new cub(this.i1, 1024, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, i));
+        int i2 = ctb.Jj;
+        arrayList.add(new cub(this.i1, 67108864, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, i2));
+        arrayList.add(new cub(this.b, 0, (Class[]) null, (Paint) null, new Drawable[]{this.q0}, (bub) null, ctb.h5));
+        arrayList.add(new cub(this.H1, 0, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, ctb.Mj));
+        int i3 = ctb.w7;
         r7 r7Var = this.K1;
-        arrayList.add(new ztb(r7Var, 262152, (Class[]) null, (Paint) null, (Drawable[]) null, (ytb) null, i3));
-        arrayList.add(new ztb(r7Var, 262152, (Class[]) null, (Paint) null, (Drawable[]) null, (ytb) null, zsb.x7));
-        int i4 = zsb.Nj;
+        arrayList.add(new cub(r7Var, 262152, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, i3));
+        arrayList.add(new cub(r7Var, 262152, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, ctb.x7));
+        int i4 = ctb.Nj;
         r7 r7Var2 = this.Q1;
-        arrayList.add(new ztb(r7Var2, 0, (Class[]) null, (Paint) null, (Drawable[]) null, e10Var, i4));
-        arrayList.add(new ztb(r7Var2, 0, (Class[]) null, (Paint) null, (Drawable[]) null, e10Var, zsb.Oj));
-        int i5 = zsb.E8;
-        arrayList.add(new ztb(r7Var2, 0, (Class[]) null, (Paint) null, (Drawable[]) null, e10Var, i5));
-        int i6 = zsb.G8;
-        arrayList.add(new ztb(r7Var2, 0, (Class[]) null, (Paint) null, (Drawable[]) null, e10Var, i6));
+        arrayList.add(new cub(r7Var2, 0, (Class[]) null, (Paint) null, (Drawable[]) null, e10Var, i4));
+        arrayList.add(new cub(r7Var2, 0, (Class[]) null, (Paint) null, (Drawable[]) null, e10Var, ctb.Oj));
+        int i5 = ctb.E8;
+        arrayList.add(new cub(r7Var2, 0, (Class[]) null, (Paint) null, (Drawable[]) null, e10Var, i5));
+        int i6 = ctb.G8;
+        arrayList.add(new cub(r7Var2, 0, (Class[]) null, (Paint) null, (Drawable[]) null, e10Var, i6));
         r7 r7Var3 = this.C1;
-        arrayList.add(new ztb(r7Var3, 0, (Class[]) null, (Paint) null, (Drawable[]) null, e10Var, i4));
-        arrayList.add(new ztb(r7Var3, 0, (Class[]) null, (Paint) null, (Drawable[]) null, e10Var, i5));
-        arrayList.add(new ztb(r7Var3, 0, (Class[]) null, (Paint) null, (Drawable[]) null, e10Var, i6));
+        arrayList.add(new cub(r7Var3, 0, (Class[]) null, (Paint) null, (Drawable[]) null, e10Var, i4));
+        arrayList.add(new cub(r7Var3, 0, (Class[]) null, (Paint) null, (Drawable[]) null, e10Var, i5));
+        arrayList.add(new cub(r7Var3, 0, (Class[]) null, (Paint) null, (Drawable[]) null, e10Var, i6));
         x10 x10Var = this.z1;
-        arrayList.add(new ztb(x10Var, new o69[]{x10Var.getAnimatedDrawable()}, "Triangle 3", i4));
-        arrayList.add(new ztb(x10Var, new o69[]{x10Var.getAnimatedDrawable()}, "Triangle 4", i4));
-        arrayList.add(new ztb(x10Var, new o69[]{x10Var.getAnimatedDrawable()}, "Rectangle 4", i4));
-        int i7 = zsb.i6;
-        arrayList.add(new ztb(this.z1, 131080, (Class[]) null, (Paint) null, (Drawable[]) null, (ytb) null, i7));
-        arrayList.add(new ztb(this.V1, 131080, (Class[]) null, (Paint) null, (Drawable[]) null, (ytb) null, i7));
+        arrayList.add(new cub(x10Var, new r69[]{x10Var.getAnimatedDrawable()}, "Triangle 3", i4));
+        arrayList.add(new cub(x10Var, new r69[]{x10Var.getAnimatedDrawable()}, "Triangle 4", i4));
+        arrayList.add(new cub(x10Var, new r69[]{x10Var.getAnimatedDrawable()}, "Rectangle 4", i4));
+        int i7 = ctb.i6;
+        arrayList.add(new cub(this.z1, 131080, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, i7));
+        arrayList.add(new cub(this.V1, 131080, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, i7));
         y10 y10Var = this.A1;
-        arrayList.add(new ztb(y10Var, new o69[]{y10Var.getAnimatedDrawable()}, "Triangle 3", i4));
-        arrayList.add(new ztb(y10Var, new o69[]{y10Var.getAnimatedDrawable()}, "Triangle 4", i4));
-        arrayList.add(new ztb(y10Var, new o69[]{y10Var.getAnimatedDrawable()}, "Rectangle 4", i4));
-        arrayList.add(new ztb(this.A1, 131080, (Class[]) null, (Paint) null, (Drawable[]) null, (ytb) null, i7));
-        int i8 = zsb.X5;
-        arrayList.add(new ztb(this.r1, 8, (Class[]) null, (Paint) null, (Drawable[]) null, (ytb) null, i8));
-        arrayList.add(new ztb(this.s1, 8, (Class[]) null, (Paint) null, (Drawable[]) null, (ytb) null, i8));
-        arrayList.add(new ztb(this.H1, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (ytb) null, zsb.c7));
-        arrayList.add(new ztb(this.H1, 2048, (Class[]) null, (Paint) null, (Drawable[]) null, (ytb) null, zsb.h6));
+        arrayList.add(new cub(y10Var, new r69[]{y10Var.getAnimatedDrawable()}, "Triangle 3", i4));
+        arrayList.add(new cub(y10Var, new r69[]{y10Var.getAnimatedDrawable()}, "Triangle 4", i4));
+        arrayList.add(new cub(y10Var, new r69[]{y10Var.getAnimatedDrawable()}, "Rectangle 4", i4));
+        arrayList.add(new cub(this.A1, 131080, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, i7));
+        int i8 = ctb.X5;
+        arrayList.add(new cub(this.r1, 8, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, i8));
+        arrayList.add(new cub(this.s1, 8, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, i8));
+        arrayList.add(new cub(this.H1, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, ctb.c7));
+        arrayList.add(new cub(this.H1, 2048, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, ctb.h6));
         j20 j20Var = this.y1;
-        arrayList.add(new ztb(j20Var.getTextView(), 4, (Class[]) null, (Paint) null, (Drawable[]) null, (ytb) null, i));
-        arrayList.add(new ztb(j20Var.getNextTextView(), 4, (Class[]) null, (Paint) null, (Drawable[]) null, (ytb) null, i));
+        arrayList.add(new cub(j20Var.getTextView(), 4, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, i));
+        arrayList.add(new cub(j20Var.getNextTextView(), 4, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, i));
         j20 j20Var2 = this.B1;
-        arrayList.add(new ztb(j20Var2.getTextView(), 4, (Class[]) null, (Paint) null, (Drawable[]) null, (ytb) null, i2));
-        arrayList.add(new ztb(j20Var2.getNextTextView(), 4, (Class[]) null, (Paint) null, (Drawable[]) null, (ytb) null, i2));
-        arrayList.add(new ztb(this.b, 0, (Class[]) null, (Paint) null, (Drawable[]) null, (ytb) null, zsb.zj));
+        arrayList.add(new cub(j20Var2.getTextView(), 4, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, i2));
+        arrayList.add(new cub(j20Var2.getNextTextView(), 4, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, i2));
+        arrayList.add(new cub(this.b, 0, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, ctb.zj));
         return arrayList;
     }
 
@@ -1229,12 +1229,12 @@ public final class s20 extends yx0 implements gr7, qr3 {
                 if (i < a8VarArr.length) {
                     if (!z2 && A0(f, P2[i])) {
                         a8 a8Var = a8VarArr[i];
-                        int i2 = zsb.Hi;
-                        a8Var.d(zsb.v0(i2, this.H0), zsb.v0(i2, this.H0));
+                        int i2 = ctb.Hi;
+                        a8Var.d(ctb.v0(i2, this.H0), ctb.v0(i2, this.H0));
                     } else {
                         a8 a8Var2 = a8VarArr[i];
-                        int i3 = zsb.E8;
-                        a8Var2.d(zsb.v0(i3, this.H0), zsb.v0(i3, this.H0));
+                        int i3 = ctb.E8;
+                        a8Var2.d(ctb.v0(i3, this.H0), ctb.v0(i3, this.H0));
                     }
                     i++;
                 } else {
@@ -1273,32 +1273,32 @@ public final class s20 extends yx0 implements gr7, qr3 {
         return true;
     }
 
-    public final void R0(defpackage.z77 r12, boolean r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.s20.R0(z77, boolean):void");
+    public final void R0(defpackage.a87 r12, boolean r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.s20.R0(a87, boolean):void");
     }
 
     public final void S0() {
-        int i = sja.O0;
+        int i = vja.O0;
         r7 r7Var = this.Q1;
         if (i != 0 && i != 1) {
             if (i == 2) {
                 r7Var.setIcon(2131232575);
-                int i2 = zsb.Oj;
+                int i2 = ctb.Oj;
                 r7Var.setTag(Integer.valueOf(i2));
-                r7Var.setIconColor(zsb.v0(i2, this.H0));
-                zsb.F1(r7Var.getBackground(), zsb.v0(i2, this.H0) & 436207615, true);
-                r7Var.setContentDescription(ue6.M0(2131754780, null));
+                r7Var.setIconColor(ctb.v0(i2, this.H0));
+                ctb.F1(r7Var.getBackground(), ctb.v0(i2, this.H0) & 436207615, true);
+                r7Var.setContentDescription(ve6.M0(2131754780, null));
                 return;
             }
             return;
         }
-        if (sja.J0) {
+        if (vja.J0) {
             if (i == 0) {
                 r7Var.setIcon(2131232576);
             } else {
                 r7Var.setIcon(2131232573);
             }
-        } else if (sja.K0) {
+        } else if (vja.K0) {
             if (i == 0) {
                 r7Var.setIcon(2131232570);
             } else {
@@ -1307,42 +1307,42 @@ public final class s20 extends yx0 implements gr7, qr3 {
         } else {
             r7Var.setIcon(2131232574);
         }
-        if (i == 0 && !sja.J0 && !sja.K0) {
-            int i3 = zsb.Nj;
+        if (i == 0 && !vja.J0 && !vja.K0) {
+            int i3 = ctb.Nj;
             r7Var.setTag(Integer.valueOf(i3));
-            r7Var.setIconColor(zsb.v0(i3, this.H0));
-            zsb.F1(r7Var.getBackground(), zsb.v0(zsb.i6, this.H0), true);
-            r7Var.setContentDescription(ue6.M0(2131754781, null));
+            r7Var.setIconColor(ctb.v0(i3, this.H0));
+            ctb.F1(r7Var.getBackground(), ctb.v0(ctb.i6, this.H0), true);
+            r7Var.setContentDescription(ve6.M0(2131754781, null));
             return;
         }
-        int i4 = zsb.Oj;
+        int i4 = ctb.Oj;
         r7Var.setTag(Integer.valueOf(i4));
-        r7Var.setIconColor(zsb.v0(i4, this.H0));
-        zsb.F1(r7Var.getBackground(), zsb.v0(i4, this.H0) & 436207615, true);
+        r7Var.setIconColor(ctb.v0(i4, this.H0));
+        ctb.F1(r7Var.getBackground(), ctb.v0(i4, this.H0) & 436207615, true);
         if (i == 0) {
-            if (sja.J0) {
-                r7Var.setContentDescription(ue6.M0(2131745042, null));
+            if (vja.J0) {
+                r7Var.setContentDescription(ve6.M0(2131745042, null));
                 return;
             } else {
-                r7Var.setContentDescription(ue6.M0(2131745746, null));
+                r7Var.setContentDescription(ve6.M0(2131745746, null));
                 return;
             }
         }
-        r7Var.setContentDescription(ue6.M0(2131754782, null));
+        r7Var.setContentDescription(ve6.M0(2131754782, null));
     }
 
     public final void T0() {
         boolean z;
-        I0(this.T1, sja.J0);
-        I0(this.U1, sja.K0);
+        I0(this.T1, vja.J0);
+        I0(this.U1, vja.K0);
         boolean z2 = false;
-        if (sja.O0 == 1) {
+        if (vja.O0 == 1) {
             z = true;
         } else {
             z = false;
         }
         I0(this.S1, z);
-        if (sja.O0 == 2) {
+        if (vja.O0 == 2) {
             z2 = true;
         }
         I0(this.R1, z2);
@@ -1354,16 +1354,16 @@ public final class s20 extends yx0 implements gr7, qr3 {
         int i2;
         int i3;
         if (this.j2) {
-            i = zsb.a7;
+            i = ctb.a7;
         } else {
-            i = zsb.h5;
+            i = ctb.h5;
         }
-        int v02 = zsb.v0(i, this.H0);
+        int v02 = ctb.v0(i, this.H0);
         if (v02 != this.J2) {
             this.J2 = v02;
             o0(v02);
         }
-        int v03 = zsb.v0(zsb.Nj, this.H0);
+        int v03 = ctb.v0(ctb.Nj, this.H0);
         x10 x10Var = this.z1;
         if (x10Var != null) {
             x10Var.h(v03, "Triangle 3");
@@ -1378,27 +1378,27 @@ public final class s20 extends yx0 implements gr7, qr3 {
         }
         k20 k20Var = this.I1;
         if (k20Var != null) {
-            k20Var.setOuterColor(zsb.v0(zsb.Mj, this.H0));
+            k20Var.setOuterColor(ctb.v0(ctb.Mj, this.H0));
         }
         boolean z = false;
         r7 r7Var = this.K1;
         if (r7Var != null) {
             float f = MediaController.z().r0;
             if (!A0(f, 1.0f)) {
-                i2 = zsb.Hi;
+                i2 = ctb.Hi;
             } else {
-                i2 = zsb.x7;
+                i2 = ctb.x7;
             }
-            int v04 = zsb.v0(i2, this.H0);
-            uta utaVar = this.L1;
-            if (utaVar != null) {
-                utaVar.a.u(v04);
-                Paint paint = utaVar.b;
+            int v04 = ctb.v0(i2, this.H0);
+            xta xtaVar = this.L1;
+            if (xtaVar != null) {
+                xtaVar.a.u(v04);
+                Paint paint = xtaVar.b;
                 if (paint != null) {
                     paint.setColor(v04);
                 }
             }
-            zsb.F1(r7Var.getBackground(), v04 & 436207615, true);
+            ctb.F1(r7Var.getBackground(), v04 & 436207615, true);
             int i4 = 0;
             while (true) {
                 a8[] a8VarArr = this.O1;
@@ -1407,11 +1407,11 @@ public final class s20 extends yx0 implements gr7, qr3 {
                 }
                 if (a8VarArr[i4] != null) {
                     if (A0(f, P2[i4])) {
-                        i3 = zsb.Hi;
+                        i3 = ctb.Hi;
                     } else {
-                        i3 = zsb.E8;
+                        i3 = ctb.E8;
                     }
-                    int v05 = zsb.v0(i3, this.H0);
+                    int v05 = ctb.v0(i3, this.H0);
                     a8VarArr[i4].d(v05, v05);
                 }
                 i4++;
@@ -1423,15 +1423,15 @@ public final class s20 extends yx0 implements gr7, qr3 {
             if (z10Var != null && z10Var.b()) {
                 z = true;
             }
-            int v06 = zsb.v0(zsb.E8, this.H0);
-            int v07 = zsb.v0(zsb.F8, this.H0);
-            int i5 = zsb.Fi;
-            a8Var.e(v06, v07, zsb.v0(i5, this.H0), z);
+            int v06 = ctb.v0(ctb.E8, this.H0);
+            int v07 = ctb.v0(ctb.F8, this.H0);
+            int i5 = ctb.Fi;
+            a8Var.e(v06, v07, ctb.v0(i5, this.H0), z);
             a8 a8Var2 = this.E1;
             if (z10Var != null && z10Var.b()) {
-                v0 = zsb.p1(0.1f, zsb.v0(i5, this.H0));
+                v0 = ctb.p1(0.1f, ctb.v0(i5, this.H0));
             } else {
-                v0 = zsb.v0(zsb.i6, this.H0);
+                v0 = ctb.v0(ctb.i6, this.H0);
             }
             a8Var2.setSelectorColor(v0);
         }
@@ -1455,64 +1455,64 @@ public final class s20 extends yx0 implements gr7, qr3 {
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         boolean z;
         t20 t20Var;
-        z77 messageObject;
+        a87 messageObject;
         t20 t20Var2;
-        z77 messageObject2;
-        z77 z77Var;
-        int i3 = kr7.h2;
-        int i4 = kr7.f2;
-        int i5 = kr7.g2;
+        a87 messageObject2;
+        a87 a87Var;
+        int i3 = nr7.h2;
+        int i4 = nr7.f2;
+        int i5 = nr7.g2;
         a20 a20Var = this.n1;
         int i6 = 0;
         if (i != i3 && i != i5 && i != i4) {
-            if (i == kr7.e2) {
-                z77 z77Var2 = MediaController.z().v0;
-                if (z77Var2 != null && z77Var2.I3()) {
-                    R0(z77Var2, false);
+            if (i == nr7.e2) {
+                a87 a87Var2 = MediaController.z().v0;
+                if (a87Var2 != null && a87Var2.I3()) {
+                    R0(a87Var2, false);
                     return;
                 }
                 return;
-            } else if (i == kr7.M4) {
+            } else if (i == nr7.M4) {
                 Q0(true);
                 return;
             } else {
-                int i7 = kr7.K0;
+                int i7 = nr7.K0;
                 r20 r20Var = this.p1;
                 if (i == i7) {
                     this.l2 = MediaController.z().R0;
                     this.m2 = MediaController.z().S0;
                     r20Var.f();
                     return;
-                } else if (i == kr7.L0) {
+                } else if (i == nr7.L0) {
                     this.l2 = MediaController.z().R0;
                     this.m2 = MediaController.z().S0;
                     r20Var.f();
-                    if (sja.K0) {
+                    if (vja.K0) {
                         a20Var.G0();
                         int intValue = ((Integer) objArr[0]).intValue();
-                        a86 a86Var = this.o1;
-                        a86Var.K0();
-                        int M0 = a86Var.M0();
+                        b86 b86Var = this.o1;
+                        b86Var.K0();
+                        int M0 = b86Var.M0();
                         if (M0 != -1) {
-                            View m = a86Var.m(M0);
+                            View m = b86Var.m(M0);
                             if (m != null) {
                                 i6 = m.getTop();
                             }
-                            a86Var.g1(M0 + intValue, i6);
+                            b86Var.g1(M0 + intValue, i6);
                             return;
                         }
                         return;
                     }
                     return;
-                } else if (i == kr7.Y1) {
+                } else if (i == nr7.Y1) {
                     if (((String) objArr[0]).equals(this.q2)) {
                         V0(false);
                         this.f2 = true;
                         return;
                     }
                     return;
-                } else if (i == kr7.X1) {
-                    if (((String) objArr[0]).equals(this.q2) && (z77Var = MediaController.z().v0) != null) {
+                } else if (i == nr7.X1) {
+                    if (((String) objArr[0]).equals(this.q2) && (a87Var = MediaController.z().v0) != null) {
                         Long l = (Long) objArr[1];
                         Long l2 = (Long) objArr[2];
                         float f = 1.0f;
@@ -1520,7 +1520,7 @@ public final class s20 extends yx0 implements gr7, qr3 {
                             long elapsedRealtime = SystemClock.elapsedRealtime();
                             if (Math.abs(elapsedRealtime - this.e2) >= 500) {
                                 if (MediaController.z().m0) {
-                                    f = ud4.H(this.a).u(this.q2, z77Var.b0);
+                                    f = vd4.H(this.a).u(this.q2, a87Var.b0);
                                 }
                                 this.e2 = elapsedRealtime;
                             } else {
@@ -1528,15 +1528,15 @@ public final class s20 extends yx0 implements gr7, qr3 {
                             }
                         }
                         if (f != -1.0f) {
-                            qua quaVar = this.d2;
-                            quaVar.m.i = f * 1000.0f;
-                            quaVar.h();
+                            tua tuaVar = this.d2;
+                            tuaVar.m.i = f * 1000.0f;
+                            tuaVar.h();
                             return;
                         }
                         return;
                     }
                     return;
-                } else if (i == kr7.W3) {
+                } else if (i == nr7.W3) {
                     V0(false);
                     return;
                 } else {
@@ -1551,11 +1551,11 @@ public final class s20 extends yx0 implements gr7, qr3 {
         }
         V0(z);
         if (i != i4 && i != i5) {
-            if (((z77) objArr[0]).T == 0) {
+            if (((a87) objArr[0]).T == 0) {
                 int childCount = a20Var.getChildCount();
                 for (int i8 = 0; i8 < childCount; i8++) {
                     View childAt = a20Var.getChildAt(i8);
-                    if ((childAt instanceof t20) && (messageObject2 = (t20Var2 = (t20) childAt).getMessageObject()) != null && (z77.Q4(messageObject2.k) || messageObject2.I3())) {
+                    if ((childAt instanceof t20) && (messageObject2 = (t20Var2 = (t20) childAt).getMessageObject()) != null && (a87.Q4(messageObject2.k) || messageObject2.I3())) {
                         t20Var2.b(false, true);
                     }
                 }
@@ -1566,7 +1566,7 @@ public final class s20 extends yx0 implements gr7, qr3 {
             int childCount2 = a20Var.getChildCount();
             for (int i9 = 0; i9 < childCount2; i9++) {
                 View childAt2 = a20Var.getChildAt(i9);
-                if ((childAt2 instanceof t20) && (messageObject = (t20Var = (t20) childAt2).getMessageObject()) != null && (z77.Q4(messageObject.k) || messageObject.I3())) {
+                if ((childAt2 instanceof t20) && (messageObject = (t20Var = (t20) childAt2).getMessageObject()) != null && (a87.Q4(messageObject.k) || messageObject.I3())) {
                     t20Var.b(false, true);
                 }
             }
@@ -1591,17 +1591,17 @@ public final class s20 extends yx0 implements gr7, qr3 {
     @Override
     public final void dismiss() {
         super.dismiss();
-        kr7.f(this.a).n(this, kr7.f2);
-        kr7.f(this.a).n(this, kr7.g2);
-        kr7.f(this.a).n(this, kr7.h2);
-        kr7.f(this.a).n(this, kr7.e2);
-        kr7.f(this.a).n(this, kr7.Y1);
-        kr7.f(this.a).n(this, kr7.X1);
-        kr7.f(this.a).n(this, kr7.K0);
-        kr7.f(this.a).n(this, kr7.L0);
-        kr7.f(this.a).n(this, kr7.W3);
-        kr7.e().n(this, kr7.M4);
-        sr3.q(this.a).v(this);
+        nr7.f(this.a).n(this, nr7.f2);
+        nr7.f(this.a).n(this, nr7.g2);
+        nr7.f(this.a).n(this, nr7.h2);
+        nr7.f(this.a).n(this, nr7.e2);
+        nr7.f(this.a).n(this, nr7.Y1);
+        nr7.f(this.a).n(this, nr7.X1);
+        nr7.f(this.a).n(this, nr7.K0);
+        nr7.f(this.a).n(this, nr7.L0);
+        nr7.f(this.a).n(this, nr7.W3);
+        nr7.e().n(this, nr7.M4);
+        tr3.q(this.a).v(this);
         if (O2 == this) {
             O2 = null;
         }
@@ -1637,17 +1637,17 @@ public final class s20 extends yx0 implements gr7, qr3 {
                 z0();
             }
         } catch (Exception e) {
-            zd4.g(e, true);
+            ae4.g(e, true);
         }
         try {
             U0();
         } catch (Exception e2) {
-            zd4.g(e2, true);
+            ae4.g(e2, true);
         }
         try {
             float f = this.C2;
             if (f >= 0.0f) {
-                if (f <= 0.5f && yn2.h(zsb.v0(zsb.h5, this.H0)) > 0.699999988079071d) {
+                if (f <= 0.5f && yn2.h(ctb.v0(ctb.h5, this.H0)) > 0.699999988079071d) {
                     z = true;
                 } else {
                     z = false;
@@ -1658,7 +1658,7 @@ public final class s20 extends yx0 implements gr7, qr3 {
                 }
             }
         } catch (Exception e3) {
-            zd4.g(e3, true);
+            ae4.g(e3, true);
         }
     }
 
@@ -1687,34 +1687,34 @@ public final class s20 extends yx0 implements gr7, qr3 {
         r7 r7Var = this.K1;
         if (r7Var != null) {
             if (!A0(MediaController.z().r0, 1.0f)) {
-                i = zsb.Hi;
+                i = ctb.Hi;
             } else {
-                i = zsb.x7;
+                i = ctb.x7;
             }
-            int v02 = zsb.v0(i, this.H0);
-            uta utaVar = this.L1;
-            if (utaVar != null) {
-                utaVar.a.u(v02);
-                Paint paint = utaVar.b;
+            int v02 = ctb.v0(i, this.H0);
+            xta xtaVar = this.L1;
+            if (xtaVar != null) {
+                xtaVar.a.u(v02);
+                Paint paint = xtaVar.b;
                 if (paint != null) {
                     paint.setColor(v02);
                 }
             }
-            r7Var.setBackground(zsb.f0(v02 & 436207615, 1, gl.M(14.0f)));
+            r7Var.setBackground(ctb.f0(v02 & 436207615, 1, gl.M(14.0f)));
         }
         a8 a8Var = this.E1;
         if (a8Var != null) {
             z10 z10Var = this.F1;
             z = (z10Var == null || !z10Var.b()) ? false : false;
-            int v03 = zsb.v0(zsb.E8, this.H0);
-            int v04 = zsb.v0(zsb.F8, this.H0);
-            int i2 = zsb.Fi;
-            a8Var.e(v03, v04, zsb.v0(i2, this.H0), z);
+            int v03 = ctb.v0(ctb.E8, this.H0);
+            int v04 = ctb.v0(ctb.F8, this.H0);
+            int i2 = ctb.Fi;
+            a8Var.e(v03, v04, ctb.v0(i2, this.H0), z);
             a8 a8Var2 = this.E1;
             if (z10Var != null && z10Var.b()) {
-                v0 = zsb.p1(0.1f, zsb.v0(i2, this.H0));
+                v0 = ctb.p1(0.1f, ctb.v0(i2, this.H0));
             } else {
-                v0 = zsb.v0(zsb.i6, this.H0);
+                v0 = ctb.v0(ctb.i6, this.H0);
             }
             a8Var2.setSelectorColor(v0);
         }
@@ -1722,45 +1722,45 @@ public final class s20 extends yx0 implements gr7, qr3 {
 
     @Override
     public final void y(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(zsb.d7));
-        hashSet.add(Integer.valueOf(zsb.Ij));
-        hashSet.add(Integer.valueOf(zsb.Mj));
-        hashSet.add(Integer.valueOf(zsb.Lj));
-        hashSet.add(Integer.valueOf(zsb.Zd));
-        hashSet.add(Integer.valueOf(zsb.ae));
-        hashSet.add(Integer.valueOf(zsb.z6));
-        hashSet.add(Integer.valueOf(zsb.md));
-        hashSet.add(Integer.valueOf(zsb.ld));
-        hashSet.add(Integer.valueOf(zsb.af));
-        hashSet.add(Integer.valueOf(zsb.Ec));
-        hashSet.add(Integer.valueOf(zsb.Ze));
+        hashSet.add(Integer.valueOf(ctb.d7));
+        hashSet.add(Integer.valueOf(ctb.Ij));
+        hashSet.add(Integer.valueOf(ctb.Mj));
+        hashSet.add(Integer.valueOf(ctb.Lj));
+        hashSet.add(Integer.valueOf(ctb.Zd));
+        hashSet.add(Integer.valueOf(ctb.ae));
+        hashSet.add(Integer.valueOf(ctb.z6));
+        hashSet.add(Integer.valueOf(ctb.md));
+        hashSet.add(Integer.valueOf(ctb.ld));
+        hashSet.add(Integer.valueOf(ctb.af));
+        hashSet.add(Integer.valueOf(ctb.Ec));
+        hashSet.add(Integer.valueOf(ctb.Ze));
     }
 
-    public final hx5 y0(hx5 hx5Var, z77 z77Var) {
+    public final ix5 y0(ix5 ix5Var, a87 a87Var) {
         long j;
         zf7 G1 = fg7.s1(this.a).G1();
-        TLRPC.Document F0 = z77Var.F0();
+        TLRPC.Document F0 = a87Var.F0();
         if (F0 != null) {
             j = F0.id;
         } else {
             j = 0;
         }
-        hx5 M = hx5Var.M();
-        M.b(2131231246, ue6.M0(2131753741, null), new jo1(hx5Var, (byte) 0), false);
+        ix5 M = ix5Var.M();
+        M.b(2131231246, ve6.M0(2131753741, null), new jo1(ix5Var, (byte) 0), false);
         M.k();
-        M.l(2131231628, ue6.M0(2131753898, null), new o10(this, z77Var, hx5Var, (byte) 0), !G1.b.contains(Long.valueOf(j)));
-        M.b(2131232359, ue6.M0(2131753895, null), new o10(this, z77Var, hx5Var, (byte) 1), false);
-        M.b(2131231796, ue6.M0(2131753899, null), new o10(this, z77Var, hx5Var, (byte) 2), false);
+        M.l(2131231628, ve6.M0(2131753898, null), new o10(this, a87Var, ix5Var, (byte) 0), !G1.b.contains(Long.valueOf(j)));
+        M.b(2131232359, ve6.M0(2131753895, null), new o10(this, a87Var, ix5Var, (byte) 1), false);
+        M.b(2131231796, ve6.M0(2131753899, null), new o10(this, a87Var, ix5Var, (byte) 2), false);
         M.k();
-        M.p(12, gl.M(200.0f), ue6.M0(2131753900, null));
+        M.p(12, gl.M(200.0f), ve6.M0(2131753900, null));
         return M;
     }
 
     public final void z0() {
         r7 r7Var = this.Q1;
-        int v0 = zsb.v0(((Integer) r7Var.getTag()).intValue(), this.H0);
-        int v02 = zsb.v0(zsb.Nj, this.H0);
-        int v03 = zsb.v0(zsb.i6, this.H0);
+        int v0 = ctb.v0(((Integer) r7Var.getTag()).intValue(), this.H0);
+        int v02 = ctb.v0(ctb.Nj, this.H0);
+        int v03 = ctb.v0(ctb.i6, this.H0);
         if (!this.K2 || v0 != this.L2) {
             this.L2 = v0;
             r7Var.setIconColor(v0);
@@ -1773,18 +1773,18 @@ public final class s20 extends yx0 implements gr7, qr3 {
         }
         if (!this.K2 || v03 != this.N2) {
             this.N2 = v03;
-            zsb.F1(r7Var.getBackground(), v03, true);
-            zsb.F1(r7Var2.getBackground(), v03, true);
+            ctb.F1(r7Var.getBackground(), v03, true);
+            ctb.F1(r7Var2.getBackground(), v03, true);
         }
         this.K2 = true;
-        this.H1.setProgressColor(zsb.v0(zsb.Mj, this.H0));
+        this.H1.setProgressColor(ctb.v0(ctb.Mj, this.H0));
         T0();
-        int i = zsb.G8;
-        r7Var.I(zsb.v0(i, this.H0));
-        int i2 = zsb.E8;
-        r7Var2.O(zsb.v0(i2, this.H0), false);
-        r7Var2.O(zsb.v0(i2, this.H0), true);
-        r7Var2.I(zsb.v0(i, this.H0));
+        int i = ctb.G8;
+        r7Var.I(ctb.v0(i, this.H0));
+        int i2 = ctb.E8;
+        r7Var2.O(ctb.v0(i2, this.H0), false);
+        r7Var2.O(ctb.v0(i2, this.H0), true);
+        r7Var2.I(ctb.v0(i, this.H0));
     }
 
     @Override

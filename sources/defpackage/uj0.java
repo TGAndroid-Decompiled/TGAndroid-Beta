@@ -1,3 +1,3 @@
 package defpackage;
-public final class uj0 extends syd {
+public final class uj0 extends vyd {
 }

@@ -1,18 +1,13 @@
 package defpackage;
+public final class snc extends fd3 {
+    public final wnc F;
 
-import java.util.ArrayList;
-public interface snc {
-    boolean B(int i);
+    public snc(wnc wncVar) {
+        this.F = wncVar;
+    }
 
-    void O(ArrayList arrayList);
-
-    void a(float f);
-
-    boolean b();
-
-    void c(int i, boolean z);
-
-    void d();
-
-    void d0();
+    @Override
+    public final void P(yc9 yc9Var) {
+        this.F.invalidate();
+    }
 }

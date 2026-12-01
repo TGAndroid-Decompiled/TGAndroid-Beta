@@ -1,30 +1,21 @@
 package defpackage;
 
-import org.telegram.ui.Wallet.c;
-public final class h55 implements Runnable {
-    public volatile boolean a;
-    public Runnable b;
-    public final String c;
-    public final long d;
-    public final String e;
-    public final byte[] f;
-    public final ihc h;
-    public final c n;
+import org.telegram.ui.PasscodeActivity;
+public final class h55 extends PasscodeActivity {
+    public final boolean[] X;
+    public final shc Y;
 
-    public h55(c cVar, String str, long j, String str2, byte[] bArr, ihc ihcVar) {
-        this.n = cVar;
-        this.c = str;
-        this.d = j;
-        this.e = str2;
-        this.f = bArr;
-        this.h = ihcVar;
+    public h55(boolean[] zArr, shc shcVar) {
+        super(3);
+        this.X = zArr;
+        this.Y = shcVar;
     }
 
     @Override
-    public final synchronized void run() {
-        if (this.a) {
-            return;
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        if (!this.X[0]) {
+            this.Y.a("PASSCODE_FAILED");
         }
-        this.b = this.n.b.emulateSend(this.c, this.d, this.e, this.f, new tf2(this, this.h, (byte) 20));
     }
 }

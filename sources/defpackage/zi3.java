@@ -3,7 +3,7 @@ package defpackage;
 import android.animation.ValueAnimator;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
-public final class zi3 extends a86 {
+public final class zi3 extends b86 {
     public boolean I;
     public boolean J;
     public ValueAnimator K;
@@ -25,12 +25,12 @@ public final class zi3 extends a86 {
     }
 
     @Override
-    public final void a0(qi2 qi2Var, sc9 sc9Var) {
+    public final void a0(qi2 qi2Var, vc9 vc9Var) {
         boolean z = r11.a;
         try {
-            super.a0(qi2Var, sc9Var);
+            super.a0(qi2Var, vc9Var);
         } catch (IndexOutOfBoundsException e) {
-            zd4.g(e, true);
+            ae4.g(e, true);
             gl.d3(new yi3(this.L, (byte) 0));
         }
     }
@@ -70,18 +70,18 @@ public final class zi3 extends a86 {
     }
 
     @Override
-    public final int n0(int r23, defpackage.qi2 r24, defpackage.sc9 r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zi3.n0(int, qi2, sc9):int");
+    public final int n0(int r23, defpackage.qi2 r24, defpackage.vc9 r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zi3.n0(int, qi2, vc9):int");
     }
 
     @Override
-    public final void u0(RecyclerView recyclerView, sc9 sc9Var, int i) {
+    public final void u0(RecyclerView recyclerView, vc9 vc9Var, int i) {
         if (this.M.x3() && i == 1) {
-            super.u0(recyclerView, sc9Var, i);
+            super.u0(recyclerView, vc9Var, i);
             return;
         }
-        c86 c86Var = new c86(recyclerView.getContext(), 0);
-        c86Var.a = i;
-        v0(c86Var);
+        d86 d86Var = new d86(recyclerView.getContext(), 0);
+        d86Var.a = i;
+        v0(d86Var);
     }
 }

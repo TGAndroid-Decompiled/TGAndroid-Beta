@@ -1,57 +1,46 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.TextView;
-public final class dgc extends bdc {
-    public static final int b = 0;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.UserInfoActivity;
+public final class dgc implements shc {
+    public final byte a;
+    public final UserInfoActivity b;
 
-    static {
-        bdc.h(new bdc());
+    public dgc(UserInfoActivity userInfoActivity, byte b) {
+        this.a = b;
+        this.b = userInfoActivity;
     }
 
     @Override
-    public final void b(View view, cdc cdcVar, boolean z, lec lecVar, qec qecVar) {
-        float f;
-        egc egcVar = (egc) view;
-        int i = cdcVar.k;
-        CharSequence charSequence = cdcVar.m;
-        CharSequence charSequence2 = cdcVar.n;
-        boolean z2 = cdcVar.r;
-        boolean z3 = cdcVar.s;
-        int i2 = cdcVar.A;
-        TextView textView = egcVar.e;
-        egcVar.h = z2;
-        egcVar.n = z3;
-        egcVar.b.setImageResource(i);
-        ImageView imageView = egcVar.f;
-        int i3 = 8;
-        if (i2 != 0) {
-            imageView.setVisibility(0);
-            imageView.setImageResource(i2);
-        } else {
-            imageView.setVisibility(8);
+    public final void a(Object obj) {
+        byte b = this.a;
+        UserInfoActivity userInfoActivity = this.b;
+        switch (b) {
+            case 0:
+                userInfoActivity.K = (TL_account.TL_birthday) obj;
+                va vaVar = userInfoActivity.y;
+                if (vaVar != null) {
+                    vaVar.g3.O(true);
+                }
+                userInfoActivity.e0(true);
+                return;
+            default:
+                TLRPC.Chat chat = (TLRPC.Chat) obj;
+                if (userInfoActivity.L != chat) {
+                    userInfoActivity.L = chat;
+                    if (chat != null) {
+                        et2.u(null, 2131751190, p31.b0(userInfoActivity), 2131623990, 36);
+                    }
+                    userInfoActivity.e0(true);
+                    va vaVar2 = userInfoActivity.y;
+                    if (vaVar2 != null) {
+                        vaVar2.g3.O(true);
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
-        egcVar.d.setText(charSequence);
-        textView.setText(charSequence2);
-        if (!TextUtils.isEmpty(charSequence2)) {
-            i3 = 0;
-        }
-        textView.setVisibility(i3);
-        if (TextUtils.isEmpty(charSequence2)) {
-            f = 15.0f;
-        } else {
-            f = 10.0f;
-        }
-        int M = gl.M(f);
-        egcVar.c.setPadding(0, M, 0, M);
-        egcVar.updateColors();
-    }
-
-    @Override
-    public final View d(Context context, qb9 qb9Var, int i, vsb vsbVar) {
-        return new egc(context, vsbVar);
     }
 }

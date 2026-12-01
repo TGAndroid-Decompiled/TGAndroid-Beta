@@ -1,17 +1,6 @@
 package defpackage;
-public final class c2f implements dv7 {
-    public static final c2f a = new Object();
-
-    static {
-        ksb.z(ksb.q(nsd.class, new hqd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public abstract class c2f {
+    public static final java.lang.Object a(defpackage.kt8 r4, defpackage.ye4 r5, defpackage.ey2 r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.c2f.a(kt8, ye4, ey2):java.lang.Object");
     }
 }

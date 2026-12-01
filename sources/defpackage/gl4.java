@@ -2,7 +2,7 @@ package defpackage;
 
 import android.content.Context;
 import java.io.File;
-public final class gl4 implements qt4 {
+public final class gl4 implements rt4 {
     public final byte a;
     public final Context b;
 
@@ -17,11 +17,11 @@ public final class gl4 implements qt4 {
         Context context = this.b;
         switch (b) {
             case 0:
-                File a = fne.a(context, "firebaseSessions/sessionConfigsDataStore.data");
+                File a = ine.a(context, "firebaseSessions/sessionConfigsDataStore.data");
                 hl4.b(a);
                 return a;
             default:
-                File a2 = fne.a(context, "firebaseSessions/sessionDataStore.data");
+                File a2 = ine.a(context, "firebaseSessions/sessionDataStore.data");
                 hl4.b(a2);
                 return a2;
         }

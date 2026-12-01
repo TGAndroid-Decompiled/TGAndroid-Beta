@@ -1,24 +1,11 @@
 package defpackage;
-
-import android.os.Bundle;
 public final class cr4 {
-    public final fr4 a;
-
-    public cr4(fr4 fr4Var) {
-        this.a = fr4Var;
-    }
-
-    public final void a() {
-        Bundle bundle;
-        fr4 fr4Var = this.a;
-        fr4Var.h0.f();
-        bnd.b(fr4Var);
-        Bundle bundle2 = fr4Var.b;
-        if (bundle2 != null) {
-            bundle = bundle2.getBundle("registryState");
-        } else {
-            bundle = null;
-        }
-        fr4Var.h0.g(bundle);
-    }
+    public float[] a;
+    public byte b;
+    public Object c;
+    public Object d;
+    public Object e;
+    public Object f;
+    public Object g;
+    public Object h;
 }

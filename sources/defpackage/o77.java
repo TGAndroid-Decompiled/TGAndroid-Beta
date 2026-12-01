@@ -10,13 +10,16 @@ public final class o77 extends TLRPC.TL_messageMediaStory {
         this.user_id = inputSerializedData.readInt64(z);
         this.id = inputSerializedData.readInt32(z);
         this.storyItem = TL_stories.StoryItem.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.via_mention = inputSerializedData.readBool(z);
+        this.peer = fg7.s1(bgc.t0).y1(this.user_id);
     }
 
     @Override
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-946147809);
+        outputSerializedData.writeInt32(-946147811);
         outputSerializedData.writeInt64(this.user_id);
         outputSerializedData.writeInt32(this.id);
         this.storyItem.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.via_mention);
     }
 }

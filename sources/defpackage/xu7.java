@@ -1,13 +1,17 @@
 package defpackage;
-public final class xu7 extends izd {
-    public final o51 a;
 
-    public xu7(o51 o51Var) {
-        this.a = o51Var;
+import android.view.View;
+public final class xu7 implements View.OnClickListener {
+    public final byte a;
+    public final Object b;
+
+    public xu7(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final boolean b() {
-        return !this.a.R;
+    public final void onClick(android.view.View r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xu7.onClick(android.view.View):void");
     }
 }

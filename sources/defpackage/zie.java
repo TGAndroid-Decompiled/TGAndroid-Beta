@@ -1,17 +1,19 @@
 package defpackage;
-public final class zie implements dv7 {
-    public static final zie a = new Object();
+
+import j$.util.Objects;
+import java.util.Comparator;
+public abstract class zie {
+    public static final Comparator a;
 
     static {
-        ksb.z(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, new hqd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
+        Comparator comparator;
+        try {
+            Object[] enumConstants = Class.forName(zie.class.getName().concat("$UnsafeComparator")).getEnumConstants();
+            Objects.requireNonNull(enumConstants);
+            comparator = (Comparator) enumConstants[0];
+        } catch (Throwable unused) {
+            comparator = uie.a;
         }
-        throw new ClassCastException();
+        a = comparator;
     }
 }

@@ -26,8 +26,8 @@ public class OutputSurface implements SurfaceTexture.OnFrameAvailableListener {
     private EGLSurface mEGLSurface = null;
     private final Object mFrameSyncObject = new Object();
 
-    public OutputSurface(tr6 tr6Var, String str, String str2, String str3, ArrayList<njc> arrayList, jr6 jr6Var, int i, int i2, int i3, int i4, int i5, float f, boolean z, Integer num, Integer num2, ycb ycbVar, MediaCodecVideoConvertor.ConvertVideoParams convertVideoParams) {
-        TextureRenderer textureRenderer = new TextureRenderer(tr6Var, str, str2, str3, arrayList, jr6Var, i, i2, i3, i4, i5, f, z, num, num2, ycbVar, convertVideoParams);
+    public OutputSurface(ur6 ur6Var, String str, String str2, String str3, ArrayList<qjc> arrayList, kr6 kr6Var, int i, int i2, int i3, int i4, int i5, float f, boolean z, Integer num, Integer num2, bdb bdbVar, MediaCodecVideoConvertor.ConvertVideoParams convertVideoParams) {
+        TextureRenderer textureRenderer = new TextureRenderer(ur6Var, str, str2, str3, arrayList, kr6Var, i, i2, i3, i4, i5, f, z, num, num2, bdbVar, convertVideoParams);
         this.mTextureRender = textureRenderer;
         textureRenderer.surfaceCreated();
         this.mSurfaceTexture = new SurfaceTexture(this.mTextureRender.getTextureId());
@@ -111,7 +111,7 @@ public class OutputSurface implements SurfaceTexture.OnFrameAvailableListener {
         try {
             return GLES20.glGetString(7939).contains("GL_EXT_YUV_target");
         } catch (Exception e) {
-            zd4.g(e, true);
+            ae4.g(e, true);
             return false;
         }
     }

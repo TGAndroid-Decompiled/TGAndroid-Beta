@@ -1,45 +1,22 @@
 package defpackage;
-public final class lqa implements ba6, m7 {
-    public final nqa a;
+public final class lqa {
+    public static final lqa a;
+    public static final lqa b;
+    public static final lqa[] c;
 
-    public lqa(nqa nqaVar) {
-        this.a = nqaVar;
+    static {
+        ?? r0 = new Enum("ICON", 0);
+        a = r0;
+        ?? r1 = new Enum("TEXT", 1);
+        b = r1;
+        c = new lqa[]{r0, r1};
     }
 
-    @Override
-    public final void F() {
-        nqa nqaVar = this.a;
-        nqaVar.d();
-        nqaVar.a.invalidate();
+    public static lqa valueOf(String str) {
+        return (lqa) Enum.valueOf(lqa.class, str);
     }
 
-    @Override
-    public final void m(int i) {
-        d6 d6Var = this.a.a.k0;
-        if (d6Var != null) {
-            d6Var.b(i);
-        }
-    }
-
-    @Override
-    public final boolean p() {
-        return false;
-    }
-
-    @Override
-    public final boolean q(float f) {
-        return false;
-    }
-
-    @Override
-    public final void d() {
-    }
-
-    @Override
-    public final void t() {
-    }
-
-    @Override
-    public final void l(boolean z) {
+    public static lqa[] values() {
+        return (lqa[]) c.clone();
     }
 }

@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.ArrayList;
-public final class xi1 implements tu4 {
+public final class xi1 implements uu4 {
     public final qy2 a;
     public final int b;
     public final j11 c;
@@ -17,7 +17,7 @@ public final class xi1 implements tu4 {
     }
 
     @Override
-    public final lo4 D(int i, j11 j11Var) {
+    public final mo4 D(int i, j11 j11Var) {
         j11 j11Var2;
         qy2 qy2Var = this.a;
         qy2Var.getClass();
@@ -51,23 +51,23 @@ public final class xi1 implements tu4 {
             case 0:
                 return new xi1((g93) obj, qy2Var, i, j11Var2, (byte) 0);
             default:
-                return new xi1((lo4) obj, qy2Var, i, j11Var2, (byte) 1);
+                return new xi1((mo4) obj, qy2Var, i, j11Var2, (byte) 1);
         }
     }
 
-    public final Object a(mo4 mo4Var, dy2 dy2Var) {
-        Object b = fke.b(new vi1(mo4Var, this, null, (byte) 0), dy2Var);
+    public final Object a(no4 no4Var, dy2 dy2Var) {
+        Object b = ike.b(new vi1(no4Var, this, null, (byte) 0), dy2Var);
         if (b == zy2.a) {
             return b;
         }
-        return gec.a;
+        return jec.a;
     }
 
     public final String b() {
         ArrayList arrayList = new ArrayList(4);
-        c44 c44Var = c44.a;
+        d44 d44Var = d44.a;
         qy2 qy2Var = this.a;
-        if (qy2Var != c44Var) {
+        if (qy2Var != d44Var) {
             arrayList.add("context=" + qy2Var);
         }
         int i = this.b;
@@ -83,14 +83,14 @@ public final class xi1 implements tu4 {
     }
 
     @Override
-    public final Object k(mo4 mo4Var, dy2 dy2Var) {
+    public final Object k(no4 no4Var, dy2 dy2Var) {
         Object a;
         qy2 a2;
         switch (this.d) {
             case 1:
                 int i = this.b;
                 zy2 zy2Var = zy2.a;
-                gec gecVar = gec.a;
+                jec jecVar = jec.a;
                 if (i == -3) {
                     qy2 context = dy2Var.getContext();
                     Boolean bool = Boolean.FALSE;
@@ -99,38 +99,38 @@ public final class xi1 implements tu4 {
                     if (!((Boolean) qy2Var.fold(bool, ao2Var)).booleanValue()) {
                         a2 = context.plus(qy2Var);
                     } else {
-                        a2 = mje.a(context, qy2Var, false);
+                        a2 = pje.a(context, qy2Var, false);
                     }
-                    if (uu5.a(a2, context)) {
-                        a = ((lo4) this.e).k(mo4Var, dy2Var);
+                    if (vu5.a(a2, context)) {
+                        a = ((mo4) this.e).k(no4Var, dy2Var);
                         if (a != zy2Var) {
-                            a = gecVar;
+                            a = jecVar;
                         }
                         if (a != zy2Var) {
-                            return gecVar;
+                            return jecVar;
                         }
                     } else {
                         tk2 tk2Var = tk2.b;
-                        if (uu5.a(a2.get(tk2Var), context.get(tk2Var))) {
+                        if (vu5.a(a2.get(tk2Var), context.get(tk2Var))) {
                             qy2 context2 = dy2Var.getContext();
-                            if (!(mo4Var instanceof xca)) {
-                                mo4Var = new xo4(mo4Var, context2);
+                            if (!(no4Var instanceof ada)) {
+                                no4Var = new yo4(no4Var, context2);
                             }
-                            a = i1e.a(a2, mo4Var, tnd.b(a2), new wi1(this, null, (byte) 1), dy2Var);
+                            a = l1e.a(a2, no4Var, wnd.b(a2), new wi1(this, null, (byte) 1), dy2Var);
                             if (a != zy2Var) {
-                                return gecVar;
+                                return jecVar;
                             }
                         }
                     }
                     return a;
                 }
-                a = a(mo4Var, dy2Var);
+                a = a(no4Var, dy2Var);
                 if (a != zy2Var) {
-                    return gecVar;
+                    return jecVar;
                 }
                 return a;
             default:
-                return a(mo4Var, dy2Var);
+                return a(no4Var, dy2Var);
         }
     }
 
@@ -141,7 +141,7 @@ public final class xi1 implements tu4 {
             case 0:
                 return "block[" + ((g93) obj) + "] -> " + b();
             default:
-                return ((lo4) obj) + " -> " + b();
+                return ((mo4) obj) + " -> " + b();
         }
     }
 }

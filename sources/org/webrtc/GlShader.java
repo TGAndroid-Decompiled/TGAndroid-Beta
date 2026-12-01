@@ -58,7 +58,7 @@ public class GlShader {
             if (glGetAttribLocation >= 0) {
                 return glGetAttribLocation;
             }
-            kk4.j(rw6.o("Could not locate '", str, "' in program"));
+            kk4.j(sw6.o("Could not locate '", str, "' in program"));
             return 0;
         }
         kk4.j("The program has been released");
@@ -72,7 +72,7 @@ public class GlShader {
             if (glGetUniformLocation >= 0) {
                 return glGetUniformLocation;
             }
-            kk4.j(rw6.o("Could not locate uniform '", str, "' in program"));
+            kk4.j(sw6.o("Could not locate uniform '", str, "' in program"));
             return 0;
         }
         kk4.j("The program has been released");

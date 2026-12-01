@@ -1,18 +1,19 @@
 package defpackage;
+public final class ild extends bod {
+    public static final ild a = new Object();
 
-import android.os.SystemClock;
-public abstract class ild {
-    public static final ukd a;
-
-    static {
-        ukd ukdVar;
-        try {
-            SystemClock.elapsedRealtimeNanos();
-            ukdVar = new ukd((byte) 0);
-        } catch (Throwable unused) {
-            SystemClock.elapsedRealtime();
-            ukdVar = new ukd((byte) 1);
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        a = ukdVar;
+        return false;
+    }
+
+    public final int hashCode() {
+        return 2040732332;
+    }
+
+    public final String toString() {
+        return "Optional.absent()";
     }
 }

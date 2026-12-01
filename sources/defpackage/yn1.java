@@ -29,7 +29,7 @@ public final class yn1 implements ToIntFunction {
                 RectF rectF = ProfileActivity.Z6;
                 return ((Integer) ((ArrayList) obj2).get(((Integer) obj).intValue())).intValue();
             case 2:
-                return ((SpannableStringBuilder) obj2).getSpanStart((tp9) obj);
+                return ((SpannableStringBuilder) obj2).getSpanStart((wp9) obj);
             default:
                 return ((int[]) ((IdentityHashMap) obj2).get((TL_iv.pageTableCell) obj))[1];
         }

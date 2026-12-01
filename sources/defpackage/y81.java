@@ -21,7 +21,7 @@ public final class y81 implements View.OnClickListener {
                 TLRPC.Chat M0 = w91Var.getMessagesController().M0(l);
                 w91Var.M = M0;
                 if (g1 != null) {
-                    aqc.l(M0, null, false, null, w91Var.getParentActivity(), w91Var, w91Var.getAccountInstance());
+                    dqc.l(M0, null, false, null, w91Var.getParentActivity(), w91Var, w91Var.getAccountInstance());
                     return;
                 }
                 w91Var.N = l;

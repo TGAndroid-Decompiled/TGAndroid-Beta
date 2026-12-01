@@ -3,7 +3,7 @@ public abstract class x9f {
     public static int a(Object obj, Object obj2, int i, Object obj3, int[] iArr, Object[] objArr, Object[] objArr2) {
         int i2;
         int i3;
-        int a = y9f.a(obj);
+        int a = z9f.a(obj);
         int i4 = a & i;
         int b = b(i4, obj3);
         if (b != 0) {
@@ -12,22 +12,21 @@ public abstract class x9f {
             int i7 = -1;
             while (true) {
                 i2 = b - 1;
-                i3 = iArr[i2];
-                if ((i3 & i5) != i6 || !lef.a(obj, objArr[i2]) || (objArr2 != null && !lef.a(obj2, objArr2[i2]))) {
-                    int i8 = i3 & i;
-                    if (i8 == 0) {
+                int i8 = iArr[i2];
+                i3 = i8 & i;
+                if ((i8 & i5) != i6 || !ybf.a(obj, objArr[i2]) || (objArr2 != null && !ybf.a(obj2, objArr2[i2]))) {
+                    if (i3 == 0) {
                         break;
                     }
                     i7 = i2;
-                    b = i8;
+                    b = i3;
                 }
             }
-            int i9 = i3 & i;
             if (i7 == -1) {
-                d(i4, i9, obj3);
+                d(i4, i3, obj3);
                 return i2;
             }
-            iArr[i7] = (iArr[i7] & i5) | (i9 & i);
+            iArr[i7] = (iArr[i7] & i5) | (i3 & i);
             return i2;
         }
         return -1;
@@ -53,7 +52,7 @@ public abstract class x9f {
             }
             return new int[i];
         }
-        te6.j(jm9.j(i, "must be power of 2 between 2^1 and 2^30: "));
+        ue6.j(mm9.j(i, "must be power of 2 between 2^1 and 2^30: "));
         return null;
     }
 

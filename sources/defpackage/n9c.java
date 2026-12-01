@@ -1,67 +1,41 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class n9c implements ihc {
+import java.util.ArrayList;
+public final class n9c implements Runnable {
     public final byte a;
-    public final aac b;
-    public final mhc c;
-    public final boolean d;
-    public final int e;
-    public final String f;
-    public final long g;
+    public final dac b;
+    public final long c;
 
-    public n9c(aac aacVar, mhc mhcVar, boolean z, int i, String str, long j, byte b) {
+    public n9c(dac dacVar, long j, byte b) {
         this.a = b;
-        this.b = aacVar;
-        this.c = mhcVar;
-        this.d = z;
-        this.e = i;
-        this.f = str;
-        this.g = j;
+        this.b = dacVar;
+        this.c = j;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
+    public final void run() {
         byte b = this.a;
-        int i = 2131743593;
-        long j = this.g;
-        String str = this.f;
-        int i2 = this.e;
-        boolean z = this.d;
-        mhc mhcVar = this.c;
-        aac aacVar = this.b;
+        long j = this.c;
+        dac dacVar = this.b;
         switch (b) {
             case 0:
-                String str2 = (String) obj;
-                Boolean bool = (Boolean) obj2;
-                if (str2 != null) {
-                    TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-                    tL_textWithEntities.text = str2;
-                    mhcVar.a(Boolean.valueOf(z), Integer.valueOf(i2), tL_textWithEntities, str);
-                    return;
-                }
-                aacVar.K(j, false);
-                kr7 e = kr7.e();
-                if (bool.booleanValue()) {
-                    i = 2131743594;
-                }
-                e.k(296, 1, ue6.M0(i, null));
+                nr7.f(dacVar.currentAccount).k(131, Long.valueOf(j));
                 return;
             default:
-                String str3 = (String) obj;
-                Boolean bool2 = (Boolean) obj2;
-                if (str3 != null) {
-                    TLRPC.TL_textWithEntities tL_textWithEntities2 = new TLRPC.TL_textWithEntities();
-                    tL_textWithEntities2.text = str3;
-                    mhcVar.a(Boolean.valueOf(z), Integer.valueOf(i2), tL_textWithEntities2, str);
+                ArrayList arrayList = (ArrayList) dacVar.n.S.f(j);
+                if (arrayList != null) {
+                    ArrayList arrayList2 = new ArrayList();
+                    for (int i = 0; i < arrayList.size(); i++) {
+                        a87 a87Var = (a87) arrayList.get(i);
+                        if (a87Var != null && a87Var.k != null) {
+                            arrayList2.add(dacVar.getMessagesStorage().e0(a87Var.e1(), a87.B0(a87Var.k)));
+                        } else {
+                            arrayList2.add(null);
+                        }
+                    }
+                    gl.d3(new hv6(dacVar, arrayList2, arrayList, (byte) 5));
                     return;
                 }
-                aacVar.K(j, false);
-                kr7 e2 = kr7.e();
-                if (bool2.booleanValue()) {
-                    i = 2131743594;
-                }
-                e2.k(296, 1, ue6.M0(i, null));
                 return;
         }
     }

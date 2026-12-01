@@ -9,7 +9,7 @@ import android.graphics.drawable.Drawable;
 import android.widget.FrameLayout;
 import java.util.HashMap;
 import java.util.HashSet;
-public final class j63 extends FrameLayout implements ssb {
+public final class j63 extends FrameLayout implements vsb {
     public final Drawable a;
     public final Rect b;
     public final Paint c;
@@ -45,13 +45,13 @@ public final class j63 extends FrameLayout implements ssb {
         rect.right = M;
         rect.top = M;
         rect.left = M;
-        int i = zsb.Ke;
-        vsb vsbVar = k63Var.t;
-        xtb.x(this, mutate, i, vsbVar, PorterDuff.Mode.MULTIPLY);
+        int i = ctb.Ke;
+        ysb ysbVar = k63Var.t;
+        aub.x(this, mutate, i, ysbVar, PorterDuff.Mode.MULTIPLY);
         if (k63Var.z == 2) {
             paint.setColor(yn2.f(0.13f, -16777216, -1));
         } else {
-            paint.setColor(zsb.v0(zsb.G8, vsbVar));
+            paint.setColor(ctb.v0(ctb.G8, ysbVar));
         }
     }
 
@@ -64,8 +64,8 @@ public final class j63 extends FrameLayout implements ssb {
     public final void invalidate() {
         super.invalidate();
         k63 k63Var = this.x;
-        w89 w89Var = k63Var.n;
-        if (k63Var.z != 1 && (w89Var == null || w89Var.getDelegate() == null || !w89Var.getDelegate().t())) {
+        y89 y89Var = k63Var.n;
+        if (k63Var.z != 1 && (y89Var == null || y89Var.getDelegate() == null || !y89Var.getDelegate().t())) {
             return;
         }
         k63Var.m.g0.invalidate();
@@ -82,11 +82,11 @@ public final class j63 extends FrameLayout implements ssb {
         try {
             k63 k63Var = this.x;
             if (k63Var.z != 2 && (paint = this.c) != null) {
-                paint.setColor(zsb.v0(zsb.G8, k63Var.t));
+                paint.setColor(ctb.v0(ctb.G8, k63Var.t));
                 invalidate();
             }
         } catch (Exception e) {
-            zd4.g(e, true);
+            ae4.g(e, true);
         }
     }
 

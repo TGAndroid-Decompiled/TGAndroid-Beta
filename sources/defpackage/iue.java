@@ -1,17 +1,12 @@
 package defpackage;
-public final class iue implements dv7 {
-    public static final iue a = new Object();
 
-    static {
-        ksb.z(ksb.q(nsd.class, new hqd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
+import android.content.SharedPreferences;
+public abstract class iue {
+    public static void a() {
+        SharedPreferences.Editor edit = fg7.e1().edit();
+        for (nj5 nj5Var : nj5.values()) {
+            edit.remove(nj5Var.a);
         }
-        throw new ClassCastException();
+        edit.apply();
     }
 }

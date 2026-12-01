@@ -1,36 +1,46 @@
 package defpackage;
 
-import androidx.appcompat.widget.Toolbar;
-public final class e2c implements Runnable {
-    public final byte a;
-    public final Toolbar b;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class e2c extends sb9 {
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public d2c e;
+    public int f;
+    public final f2c h;
 
-    public e2c(Toolbar toolbar, byte b) {
-        this.a = b;
-        this.b = toolbar;
+    public e2c(f2c f2cVar) {
+        this.h = f2cVar;
     }
 
     @Override
-    public final void run() {
-        n57 n57Var;
-        byte b = this.a;
-        Toolbar toolbar = this.b;
-        switch (b) {
-            case 0:
-                g2c g2cVar = toolbar.f0;
-                if (g2cVar == null) {
-                    n57Var = null;
-                } else {
-                    n57Var = g2cVar.b;
-                }
-                if (n57Var != null) {
-                    n57Var.collapseActionView();
-                    return;
-                }
-                return;
-            default:
-                toolbar.m();
-                return;
+    public final boolean D(yc9 yc9Var) {
+        return true;
+    }
+
+    @Override
+    public final int b() {
+        return this.c.size();
+    }
+
+    @Override
+    public final void t(yc9 yc9Var, int i) {
+        ArrayList arrayList = this.c;
+        TLRPC.Chat chat = (TLRPC.Chat) arrayList.get(i);
+        String str = (String) this.d.get(i);
+        bg5 bg5Var = (bg5) yc9Var.a;
+        String str2 = chat.title;
+        boolean z = true;
+        if (i == arrayList.size() - 1) {
+            z = false;
         }
+        bg5Var.e(chat, str2, str, z);
+        bg5Var.c(this.h.x.contains(Long.valueOf(chat.id)), false);
+    }
+
+    @Override
+    public final yc9 x(ViewGroup viewGroup, int i) {
+        return new yc9(new bg5(viewGroup.getContext(), 1, 0, false));
     }
 }

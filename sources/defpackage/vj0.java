@@ -14,12 +14,12 @@ public final class vj0 extends e50 {
         if (weakReference.get() != null && !((xj0) weakReference.get()).m && ((xj0) weakReference.get()).l) {
             xj0 xj0Var = (xj0) weakReference.get();
             bj0 bj0Var = new bj0(i, charSequence);
-            bn7 bn7Var = xj0Var.q;
-            if (bn7Var == null) {
-                bn7Var = new bn7();
-                xj0Var.q = bn7Var;
+            cn7 cn7Var = xj0Var.q;
+            if (cn7Var == null) {
+                cn7Var = new cn7();
+                xj0Var.q = cn7Var;
             }
-            xj0.f(bn7Var, bj0Var);
+            xj0.f(cn7Var, bj0Var);
         }
     }
 
@@ -31,18 +31,18 @@ public final class vj0 extends e50 {
             if (rj0Var.b == -1) {
                 sj0 sj0Var = rj0Var.a;
                 int c = ((xj0) weakReference.get()).c();
-                if ((c & 32767) != 0 && !ayd.b(c)) {
+                if ((c & 32767) != 0 && !dyd.b(c)) {
                     i = 2;
                 }
                 rj0Var = new rj0(sj0Var, i);
             }
             xj0 xj0Var = (xj0) weakReference.get();
-            bn7 bn7Var = xj0Var.p;
-            if (bn7Var == null) {
-                bn7Var = new bn7();
-                xj0Var.p = bn7Var;
+            cn7 cn7Var = xj0Var.p;
+            if (cn7Var == null) {
+                cn7Var = new cn7();
+                xj0Var.p = cn7Var;
             }
-            xj0.f(bn7Var, rj0Var);
+            xj0.f(cn7Var, rj0Var);
         }
     }
 }

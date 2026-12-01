@@ -1,14 +1,15 @@
 package defpackage;
-public class g4d extends Exception {
+
+import java.net.Socket;
+public final class g4d {
     public final int a;
+    public final Socket b;
+    public long c = 4194304;
+    public long d = 4194304;
+    public boolean e;
 
-    public g4d(int i, String str) {
-        super(str);
+    public g4d(int i, Socket socket) {
         this.a = i;
-    }
-
-    public g4d(int i, String str, Throwable th) {
-        super(str, th);
-        this.a = i;
+        this.b = socket;
     }
 }

@@ -6,10 +6,10 @@ public final class xj {
     public final String a;
     public final String b;
     public final String c;
-    public final bt8 d;
+    public final et8 d;
     public final ArrayList e;
 
-    public xj(String str, String str2, String str3, bt8 bt8Var, ArrayList arrayList) {
+    public xj(String str, String str2, String str3, et8 et8Var, ArrayList arrayList) {
         String str4 = Build.MANUFACTURER;
         str2.getClass();
         str3.getClass();
@@ -17,7 +17,7 @@ public final class xj {
         this.a = str;
         this.b = str2;
         this.c = str3;
-        this.d = bt8Var;
+        this.d = et8Var;
         this.e = arrayList;
     }
 
@@ -25,9 +25,9 @@ public final class xj {
         if (this != obj) {
             if (obj instanceof xj) {
                 xj xjVar = (xj) obj;
-                if (this.a.equals(xjVar.a) && uu5.a(this.b, xjVar.b) && uu5.a(this.c, xjVar.c)) {
+                if (this.a.equals(xjVar.a) && vu5.a(this.b, xjVar.b) && vu5.a(this.c, xjVar.c)) {
                     String str = Build.MANUFACTURER;
-                    if (!uu5.a(str, str) || !this.d.equals(xjVar.d) || !this.e.equals(xjVar.e)) {
+                    if (!vu5.a(str, str) || !this.d.equals(xjVar.d) || !this.e.equals(xjVar.e)) {
                         return false;
                     }
                     return true;

@@ -1,4 +1,3 @@
 package defpackage;
-public interface fid {
-    int zza();
+public final class fid extends n9d implements qid {
 }

@@ -27,7 +27,7 @@ import android.view.ViewConfiguration;
 import android.widget.FrameLayout;
 import java.util.HashSet;
 import org.telegram.ui.ActionBar.a;
-public abstract class w7 extends FrameLayout implements ssb {
+public abstract class w7 extends FrameLayout implements vsb {
     public final Paint E;
     public final Paint F;
     public final Paint G;
@@ -49,7 +49,7 @@ public abstract class w7 extends FrameLayout implements ssb {
     public boolean W;
     public float a;
     public boolean a0;
-    public ihc b;
+    public lhc b;
     public final c1 b0;
     public final s7 c;
     public PorterDuffColorFilter c0;
@@ -66,9 +66,9 @@ public abstract class w7 extends FrameLayout implements ssb {
     public float s;
     public boolean w;
     public boolean x;
-    public final vsb y;
+    public final ysb y;
 
-    public w7(Context context, vsb vsbVar) {
+    public w7(Context context, ysb ysbVar) {
         super(context);
         int i;
         int i2;
@@ -97,7 +97,7 @@ public abstract class w7 extends FrameLayout implements ssb {
         this.O = true;
         this.a0 = false;
         this.b0 = new c1(this, (byte) 5);
-        this.y = vsbVar;
+        this.y = ysbVar;
         setWillNotDraw(false);
         s7 s7Var = new s7(this, (byte) 0);
         this.c = s7Var;
@@ -109,7 +109,7 @@ public abstract class w7 extends FrameLayout implements ssb {
         TextPaint textPaint = s7Var.a;
         textPaint.setStyle(style);
         textPaint.setStrokeWidth(gl.O(0.3f));
-        if (ue6.a0) {
+        if (ve6.a0) {
             i = 5;
         } else {
             i = 3;
@@ -124,7 +124,7 @@ public abstract class w7 extends FrameLayout implements ssb {
         TextPaint textPaint2 = s7Var2.a;
         textPaint2.setStyle(style);
         textPaint2.setStrokeWidth(gl.O(0.3f));
-        if (ue6.a0) {
+        if (ve6.a0) {
             i2 = 3;
         } else {
             i2 = 5;
@@ -136,7 +136,7 @@ public abstract class w7 extends FrameLayout implements ssb {
         gl.i(colorMatrix, -0.4f);
         gl.h(colorMatrix, 0.1f);
         paint5.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
-        int v0 = zsb.v0(zsb.G8, vsbVar);
+        int v0 = ctb.v0(ctb.G8, ysbVar);
         this.V = v0;
         paint2.setColor(v0);
         if (gl.B(paint2.getColor()) <= 0.721f) {
@@ -157,9 +157,9 @@ public abstract class w7 extends FrameLayout implements ssb {
             i4 = -16777216;
         }
         s7Var2.u(i4);
-        paint4.setColor(zsb.p1(0.025f, -16777216));
-        paint3.setColor(zsb.p1(0.35f, -1));
-        paint6.setColor(zsb.p1(0.2f, -1));
+        paint4.setColor(ctb.p1(0.025f, -16777216));
+        paint3.setColor(ctb.p1(0.35f, -1));
+        paint6.setColor(ctb.p1(0.2f, -1));
     }
 
     public final void a(Canvas canvas) {
@@ -206,9 +206,9 @@ public abstract class w7 extends FrameLayout implements ssb {
     }
 
     public final int c(float f) {
-        int i = zsb.jk;
-        vsb vsbVar = this.y;
-        return yn2.f(xye.a((((f * 2.8f) + 0.2f) - 1.0f) / 1.0f, 0.0f, 1.0f), zsb.v0(i, vsbVar), zsb.v0(zsb.kk, vsbVar));
+        int i = ctb.jk;
+        ysb ysbVar = this.y;
+        return yn2.f(aze.a((((f * 2.8f) + 0.2f) - 1.0f) / 1.0f, 0.0f, 1.0f), ctb.v0(i, ysbVar), ctb.v0(ctb.kk, ysbVar));
     }
 
     public final void d(boolean z, float f) {
@@ -218,7 +218,7 @@ public abstract class w7 extends FrameLayout implements ssb {
             valueAnimator.cancel();
             this.U = null;
         }
-        float a = xye.a(f, 0.0f, 1.0f);
+        float a = aze.a(f, 0.0f, 1.0f);
         if (!z) {
             this.a = a;
             invalidate();
@@ -234,7 +234,7 @@ public abstract class w7 extends FrameLayout implements ssb {
         v7 v7Var = (v7) this;
         String str2 = v7Var.i0;
         if (str2 == null) {
-            str2 = uta.a((a * 2.8f) + 0.2f).concat("x");
+            str2 = xta.a((a * 2.8f) + 0.2f).concat("x");
         }
         s7 s7Var = this.c;
         if (!TextUtils.equals(s7Var.i, str2)) {
@@ -242,7 +242,7 @@ public abstract class w7 extends FrameLayout implements ssb {
             s7Var.t(str2, true, true);
         }
         if (v7Var.i0 != null) {
-            str = uta.a((2.8f * a) + 0.2f).concat("x");
+            str = xta.a((2.8f * a) + 0.2f).concat("x");
         }
         if (str != null) {
             s7 s7Var2 = this.d;
@@ -351,15 +351,15 @@ public abstract class w7 extends FrameLayout implements ssb {
             }
         }
         boolean z2 = this.O;
-        vsb vsbVar = this.y;
+        ysb ysbVar = this.y;
         if (z2) {
-            Drawable r0 = zsb.r0();
+            Drawable r0 = ctb.r0();
             if (r0 instanceof ColorDrawable) {
                 v0 = ((ColorDrawable) r0).getColor();
             } else {
                 Pair pair = null;
-                if (r0 instanceof sk7) {
-                    bitmap = ((sk7) r0).k;
+                if (r0 instanceof tk7) {
+                    bitmap = ((tk7) r0).k;
                 } else if (r0 instanceof BitmapDrawable) {
                     bitmap = ((BitmapDrawable) r0).getBitmap();
                 } else {
@@ -387,12 +387,12 @@ public abstract class w7 extends FrameLayout implements ssb {
                     this.P = linearGradient;
                     this.J.setShader(linearGradient);
                 }
-                v0 = zsb.p1(0.25f, zsb.v0(zsb.d6, vsbVar));
+                v0 = ctb.p1(0.25f, ctb.v0(ctb.d6, ysbVar));
             }
         } else {
-            v0 = zsb.v0(zsb.d6, vsbVar);
-            if (!zsb.I.o()) {
-                v0 = zsb.v(v0, zsb.p1(0.18f, -16777216));
+            v0 = ctb.v0(ctb.d6, ysbVar);
+            if (!ctb.I.o()) {
+                v0 = ctb.v(v0, ctb.p1(0.18f, -16777216));
             }
         }
         i5 = v0;
@@ -412,7 +412,7 @@ public abstract class w7 extends FrameLayout implements ssb {
             i = View.MeasureSpec.makeMeasureSpec(getPaddingLeft() + getPaddingRight() + View.MeasureSpec.getSize(i), 1073741824);
         }
         super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + gl.M(44.0f), 1073741824));
-        if (sja.o() >= 2 && mb6.e(256)) {
+        if (vja.o() >= 2 && mb6.e(256)) {
             z = true;
         } else {
             z = false;
@@ -452,9 +452,9 @@ public abstract class w7 extends FrameLayout implements ssb {
                             }
                         }
                     }
-                    ihc ihcVar = this.b;
-                    if (ihcVar != null) {
-                        ihcVar.a(Float.valueOf(paddingLeft), Boolean.TRUE);
+                    lhc lhcVar = this.b;
+                    if (lhcVar != null) {
+                        lhcVar.a(Float.valueOf(paddingLeft), Boolean.TRUE);
                         return true;
                     }
                 }
@@ -476,9 +476,9 @@ public abstract class w7 extends FrameLayout implements ssb {
             }
             boolean z = !this.g0;
             d(false, max);
-            ihc ihcVar2 = this.b;
-            if (ihcVar2 != null) {
-                ihcVar2.a(Float.valueOf(this.a), Boolean.valueOf(z));
+            lhc lhcVar2 = this.b;
+            if (lhcVar2 != null) {
+                lhcVar2.a(Float.valueOf(this.a), Boolean.valueOf(z));
             }
         }
         return true;
@@ -526,8 +526,8 @@ public abstract class w7 extends FrameLayout implements ssb {
         invalidate();
     }
 
-    public void setOnValueChange(ihc ihcVar) {
-        this.b = ihcVar;
+    public void setOnValueChange(lhc lhcVar) {
+        this.b = lhcVar;
     }
 
     public void setRoundRadiusDp(float f) {
@@ -553,7 +553,7 @@ public abstract class w7 extends FrameLayout implements ssb {
         Paint paint = this.F;
         if (paint != null) {
             try {
-                if (paint.getColor() == this.V && (v0 = zsb.v0(zsb.G8, this.y)) != this.V) {
+                if (paint.getColor() == this.V && (v0 = ctb.v0(ctb.G8, this.y)) != this.V) {
                     this.V = v0;
                     paint.setColor(v0);
                     if (gl.B(v0) <= 0.721f) {
@@ -583,7 +583,7 @@ public abstract class w7 extends FrameLayout implements ssb {
                     }
                 }
             } catch (Exception e) {
-                zd4.g(e, true);
+                ae4.g(e, true);
                 return;
             }
         }

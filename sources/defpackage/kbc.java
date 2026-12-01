@@ -1,45 +1,55 @@
 package defpackage;
-public final class kbc {
-    public final String a;
-    public final int b;
-    public final short c;
-    public int d;
-    public String e;
 
-    public kbc(int i, int i2, int i3) {
-        String str;
-        if (i == Integer.MIN_VALUE) {
-            str = "";
-        } else {
-            str = pp1.n(i, "/");
-        }
-        this.a = str;
-        this.b = i2;
-        this.c = i3;
-        this.d = Integer.MIN_VALUE;
-        this.e = "";
+import java.util.concurrent.Callable;
+import java.util.concurrent.RunnableFuture;
+import java.util.concurrent.locks.LockSupport;
+public final class kbc extends fp4 implements RunnableFuture {
+    public volatile jbc n;
+
+    public kbc(Callable callable) {
+        this.n = new jbc(this, callable);
     }
 
-    public final void a() {
-        int i;
-        int i2 = this.d;
-        if (i2 == Integer.MIN_VALUE) {
-            i = this.b;
-        } else {
-            i = i2 + this.c;
+    @Override
+    public final void d() {
+        jbc jbcVar;
+        Object obj = this.a;
+        if ((obj instanceof i2) && ((i2) obj).a && (jbcVar = this.n) != null) {
+            rv rvVar = jbc.e;
+            rv rvVar2 = jbc.d;
+            Runnable runnable = (Runnable) jbcVar.get();
+            if (runnable instanceof Thread) {
+                uu5 uu5Var = new uu5(jbcVar);
+                uu5Var.a(Thread.currentThread());
+                if (jbcVar.compareAndSet(runnable, uu5Var)) {
+                    try {
+                        ((Thread) runnable).interrupt();
+                    } finally {
+                        if (((Runnable) jbcVar.getAndSet(rvVar2)) == rvVar) {
+                            LockSupport.unpark((Thread) runnable);
+                        }
+                    }
+                }
+            }
         }
-        this.d = i;
-        this.e = this.a + this.d;
+        this.n = null;
     }
 
-    public final void b() {
-        if (this.d != Integer.MIN_VALUE) {
-            return;
+    @Override
+    public final String j() {
+        jbc jbcVar = this.n;
+        if (jbcVar != null) {
+            return "task=[" + jbcVar + "]";
         }
-        nmb.g("generateNewId() must be called before retrieving ids.");
+        return super.j();
     }
 
-    public kbc(int i, int i2) {
-        this(Integer.MIN_VALUE, i, i2);
+    @Override
+    public final void run() {
+        jbc jbcVar = this.n;
+        if (jbcVar != null) {
+            jbcVar.run();
+        }
+        this.n = null;
     }
 }

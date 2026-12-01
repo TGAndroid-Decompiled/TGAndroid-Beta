@@ -1,37 +1,36 @@
 package defpackage;
 
+import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.Wallet.WalletEngine2;
 public final class nxc implements Runnable {
-    public final byte a = 0;
+    public final byte a;
     public final WalletEngine2 b;
-    public final phc c;
-    public final String d;
+    public final lhc c;
+    public final TL_wallet.walletTransaction d;
+    public final String e;
 
-    public nxc(WalletEngine2 walletEngine2, phc phcVar, String str) {
+    public nxc(WalletEngine2 walletEngine2, lhc lhcVar, TL_wallet.walletTransaction wallettransaction, String str, byte b) {
+        this.a = b;
         this.b = walletEngine2;
-        this.c = phcVar;
-        this.d = str;
+        this.c = lhcVar;
+        this.d = wallettransaction;
+        this.e = str;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        String str = this.d;
-        phc phcVar = this.c;
+        String str = this.e;
+        TL_wallet.walletTransaction wallettransaction = this.d;
+        lhc lhcVar = this.c;
         WalletEngine2 walletEngine2 = this.b;
         switch (b) {
             case 0:
-                walletEngine2.lambda$getTransactionByHash$42(str, phcVar);
+                walletEngine2.lambda$emulateRotateKey$32(lhcVar, wallettransaction, str);
                 return;
             default:
-                walletEngine2.lambda$previewSignMessage$10(phcVar, str);
+                walletEngine2.lambda$previewTonConnect$1(lhcVar, wallettransaction, str);
                 return;
         }
-    }
-
-    public nxc(WalletEngine2 walletEngine2, String str, phc phcVar) {
-        this.b = walletEngine2;
-        this.d = str;
-        this.c = phcVar;
     }
 }

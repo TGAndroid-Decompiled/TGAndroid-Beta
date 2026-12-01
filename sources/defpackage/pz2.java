@@ -18,10 +18,10 @@ public final class pz2 implements View.OnClickListener {
         vz2 vz2Var = this.b;
         switch (b) {
             case 0:
-                oed oedVar = vz2Var.b2;
-                if (oedVar != null) {
+                red redVar = vz2Var.b2;
+                if (redVar != null) {
                     ArrayList arrayList = new ArrayList(vz2Var.a2.keySet());
-                    b82 b82Var = (b82) oedVar.a;
+                    b82 b82Var = (b82) redVar.a;
                     ArrayList arrayList2 = b82Var.b1;
                     arrayList2.clear();
                     arrayList2.addAll(arrayList);
@@ -33,10 +33,10 @@ public final class pz2 implements View.OnClickListener {
                 vz2Var.dismiss();
                 return;
             case 1:
-                oed oedVar2 = vz2Var.b2;
-                if (oedVar2 != null) {
+                red redVar2 = vz2Var.b2;
+                if (redVar2 != null) {
                     ArrayList arrayList3 = new ArrayList(vz2Var.a2.keySet());
-                    b82 b82Var2 = (b82) oedVar2.a;
+                    b82 b82Var2 = (b82) redVar2.a;
                     ArrayList arrayList4 = b82Var2.b1;
                     arrayList4.clear();
                     arrayList4.addAll(arrayList3);

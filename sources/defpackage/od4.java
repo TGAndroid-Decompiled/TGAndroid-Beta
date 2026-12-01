@@ -1,31 +1,36 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
 public final class od4 implements Runnable {
     public final byte a;
-    public final ud4 b;
-    public final TLRPC.Document c;
-    public final boolean d;
+    public final vd4 b;
 
-    public od4(ud4 ud4Var, TLRPC.Document document, boolean z, byte b) {
+    public od4(vd4 vd4Var, byte b) {
         this.a = b;
-        this.b = ud4Var;
-        this.c = document;
-        this.d = z;
+        this.b = vd4Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        boolean z = this.d;
-        TLRPC.Document document = this.c;
-        ud4 ud4Var = this.b;
+        vd4 vd4Var = this.b;
         switch (b) {
             case 0:
-                ud4Var.f0(document, z);
+                xd4[] xd4VarArr = vd4Var.c;
+                xd4[] xd4VarArr2 = vd4Var.b;
+                for (int i = 0; i < xd4VarArr2.length; i++) {
+                    if (((ArrayList) xd4VarArr2[i].d).size() > 0 || ((ArrayList) xd4VarArr[i].d).size() > 0) {
+                        ae4.b("download queue: dc" + (i + 1) + " account=" + vd4Var.currentAccount + " small_operations=" + ((ArrayList) xd4VarArr2[i].d).size() + " large_operations=" + ((ArrayList) xd4VarArr[i].d).size());
+                    }
+                }
+                if (r11.a) {
+                    vd4.K.a(vd4Var.I);
+                    vd4.K.d(vd4Var.I, 10000L);
+                    return;
+                }
                 return;
             default:
-                ud4Var.c0(document, z);
+                vd4Var.getNotificationCenter().k(308, new Object[0]);
                 return;
         }
     }

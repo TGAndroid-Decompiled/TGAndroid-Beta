@@ -1,56 +1,47 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.util.LongSparseArray;
-public final class ay9 extends zx9 {
-    public byte d;
+import android.app.Activity;
+import android.graphics.Canvas;
+import org.telegram.ui.SaveToGallerySettingsActivity;
+public final class ay9 extends hn {
+    public boolean s;
+    public final lm w;
+    public final SaveToGallerySettingsActivity x;
 
-    public static ay9 d(String str, SharedPreferences sharedPreferences) {
-        ?? zx9Var = new zx9();
-        zx9Var.a = sharedPreferences.getBoolean(str.concat("_save_gallery_photo"), false);
-        zx9Var.b = sharedPreferences.getBoolean(str.concat("_save_gallery_video"), false);
-        zx9Var.c = sharedPreferences.getLong(str.concat("_save_gallery_limitVideo"), 104857600L);
-        return zx9Var;
+    public ay9(SaveToGallerySettingsActivity saveToGallerySettingsActivity, Activity activity) {
+        super(activity, true, true, false);
+        this.x = saveToGallerySettingsActivity;
+        this.w = new lm(this);
+        getDrawable().K = true;
     }
 
     @Override
-    public final void b() {
-        super.b();
-        y3f.f(this.d);
-    }
-
-    public final CharSequence c(int i) {
-        StringBuilder sb = new StringBuilder();
-        if (a()) {
-            if (this.a) {
-                sb.append(ue6.M0(2131745640, null));
-            }
-            if (this.b) {
-                if (sb.length() != 0) {
-                    sb.append(", ");
-                }
-                sb.append(ue6.M0(2131745633, null));
-                long j = this.c;
-                if (j > 0 && j < 4194304000L) {
-                    sb.append(" (");
-                    sb.append(gl.j0(this.c, true, false));
-                    sb.append(")");
-                }
-            }
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        if (this.s) {
+            f = 1.0f;
         } else {
-            sb.append(ue6.M0(2131745641, null));
+            f = 0.0f;
         }
-        LongSparseArray l = yfc.h(i).l(this.d);
-        if (l.size() != 0) {
-            if (sb.length() != 0) {
-                sb.append(", ");
-            }
-            sb.append(ue6.G(l.size(), "Exception", Integer.valueOf(l.size())));
-        }
-        return sb;
+        lm lmVar = this.w;
+        lmVar.e(false, f);
+        int i = ctb.y6;
+        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.x;
+        setTextColor(yn2.f(lmVar.c, saveToGallerySettingsActivity.getThemedColor(i), saveToGallerySettingsActivity.getThemedColor(ctb.n6)));
+        super.dispatchDraw(canvas);
     }
 
-    public final void e(String str, SharedPreferences sharedPreferences) {
-        sharedPreferences.edit().putBoolean(str.concat("_save_gallery_photo"), this.a).putBoolean(str.concat("_save_gallery_video"), this.b).putLong(str.concat("_save_gallery_limitVideo"), this.c).apply();
+    public final void e(boolean z, boolean z2) {
+        float f;
+        if (this.s != z) {
+            this.s = z;
+            if (z) {
+                f = 1.0f;
+            } else {
+                f = 0.0f;
+            }
+            this.w.e(z2, f);
+            invalidate();
+        }
     }
 }

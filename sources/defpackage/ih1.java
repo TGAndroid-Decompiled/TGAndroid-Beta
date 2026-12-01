@@ -6,21 +6,21 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 public final class ih1 implements RequestDelegate {
     public final byte a;
-    public final phc b;
+    public final shc b;
 
-    public ih1(phc phcVar, byte b) {
+    public ih1(shc shcVar, byte b) {
         this.a = b;
-        this.b = phcVar;
+        this.b = shcVar;
     }
 
     @Override
     public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
         TLRPC.ChannelParticipant channelParticipant;
         byte b = this.a;
-        final phc phcVar = this.b;
+        final shc shcVar = this.b;
         switch (b) {
             case 0:
-                gl.d3(new jh1(tLObject, phcVar, tL_error));
+                gl.d3(new jh1(tLObject, shcVar, tL_error));
                 return;
             case 1:
                 if (tLObject instanceof TLRPC.TL_channels_channelParticipant) {
@@ -28,7 +28,7 @@ public final class ih1 implements RequestDelegate {
                 } else {
                     channelParticipant = null;
                 }
-                phcVar.a(channelParticipant);
+                shcVar.a(channelParticipant);
                 return;
             case 2:
                 gl.d3(new Runnable() {
@@ -36,29 +36,29 @@ public final class ih1 implements RequestDelegate {
                     public final void run() {
                         boolean z;
                         byte b2 = r3;
-                        phc phcVar2 = phcVar;
+                        shc shcVar2 = shcVar;
                         TLObject tLObject2 = tLObject;
                         switch (b2) {
                             case 0:
                                 if (tLObject2 instanceof TL_account.paidMessagesRevenue) {
-                                    phcVar2.a(Long.valueOf(((TL_account.paidMessagesRevenue) tLObject2).stars_amount));
+                                    shcVar2.a(Long.valueOf(((TL_account.paidMessagesRevenue) tLObject2).stars_amount));
                                     return;
                                 } else {
-                                    phcVar2.a(0L);
+                                    shcVar2.a(0L);
                                     return;
                                 }
                             default:
                                 if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
                                     TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject2;
                                     z = true;
-                                    nv6.d0(yfc.t0).M1(tL_messages_stickerSet, true);
-                                    if (!nv6.d0(yfc.t0).D0(tL_messages_stickerSet.set.id, true)) {
-                                        nv6.d0(yfc.t0).i2(null, tL_messages_stickerSet, 2, null, false, false);
+                                    ov6.d0(bgc.t0).M1(tL_messages_stickerSet, true);
+                                    if (!ov6.d0(bgc.t0).D0(tL_messages_stickerSet.set.id, true)) {
+                                        ov6.d0(bgc.t0).i2(null, tL_messages_stickerSet, 2, null, false, false);
                                     }
                                 } else {
                                     z = false;
                                 }
-                                phcVar2.a(Boolean.valueOf(z));
+                                shcVar2.a(Boolean.valueOf(z));
                                 return;
                         }
                     }
@@ -70,29 +70,29 @@ public final class ih1 implements RequestDelegate {
                     public final void run() {
                         boolean z;
                         byte b2 = r3;
-                        phc phcVar2 = phcVar;
+                        shc shcVar2 = shcVar;
                         TLObject tLObject2 = tLObject;
                         switch (b2) {
                             case 0:
                                 if (tLObject2 instanceof TL_account.paidMessagesRevenue) {
-                                    phcVar2.a(Long.valueOf(((TL_account.paidMessagesRevenue) tLObject2).stars_amount));
+                                    shcVar2.a(Long.valueOf(((TL_account.paidMessagesRevenue) tLObject2).stars_amount));
                                     return;
                                 } else {
-                                    phcVar2.a(0L);
+                                    shcVar2.a(0L);
                                     return;
                                 }
                             default:
                                 if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
                                     TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject2;
                                     z = true;
-                                    nv6.d0(yfc.t0).M1(tL_messages_stickerSet, true);
-                                    if (!nv6.d0(yfc.t0).D0(tL_messages_stickerSet.set.id, true)) {
-                                        nv6.d0(yfc.t0).i2(null, tL_messages_stickerSet, 2, null, false, false);
+                                    ov6.d0(bgc.t0).M1(tL_messages_stickerSet, true);
+                                    if (!ov6.d0(bgc.t0).D0(tL_messages_stickerSet.set.id, true)) {
+                                        ov6.d0(bgc.t0).i2(null, tL_messages_stickerSet, 2, null, false, false);
                                     }
                                 } else {
                                     z = false;
                                 }
-                                phcVar2.a(Boolean.valueOf(z));
+                                shcVar2.a(Boolean.valueOf(z));
                                 return;
                         }
                     }

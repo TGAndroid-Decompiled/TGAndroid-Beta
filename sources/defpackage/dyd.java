@@ -1,25 +1,45 @@
 package defpackage;
-public final class dyd extends zwd {
-    @Override
-    public final void a(long j, Object obj) {
-        ((lkd) ((tud) aae.l(j, obj))).a = false;
+
+import android.os.Build;
+public abstract class dyd {
+    public static int a(tj0 tj0Var, sj0 sj0Var) {
+        byte b = tj0Var.d;
+        if (b != 0) {
+            return b;
+        }
+        if (sj0Var != null) {
+            return 15;
+        }
+        return 255;
     }
 
-    @Override
-    public final void b(ctd ctdVar, ctd ctdVar2, long j) {
-        tud tudVar = (tud) aae.l(j, ctdVar);
-        tud tudVar2 = (tud) aae.l(j, ctdVar2);
-        int size = tudVar.size();
-        int size2 = tudVar2.size();
-        if (size > 0 && size2 > 0) {
-            if (!((lkd) tudVar).a) {
-                tudVar = tudVar.f(size2 + size);
+    public static boolean b(int i) {
+        if ((i & 32768) != 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public static boolean c(int i) {
+        if (i != 15 && i != 255) {
+            if (i != 32768) {
+                if (i != 32783) {
+                    if (i != 33023 && i != 0) {
+                        return false;
+                    }
+                    return true;
+                }
+                int i2 = Build.VERSION.SDK_INT;
+                if (i2 >= 28 && i2 <= 29) {
+                    return false;
+                }
+                return true;
+            } else if (Build.VERSION.SDK_INT < 30) {
+                return false;
+            } else {
+                return true;
             }
-            tudVar.addAll(tudVar2);
         }
-        if (size > 0) {
-            tudVar2 = tudVar;
-        }
-        aae.d(j, ctdVar, tudVar2);
+        return true;
     }
 }

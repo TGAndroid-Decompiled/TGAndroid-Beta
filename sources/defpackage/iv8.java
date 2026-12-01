@@ -1,119 +1,138 @@
 package defpackage;
 
+import android.app.Activity;
+import android.content.Context;
+import android.view.View;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.UndoView;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
-public final class iv8 implements qe2 {
-    public final int a;
-    public final TLRPC.ChatParticipant b;
-    public final boolean c;
-    public final boolean[] d;
-    public final ProfileActivity e;
+public final class iv8 extends h6a {
+    public final x5a[] f2;
+    public final ProfileActivity g2;
 
-    public iv8(ProfileActivity profileActivity, int i, TLRPC.ChatParticipant chatParticipant, boolean z, boolean[] zArr) {
-        this.e = profileActivity;
-        this.a = i;
-        this.b = chatParticipant;
-        this.c = z;
-        this.d = zArr;
+    public iv8(ProfileActivity profileActivity, ProfileActivity profileActivity2, Activity activity, Integer num, int i, ysb ysbVar, int i2, x5a[] x5aVarArr) {
+        super(profileActivity2, activity, true, num, i, true, ysbVar, i2);
+        this.g2 = profileActivity;
+        this.f2 = x5aVarArr;
     }
 
     @Override
-    public final void a(TLRPC.User user) {
+    public final boolean F(TL_stars.TL_starGiftUnique tL_starGiftUnique) {
         int i;
-        ProfileActivity profileActivity = this.e;
-        UndoView undoView = profileActivity.M;
-        long j = -profileActivity.f1;
-        if (profileActivity.F2.megagroup) {
-            i = 10;
-        } else {
-            i = 9;
+        if (tL_starGiftUnique != null) {
+            i = ((e) this.g2).currentAccount;
+            if (i2b.v(i, false).k(tL_starGiftUnique.id) != null && fg7.e1().getInt("statusgiftpage", 0) < 2) {
+                return false;
+            }
+            return true;
         }
-        undoView.m(j, user, i);
+        return true;
     }
 
     @Override
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLRPC.ChatFull chatFull;
+    public final long getDialogId() {
+        return this.g2.a();
+    }
+
+    @Override
+    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+        TLRPC.TL_inputEmojiStatusCollectible tL_inputEmojiStatusCollectible;
+        Long l2;
+        long j;
         boolean z;
-        TLRPC.ChatParticipant tL_chatParticipant;
-        TLRPC.ChannelParticipant tL_channelParticipant;
-        int i2 = 0;
-        TLRPC.ChatParticipant chatParticipant = this.b;
-        ProfileActivity profileActivity = this.e;
-        int i3 = this.a;
-        if (i3 == 0) {
-            if (chatParticipant instanceof TLRPC.TL_chatChannelParticipant) {
-                TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = (TLRPC.TL_chatChannelParticipant) chatParticipant;
-                if (i == 1) {
-                    tL_channelParticipant = new TLRPC.TL_channelParticipantAdmin();
-                    tL_chatChannelParticipant.channelParticipant = tL_channelParticipant;
-                    tL_channelParticipant.flags |= 4;
+        int i;
+        int i2;
+        int i3;
+        x5a[] x5aVarArr = this.f2;
+        ProfileActivity profileActivity = this.g2;
+        if (tL_starGiftUnique != null) {
+            i = ((e) profileActivity).currentAccount;
+            TL_stars.SavedStarGift k = i2b.v(i, false).k(tL_starGiftUnique.id);
+            if (k != null && fg7.e1().getInt("statusgiftpage", 0) < 2) {
+                fg7.e1().edit().putInt("statusgiftpage", fg7.e1().getInt("statusgiftpage", 0) + 1).apply();
+                Context context = getContext();
+                i2 = ((e) profileActivity).currentAccount;
+                i3 = ((e) profileActivity).currentAccount;
+                wza wzaVar = new wza(context, i2, bgc.h(i3).e(), profileActivity.A0, null);
+                wzaVar.i2(k, null);
+                wzaVar.n2();
+                wzaVar.show();
+                x5a x5aVar = x5aVarArr[0];
+                if (x5aVar != null) {
+                    profileActivity.T5 = null;
+                    x5aVar.dismiss();
+                    return;
+                }
+                return;
+            }
+            TLRPC.TL_inputEmojiStatusCollectible tL_inputEmojiStatusCollectible2 = new TLRPC.TL_inputEmojiStatusCollectible();
+            tL_inputEmojiStatusCollectible2.collectible_id = tL_starGiftUnique.id;
+            tL_inputEmojiStatusCollectible = tL_inputEmojiStatusCollectible2;
+            if (num != null) {
+                tL_inputEmojiStatusCollectible2.flags |= 1;
+                tL_inputEmojiStatusCollectible2.until = num.intValue();
+                tL_inputEmojiStatusCollectible = tL_inputEmojiStatusCollectible2;
+            }
+        } else if (l == null) {
+            tL_inputEmojiStatusCollectible = new TLRPC.TL_emojiStatusEmpty();
+        } else {
+            TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
+            tL_emojiStatus.document_id = l.longValue();
+            tL_inputEmojiStatusCollectible = tL_emojiStatus;
+            if (num != null) {
+                tL_emojiStatus.flags |= 1;
+                tL_emojiStatus.until = num.intValue();
+                tL_inputEmojiStatusCollectible = tL_emojiStatus;
+            }
+        }
+        if (tL_starGiftUnique != null) {
+            l2 = Long.valueOf(tL_starGiftUnique.id);
+        } else {
+            l2 = null;
+        }
+        profileActivity.F = l2;
+        fg7 messagesController = profileActivity.getMessagesController();
+        TLRPC.Chat chat = profileActivity.F2;
+        if (chat == null) {
+            j = 0;
+        } else {
+            j = -chat.id;
+        }
+        messagesController.u5(j, tL_inputEmojiStatusCollectible, tL_starGiftUnique);
+        tl tlVar = profileActivity.G;
+        if (tlVar != null) {
+            if (l == null) {
+                if (profileActivity.F2 == null) {
+                    tlVar.g(profileActivity.h2(), true);
                 } else {
-                    tL_channelParticipant = new TLRPC.TL_channelParticipant();
-                    tL_chatChannelParticipant.channelParticipant = tL_channelParticipant;
+                    tlVar.g(null, true);
                 }
-                tL_channelParticipant.inviter_id = profileActivity.getUserConfig().e();
-                tL_chatChannelParticipant.channelParticipant.peer = new TLRPC.TL_peerUser();
-                TLRPC.ChannelParticipant channelParticipant = tL_chatChannelParticipant.channelParticipant;
-                channelParticipant.peer.user_id = chatParticipant.user_id;
-                channelParticipant.date = chatParticipant.date;
-                channelParticipant.banned_rights = tL_chatBannedRights;
-                channelParticipant.admin_rights = tL_chatAdminRights;
-                channelParticipant.rank = str;
-            } else if (chatParticipant != null) {
-                if (i == 1) {
-                    tL_chatParticipant = new TLRPC.TL_chatParticipantAdmin();
-                } else {
-                    tL_chatParticipant = new TLRPC.TL_chatParticipant();
-                }
-                tL_chatParticipant.user_id = chatParticipant.user_id;
-                tL_chatParticipant.date = chatParticipant.date;
-                tL_chatParticipant.inviter_id = chatParticipant.inviter_id;
-                int indexOf = profileActivity.v2.participants.participants.indexOf(chatParticipant);
-                if (indexOf >= 0) {
-                    profileActivity.v2.participants.participants.set(indexOf, tL_chatParticipant);
-                }
+            } else {
+                tlVar.j(l.longValue(), true);
             }
-            if (i == 1 && !this.c) {
-                this.d[0] = true;
+            tl tlVar2 = profileActivity.G;
+            if (tL_starGiftUnique != null) {
+                z = true;
+            } else {
+                z = false;
             }
-        } else if (i3 == 1 && i == 0 && profileActivity.F2.megagroup && (chatFull = profileActivity.v2) != null && chatFull.participants != null) {
-            int i4 = 0;
-            while (true) {
-                if (i4 < profileActivity.v2.participants.participants.size()) {
-                    if (z77.B1(((TLRPC.TL_chatChannelParticipant) profileActivity.v2.participants.participants.get(i4)).channelParticipant.peer) == chatParticipant.user_id) {
-                        TLRPC.ChatFull chatFull2 = profileActivity.v2;
-                        chatFull2.participants_count--;
-                        chatFull2.participants.participants.remove(i4);
-                        z = true;
-                        break;
-                    }
-                    i4++;
-                } else {
-                    z = false;
-                    break;
-                }
-            }
-            TLRPC.ChatFull chatFull3 = profileActivity.v2;
-            if (chatFull3 != null && chatFull3.participants != null) {
-                while (true) {
-                    if (i2 >= profileActivity.v2.participants.participants.size()) {
-                        break;
-                    } else if (profileActivity.v2.participants.participants.get(i2).user_id == chatParticipant.user_id) {
-                        profileActivity.v2.participants.participants.remove(i2);
-                        z = true;
-                        break;
-                    } else {
-                        i2++;
-                    }
-                }
-            }
-            if (z) {
-                profileActivity.b4(true);
-                profileActivity.e4();
-                profileActivity.d.f();
-            }
+            tlVar2.m(z, true);
+        }
+        if (l != null) {
+            ym ymVar = profileActivity.e0;
+            ?? obj = new Object();
+            long longValue = l.longValue();
+            obj.g = longValue;
+            obj.h = longValue;
+            ymVar.a(obj);
+        }
+        profileActivity.L3();
+        profileActivity.N3();
+        x5a x5aVar2 = x5aVarArr[0];
+        if (x5aVar2 != null) {
+            profileActivity.T5 = null;
+            x5aVar2.dismiss();
         }
     }
 }

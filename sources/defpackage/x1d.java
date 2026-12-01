@@ -1,14 +1,16 @@
 package defpackage;
+public final class x1d {
+    public final int a;
+    public final long b;
 
-import android.widget.FrameLayout;
-import java.util.HashSet;
-public final class x1d extends FrameLayout implements ssb {
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(zsb.a7));
+    public x1d(int i, long j) {
+        this.a = i;
+        this.b = j;
     }
 
-    @Override
-    public final void updateColors() {
+    public static x1d a(ic3 ic3Var, m28 m28Var) {
+        ic3Var.d(m28Var.a, 0, 8, false);
+        m28Var.N(0);
+        return new x1d(m28Var.m(), m28Var.r());
     }
 }

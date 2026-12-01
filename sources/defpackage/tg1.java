@@ -12,16 +12,16 @@ public final class tg1 implements View.OnClickListener {
     public final byte a = 1;
     public final int b;
     public final Object c;
-    public final vsb d;
+    public final ysb d;
     public final long e;
     public final Context f;
     public final Object h;
     public final Object n;
 
-    public tg1(int i, yx0 yx0Var, vsb vsbVar, LinearLayout linearLayout, long j, Context context, TL_payments.connectedBotStarRef connectedbotstarref) {
+    public tg1(int i, yx0 yx0Var, ysb ysbVar, LinearLayout linearLayout, long j, Context context, TL_payments.connectedBotStarRef connectedbotstarref) {
         this.b = i;
         this.c = yx0Var;
-        this.d = vsbVar;
+        this.d = ysbVar;
         this.n = linearLayout;
         this.e = j;
         this.f = context;
@@ -70,10 +70,10 @@ public final class tg1 implements View.OnClickListener {
                 if (arrayList3 != null) {
                     arrayList.addAll(arrayList3);
                 }
-                arrayList.add(0, yfc.h(i2).f());
+                arrayList.add(0, bgc.h(i2).f());
                 ViewGroup viewGroup = yx0Var2.b;
-                vsb vsbVar = this.d;
-                hx5 hx5Var = new hx5(viewGroup, vsbVar, linearLayout, false, false, true);
+                ysb ysbVar = this.d;
+                ix5 ix5Var = new ix5(viewGroup, ysbVar, linearLayout, false, false, true);
                 int size = arrayList.size();
                 int i3 = 0;
                 while (i3 < size) {
@@ -96,29 +96,29 @@ public final class tg1 implements View.OnClickListener {
                         z = false;
                     }
                     boolean z2 = z;
-                    vsb vsbVar2 = vsbVar;
+                    ysb ysbVar2 = ysbVar;
                     TL_payments.connectedBotStarRef connectedbotstarref3 = connectedbotstarref2;
-                    hx5Var.f(tLObject, z2, new ge(i2, j, yx0Var2, vsbVar2, this.f, connectedbotstarref3));
+                    ix5Var.f(tLObject, z2, new ge(i2, j, yx0Var2, ysbVar2, this.f, connectedbotstarref3));
                     connectedbotstarref2 = connectedbotstarref3;
                     i3 = i4;
-                    vsbVar = vsbVar2;
+                    ysbVar = ysbVar2;
                 }
-                hx5Var.t = false;
-                hx5Var.s = (short) 0;
-                hx5Var.Y(5);
-                hx5Var.d0(gl.M(24.0f), 0.0f);
-                hx5Var.c0();
+                ix5Var.t = false;
+                ix5Var.s = (short) 0;
+                ix5Var.Y(5);
+                ix5Var.d0(gl.M(24.0f), 0.0f);
+                ix5Var.c0();
                 return;
             default:
                 ka7 ka7Var = (ka7) obj3;
-                phc phcVar = (phc) obj;
+                shc shcVar = (shc) obj;
                 if (((ov1) obj2) != null && ka7Var.n1.e0) {
                     int i5 = this.b;
                     if (fg7.s1(i5).x2()) {
                         i5.b(i5);
                         return;
                     }
-                    f2b v = f2b.v(i5, false);
+                    i2b v = i2b.v(i5, false);
                     if (v.e) {
                         njVar = nj.m(v.m());
                     } else {
@@ -127,10 +127,10 @@ public final class tg1 implements View.OnClickListener {
                     if (!ka7Var.i1 && (njVar == null || njVar.b < ka7Var.r1.b)) {
                         long a = ka7Var.r1.a();
                         long j2 = this.e;
-                        new y3b(this.f, this.d, a, 13, qq4.i(i5, j2), null, j2).show();
+                        new b4b(this.f, this.d, a, 13, rq4.i(i5, j2), null, j2).show();
                         return;
                     }
-                    phcVar.a(new la7(ka7Var.r1, ka7Var.s1));
+                    shcVar.a(new la7(ka7Var.r1, ka7Var.s1));
                     ka7Var.dismiss();
                     return;
                 }
@@ -138,23 +138,23 @@ public final class tg1 implements View.OnClickListener {
         }
     }
 
-    public tg1(ka7 ka7Var, ov1 ov1Var, int i, Context context, vsb vsbVar, long j, phc phcVar) {
+    public tg1(ka7 ka7Var, ov1 ov1Var, int i, Context context, ysb ysbVar, long j, shc shcVar) {
         this.h = ka7Var;
         this.c = ov1Var;
         this.b = i;
         this.f = context;
-        this.d = vsbVar;
+        this.d = ysbVar;
         this.e = j;
-        this.n = phcVar;
+        this.n = shcVar;
     }
 
-    public tg1(TL_payments.connectedBotStarRef connectedbotstarref, int i, yx0 yx0Var, Context context, long j, vsb vsbVar, yc7 yc7Var) {
+    public tg1(TL_payments.connectedBotStarRef connectedbotstarref, int i, yx0 yx0Var, Context context, long j, ysb ysbVar, yc7 yc7Var) {
         this.h = connectedbotstarref;
         this.b = i;
         this.c = yx0Var;
         this.f = context;
         this.e = j;
-        this.d = vsbVar;
+        this.d = ysbVar;
         this.n = yc7Var;
     }
 }

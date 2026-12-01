@@ -1,19 +1,21 @@
 package defpackage;
-public final class pe9 extends ey2 {
-    public in7 a;
-    public Object b;
-    public final qe9 c;
-    public int d;
 
-    public pe9(qe9 qe9Var, ey2 ey2Var) {
-        super(ey2Var);
-        this.c = qe9Var;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class pe9 extends c4 {
+    public static final Parcelable.Creator<pe9> CREATOR = new q07((byte) 17);
+    public final Bundle a;
+    public os b;
+
+    public pe9(Bundle bundle) {
+        this.a = bundle;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.d |= Integer.MIN_VALUE;
-        return this.c.a(this);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.b(parcel, 2, this.a);
+        x3f.s(parcel, r);
     }
 }

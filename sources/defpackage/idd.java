@@ -1,26 +1,38 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class idd extends c4 {
-    public static final Parcelable.Creator<idd> CREATOR = new hbd((byte) 12);
-    public final int a;
-    public final zt2 b;
-    public final rdd c;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class idd extends ibd {
+    public final byte c;
+    public final TaskCompletionSource d;
 
-    public idd(int i, zt2 zt2Var, rdd rddVar) {
-        this.a = i;
-        this.b = zt2Var;
-        this.c = rddVar;
+    public idd(oc4 oc4Var, TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 0);
+        this.c = b;
+        this.d = taskCompletionSource;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u3f.r(parcel, 20293);
-        u3f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        u3f.k(parcel, 2, this.b, i);
-        u3f.k(parcel, 3, this.c, i);
-        u3f.s(parcel, r);
+    public final void T(Status status, hk7 hk7Var) {
+        switch (this.c) {
+            case 0:
+                q5f.b(status, hk7Var, this.d);
+                return;
+            default:
+                super.T(status, hk7Var);
+                return;
+        }
+    }
+
+    @Override
+    public final void V(Status status, jk7 jk7Var) {
+        switch (this.c) {
+            case 1:
+                q5f.b(status, jk7Var, this.d);
+                return;
+            default:
+                super.V(status, jk7Var);
+                return;
+        }
     }
 }

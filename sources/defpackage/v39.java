@@ -1,42 +1,46 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-public final class v39 implements Runnable {
-    public final byte a = 1;
-    public final String b;
-    public final phc c;
-    public final e d;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class v39 implements jr7 {
+    public final int a;
+    public final TLRPC.Document b;
+    public final int c;
+    public final a65 d;
+    public boolean e;
+    public boolean f;
+    public boolean h;
 
-    public v39(String str, phc phcVar, e eVar) {
-        this.b = str;
-        this.c = phcVar;
-        this.d = eVar;
+    public v39(int i, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, int i2, a65 a65Var) {
+        this.a = i;
+        this.b = document;
+        this.c = i2;
+        this.d = a65Var;
+        nr7.f(i).a(this, nr7.Y1);
+        vd4.H(i);
+        if (!vd4.L(document, null, true, true).exists()) {
+            vd4.H(i).Z(document, tL_starGiftUnique, 3, 1);
+        }
+        a();
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        e eVar = this.d;
-        phc phcVar = this.c;
-        String str = this.b;
-        switch (b) {
-            case 0:
-                x39.p(eVar, 0, new v39(str, phcVar, eVar));
-                return;
-            default:
-                if (str != null) {
-                    phcVar.a(str);
-                    return;
-                } else {
-                    p31.b0(eVar).N(ue6.M0(2131745581, null), ue6.M0(2131751062, null)).j();
-                    return;
-                }
+    public final void a() {
+        if (!this.e && !this.f) {
+            vd4.H(this.a);
+            if (vd4.L(this.b, null, true, true).exists()) {
+                this.f = true;
+                nr7.f(this.a).n(this, nr7.Y1);
+                vd4.H(this.a);
+                Utilities.e.c(new is8(this, vd4.L(this.b, null, true, true), (byte) 26));
+            }
         }
     }
 
-    public v39(e eVar, String str, phc phcVar) {
-        this.d = eVar;
-        this.b = str;
-        this.c = phcVar;
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == nr7.Y1) {
+            a();
+        }
     }
 }

@@ -6,22 +6,22 @@ import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.RectF;
 import android.view.MotionEvent;
-public final class ln0 extends unc {
+public final class ln0 extends xnc {
     private final Path W;
     public final Paint a0;
     public boolean b0;
     public boolean c0;
     public final boolean d0;
-    public final l7a e0;
-    public final vsb f0;
+    public final o7a e0;
+    public final ysb f0;
     public final lo0 g0;
     public final on0 h0;
 
-    public ln0(on0 on0Var, Context context, l7a l7aVar, vsb vsbVar, lo0 lo0Var) {
+    public ln0(on0 on0Var, Context context, o7a o7aVar, ysb ysbVar, lo0 lo0Var) {
         super(context, null);
         this.h0 = on0Var;
-        this.e0 = l7aVar;
-        this.f0 = vsbVar;
+        this.e0 = o7aVar;
+        this.f0 = ysbVar;
         this.g0 = lo0Var;
         this.W = new Path();
         this.a0 = new Paint(1);
@@ -43,7 +43,7 @@ public final class ln0 extends unc {
         float f;
         on0 on0Var = this.h0;
         ln0 ln0Var = on0Var.h1;
-        int v0 = zsb.v0(zsb.h5, this.f0);
+        int v0 = ctb.v0(ctb.h5, this.f0);
         Paint paint = this.a0;
         paint.setColor(v0);
         if (this.b0) {
@@ -56,9 +56,9 @@ public final class ln0 extends unc {
                 i = 0;
             }
             int M = gl.M(10.0f) + Math.max(i3, i4 - i);
-            l7a l7aVar = this.e0;
-            int i5 = l7aVar.k2;
-            if (l7aVar.d2.c == 1.0f) {
+            o7a o7aVar = this.e0;
+            int i5 = o7aVar.k2;
+            if (o7aVar.d2.c == 1.0f) {
                 i2 = gl.m;
             } else {
                 i2 = 0;

@@ -1,33 +1,35 @@
 package defpackage;
-public enum n1c extends s1c {
+public enum n1c extends v1c {
     public n1c() {
-        super("CdataSection", 66);
+        super("DoctypeSystemIdentifier_singleQuoted", 63);
     }
 
     @Override
-    public final void c(czb czbVar, wk1 wk1Var) {
-        String c;
-        StringBuilder sb = czbVar.h;
-        String[] strArr = wk1Var.h;
-        char[] cArr = wk1Var.a;
-        int p = wk1Var.p("]]>");
-        if (p != -1) {
-            c = wk1.c(cArr, strArr, wk1Var.e, p);
-            wk1Var.e += p;
-        } else {
-            wk1Var.b();
-            int i = wk1Var.e;
-            c = wk1.c(cArr, strArr, i, wk1Var.c - i);
-            wk1Var.e = wk1Var.c;
-        }
-        sb.append(c);
-        if (!wk1Var.k("]]>") && !wk1Var.j()) {
+    public final void c(fzb fzbVar, wk1 wk1Var) {
+        wyb wybVar = fzbVar.m;
+        char d = wk1Var.d();
+        if (d != 0) {
+            if (d != '\'') {
+                qzb qzbVar = v1c.a;
+                if (d != '>') {
+                    if (d != 65535) {
+                        wybVar.g.append(d);
+                        return;
+                    }
+                    fzbVar.l(this);
+                    fzbVar.j();
+                    fzbVar.c = qzbVar;
+                    return;
+                }
+                fzbVar.m(this);
+                fzbVar.j();
+                fzbVar.c = qzbVar;
+                return;
+            }
+            fzbVar.c = v1c.C0;
             return;
         }
-        String sb2 = sb.toString();
-        ?? kx5Var = new kx5(5, (byte) 2);
-        kx5Var.e = sb2;
-        czbVar.g(kx5Var);
-        czbVar.c = s1c.a;
+        fzbVar.m(this);
+        wybVar.g.append((char) 65533);
     }
 }

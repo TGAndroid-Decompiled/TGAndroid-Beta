@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.view.ViewGroup;
-public final class jx3 extends w2f {
+public final class jx3 extends z2f {
     public final byte a;
     public final ViewGroup b;
 
@@ -19,10 +19,10 @@ public final class jx3 extends w2f {
                 ((nx3) viewGroup).j3 = false;
                 return;
             case 1:
-                ((e49) viewGroup).w = false;
+                ((h49) viewGroup).w = false;
                 return;
             default:
-                ((e6a) viewGroup).y1 = false;
+                ((h6a) viewGroup).y1 = false;
                 return;
         }
     }
@@ -39,7 +39,7 @@ public final class jx3 extends w2f {
             default:
                 return;
             case 2:
-                ((e6a) viewGroup).y1 = true;
+                ((h6a) viewGroup).y1 = true;
                 return;
         }
     }

@@ -2,7 +2,7 @@ package defpackage;
 
 import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.ui.ContactsActivity;
-public final class nv2 extends lc9 {
+public final class nv2 extends oc9 {
     public boolean a;
     public boolean b;
     public final ContactsActivity c;

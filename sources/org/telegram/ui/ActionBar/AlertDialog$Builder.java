@@ -10,16 +10,16 @@ public class AlertDialog$Builder {
     public final hd a;
     public final boolean[] b;
 
-    public AlertDialog$Builder(int i, vsb vsbVar, Context context) {
+    public AlertDialog$Builder(int i, ysb ysbVar, Context context) {
         this.b = new boolean[3];
         if (context == null && (context = gl.X(LaunchActivity.H1)) == null) {
             context = org.telegram.messenger.a.b;
         }
-        this.a = a(i, vsbVar, context);
+        this.a = a(i, ysbVar, context);
     }
 
-    public hd a(int i, vsb vsbVar, Context context) {
-        return new hd(i, vsbVar, context);
+    public hd a(int i, ysb ysbVar, Context context) {
+        return new hd(i, ysbVar, context);
     }
 
     public final void b() {
@@ -87,11 +87,11 @@ public class AlertDialog$Builder {
         hdVar.a0 = hashMap;
     }
 
-    public final void m(int i, vsb vsbVar) {
+    public final void m(int i, ysb ysbVar) {
         hd hdVar = this.a;
         hdVar.e0 = i;
-        hdVar.f0 = vsbVar;
-        hdVar.d0 = zsb.v0(i, vsbVar);
+        hdVar.f0 = ysbVar;
+        hdVar.d0 = ctb.v0(i, ysbVar);
     }
 
     public final void n(View view) {
@@ -109,7 +109,7 @@ public class AlertDialog$Builder {
             boolean[] zArr = this.b;
             if (i < zArr.length) {
                 if (zArr[i] && (textView = (TextView) hdVar.c(-(i + 1))) != null) {
-                    xtb.X(textView, zsb.q7, hdVar.j1);
+                    aub.X(textView, ctb.q7, hdVar.j1);
                 }
                 i++;
             } else {
@@ -126,8 +126,8 @@ public class AlertDialog$Builder {
         return this;
     }
 
-    public AlertDialog$Builder(Context context, vsb vsbVar) {
-        this(0, vsbVar, context);
+    public AlertDialog$Builder(Context context, ysb ysbVar) {
+        this(0, ysbVar, context);
     }
 
     public AlertDialog$Builder(Context context) {

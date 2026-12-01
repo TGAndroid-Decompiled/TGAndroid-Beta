@@ -12,8 +12,8 @@ public final class as1 extends ChatActivityEnterView {
     public int a8;
     public final ov1 b8;
 
-    public as1(ov1 ov1Var, Activity activity, sra sraVar, ov1 ov1Var2, boolean z, vsb vsbVar) {
-        super(activity, sraVar, ov1Var2, z, vsbVar);
+    public as1(ov1 ov1Var, Activity activity, vra vraVar, ov1 ov1Var2, boolean z, ysb ysbVar) {
+        super(activity, vraVar, ov1Var2, z, ysbVar);
         this.b8 = ov1Var;
     }
 
@@ -230,7 +230,7 @@ public final class as1 extends ChatActivityEnterView {
         boolean z;
         super.setVisibility(i);
         ov1 ov1Var = this.b8;
-        mqf mqfVar = ov1Var.Bd;
+        pqf pqfVar = ov1Var.Bd;
         boolean z2 = false;
         if (i == 0) {
             z = true;
@@ -240,7 +240,7 @@ public final class as1 extends ChatActivityEnterView {
         if (getMeasuredWidth() > 0 && !ov1Var.rd) {
             z2 = true;
         }
-        mqfVar.s(1, z, z2);
+        pqfVar.s(1, z, z2);
     }
 
     @Override

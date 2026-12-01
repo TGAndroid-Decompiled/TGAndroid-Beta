@@ -22,29 +22,29 @@ public final class z implements ViewTreeObserver.OnPreDrawListener {
         switch (b) {
             case 0:
                 b1 b1Var = (b1) obj;
-                qb9 qb9Var = b1Var.j1;
-                kj5 kj5Var = (kj5) obj2;
-                if (b1Var.u2 == kj5Var && kj5Var.getParent() != null) {
+                tb9 tb9Var = b1Var.j1;
+                lj5 lj5Var = (lj5) obj2;
+                if (b1Var.u2 == lj5Var && lj5Var.getParent() != null) {
                     b1Var.e1(false);
-                } else if (qb9Var.getViewTreeObserver().isAlive()) {
-                    qb9Var.getViewTreeObserver().removeOnPreDrawListener(this);
+                } else if (tb9Var.getViewTreeObserver().isAlive()) {
+                    tb9Var.getViewTreeObserver().removeOnPreDrawListener(this);
                 }
                 return true;
             case 1:
-                kj5 kj5Var2 = (kj5) obj2;
+                lj5 lj5Var2 = (lj5) obj2;
                 ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
-                if (kj5Var2.getParent() == null) {
+                if (lj5Var2.getParent() == null) {
                     if (chatActivityEnterView.getViewTreeObserver().isAlive()) {
                         chatActivityEnterView.getViewTreeObserver().removeOnPreDrawListener(this);
                     }
                 } else {
                     int i = ChatActivityEnterView.X7;
-                    chatActivityEnterView.w1(kj5Var2);
+                    chatActivityEnterView.w1(lj5Var2);
                 }
                 return true;
             case 2:
                 ((hj3) obj).a.f0[0].a.getViewTreeObserver().removeOnPreDrawListener(this);
-                gl.e3((kva) obj2, 100L);
+                gl.e3((nva) obj2, 100L);
                 return false;
             case 3:
                 jc5 jc5Var = (jc5) obj;
@@ -56,24 +56,24 @@ public final class z implements ViewTreeObserver.OnPreDrawListener {
                 return false;
             default:
                 ((ViewTreeObserver) obj2).removeOnPreDrawListener(this);
-                v59 v59Var = (v59) obj;
-                o21 o21Var = v59Var.X;
+                y59 y59Var = (y59) obj;
+                o21 o21Var = y59Var.X;
                 if (o21Var != null) {
-                    int[] iArr = v59.e0;
+                    int[] iArr = y59.e0;
                     o21Var.getLocationInWindow(iArr);
                     float f2 = iArr[0];
-                    float translationY = iArr[1] - v59Var.X.getTranslationY();
-                    o21 o21Var2 = v59Var.X;
+                    float translationY = iArr[1] - y59Var.X.getTranslationY();
+                    o21 o21Var2 = y59Var.X;
                     if (o21Var2.top) {
                         f = o21Var2.getTopOffset();
                     } else {
                         f = -o21Var2.getBottomOffset();
                     }
-                    v59Var.a.getLocationInWindow(iArr);
-                    v59Var.Y = (v59Var.X.a.getMeasuredWidth() / 2.0f) + (f2 - iArr[0]) + v59Var.X.a.getLeft();
-                    v59Var.Z = (v59Var.X.a.getMeasuredHeight() / 2.0f) + ((translationY + f) - iArr[1]) + v59Var.X.a.getTop();
+                    y59Var.a.getLocationInWindow(iArr);
+                    y59Var.Y = (y59Var.X.a.getMeasuredWidth() / 2.0f) + (f2 - iArr[0]) + y59Var.X.a.getLeft();
+                    y59Var.Z = (y59Var.X.a.getMeasuredHeight() / 2.0f) + ((translationY + f) - iArr[1]) + y59Var.X.a.getTop();
                 }
-                v59Var.d();
+                y59Var.d();
                 return true;
         }
     }

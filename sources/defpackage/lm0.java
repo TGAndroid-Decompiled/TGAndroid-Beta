@@ -30,11 +30,11 @@ public final class lm0 implements Runnable {
                 }
                 return;
             case 1:
-                kca.B(i).q0(ica.b("/privacy", this.c, null, null, null, false, null, null, null, true, 0, 0, null, false));
+                nca.B(i).q0(lca.b("/privacy", this.c, null, null, null, false, null, null, null, true, 0, 0, null, false));
                 return;
             case 2:
                 try {
-                    SQLitePreparedStatement executeFast = ui7.a0(i).b.executeFast("REPLACE INTO search_recent VALUES(?, ?)");
+                    SQLitePreparedStatement executeFast = vi7.a0(i).b.executeFast("REPLACE INTO search_recent VALUES(?, ?)");
                     executeFast.requery();
                     executeFast.bindLong(1, j);
                     executeFast.bindInteger(2, (int) (System.currentTimeMillis() / 1000));
@@ -42,7 +42,7 @@ public final class lm0 implements Runnable {
                     executeFast.dispose();
                     return;
                 } catch (Exception e) {
-                    zd4.g(e, true);
+                    ae4.g(e, true);
                     return;
                 }
             default:
@@ -54,7 +54,7 @@ public final class lm0 implements Runnable {
                     }
                     long j2 = -j;
                     if (ae2.V(fg7.s1(i).M0(Long.valueOf(j2)))) {
-                        S2.presentFragment(new vn8(j2));
+                        S2.presentFragment(new yn8(j2));
                         return;
                     }
                     Bundle bundle = new Bundle();

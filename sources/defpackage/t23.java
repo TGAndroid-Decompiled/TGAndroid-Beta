@@ -1,5 +1,5 @@
 package defpackage;
-public final class t23 extends su4 implements gu4 {
+public final class t23 extends tu4 implements hu4 {
     public final byte a;
 
     public t23(int i, Object obj, Class cls, String str, String str2, int i2, byte b) {

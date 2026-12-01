@@ -1,193 +1,39 @@
 package defpackage;
 
-import android.text.SpannableString;
-import android.view.KeyEvent;
-import android.view.View;
+import android.text.Editable;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.StickersActivity;
-public final class gl9 implements x24 {
-    public final nl9 a;
+import org.telegram.tgnet.tl.TL_iv;
+public final class gl9 implements n52, q22 {
+    public final ql9 a;
+    public final j22 b;
 
-    public gl9(nl9 nl9Var) {
-        this.a = nl9Var;
+    public gl9(ql9 ql9Var, j22 j22Var) {
+        this.a = ql9Var;
+        this.b = j22Var;
     }
 
     @Override
-    public final boolean A() {
-        return false;
-    }
-
-    @Override
-    public final long a() {
-        return 0L;
-    }
-
-    @Override
-    public final boolean b() {
-        return false;
-    }
-
-    @Override
-    public final boolean c() {
-        return false;
-    }
-
-    @Override
-    public final int f() {
-        return 0;
-    }
-
-    @Override
-    public final boolean h() {
-        return false;
-    }
-
-    @Override
-    public final void j(int i) {
-        tk9 focusedEditTextOrNull;
-        boolean z = false;
-        nl9 nl9Var = this.a;
-        if (i != 0 && (focusedEditTextOrNull = nl9Var.Q.getFocusedEditTextOrNull()) != null) {
-            nl9Var.S0 = focusedEditTextOrNull;
-            nl9Var.T0 = Math.max(0, focusedEditTextOrNull.getSelectionEnd());
+    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+        j22 j22Var = this.b;
+        if (messageMedia != null && messageMedia.geo != null) {
+            TL_iv.pageBlockMap pageblockmap = new TL_iv.pageBlockMap();
+            pageblockmap.geo = messageMedia.geo;
+            pageblockmap.zoom = 15;
+            pageblockmap.w = 600;
+            pageblockmap.h = 400;
+            this.a.Q.T1(pageblockmap);
+            j22Var.W(true);
+            return;
         }
-        if (i != 0) {
-            z = true;
+        j22Var.W(true);
+    }
+
+    @Override
+    public final void f(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
+        if (!arrayList.isEmpty()) {
+            this.a.Q.c2((a87) arrayList.get(0));
         }
-        nl9Var.D0 = z;
-        nl9Var.a0(z);
-    }
-
-    @Override
-    public final boolean k() {
-        return false;
-    }
-
-    @Override
-    public final boolean l() {
-        tk9 s0 = this.a.s0();
-        if (s0 == null || s0.length() == 0) {
-            return false;
-        }
-        s0.dispatchKeyEvent(new KeyEvent(0, 67));
-        return true;
-    }
-
-    @Override
-    public final void m(String str) {
-        nl9 nl9Var = this.a;
-        tk9 s0 = nl9Var.s0();
-        if (s0 != null) {
-            int t0 = nl9Var.t0(s0);
-            try {
-                CharSequence m = yw3.m(str, s0.getPaint().getFontMetricsInt(), false, null, 0);
-                s0.setText(s0.getText().insert(t0, m));
-                int length = t0 + m.length();
-                s0.setSelection(length, length);
-                if (s0 == nl9Var.S0) {
-                    nl9Var.T0 = length;
-                }
-            } catch (Exception unused) {
-            }
-        }
-    }
-
-    @Override
-    public final float o() {
-        return 0.0f;
-    }
-
-    @Override
-    public final void s(ArrayList arrayList) {
-        this.a.presentFragment(new StickersActivity(5, arrayList));
-    }
-
-    @Override
-    public final void v() {
-        this.a.presentFragment(new StickersActivity(0, null));
-    }
-
-    @Override
-    public final void w(long j, TLRPC.Document document, String str, boolean z) {
-        gm gmVar;
-        nl9 nl9Var = this.a;
-        tk9 s0 = nl9Var.s0();
-        if (s0 != null) {
-            int t0 = nl9Var.t0(s0);
-            try {
-                if (str == null) {
-                    str = "😀";
-                }
-                SpannableString spannableString = new SpannableString(str);
-                if (document != null) {
-                    gmVar = new gm(document, s0.getPaint().getFontMetricsInt());
-                } else {
-                    gmVar = new gm(j, s0.getPaint().getFontMetricsInt());
-                }
-                gmVar.cacheType = vl.f();
-                spannableString.setSpan(gmVar, 0, spannableString.length(), 33);
-                s0.setText(s0.getText().insert(t0, spannableString));
-                int length = t0 + spannableString.length();
-                s0.setSelection(length, length);
-                if (s0 == nl9Var.S0) {
-                    nl9Var.T0 = length;
-                }
-            } catch (Exception unused) {
-            }
-        }
-    }
-
-    @Override
-    public final boolean z() {
-        return this.a.D0;
-    }
-
-    @Override
-    public final void n() {
-    }
-
-    @Override
-    public final void p() {
-    }
-
-    @Override
-    public final void t() {
-    }
-
-    @Override
-    public final void g(cbc cbcVar) {
-    }
-
-    @Override
-    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override
-    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override
-    public final void r(int i) {
-    }
-
-    @Override
-    public final void y(long j) {
-    }
-
-    @Override
-    public final void e(Object obj, Object obj2) {
-    }
-
-    @Override
-    public final void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override
-    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override
-    public final void x(View view, TLRPC.Document document, String str, Object obj, v77 v77Var, boolean z, int i) {
+        this.b.W(true);
     }
 }

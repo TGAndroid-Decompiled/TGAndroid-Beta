@@ -1,30 +1,60 @@
 package defpackage;
 
+import android.content.Context;
 import android.content.res.Resources;
-import j$.util.Objects;
+import android.content.res.XmlResourceParser;
+import android.graphics.drawable.Drawable;
+import android.util.AttributeSet;
+import android.util.Log;
 public final class pi9 {
-    public final Resources a;
-    public final Resources.Theme b;
+    public final byte a;
 
-    public pi9(Resources resources, Resources.Theme theme) {
-        this.a = resources;
-        this.b = theme;
+    public pi9(byte b) {
+        this.a = b;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final Drawable a(Context context, XmlResourceParser xmlResourceParser, AttributeSet attributeSet, Resources.Theme theme) {
+        switch (this.a) {
+            case 0:
+                String classAttribute = attributeSet.getClassAttribute();
+                if (classAttribute == null) {
+                    return null;
+                }
+                try {
+                    Drawable drawable = (Drawable) pi9.class.getClassLoader().loadClass(classAttribute).asSubclass(Drawable.class).getDeclaredConstructor(null).newInstance(null);
+                    wq2.c(drawable, context.getResources(), xmlResourceParser, attributeSet, theme);
+                    return drawable;
+                } catch (Exception e) {
+                    Log.e("DrawableDelegate", "Exception while inflating <drawable>", e);
+                    return null;
+                }
+            case 1:
+                try {
+                    return xm.c(context, context.getResources(), xmlResourceParser, attributeSet, theme);
+                } catch (Exception e2) {
+                    Log.e("AsldcInflateDelegate", "Exception while inflating <animated-selector>", e2);
+                    return null;
+                }
+            case 2:
+                try {
+                    Resources resources = context.getResources();
+                    ln lnVar = new ln(context);
+                    lnVar.inflate(resources, xmlResourceParser, attributeSet, theme);
+                    return lnVar;
+                } catch (Exception e3) {
+                    Log.e("AvdcInflateDelegate", "Exception while inflating <animated-vector>", e3);
+                    return null;
+                }
+            default:
+                try {
+                    Resources resources2 = context.getResources();
+                    vic vicVar = new vic();
+                    vicVar.inflate(resources2, xmlResourceParser, attributeSet, theme);
+                    return vicVar;
+                } catch (Exception e4) {
+                    Log.e("VdcInflateDelegate", "Exception while inflating <vector>", e4);
+                    return null;
+                }
         }
-        if (obj != null && pi9.class == obj.getClass()) {
-            pi9 pi9Var = (pi9) obj;
-            if (this.a.equals(pi9Var.a) && Objects.equals(this.b, pi9Var.b)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b);
     }
 }

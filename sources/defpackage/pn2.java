@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.view.View;
-public final class pn2 extends mnc {
+public final class pn2 extends pnc {
     public final byte a;
     public final Object b;
 
@@ -68,14 +68,14 @@ public final class pn2 extends mnc {
                 ga3Var.e.add(da3Var);
                 return da3Var;
             case 3:
-                return (View) ((eo7) obj).i1.get(i);
+                return (View) ((fo7) obj).i1.get(i);
             default:
-                n88 n88Var = (n88) obj;
+                q88 q88Var = (q88) obj;
                 if (i == 1) {
-                    return n88Var.h;
+                    return q88Var.h;
                 }
                 if (i == 0) {
-                    return n88Var.n;
+                    return q88Var.n;
                 }
                 return null;
         }
@@ -96,7 +96,7 @@ public final class pn2 extends mnc {
             case 2:
                 return 4;
             case 3:
-                return ((eo7) obj).i1.size();
+                return ((fo7) obj).i1.size();
             default:
                 return 2;
         }
@@ -108,11 +108,11 @@ public final class pn2 extends mnc {
             case 0:
                 if (i != 1) {
                     if (i != 2) {
-                        return ue6.M0(2131747388, null).toUpperCase();
+                        return ve6.M0(2131747388, null).toUpperCase();
                     }
-                    return ue6.M0(2131747387, null).toUpperCase();
+                    return ve6.M0(2131747387, null).toUpperCase();
                 }
-                return ue6.M0(2131747382, null).toUpperCase();
+                return ve6.M0(2131747382, null).toUpperCase();
             case 1:
             default:
                 return super.g(i);
@@ -123,13 +123,13 @@ public final class pn2 extends mnc {
                             if (i != 3) {
                                 return "";
                             }
-                            return ue6.M0(2131748041, null);
+                            return ve6.M0(2131748041, null);
                         }
-                        return ue6.M0(2131748039, null);
+                        return ve6.M0(2131748039, null);
                     }
-                    return ue6.M0(2131748042, null);
+                    return ve6.M0(2131748042, null);
                 }
-                return ue6.M0(2131748043, null);
+                return ve6.M0(2131748043, null);
         }
     }
 

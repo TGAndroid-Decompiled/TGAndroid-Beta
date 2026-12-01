@@ -1,3 +1,3 @@
 package defpackage;
-public final class pld extends k9d {
+public final class pld extends gs9 {
 }

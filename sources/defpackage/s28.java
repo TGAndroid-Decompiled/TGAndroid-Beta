@@ -1,24 +1,14 @@
 package defpackage;
-public final class s28 implements Runnable {
-    public final byte a;
-    public final rl2 b;
-
-    public s28(rl2 rl2Var, byte b) {
-        this.a = b;
-        this.b = rl2Var;
-    }
+public final class s28 extends sf0 {
+    public static final int w = 0;
+    public byte s;
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        rl2 rl2Var = this.b;
-        switch (b) {
-            case 0:
-                rl2Var.D(1.0f);
-                return;
-            default:
-                rl2Var.D(1.0f);
-                return;
-        }
+    public final boolean b() {
+        return true;
+    }
+
+    public int getSelectedType() {
+        return this.s;
     }
 }

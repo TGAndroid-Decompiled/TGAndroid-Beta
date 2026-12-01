@@ -2,30 +2,35 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class rvc extends bdc {
-    public static final int b = 0;
+import android.widget.FrameLayout;
+public final class rvc extends FrameLayout {
+    public View a;
+    public float b;
+    public int c;
+    public final rs1 d;
+    public final cwc e;
 
-    static {
-        bdc.h(new bdc());
+    public rvc(cwc cwcVar, Context context) {
+        super(context);
+        this.e = cwcVar;
+        this.d = new rs1(this, (byte) 9);
     }
 
     @Override
-    public final void b(View view, cdc cdcVar, boolean z, lec lecVar, qec qecVar) {
-        ((svc) view).a(cdcVar.k, cdcVar.m, cdcVar.n);
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        getViewTreeObserver().addOnPreDrawListener(this.d);
     }
 
     @Override
-    public final View d(Context context, qb9 qb9Var, int i, vsb vsbVar) {
-        return new svc(context, vsbVar);
+    public final void onDetachedFromWindow() {
+        getViewTreeObserver().removeOnPreDrawListener(this.d);
+        super.onDetachedFromWindow();
     }
 
     @Override
-    public final boolean f() {
-        return false;
-    }
-
-    @Override
-    public final boolean g() {
-        return true;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.e.a1();
     }
 }

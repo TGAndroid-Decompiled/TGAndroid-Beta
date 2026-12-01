@@ -1,17 +1,16 @@
 package defpackage;
 
-import android.content.Context;
-public final class rm3 extends tg3 {
-    public final byte b5;
+import org.telegram.tgnet.TLObject;
+public final class rm3 extends l0a {
+    public final b2a t;
 
-    public rm3(byte b, Context context, boolean z) {
-        super(context, z);
-        this.b5 = b;
+    public rm3(b2a b2aVar) {
+        super(false);
+        this.t = b2aVar;
     }
 
     @Override
-    public final boolean X() {
-        byte b = this.b5;
-        return false;
+    public final boolean d(TLObject tLObject) {
+        return this.t.F(tLObject);
     }
 }

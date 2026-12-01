@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 public abstract class pd0 {
     public static void a(ov1 ov1Var, int i, TLRPC.Chat chat, TLRPC.User user, TLRPC.TL_forumTopic tL_forumTopic, long j, int i2, int i3) {
-        wn5 parentLayout;
+        xn5 parentLayout;
         if ((chat != null || user != null) && (parentLayout = ov1Var.getParentLayout()) != null) {
             if (parentLayout.getPulledDialogs() == null) {
                 parentLayout.setPulledDialogs(new ArrayList());
@@ -34,7 +34,7 @@ public abstract class pd0 {
         }
     }
 
-    public static defpackage.m8 b(org.telegram.ui.ActionBar.e r35, android.view.View r36, long r37, long r39, defpackage.vsb r41) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pd0.b(org.telegram.ui.ActionBar.e, android.view.View, long, long, vsb):m8");
+    public static defpackage.m8 b(org.telegram.ui.ActionBar.e r35, android.view.View r36, long r37, long r39, defpackage.ysb r41) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pd0.b(org.telegram.ui.ActionBar.e, android.view.View, long, long, ysb):m8");
     }
 }

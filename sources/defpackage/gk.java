@@ -21,15 +21,15 @@ public final class gk implements Runnable {
         switch (b) {
             case 0:
                 try {
-                    int i = yfc.t0;
+                    int i = bgc.t0;
                     a.v();
-                    if (!gl.o2(false) && !sja.B) {
+                    if (!gl.o2(false) && !vja.B) {
                         String stringExtra = intent.getStringExtra("android.intent.extra.TEXT");
                         if (!TextUtils.isEmpty(stringExtra)) {
                             String stringExtra2 = intent.getStringExtra("com.google.android.voicesearch.extra.RECIPIENT_CONTACT_URI");
                             long parseLong = Long.parseLong(intent.getStringExtra("com.google.android.voicesearch.extra.RECIPIENT_CONTACT_CHAT_ID"));
                             TLRPC.User X1 = fg7.s1(i).X1(Long.valueOf(parseLong));
-                            if (X1 == null && (X1 = ui7.a0(i).j0(parseLong)) != null) {
+                            if (X1 == null && (X1 = vi7.a0(i).j0(parseLong)) != null) {
                                 fg7.s1(i).i4(X1, true, false);
                             }
                             if (X1 != null) {
@@ -37,7 +37,7 @@ public final class gk implements Runnable {
                                 if (stringExtra2 != null) {
                                     Utilities.h.c(new uv2(stringExtra2, (byte) 0));
                                 }
-                                kca.B(i).q0(ica.b(stringExtra, X1.id, null, null, null, true, null, null, null, true, 0, 0, null, false));
+                                nca.B(i).q0(lca.b(stringExtra, X1.id, null, null, null, true, null, null, null, true, 0, 0, null, false));
                                 return;
                             }
                             return;
@@ -46,7 +46,7 @@ public final class gk implements Runnable {
                     }
                     return;
                 } catch (Exception e) {
-                    zd4.g(e, true);
+                    ae4.g(e, true);
                     return;
                 }
             case 1:

@@ -1,36 +1,11 @@
 package defpackage;
-public enum i1c extends s1c {
+public enum i1c extends v1c {
     public i1c() {
-        super("BeforeDoctypeSystemIdentifier", 61);
+        super("Rawtext", 4);
     }
 
     @Override
-    public final void c(czb czbVar, wk1 wk1Var) {
-        char d = wk1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '\"') {
-                if (d != '\'') {
-                    nzb nzbVar = s1c.a;
-                    if (d != '>') {
-                        if (d != 65535) {
-                            czbVar.m(this);
-                            czbVar.c = s1c.D0;
-                            return;
-                        }
-                        czbVar.l(this);
-                        czbVar.j();
-                        czbVar.c = nzbVar;
-                        return;
-                    }
-                    czbVar.m(this);
-                    czbVar.j();
-                    czbVar.c = nzbVar;
-                    return;
-                }
-                czbVar.c = s1c.B0;
-                return;
-            }
-            czbVar.c = s1c.A0;
-        }
+    public final void c(fzb fzbVar, wk1 wk1Var) {
+        v1c.d(fzbVar, wk1Var, this, v1c.y);
     }
 }

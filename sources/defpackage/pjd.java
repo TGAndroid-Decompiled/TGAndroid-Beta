@@ -1,4 +1,4 @@
 package defpackage;
-public abstract class pjd {
-    public static final n9f a = new n9f((byte) 19);
+public abstract class pjd extends m9d implements yjd {
+    public static final int b = 0;
 }

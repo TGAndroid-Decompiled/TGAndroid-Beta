@@ -34,11 +34,11 @@ public final class ly1 implements TextWatcher {
                 }
                 return;
             case 1:
-                pi6 pi6Var = (pi6) view;
-                ImageView imageView = pi6Var.f;
+                qi6 qi6Var = (qi6) view;
+                ImageView imageView = qi6Var.f;
                 if (this.b) {
                     if (imageView.getVisibility() != 0 && !TextUtils.isEmpty(editable)) {
-                        if (pi6Var.E) {
+                        if (qi6Var.E) {
                             imageView.callOnClick();
                         }
                         gl.U3(imageView, true, 0.1f, true, true);
@@ -52,13 +52,13 @@ public final class ly1 implements TextWatcher {
                 }
                 return;
             case 2:
-                ey8 ey8Var = (ey8) view;
+                hy8 hy8Var = (hy8) view;
                 if (!this.b && editable.length() > 12) {
                     this.b = true;
                     editable.delete(12, editable.length());
-                    gl.A3(ey8Var);
+                    gl.A3(hy8Var);
                     try {
-                        ey8Var.performHapticFeedback(3, 2);
+                        hy8Var.performHapticFeedback(3, 2);
                     } catch (Exception unused) {
                     }
                     this.b = false;
@@ -66,21 +66,21 @@ public final class ly1 implements TextWatcher {
                 }
                 return;
             default:
-                sqb sqbVar = (sqb) view;
-                qqb qqbVar = sqbVar.s0;
-                if (this.b && sqbVar.y0 > 0 && sqbVar.z0 > 0 && !sqbVar.B0 && qqbVar.getLayout() != null) {
-                    int height = qqbVar.getLayout().getHeight();
+                vqb vqbVar = (vqb) view;
+                tqb tqbVar = vqbVar.s0;
+                if (this.b && vqbVar.y0 > 0 && vqbVar.z0 > 0 && !vqbVar.B0 && tqbVar.getLayout() != null) {
+                    int height = tqbVar.getLayout().getHeight();
                     float f = gl.q.y / 3.0f;
                     float f2 = height;
-                    if (f2 > f && (j = Utilities.j((int) ((f / f2) * sqbVar.getBaseFontSize()), sqbVar.z0, sqbVar.y0)) != sqbVar.getBaseFontSize()) {
-                        sqbVar.setBaseFontSize(j);
-                        Runnable runnable = sqbVar.A0;
+                    if (f2 > f && (j = Utilities.j((int) ((f / f2) * vqbVar.getBaseFontSize()), vqbVar.z0, vqbVar.y0)) != vqbVar.getBaseFontSize()) {
+                        vqbVar.setBaseFontSize(j);
+                        Runnable runnable = vqbVar.A0;
                         if (runnable != null) {
                             runnable.run();
                         }
                     }
                 }
-                sqbVar.t();
+                vqbVar.t();
                 return;
         }
     }
@@ -112,9 +112,9 @@ public final class ly1 implements TextWatcher {
         byte b = this.a;
     }
 
-    public ly1(pi6 pi6Var, boolean z) {
+    public ly1(qi6 qi6Var, boolean z) {
         this.a = (byte) 1;
-        this.c = pi6Var;
+        this.c = qi6Var;
         this.b = z;
     }
 

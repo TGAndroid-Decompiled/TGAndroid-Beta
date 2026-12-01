@@ -24,17 +24,17 @@ public final class hu1 implements Runnable {
                 return;
             case 1:
                 ov1 ov1Var2 = yu1Var.a;
-                new kp8((e) ov1Var2, 8, true).show();
+                new np8((e) ov1Var2, 8, true).show();
                 ov1Var2.getMessagesController().O3();
                 return;
             case 2:
                 ov1 ov1Var3 = yu1Var.a;
-                new kp8((e) ov1Var3, 8, true).show();
+                new np8((e) ov1Var3, 8, true).show();
                 ov1Var3.getMessagesController().O3();
                 return;
             case 3:
                 ov1 ov1Var4 = yu1Var.a;
-                new kp8((e) ov1Var4, 8, true).show();
+                new np8((e) ov1Var4, 8, true).show();
                 ov1Var4.getMessagesController().O3();
                 return;
             case 4:
@@ -59,7 +59,7 @@ public final class hu1 implements Runnable {
                 return;
             default:
                 ov1 ov1Var7 = yu1Var.a;
-                ov1Var7.showDialog(new kp8((e) ov1Var7, 39, false));
+                ov1Var7.showDialog(new np8((e) ov1Var7, 39, false));
                 return;
         }
     }

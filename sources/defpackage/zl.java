@@ -37,18 +37,18 @@ public final class zl implements ValueAnimator.AnimatorUpdateListener {
             case 1:
                 il1 il1Var = (il1) obj;
                 float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                il1Var.k = nf4.A(f3, f4, floatValue2, f4);
-                il1Var.l = nf4.A(f, f2, floatValue2, f2);
+                il1Var.k = of4.A(f3, f4, floatValue2, f4);
+                il1Var.l = of4.A(f, f2, floatValue2, f2);
                 il1Var.a.a(f3, f, false);
                 return;
             case 2:
                 ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
                 int i = ChatActivityEnterView.X7;
                 float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float A = nf4.A(f3, f4, floatValue3, f4);
-                wca wcaVar = chatActivityEnterView.q0;
-                if (wcaVar != null) {
-                    wcaVar.setAlpha(((f - f2) * floatValue3) + f2);
+                float A = of4.A(f3, f4, floatValue3, f4);
+                zca zcaVar = chatActivityEnterView.q0;
+                if (zcaVar != null) {
+                    zcaVar.setAlpha(((f - f2) * floatValue3) + f2);
                     chatActivityEnterView.q0.setTranslationX(A);
                 }
                 chatActivityEnterView.R0.setTranslationX(A);
@@ -57,20 +57,20 @@ public final class zl implements ValueAnimator.AnimatorUpdateListener {
                 return;
             case 3:
                 float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                wu4 wu4Var = ((dn3) ((cn3) obj).b).a;
-                wu4Var.d = nf4.A(f3, f4, floatValue4, f4);
-                wu4Var.i = nf4.A(f, f2, floatValue4, f2);
+                xu4 xu4Var = ((en3) ((dn3) obj).b).a;
+                xu4Var.d = of4.A(f3, f4, floatValue4, f4);
+                xu4Var.i = of4.A(f, f2, floatValue4, f2);
                 return;
             default:
                 kc1 kc1Var = (kc1) obj;
                 float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ft9 ft9Var = kc1Var.a;
-                ft9Var.setScaleX(gl.S1(f4, f3, floatValue5));
-                ft9Var.setScaleY(gl.S1(f4, f3, floatValue5));
-                ft9Var.setTranslationX(f2 * floatValue5);
-                ft9Var.setTranslationY(f * floatValue5);
+                it9 it9Var = kc1Var.a;
+                it9Var.setScaleX(gl.S1(f4, f3, floatValue5));
+                it9Var.setScaleY(gl.S1(f4, f3, floatValue5));
+                it9Var.setTranslationX(f2 * floatValue5);
+                it9Var.setTranslationY(f * floatValue5);
                 float f5 = 1.0f - floatValue5;
-                ft9Var.setAlpha(f5);
+                it9Var.setAlpha(f5);
                 kc1Var.s = f5;
                 kc1Var.invalidate();
                 return;

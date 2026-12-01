@@ -1,3 +1,3 @@
 package defpackage;
-public interface aad extends bad {
+public interface aad extends dad {
 }

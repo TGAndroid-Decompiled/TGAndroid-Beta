@@ -46,7 +46,7 @@ public final class a90 {
         if (this.i == null) {
             sb.append(" modelClass");
         }
-        nmb.g(et2.n("Missing required properties:", sb));
+        qmb.g(et2.n("Missing required properties:", sb));
         return null;
     }
 }

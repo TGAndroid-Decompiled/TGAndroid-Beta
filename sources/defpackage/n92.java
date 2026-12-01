@@ -4,7 +4,7 @@ import android.text.SpannableStringBuilder;
 import android.view.KeyEvent;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
-public final class n92 implements phc {
+public final class n92 implements shc {
     public final byte a;
     public final u92 b;
 
@@ -16,7 +16,7 @@ public final class n92 implements phc {
     @Override
     public final void a(Object obj) {
         gm[] gmVarArr;
-        wpb wpbVar;
+        zpb zpbVar;
         long j;
         byte b = this.a;
         u92 u92Var = this.b;
@@ -39,8 +39,8 @@ public final class n92 implements phc {
                             u92Var.I.remove(Long.valueOf(gmVar.documentId));
                             u92Var.J.remove(Long.valueOf(gmVar.documentId));
                             u92Var.b.A(Long.valueOf(gmVar.documentId));
-                            if (gmVar.documentId == -1 && (wpbVar = u92Var.r) != null) {
-                                wpbVar.setChecked(false);
+                            if (gmVar.documentId == -1 && (zpbVar = u92Var.r) != null) {
+                                zpbVar.setChecked(false);
                                 u92Var.h.setMaxLength(u92Var.O);
                             }
                             if (bool.booleanValue()) {
@@ -49,7 +49,7 @@ public final class n92 implements phc {
                                 gl.e3(m92Var, 350L);
                                 return;
                             }
-                            gmVar.setRemoved(new li7(u92Var, gmVar, editTextSelectionEnd, (byte) 17));
+                            gmVar.setRemoved(new mi7(u92Var, gmVar, editTextSelectionEnd, (byte) 17));
                             u92Var.b0(gmVar);
                             u92Var.d0(false);
                             return;

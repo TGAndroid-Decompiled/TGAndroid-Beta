@@ -13,11 +13,11 @@ public final class ge1 {
         this.b = j;
     }
 
-    public final void a(xk0 xk0Var, cg9 cg9Var) {
+    public final void a(xk0 xk0Var, fg9 fg9Var) {
         long j;
         boolean z;
         int i;
-        int b = j3f.b(xk0Var);
+        int b = m3f.b(xk0Var);
         if (xk0Var != null) {
             j = xk0Var.a;
         } else {
@@ -36,7 +36,7 @@ public final class ge1 {
         }
         if (z && (i = this.a) != b) {
             ValueAnimator ofInt = ValueAnimator.ofInt(i, b);
-            ofInt.addUpdateListener(new kk(this, cg9Var, (byte) 26));
+            ofInt.addUpdateListener(new kk(this, fg9Var, (byte) 26));
             ofInt.setInterpolator(q53.f);
             ofInt.setDuration(200L);
             this.c = ofInt;
@@ -44,7 +44,7 @@ public final class ge1 {
             return;
         }
         this.a = b;
-        cg9Var.d(b);
+        fg9Var.d(b);
     }
 
     public final synchronized long b(int i) {
@@ -57,7 +57,7 @@ public final class ge1 {
     public final synchronized boolean c() {
         boolean z;
         if (this.a != 0) {
-            ((thc) this.c).a.getClass();
+            ((whc) this.c).a.getClass();
             if (System.currentTimeMillis() <= this.b) {
                 z = false;
             }
@@ -74,7 +74,7 @@ public final class ge1 {
         if ((i < 200 || i >= 300) && i != 401 && i != 404) {
             this.a++;
             long b = b(i);
-            ((thc) this.c).a.getClass();
+            ((whc) this.c).a.getClass();
             this.b = System.currentTimeMillis() + b;
             return;
         }

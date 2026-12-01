@@ -1,16 +1,16 @@
 package defpackage;
-public final class uza {
-    public final float a;
-    public final ppb b;
-    public final ppb c;
 
-    public uza(float f, String str, CharSequence charSequence) {
-        this.b = new ppb(str, 12.0f, null);
-        this.c = new ppb(charSequence, 12.0f, gl.o());
-        this.a = (a() / 2.0f) + f;
-    }
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.Components.Premium.LimitPreviewView;
+public final class uza extends by0 {
+    public ArrayList R1;
+    public LimitPreviewView S1;
 
-    public final float a() {
-        return Math.max(this.b.h(), this.c.h());
+    public final void T0(long j) {
+        ArrayList arrayList = this.R1;
+        if (arrayList != null && !arrayList.isEmpty()) {
+            this.S1.k((TL_stars.StarGiftUpgradePrice) arrayList.get(0), j, (TL_stars.StarGiftUpgradePrice) m00.g(1, arrayList));
+        }
     }
 }

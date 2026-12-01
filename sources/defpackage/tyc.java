@@ -2,266 +2,159 @@ package defpackage;
 
 import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-import android.view.View;
+import android.os.SystemClock;
+import android.view.MotionEvent;
 import android.widget.FrameLayout;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.widget.ImageView;
 public final class tyc extends FrameLayout {
-    public boolean E;
-    public boolean F;
-    public final View a;
-    public final EditTextBoldCursor b;
-    public final View c;
-    public final vsb d;
-    public final kuc e;
-    public final kuc f;
-    public final Paint h;
-    public final TextPaint n;
-    public final RectF r;
-    public ValueAnimator s;
-    public float w;
-    public float x;
-    public ul0 y;
+    public final ImageView a;
+    public final fuc b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public int h;
+    public float n;
+    public float r;
+    public boolean s;
+    public ValueAnimator w;
+    public tua x;
 
-    public tyc(Context context, View view, vsb vsbVar, kuc kucVar, kuc kucVar2, kuc kucVar3) {
+    public tyc(Context context) {
         super(context);
-        this.h = new Paint(1);
-        this.n = new TextPaint(1);
-        this.r = new RectF();
-        this.x = 1.0f;
-        this.a = view;
-        this.d = vsbVar;
-        this.e = kucVar;
-        this.f = kucVar3;
-        setWillNotDraw(false);
-        addView(view, rxe.e(-2, 40, 51));
-        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
-        this.b = editTextBoldCursor;
-        editTextBoldCursor.setSingleLine(true);
-        editTextBoldCursor.setTextSize(15.0f);
-        int i = zsb.G6;
-        xtb.X(editTextBoldCursor, i, vsbVar);
-        xtb.D(editTextBoldCursor, zsb.H6, vsbVar);
-        xtb.l(editTextBoldCursor, 30, i, vsbVar);
-        editTextBoldCursor.setHint(ue6.M0(2131742649, null));
-        editTextBoldCursor.setBackground(null);
-        editTextBoldCursor.setPadding(0, 0, 0, 0);
-        editTextBoldCursor.setGravity(16);
-        editTextBoldCursor.setImeOptions(3);
-        editTextBoldCursor.setVisibility(4);
-        editTextBoldCursor.setEnabled(false);
-        editTextBoldCursor.setOnEditorActionListener(new j(this, (byte) 29));
-        editTextBoldCursor.addTextChangedListener(new uk6(kucVar2, (byte) 25));
-        addView(editTextBoldCursor, rxe.d(-1, 40.0f, 48, 40.0f, 0.0f, 44.0f, 0.0f));
-        View view2 = new View(context);
-        this.c = view2;
-        view2.setContentDescription(ue6.M0(2131745556, null));
-        int i2 = zsb.i6;
-        Drawable f0 = zsb.f0(zsb.v0(i2, vsbVar), 1, -1);
-        ttb M = xtb.M(i2);
-        view2.setBackground(f0);
-        xtb.j(view2, f0, null, M, vsbVar);
-        view2.setOnClickListener(new jxa(this, (byte) 27));
-        addView(view2, rxe.e(40, 40, 53));
+        this.e = 1.0f;
+        this.h = -1;
+        setClipChildren(false);
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        imageView.setImageResource(2131231964);
+        imageView.setScaleX(0.7407407f);
+        imageView.setScaleY(0.7407407f);
+        addView(imageView, uxe.c(-1.0f, -1));
+        fuc fucVar = new fuc(this, context, new kpc(this, (byte) 18));
+        this.b = fucVar;
+        addView(fucVar, uxe.c(-1.0f, -1));
     }
 
-    public static float c(float f, float f2, float f3) {
-        float max = Math.max(0.0f, Math.min(1.0f, (f3 - f) / (f2 - f)));
-        return ksb.B(max, 2.0f, 3.0f, max * max);
+    public final void a(float f) {
+        if (this.x == null) {
+            tua tuaVar = new tua(new wm4(this.e));
+            this.x = tuaVar;
+            uua uuaVar = new uua(f);
+            uuaVar.a(0.55f);
+            uuaVar.b(280.0f);
+            tuaVar.m = uuaVar;
+            this.x.f(0.001f);
+            this.x.b(new s10(this, (byte) 19));
+        }
+        this.x.c(f);
     }
 
-    public final void a() {
-        if (!this.E) {
-            return;
+    public final void b() {
+        this.h = -1;
+        if (getParent() != null) {
+            getParent().requestDisallowInterceptTouchEvent(false);
         }
-        this.F = true;
-        EditTextBoldCursor editTextBoldCursor = this.b;
-        gl.u1(editTextBoldCursor);
-        editTextBoldCursor.clearFocus();
+        this.f = (float) Math.IEEEremainder((this.f + this.c) - c(), 6.283185307179586d);
+        this.s = true;
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.w = ofFloat;
+        ofFloat.setDuration(350L);
+        this.w.setInterpolator(q53.h);
+        this.w.addUpdateListener(new en1(this, (float) Math.IEEEremainder(this.d, 6.283185307179586d), (byte) 9));
+        this.w.start();
+        a(1.0f);
     }
 
-    public final void b(boolean z) {
-        int i;
-        float f;
-        long j;
-        if (this.E == z) {
-            return;
-        }
-        this.E = z;
-        this.F = false;
-        ValueAnimator valueAnimator = this.s;
-        if (valueAnimator != null) {
-            this.s = null;
-            valueAnimator.cancel();
-        }
-        EditTextBoldCursor editTextBoldCursor = this.b;
-        editTextBoldCursor.setEnabled(z);
-        editTextBoldCursor.setVisibility(0);
-        if (z) {
-            i = 2131751998;
-        } else {
-            i = 2131745556;
-        }
-        this.c.setContentDescription(ue6.M0(i, null));
-        if (!z) {
-            gl.u1(editTextBoldCursor);
-            editTextBoldCursor.clearFocus();
-            editTextBoldCursor.setText("");
-        }
-        this.e.a(Boolean.valueOf(z));
-        float f2 = this.w;
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-        this.s = ofFloat;
-        if (z) {
-            j = 380;
-        } else {
-            j = 300;
-        }
-        ofFloat.setDuration(j);
-        this.s.setInterpolator(q53.h);
-        this.a.setVisibility(0);
-        this.s.addUpdateListener(new v1c(this, (byte) 20));
-        this.s.addListener(new exc(this, (byte) 1));
-        this.s.start();
+    public final float c() {
+        return ((float) (((SystemClock.uptimeMillis() / 1000.0d) * 0.5961171984672546d) % 6.283185307179586d)) + this.f;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.b.setPaused(false);
     }
 
     @Override
     public final void onDetachedFromWindow() {
-        float f;
-        float f2;
-        float f3;
-        int i;
-        ValueAnimator valueAnimator = this.s;
+        this.b.setPaused(true);
+        ValueAnimator valueAnimator = this.w;
         if (valueAnimator != null) {
-            this.s = null;
             valueAnimator.cancel();
         }
-        float f4 = 1.0f;
-        if (this.E) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
+        tua tuaVar = this.x;
+        if (tuaVar != null) {
+            tuaVar.d();
         }
-        this.w = f;
-        this.f.a(Float.valueOf(f));
-        if (this.E) {
-            f2 = 0.0f;
-        } else {
-            f2 = 1.0f;
-        }
-        View view = this.a;
-        view.setAlpha(f2);
-        if (this.E) {
-            f3 = 0.94f;
-        } else {
-            f3 = 1.0f;
-        }
-        view.setScaleX(f3);
-        int i2 = 0;
-        if (this.E) {
-            i = 4;
-        } else {
-            i = 0;
-        }
-        view.setVisibility(i);
-        if (!this.E) {
-            f4 = 0.0f;
-        }
-        EditTextBoldCursor editTextBoldCursor = this.b;
-        editTextBoldCursor.setAlpha(f4);
-        editTextBoldCursor.setTranslationX(0.0f);
-        if (!this.E) {
-            i2 = 4;
-        }
-        editTextBoldCursor.setVisibility(i2);
         super.onDetachedFromWindow();
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float max = Math.max(this.x, this.w);
-        if (max > 0.0f) {
-            int i = (max > 1.0f ? 1 : (max == 1.0f ? 0 : -1));
-            if (i < 0) {
-                canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), Math.round(max * 255.0f));
-                float f = (max * 0.2f) + 0.8f;
-                float M = gl.M(40.0f) / 2.0f;
-                canvas.scale(f, f, getWidth() - M, M);
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        fuc fucVar = this.b;
+        int i = 0;
+        if (fucVar.n && fucVar.getVisibility() == 0) {
+            int actionMasked = motionEvent.getActionMasked();
+            if (actionMasked != 0) {
+                if (actionMasked != 1) {
+                    if (actionMasked != 2) {
+                        if (actionMasked != 3) {
+                            if (actionMasked != 6) {
+                                if (this.h != -1) {
+                                }
+                            } else if (motionEvent.getPointerId(motionEvent.getActionIndex()) == this.h) {
+                                if (motionEvent.getActionIndex() == 0) {
+                                    i = 1;
+                                }
+                                this.h = motionEvent.getPointerId(i);
+                                this.n = motionEvent.getX(i);
+                                this.r = motionEvent.getY(i);
+                                return true;
+                            }
+                            return true;
+                        }
+                    } else {
+                        int i2 = this.h;
+                        if (i2 != -1) {
+                            int findPointerIndex = motionEvent.findPointerIndex(i2);
+                            if (findPointerIndex < 0) {
+                                b();
+                                return true;
+                            }
+                            float f = 0.013962634f / gl.p;
+                            this.c = of4.A(motionEvent.getX(findPointerIndex), this.n, f, this.c);
+                            this.d = of4.A(motionEvent.getY(findPointerIndex), this.r, f, this.d);
+                            this.n = motionEvent.getX(findPointerIndex);
+                            this.r = motionEvent.getY(findPointerIndex);
+                            return true;
+                        }
+                    }
+                }
+                if (this.h != -1) {
+                    b();
+                }
+                return true;
             }
-            float M2 = gl.M(40.0f);
-            float f2 = M2 / 2.0f;
-            float width = getWidth() - f2;
-            float f3 = 1.0f - this.w;
-            RectF rectF = this.r;
-            rectF.set(f3 * (getWidth() - M2), 0.0f, getWidth(), M2);
-            ul0 ul0Var = this.y;
-            vsb vsbVar = this.d;
-            Paint paint = this.h;
-            if (ul0Var != null) {
-                ul0Var.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-                this.y.draw(canvas);
-            } else {
-                paint.setStyle(Paint.Style.FILL);
-                paint.setColor(zsb.v0(zsb.d6, vsbVar));
-                canvas.drawRoundRect(rectF, f2, f2, paint);
+            if (!this.s && this.e <= 1.001f) {
+                this.c = c();
+                this.d = 0.0f;
             }
-            paint.setColor(zsb.v0(zsb.G6, vsbVar));
-            paint.setStyle(Paint.Style.STROKE);
-            paint.setStrokeWidth(gl.M(1.9f));
-            paint.setStrokeCap(Paint.Cap.ROUND);
-            float c = c(0.08f, 0.85f, this.w);
-            float f4 = 1.0f - c;
-            float M3 = gl.M(6.0f) * f4;
-            if (M3 > 0.3f) {
-                canvas.drawCircle(width - (gl.M(1.5f) * f4), f2 - (gl.M(1.5f) * f4), M3, paint);
+            ValueAnimator valueAnimator = this.w;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.w = null;
             }
-            float M4 = (gl.M(2.6f) * f4) - (gl.M(5.0f) * c);
-            float M5 = (gl.M(5.0f) * c) + (gl.M(6.5f) * f4);
-            canvas.drawLine(width + M4, M4 + f2, width + M5, M5 + f2, paint);
-            float M6 = gl.M(5.0f) * c;
-            if (M6 > 0.3f) {
-                canvas.drawLine(width + M6, f2 - M6, width - M6, f2 + M6, paint);
+            this.s = false;
+            this.h = motionEvent.getPointerId(0);
+            this.n = motionEvent.getX();
+            this.r = motionEvent.getY();
+            if (getParent() != null) {
+                getParent().requestDisallowInterceptTouchEvent(true);
             }
-            paint.setAlpha(Math.round(c(0.3f, 0.9f, this.w) * 255.0f));
-            float d = ((1.0f - this.w) * m00.d(80.0f, getWidth(), 0)) + gl.M(22.0f);
-            canvas.drawCircle(d - gl.M(1.0f), f2 - gl.M(1.0f), gl.M(5.0f), paint);
-            canvas.drawLine(gl.M(3.0f) + d, gl.M(3.0f) + f2, d + gl.M(7.0f), f2 + gl.M(7.0f), paint);
-            paint.setAlpha(255);
-            if (i < 0) {
-                canvas.restore();
-            }
+            a(3.0f);
+            return true;
         }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        TextPaint textPaint = this.n;
-        textPaint.setTextSize(gl.M(14.0f));
-        textPaint.setTypeface(gl.o());
-        int M = gl.M(62.0f) + ((int) Math.ceil(textPaint.measureText(ue6.M0(2131742546, null)))) + ((int) Math.ceil(textPaint.measureText(ue6.M0(2131742813, null))));
-        int size = View.MeasureSpec.getSize(i);
-        int min = Math.min(M, Math.max(0, size - gl.M(48.0f)));
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.a.getLayoutParams();
-        layoutParams.width = min;
-        layoutParams.leftMargin = Math.max(0, Math.min((size - min) / 2, (size - gl.M(48.0f)) - min));
-        super.onMeasure(i, i2);
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.y && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
+        return false;
     }
 }

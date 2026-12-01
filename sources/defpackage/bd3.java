@@ -6,17 +6,17 @@ import android.view.View;
 import android.view.ViewPropertyAnimator;
 public final class bd3 extends AnimatorListenerAdapter {
     public final byte a;
-    public final vc9 b;
+    public final yc9 b;
     public final int c;
     public final View d;
     public final int e;
     public final ViewPropertyAnimator f;
-    public final yqa h;
+    public final bra h;
 
-    public bd3(yqa yqaVar, vc9 vc9Var, int i, View view, int i2, ViewPropertyAnimator viewPropertyAnimator, byte b) {
+    public bd3(bra braVar, yc9 yc9Var, int i, View view, int i2, ViewPropertyAnimator viewPropertyAnimator, byte b) {
         this.a = b;
-        this.h = yqaVar;
-        this.b = vc9Var;
+        this.h = braVar;
+        this.b = yc9Var;
         this.c = i;
         this.d = view;
         this.e = i2;
@@ -62,26 +62,26 @@ public final class bd3 extends AnimatorListenerAdapter {
     @Override
     public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        vc9 vc9Var = this.b;
-        yqa yqaVar = this.h;
+        yc9 yc9Var = this.b;
+        bra braVar = this.h;
         ViewPropertyAnimator viewPropertyAnimator = this.f;
         switch (b) {
             case 0:
                 viewPropertyAnimator.setListener(null);
-                fd3 fd3Var = (fd3) yqaVar;
-                fd3Var.P(vc9Var);
-                fd3Var.v(vc9Var);
-                fd3Var.z.remove(vc9Var);
+                fd3 fd3Var = (fd3) braVar;
+                fd3Var.P(yc9Var);
+                fd3Var.v(yc9Var);
+                fd3Var.z.remove(yc9Var);
                 fd3Var.G();
-                fd3Var.z(vc9Var);
+                fd3Var.z(yc9Var);
                 return;
             default:
                 viewPropertyAnimator.setListener(null);
-                xi3 xi3Var = (xi3) yqaVar;
-                xi3Var.v(vc9Var);
-                xi3Var.w.remove(vc9Var);
+                xi3 xi3Var = (xi3) braVar;
+                xi3Var.v(yc9Var);
+                xi3Var.w.remove(yc9Var);
                 xi3Var.A();
-                View view = vc9Var.a;
+                View view = yc9Var.a;
                 if (view instanceof tg3) {
                     ((tg3) view).setMoving(false);
                 } else if (view instanceof il3) {

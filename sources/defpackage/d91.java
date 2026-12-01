@@ -48,7 +48,7 @@ public final class d91 implements ValueAnimator.AnimatorUpdateListener {
             default:
                 ImageView imageView = (ImageView) view;
                 boolean[] zArr = (boolean[]) obj2;
-                vsb vsbVar = (vsb) obj;
+                ysb ysbVar = (ysb) obj;
                 float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 float abs2 = ((Math.abs(floatValue2 - 0.5f) / 0.5f) * 0.25f) + 0.75f;
                 imageView.setScaleX(abs2);
@@ -56,11 +56,11 @@ public final class d91 implements ValueAnimator.AnimatorUpdateListener {
                 if (floatValue2 >= 0.5f && !atomicBoolean.get()) {
                     atomicBoolean.set(true);
                     if (zArr[0]) {
-                        i = zsb.Fi;
+                        i = ctb.Fi;
                     } else {
-                        i = zsb.z6;
+                        i = ctb.z6;
                     }
-                    xtb.s(imageView, i, vsbVar, PorterDuff.Mode.SRC_IN);
+                    aub.s(imageView, i, ysbVar, PorterDuff.Mode.SRC_IN);
                     if (zArr[0]) {
                         i2 = 2131232839;
                     } else {

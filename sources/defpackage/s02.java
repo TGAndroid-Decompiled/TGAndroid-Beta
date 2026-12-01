@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.view.KeyEvent;
-public final class s02 implements mhc {
+public final class s02 implements phc {
     public final byte a;
     public final KeyEvent.Callback b;
 

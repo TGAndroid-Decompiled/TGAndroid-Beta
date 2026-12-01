@@ -1,32 +1,49 @@
 package defpackage;
 
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 public abstract class b5f {
-    public static HashMap a(nd1 nd1Var) {
-        HashMap hashMap = new HashMap();
-        HashMap hashMap2 = new HashMap();
-        hashMap2.put("number", e5f.e((String) nd1Var.a));
-        hashMap2.put("cvc", e5f.e((String) nd1Var.b));
-        hashMap2.put("exp_month", (Integer) nd1Var.m);
-        hashMap2.put("exp_year", (Integer) nd1Var.n);
-        hashMap2.put("name", e5f.e((String) nd1Var.c));
-        hashMap2.put("currency", e5f.e((String) nd1Var.l));
-        hashMap2.put("address_line1", e5f.e((String) nd1Var.d));
-        hashMap2.put("address_line2", e5f.e((String) nd1Var.e));
-        hashMap2.put("address_city", e5f.e((String) nd1Var.f));
-        hashMap2.put("address_zip", e5f.e((String) nd1Var.h));
-        hashMap2.put("address_state", e5f.e((String) nd1Var.g));
-        hashMap2.put("address_country", e5f.e((String) nd1Var.i));
-        Iterator it = new HashSet(hashMap2.keySet()).iterator();
-        while (it.hasNext()) {
-            String str = (String) it.next();
-            if (hashMap2.get(str) == null) {
-                hashMap2.remove(str);
+    public static String a(String str, Object... objArr) {
+        int indexOf;
+        String sb;
+        String valueOf = String.valueOf(str);
+        int i = 0;
+        for (int i2 = 0; i2 < objArr.length; i2++) {
+            Object obj = objArr[i2];
+            if (obj == null) {
+                sb = "null";
+            } else {
+                try {
+                    sb = obj.toString();
+                } catch (Exception e) {
+                    String str2 = obj.getClass().getName() + '@' + Integer.toHexString(System.identityHashCode(obj));
+                    Logger.getLogger("com.google.common.base.Strings").log(Level.WARNING, "Exception during lenientFormat for ".concat(str2), (Throwable) e);
+                    StringBuilder p = yo8.p("<", str2, " threw ");
+                    p.append(e.getClass().getName());
+                    p.append(">");
+                    sb = p.toString();
+                }
             }
+            objArr[i2] = sb;
         }
-        hashMap.put("card", hashMap2);
-        return hashMap;
+        StringBuilder sb2 = new StringBuilder(valueOf.length() + (objArr.length << 4));
+        int i3 = 0;
+        while (i < objArr.length && (indexOf = valueOf.indexOf("%s", i3)) != -1) {
+            sb2.append((CharSequence) valueOf, i3, indexOf);
+            sb2.append(objArr[i]);
+            i3 = indexOf + 2;
+            i++;
+        }
+        sb2.append((CharSequence) valueOf, i3, valueOf.length());
+        if (i < objArr.length) {
+            sb2.append(" [");
+            sb2.append(objArr[i]);
+            for (int i4 = i + 1; i4 < objArr.length; i4++) {
+                sb2.append(", ");
+                sb2.append(objArr[i4]);
+            }
+            sb2.append(']');
+        }
+        return sb2.toString();
     }
 }

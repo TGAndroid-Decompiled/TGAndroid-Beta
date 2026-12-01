@@ -1,17 +1,11 @@
 package defpackage;
-public final class pud implements dv7 {
-    public static final pud a = new Object();
+public abstract class pud {
+    public static final ha4 a;
+    public static final ha4[] b;
 
     static {
-        ksb.z(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, new jhd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        ha4 ha4Var = new ha4("register", -1, 1L, true);
+        a = ha4Var;
+        b = new ha4[]{ha4Var, new ha4("unregister", -1, 1L, true)};
     }
 }

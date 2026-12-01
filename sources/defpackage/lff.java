@@ -1,30 +1,24 @@
 package defpackage;
+public final class lff implements fy7 {
+    public final byte a;
+    public final ha4[] b;
 
-import android.content.Context;
-import android.util.Log;
-public abstract class lff {
-    public static final sxd a;
-    public static final sxd b;
-    public static Context c;
-
-    static {
-        new sxd(cxe.U("0\u0082\u0005È0\u0082\u0003° \u0003\u0002\u0001\u0002\u0002\u0014\u007f¢fú§p\u0085xb±"), (byte) 0);
-        new sxd(cxe.U("0\u0082\u0006\u00040\u0082\u0003ì \u0003\u0002\u0001\u0002\u0002\u0014QÕÛ\u0004÷XçB\u0086<"), (byte) 1);
-        new sxd(cxe.U("0\u0082\u0005È0\u0082\u0003° \u0003\u0002\u0001\u0002\u0002\u0014\u0010\u008ae\bsù/\u008eQí"), (byte) 2);
-        new sxd(cxe.U("0\u0082\u0006\u00040\u0082\u0003ì \u0003\u0002\u0001\u0002\u0002\u0014\u0003£²\u00ad×árÊkì"), (byte) 3);
-        a = new sxd(cxe.U("0\u0082\u0004C0\u0082\u0003+ \u0003\u0002\u0001\u0002\u0002\t\u0000Âà\u0087FdJ0\u008d0"), (byte) 4);
-        b = new sxd(cxe.U("0\u0082\u0004¨0\u0082\u0003\u0090 \u0003\u0002\u0001\u0002\u0002\t\u0000Õ\u0085¸l}ÓNõ0"), (byte) 5);
+    public lff(ha4[] ha4VarArr, byte b) {
+        this.a = b;
+        this.b = ha4VarArr;
     }
 
-    public static synchronized void a(Context context) {
-        synchronized (lff.class) {
-            if (c == null) {
-                if (context != null) {
-                    c = context.getApplicationContext();
-                }
-                return;
-            }
-            Log.w("GoogleCertificates", "GoogleCertificates has been initialized already");
+    @Override
+    public final ha4[] a() {
+        byte b = this.a;
+        ha4[] ha4VarArr = this.b;
+        switch (b) {
+            case 0:
+                ha4[] ha4VarArr2 = gy7.a;
+                return ha4VarArr;
+            default:
+                ha4[] ha4VarArr3 = gy7.a;
+                return ha4VarArr;
         }
     }
 }

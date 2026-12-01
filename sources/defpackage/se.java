@@ -14,12 +14,12 @@ public final class se implements Runnable {
     public final Object f;
     public final Object h;
 
-    public se(o51 o51Var, TLObject tLObject, yx0[] yx0VarArr, vsb vsbVar, int i, TLRPC.TL_messages_checkChatInvite tL_messages_checkChatInvite) {
+    public se(o51 o51Var, TLObject tLObject, yx0[] yx0VarArr, ysb ysbVar, int i, TLRPC.TL_messages_checkChatInvite tL_messages_checkChatInvite) {
         this.a = (byte) 11;
         this.c = o51Var;
         this.d = tLObject;
         this.e = yx0VarArr;
-        this.h = vsbVar;
+        this.h = ysbVar;
         this.b = i;
         this.f = tL_messages_checkChatInvite;
     }
@@ -29,9 +29,9 @@ public final class se implements Runnable {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.se.run():void");
     }
 
-    public se(rcb rcbVar, TLObject tLObject, Object obj, ArrayList arrayList, boolean[] zArr, int i) {
+    public se(ucb ucbVar, TLObject tLObject, Object obj, ArrayList arrayList, boolean[] zArr, int i) {
         this.a = (byte) 12;
-        this.c = rcbVar;
+        this.c = ucbVar;
         this.d = tLObject;
         this.e = obj;
         this.f = arrayList;
@@ -79,13 +79,13 @@ public final class se implements Runnable {
         this.h = obj5;
     }
 
-    public se(TLObject tLObject, int i, hd hdVar, Context context, vsb vsbVar, gf5 gf5Var) {
+    public se(TLObject tLObject, int i, hd hdVar, Context context, ysb ysbVar, hf5 hf5Var) {
         this.a = (byte) 4;
         this.c = tLObject;
         this.b = i;
         this.d = hdVar;
         this.e = context;
-        this.h = vsbVar;
-        this.f = gf5Var;
+        this.h = ysbVar;
+        this.f = hf5Var;
     }
 }

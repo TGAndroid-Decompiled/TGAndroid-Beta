@@ -1,125 +1,57 @@
 package defpackage;
 
-import android.os.Build;
-import android.view.View;
-import j$.util.Objects;
-public class y7d {
-    public static final b8d b;
-    public final b8d a;
+import android.view.WindowInsets;
+public class y7d extends x7d {
+    public lt5 o;
+    public lt5 p;
+    public lt5 q;
 
-    static {
-        r7d n7dVar;
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 34) {
-            n7dVar = new q7d();
-        } else if (i >= 30) {
-            n7dVar = new p7d();
-        } else if (i >= 29) {
-            n7dVar = new o7d();
-        } else {
-            n7dVar = new n7d();
+    public y7d(e8d e8dVar, WindowInsets windowInsets) {
+        super(e8dVar, windowInsets);
+        this.o = null;
+        this.p = null;
+        this.q = null;
+    }
+
+    @Override
+    public lt5 h() {
+        lt5 lt5Var = this.p;
+        if (lt5Var == null) {
+            lt5 c = lt5.c(this.c.getMandatorySystemGestureInsets());
+            this.p = c;
+            return c;
         }
-        b = n7dVar.b().a.a().a.b().a.c();
+        return lt5Var;
     }
 
-    public y7d(b8d b8dVar) {
-        this.a = b8dVar;
-    }
-
-    public b8d a() {
-        return this.a;
-    }
-
-    public b8d b() {
-        return this.a;
-    }
-
-    public b8d c() {
-        return this.a;
-    }
-
-    public iq3 e() {
-        return null;
-    }
-
-    public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public lt5 j() {
+        lt5 lt5Var = this.o;
+        if (lt5Var == null) {
+            lt5 c = lt5.c(this.c.getSystemGestureInsets());
+            this.o = c;
+            return c;
         }
-        if (!(obj instanceof y7d)) {
-            return false;
+        return lt5Var;
+    }
+
+    @Override
+    public lt5 l() {
+        lt5 lt5Var = this.q;
+        if (lt5Var == null) {
+            lt5 c = lt5.c(this.c.getTappableElementInsets());
+            this.q = c;
+            return c;
         }
-        y7d y7dVar = (y7d) obj;
-        if (o() == y7dVar.o() && n() == y7dVar.n() && Objects.equals(k(), y7dVar.k()) && Objects.equals(i(), y7dVar.i()) && Objects.equals(e(), y7dVar.e())) {
-            return true;
-        }
-        return false;
+        return lt5Var;
     }
 
-    public kt5 f(int i) {
-        return kt5.e;
+    @Override
+    public e8d m(int i, int i2, int i3, int i4) {
+        return e8d.h(null, this.c.inset(i, i2, i3, i4));
     }
 
-    public kt5 g(int i) {
-        if ((i & 8) == 0) {
-            return kt5.e;
-        }
-        te6.j("Unable to query the maximum insets for IME");
-        return null;
-    }
-
-    public kt5 h() {
-        return k();
-    }
-
-    public int hashCode() {
-        return Objects.hash(Boolean.valueOf(o()), Boolean.valueOf(n()), k(), i(), e());
-    }
-
-    public kt5 i() {
-        return kt5.e;
-    }
-
-    public kt5 j() {
-        return k();
-    }
-
-    public kt5 k() {
-        return kt5.e;
-    }
-
-    public kt5 l() {
-        return k();
-    }
-
-    public b8d m(int i, int i2, int i3, int i4) {
-        return b;
-    }
-
-    public boolean n() {
-        return false;
-    }
-
-    public boolean o() {
-        return false;
-    }
-
-    public boolean p(int i) {
-        return true;
-    }
-
-    public void d(View view) {
-    }
-
-    public void q(kt5[] kt5VarArr) {
-    }
-
-    public void r(b8d b8dVar) {
-    }
-
-    public void s(kt5 kt5Var) {
-    }
-
-    public void t(int i) {
+    @Override
+    public void s(lt5 lt5Var) {
     }
 }

@@ -3,7 +3,7 @@ package defpackage;
 import android.text.TextUtils;
 import android.view.View;
 import java.util.ArrayList;
-public final class ck3 implements gj, os4 {
+public final class ck3 implements gj, ps4 {
     public final yk3 a;
 
     public ck3(yk3 yk3Var) {
@@ -43,7 +43,7 @@ public final class ck3 implements gj, os4 {
         if (yk3Var.E2 != null && !arrayList.isEmpty()) {
             ArrayList arrayList2 = new ArrayList();
             for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                arrayList2.add(ti7.a(((Long) yk3Var.K2.get(i3)).longValue(), 0L));
+                arrayList2.add(ui7.a(((Long) yk3Var.K2.get(i3)).longValue(), 0L));
             }
             yk3Var.E2.q(yk3Var, arrayList2, yk3Var.D1.getFieldText(), false, z, i, i2, null);
         }

@@ -71,11 +71,11 @@ public final class cl2 implements TextWatcher {
                 }
                 return;
             case 1:
-                wk6 wk6Var = (wk6) obj;
-                tk6 tk6Var = wk6Var.b;
-                if (!wk6Var.M) {
-                    int selectionStart = tk6Var.getSelectionStart();
-                    String obj3 = tk6Var.getText().toString();
+                xk6 xk6Var = (xk6) obj;
+                uk6 uk6Var = xk6Var.b;
+                if (!xk6Var.M) {
+                    int selectionStart = uk6Var.getSelectionStart();
+                    String obj3 = uk6Var.getText().toString();
                     if (this.b == 3) {
                         obj3 = obj3.substring(0, this.c).concat(obj3.substring(this.c + 1));
                         selectionStart--;
@@ -90,8 +90,8 @@ public final class cl2 implements TextWatcher {
                         }
                         i15 = i16;
                     }
-                    wk6Var.M = true;
-                    String hintText = tk6Var.getHintText();
+                    xk6Var.M = true;
+                    String hintText = uk6Var.getHintText();
                     if (hintText != null) {
                         int i17 = 0;
                         while (true) {
@@ -116,19 +116,19 @@ public final class cl2 implements TextWatcher {
                     }
                     editable.replace(0, editable.length(), sb);
                     if (selectionStart >= 0) {
-                        tk6Var.setSelection(Math.min(selectionStart, tk6Var.length()));
+                        uk6Var.setSelection(Math.min(selectionStart, uk6Var.length()));
                     }
-                    tk6Var.invalidate();
-                    wk6Var.q();
-                    wk6Var.M = false;
+                    uk6Var.invalidate();
+                    xk6Var.q();
+                    xk6Var.M = false;
                     return;
                 }
                 return;
             case 2:
-                dp7 dp7Var = (dp7) obj;
-                if (!dp7Var.u1) {
-                    int selectionStart2 = dp7Var.F1.getSelectionStart();
-                    String obj4 = dp7Var.F1.getText().toString();
+                ep7 ep7Var = (ep7) obj;
+                if (!ep7Var.u1) {
+                    int selectionStart2 = ep7Var.F1.getSelectionStart();
+                    String obj4 = ep7Var.F1.getText().toString();
                     if (this.b == 3) {
                         obj4 = obj4.substring(0, this.c).concat(obj4.substring(this.c + 1));
                         selectionStart2--;
@@ -143,8 +143,8 @@ public final class cl2 implements TextWatcher {
                         }
                         i18 = i19;
                     }
-                    dp7Var.u1 = true;
-                    String hintText2 = dp7Var.F1.getHintText();
+                    ep7Var.u1 = true;
+                    String hintText2 = ep7Var.F1.getHintText();
                     if (hintText2 != null) {
                         int i20 = 0;
                         while (true) {
@@ -169,21 +169,21 @@ public final class cl2 implements TextWatcher {
                     }
                     editable.replace(0, editable.length(), sb2);
                     if (selectionStart2 >= 0) {
-                        cp7 cp7Var = dp7Var.F1;
-                        cp7Var.setSelection(Math.min(selectionStart2, cp7Var.length()));
+                        dp7 dp7Var = ep7Var.F1;
+                        dp7Var.setSelection(Math.min(selectionStart2, dp7Var.length()));
                     }
-                    dp7Var.F1.invalidate();
-                    dp7Var.u1 = false;
-                    dp7Var.G0();
+                    ep7Var.F1.invalidate();
+                    ep7Var.u1 = false;
+                    ep7Var.G0();
                     return;
                 }
                 return;
             case 3:
-                h58 h58Var = (h58) obj;
-                if (!h58Var.b1) {
-                    fj5 fj5Var = (fj5) h58Var.Z[2];
-                    int selectionStart3 = fj5Var.getSelectionStart();
-                    String obj5 = fj5Var.getText().toString();
+                j58 j58Var = (j58) obj;
+                if (!j58Var.b1) {
+                    gj5 gj5Var = (gj5) j58Var.Z[2];
+                    int selectionStart3 = gj5Var.getSelectionStart();
+                    String obj5 = gj5Var.getText().toString();
                     if (this.b == 3) {
                         obj5 = obj5.substring(0, this.c).concat(obj5.substring(this.c + 1));
                         selectionStart3--;
@@ -198,8 +198,8 @@ public final class cl2 implements TextWatcher {
                         }
                         i21 = i22;
                     }
-                    h58Var.b1 = true;
-                    String hintText3 = fj5Var.getHintText();
+                    j58Var.b1 = true;
+                    String hintText3 = gj5Var.getHintText();
                     if (hintText3 != null) {
                         int i23 = 0;
                         while (true) {
@@ -222,21 +222,21 @@ public final class cl2 implements TextWatcher {
                             }
                         }
                     }
-                    fj5Var.setText(sb3);
+                    gj5Var.setText(sb3);
                     if (selectionStart3 >= 0) {
-                        fj5Var.setSelection(Math.min(selectionStart3, fj5Var.length()));
+                        gj5Var.setSelection(Math.min(selectionStart3, gj5Var.length()));
                     }
-                    fj5Var.invalidate();
-                    h58Var.b1 = false;
+                    gj5Var.invalidate();
+                    j58Var.b1 = false;
                     return;
                 }
                 return;
             default:
                 p pVar = (p) obj;
                 if (!pVar.o0) {
-                    fj5 fj5Var2 = (fj5) pVar.f[9];
-                    int selectionStart4 = fj5Var2.getSelectionStart();
-                    String obj6 = fj5Var2.getText().toString();
+                    gj5 gj5Var2 = (gj5) pVar.f[9];
+                    int selectionStart4 = gj5Var2.getSelectionStart();
+                    String obj6 = gj5Var2.getText().toString();
                     if (this.b == 3) {
                         obj6 = obj6.substring(0, this.c).concat(obj6.substring(this.c + 1));
                         selectionStart4--;
@@ -252,7 +252,7 @@ public final class cl2 implements TextWatcher {
                         i24 = i25;
                     }
                     pVar.o0 = true;
-                    String hintText4 = fj5Var2.getHintText();
+                    String hintText4 = gj5Var2.getHintText();
                     if (hintText4 != null) {
                         int i26 = 0;
                         while (true) {
@@ -275,11 +275,11 @@ public final class cl2 implements TextWatcher {
                             }
                         }
                     }
-                    fj5Var2.setText(sb4);
+                    gj5Var2.setText(sb4);
                     if (selectionStart4 >= 0) {
-                        fj5Var2.setSelection(Math.min(selectionStart4, fj5Var2.length()));
+                        gj5Var2.setSelection(Math.min(selectionStart4, gj5Var2.length()));
                     }
-                    fj5Var2.invalidate();
+                    gj5Var2.invalidate();
                     pVar.o0 = false;
                     return;
                 }

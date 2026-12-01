@@ -1,8 +1,19 @@
 package defpackage;
-public abstract class icd extends ddd {
-    public abstract ga4[] f(acd acdVar);
 
-    public abstract boolean g(acd acdVar);
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
+public interface icd {
+    void a();
 
-    public abstract int h(acd acdVar);
+    boolean b(eed eedVar);
+
+    ug0 c(ug0 ug0Var);
+
+    void d();
+
+    void e(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr);
+
+    void f();
+
+    boolean g();
 }

@@ -1,25 +1,71 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class pqa {
-    public final ActionBarPopupWindow$ActionBarPopupWindowLayout a;
-    public final Drawable b;
-    public final Drawable c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
+import android.view.View;
+public final class pqa implements da6, bg3 {
+    public final View a;
+    public boolean b;
+    public float c = 1.0f;
+    public float d = 1.0f;
+    public float e = 1.0f;
 
-    public pqa(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        this.a = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout.getBackground();
-        this.c = actionBarPopupWindow$ActionBarPopupWindowLayout.getBackgroundDrawable();
-        this.d = actionBarPopupWindow$ActionBarPopupWindowLayout.getBackgroundColor();
-        this.e = actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingLeft();
-        this.f = actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingTop();
-        this.g = actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingRight();
-        this.h = actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingBottom();
+    public pqa(View view) {
+        this.a = view;
+    }
+
+    @Override
+    public final void a() {
+        View view = this.a;
+        if (!qqa.g(view)) {
+            if (view instanceof rqa) {
+                ((rqa) view).X();
+            } else {
+                view.setVisibility(8);
+            }
+            c(1.0f, 1.0f);
+        }
+    }
+
+    @Override
+    public final int b(boolean z) {
+        return 0;
+    }
+
+    public final void c(float f, float f2) {
+        float f3 = this.c;
+        if (f3 == f && this.d == f2) {
+            return;
+        }
+        int i = (f3 > 1.0f ? 1 : (f3 == 1.0f ? 0 : -1));
+        View view = this.a;
+        if (i == 0) {
+            this.e = view.getAlpha();
+        }
+        this.c = f;
+        this.d = f2;
+        view.setAlpha(this.e * f);
+        float min = Math.min(gl.S1(0.6f, 1.0f, f), f2);
+        view.setScaleX(min);
+        view.setScaleY(min);
+    }
+
+    public final boolean equals(Object obj) {
+        if ((obj instanceof pqa) && ((pqa) obj).a == this.a) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final int getHeight() {
+        return this.a.getMeasuredHeight();
+    }
+
+    @Override
+    public final int getWidth() {
+        return qqa.e(this.a);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

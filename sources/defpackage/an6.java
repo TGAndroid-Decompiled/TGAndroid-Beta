@@ -1,99 +1,48 @@
 package defpackage;
 
-import android.util.SparseIntArray;
 import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class an6 extends poe {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public final SparseIntArray h = new SparseIntArray();
-    public final SparseIntArray i = new SparseIntArray();
-    public final ArrayList j = new ArrayList();
-    public final ArrayList k = new ArrayList();
-    public final in6 l;
+public final class an6 implements y86 {
+    public final jn6 a;
 
-    public an6(in6 in6Var) {
-        this.l = in6Var;
-    }
-
-    public static void f(int i, int i2, SparseIntArray sparseIntArray) {
-        if (i2 >= 0) {
-            sparseIntArray.put(i2, i);
-        }
+    public an6(jn6 jn6Var) {
+        this.a = jn6Var;
     }
 
     @Override
-    public final boolean a(int i, int i2) {
-        return b(i, i2);
+    public final void a(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
+        this.a.i0(tL_chatInviteExported);
     }
 
     @Override
-    public final boolean b(int i, int i2) {
-        int i3;
-        int i4;
-        TLRPC.TL_chatInviteExported tL_chatInviteExported;
-        TLRPC.TL_chatInviteExported tL_chatInviteExported2;
-        int i5 = this.b;
-        in6 in6Var = this.l;
-        if (((i >= i5 && i < this.c) || (i >= this.d && i < this.e)) && ((i2 >= (i4 = in6Var.E) && i2 < in6Var.F) || (i2 >= in6Var.I && i2 < in6Var.J))) {
-            if (i2 >= i4 && i2 < in6Var.F) {
-                tL_chatInviteExported = (TLRPC.TL_chatInviteExported) in6Var.j0.get(i2 - i4);
-            } else {
-                tL_chatInviteExported = (TLRPC.TL_chatInviteExported) in6Var.k0.get(i2 - in6Var.I);
+    public final void b(TLRPC.TL_chatInviteExported tL_chatInviteExported, TLObject tLObject) {
+        jn6 jn6Var = this.a;
+        ArrayList arrayList = jn6Var.j0;
+        if (tLObject instanceof TLRPC.TL_messages_exportedChatInvite) {
+            TLRPC.TL_chatInviteExported tL_chatInviteExported2 = (TLRPC.TL_chatInviteExported) ((TLRPC.TL_messages_exportedChatInvite) tLObject).invite;
+            jn6Var.e0(tL_chatInviteExported2);
+            for (int i = 0; i < arrayList.size(); i++) {
+                if (((TLRPC.TL_chatInviteExported) arrayList.get(i)).link.equals(tL_chatInviteExported.link)) {
+                    if (tL_chatInviteExported2.revoked) {
+                        bn6 k0 = jn6Var.k0();
+                        arrayList.remove(i);
+                        jn6Var.k0.add(0, tL_chatInviteExported2);
+                        jn6Var.m0(k0);
+                        return;
+                    }
+                    arrayList.set(i, tL_chatInviteExported2);
+                    jn6Var.n0(true);
+                    return;
+                }
             }
-            int i6 = this.b;
-            if (i >= i6 && i < this.c) {
-                tL_chatInviteExported2 = (TLRPC.TL_chatInviteExported) this.j.get(i - i6);
-            } else {
-                tL_chatInviteExported2 = (TLRPC.TL_chatInviteExported) this.k.get(i - this.d);
-            }
-            return tL_chatInviteExported2.link.equals(tL_chatInviteExported.link);
         }
-        int i7 = this.f;
-        if (i >= i7 && i < this.g && i2 >= (i3 = in6Var.V) && i2 < in6Var.W) {
-            if (i - i7 == i2 - i3) {
-                return true;
-            }
-            return false;
-        }
-        int i8 = this.h.get(i, -1);
-        int i9 = this.i.get(i2, -1);
-        if (i8 >= 0 && i8 == i9) {
-            return true;
-        }
-        return false;
     }
 
     @Override
-    public final int c() {
-        return this.l.Y;
-    }
-
-    @Override
-    public final int d() {
-        return this.a;
-    }
-
-    public final void e(SparseIntArray sparseIntArray) {
-        sparseIntArray.clear();
-        in6 in6Var = this.l;
-        f(1, in6Var.r, sparseIntArray);
-        f(2, in6Var.s, sparseIntArray);
-        f(3, in6Var.w, sparseIntArray);
-        f(4, in6Var.x, sparseIntArray);
-        f(5, in6Var.y, sparseIntArray);
-        f(6, in6Var.M, sparseIntArray);
-        f(7, in6Var.O, sparseIntArray);
-        f(8, in6Var.P, sparseIntArray);
-        f(9, in6Var.R, sparseIntArray);
-        f(10, in6Var.S, sparseIntArray);
-        f(11, in6Var.T, sparseIntArray);
-        f(12, in6Var.Q, sparseIntArray);
-        f(13, in6Var.G, sparseIntArray);
+    public final void c(TLObject tLObject) {
+        if (tLObject instanceof TLRPC.TL_chatInviteExported) {
+            gl.e3(new d96(this, tLObject, (byte) 27), 200L);
+        }
     }
 }

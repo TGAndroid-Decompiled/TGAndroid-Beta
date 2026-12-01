@@ -5,22 +5,22 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.view.View;
 import java.util.HashSet;
-public class y22 extends View implements ssb {
-    public final xqa a;
+public class y22 extends View implements vsb {
+    public final ara a;
     public final Paint b;
     public float c;
-    public qua d;
-    public final vsb e;
+    public tua d;
+    public final ysb e;
 
-    public y22(Context context, vsb vsbVar) {
+    public y22(Context context, ysb ysbVar) {
         super(context);
-        xqa xqaVar = new xqa(new x22((byte) 0), new x22((byte) 1));
-        xqaVar.c = 100.0f;
-        this.a = xqaVar;
+        ara araVar = new ara(new x22((byte) 0), new x22((byte) 1));
+        araVar.c = 100.0f;
+        this.a = araVar;
         Paint paint = new Paint(1);
         this.b = paint;
-        this.e = vsbVar;
-        paint.setColor(zsb.v0(zsb.Fi, vsbVar));
+        this.e = ysbVar;
+        paint.setColor(ctb.v0(ctb.Fi, ysbVar));
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeWidth(gl.M(2.0f));
         paint.setStrokeCap(Paint.Cap.ROUND);
@@ -39,12 +39,12 @@ public class y22 extends View implements ssb {
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        qua quaVar = new qua(this, this.a);
-        rua ruaVar = new rua();
-        ruaVar.b(400.0f);
-        ruaVar.a(1.0f);
-        quaVar.m = ruaVar;
-        this.d = quaVar;
+        tua tuaVar = new tua(this, this.a);
+        uua uuaVar = new uua();
+        uuaVar.b(400.0f);
+        uuaVar.a(1.0f);
+        tuaVar.m = uuaVar;
+        this.d = tuaVar;
     }
 
     @Override
@@ -60,22 +60,22 @@ public class y22 extends View implements ssb {
     }
 
     public void setLoadProgressAnimated(float f) {
-        qua quaVar = this.d;
-        if (quaVar == null) {
+        tua tuaVar = this.d;
+        if (tuaVar == null) {
             setLoadProgress(f);
             return;
         }
-        quaVar.m.i = f * 100.0f;
-        quaVar.h();
+        tuaVar.m.i = f * 100.0f;
+        tuaVar.h();
     }
 
     @Override
     public final void updateColors() {
         try {
-            this.b.setColor(zsb.v0(zsb.Fi, this.e));
+            this.b.setColor(ctb.v0(ctb.Fi, this.e));
             invalidate();
         } catch (Exception e) {
-            zd4.g(e, true);
+            ae4.g(e, true);
         }
     }
 

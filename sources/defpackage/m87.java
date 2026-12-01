@@ -1,29 +1,32 @@
 package defpackage;
+
+import android.content.Context;
 public final class m87 implements Runnable {
     public final byte a;
-    public final v87 b;
+    public final w87 b;
+    public final Context c;
 
-    public m87(v87 v87Var, byte b) {
+    public m87(w87 w87Var, Context context, byte b) {
         this.a = b;
-        this.b = v87Var;
+        this.b = w87Var;
+        this.c = context;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        v87 v87Var = this.b;
+        Context context = this.c;
+        w87 w87Var = this.b;
         switch (b) {
             case 0:
-                boolean z = v87Var.d0.d.r;
-                eu euVar = v87Var.f;
-                if (z) {
-                    euVar.B0(-euVar.computeVerticalScrollOffset(), 250, cc2.V);
-                    return;
-                }
-                euVar.B0(euVar.computeVerticalScrollRange() - (euVar.computeVerticalScrollExtent() + euVar.computeVerticalScrollOffset()), 250, cc2.V);
+                w87Var.d0.a(false);
+                gl.d3(new m87(w87Var, context, (byte) 1));
                 return;
             default:
-                v87Var.g(true, false);
+                if (gl.D1(context)) {
+                    new np8(43, w87Var.d0.G, context).show();
+                    return;
+                }
                 return;
         }
     }

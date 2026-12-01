@@ -1,109 +1,53 @@
 package defpackage;
 
 import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Cells.f;
-import org.telegram.ui.ThemeActivity;
-import org.telegram.ui.f0;
-public final class otb extends f {
-    public final byte r3 = 1;
-    public final Object s3;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.Button;
+public final class otb extends View {
+    public static final int c = 0;
+    public final Paint a;
+    public int[] b;
 
-    public otb(f0 f0Var, Context context, e eVar, int i, ArrayList arrayList, ArrayList arrayList2) {
-        super(context, eVar, i, arrayList, arrayList2);
-        this.s3 = f0Var;
+    public otb(Context context) {
+        super(context);
+        this.a = new Paint(1);
+        this.b = new int[7];
     }
 
     @Override
-    public final void I1(ysb ysbVar) {
-        boolean z;
-        String M0;
-        String str;
-        String str2;
-        CharSequence[] charSequenceArr;
-        boolean z2;
-        int[] iArr;
-        switch (this.r3) {
-            case 0:
-                f0 f0Var = ((f0) this.s3).e.a;
-                ThemeActivity themeActivity = f0Var.e;
-                if (themeActivity.getParentActivity() != null) {
-                    if ((ysbVar.G == null || ysbVar.V) && themeActivity.f != 1) {
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(themeActivity.getParentActivity());
-                        if (ysbVar.b == null) {
-                            charSequenceArr = new CharSequence[]{null, ue6.M0(2131750815, "ExportTheme")};
-                            iArr = new int[]{0, 2131232373};
-                            z2 = false;
-                        } else {
-                            TLRPC.TL_theme tL_theme = ysbVar.G;
-                            if (tL_theme != null && tL_theme.isDefault) {
-                                z = false;
-                            } else {
-                                z = true;
-                            }
-                            String M02 = ue6.M0(2131745179, "ShareFile");
-                            String M03 = ue6.M0(2131750815, "ExportTheme");
-                            TLRPC.TL_theme tL_theme2 = ysbVar.G;
-                            if (tL_theme2 != null && (tL_theme2.isDefault || !tL_theme2.creator)) {
-                                M0 = null;
-                            } else {
-                                M0 = ue6.M0(2131751292, "Edit");
-                            }
-                            TLRPC.TL_theme tL_theme3 = ysbVar.G;
-                            if (tL_theme3 != null && tL_theme3.creator) {
-                                str = ue6.M0(2131743790, "ThemeSetUrl");
-                            } else {
-                                str = null;
-                            }
-                            if (z) {
-                                str2 = ue6.M0(2131751555, "Delete");
-                            } else {
-                                str2 = null;
-                            }
-                            boolean z3 = z;
-                            charSequenceArr = new CharSequence[]{M02, M03, M0, str, str2};
-                            z2 = z3;
-                            iArr = new int[]{2131232371, 2131232373, 2131232124, 2131232211, 2131232116};
-                        }
-                        nh nhVar = new nh(f0Var, ysbVar, (byte) 14);
-                        hd hdVar = alertDialog$Builder.a;
-                        hdVar.Q = charSequenceArr;
-                        hdVar.R = iArr;
-                        hdVar.N = nhVar;
-                        themeActivity.showDialog(hdVar);
-                        if (z2) {
-                            hdVar.l(hdVar.O0.size() - 1, zsb.w0(null, zsb.q7, false), zsb.w0(null, zsb.p7, false));
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                return;
+    public final void onDraw(Canvas canvas) {
+        float measuredWidth = getMeasuredWidth() * 0.5f;
+        float measuredHeight = getMeasuredHeight() * 0.5f;
+        float M = gl.M(5.0f);
+        float M2 = gl.M(20.0f) - M;
+        Paint.Style style = Paint.Style.FILL;
+        Paint paint = this.a;
+        paint.setStyle(style);
+        int i = 0;
+        paint.setColor(this.b[0]);
+        canvas.drawCircle(measuredWidth, measuredHeight, M, paint);
+        double d = 0.0d;
+        while (i < 6) {
+            i++;
+            paint.setColor(this.b[i]);
+            canvas.drawCircle((((float) Math.sin(d)) * M2) + measuredWidth, measuredHeight - (((float) Math.cos(d)) * M2), M, paint);
+            d += 1.0471975511965976d;
         }
     }
 
     @Override
-    public final void J1() {
-        byte b = this.r3;
-        Object obj = this.s3;
-        switch (b) {
-            case 0:
-                ((f0) obj).e.E0(false);
-                return;
-            default:
-                ((yx0) ((oed) obj).a).w0.run();
-                return;
-        }
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setText(ve6.M0(2131751972, "ColorPickerMainColor"));
+        accessibilityNodeInfo.setClassName(Button.class.getName());
+        accessibilityNodeInfo.setEnabled(true);
     }
 
-    public otb(Context context, e eVar, ArrayList arrayList, ArrayList arrayList2, oed oedVar) {
-        super(context, eVar, 2, arrayList, arrayList2);
-        this.s3 = oedVar;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(gl.M(62.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(62.0f), 1073741824));
     }
 }

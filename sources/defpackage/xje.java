@@ -1,20 +1,17 @@
 package defpackage;
-public abstract class xje {
-    public static final void a(qy2 qy2Var, Throwable th) {
-        try {
-            dk dkVar = (dk) qy2Var.get(pi5.b);
-            if (dkVar != null) {
-                dkVar.c(th);
-            } else {
-                sje.a(qy2Var, th);
-            }
-        } catch (Throwable th2) {
-            if (th != th2) {
-                RuntimeException runtimeException = new RuntimeException("Exception while trying to handle coroutine exception", th2);
-                eqe.a(runtimeException, th);
-                th = runtimeException;
-            }
-            sje.a(qy2Var, th);
+public final class xje implements gv7 {
+    public static final xje a = new Object();
+
+    static {
+        nsb.z(nsb.r(uud.class, nsb.v(nsb.r(uud.class, nsb.v(nsb.r(uud.class, nsb.v(nsb.r(uud.class, new mtd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

@@ -19,13 +19,13 @@ import org.telegram.tgnet.tl.TL_communities;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.RadialProgressView;
 import org.telegram.ui.Components.UndoView;
-public final class eh2 extends e implements gr7 {
+public final class eh2 extends e implements jr7 {
     public int A0;
     public long A1;
     public int B0;
     public boolean B1;
     public int C0;
-    public rm4 C1;
+    public sm4 C1;
     public int D0;
     public RadialProgressView D1;
     public TLRPC.TL_chatBannedRights E;
@@ -42,11 +42,11 @@ public final class eh2 extends e implements gr7 {
     public boolean I0;
     public boolean J;
     public int J0;
-    public final fl6 K;
+    public final gl6 K;
     public int K0;
-    public final fl6 L;
+    public final gl6 L;
     public int L0;
-    public final fl6 M;
+    public final gl6 M;
     public int M0;
     public long N;
     public int N0;
@@ -77,7 +77,7 @@ public final class eh2 extends e implements gr7 {
     public ah2 a;
     public int a0;
     public int a1;
-    public w7b b;
+    public z7b b;
     public int b0;
     public int b1;
     public eu c;
@@ -89,7 +89,7 @@ public final class eh2 extends e implements gr7 {
     public dh2 e;
     public int e0;
     public final int e1;
-    public oqa f;
+    public rqa f;
     public int f0;
     public int f1;
     public int g0;
@@ -147,9 +147,9 @@ public final class eh2 extends e implements gr7 {
         this.F = new ArrayList();
         this.G = new ArrayList();
         this.H = new ArrayList();
-        this.K = new fl6();
-        this.L = new fl6();
-        this.M = new fl6();
+        this.K = new gl6();
+        this.L = new gl6();
+        this.M = new gl6();
         this.z1 = 10L;
         this.A1 = 10L;
         this.N = this.arguments.getLong("chat_id");
@@ -328,18 +328,18 @@ public final class eh2 extends e implements gr7 {
     public final void B0(int i) {
         if (!this.isPaused && this.B1) {
             if (this.c.getAdapter() != this.a || !this.R) {
-                rm4 rm4Var = null;
+                sm4 sm4Var = null;
                 for (int i2 = 0; i2 < this.c.getChildCount(); i2++) {
                     View childAt = this.c.getChildAt(i2);
-                    if (childAt instanceof rm4) {
-                        rm4Var = childAt;
+                    if (childAt instanceof sm4) {
+                        sm4Var = childAt;
                     }
                 }
-                if (rm4Var != null) {
-                    this.c.removeView(rm4Var);
+                if (sm4Var != null) {
+                    this.c.removeView(sm4Var);
                     i--;
                 }
-                this.c.getViewTreeObserver().addOnPreDrawListener(new m42(this, rm4Var, i, (byte) 1));
+                this.c.getViewTreeObserver().addOnPreDrawListener(new m42(this, sm4Var, i, (byte) 1));
             }
         }
     }
@@ -352,7 +352,7 @@ public final class eh2 extends e implements gr7 {
         }
         E0();
         yg2Var.e(yg2Var.c);
-        h28.a(yg2Var, true).c(this.a);
+        k28.a(yg2Var, true).c(this.a);
         eu euVar = this.c;
         if (euVar != null && this.d != null && euVar.getChildCount() > 0) {
             int i = 0;
@@ -377,16 +377,16 @@ public final class eh2 extends e implements gr7 {
     }
 
     public final void D0(TLRPC.ChannelParticipant channelParticipant, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights) {
-        fl6 fl6Var;
+        gl6 gl6Var;
         for (int i = 0; i < 3; i++) {
             if (i == 0) {
-                fl6Var = this.M;
+                gl6Var = this.M;
             } else if (i == 1) {
-                fl6Var = this.L;
+                gl6Var = this.L;
             } else {
-                fl6Var = this.K;
+                gl6Var = this.K;
             }
-            TLObject tLObject = (TLObject) fl6Var.f(z77.B1(channelParticipant.peer));
+            TLObject tLObject = (TLObject) gl6Var.f(a87.B1(channelParticipant.peer));
             if (tLObject instanceof TLRPC.ChannelParticipant) {
                 TLRPC.ChannelParticipant channelParticipant2 = (TLRPC.ChannelParticipant) tLObject;
                 channelParticipant2.admin_rights = tL_chatAdminRights;
@@ -405,8 +405,8 @@ public final class eh2 extends e implements gr7 {
         View P;
         try {
             if (this.c != null) {
-                int w0 = zsb.w0(null, zsb.y6, false);
-                int w02 = zsb.w0(null, zsb.n6, false);
+                int w0 = ctb.w0(null, ctb.y6, false);
+                int w02 = ctb.w0(null, ctb.n6, false);
                 if (w0 != this.E1 || w02 != this.F1) {
                     this.E1 = w0;
                     this.F1 = w02;
@@ -436,48 +436,48 @@ public final class eh2 extends e implements gr7 {
                                     P = euVar2.P(i2);
                                 }
                             }
-                            if (P instanceof rm6) {
-                                ((rm6) P).updateColors();
+                            if (P instanceof sm6) {
+                                ((sm6) P).updateColors();
                             }
                         }
                     }
                 }
             }
         } catch (Exception e) {
-            zd4.g(e, true);
+            ae4.g(e, true);
         }
     }
 
     @Override
     public final void addThemeColorKeys(HashSet hashSet) {
         super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(zsb.U7));
-        hashSet.add(Integer.valueOf(zsb.T7));
-        hashSet.add(Integer.valueOf(zsb.S7));
-        hashSet.add(Integer.valueOf(zsb.R7));
-        hashSet.add(Integer.valueOf(zsb.Q7));
-        hashSet.add(Integer.valueOf(zsb.P7));
-        hashSet.add(Integer.valueOf(zsb.O7));
-        hashSet.add(Integer.valueOf(zsb.J7));
-        hashSet.add(Integer.valueOf(zsb.G6));
-        hashSet.add(Integer.valueOf(zsb.v6));
-        hashSet.add(Integer.valueOf(zsb.u6));
-        hashSet.add(Integer.valueOf(zsb.m6));
-        hashSet.add(Integer.valueOf(zsb.yj));
-        hashSet.add(Integer.valueOf(zsb.xj));
-        hashSet.add(Integer.valueOf(zsb.wj));
-        hashSet.add(Integer.valueOf(zsb.z6));
-        hashSet.add(Integer.valueOf(zsb.I6));
-        hashSet.add(Integer.valueOf(zsb.f7));
-        hashSet.add(Integer.valueOf(zsb.L6));
-        hashSet.add(Integer.valueOf(zsb.b7));
-        hashSet.add(Integer.valueOf(zsb.B6));
-        hashSet.add(Integer.valueOf(zsb.d7));
-        hashSet.add(Integer.valueOf(zsb.i6));
-        hashSet.add(Integer.valueOf(zsb.t8));
-        hashSet.add(Integer.valueOf(zsb.A8));
-        hashSet.add(Integer.valueOf(zsb.v8));
-        hashSet.add(Integer.valueOf(zsb.s8));
+        hashSet.add(Integer.valueOf(ctb.U7));
+        hashSet.add(Integer.valueOf(ctb.T7));
+        hashSet.add(Integer.valueOf(ctb.S7));
+        hashSet.add(Integer.valueOf(ctb.R7));
+        hashSet.add(Integer.valueOf(ctb.Q7));
+        hashSet.add(Integer.valueOf(ctb.P7));
+        hashSet.add(Integer.valueOf(ctb.O7));
+        hashSet.add(Integer.valueOf(ctb.J7));
+        hashSet.add(Integer.valueOf(ctb.G6));
+        hashSet.add(Integer.valueOf(ctb.v6));
+        hashSet.add(Integer.valueOf(ctb.u6));
+        hashSet.add(Integer.valueOf(ctb.m6));
+        hashSet.add(Integer.valueOf(ctb.yj));
+        hashSet.add(Integer.valueOf(ctb.xj));
+        hashSet.add(Integer.valueOf(ctb.wj));
+        hashSet.add(Integer.valueOf(ctb.z6));
+        hashSet.add(Integer.valueOf(ctb.I6));
+        hashSet.add(Integer.valueOf(ctb.f7));
+        hashSet.add(Integer.valueOf(ctb.L6));
+        hashSet.add(Integer.valueOf(ctb.b7));
+        hashSet.add(Integer.valueOf(ctb.B6));
+        hashSet.add(Integer.valueOf(ctb.d7));
+        hashSet.add(Integer.valueOf(ctb.i6));
+        hashSet.add(Integer.valueOf(ctb.t8));
+        hashSet.add(Integer.valueOf(ctb.A8));
+        hashSet.add(Integer.valueOf(ctb.v8));
+        hashSet.add(Integer.valueOf(ctb.s8));
     }
 
     @Override
@@ -494,77 +494,77 @@ public final class eh2 extends e implements gr7 {
         int i2 = this.e1;
         int i3 = this.O;
         if (i3 == 3) {
-            this.simpleActionBar.setTitle(ue6.M0(2131752295, "ChannelPermissions"));
+            this.simpleActionBar.setTitle(ve6.M0(2131752295, "ChannelPermissions"));
         } else if (i3 == 0) {
-            this.simpleActionBar.setTitle(ue6.M0(2131752419, "ChannelBlacklist"));
+            this.simpleActionBar.setTitle(ve6.M0(2131752419, "ChannelBlacklist"));
         } else if (i3 == 1) {
-            this.simpleActionBar.setTitle(ue6.M0(2131752484, null));
+            this.simpleActionBar.setTitle(ve6.M0(2131752484, null));
         } else if (i3 == 2) {
             if (i2 == 0) {
-                hqa hqaVar = this.simpleActionBar;
+                kqa kqaVar = this.simpleActionBar;
                 if (this.s) {
-                    hqaVar.setTitle(ue6.M0(2131752247, null));
+                    kqaVar.setTitle(ve6.M0(2131752247, null));
                 } else {
-                    hqaVar.setTitle(ue6.M0(2131752341, "ChannelMembers"));
+                    kqaVar.setTitle(ve6.M0(2131752341, "ChannelMembers"));
                 }
             } else if (i2 == 1) {
-                this.simpleActionBar.setTitle(ue6.M0(2131752501, "ChannelAddAdmin"));
+                this.simpleActionBar.setTitle(ve6.M0(2131752501, "ChannelAddAdmin"));
             } else if (i2 == 2) {
-                this.simpleActionBar.setTitle(ue6.M0(2131752418, "ChannelBlockUser"));
+                this.simpleActionBar.setTitle(ve6.M0(2131752418, "ChannelBlockUser"));
             } else if (i2 == 3) {
-                this.simpleActionBar.setTitle(ue6.M0(2131752500, "ChannelAddException"));
+                this.simpleActionBar.setTitle(ve6.M0(2131752500, "ChannelAddException"));
             }
         }
         this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 28));
         if (i2 == 0 && i3 != 2 && i3 != 0 && i3 != 3) {
             if (i3 == 1 && ae2.V(this.n) && ae2.N(this.n)) {
-                this.simpleActionBar.C(1, ue6.M0(2131745666, null), null, null);
+                this.simpleActionBar.C(1, ve6.M0(2131745666, null), null, null);
             }
         } else {
             this.e = new dh2(this, context);
-            oqa a = this.simpleActionBar.F().a(0, 2131232505);
+            rqa a = this.simpleActionBar.F().a(0, 2131232505);
             a.N();
             a.E0 = new b20(this, (byte) 5);
             this.f = a;
             if (i3 == 0 && !this.R) {
                 a.setVisibility(8);
             }
-            oqa oqaVar = this.f;
+            rqa rqaVar = this.f;
             if (i3 == 3) {
-                oqaVar.setSearchFieldHint(ue6.M0(2131752265, "ChannelSearchException"));
+                rqaVar.setSearchFieldHint(ve6.M0(2131752265, "ChannelSearchException"));
             } else {
-                oqaVar.setSearchFieldHint(ue6.M0(2131745556, "Search"));
+                rqaVar.setSearchFieldHint(ve6.M0(2131745556, "Search"));
             }
             if (!ae2.T(this.n) && !this.n.creator) {
                 this.f.setVisibility(8);
             }
             if (i3 == 3) {
-                this.simpleActionBar.C(1, ue6.M0(2131745666, null), null, null);
+                this.simpleActionBar.C(1, ve6.M0(2131745666, null), null, null);
             }
         }
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;
         FrameLayout frameLayout2 = new FrameLayout(context);
-        rm4 rm4Var = new rm4(context, null);
-        this.C1 = rm4Var;
-        rm4Var.setViewType(6);
-        rm4 rm4Var2 = this.C1;
-        rm4Var2.x = false;
-        rm4Var2.setUseHeaderOffset(false);
-        rm4 rm4Var3 = this.C1;
-        int i4 = zsb.G8;
-        int i5 = zsb.i6;
-        rm4Var3.e(i4, i5, i5);
-        frameLayout2.addView(this.C1, rxe.d(-1, -1.0f, 0, 12.0f, 30.0f, 12.0f, 0.0f));
+        sm4 sm4Var = new sm4(context, null);
+        this.C1 = sm4Var;
+        sm4Var.setViewType(6);
+        sm4 sm4Var2 = this.C1;
+        sm4Var2.x = false;
+        sm4Var2.setUseHeaderOffset(false);
+        sm4 sm4Var3 = this.C1;
+        int i4 = ctb.G8;
+        int i5 = ctb.i6;
+        sm4Var3.e(i4, i5, i5);
+        frameLayout2.addView(this.C1, uxe.d(-1, -1.0f, 0, 12.0f, 30.0f, 12.0f, 0.0f));
         RadialProgressView radialProgressView = new RadialProgressView(context, null);
         this.D1 = radialProgressView;
-        frameLayout2.addView(radialProgressView, rxe.e(-2, -2, 17));
+        frameLayout2.addView(radialProgressView, uxe.e(-2, -2, 17));
         this.C1.setVisibility(8);
         this.D1.setVisibility(8);
-        w7b w7bVar = new w7b(context, frameLayout2, 1, null);
-        this.b = w7bVar;
-        w7bVar.d.setText(ue6.M0(2131747890, null));
-        this.b.e.setText(ue6.M0(2131745527, null));
+        z7b z7bVar = new z7b(context, frameLayout2, 1, null);
+        this.b = z7bVar;
+        z7bVar.d.setText(ve6.M0(2131747890, null));
+        this.b.e.setText(ve6.M0(2131745527, null));
         this.b.setVisibility(8);
         this.b.setAnimateLayoutChange(true);
         this.b.e(true, false);
@@ -590,12 +590,12 @@ public final class eh2 extends e implements gr7 {
         this.a = ah2Var;
         euVar3.setAdapter(ah2Var);
         eu euVar4 = this.c;
-        if (!ue6.a0) {
+        if (!ve6.a0) {
             i = 2;
         }
         euVar4.setVerticalScrollbarPosition(i);
-        frameLayout.addView(this.c, rxe.c(-1.0f, -1));
-        frameLayout.addView(this.b, rxe.c(-1.0f, -1));
+        frameLayout.addView(this.c, uxe.c(-1.0f, -1));
+        frameLayout.addView(this.b, uxe.c(-1.0f, -1));
         this.c.setOnItemClickListener(new hg2(this, (byte) 3));
         this.c.setOnItemLongClickListener(new hg2(this, (byte) 4));
         if (this.f != null) {
@@ -603,7 +603,7 @@ public final class eh2 extends e implements gr7 {
         }
         UndoView undoView = new UndoView(context);
         this.h = undoView;
-        frameLayout.addView(undoView, rxe.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 8.0f));
+        frameLayout.addView(undoView, uxe.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 8.0f));
         E0();
         this.c.setEmptyView(this.b);
         eu euVar5 = this.c;
@@ -620,7 +620,7 @@ public final class eh2 extends e implements gr7 {
         boolean z;
         boolean z2;
         long j;
-        if (i == kr7.T) {
+        if (i == nr7.T) {
             TLRPC.ChatFull chatFull = (TLRPC.ChatFull) objArr[0];
             boolean booleanValue = ((Boolean) objArr[2]).booleanValue();
             if (chatFull.id == this.N) {
@@ -666,9 +666,9 @@ public final class eh2 extends e implements gr7 {
                     gl.d3(new fg2(this, (byte) 0));
                 }
             }
-        } else if (i == kr7.y1 && ((Long) objArr[0]).longValue() == (-this.N)) {
-            wn5 wn5Var = this.parentLayout;
-            if (wn5Var != null && wn5Var.getLastFragment() == this) {
+        } else if (i == nr7.y1 && ((Long) objArr[0]).longValue() == (-this.N)) {
+            xn5 xn5Var = this.parentLayout;
+            if (xn5Var != null && xn5Var.getLastFragment() == this) {
                 finishFragment();
             } else {
                 removeSelfFromStack();
@@ -681,7 +681,7 @@ public final class eh2 extends e implements gr7 {
     }
 
     @Override
-    public final qb9 getListViewForSimpleGlass() {
+    public final tb9 getListViewForSimpleGlass() {
         return this.c;
     }
 
@@ -689,14 +689,14 @@ public final class eh2 extends e implements gr7 {
     public final ArrayList getThemeDescriptions() {
         ArrayList arrayList = new ArrayList();
         fb2 fb2Var = new fb2(this, (byte) 2);
-        arrayList.add(new ztb(this.c, 16, new Class[]{li5.class, rm6.class, om6.class, vpb.class, qrb.class, vra.class}, (Paint) null, (Drawable[]) null, (ytb) null, zsb.d6));
-        arrayList.add(new ztb(this.c, 0, new Class[]{vpb.class}, new String[]{"checkBox"}, (Drawable[]) null, (ytb) null, zsb.U6));
-        arrayList.add(new ztb(this.c, 0, new Class[]{vpb.class}, new String[]{"checkBox"}, (Drawable[]) null, (ytb) null, zsb.V6));
-        int i = zsb.y6;
-        arrayList.add(new ztb(this.c, 0, new Class[]{rm6.class}, new String[]{"statusColor"}, (Drawable[]) null, fb2Var, i));
-        arrayList.add(new ztb(this.c, 0, new Class[]{rm6.class}, new String[]{"statusOnlineColor"}, (Drawable[]) null, fb2Var, zsb.n6));
-        arrayList.add(new ztb(this.b.d, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (ytb) null, zsb.G6));
-        arrayList.add(new ztb(this.b.e, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (ytb) null, i));
+        arrayList.add(new cub(this.c, 16, new Class[]{mi5.class, sm6.class, pm6.class, ypb.class, trb.class, yra.class}, (Paint) null, (Drawable[]) null, (bub) null, ctb.d6));
+        arrayList.add(new cub(this.c, 0, new Class[]{ypb.class}, new String[]{"checkBox"}, (Drawable[]) null, (bub) null, ctb.U6));
+        arrayList.add(new cub(this.c, 0, new Class[]{ypb.class}, new String[]{"checkBox"}, (Drawable[]) null, (bub) null, ctb.V6));
+        int i = ctb.y6;
+        arrayList.add(new cub(this.c, 0, new Class[]{sm6.class}, new String[]{"statusColor"}, (Drawable[]) null, fb2Var, i));
+        arrayList.add(new cub(this.c, 0, new Class[]{sm6.class}, new String[]{"statusOnlineColor"}, (Drawable[]) null, fb2Var, ctb.n6));
+        arrayList.add(new cub(this.b.d, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, ctb.G6));
+        arrayList.add(new cub(this.b.e, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, i));
         return arrayList;
     }
 
@@ -730,7 +730,7 @@ public final class eh2 extends e implements gr7 {
         if (tLObject != null && (i = this.e1) == 0) {
             if (tLObject instanceof TLRPC.ChannelParticipant) {
                 TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject;
-                j3 = z77.B1(channelParticipant.peer);
+                j3 = a87.B1(channelParticipant.peer);
                 z2 = channelParticipant.can_edit;
                 TLRPC.TL_chatBannedRights tL_chatBannedRights2 = channelParticipant.banned_rights;
                 tL_chatAdminRights = channelParticipant.admin_rights;
@@ -783,7 +783,7 @@ public final class eh2 extends e implements gr7 {
                             z8 = false;
                         }
                         if (i == 0) {
-                            z5 &= !lgc.z(X1);
+                            z5 &= !ogc.z(X1);
                         }
                         if (!z5) {
                             z9 = z8;
@@ -798,7 +798,7 @@ public final class eh2 extends e implements gr7 {
                                     boolean z16 = z7;
                                     ke keVar = new ke(this, j2, i8, tLObject, tL_chatAdminRights2, tL_chatBannedRights3, str, z6);
                                     long j4 = j2;
-                                    hx5 K = hx5.K(this, view);
+                                    ix5 K = ix5.K(this, view);
                                     K.Z(this.c.Z0(view, false));
                                     if (z16) {
                                         i5 = 2131751261;
@@ -807,8 +807,8 @@ public final class eh2 extends e implements gr7 {
                                         str4 = null;
                                         i5 = 2131745267;
                                     }
-                                    K.l(2131232057, ue6.M0(i5, str4), new od2(keVar, (byte) 3), z14);
-                                    K.l(2131232284, ue6.M0(2131752513, "ChangePermissions"), new po1(this, tLObject, X1, keVar, (byte) 10), z15);
+                                    K.l(2131232057, ve6.M0(i5, str4), new od2(keVar, (byte) 3), z14);
+                                    K.l(2131232284, ve6.M0(2131752513, "ChangePermissions"), new po1(this, tLObject, X1, keVar, (byte) 10), z15);
                                     if (ae2.w(2, this.n) && z6) {
                                         z11 = true;
                                     } else {
@@ -821,7 +821,7 @@ public final class eh2 extends e implements gr7 {
                                         str5 = "KickFromGroup";
                                         i6 = 2131748801;
                                     }
-                                    K.m(2131232336, new xf2(this, X1, j4, (byte) 19), ue6.M0(i6, str5), z11, true);
+                                    K.m(2131232336, new xf2(this, X1, j4, (byte) 19), ve6.M0(i6, str5), z11, true);
                                     K.d0 = 190;
                                     K.c0();
                                     return true;
@@ -838,10 +838,10 @@ public final class eh2 extends e implements gr7 {
                     }
                     String str6 = str;
                     TLRPC.TL_chatAdminRights tL_chatAdminRights3 = tL_chatAdminRights;
-                    hx5 K2 = hx5.K(this, view);
+                    ix5 K2 = ix5.K(this, view);
                     if (i7 == 3 && ae2.w(2, this.n)) {
-                        K2.b(2131232284, ue6.M0(2131752378, null), new od7(this, j2, tL_chatBannedRights, str6, tLObject, (byte) 2), false);
-                        K2.b(2131232116, ue6.M0(2131752386, "ChannelDeleteFromList"), new Runnable(this) {
+                        K2.b(2131232284, ve6.M0(2131752378, null), new od7(this, j2, tL_chatBannedRights, str6, tLObject, (byte) 2), false);
+                        K2.b(2131232116, ve6.M0(2131752386, "ChannelDeleteFromList"), new Runnable(this) {
                             public final eh2 b;
 
                             {
@@ -883,7 +883,7 @@ public final class eh2 extends e implements gr7 {
                                 i4 = 2131752495;
                             }
                             z3 = true;
-                            K2.b(2131232107, ue6.M0(i4, str3), new Runnable(this) {
+                            K2.b(2131232107, ve6.M0(i4, str3), new Runnable(this) {
                                 public final eh2 b;
 
                                 {
@@ -918,7 +918,7 @@ public final class eh2 extends e implements gr7 {
                         } else {
                             z3 = true;
                         }
-                        K2.b(2131232116, ue6.M0(2131752386, "ChannelDeleteFromList"), new Runnable(this) {
+                        K2.b(2131232116, ve6.M0(2131752386, "ChannelDeleteFromList"), new Runnable(this) {
                             public final eh2 b;
 
                             {
@@ -952,9 +952,9 @@ public final class eh2 extends e implements gr7 {
                         }, z3);
                     } else if (i7 == 1 && ae2.w(4, this.n) && z2) {
                         if (this.n.creator || !(tLObject instanceof TLRPC.TL_channelParticipantCreator)) {
-                            K2.b(2131232057, ue6.M0(2131751261, "EditAdminRights"), new od7(this, j2, tL_chatAdminRights3, str6, tLObject, (byte) 3), false);
+                            K2.b(2131232057, ve6.M0(2131751261, "EditAdminRights"), new od7(this, j2, tL_chatAdminRights3, str6, tLObject, (byte) 3), false);
                         }
-                        K2.b(2131232336, ue6.M0(2131752273, "ChannelRemoveUserAdmin"), new Runnable(this) {
+                        K2.b(2131232336, ve6.M0(2131752273, "ChannelRemoveUserAdmin"), new Runnable(this) {
                             public final eh2 b;
 
                             {
@@ -1113,8 +1113,8 @@ public final class eh2 extends e implements gr7 {
     @Override
     public final boolean onFragmentCreate() {
         super.onFragmentCreate();
-        getNotificationCenter().b(this, kr7.T);
-        getNotificationCenter().b(this, kr7.y1);
+        getNotificationCenter().b(this, nr7.T);
+        getNotificationCenter().b(this, nr7.y1);
         t0();
         return true;
     }
@@ -1122,8 +1122,8 @@ public final class eh2 extends e implements gr7 {
     @Override
     public final void onFragmentDestroy() {
         super.onFragmentDestroy();
-        getNotificationCenter().n(this, kr7.T);
-        getNotificationCenter().n(this, kr7.y1);
+        getNotificationCenter().n(this, nr7.T);
+        getNotificationCenter().n(this, nr7.y1);
     }
 
     @Override
@@ -1143,9 +1143,9 @@ public final class eh2 extends e implements gr7 {
         if (ah2Var != null) {
             ah2Var.f();
         }
-        w7b w7bVar = this.b;
-        if (w7bVar != null) {
-            w7bVar.requestLayout();
+        z7b z7bVar = this.b;
+        if (z7bVar != null) {
+            z7bVar.requestLayout();
         }
     }
 
@@ -1155,7 +1155,7 @@ public final class eh2 extends e implements gr7 {
             super.onThemeColorsChanged();
             F0();
         } catch (Exception e) {
-            zd4.g(e, true);
+            ae4.g(e, true);
         }
     }
 
@@ -1214,20 +1214,20 @@ public final class eh2 extends e implements gr7 {
             this.I = false;
             boolean z = this.w;
             int i2 = this.O;
-            fl6 fl6Var = this.L;
+            gl6 gl6Var = this.L;
             ArrayList arrayList = this.G;
-            fl6 fl6Var2 = this.M;
+            gl6 gl6Var2 = this.M;
             ArrayList arrayList2 = this.H;
-            fl6 fl6Var3 = this.K;
+            gl6 gl6Var3 = this.K;
             ArrayList arrayList3 = this.F;
             if (z && i2 == 2) {
                 this.Q = false;
                 arrayList3.clear();
                 arrayList.clear();
                 arrayList2.clear();
-                fl6Var3.b();
-                fl6Var2.b();
-                fl6Var.b();
+                gl6Var3.b();
+                gl6Var2.b();
+                gl6Var.b();
                 HashMap hashMap = pw2.r(this.currentAccount).h0;
                 ArrayList arrayList4 = pw2.r(this.currentAccount).i0;
                 int size = arrayList4.size();
@@ -1254,9 +1254,9 @@ public final class eh2 extends e implements gr7 {
                 arrayList3.clear();
                 arrayList.clear();
                 arrayList2.clear();
-                fl6Var3.b();
-                fl6Var2.b();
-                fl6Var.b();
+                gl6Var3.b();
+                gl6Var2.b();
+                gl6Var.b();
                 if (i2 == 1) {
                     TLRPC.ChatFull chatFull2 = this.r;
                     if (chatFull2 != null && (chatParticipants = chatFull2.participants) != null) {
@@ -1266,7 +1266,7 @@ public final class eh2 extends e implements gr7 {
                             if ((chatParticipant instanceof TLRPC.TL_chatParticipantCreator) || (chatParticipant instanceof TLRPC.TL_chatParticipantAdmin)) {
                                 arrayList3.add(chatParticipant);
                             }
-                            fl6Var3.k(chatParticipant.user_id, chatParticipant);
+                            gl6Var3.k(chatParticipant.user_id, chatParticipant);
                             i++;
                         }
                     }
@@ -1280,22 +1280,22 @@ public final class eh2 extends e implements gr7 {
                             if (i5 == 1) {
                                 if (getContactsController().x(chatParticipant2.user_id)) {
                                     arrayList2.add(chatParticipant2);
-                                    fl6Var2.k(chatParticipant2.user_id, chatParticipant2);
-                                } else if (!lgc.z(getMessagesController().X1(Long.valueOf(chatParticipant2.user_id)))) {
+                                    gl6Var2.k(chatParticipant2.user_id, chatParticipant2);
+                                } else if (!ogc.z(getMessagesController().X1(Long.valueOf(chatParticipant2.user_id)))) {
                                     arrayList3.add(chatParticipant2);
-                                    fl6Var3.k(chatParticipant2.user_id, chatParticipant2);
+                                    gl6Var3.k(chatParticipant2.user_id, chatParticipant2);
                                 }
                             } else if (getContactsController().x(chatParticipant2.user_id)) {
                                 arrayList2.add(chatParticipant2);
-                                fl6Var2.k(chatParticipant2.user_id, chatParticipant2);
+                                gl6Var2.k(chatParticipant2.user_id, chatParticipant2);
                             } else {
                                 TLRPC.User X1 = getMessagesController().X1(Long.valueOf(chatParticipant2.user_id));
                                 if (X1 != null && X1.bot) {
                                     arrayList.add(chatParticipant2);
-                                    fl6Var.k(chatParticipant2.user_id, chatParticipant2);
+                                    gl6Var.k(chatParticipant2.user_id, chatParticipant2);
                                 } else {
                                     arrayList3.add(chatParticipant2);
-                                    fl6Var3.k(chatParticipant2.user_id, chatParticipant2);
+                                    gl6Var3.k(chatParticipant2.user_id, chatParticipant2);
                                 }
                             }
                         }
@@ -1313,9 +1313,9 @@ public final class eh2 extends e implements gr7 {
                 }
             } else {
                 this.Q = true;
-                w7b w7bVar = this.b;
-                if (w7bVar != null) {
-                    w7bVar.e(true, false);
+                z7b z7bVar = this.b;
+                if (z7bVar != null) {
+                    z7bVar.e(true, false);
                 }
                 ah2 ah2Var4 = this.a;
                 if (ah2Var4 != null) {
@@ -1388,7 +1388,7 @@ public final class eh2 extends e implements gr7 {
 
     public final void v0(TLRPC.User user) {
         int i;
-        fl6 fl6Var;
+        gl6 gl6Var;
         ArrayList arrayList;
         boolean z;
         UndoView undoView = this.h;
@@ -1404,27 +1404,27 @@ public final class eh2 extends e implements gr7 {
         int i2 = 0;
         boolean z3 = false;
         while (true) {
-            fl6Var = this.K;
+            gl6Var = this.K;
             arrayList = this.F;
             if (i2 >= 3) {
                 break;
             }
             boolean z4 = true;
             if (i2 == 0) {
-                fl6Var = this.M;
+                gl6Var = this.M;
                 arrayList = this.H;
             } else if (i2 == 1) {
-                fl6Var = this.L;
+                gl6Var = this.L;
                 arrayList = this.G;
             }
-            TLObject tLObject = (TLObject) fl6Var.f(user.id);
+            TLObject tLObject = (TLObject) gl6Var.f(user.id);
             if (tLObject instanceof TLRPC.ChannelParticipant) {
                 TLRPC.TL_channelParticipantCreator tL_channelParticipantCreator = new TLRPC.TL_channelParticipantCreator();
                 TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
                 tL_channelParticipantCreator.peer = tL_peerUser;
                 long j2 = user.id;
                 tL_peerUser.user_id = j2;
-                fl6Var.k(j2, tL_channelParticipantCreator);
+                gl6Var.k(j2, tL_channelParticipantCreator);
                 int indexOf = arrayList.indexOf(tLObject);
                 if (indexOf >= 0) {
                     arrayList.set(indexOf, tL_channelParticipantCreator);
@@ -1435,7 +1435,7 @@ public final class eh2 extends e implements gr7 {
                 z = false;
             }
             long e = getUserConfig().e();
-            TLObject tLObject2 = (TLObject) fl6Var.f(e);
+            TLObject tLObject2 = (TLObject) gl6Var.f(e);
             if (tLObject2 instanceof TLRPC.ChannelParticipant) {
                 TLRPC.TL_channelParticipantAdmin tL_channelParticipantAdmin = new TLRPC.TL_channelParticipantAdmin();
                 TLRPC.TL_peerUser tL_peerUser2 = new TLRPC.TL_peerUser();
@@ -1460,7 +1460,7 @@ public final class eh2 extends e implements gr7 {
                 if (!z2) {
                     tL_chatAdminRights.manage_call = true;
                 }
-                fl6Var.k(e, tL_channelParticipantAdmin);
+                gl6Var.k(e, tL_channelParticipantAdmin);
                 int indexOf2 = arrayList.indexOf(tLObject2);
                 if (indexOf2 >= 0) {
                     arrayList.set(indexOf2, tL_channelParticipantAdmin);
@@ -1479,7 +1479,7 @@ public final class eh2 extends e implements gr7 {
             tL_channelParticipantCreator2.peer = tL_peerUser3;
             long j3 = user.id;
             tL_peerUser3.user_id = j3;
-            fl6Var.k(j3, tL_channelParticipantCreator2);
+            gl6Var.k(j3, tL_channelParticipantCreator2);
             arrayList.add(tL_channelParticipantCreator2);
             Collections.sort(arrayList, new sa((byte) 26));
             E0();
@@ -1510,25 +1510,25 @@ public final class eh2 extends e implements gr7 {
     }
 
     public final void y0(long j) {
-        fl6 fl6Var;
+        gl6 gl6Var;
         ArrayList arrayList;
         TLRPC.ChatFull chatFull;
         yg2 z0 = z0();
         boolean z = false;
         for (int i = 0; i < 3; i++) {
             if (i == 0) {
-                fl6Var = this.M;
+                gl6Var = this.M;
                 arrayList = this.H;
             } else if (i == 1) {
-                fl6Var = this.L;
+                gl6Var = this.L;
                 arrayList = this.G;
             } else {
-                fl6Var = this.K;
+                gl6Var = this.K;
                 arrayList = this.F;
             }
-            TLObject tLObject = (TLObject) fl6Var.f(j);
+            TLObject tLObject = (TLObject) gl6Var.f(j);
             if (tLObject != null) {
-                fl6Var.l(j);
+                gl6Var.l(j);
                 arrayList.remove(tLObject);
                 if (this.O == 0 && (chatFull = this.r) != null) {
                     chatFull.kicked_count--;
@@ -1539,17 +1539,17 @@ public final class eh2 extends e implements gr7 {
         if (z) {
             C0(z0);
         }
-        yb9 adapter = this.c.getAdapter();
+        bc9 adapter = this.c.getAdapter();
         dh2 dh2Var = this.e;
         if (adapter == dh2Var) {
-            i0a i0aVar = dh2Var.h;
-            Object f = i0aVar.f.f(j);
+            l0a l0aVar = dh2Var.h;
+            Object f = l0aVar.f.f(j);
             if (f != null) {
-                i0aVar.e.remove(f);
+                l0aVar.e.remove(f);
             }
-            Object f2 = i0aVar.h.f(j);
+            Object f2 = l0aVar.h.f(j);
             if (f2 != null) {
-                i0aVar.g.remove(f2);
+                l0aVar.g.remove(f2);
             }
             Object f3 = dh2Var.e.f(j);
             if (f3 != null) {

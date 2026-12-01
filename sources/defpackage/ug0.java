@@ -6,18 +6,18 @@ public abstract class ug0 extends BasePendingResult implements vg0 {
     public final wn o;
     public final yn p;
 
-    public ug0(yn ynVar, dcd dcdVar) {
-        super(dcdVar);
-        t1f.i(dcdVar, "GoogleApiClient must not be null");
-        t1f.i(ynVar, "Api must not be null");
+    public ug0(yn ynVar, gcd gcdVar) {
+        super(gcdVar);
+        w1f.i(gcdVar, "GoogleApiClient must not be null");
+        w1f.i(ynVar, "Api must not be null");
         this.o = ynVar.b;
         this.p = ynVar;
     }
 
-    public abstract void n(s25 s25Var);
+    public abstract void n(t25 t25Var);
 
     public final void o(Status status) {
-        t1f.a("Failed result must not be success", !status.b());
+        w1f.a("Failed result must not be success", !status.b());
         a(d(status));
     }
 }

@@ -1,53 +1,41 @@
 package defpackage;
-public final class j0b implements ihc {
-    public final byte a = 0;
-    public final boolean[] b;
-    public final ihc c;
-    public final phc d;
 
-    public j0b(phc phcVar, boolean[] zArr, ihc ihcVar) {
-        this.d = phcVar;
-        this.b = zArr;
-        this.c = ihcVar;
+import java.util.ArrayList;
+public final class j0b implements Runnable {
+    public final byte a;
+    public final k0b b;
+
+    public j0b(k0b k0bVar, byte b) {
+        this.a = b;
+        this.b = k0bVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
+    public final void run() {
         byte b = this.a;
-        String str = "failed";
-        phc phcVar = this.d;
-        ihc ihcVar = this.c;
-        boolean[] zArr = this.b;
-        Long l = (Long) obj;
-        Boolean bool = (Boolean) obj2;
+        int i = 0;
+        k0b k0bVar = this.b;
         switch (b) {
             case 0:
-                if (phcVar != null) {
-                    phcVar.a(Boolean.TRUE);
-                }
-                zArr[0] = true;
-                if (bool.booleanValue()) {
-                    str = "paid";
-                }
-                ihcVar.a(str, l);
+                k0bVar.r = false;
+                k0bVar.invalidate();
+                k0bVar.a();
+                k0bVar.c();
+                return;
+            case 1:
+                k0bVar.invalidate();
                 return;
             default:
-                zArr[0] = true;
-                if (bool.booleanValue()) {
-                    str = "paid";
+                k0bVar.setMessageCell(null);
+                ArrayList arrayList = k0bVar.K;
+                int size = arrayList.size();
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    ((r69) obj).x(true);
                 }
-                ihcVar.a(str, l);
-                if (phcVar != null) {
-                    phcVar.a(Boolean.TRUE);
-                    return;
-                }
+                arrayList.clear();
                 return;
         }
-    }
-
-    public j0b(boolean[] zArr, ihc ihcVar, phc phcVar) {
-        this.b = zArr;
-        this.c = ihcVar;
-        this.d = phcVar;
     }
 }

@@ -6,10 +6,10 @@ import java.security.Signature;
 import javax.crypto.Cipher;
 import javax.crypto.Mac;
 public final class bk4 extends FingerprintManager.AuthenticationCallback {
-    public final oed a;
+    public final red a;
 
-    public bk4(oed oedVar) {
-        this.a = oedVar;
+    public bk4(red redVar) {
+        this.a = redVar;
     }
 
     @Override
@@ -22,12 +22,12 @@ public final class bk4 extends FingerprintManager.AuthenticationCallback {
         WeakReference weakReference = ((f50) this.a.a).c.a;
         if (weakReference.get() != null && ((xj0) weakReference.get()).l) {
             xj0 xj0Var = (xj0) weakReference.get();
-            bn7 bn7Var = xj0Var.s;
-            if (bn7Var == null) {
-                bn7Var = new bn7();
-                xj0Var.s = bn7Var;
+            cn7 cn7Var = xj0Var.s;
+            if (cn7Var == null) {
+                cn7Var = new cn7();
+                xj0Var.s = cn7Var;
             }
-            xj0.f(bn7Var, Boolean.TRUE);
+            xj0.f(cn7Var, Boolean.TRUE);
         }
     }
 
@@ -36,20 +36,20 @@ public final class bk4 extends FingerprintManager.AuthenticationCallback {
         WeakReference weakReference = ((f50) this.a.a).c.a;
         if (weakReference.get() != null) {
             xj0 xj0Var = (xj0) weakReference.get();
-            bn7 bn7Var = xj0Var.r;
-            if (bn7Var == null) {
-                bn7Var = new bn7();
-                xj0Var.r = bn7Var;
+            cn7 cn7Var = xj0Var.r;
+            if (cn7Var == null) {
+                cn7Var = new cn7();
+                xj0Var.r = cn7Var;
             }
-            xj0.f(bn7Var, charSequence);
+            xj0.f(cn7Var, charSequence);
         }
     }
 
     @Override
     public final void onAuthenticationSucceeded(FingerprintManager.AuthenticationResult authenticationResult) {
-        oed oedVar = this.a;
-        un3 f = ck4.f(ck4.b(authenticationResult));
-        oedVar.getClass();
+        red redVar = this.a;
+        vn3 f = ck4.f(ck4.b(authenticationResult));
+        redVar.getClass();
         sj0 sj0Var = null;
         if (f != null) {
             Cipher cipher = (Cipher) f.c;
@@ -67,6 +67,6 @@ public final class bk4 extends FingerprintManager.AuthenticationCallback {
                 }
             }
         }
-        ((f50) oedVar.a).c.b(new rj0(sj0Var, 2));
+        ((f50) redVar.a).c.b(new rj0(sj0Var, 2));
     }
 }

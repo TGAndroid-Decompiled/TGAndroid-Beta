@@ -3,21 +3,21 @@ package defpackage;
 import android.app.Activity;
 import android.view.ViewGroup;
 import java.util.ArrayList;
-public final class zh1 extends pb9 {
+public final class zh1 extends sb9 {
     public final Activity c;
-    public final vsb d;
+    public final ysb d;
     public final int e;
     public final bi1 f;
 
-    public zh1(bi1 bi1Var, Activity activity, vsb vsbVar, int i) {
+    public zh1(bi1 bi1Var, Activity activity, ysb ysbVar, int i) {
         this.f = bi1Var;
         this.c = activity;
-        this.d = vsbVar;
+        this.d = ysbVar;
         this.e = i;
     }
 
     @Override
-    public final boolean D(vc9 vc9Var) {
+    public final boolean D(yc9 yc9Var) {
         return true;
     }
 
@@ -31,10 +31,10 @@ public final class zh1 extends pb9 {
     }
 
     @Override
-    public final void t(vc9 vc9Var, int i) {
+    public final void t(yc9 yc9Var, int i) {
         boolean z;
-        ai1 ai1Var = (ai1) vc9Var.a;
-        xtb.h(zsb.d6, this.d, ai1Var);
+        ai1 ai1Var = (ai1) yc9Var.a;
+        aub.h(ctb.d6, this.d, ai1Var);
         if (i == this.f.e) {
             z = true;
         } else {
@@ -53,7 +53,7 @@ public final class zh1 extends pb9 {
     }
 
     @Override
-    public final vc9 x(ViewGroup viewGroup, int i) {
-        return new vc9(new ai1(this.f, this.c));
+    public final yc9 x(ViewGroup viewGroup, int i) {
+        return new yc9(new ai1(this.f, this.c));
     }
 }

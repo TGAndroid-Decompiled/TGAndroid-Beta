@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class gf2 implements ovb {
+public final class gf2 implements rvb {
     public final byte a;
     public final j22 b;
     public final oh1 c;

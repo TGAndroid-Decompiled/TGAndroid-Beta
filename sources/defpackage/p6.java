@@ -49,19 +49,19 @@ public final class p6 implements Runnable {
                 return;
             default:
                 try {
-                    ((zn7) this.d).a.bind(new InetSocketAddress(61578));
+                    ((ao7) this.d).a.bind(new InetSocketAddress(61578));
                     this.b = true;
                     do {
                         try {
-                            Socket accept = ((zn7) this.d).a.accept();
+                            Socket accept = ((ao7) this.d).a.accept();
                             accept.setSoTimeout(5000);
                             InputStream inputStream = accept.getInputStream();
-                            zn7 zn7Var = (zn7) this.d;
-                            zn7Var.c.u(new sn7(zn7Var, inputStream, accept));
+                            ao7 ao7Var = (ao7) this.d;
+                            ao7Var.c.u(new tn7(ao7Var, inputStream, accept));
                         } catch (IOException e) {
-                            zn7.d.log(Level.FINE, "Communication with the client broken", (Throwable) e);
+                            ao7.d.log(Level.FINE, "Communication with the client broken", (Throwable) e);
                         }
-                    } while (!((zn7) this.d).a.isClosed());
+                    } while (!((ao7) this.d).a.isClosed());
                     return;
                 } catch (IOException e2) {
                     this.c = e2;
@@ -70,9 +70,9 @@ public final class p6 implements Runnable {
         }
     }
 
-    public p6(zn7 zn7Var) {
+    public p6(ao7 ao7Var) {
         this.a = (byte) 2;
-        this.d = zn7Var;
+        this.d = ao7Var;
         this.b = false;
     }
 }

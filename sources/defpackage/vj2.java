@@ -8,6 +8,6 @@ public final class vj2 extends c4 {
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
         parcel.getClass();
-        u3f.s(parcel, u3f.r(parcel, 20293));
+        x3f.s(parcel, x3f.r(parcel, 20293));
     }
 }

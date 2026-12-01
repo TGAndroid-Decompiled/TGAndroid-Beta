@@ -28,16 +28,16 @@ public final class lk implements Callable {
                 try {
                     return (Boolean) ((qk) obj).run();
                 } catch (Exception e) {
-                    zd4.g(e, true);
+                    ae4.g(e, true);
                     return Boolean.FALSE;
                 }
             case 1:
                 b03 b03Var = (b03) ((nd1) obj).f;
                 b03Var.getClass();
-                u07.y();
-                t07 t07Var = b03Var.c;
-                String str = (String) t07Var.b;
-                if (!new File((File) ((df4) t07Var.c).c, str).exists()) {
+                v07.y();
+                u07 u07Var = b03Var.c;
+                String str = (String) u07Var.b;
+                if (!new File((File) ((ef4) u07Var.c).c, str).exists()) {
                     if (b03Var.e() == null || !b03Var.j.c()) {
                         z = false;
                     }
@@ -45,23 +45,23 @@ public final class lk implements Callable {
                     if (Log.isLoggable("FirebaseCrashlytics", 2)) {
                         Log.v("FirebaseCrashlytics", "Found previous crash marker.", null);
                     }
-                    new File((File) ((df4) t07Var.c).c, str).delete();
+                    new File((File) ((ef4) u07Var.c).c, str).delete();
                 }
                 return Boolean.valueOf(z);
             case 2:
-                return new ey5((JsReplyProxyBoundaryInterface) obj);
+                return new fy5((JsReplyProxyBoundaryInterface) obj);
             case 3:
-                uc1 uc1Var = (uc1) ((zo4) obj).c;
+                uc1 uc1Var = (uc1) ((ap4) obj).c;
                 yd3 yd3Var = (yd3) uc1Var.a;
-                vga vgaVar = (vga) uc1Var.c;
+                yga ygaVar = (yga) uc1Var.c;
                 String str2 = yd3Var.b;
-                u07.z();
+                v07.z();
                 try {
-                    HashMap c = yd3.c(vgaVar);
-                    un3 un3Var = new un3(str2, c);
-                    un3Var.B("User-Agent", "Crashlytics Android SDK/20.1.1");
-                    un3Var.B("X-CRASHLYTICS-DEVELOPER-TOKEN", "470fa2b4ae81cd56ecbcda9735803434cec591fa");
-                    yd3.b(un3Var, vgaVar);
+                    HashMap c = yd3.c(ygaVar);
+                    vn3 vn3Var = new vn3(str2, c);
+                    vn3Var.B("User-Agent", "Crashlytics Android SDK/20.1.1");
+                    vn3Var.B("X-CRASHLYTICS-DEVELOPER-TOKEN", "470fa2b4ae81cd56ecbcda9735803434cec591fa");
+                    yd3.b(vn3Var, ygaVar);
                     String concat = "Requesting settings from ".concat(str2);
                     if (Log.isLoggable("FirebaseCrashlytics", 3)) {
                         Log.d("FirebaseCrashlytics", concat, null);
@@ -70,7 +70,7 @@ public final class lk implements Callable {
                     if (Log.isLoggable("FirebaseCrashlytics", 2)) {
                         Log.v("FirebaseCrashlytics", str3, null);
                     }
-                    return yd3Var.d(un3Var.t());
+                    return yd3Var.d(vn3Var.t());
                 } catch (IOException e2) {
                     Log.e("FirebaseCrashlytics", "Settings request failed.", e2);
                     return null;

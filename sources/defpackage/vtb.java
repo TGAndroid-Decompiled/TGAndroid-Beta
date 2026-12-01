@@ -1,6 +1,12 @@
 package defpackage;
 
-import android.view.View;
-public interface vtb {
-    void a(int i, View view);
+import android.graphics.drawable.Drawable;
+import java.util.ArrayList;
+public final class vtb {
+    public final utb[] a = new utb[6];
+    public ArrayList b;
+    public ArrayList c;
+    public Drawable d;
+    public utb e;
+    public utb f;
 }

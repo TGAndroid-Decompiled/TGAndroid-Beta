@@ -26,7 +26,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.PhotoViewer;
-public final class b82 extends x12 implements ssb, rra, gr7 {
+public final class b82 extends x12 implements vsb, ura, jr7 {
     public static final q53 E1 = cc2.V;
     public int A0;
     public Drawable A1;
@@ -45,7 +45,7 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
     public int J0;
     public final c30 K;
     public int K0;
-    public final ptb L;
+    public final stb L;
     public int L0;
     public final r72 M;
     public int M0;
@@ -53,9 +53,9 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
     public int N0;
     public final t72 O;
     public int O0;
-    public final lj5 P;
+    public final mj5 P;
     public int P0;
-    public w34 Q;
+    public x34 Q;
     public int Q0;
     public boolean R;
     public int R0;
@@ -70,10 +70,10 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
     public final CharSequence[] W;
     public int W0;
     public int X0;
-    public final cic Y0;
-    public final cic Z0;
+    public final fic Y0;
+    public final fic Z0;
     public final boolean[] a0;
-    public final cic[] a1;
+    public final fic[] a1;
     public int b0;
     public final ArrayList b1;
     public Editable c0;
@@ -82,7 +82,7 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
     public int d1;
     public Editable e0;
     public final int e1;
-    public final m3d f0;
+    public final p3d f0;
     public final int[] f1;
     public boolean g0;
     public final p1 g1;
@@ -109,7 +109,7 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
     public boolean r0;
     public boolean r1;
     public boolean s0;
-    public lm8 s1;
+    public om8 s1;
     public boolean t0;
     public boolean t1;
     public boolean u0;
@@ -123,10 +123,10 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
     public int y0;
     public int y1;
     public int z0;
-    public final ul8 z1;
+    public final xl8 z1;
 
-    public b82(j22 j22Var, Context context, boolean z, vsb vsbVar, Boolean bool) {
-        super(j22Var, vsbVar, context);
+    public b82(j22 j22Var, Context context, boolean z, ysb ysbVar, Boolean bool) {
+        super(j22Var, ysbVar, context);
         this.b0 = 1;
         this.g0 = true;
         this.h0 = true;
@@ -135,11 +135,11 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
         this.r0 = true;
         this.s0 = true;
         this.w0 = -1;
-        cic cicVar = new cic(this);
-        this.Y0 = cicVar;
-        cic cicVar2 = new cic(this);
-        this.Z0 = cicVar2;
-        this.a1 = new cic[]{cicVar, cicVar2};
+        fic ficVar = new fic(this);
+        this.Y0 = ficVar;
+        fic ficVar2 = new fic(this);
+        this.Z0 = ficVar2;
+        this.a1 = new fic[]{ficVar, ficVar2};
         ArrayList arrayList = new ArrayList();
         this.b1 = arrayList;
         this.f1 = new int[]{3600, 10800, 28800, 86400, 259200};
@@ -150,13 +150,13 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
         this.u1 = false;
         Paint paint = new Paint(1);
         this.v1 = paint;
-        this.z1 = new ul8();
+        this.z1 = new xl8();
         this.J = z;
         int answersMaxCount = getAnswersMaxCount();
         this.V = answersMaxCount;
         this.W = new CharSequence[answersMaxCount];
         this.a0 = new boolean[answersMaxCount];
-        boolean p = yfc.h(k5.a(this.d.N2).a).p();
+        boolean p = bgc.h(k5.a(this.d.N2).a).p();
         this.U = p;
         if (bool != null) {
             boolean booleanValue = bool.booleanValue();
@@ -167,52 +167,52 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
             this.g0 = z2;
         }
         B0();
-        paint.setColor(zsb.v0(zsb.Yl, this.c));
+        paint.setColor(ctb.v0(ctb.Yl, this.c));
         this.d.y2.r.add(this);
         c30 c30Var = new c30(this, context, (byte) 1);
         this.K = c30Var;
-        ptb ptbVar = new ptb(context, null, (byte) 3);
-        this.L = ptbVar;
-        setBlur3Capture(ptbVar);
+        stb stbVar = new stb(context, null, (byte) 3);
+        this.L = stbVar;
+        setBlur3Capture(stbVar);
         this.r = true;
         this.n = true;
         r72 r72Var = new r72(this);
         this.M = r72Var;
-        ptbVar.setItemAnimator(r72Var);
+        stbVar.setItemAnimator(r72Var);
         arrayList.clear();
         r72Var.m = false;
         r72Var.C = false;
         r72Var.o(q53.h);
         r72Var.n(350L);
-        ptbVar.setClipToPadding(false);
-        ptbVar.setVerticalScrollBarEnabled(false);
-        ptbVar.setSections(true);
-        l32 l32Var = new l32(this, gl.M(65.0f) + this.d.T.c, ptbVar, (byte) 3);
+        stbVar.setClipToPadding(false);
+        stbVar.setVerticalScrollBarEnabled(false);
+        stbVar.setSections(true);
+        l32 l32Var = new l32(this, gl.M(65.0f) + this.d.T.c, stbVar, (byte) 3);
         this.N = l32Var;
-        ptbVar.setLayoutManager(l32Var);
+        stbVar.setLayoutManager(l32Var);
         l32Var.O = true;
-        new nx5(new c20(this, (byte) 3)).h(ptbVar);
-        addView(ptbVar, rxe.e(-1, -1, 51));
-        ptbVar.setPreserveFocusAfterLayout(true);
-        ptbVar.setAdapter(c30Var);
-        ptbVar.setOnItemClickListener(new i72(this, vsbVar, j22Var, context));
-        ptbVar.setOnScrollListener(new y(this, (byte) 22));
-        lj5 lj5Var = new lj5(context, 4);
-        this.P = lj5Var;
-        lj5Var.setAlpha(0.0f);
-        lj5Var.setVisibility(4);
-        addView(lj5Var, rxe.d(-2, -2.0f, 51, 19.0f, 0.0f, 19.0f, 0.0f));
+        new ox5(new c20(this, (byte) 3)).h(stbVar);
+        addView(stbVar, uxe.e(-1, -1, 51));
+        stbVar.setPreserveFocusAfterLayout(true);
+        stbVar.setAdapter(c30Var);
+        stbVar.setOnItemClickListener(new i72(this, ysbVar, j22Var, context));
+        stbVar.setOnScrollListener(new y(this, (byte) 22));
+        mj5 mj5Var = new mj5(context, 4);
+        this.P = mj5Var;
+        mj5Var.setAlpha(0.0f);
+        mj5Var.setVisibility(4);
+        addView(mj5Var, uxe.d(-2, -2.0f, 51, 19.0f, 0.0f, 19.0f, 0.0f));
         this.e1 = fg7.s1(this.d.N2).l4.U.f();
-        this.f0 = new m3d(this.d.N2);
-        kr7.f(this.d.N2).b(this, kr7.w0);
+        this.f0 = new p3d(this.d.N2);
+        nr7.f(this.d.N2).b(this, nr7.w0);
         if (p) {
-            kr7.e().b(this, kr7.l4);
-            ?? zjbVar = new zjb(context, this.d.N2, null, vsbVar);
-            this.O = zjbVar;
-            zjbVar.E = true;
-            zjbVar.F = true;
-            zjbVar.setHorizontalPadding(gl.M(24.0f));
-            addView((View) zjbVar, rxe.e(-2, 160, 51));
+            nr7.e().b(this, nr7.l4);
+            ?? ckbVar = new ckb(context, this.d.N2, null, ysbVar);
+            this.O = ckbVar;
+            ckbVar.E = true;
+            ckbVar.F = true;
+            ckbVar.setHorizontalPadding(gl.M(24.0f));
+            addView((View) ckbVar, uxe.e(-2, 160, 51));
         }
         h0();
     }
@@ -229,7 +229,7 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
         if (j22Var != null) {
             return j22Var.N2;
         }
-        return yfc.t0;
+        return bgc.t0;
     }
 
     private fg7 getMessagesController() {
@@ -250,20 +250,20 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
         return n1;
     }
 
-    public static r41 u0(e eVar, int i, phc phcVar, no1 no1Var) {
+    public static r41 u0(e eVar, int i, shc shcVar, no1 no1Var) {
         if (eVar == null) {
             return null;
         }
         r41 r41Var = new r41(eVar.getContext(), eVar, eVar.getResourceProvider(), no1Var);
-        r41Var.d3 = new o72(r41Var, phcVar, eVar);
-        r41Var.e3 = new p72(phcVar, r41Var);
+        r41Var.d3 = new o72(r41Var, shcVar, eVar);
+        r41Var.e3 = new p72(shcVar, r41Var);
         r41Var.p1.getClass();
         ChatAttachAlertPhotoLayout.x0();
         r41Var.X0(1, true);
         r41Var.a0(i);
-        r41Var.v4 = new g72(phcVar, (byte) 0);
-        r41Var.Y0 = new q72(r41Var, phcVar, eVar);
-        r41Var.Z0 = new t01(phcVar, r41Var, (byte) 29);
+        r41Var.v4 = new g72(shcVar, (byte) 0);
+        r41Var.Y0 = new q72(r41Var, shcVar, eVar);
+        r41Var.Z0 = new t01(shcVar, r41Var, (byte) 29);
         r41Var.v0();
         r41Var.u(true, false);
         r41Var.show();
@@ -271,10 +271,10 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
     }
 
     public final void A0() {
-        vsb vsbVar = this.c;
+        ysb ysbVar = this.c;
         try {
-            int v0 = zsb.v0(zsb.N6, vsbVar);
-            int v02 = zsb.v0(zsb.k7, vsbVar);
+            int v0 = ctb.v0(ctb.N6, ysbVar);
+            int v02 = ctb.v0(ctb.k7, ysbVar);
             if (v0 != this.C1 || v02 != this.D1) {
                 this.C1 = v0;
                 this.D1 = v02;
@@ -286,18 +286,18 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
                 if (drawable2 != null) {
                     drawable2.setColorFilter(new PorterDuffColorFilter(v02, PorterDuff.Mode.MULTIPLY));
                 }
-                ptb ptbVar = this.L;
-                if (ptbVar != null) {
-                    for (int i = 0; i < ptbVar.getChildCount(); i++) {
-                        View childAt = ptbVar.getChildAt(i);
-                        if (childAt instanceof spb) {
+                stb stbVar = this.L;
+                if (stbVar != null) {
+                    for (int i = 0; i < stbVar.getChildCount(); i++) {
+                        View childAt = stbVar.getChildAt(i);
+                        if (childAt instanceof vpb) {
                             childAt.invalidate();
                         }
                     }
                 }
             }
         } catch (Exception e) {
-            zd4.g(e, true);
+            ae4.g(e, true);
         }
     }
 
@@ -322,10 +322,10 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
         this.Q0 = -1;
         this.P0 = -1;
         this.S0 = -1;
-        cic cicVar = this.Y0;
-        cicVar.b = -1;
-        cic cicVar2 = this.Z0;
-        cicVar2.b = -1;
+        fic ficVar = this.Y0;
+        ficVar.b = -1;
+        fic ficVar2 = this.Z0;
+        ficVar2.b = -1;
         this.X0 = -1;
         this.K0 = -1;
         this.L0 = -1;
@@ -406,11 +406,11 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
             this.c1 = i13;
             this.S0 = i11 + 2;
             if (z) {
-                cicVar.b = i13;
+                ficVar.b = i13;
                 i13 = i11 + 5;
                 this.c1 = i13;
-                cicVar2.b = i11 + 4;
-                if (cicVar2.a) {
+                ficVar2.b = i11 + 4;
+                if (ficVar2.a) {
                     int i14 = i11 + 6;
                     this.c1 = i14;
                     this.X0 = i13;
@@ -472,7 +472,7 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
             if (z2) {
                 CharSequence[] charSequenceArr2 = {m0(this.c0)};
                 int i5 = j22Var.N2;
-                ArrayList<TLRPC.MessageEntity> Y = nv6.d0(i5).Y(charSequenceArr2, true, true);
+                ArrayList<TLRPC.MessageEntity> Y = ov6.d0(i5).Y(charSequenceArr2, true, true);
                 CharSequence charSequence = charSequenceArr2[0];
                 if (Y != null) {
                     int size = Y.size();
@@ -500,7 +500,7 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
                 for (int i7 = 0; i7 < charSequenceArr.length; i7++) {
                     if (!TextUtils.isEmpty(m0(charSequenceArr[i7]))) {
                         CharSequence[] charSequenceArr3 = {m0(charSequenceArr[i7])};
-                        ArrayList<TLRPC.MessageEntity> Y2 = nv6.d0(i5).Y(charSequenceArr3, true, true);
+                        ArrayList<TLRPC.MessageEntity> Y2 = ov6.d0(i5).Y(charSequenceArr3, true, true);
                         CharSequence charSequence2 = charSequenceArr3[0];
                         if (Y2 != null) {
                             int size2 = Y2.size();
@@ -524,7 +524,7 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
                 return;
             }
             boolean z4 = this.o0;
-            ptb ptbVar = this.L;
+            stb stbVar = this.L;
             boolean[] zArr = this.a0;
             if (z4 && !this.j1) {
                 int i9 = 0;
@@ -536,20 +536,20 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
                 }
                 if (i9 <= 0) {
                     for (int i10 = this.F0; i10 < this.F0 + this.b0; i10++) {
-                        vc9 L = ptbVar.L(i10);
+                        yc9 L = stbVar.L(i10);
                         if (L != null) {
                             View view = L.a;
-                            if (view instanceof lm8) {
-                                lm8 lm8Var = (lm8) view;
-                                if (lm8Var.getTop() > gl.M(40.0f)) {
+                            if (view instanceof om8) {
+                                om8 om8Var = (om8) view;
+                                if (om8Var.getTop() > gl.M(40.0f)) {
                                     t72 t72Var = this.O;
                                     if (t72Var != null) {
                                         t72Var.f();
                                     }
-                                    String M0 = ue6.M0(2131746874, null);
-                                    lj5 lj5Var = this.P;
-                                    lj5Var.setText(M0);
-                                    lj5Var.c(lm8Var.getCheckBox());
+                                    String M0 = ve6.M0(2131746874, null);
+                                    mj5 mj5Var = this.P;
+                                    mj5Var.setText(M0);
+                                    mj5Var.c(om8Var.getCheckBox());
                                     return;
                                 }
                             } else {
@@ -564,19 +564,19 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
             int i11 = 0;
             while (true) {
                 int length = charSequenceArr.length;
-                ul8 ul8Var = this.z1;
+                xl8 xl8Var = this.z1;
                 if (i11 < length) {
-                    if (TextUtils.isEmpty(m0(charSequenceArr[i11])) && ul8Var.b(i11) != null) {
+                    if (TextUtils.isEmpty(m0(charSequenceArr[i11])) && xl8Var.b(i11) != null) {
                         this.h1 = true;
                         this.i1 = i11;
-                        ptbVar.C0(this.F0 + i11);
+                        stbVar.C0(this.F0 + i11);
                         return;
                     }
                     i11++;
                 } else {
                     CharSequence[] charSequenceArr4 = {m0(this.c0)};
                     int i12 = j22Var.N2;
-                    ArrayList<TLRPC.MessageEntity> Y3 = nv6.d0(i12).Y(charSequenceArr4, true, true);
+                    ArrayList<TLRPC.MessageEntity> Y3 = ov6.d0(i12).Y(charSequenceArr4, true, true);
                     CharSequence charSequence3 = charSequenceArr4[0];
                     if (Y3 != null) {
                         int size3 = Y3.size();
@@ -627,12 +627,12 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
                     int i16 = 0;
                     while (i16 < charSequenceArr.length) {
                         if (TextUtils.isEmpty(m0(charSequenceArr[i16]))) {
-                            ul8Var.h(tL_messageMediaPoll.poll.answers.size());
+                            xl8Var.h(tL_messageMediaPoll.poll.answers.size());
                             i2 = i3;
                         } else {
                             CharSequence[] charSequenceArr5 = new CharSequence[i4];
                             charSequenceArr5[i3] = m0(charSequenceArr[i16]);
-                            ArrayList<TLRPC.MessageEntity> Y4 = nv6.d0(i12).Y(charSequenceArr5, i4, i4);
+                            ArrayList<TLRPC.MessageEntity> Y4 = ov6.d0(i12).Y(charSequenceArr5, i4, i4);
                             CharSequence charSequence4 = charSequenceArr5[i3];
                             if (Y4 != null) {
                                 int size4 = Y4.size();
@@ -672,7 +672,7 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
                         tL_messageMediaPoll.results.solution = m0.toString();
                         CharSequence[] charSequenceArr6 = new CharSequence[1];
                         charSequenceArr6[i19] = m0;
-                        ArrayList<TLRPC.MessageEntity> Y5 = nv6.d0(i12).Y(charSequenceArr6, true, true);
+                        ArrayList<TLRPC.MessageEntity> Y5 = ov6.d0(i12).Y(charSequenceArr6, true, true);
                         if (Y5 != null && !Y5.isEmpty()) {
                             tL_messageMediaPoll.results.solution_entities = Y5;
                         }
@@ -742,9 +742,9 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
                 this.k1 = i;
                 this.l1 = z;
                 boolean z5 = this.q1;
-                lm8 lm8Var = this.s1;
-                if (lm8Var != null) {
-                    if (lm8Var.getEditField().isFocused() && ((j22Var.G || this.R) && i > 0)) {
+                om8 om8Var = this.s1;
+                if (om8Var != null) {
+                    if (om8Var.getEditField().isFocused() && ((j22Var.G || this.R) && i > 0)) {
                         z2 = true;
                     } else {
                         z2 = false;
@@ -782,9 +782,9 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
             if (t72Var != null) {
                 t72Var.f();
             }
-            lm8 lm8Var = this.s1;
-            if (lm8Var != null) {
-                lm8Var.setEmojiButtonVisibility(false);
+            om8 om8Var = this.s1;
+            if (om8Var != null) {
+                om8Var.setEmojiButtonVisibility(false);
                 this.s1.getTextView().clearFocus();
                 gl.u1(this.s1.getEditField());
             }
@@ -821,11 +821,11 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
         int i4 = M + j22Var.T.c;
         this.u0 = true;
         int i5 = this.d1;
-        ptb ptbVar = this.L;
-        if (i5 != i4 || ptbVar.getPaddingBottom() != this.f) {
+        stb stbVar = this.L;
+        if (i5 != i4 || stbVar.getPaddingBottom() != this.f) {
             this.d1 = i4;
-            ptbVar.w1(0, 0, 0, this.f);
-            ptbVar.setItemAnimator(null);
+            stbVar.w1(0, 0, 0, this.f);
+            stbVar.setItemAnimator(null);
             this.K.g(0);
         }
         this.u0 = false;
@@ -839,11 +839,11 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
         } catch (Exception unused) {
         }
         if (this.J) {
-            setHeaderTitle(ue6.M0(2131743699, null));
+            setHeaderTitle(ve6.M0(2131743699, null));
         } else if (this.q0) {
-            setHeaderTitle(ue6.M0(2131748010, null));
+            setHeaderTitle(ve6.M0(2131748010, null));
         } else {
-            setHeaderTitle(ue6.M0(2131748011, null));
+            setHeaderTitle(ve6.M0(2131748011, null));
         }
         j22Var.F(true);
         this.N.g1(0, 0);
@@ -861,18 +861,18 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(zsb.Zl));
-        hashSet.add(Integer.valueOf(zsb.d7));
-        hashSet.add(Integer.valueOf(zsb.i6));
-        hashSet.add(Integer.valueOf(zsb.z6));
-        hashSet.add(Integer.valueOf(zsb.G6));
-        hashSet.add(Integer.valueOf(zsb.Mi));
-        hashSet.add(Integer.valueOf(zsb.H6));
-        hashSet.add(Integer.valueOf(zsb.A6));
-        hashSet.add(Integer.valueOf(zsb.L6));
-        hashSet.add(Integer.valueOf(zsb.B6));
-        hashSet.add(Integer.valueOf(zsb.a7));
-        hashSet.add(Integer.valueOf(zsb.b7));
+        hashSet.add(Integer.valueOf(ctb.Zl));
+        hashSet.add(Integer.valueOf(ctb.d7));
+        hashSet.add(Integer.valueOf(ctb.i6));
+        hashSet.add(Integer.valueOf(ctb.z6));
+        hashSet.add(Integer.valueOf(ctb.G6));
+        hashSet.add(Integer.valueOf(ctb.Mi));
+        hashSet.add(Integer.valueOf(ctb.H6));
+        hashSet.add(Integer.valueOf(ctb.A6));
+        hashSet.add(Integer.valueOf(ctb.L6));
+        hashSet.add(Integer.valueOf(ctb.B6));
+        hashSet.add(Integer.valueOf(ctb.a7));
+        hashSet.add(Integer.valueOf(ctb.b7));
     }
 
     public final void c0() {
@@ -910,29 +910,29 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         TLRPC.WebPage webPage;
-        if (i == kr7.w0) {
-            fl6 fl6Var = (fl6) objArr[0];
+        if (i == nr7.w0) {
+            gl6 gl6Var = (gl6) objArr[0];
             for (Map.Entry entry : this.f0.b.entrySet()) {
-                if (entry.getValue() != null && (webPage = (TLRPC.WebPage) fl6Var.f(((TLRPC.WebPage) entry.getValue()).id)) != null) {
+                if (entry.getValue() != null && (webPage = (TLRPC.WebPage) gl6Var.f(((TLRPC.WebPage) entry.getValue()).id)) != null) {
                     entry.setValue(webPage);
                 }
             }
-            ul8 ul8Var = this.z1;
-            int size = ul8Var.a.size();
+            xl8 xl8Var = this.z1;
+            int size = xl8Var.a.size();
             for (int i3 = 0; i3 < size; i3++) {
-                ll8 ll8Var = (ll8) ul8Var.a.get(i3);
-                if (ll8Var instanceof ql8) {
-                    j0((ql8) ll8Var, true);
+                ol8 ol8Var = (ol8) xl8Var.a.get(i3);
+                if (ol8Var instanceof tl8) {
+                    j0((tl8) ol8Var, true);
                 }
             }
-        } else if (i == kr7.l4) {
-            w34 w34Var = this.Q;
-            if (w34Var != null) {
-                w34Var.Q.l1();
+        } else if (i == nr7.l4) {
+            x34 x34Var = this.Q;
+            if (x34Var != null) {
+                x34Var.Q.l1();
             }
-            lm8 lm8Var = this.s1;
-            if (lm8Var != null) {
-                int currentTextColor = lm8Var.getEditField().getCurrentTextColor();
+            om8 om8Var = this.s1;
+            if (om8Var != null) {
+                int currentTextColor = om8Var.getEditField().getCurrentTextColor();
                 this.s1.getEditField().setTextColor(-1);
                 this.s1.getEditField().setTextColor(currentTextColor);
             }
@@ -953,16 +953,16 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
         if (i < 0) {
             return;
         }
-        vc9 L = this.L.L(i);
+        yc9 L = this.L.L(i);
         if (L == null) {
             this.K.g(this.O0);
             return;
         }
-        jm8 jm8Var = (jm8) L.a;
+        mm8 mm8Var = (mm8) L.a;
         if (!z) {
-            jm8Var.setChecked(false);
+            mm8Var.setChecked(false);
         }
-        jm8Var.getCheckBox().a.a(!z, true);
+        mm8Var.getCheckBox().a.a(!z, true);
     }
 
     public final void f0() {
@@ -992,7 +992,7 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
             } else {
                 i = 2131752546;
             }
-            String M0 = ue6.M0(i, null);
+            String M0 = ve6.M0(i, null);
             hd hdVar = alertDialog$Builder.a;
             hdVar.S = M0;
             if (z2) {
@@ -1000,8 +1000,8 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
             } else {
                 i2 = 2131752547;
             }
-            hdVar.U = ue6.M0(i2, null);
-            alertDialog$Builder.j(ue6.M0(2131747299, null), new ed(this) {
+            hdVar.U = ve6.M0(i2, null);
+            alertDialog$Builder.j(ve6.M0(2131747299, null), new ed(this) {
                 public final b82 b;
 
                 {
@@ -1022,7 +1022,7 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
                     }
                 }
             });
-            alertDialog$Builder.g(ue6.M0(2131752562, null), new ed(this) {
+            alertDialog$Builder.g(ve6.M0(2131752562, null), new ed(this) {
                 public final b82 b;
 
                 {
@@ -1058,26 +1058,26 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
     @Override
     public int getCurrentItemTop() {
         View childAt;
-        vc9 U;
+        yc9 U;
         int i;
-        ptb ptbVar = this.L;
-        if (ptbVar.getChildCount() <= 1 || (childAt = ptbVar.getChildAt(1)) == null) {
+        stb stbVar = this.L;
+        if (stbVar.getChildCount() <= 1 || (childAt = stbVar.getChildAt(1)) == null) {
             return Integer.MAX_VALUE;
         }
-        View G = ptbVar.G(childAt);
+        View G = stbVar.G(childAt);
         if (G == null) {
             U = null;
         } else {
-            U = ptbVar.U(G);
+            U = stbVar.U(G);
         }
-        ab9 ab9Var = (ab9) U;
+        db9 db9Var = (db9) U;
         int y = (((int) childAt.getY()) - this.d.T.c) - gl.M(20.0f);
-        if (y > 0 && ab9Var != null && ab9Var.b() == 1) {
+        if (y > 0 && db9Var != null && db9Var.b() == 1) {
             i = y;
         } else {
             i = 0;
         }
-        if (y < 0 || ab9Var == null || ab9Var.b() != 1) {
+        if (y < 0 || db9Var == null || db9Var.b() != 1) {
             y = i;
         }
         return gl.M(25.0f) + y;
@@ -1128,26 +1128,26 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
     }
 
     @Override
-    public ArrayList<ztb> getThemeDescriptions() {
-        ArrayList<ztb> arrayList = new ArrayList<>();
-        int i = zsb.A5;
-        ptb ptbVar = this.L;
-        arrayList.add(new ztb(ptbVar, 32768, (Class[]) null, (Paint) null, (Drawable[]) null, (ytb) null, i));
-        arrayList.add(new ztb(ptbVar, 16, new Class[]{u72.class}, (Paint) null, (Drawable[]) null, (ytb) null, zsb.a7));
-        int i2 = zsb.p7;
-        arrayList.add(new ztb(ptbVar, 262144, new Class[]{li5.class}, new String[]{"textView2"}, (Drawable[]) null, (ytb) null, i2));
-        int i3 = zsb.m6;
-        arrayList.add(new ztb(ptbVar, 8388608, new Class[]{lm8.class}, new String[]{"deleteImageView"}, (Drawable[]) null, (ytb) null, i3));
-        arrayList.add(new ztb(ptbVar, 8388608, new Class[]{lm8.class}, new String[]{"moveImageView"}, (Drawable[]) null, (ytb) null, i3));
-        arrayList.add(new ztb(ptbVar, 262144, new Class[]{lm8.class}, new String[]{"textView2"}, (Drawable[]) null, (ytb) null, i2));
-        arrayList.add(new ztb(ptbVar, 0, new Class[]{lm8.class}, new String[]{"checkBox"}, (Drawable[]) null, (ytb) null, i3));
-        int i4 = zsb.k7;
-        arrayList.add(new ztb(ptbVar, 0, new Class[]{lm8.class}, new String[]{"checkBox"}, (Drawable[]) null, (ytb) null, i4));
-        arrayList.add(new ztb(ptbVar, 0, new Class[]{wpb.class}, new String[]{"checkBox"}, (Drawable[]) null, (ytb) null, zsb.M6));
-        int i5 = zsb.N6;
-        arrayList.add(new ztb(ptbVar, 0, new Class[]{wpb.class}, new String[]{"checkBox"}, (Drawable[]) null, (ytb) null, i5));
-        arrayList.add(new ztb(ptbVar, 32, new Class[]{spb.class}, new String[]{"imageView"}, (Drawable[]) null, (ytb) null, i5));
-        arrayList.add(new ztb(ptbVar, 0, new Class[]{spb.class}, new String[]{"imageView"}, (Drawable[]) null, (ytb) null, i4));
+    public ArrayList<cub> getThemeDescriptions() {
+        ArrayList<cub> arrayList = new ArrayList<>();
+        int i = ctb.A5;
+        stb stbVar = this.L;
+        arrayList.add(new cub(stbVar, 32768, (Class[]) null, (Paint) null, (Drawable[]) null, (bub) null, i));
+        arrayList.add(new cub(stbVar, 16, new Class[]{u72.class}, (Paint) null, (Drawable[]) null, (bub) null, ctb.a7));
+        int i2 = ctb.p7;
+        arrayList.add(new cub(stbVar, 262144, new Class[]{mi5.class}, new String[]{"textView2"}, (Drawable[]) null, (bub) null, i2));
+        int i3 = ctb.m6;
+        arrayList.add(new cub(stbVar, 8388608, new Class[]{om8.class}, new String[]{"deleteImageView"}, (Drawable[]) null, (bub) null, i3));
+        arrayList.add(new cub(stbVar, 8388608, new Class[]{om8.class}, new String[]{"moveImageView"}, (Drawable[]) null, (bub) null, i3));
+        arrayList.add(new cub(stbVar, 262144, new Class[]{om8.class}, new String[]{"textView2"}, (Drawable[]) null, (bub) null, i2));
+        arrayList.add(new cub(stbVar, 0, new Class[]{om8.class}, new String[]{"checkBox"}, (Drawable[]) null, (bub) null, i3));
+        int i4 = ctb.k7;
+        arrayList.add(new cub(stbVar, 0, new Class[]{om8.class}, new String[]{"checkBox"}, (Drawable[]) null, (bub) null, i4));
+        arrayList.add(new cub(stbVar, 0, new Class[]{zpb.class}, new String[]{"checkBox"}, (Drawable[]) null, (bub) null, ctb.M6));
+        int i5 = ctb.N6;
+        arrayList.add(new cub(stbVar, 0, new Class[]{zpb.class}, new String[]{"checkBox"}, (Drawable[]) null, (bub) null, i5));
+        arrayList.add(new cub(stbVar, 32, new Class[]{vpb.class}, new String[]{"imageView"}, (Drawable[]) null, (bub) null, i5));
+        arrayList.add(new cub(stbVar, 0, new Class[]{vpb.class}, new String[]{"imageView"}, (Drawable[]) null, (bub) null, i4));
         return arrayList;
     }
 
@@ -1225,35 +1225,35 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
         j22Var.F(true);
     }
 
-    public final void i0(spb spbVar, boolean z) {
+    public final void i0(vpb vpbVar, boolean z) {
         if (this.k0 != 0) {
-            spbVar.q(ue6.M0(2131746849, null), ue6.Q(this.k0), z, false);
+            vpbVar.q(ve6.M0(2131746849, null), ve6.Q(this.k0), z, false);
         } else if (this.j0 != 0) {
-            spbVar.q(ue6.M0(2131746851, null), ue6.G(this.j0 / 3600, "Hours", new Object[0]), z, false);
+            vpbVar.q(ve6.M0(2131746851, null), ve6.G(this.j0 / 3600, "Hours", new Object[0]), z, false);
         } else {
-            spbVar.q(ue6.M0(2131746849, null), null, z, false);
+            vpbVar.q(ve6.M0(2131746849, null), null, z, false);
         }
     }
 
-    public final void j0(ql8 ql8Var, boolean z) {
+    public final void j0(tl8 tl8Var, boolean z) {
         boolean z2;
         TLRPC.Photo photo;
-        String str = ql8Var.b;
-        m3d m3dVar = this.f0;
-        boolean containsKey = m3dVar.c.containsKey(str);
-        TLRPC.WebPage webPage = (TLRPC.WebPage) m3dVar.b.get(ql8Var.b);
-        qm0 qm0Var = ql8Var.s;
-        ImageReceiver imageReceiver = ql8Var.a;
+        String str = tl8Var.b;
+        p3d p3dVar = this.f0;
+        boolean containsKey = p3dVar.c.containsKey(str);
+        TLRPC.WebPage webPage = (TLRPC.WebPage) p3dVar.b.get(tl8Var.b);
+        qm0 qm0Var = tl8Var.s;
+        ImageReceiver imageReceiver = tl8Var.a;
         if (!containsKey && !(webPage instanceof TLRPC.TL_webPagePending)) {
             z2 = false;
         } else {
             z2 = true;
         }
-        ql8Var.r.a(z2, z);
-        ql8Var.n = webPage;
+        tl8Var.r.a(z2, z);
+        tl8Var.n = webPage;
         if (webPage != null && (photo = webPage.photo) != null) {
-            TLRPC.PhotoSize x = ud4.x(photo.sizes, 40, false, null, false);
-            imageReceiver.Z(iq5.f(ud4.x(webPage.photo.sizes, gl.M(36.0f), false, x, true), webPage.photo), "48_48", iq5.f(x, webPage.photo), "48_48_b", null, 0L, null, webPage, 1);
+            TLRPC.PhotoSize x = vd4.x(photo.sizes, 40, false, null, false);
+            imageReceiver.Z(jq5.f(vd4.x(webPage.photo.sizes, gl.M(36.0f), false, x, true), webPage.photo), "48_48", jq5.f(x, webPage.photo), "48_48_b", null, 0L, null, webPage, 1);
             qm0Var.a(true, z);
             return;
         }
@@ -1274,8 +1274,8 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
         }
     }
 
-    public final void l0(android.view.View r11, defpackage.lm8 r12, boolean r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.b82.l0(android.view.View, lm8, boolean):void");
+    public final void l0(android.view.View r11, defpackage.om8 r12, boolean r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.b82.l0(android.view.View, om8, boolean):void");
     }
 
     @Override
@@ -1297,11 +1297,11 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
     public final void n0(boolean z) {
         if (this.U) {
             if (this.m1) {
-                w34 w34Var = this.Q;
-                w34Var.Q.G0();
-                w34Var.J.scrollTo(0, 0);
-                w34Var.E(1);
-                w34Var.R.g1(0, 0);
+                x34 x34Var = this.Q;
+                x34Var.Q.G0();
+                x34Var.J.scrollTo(0, 0);
+                x34Var.E(1);
+                x34Var.R.g1(0, 0);
                 this.Q.r(false);
                 if (z) {
                     this.Q.z();
@@ -1310,8 +1310,8 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
                 x0(0);
             }
             if (z) {
-                w34 w34Var2 = this.Q;
-                if (w34Var2 != null && w34Var2.getVisibility() == 0) {
+                x34 x34Var2 = this.Q;
+                if (x34Var2 != null && x34Var2.getVisibility() == 0) {
                     ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, this.Q.getMeasuredHeight());
                     ofFloat.addUpdateListener(new h72(this, (byte) 0));
                     this.r1 = true;
@@ -1332,11 +1332,11 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
     }
 
     public final void o0() {
-        w34 w34Var;
+        x34 x34Var;
         wz1 emojiButton;
-        if (!this.m1 && (w34Var = this.Q) != null && w34Var.getVisibility() != 8) {
-            lm8 lm8Var = this.s1;
-            if (lm8Var != null && (emojiButton = lm8Var.getEmojiButton()) != null) {
+        if (!this.m1 && (x34Var = this.Q) != null && x34Var.getVisibility() != 8) {
+            om8 om8Var = this.s1;
+            if (om8Var != null && (emojiButton = om8Var.getEmojiButton()) != null) {
                 emojiButton.j(uz1.e, false);
             }
             this.Q.setVisibility(8);
@@ -1350,51 +1350,51 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
 
     @Override
     public final boolean p() {
-        w34 w34Var = this.Q;
-        if (w34Var != null && w34Var.getVisibility() == 0) {
+        x34 x34Var = this.Q;
+        if (x34Var != null && x34Var.getVisibility() == 0) {
             return true;
         }
         return false;
     }
 
-    public final void p0(lm8 lm8Var, boolean z) {
-        vc9 U;
+    public final void p0(om8 om8Var, boolean z) {
+        yc9 U;
         if (this.U && z) {
-            if (this.s1 == lm8Var && this.m1 && this.t1) {
+            if (this.s1 == om8Var && this.m1 && this.t1) {
                 k0();
                 this.m1 = false;
             }
-            lm8 lm8Var2 = this.s1;
-            this.s1 = lm8Var;
-            lm8Var.setEmojiButtonVisibility(true);
-            wz1 emojiButton = lm8Var.getEmojiButton();
+            om8 om8Var2 = this.s1;
+            this.s1 = om8Var;
+            om8Var.setEmojiButtonVisibility(true);
+            wz1 emojiButton = om8Var.getEmojiButton();
             uz1 uz1Var = uz1.e;
             emojiButton.j(uz1Var, false);
-            ptb ptbVar = this.L;
-            View G = ptbVar.G(lm8Var);
+            stb stbVar = this.L;
+            View G = stbVar.G(om8Var);
             if (G == null) {
                 U = null;
             } else {
-                U = ptbVar.U(G);
+                U = stbVar.U(G);
             }
             t72 t72Var = this.O;
             if (t72Var != null) {
                 t72Var.f();
                 if (U != null) {
                     View view = U.a;
-                    if ((view instanceof lm8) && t72Var.getDelegate() != view) {
-                        t72Var.setDelegate((lm8) view);
+                    if ((view instanceof om8) && t72Var.getDelegate() != view) {
+                        t72Var.setDelegate((om8) view);
                     }
                 }
             }
-            if (lm8Var2 != null && lm8Var2 != lm8Var) {
+            if (om8Var2 != null && om8Var2 != om8Var) {
                 if (this.m1) {
                     k0();
                     n0(false);
                     t0();
                 }
-                lm8Var2.setEmojiButtonVisibility(false);
-                lm8Var2.getEmojiButton().j(uz1Var, false);
+                om8Var2.setEmojiButtonVisibility(false);
+                om8Var2.getEmojiButton().j(uz1Var, false);
             }
         }
     }
@@ -1404,8 +1404,8 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
         return 1;
     }
 
-    public final void q0(lm8 lm8Var) {
-        this.s1 = lm8Var;
+    public final void q0(om8 om8Var) {
+        this.s1 = om8Var;
         if (this.m1) {
             k0();
             t0();
@@ -1450,47 +1450,47 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
     public final void s0(int i) {
         j22 j22Var;
         e eVar;
-        ul8 ul8Var = this.z1;
-        if (ul8Var.b(i) != null) {
-            ll8 b = ul8Var.b(i);
+        xl8 xl8Var = this.z1;
+        if (xl8Var.b(i) != null) {
+            ol8 b = xl8Var.b(i);
             if (b != null && (j22Var = this.d) != null && (eVar = j22Var.k1) != null) {
                 Activity parentActivity = eVar.getParentActivity();
-                if (b instanceof pl8) {
+                if (b instanceof sl8) {
                     ArrayList arrayList = new ArrayList(1);
-                    arrayList.add(((pl8) b).b);
+                    arrayList.add(((sl8) b).b);
                     PhotoViewer.r0().T1(parentActivity, null, null);
                     PhotoViewer.r0().o1(arrayList, 0, 14, false, new l72(this, i), null);
                     return;
                 }
                 int i2 = 0;
-                if (b instanceof vl8) {
-                    vl8 vl8Var = (vl8) b;
+                if (b instanceof yl8) {
+                    yl8 yl8Var = (yl8) b;
                     vx2.e().m(parentActivity);
                     vx2.e().l(new dd(this, i, (byte) 4));
                     vx2 e = vx2.e();
-                    TLRPC.Document document = vl8Var.b;
-                    if (z77.H2(document)) {
+                    TLRPC.Document document = yl8Var.b;
+                    if (a87.H2(document)) {
                         i2 = 2;
                     }
-                    e.j(document, null, "", null, null, i2, false, vl8Var.c, this.c, 200);
+                    e.j(document, null, "", null, null, i2, false, yl8Var.c, this.c, 200);
                     return;
-                } else if (b instanceof ol8) {
-                    ol8 ol8Var = (ol8) b;
-                    String str = ol8Var.d;
-                    z0(i, new so1(str, gl.j0(ol8Var.e, true, true) + " " + ol8Var.f, (byte) 1), gl.M(240.0f), gl.M(60.0f));
+                } else if (b instanceof rl8) {
+                    rl8 rl8Var = (rl8) b;
+                    String str = rl8Var.d;
+                    z0(i, new so1(str, gl.j0(rl8Var.e, true, true) + " " + rl8Var.f, (byte) 1), gl.M(240.0f), gl.M(60.0f));
+                    return;
+                } else if (b instanceof wl8) {
+                    wl8 wl8Var = (wl8) b;
+                    TLRPC.Document F0 = wl8Var.b.F0();
+                    String x1 = a87.x1(F0);
+                    z0(i, new r(x1, a87.v1(F0) + " - " + ve6.R((int) a87.H0(F0)), wl8Var, (byte) 1), gl.M(240.0f), gl.M(60.0f));
+                    return;
+                } else if (b instanceof vl8) {
+                    z0(i, new l22((vl8) b, (byte) 1), gl.M(300.0f), (gl.M(300.0f) * 9) / 16);
                     return;
                 } else if (b instanceof tl8) {
                     tl8 tl8Var = (tl8) b;
-                    TLRPC.Document F0 = tl8Var.b.F0();
-                    String x1 = z77.x1(F0);
-                    z0(i, new r(x1, z77.v1(F0) + " - " + ue6.R((int) z77.H0(F0)), tl8Var, (byte) 1), gl.M(240.0f), gl.M(60.0f));
-                    return;
-                } else if (b instanceof sl8) {
-                    z0(i, new l22((sl8) b, (byte) 1), gl.M(300.0f), (gl.M(300.0f) * 9) / 16);
-                    return;
-                } else if (b instanceof ql8) {
-                    ql8 ql8Var = (ql8) b;
-                    ij.d0(getContext(), this.c, ql8Var.b, ql8Var.n, new e72(this, i, (byte) 1), new f72(this, i, (byte) 0));
+                    ij.d0(getContext(), this.c, tl8Var.b, tl8Var.n, new e72(this, i, (byte) 1), new f72(this, i, (byte) 0));
                     return;
                 } else {
                     r0(i);
@@ -1514,11 +1514,11 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
 
     public final void t0() {
         int i;
-        lm8 lm8Var = this.s1;
+        om8 om8Var = this.s1;
         j22 j22Var = this.d;
-        if (lm8Var != null) {
+        if (om8Var != null) {
             this.R = true;
-            EditTextBoldCursor editField = lm8Var.getEditField();
+            EditTextBoldCursor editField = om8Var.getEditField();
             editField.requestFocus();
             j22Var.w(editField);
         }
@@ -1539,21 +1539,21 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
     @Override
     public final void updateColors() {
         try {
-            this.v1.setColor(zsb.v0(zsb.Yl, this.c));
+            this.v1.setColor(ctb.v0(ctb.Yl, this.c));
             A0();
             invalidate();
         } catch (Exception e) {
-            zd4.g(e, true);
+            ae4.g(e, true);
         }
     }
 
-    public final void v0(int i, ll8 ll8Var) {
+    public final void v0(int i, ol8 ol8Var) {
         int i2;
-        ul8 ul8Var = this.z1;
-        if (ll8Var != null) {
-            ul8Var.a.put(i, ll8Var);
+        xl8 xl8Var = this.z1;
+        if (ol8Var != null) {
+            xl8Var.a.put(i, ol8Var);
         } else {
-            ul8Var.a.remove(i);
+            xl8Var.a.remove(i);
         }
         if (i == -2) {
             i2 = this.z0;
@@ -1568,22 +1568,22 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
             }
         }
         if (i2 >= 0) {
-            vc9 L = this.L.L(i2);
+            yc9 L = this.L.L(i2);
             if (L != null) {
                 View view = L.a;
-                if (view instanceof lm8) {
-                    ((lm8) view).e.a(ll8Var, true);
+                if (view instanceof om8) {
+                    ((om8) view).e.a(ol8Var, true);
                 }
             }
             this.K.g(i2);
         }
-        if (ll8Var instanceof ql8) {
-            ql8 ql8Var = (ql8) ll8Var;
-            String str = ql8Var.b;
-            tf2 tf2Var = new tf2(this, ll8Var, (byte) 10);
-            m3d m3dVar = this.f0;
-            HashMap hashMap = m3dVar.c;
-            HashMap hashMap2 = m3dVar.b;
+        if (ol8Var instanceof tl8) {
+            tl8 tl8Var = (tl8) ol8Var;
+            String str = tl8Var.b;
+            tf2 tf2Var = new tf2(this, ol8Var, (byte) 10);
+            p3d p3dVar = this.f0;
+            HashMap hashMap = p3dVar.c;
+            HashMap hashMap2 = p3dVar.b;
             if (hashMap2.containsKey(str)) {
                 tf2Var.a((TLRPC.WebPage) hashMap2.get(str), null);
             } else {
@@ -1597,10 +1597,10 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
                 if (!containsKey) {
                     TL_account.getWebPagePreview getwebpagepreview = new TL_account.getWebPagePreview();
                     getwebpagepreview.message = str;
-                    ConnectionsManager.getInstance(m3dVar.a).sendRequestTyped(getwebpagepreview, new hc((byte) 0), new td7(m3dVar, str, (byte) 21));
+                    ConnectionsManager.getInstance(p3dVar.a).sendRequestTyped(getwebpagepreview, new hc((byte) 0), new td7(p3dVar, str, (byte) 21));
                 }
             }
-            j0(ql8Var, false);
+            j0(tl8Var, false);
         }
         h0();
     }
@@ -1610,12 +1610,12 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
         this.T = true;
         j22 j22Var = this.d;
         j22Var.y2.r.remove(this);
-        kr7.f(j22Var.N2).n(this, kr7.w0);
+        nr7.f(j22Var.N2).n(this, nr7.w0);
         if (this.U) {
-            kr7.e().n(this, kr7.l4);
-            w34 w34Var = this.Q;
-            if (w34Var != null) {
-                j22Var.y2.removeView(w34Var);
+            nr7.e().n(this, nr7.l4);
+            x34 x34Var = this.Q;
+            if (x34Var != null) {
+                j22Var.y2.removeView(x34Var);
             }
         }
     }
@@ -1627,33 +1627,33 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
     public final void x0(int i) {
         boolean z;
         int i2;
-        lm8 lm8Var;
+        om8 om8Var;
         if (this.U) {
             wz1 wz1Var = null;
             j22 j22Var = this.d;
             if (i == 1) {
-                w34 w34Var = this.Q;
-                if (w34Var != null && w34Var.getVisibility() == 0) {
+                x34 x34Var = this.Q;
+                if (x34Var != null && x34Var.getVisibility() == 0) {
                     z = true;
                 } else {
                     z = false;
                 }
-                w34 w34Var2 = this.Q;
-                if (w34Var2 != null && w34Var2.d1 != yfc.t0) {
-                    j22Var.y2.removeView(w34Var2);
+                x34 x34Var2 = this.Q;
+                if (x34Var2 != null && x34Var2.d1 != bgc.t0) {
+                    j22Var.y2.removeView(x34Var2);
                     this.Q = null;
-                    w34Var2 = null;
+                    x34Var2 = null;
                 }
-                if (w34Var2 == null) {
-                    w34 w34Var3 = new w34(null, true, false, false, getContext(), true, null, null, true, this.c, false, false);
-                    this.Q = w34Var3;
-                    w34Var3.c = 3;
-                    w34Var3.x0 = false;
-                    w34Var3.x2 = false;
-                    w34Var3.setShouldDrawBackground(false);
-                    w34 w34Var4 = this.Q;
-                    w34Var4.V0 = false;
-                    w34Var4.setVisibility(8);
+                if (x34Var2 == null) {
+                    x34 x34Var3 = new x34(null, true, false, false, getContext(), true, null, null, true, this.c, false, false);
+                    this.Q = x34Var3;
+                    x34Var3.c = 3;
+                    x34Var3.x0 = false;
+                    x34Var3.x2 = false;
+                    x34Var3.setShouldDrawBackground(false);
+                    x34 x34Var4 = this.Q;
+                    x34Var4.V0 = false;
+                    x34Var4.setVisibility(8);
                     if (j22Var.m()) {
                         this.Q.setForseMultiwindowLayout(true);
                     }
@@ -1663,7 +1663,7 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
                 }
                 this.Q.setVisibility(0);
                 this.m1 = true;
-                w34 w34Var5 = this.Q;
+                x34 x34Var5 = this.Q;
                 if (this.o1 <= 0) {
                     if (j22Var.m()) {
                         this.o1 = gl.M(150.0f);
@@ -1683,18 +1683,18 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
                 } else {
                     i2 = this.o1;
                 }
-                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) w34Var5.getLayoutParams();
+                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) x34Var5.getLayoutParams();
                 layoutParams.height = j22Var.T.e + i2;
-                w34Var5.setLayoutParams(layoutParams);
-                if (!gl.E && !j22Var.m() && (lm8Var = this.s1) != null) {
-                    j22Var.j(lm8Var.getEditField());
+                x34Var5.setLayoutParams(layoutParams);
+                if (!gl.E && !j22Var.m() && (om8Var = this.s1) != null) {
+                    j22Var.j(om8Var.getEditField());
                 }
                 this.n1 = i2;
                 f0();
                 j22Var.y2.requestLayout();
-                lm8 lm8Var2 = this.s1;
-                if (lm8Var2 != null) {
-                    wz1Var = lm8Var2.getEmojiButton();
+                om8 om8Var2 = this.s1;
+                if (om8Var2 != null) {
+                    wz1Var = om8Var2.getEmojiButton();
                 }
                 if (wz1Var != null) {
                     wz1Var.j(uz1.d, true);
@@ -1710,19 +1710,19 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
                 }
                 return;
             }
-            lm8 lm8Var3 = this.s1;
-            if (lm8Var3 != null) {
-                wz1Var = lm8Var3.getEmojiButton();
+            om8 om8Var3 = this.s1;
+            if (om8Var3 != null) {
+                wz1Var = om8Var3.getEmojiButton();
             }
             if (wz1Var != null) {
                 wz1Var.j(uz1.e, true);
             }
-            w34 w34Var6 = this.Q;
-            if (w34Var6 != null) {
+            x34 x34Var6 = this.Q;
+            if (x34Var6 != null) {
                 this.m1 = false;
                 this.t1 = false;
                 if (gl.D || gl.E) {
-                    w34Var6.setVisibility(8);
+                    x34Var6.setVisibility(8);
                 }
             }
             if (i == 0) {
@@ -1734,23 +1734,23 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
     }
 
     public final void y0(int i) {
-        vc9 L = this.L.L(this.F0 + i);
+        yc9 L = this.L.L(this.F0 + i);
         if (L != null) {
             View view = L.a;
-            if (view instanceof lm8) {
-                lm8 lm8Var = (lm8) view;
-                if (lm8Var.getTop() > gl.M(40.0f)) {
+            if (view instanceof om8) {
+                om8 om8Var = (om8) view;
+                if (om8Var.getTop() > gl.M(40.0f)) {
                     t72 t72Var = this.O;
                     if (t72Var != null) {
                         t72Var.f();
                     }
-                    String M0 = ue6.M0(2131746901, null);
-                    lj5 lj5Var = this.P;
-                    lj5Var.setText(M0);
-                    lj5Var.c(lm8Var.getCheckBox());
-                    ImageView imageView = lj5Var.b;
+                    String M0 = ve6.M0(2131746901, null);
+                    mj5 mj5Var = this.P;
+                    mj5Var.setText(M0);
+                    mj5Var.c(om8Var.getCheckBox());
+                    ImageView imageView = mj5Var.b;
                     imageView.setTranslationX(imageView.getTranslationX() + gl.M(48.0f));
-                    lj5Var.setTranslationY(lj5Var.getTranslationY() + gl.M(10.0f));
+                    mj5Var.setTranslationY(mj5Var.getTranslationY() + gl.M(10.0f));
                 }
             }
         }
@@ -1764,33 +1764,33 @@ public final class b82 extends x12 implements ssb, rra, gr7 {
         return true;
     }
 
-    public final void z0(int i, qhc qhcVar, int i2, int i3) {
-        hx5 I = hx5.I(this, null, new View(getContext()));
+    public final void z0(int i, thc thcVar, int i2, int i3) {
+        ix5 I = ix5.I(this, null, new View(getContext()));
         I.s = (short) 0;
         I.t = false;
-        I.b(2131232339, ue6.M0(2131745990, null), new f72(this, i, (byte) 1), false);
-        I.b(2131232116, ue6.M0(2131751555, null), new f72(this, i, (byte) 2), true);
-        cz9 cz9Var = new cz9(getContext(), this.c);
-        I.p = new rm1(cz9Var, (byte) 1);
+        I.b(2131232339, ve6.M0(2131745990, null), new f72(this, i, (byte) 1), false);
+        I.b(2131232116, ve6.M0(2131751555, null), new f72(this, i, (byte) 2), true);
+        fz9 fz9Var = new fz9(getContext(), this.c);
+        I.p = new rm1(fz9Var, (byte) 1);
         I.d0 = gl.M(185.0f);
         I.b0();
-        cz9Var.e(I);
-        ul0 c = cz9Var.n.c(null, null, false);
-        c.q(ezd.k(cz9Var.b));
+        fz9Var.e(I);
+        ul0 c = fz9Var.n.c(null, null, false);
+        c.q(hzd.k(fz9Var.b));
         c.r(gl.M(8.0f));
         c.S.e = true;
         c.s(gl.M(16.0f));
-        cz9Var.G = c;
-        cz9Var.F = (Drawable) qhcVar.a(cz9Var.s);
+        fz9Var.G = c;
+        fz9Var.F = (Drawable) thcVar.a(fz9Var.s);
         Point point = gl.q;
         int i4 = (point.x - i2) / 2;
         int i5 = (point.y - i3) / 2;
         int i6 = i2 + i4;
         int i7 = i3 + i5;
         c.setBounds(i4 - gl.M(8.0f), i5 - gl.M(8.0f), gl.M(8.0f) + i6, gl.M(8.0f) + i7);
-        cz9Var.F.setBounds(i4, i5, i6, i7);
-        ((FrameLayout.LayoutParams) cz9Var.y.getLayoutParams()).gravity = 1;
-        cz9Var.M = true;
-        cz9Var.show();
+        fz9Var.F.setBounds(i4, i5, i6, i7);
+        ((FrameLayout.LayoutParams) fz9Var.y.getLayoutParams()).gravity = 1;
+        fz9Var.M = true;
+        fz9Var.show();
     }
 }

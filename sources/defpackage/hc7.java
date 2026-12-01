@@ -86,58 +86,58 @@ public final class hc7 implements Runnable {
                 }
                 return;
             case 2:
-                s3c s3cVar = fg7Var.getMessagesController().h4;
+                v3c v3cVar = fg7Var.getMessagesController().h4;
                 int i7 = this.e;
                 long j5 = this.c;
                 long j6 = this.d;
-                s3cVar.C(i7, j5, j6, false);
+                v3cVar.C(i7, j5, j6, false);
                 fg7Var.getMessagesStorage().k2(i7, j5, j6, false);
                 fg7Var.getNotificationCenter().k(305, Long.valueOf(j5), Long.valueOf(j6), Integer.valueOf(i7), arrayList);
                 return;
             case 3:
-                s3c s3cVar2 = fg7Var.getMessagesController().h4;
+                v3c v3cVar2 = fg7Var.getMessagesController().h4;
                 int i8 = this.e;
                 long j7 = this.c;
                 long j8 = this.d;
-                s3cVar2.B(i8, j7, j8, false);
+                v3cVar2.B(i8, j7, j8, false);
                 fg7Var.getMessagesStorage().j2(i8, j7, j8, false);
                 fg7Var.getNotificationCenter().k(306, Long.valueOf(j7), Long.valueOf(j8), Integer.valueOf(i8), arrayList);
                 return;
             case 4:
-                fl6 fl6Var = fg7Var.R;
+                gl6 gl6Var = fg7Var.R;
                 long j9 = this.c;
-                TLRPC.Dialog dialog3 = (TLRPC.Dialog) fl6Var.f(j9);
+                TLRPC.Dialog dialog3 = (TLRPC.Dialog) gl6Var.f(j9);
                 int i9 = this.e;
                 if (dialog3 == null) {
                     fg7Var.getMessagesStorage().S1(j9, i9, false, false);
                     return;
                 }
                 dialog3.unread_poll_votes_count = i9;
-                ui7 messagesStorage = fg7Var.getMessagesStorage();
+                vi7 messagesStorage = fg7Var.getMessagesStorage();
                 long j10 = this.d;
                 messagesStorage.j2(i9, j9, j10, false);
                 fg7Var.getNotificationCenter().k(306, Long.valueOf(j9), Long.valueOf(j10), Integer.valueOf(i9), arrayList);
                 return;
             case 5:
-                s3c s3cVar3 = fg7Var.getMessagesController().h4;
+                v3c v3cVar3 = fg7Var.getMessagesController().h4;
                 int i10 = this.e;
                 long j11 = this.c;
                 long j12 = this.d;
-                s3cVar3.C(i10, j11, j12, false);
+                v3cVar3.C(i10, j11, j12, false);
                 fg7Var.getMessagesStorage().k2(i10, j11, j12, false);
                 fg7Var.getNotificationCenter().k(305, Long.valueOf(j11), Long.valueOf(j12), Integer.valueOf(i10), arrayList);
                 return;
             default:
-                fl6 fl6Var2 = fg7Var.R;
+                gl6 gl6Var2 = fg7Var.R;
                 long j13 = this.c;
-                TLRPC.Dialog dialog4 = (TLRPC.Dialog) fl6Var2.f(j13);
+                TLRPC.Dialog dialog4 = (TLRPC.Dialog) gl6Var2.f(j13);
                 int i11 = this.e;
                 if (dialog4 == null) {
                     fg7Var.getMessagesStorage().S1(j13, i11, false, true);
                     return;
                 }
                 dialog4.unread_reactions_count = i11;
-                ui7 messagesStorage2 = fg7Var.getMessagesStorage();
+                vi7 messagesStorage2 = fg7Var.getMessagesStorage();
                 long j14 = this.d;
                 messagesStorage2.k2(i11, j13, j14, false);
                 fg7Var.getNotificationCenter().k(305, Long.valueOf(j13), Long.valueOf(j14), Integer.valueOf(i11), arrayList);

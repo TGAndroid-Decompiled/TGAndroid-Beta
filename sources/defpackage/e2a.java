@@ -1,9 +1,8 @@
 package defpackage;
-public final class e2a {
-    public final byte a;
-    public byte b;
+public interface e2a {
+    void C(tg3 tg3Var);
 
-    public e2a(int i) {
-        this.a = i;
-    }
+    void finish();
+
+    void k(float f);
 }

@@ -1,17 +1,4 @@
 package defpackage;
-public final class jje implements dv7 {
-    public static final jje a = new Object();
-
-    static {
-        ksb.z(ksb.r(rud.class, ksb.v(ksb.r(rud.class, new jtd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+public abstract class jje {
+    public static final int a = 0;
 }

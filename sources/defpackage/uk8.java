@@ -1,32 +1,44 @@
 package defpackage;
 
-import android.media.metrics.LogSessionId;
-import android.os.Build;
-public final class uk8 {
-    public static final uk8 c;
-    public final String a;
-    public final tk8 b;
+import android.os.Handler;
+import android.os.Message;
+import java.util.TreeMap;
+public final class uk8 implements Handler.Callback {
+    public final v07 a;
+    public final red b;
+    public f73 f;
+    public boolean h;
+    public boolean n;
+    public boolean r;
+    public final TreeMap e = new TreeMap();
+    public final Handler d = jhc.q(this);
+    public final pr c = new pr((byte) 1);
 
-    static {
-        new uk8("");
-        c = new uk8("preload");
+    public uk8(f73 f73Var, red redVar, v07 v07Var) {
+        this.f = f73Var;
+        this.b = redVar;
+        this.a = v07Var;
     }
 
-    public uk8(String str) {
-        tk8 tk8Var;
-        this.a = str;
-        if (Build.VERSION.SDK_INT >= 31) {
-            tk8Var = new tk8();
-        } else {
-            tk8Var = null;
+    @Override
+    public final boolean handleMessage(Message message) {
+        if (!this.r) {
+            if (message.what != 1) {
+                return false;
+            }
+            sk8 sk8Var = (sk8) message.obj;
+            long j = sk8Var.a;
+            long j2 = sk8Var.b;
+            Long valueOf = Long.valueOf(j2);
+            TreeMap treeMap = this.e;
+            Long l = (Long) treeMap.get(valueOf);
+            if (l == null) {
+                treeMap.put(Long.valueOf(j2), Long.valueOf(j));
+                return true;
+            } else if (l.longValue() > j) {
+                treeMap.put(Long.valueOf(j2), Long.valueOf(j));
+            }
         }
-        this.b = tk8Var;
-    }
-
-    public final synchronized LogSessionId a() {
-        tk8 tk8Var;
-        tk8Var = this.b;
-        tk8Var.getClass();
-        return tk8Var.a;
+        return true;
     }
 }

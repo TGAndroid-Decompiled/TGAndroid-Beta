@@ -34,7 +34,7 @@ public final class gr1 implements qd2 {
             if (ov1Var.c() != 0) {
                 bundle.putLong("topic_id", ov1Var.c());
             }
-            ov1Var.presentFragment(new oz8(bundle, ov1Var.Da));
+            ov1Var.presentFragment(new rz8(bundle, ov1Var.Da));
         }
     }
 
@@ -44,10 +44,10 @@ public final class gr1 implements qd2 {
         ov1 ov1Var = this.a;
         i = ((e) ov1Var).currentAccount;
         SharedPreferences sharedPreferences = fg7.s1(i).X3;
-        boolean z = sharedPreferences.getBoolean("sound_enabled_" + lt7.p(ov1Var.l6, ov1Var.c(), false), true);
+        boolean z = sharedPreferences.getBoolean("sound_enabled_" + ot7.p(ov1Var.l6, ov1Var.c(), false), true);
         boolean z2 = !z ? 1 : 0;
         SharedPreferences.Editor edit = sharedPreferences.edit();
-        edit.putBoolean("sound_enabled_" + lt7.p(ov1Var.l6, ov1Var.c(), false), z2).apply();
+        edit.putBoolean("sound_enabled_" + ot7.p(ov1Var.l6, ov1Var.c(), false), z2).apply();
         if (p31.a(ov1Var)) {
             p31.S(z ? 1 : 0, ov1Var.getResourceProvider(), ov1Var).j();
         }

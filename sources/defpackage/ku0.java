@@ -2,7 +2,7 @@ package defpackage;
 
 import org.json.JSONObject;
 import org.telegram.tgnet.TLRPC;
-public final class ku0 implements ihc {
+public final class ku0 implements lhc {
     public final byte a;
     public final cw0 b;
     public final aw0 c;
@@ -64,7 +64,7 @@ public final class ku0 implements ihc {
                     cw0Var.u(aw0Var, "biometry_auth_requested", jSONObject);
                     return;
                 } catch (Exception e) {
-                    zd4.g(e, true);
+                    ae4.g(e, true);
                     return;
                 }
             default:

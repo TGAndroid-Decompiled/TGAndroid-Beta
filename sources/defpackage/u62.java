@@ -14,7 +14,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class u62 extends ya9 {
+public final class u62 extends bb9 {
     public final Context c;
     public final boolean d;
     public boolean e;
@@ -33,16 +33,16 @@ public final class u62 extends ya9 {
     }
 
     @Override
-    public final boolean D(vc9 vc9Var) {
+    public final boolean D(yc9 yc9Var) {
         return false;
     }
 
     @Override
-    public final boolean E(qb9 qb9Var) {
-        hv4 hv4Var;
+    public final boolean E(tb9 tb9Var) {
+        iv4 iv4Var;
         boolean isEmpty = ChatAttachAlertPhotoLayout.K1.isEmpty();
         ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.x;
-        if ((!isEmpty || ((hv4Var = chatAttachAlertPhotoLayout.f1) != null && hv4Var.e.length > 0)) && chatAttachAlertPhotoLayout.d.S0 && b() > 30) {
+        if ((!isEmpty || ((iv4Var = chatAttachAlertPhotoLayout.f1) != null && iv4Var.e.length > 0)) && chatAttachAlertPhotoLayout.d.S0 && b() > 30) {
             return true;
         }
         return false;
@@ -50,29 +50,29 @@ public final class u62 extends ya9 {
 
     @Override
     public final String F(int i) {
-        rr6 M = M(i);
+        sr6 M = M(i);
         if (M == null) {
             int i2 = this.r;
             ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.x;
             if (i <= i2) {
                 ArrayList arrayList = ChatAttachAlertPhotoLayout.K1;
                 if (!arrayList.isEmpty()) {
-                    M = (rr6) arrayList.get(0);
+                    M = (sr6) arrayList.get(0);
                 } else {
-                    hv4 hv4Var = chatAttachAlertPhotoLayout.f1;
-                    if (hv4Var != null) {
-                        kv4[] kv4VarArr = hv4Var.e;
-                        if (kv4VarArr.length > 0) {
-                            M = ChatAttachAlertPhotoLayout.O1.B(kv4VarArr[0]);
+                    iv4 iv4Var = chatAttachAlertPhotoLayout.f1;
+                    if (iv4Var != null) {
+                        lv4[] lv4VarArr = iv4Var.e;
+                        if (lv4VarArr.length > 0) {
+                            M = ChatAttachAlertPhotoLayout.O1.B(lv4VarArr[0]);
                         }
                     }
                 }
             } else {
-                hv4 hv4Var2 = chatAttachAlertPhotoLayout.f1;
-                if (hv4Var2 != null) {
-                    kv4[] kv4VarArr2 = hv4Var2.e;
-                    if (kv4VarArr2.length > 0) {
-                        M = ChatAttachAlertPhotoLayout.O1.B(kv4VarArr2[kv4VarArr2.length - 1]);
+                iv4 iv4Var2 = chatAttachAlertPhotoLayout.f1;
+                if (iv4Var2 != null) {
+                    lv4[] lv4VarArr2 = iv4Var2.e;
+                    if (lv4VarArr2.length > 0) {
+                        M = ChatAttachAlertPhotoLayout.O1.B(lv4VarArr2[lv4VarArr2.length - 1]);
                     }
                 }
             }
@@ -82,20 +82,20 @@ public final class u62 extends ya9 {
             if (Build.VERSION.SDK_INT <= 28) {
                 j /= 1000;
             }
-            return ue6.e0(j, true);
+            return ve6.e0(j, true);
         }
         return "";
     }
 
     @Override
-    public final void G(qb9 qb9Var, float f, int[] iArr) {
+    public final void G(tb9 tb9Var, float f, int[] iArr) {
         int measuredHeight;
         ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.x;
         int N0 = chatAttachAlertPhotoLayout.d.N0();
-        float ceil = (((int) (Math.ceil(b() / chatAttachAlertPhotoLayout.Y0) * measuredHeight)) - (qb9Var.getMeasuredHeight() - N0)) * f;
-        float measuredHeight2 = qb9Var.getChildAt(0).getMeasuredHeight();
+        float ceil = (((int) (Math.ceil(b() / chatAttachAlertPhotoLayout.Y0) * measuredHeight)) - (tb9Var.getMeasuredHeight() - N0)) * f;
+        float measuredHeight2 = tb9Var.getChildAt(0).getMeasuredHeight();
         iArr[0] = ((int) (ceil / measuredHeight2)) * chatAttachAlertPhotoLayout.Y0;
-        int paddingTop = qb9Var.getPaddingTop() + ((int) (ceil % measuredHeight2)) + ((int) ((1.0f - f) * N0));
+        int paddingTop = tb9Var.getPaddingTop() + ((int) (ceil % measuredHeight2)) + ((int) ((1.0f - f) * N0));
         iArr[1] = paddingTop;
         if (iArr[0] == 0 && paddingTop < chatAttachAlertPhotoLayout.getListTopPadding()) {
             iArr[1] = chatAttachAlertPhotoLayout.getListTopPadding() + N0;
@@ -103,32 +103,32 @@ public final class u62 extends ya9 {
     }
 
     @Override
-    public final float H(qb9 qb9Var) {
+    public final float H(tb9 tb9Var) {
         ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.x;
         byte b = chatAttachAlertPhotoLayout.Y0;
         int ceil = (int) Math.ceil(this.n / b);
-        if (qb9Var.getChildCount() != 0) {
-            int measuredHeight = qb9Var.getChildAt(0).getMeasuredHeight();
-            View childAt = qb9Var.getChildAt(0);
+        if (tb9Var.getChildCount() != 0) {
+            int measuredHeight = tb9Var.getChildAt(0).getMeasuredHeight();
+            View childAt = tb9Var.getChildAt(0);
             int S = RecyclerView.S(childAt);
             if (S >= 0) {
-                return Utilities.i((((S / b) * measuredHeight) - childAt.getTop()) / ((ceil * measuredHeight) - (qb9Var.getMeasuredHeight() - chatAttachAlertPhotoLayout.d.N0())), 1.0f, 0.0f);
+                return Utilities.i((((S / b) * measuredHeight) - childAt.getTop()) / ((ceil * measuredHeight) - (tb9Var.getMeasuredHeight() - chatAttachAlertPhotoLayout.d.N0())), 1.0f, 0.0f);
             }
         }
         return 0.0f;
     }
 
     @Override
-    public final void J(qb9 qb9Var) {
-        rr6 rr6Var;
+    public final void J(tb9 tb9Var) {
+        sr6 sr6Var;
         this.s = false;
-        int childCount = qb9Var.getChildCount();
+        int childCount = tb9Var.getChildCount();
         for (int i = 0; i < childCount; i++) {
-            View childAt = qb9Var.getChildAt(i);
-            if (childAt instanceof jc8) {
-                jc8 jc8Var = (jc8) childAt;
-                if (jc8Var.s && (rr6Var = jc8Var.I) != null) {
-                    rr6Var.j(jc8Var.w, false);
+            View childAt = tb9Var.getChildAt(i);
+            if (childAt instanceof mc8) {
+                mc8 mc8Var = (mc8) childAt;
+                if (mc8Var.s && (sr6Var = mc8Var.I) != null) {
+                    sr6Var.j(mc8Var.w, false);
                 }
             }
             childAt.invalidate();
@@ -140,14 +140,14 @@ public final class u62 extends ya9 {
         this.s = true;
     }
 
-    public final ab9 L() {
-        jc8 jc8Var = new jc8(this.c, this.x.c);
-        jc8Var.setFastScrollDelegate(new fe1(this, (byte) 18));
-        jc8Var.setDelegate(new t01(this, jc8Var, (byte) 26));
-        return new vc9(jc8Var);
+    public final db9 L() {
+        mc8 mc8Var = new mc8(this.c, this.x.c);
+        mc8Var.setFastScrollDelegate(new fe1(this, (byte) 18));
+        mc8Var.setDelegate(new t01(this, mc8Var, (byte) 26));
+        return new yc9(mc8Var);
     }
 
-    public final rr6 M(int i) {
+    public final sr6 M(int i) {
         boolean z = this.f;
         ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.x;
         if (z && i > chatAttachAlertPhotoLayout.Y0) {
@@ -203,9 +203,9 @@ public final class u62 extends ya9 {
         this.r = i;
         if (!z) {
             i += ChatAttachAlertPhotoLayout.K1.size();
-            hv4 hv4Var = chatAttachAlertPhotoLayout.f1;
-            if (hv4Var != null) {
-                i += hv4Var.e.length;
+            iv4 iv4Var = chatAttachAlertPhotoLayout.f1;
+            if (iv4Var != null) {
+                i += iv4Var.e.length;
             }
         }
         if (this.e && i > chatAttachAlertPhotoLayout.Y0 && !chatAttachAlertPhotoLayout.a1) {
@@ -230,18 +230,18 @@ public final class u62 extends ya9 {
         super.f();
         ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.x;
         if (this == chatAttachAlertPhotoLayout.S) {
-            j44 j44Var = chatAttachAlertPhotoLayout.T;
+            k44 k44Var = chatAttachAlertPhotoLayout.T;
             if ((b() == 1 && !chatAttachAlertPhotoLayout.b1 && chatAttachAlertPhotoLayout.f1 == null) || !chatAttachAlertPhotoLayout.H0) {
                 i = 0;
             } else {
                 i = 4;
             }
-            j44Var.setVisibility(i);
+            k44Var.setVisibility(i);
         }
     }
 
     @Override
-    public final void t(vc9 vc9Var, int i) {
+    public final void t(yc9 yc9Var, int i) {
         boolean z;
         boolean z2;
         boolean z3;
@@ -250,28 +250,28 @@ public final class u62 extends ya9 {
         ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.x;
         u62 u62Var = chatAttachAlertPhotoLayout.S;
         j22 j22Var = chatAttachAlertPhotoLayout.d;
-        int i2 = vc9Var.f;
-        View view = vc9Var.a;
+        int i2 = yc9Var.f;
+        View view = yc9Var.a;
         boolean z6 = this.d;
         int i3 = 0;
         if (i2 != 0) {
             if (i2 != 1) {
                 if (i2 != 3) {
                     if (i2 == 7) {
-                        ((jv4) view).setUseAnEmojiVisible(chatAttachAlertPhotoLayout.v1);
+                        ((kv4) view).setUseAnEmojiVisible(chatAttachAlertPhotoLayout.v1);
                         return;
                     }
                     return;
                 }
-                ec8 ec8Var = (ec8) view;
-                ec8Var.setItemSize(chatAttachAlertPhotoLayout.W0);
+                hc8 hc8Var = (hc8) view;
+                hc8Var.setItemSize(chatAttachAlertPhotoLayout.W0);
                 if (!z6 || !chatAttachAlertPhotoLayout.a1 || i != 0) {
                     i3 = 1;
                 }
-                ec8Var.setType(i3);
+                hc8Var.setType(i3);
                 return;
             }
-            ((dc8) view).setItemSize(chatAttachAlertPhotoLayout.W0);
+            ((gc8) view).setItemSize(chatAttachAlertPhotoLayout.W0);
             return;
         }
         if (this.f && i > chatAttachAlertPhotoLayout.Y0) {
@@ -283,23 +283,23 @@ public final class u62 extends ya9 {
         if (chatAttachAlertPhotoLayout.v1) {
             i--;
         }
-        jc8 jc8Var = (jc8) view;
+        mc8 mc8Var = (mc8) view;
         if (this == u62Var) {
-            jc8Var.setItemSize(chatAttachAlertPhotoLayout.W0);
+            mc8Var.setItemSize(chatAttachAlertPhotoLayout.W0);
         } else {
             if (chatAttachAlertPhotoLayout.L.o) {
                 z = true;
             } else {
                 z = false;
             }
-            jc8Var.setIsVertical(z);
+            mc8Var.setIsVertical(z);
         }
         if (j22Var.Z1 == 0 && !j22Var.c2 && !j22Var.I0) {
-            jc8Var.getCheckBox().setVisibility(0);
+            mc8Var.getCheckBox().setVisibility(0);
         } else {
-            jc8Var.getCheckBox().setVisibility(8);
+            mc8Var.getCheckBox().setVisibility(8);
         }
-        rr6 t0 = chatAttachAlertPhotoLayout.t0(i);
+        sr6 t0 = chatAttachAlertPhotoLayout.t0(i);
         if (t0 == null) {
             return;
         }
@@ -325,38 +325,38 @@ public final class u62 extends ya9 {
         } else {
             z5 = false;
         }
-        jc8Var.e(t0, z2, z3, z4, z5);
+        mc8Var.e(t0, z2, z3, z4, z5);
         if ((j22Var.k1 instanceof ov1) && j22Var.X2) {
-            jc8Var.c(ChatAttachAlertPhotoLayout.M1.indexOf(Integer.valueOf(i4)), hashMap.containsKey(Integer.valueOf(i4)), false);
+            mc8Var.c(ChatAttachAlertPhotoLayout.M1.indexOf(Integer.valueOf(i4)), hashMap.containsKey(Integer.valueOf(i4)), false);
         } else {
-            jc8Var.c(-1, hashMap.containsKey(Integer.valueOf(i4)), false);
+            mc8Var.c(-1, hashMap.containsKey(Integer.valueOf(i4)), false);
         }
         if (!chatAttachAlertPhotoLayout.I0 && t0.b) {
-            jc8Var.setAlpha(0.3f);
+            mc8Var.setAlpha(0.3f);
         } else if (!chatAttachAlertPhotoLayout.J0 && !t0.b) {
-            jc8Var.setAlpha(0.3f);
+            mc8Var.setAlpha(0.3f);
         } else {
-            jc8Var.setAlpha(1.0f);
+            mc8Var.setAlpha(1.0f);
         }
-        jc8Var.setUnderColor(j22Var.f4);
-        jc8Var.getImageView().setTag(Integer.valueOf(i));
-        jc8Var.setTag(Integer.valueOf(i));
+        mc8Var.setUnderColor(j22Var.f4);
+        mc8Var.getImageView().setTag(Integer.valueOf(i));
+        mc8Var.setTag(Integer.valueOf(i));
         int N = N(i);
         if (this == u62Var && (N == 0 || N == chatAttachAlertPhotoLayout.Y0 - 1)) {
-            jc8Var.setOutlineProvider(this.w);
-            jc8Var.setClipToOutline(true);
-            jc8Var.invalidateOutline();
+            mc8Var.setOutlineProvider(this.w);
+            mc8Var.setClipToOutline(true);
+            mc8Var.invalidateOutline();
             return;
         }
-        jc8Var.setClipToOutline(false);
-        jc8Var.setOutlineProvider(null);
+        mc8Var.setClipToOutline(false);
+        mc8Var.setOutlineProvider(null);
     }
 
     @Override
-    public final vc9 x(ViewGroup viewGroup, int i) {
+    public final yc9 x(ViewGroup viewGroup, int i) {
         ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.x;
         j22 j22Var = chatAttachAlertPhotoLayout.d;
-        vsb vsbVar = chatAttachAlertPhotoLayout.c;
+        ysb ysbVar = chatAttachAlertPhotoLayout.c;
         if (i != 0) {
             Context context = this.c;
             if (i != 1) {
@@ -370,70 +370,70 @@ public final class u62 extends ya9 {
                                     frameLayout.a = imageView;
                                     ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
                                     imageView.setScaleType(scaleType);
-                                    int i2 = zsb.aa;
+                                    int i2 = ctb.aa;
                                     PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-                                    xtb.s(imageView, i2, vsbVar, mode);
-                                    frameLayout.addView(imageView, rxe.d(44, 44.0f, 17, 5.0f, 0.0f, 0.0f, 27.0f));
+                                    aub.s(imageView, i2, ysbVar, mode);
+                                    frameLayout.addView(imageView, uxe.d(44, 44.0f, 17, 5.0f, 0.0f, 0.0f, 27.0f));
                                     ImageView imageView2 = new ImageView(context);
                                     frameLayout.b = imageView2;
                                     imageView2.setScaleType(scaleType);
-                                    xtb.s(imageView2, zsb.ba, vsbVar, mode);
-                                    frameLayout.addView(imageView2, rxe.d(44, 44.0f, 17, 5.0f, 0.0f, 0.0f, 27.0f));
+                                    aub.s(imageView2, ctb.ba, ysbVar, mode);
+                                    frameLayout.addView(imageView2, uxe.d(44, 44.0f, 17, 5.0f, 0.0f, 0.0f, 27.0f));
                                     TextView textView = new TextView(context);
                                     frameLayout.c = textView;
-                                    xtb.X(textView, zsb.ca, vsbVar);
+                                    aub.X(textView, ctb.ca, ysbVar);
                                     textView.setTextSize(1, 12.0f);
                                     textView.setGravity(17);
-                                    frameLayout.addView(textView, rxe.d(-2, -2.0f, 17, 5.0f, 13.0f, 5.0f, 0.0f));
+                                    frameLayout.addView(textView, uxe.d(-2, -2.0f, 17, 5.0f, 13.0f, 5.0f, 0.0f));
                                     frameLayout.d = gl.M(80.0f);
-                                    return new vc9(frameLayout);
+                                    return new yc9(frameLayout);
                                 }
                                 FrameLayout frameLayout2 = new FrameLayout(context);
-                                frameLayout2.setLayoutParams(new hc9(-1, gl.M(56.0f)));
-                                o51 o51Var = new o51(vsbVar, context, true);
+                                frameLayout2.setLayoutParams(new kc9(-1, gl.M(56.0f)));
+                                o51 o51Var = new o51(ysbVar, context, true);
                                 o51Var.setUseWrapContent(true);
                                 o51Var.f();
                                 o51Var.setPadding(gl.M(28.0f), 0, gl.M(28.0f), 0);
                                 SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("c");
                                 spannableStringBuilder.setSpan(new zn2(2131230930, 0), 0, 1, 33);
-                                spannableStringBuilder.append((CharSequence) "  ").append((CharSequence) ue6.M0(2131750434, null));
+                                spannableStringBuilder.append((CharSequence) "  ").append((CharSequence) ve6.M0(2131750434, null));
                                 o51Var.i(spannableStringBuilder, false, true);
-                                frameLayout2.addView(o51Var, rxe.d(-2, 44.0f, 81, 10.0f, 0.0f, 10.0f, 12.0f));
-                                return new vc9(frameLayout2);
+                                frameLayout2.addView(o51Var, uxe.d(-2, 44.0f, 81, 10.0f, 0.0f, 10.0f, 12.0f));
+                                return new yc9(frameLayout2);
                             }
-                            jv4 jv4Var = new jv4(context, j22Var.N2);
-                            jv4Var.setLayoutParams(new hc9(-1, gl.M(400.0f)));
-                            jv4Var.setGravity(17);
-                            jv4Var.isClickable();
-                            jv4Var.b.setOnClickListener(new ri3(new s52(chatAttachAlertPhotoLayout, (byte) 6), (byte) 21));
-                            jv4Var.a.setOnClickListener(new ri3(new s52(chatAttachAlertPhotoLayout, (byte) 7), (byte) 22));
-                            jv4Var.c.setOnClickListener(new pf3(jv4Var, new wf2(this, (byte) 18), (byte) 17));
-                            return new vc9(jv4Var);
+                            kv4 kv4Var = new kv4(context, j22Var.N2);
+                            kv4Var.setLayoutParams(new kc9(-1, gl.M(400.0f)));
+                            kv4Var.setGravity(17);
+                            kv4Var.isClickable();
+                            kv4Var.b.setOnClickListener(new ri3(new s52(chatAttachAlertPhotoLayout, (byte) 6), (byte) 21));
+                            kv4Var.a.setOnClickListener(new ri3(new s52(chatAttachAlertPhotoLayout, (byte) 7), (byte) 22));
+                            kv4Var.c.setOnClickListener(new pf3(kv4Var, new wf2(this, (byte) 18), (byte) 17));
+                            return new yc9(kv4Var);
                         }
-                        return new vc9(new View(context));
+                        return new yc9(new View(context));
                     }
                     j22Var.getClass();
-                    return new vc9(new t62(this, context));
+                    return new yc9(new t62(this, context));
                 }
-                return new vc9(new sb((byte) 5, context, this));
+                return new yc9(new sb((byte) 5, context, this));
             }
             ?? view = new View(context);
             view.setFocusable(true);
             view.a = gl.M(0.0f);
-            return new vc9(view);
+            return new yc9(view);
         }
         ArrayList arrayList = this.h;
         if (!arrayList.isEmpty()) {
-            ab9 ab9Var = (ab9) arrayList.get(0);
+            db9 db9Var = (db9) arrayList.get(0);
             arrayList.remove(0);
-            return ab9Var;
+            return db9Var;
         }
         return L();
     }
 
     @Override
-    public final void y(vc9 vc9Var) {
-        if (vc9Var.a instanceof dc8) {
+    public final void y(yc9 yc9Var) {
+        if (yc9Var.a instanceof gc8) {
             this.x.f0.j();
         }
     }

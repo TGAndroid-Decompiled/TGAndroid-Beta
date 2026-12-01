@@ -1,71 +1,57 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.os.Build;
-import android.view.WindowInsets;
-import android.view.WindowInsetsAnimation;
-import android.view.WindowInsetsAnimation$Callback;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-public final class j7d extends WindowInsetsAnimation$Callback {
-    public final z6d a;
-    public List b;
-    public ArrayList c;
-    public final HashMap d;
+import android.view.View;
+import android.view.animation.PathInterpolator;
+import java.util.Collections;
+public final class j7d implements ValueAnimator.AnimatorUpdateListener {
+    public final p7d a;
+    public final e8d b;
+    public final e8d c;
+    public final int d;
+    public final View e;
 
-    public j7d(z6d z6dVar) {
-        super(0);
-        this.d = new HashMap();
-        this.a = z6dVar;
+    public j7d(p7d p7dVar, e8d e8dVar, e8d e8dVar2, int i, View view) {
+        this.a = p7dVar;
+        this.b = e8dVar;
+        this.c = e8dVar2;
+        this.d = i;
+        this.e = view;
     }
 
-    public final m7d a(WindowInsetsAnimation windowInsetsAnimation) {
-        HashMap hashMap = this.d;
-        m7d m7dVar = (m7d) hashMap.get(windowInsetsAnimation);
-        if (m7dVar == null) {
-            m7dVar = new m7d(0, null, 0L);
-            if (Build.VERSION.SDK_INT >= 30) {
-                m7dVar.a = new k7d(windowInsetsAnimation);
-            }
-            hashMap.put(windowInsetsAnimation, m7dVar);
-        }
-        return m7dVar;
-    }
-
-    public final void onEnd(WindowInsetsAnimation windowInsetsAnimation) {
-        this.a.b(a(windowInsetsAnimation));
-        this.d.remove(windowInsetsAnimation);
-    }
-
-    public final void onPrepare(WindowInsetsAnimation windowInsetsAnimation) {
-        this.a.c(a(windowInsetsAnimation));
-    }
-
-    public final WindowInsets onProgress(WindowInsets windowInsets, List list) {
-        ArrayList arrayList = this.c;
-        if (arrayList == null) {
-            ArrayList arrayList2 = new ArrayList(list.size());
-            this.c = arrayList2;
-            this.b = DesugarCollections.unmodifiableList(arrayList2);
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        u7d q7dVar;
+        float animatedFraction = valueAnimator.getAnimatedFraction();
+        p7d p7dVar = this.a;
+        o7d o7dVar = p7dVar.a;
+        o7dVar.d(animatedFraction);
+        float b = o7dVar.b();
+        PathInterpolator pathInterpolator = l7d.e;
+        int i = Build.VERSION.SDK_INT;
+        e8d e8dVar = this.b;
+        if (i >= 34) {
+            q7dVar = new t7d(e8dVar);
+        } else if (i >= 30) {
+            q7dVar = new s7d(e8dVar);
+        } else if (i >= 29) {
+            q7dVar = new r7d(e8dVar);
         } else {
-            arrayList.clear();
+            q7dVar = new q7d(e8dVar);
         }
-        for (int size = list.size() - 1; size >= 0; size--) {
-            WindowInsetsAnimation windowInsetsAnimation = (WindowInsetsAnimation) list.get(size);
-            m7d a = a(windowInsetsAnimation);
-            a.a.d(windowInsetsAnimation.getFraction());
-            this.c.add(a);
+        for (int i2 = 1; i2 <= 512; i2 <<= 1) {
+            int i3 = this.d & i2;
+            b8d b8dVar = e8dVar.a;
+            if (i3 == 0) {
+                q7dVar.c(i2, b8dVar.f(i2));
+            } else {
+                lt5 f = b8dVar.f(i2);
+                lt5 f2 = this.c.a.f(i2);
+                float f3 = 1.0f - b;
+                q7dVar.c(i2, e8d.e(f, (int) (((f.a - f2.a) * f3) + 0.5d), (int) (((f.b - f2.b) * f3) + 0.5d), (int) (((f.c - f2.c) * f3) + 0.5d), (int) (((f.d - f2.d) * f3) + 0.5d)));
+            }
         }
-        b8d h = b8d.h(null, windowInsets);
-        this.a.d(h, this.b);
-        return h.g();
-    }
-
-    public final WindowInsetsAnimation.Bounds onStart(WindowInsetsAnimation windowInsetsAnimation, WindowInsetsAnimation.Bounds bounds) {
-        thb e = this.a.e(a(windowInsetsAnimation), new thb(bounds));
-        e.getClass();
-        ae3.d();
-        return ae3.a(((kt5) e.b).d(), ((kt5) e.c).d());
+        l7d.g(this.e, q7dVar.b(), Collections.singletonList(p7dVar));
     }
 }

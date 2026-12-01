@@ -1,19 +1,10 @@
 package defpackage;
+public final class sv6 {
+    public final byte[] a;
+    public final pd6 b;
 
-import android.net.Uri;
-import java.io.IOException;
-import java.util.Map;
-public final class sv6 extends IOException {
-    public final t83 a;
-    public final Uri b;
-    public final Map c;
-    public final long d;
-
-    public sv6(t83 t83Var, Uri uri, Map map, long j, Exception exc) {
-        super(exc);
-        this.a = t83Var;
-        this.b = uri;
-        this.c = map;
-        this.d = j;
+    public sv6(jl4 jl4Var) {
+        this.a = (byte[]) jl4Var.b;
+        this.b = (pd6) jl4Var.c;
     }
 }

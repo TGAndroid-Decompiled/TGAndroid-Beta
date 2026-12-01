@@ -1,17 +1,11 @@
 package defpackage;
-public final class vyd implements dv7 {
-    public static final vyd a = new Object();
-
-    static {
-        ksb.z(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, new jhd(1)), 2)), 3)));
+public abstract class vyd {
+    public void b() {
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public void c(rj0 rj0Var) {
+    }
+
+    public void a(int i, CharSequence charSequence) {
     }
 }

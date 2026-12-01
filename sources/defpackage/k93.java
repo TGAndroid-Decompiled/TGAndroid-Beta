@@ -1,5 +1,5 @@
 package defpackage;
-public final class k93 extends xkb implements gu4 {
+public final class k93 extends alb implements hu4 {
     public final byte a;
     public byte b;
     public final u93 c;
@@ -25,14 +25,14 @@ public final class k93 extends xkb implements gu4 {
     @Override
     public final Object invoke(Object obj, Object obj2) {
         byte b = this.a;
-        gec gecVar = gec.a;
+        jec jecVar = jec.a;
         yy2 yy2Var = (yy2) obj;
         dy2 dy2Var = (dy2) obj2;
         switch (b) {
             case 0:
-                return ((k93) create(yy2Var, dy2Var)).invokeSuspend(gecVar);
+                return ((k93) create(yy2Var, dy2Var)).invokeSuspend(jecVar);
             default:
-                return ((k93) create(yy2Var, dy2Var)).invokeSuspend(gecVar);
+                return ((k93) create(yy2Var, dy2Var)).invokeSuspend(jecVar);
         }
     }
 

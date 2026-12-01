@@ -18,9 +18,9 @@ public final class g23 extends c4 {
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
         parcel.getClass();
-        int r = u3f.r(parcel, 20293);
-        u3f.l(parcel, 1, this.a);
-        u3f.b(parcel, 2, this.b);
-        u3f.s(parcel, r);
+        int r = x3f.r(parcel, 20293);
+        x3f.l(parcel, 1, this.a);
+        x3f.b(parcel, 2, this.b);
+        x3f.s(parcel, r);
     }
 }

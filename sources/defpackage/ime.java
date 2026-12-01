@@ -1,30 +1,30 @@
 package defpackage;
+public enum ime implements kye {
+    UNRECOGNIZED(0),
+    CODE_128(1),
+    CODE_39(2),
+    CODE_93(3),
+    CODABAR(4),
+    DATA_MATRIX(5),
+    EAN_13(6),
+    EAN_8(7),
+    ITF(8),
+    QR_CODE(9),
+    UPC_A(10),
+    UPC_E(11),
+    PDF417(12),
+    AZTEC(13),
+    DATABAR(14),
+    TEZ_CODE(16);
+    
+    public final byte a;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class ime extends c4 {
-    public static final Parcelable.Creator<ime> CREATOR = new w8e((byte) 29);
-    public final String a;
-    public final String b;
-    public final float c;
-    public final int d;
-
-    public ime(float f, int i, String str, String str2) {
-        this.b = str2;
-        this.c = f;
-        this.a = str;
-        this.d = i;
+    ime(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = u3f.r(parcel, 20293);
-        u3f.l(parcel, 2, this.b);
-        u3f.q(parcel, 3, 4);
-        parcel.writeFloat(this.c);
-        u3f.l(parcel, 4, this.a);
-        u3f.q(parcel, 5, 4);
-        parcel.writeInt(this.d);
-        u3f.s(parcel, r);
+    public final String toString() {
+        return "<" + ime.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
     }
 }

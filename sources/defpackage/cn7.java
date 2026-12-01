@@ -1,98 +1,149 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.Arrays;
-import java.util.LinkedHashMap;
+import android.os.Looper;
 import java.util.Map;
-import java.util.Set;
-import java.util.concurrent.atomic.AtomicBoolean;
-public final class cn7 {
-    public final LinkedHashMap a;
-    public final xl6 b;
+public class cn7 {
+    public static final Object k = new Object();
+    public final Object a = new Object();
+    public final hx9 b = new hx9();
+    public int c = 0;
+    public boolean d;
+    public volatile Object e;
+    public volatile Object f;
+    public int g;
+    public boolean h;
+    public boolean i;
+    public final mv3 j;
 
-    public cn7(LinkedHashMap linkedHashMap, boolean z) {
-        this.a = linkedHashMap;
-        this.b = new xl6(z);
+    public cn7() {
+        Object obj = k;
+        this.f = obj;
+        this.j = new mv3(this, (byte) 23);
+        this.e = obj;
+        this.g = -1;
     }
 
-    public final Map a() {
-        w18 w18Var;
-        Set<Map.Entry> entrySet = this.a.entrySet();
-        int b = ao6.b(xm2.c(entrySet, 10));
-        if (b < 16) {
-            b = 16;
-        }
-        LinkedHashMap linkedHashMap = new LinkedHashMap(b);
-        for (Map.Entry entry : entrySet) {
-            Object value = entry.getValue();
-            if (value instanceof byte[]) {
-                byte[] bArr = (byte[]) value;
-                w18Var = new w18(entry.getKey(), Arrays.copyOf(bArr, bArr.length));
-            } else {
-                w18Var = new w18(entry.getKey(), entry.getValue());
-            }
-            linkedHashMap.put(w18Var.a, w18Var.b);
-        }
-        Map unmodifiableMap = DesugarCollections.unmodifiableMap(linkedHashMap);
-        unmodifiableMap.getClass();
-        return unmodifiableMap;
-    }
-
-    public final void b() {
-        if (!((AtomicBoolean) this.b.b).get()) {
+    public static void a(String str) {
+        wr.a().getClass();
+        if (Looper.getMainLooper().getThread() == Thread.currentThread()) {
             return;
         }
-        nmb.g("Do mutate preferences once returned to DataStore.");
+        qmb.g(sw6.o("Cannot invoke ", str, " on a background thread"));
     }
 
-    public final void c(mo8 mo8Var, Object obj) {
-        mo8Var.getClass();
-        d(mo8Var, obj);
-    }
-
-    public final void d(mo8 mo8Var, Object obj) {
-        mo8Var.getClass();
-        b();
-        LinkedHashMap linkedHashMap = this.a;
-        if (obj == null) {
-            b();
-            linkedHashMap.remove(mo8Var);
-        } else if (obj instanceof Set) {
-            Set unmodifiableSet = DesugarCollections.unmodifiableSet(vm2.m((Set) obj));
-            unmodifiableSet.getClass();
-            linkedHashMap.put(mo8Var, unmodifiableSet);
-        } else if (obj instanceof byte[]) {
-            byte[] bArr = (byte[]) obj;
-            linkedHashMap.put(mo8Var, Arrays.copyOf(bArr, bArr.length));
-        } else {
-            linkedHashMap.put(mo8Var, obj);
-        }
-    }
-
-    public final boolean equals(java.lang.Object r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cn7.equals(java.lang.Object):boolean");
-    }
-
-    public final int hashCode() {
-        int hashCode;
-        int i = 0;
-        for (Map.Entry entry : this.a.entrySet()) {
-            Object value = entry.getValue();
-            if (value instanceof byte[]) {
-                hashCode = Arrays.hashCode((byte[]) value);
-            } else {
-                hashCode = value.hashCode();
+    public final void b(yc6 yc6Var) {
+        if (yc6Var.b) {
+            if (!yc6Var.e()) {
+                yc6Var.a(false);
+                return;
             }
-            i += hashCode;
+            int i = yc6Var.c;
+            int i2 = this.g;
+            if (i >= i2) {
+                return;
+            }
+            yc6Var.c = i2;
+            yc6Var.a.C0(this.e);
         }
-        return i;
     }
 
-    public final String toString() {
-        return vm2.f(this.a.entrySet(), ",\n", "{\n", "\n}", we4.d, 24);
+    public final void c(yc6 yc6Var) {
+        if (this.h) {
+            this.i = true;
+            return;
+        }
+        this.h = true;
+        do {
+            this.i = false;
+            if (yc6Var != null) {
+                b(yc6Var);
+                yc6Var = null;
+            } else {
+                hx9 hx9Var = this.b;
+                fx9 fx9Var = new fx9(hx9Var);
+                hx9Var.c.put(fx9Var, Boolean.FALSE);
+                while (fx9Var.hasNext()) {
+                    b((yc6) ((Map.Entry) fx9Var.next()).getValue());
+                    if (this.i) {
+                        break;
+                    }
+                }
+            }
+        } while (this.i);
+        this.h = false;
     }
 
-    public cn7(boolean z) {
-        this(new LinkedHashMap(), z);
+    public final void d(l66 l66Var, jv7 jv7Var) {
+        Object obj;
+        a("observe");
+        if (l66Var.m().b != c66.a) {
+            xc6 xc6Var = new xc6(this, l66Var, jv7Var);
+            hx9 hx9Var = this.b;
+            ex9 h = hx9Var.h(jv7Var);
+            if (h != null) {
+                obj = h.b;
+            } else {
+                ex9 ex9Var = new ex9(jv7Var, xc6Var);
+                hx9Var.d++;
+                ex9 ex9Var2 = hx9Var.b;
+                if (ex9Var2 == null) {
+                    hx9Var.a = ex9Var;
+                    hx9Var.b = ex9Var;
+                } else {
+                    ex9Var2.c = ex9Var;
+                    ex9Var.d = ex9Var2;
+                    hx9Var.b = ex9Var;
+                }
+                obj = null;
+            }
+            yc6 yc6Var = (yc6) obj;
+            if (yc6Var != null) {
+                if (yc6Var.d(l66Var)) {
+                    return;
+                }
+                ue6.j("Cannot add the same observer with different lifecycles");
+                return;
+            }
+            l66Var.m().a(xc6Var);
+        }
+    }
+
+    public final void g(Object obj) {
+        boolean z;
+        synchronized (this.a) {
+            if (this.f == k) {
+                z = true;
+            } else {
+                z = false;
+            }
+            this.f = obj;
+        }
+        if (!z) {
+            return;
+        }
+        wr.a().b(this.j);
+    }
+
+    public void h(jv7 jv7Var) {
+        a("removeObserver");
+        yc6 yc6Var = (yc6) this.b.i(jv7Var);
+        if (yc6Var == null) {
+            return;
+        }
+        yc6Var.c();
+        yc6Var.a(false);
+    }
+
+    public final void i(Object obj) {
+        a("setValue");
+        this.g++;
+        this.e = obj;
+        c(null);
+    }
+
+    public void e() {
+    }
+
+    public void f() {
     }
 }

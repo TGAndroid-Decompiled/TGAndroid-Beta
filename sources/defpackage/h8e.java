@@ -1,8 +1,17 @@
 package defpackage;
-public abstract class h8e {
-    public static final omd a = new Object();
+public final class h8e implements gv7 {
+    public static final h8e a = new Object();
 
     static {
-        oke okeVar = oke.c;
+        nsb.z(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, new ogd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

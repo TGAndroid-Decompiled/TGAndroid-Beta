@@ -1,164 +1,95 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.RectF;
-import android.opengl.Matrix;
-import java.util.ArrayList;
-public final class lya {
-    public final mya a;
-    public dxa d;
-    public int f;
-    public byte g;
-    public float j;
-    public float k;
-    public final ArrayList b = new ArrayList();
-    public int c = 0;
-    public boolean e = false;
-    public final float[] h = new float[16];
-    public float[] i = new float[16];
-    public boolean l = false;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RadialGradient;
+import android.graphics.Shader;
+import android.graphics.drawable.ShapeDrawable;
+import android.graphics.drawable.shapes.OvalShape;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.tl.TL_stars;
+public final class lya extends FrameLayout {
+    public final ne0 a;
+    public final qya b;
+    public final hn c;
+    public TL_stars.starGiftAttributeBackdrop d;
+    public TL_stars.starGiftAttributePattern e;
+    public float f;
 
-    public lya(mya myaVar) {
-        this.a = myaVar;
+    public lya(Context context) {
+        super(context);
+        ne0 ne0Var = new ne0(context);
+        this.a = ne0Var;
+        ne0Var.setRoundRadius(gl.M(13.0f));
+        addView(ne0Var, uxe.d(26, 26.0f, 49, 0.0f, 11.33f, 0.0f, 0.0f));
+        qya qyaVar = new qya(context);
+        this.b = qyaVar;
+        qyaVar.e = gl.M(18.0f);
+        qyaVar.a.setStrokeWidth(gl.M(3.0f));
+        addView(qyaVar, uxe.d(48, 48.0f, 49, 0.0f, 0.66f, 0.0f, 0.0f));
+        hn hnVar = new hn(context, false, false, false);
+        this.c = hnVar;
+        hnVar.setTypeface(gl.o());
+        hnVar.setGravity(17);
+        hnVar.setTextSize(gl.M(12.0f));
+        hnVar.setTextColor(-1);
+        addView(hnVar, uxe.d(-1, 14.0f, 48, 0.0f, 39.0f, 0.0f, 0.0f));
+        c(false, 0.0f);
+        f4f.a(this);
     }
 
-    public final void a(int i) {
-        this.b.add(new kya(3, 0.0f, 0.0f, i, -1, 0.0f, null, null));
+    public final void a(TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop) {
+        this.d = stargiftattributebackdrop;
+        this.e = null;
+        ne0 ne0Var = this.a;
+        ne0Var.setScaleX(1.0f);
+        ne0Var.setScaleY(1.0f);
+        if (stargiftattributebackdrop != null) {
+            ne0Var.setAlpha(1.0f);
+            OvalShape ovalShape = new OvalShape();
+            ovalShape.resize(gl.M(26.0f), gl.M(26.0f));
+            ShapeDrawable shapeDrawable = new ShapeDrawable(ovalShape);
+            shapeDrawable.setIntrinsicWidth(gl.M(26.0f));
+            shapeDrawable.setIntrinsicHeight(gl.M(26.0f));
+            shapeDrawable.getPaint().setShader(new RadialGradient(gl.M(13.0f), gl.M(13.0f), gl.M(13.0f), new int[]{stargiftattributebackdrop.center_color | (-16777216), stargiftattributebackdrop.edge_color | (-16777216)}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
+            ne0Var.setImageDrawable(shapeDrawable);
+            return;
+        }
+        ne0Var.setAlpha(1.0f);
+        ne0Var.setImageDrawable(ctb.K(gl.M(26.0f), ctb.p1(0.25f, -1)));
     }
 
-    public final void b() {
-        dxa dxaVar;
-        boolean z = this.e;
-        mya myaVar = this.a;
+    public final void b(TL_stars.starGiftAttributePattern stargiftattributepattern) {
+        this.d = null;
+        this.e = stargiftattributepattern;
+        ne0 ne0Var = this.a;
+        if (stargiftattributepattern == null) {
+            ne0Var.setAlpha(0.25f);
+            ne0Var.setScaleX(0.75f);
+            ne0Var.setScaleY(0.75f);
+            ne0Var.setTranslationY(0.0f);
+            ne0Var.setAnimatedEmojiDrawable(null);
+            ne0Var.setImageResource(2131231979);
+            return;
+        }
+        ne0Var.setAlpha(1.0f);
+        ne0Var.setScaleX(0.95f);
+        ne0Var.setScaleY(0.95f);
+        ne0Var.setTranslationY(gl.M(2.0f));
+        vl l = vl.l(bgc.t0, 9, stargiftattributepattern.document);
+        l.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        ne0Var.setAnimatedEmojiDrawable(l);
+    }
+
+    public final void c(boolean z, float f) {
+        this.f = f;
+        qya qyaVar = this.b;
+        qyaVar.d = f;
         if (!z) {
-            int i = this.c;
-            ArrayList arrayList = this.b;
-            if (i < arrayList.size()) {
-                kya kyaVar = (kya) arrayList.get(this.c);
-                boolean z2 = true;
-                this.c++;
-                int i2 = kyaVar.a;
-                int i3 = kyaVar.e;
-                float f = kyaVar.b;
-                byte b = kyaVar.d;
-                int F = vo8.F(i2);
-                if (F != 0) {
-                    if (F != 1) {
-                        if (F != 2) {
-                            if (F != 3) {
-                                if (F != 4) {
-                                    if (F == 5) {
-                                        if (f <= 0.0f) {
-                                            z2 = false;
-                                        }
-                                        myaVar.f = z2;
-                                        b();
-                                        return;
-                                    }
-                                    return;
-                                }
-                                this.l = true;
-                                qya qyaVar = kyaVar.g;
-                                int i4 = mya.K;
-                                ValueAnimator valueAnimator = myaVar.H;
-                                if (valueAnimator != null) {
-                                    valueAnimator.cancel();
-                                    myaVar.H = null;
-                                }
-                                RectF rectF = new RectF();
-                                rectF.left = qyaVar.getX() - myaVar.getX();
-                                rectF.top = qyaVar.getY() - myaVar.getY();
-                                rectF.right = rectF.left + qyaVar.getWidth();
-                                rectF.bottom = rectF.top + qyaVar.getHeight();
-                                gl.C2(qyaVar);
-                                int childCount = myaVar.getChildCount();
-                                myaVar.addView(qyaVar, rxe.e(64, 64, 17));
-                                myaVar.w.add(Integer.valueOf(i3));
-                                myaVar.x.put(Integer.valueOf(childCount), Integer.valueOf(i3));
-                                myaVar.y.put(Integer.valueOf(childCount), rectF);
-                                myaVar.G = childCount;
-                                myaVar.F = 0.0f;
-                                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                                myaVar.H = ofFloat;
-                                ofFloat.addUpdateListener(new jia(myaVar, (byte) 8));
-                                myaVar.H.addListener(new va9(myaVar, (byte) 20));
-                                myaVar.H.setDuration(b << 4);
-                                myaVar.H.setInterpolator(q53.h);
-                                myaVar.H.start();
-                                return;
-                            }
-                            System.arraycopy(myaVar.c, 0, this.h, 0, 16);
-                            float f2 = kyaVar.f;
-                            float[] fArr = new float[16];
-                            Matrix.setIdentityM(fArr, 0);
-                            if (f2 != 0.0f) {
-                                Matrix.rotateM(fArr, 0, -f2, 0.0f, 0.0f, 1.0f);
-                            }
-                            if (i3 != 0) {
-                                if (i3 != 1) {
-                                    if (i3 != 2) {
-                                        if (i3 != 3) {
-                                            if (i3 == 4) {
-                                                Matrix.rotateM(fArr, 0, 180.0f, 0.0f, 1.0f, 0.0f);
-                                            }
-                                        } else {
-                                            Matrix.rotateM(fArr, 0, -90.0f, 1.0f, 0.0f, 0.0f);
-                                        }
-                                    } else {
-                                        Matrix.rotateM(fArr, 0, 90.0f, 1.0f, 0.0f, 0.0f);
-                                    }
-                                } else {
-                                    Matrix.rotateM(fArr, 0, -90.0f, 0.0f, 1.0f, 0.0f);
-                                }
-                            } else {
-                                Matrix.rotateM(fArr, 0, 90.0f, 0.0f, 1.0f, 0.0f);
-                            }
-                            this.i = fArr;
-                            this.g = b;
-                            this.f = b;
-                            this.j = myaVar.d;
-                            this.k = myaVar.e;
-                            return;
-                        }
-                        this.f = b;
-                        this.g = b;
-                        return;
-                    }
-                    myaVar.d = (kyaVar.c * 0.01f) + myaVar.d;
-                    myaVar.e = (f * 0.01f) + myaVar.e;
-                    this.f = 1;
-                    this.g = (byte) 1;
-                    return;
-                }
-                n79 n79Var = kyaVar.h;
-                if (n79Var != null) {
-                    n79Var.run();
-                }
-                b();
-                return;
-            }
+            qyaVar.b.e(true, f);
         }
-        myaVar.I = null;
-        if (!this.e && (dxaVar = this.d) != null) {
-            dxaVar.run();
-        }
-    }
-
-    public final void c(float f, float f2) {
-        this.b.add(new kya(2, f, f2, 0, -1, 0.0f, null, null));
-    }
-
-    public final void d(boolean z) {
-        float f;
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = -1.0f;
-        }
-        this.b.add(new kya(6, f, 0.0f, 0, -1, 0.0f, null, null));
-    }
-
-    public final void e(qya qyaVar, int i, float f) {
-        this.b.add(new kya(5, 0.0f, 0.0f, 32, i, f, qyaVar, null));
+        qyaVar.invalidate();
+        this.c.c(Math.round(f * 100.0f) + "%", z, true);
     }
 }

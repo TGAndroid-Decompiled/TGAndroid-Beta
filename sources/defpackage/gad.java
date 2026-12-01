@@ -1,21 +1,21 @@
 package defpackage;
 
-import android.util.Log;
-public final class gad {
-    static {
-        String[] strArr = {"TestSessionManager"};
-        if (strArr.length != 0) {
-            StringBuilder sb = new StringBuilder();
-            sb.append('[');
-            for (String str : strArr) {
-                if (sb.length() > 1) {
-                    sb.append(",");
-                }
-                sb.append(str);
-            }
-            sb.append("] ");
-        }
-        for (int i = 2; i <= 7 && !Log.isLoggable("fpnvsdk", i); i++) {
-        }
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class gad extends c4 {
+    public static final Parcelable.Creator<gad> CREATOR = new q07((byte) 21);
+    public final String a;
+
+    public gad(String str) {
+        str.getClass();
+        this.a = str;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = x3f.r(parcel, 20293);
+        x3f.l(parcel, 1, this.a);
+        x3f.s(parcel, r);
     }
 }

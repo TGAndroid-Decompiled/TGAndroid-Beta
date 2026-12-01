@@ -18,7 +18,7 @@ public final class dq1 implements View.OnTouchListener {
 
     @Override
     public final boolean onTouch(View view, MotionEvent motionEvent) {
-        mb5 mb5Var;
+        nb5 nb5Var;
         byte b = this.a;
         Object obj = this.d;
         int[] iArr = this.b;
@@ -44,8 +44,8 @@ public final class dq1 implements View.OnTouchListener {
             default:
                 jc5 jc5Var = (jc5) obj;
                 if (motionEvent.getActionMasked() == 0) {
-                    mb5 mb5Var2 = jc5Var.Q4;
-                    if (mb5Var2 != null && mb5Var2.isShowing()) {
+                    nb5 nb5Var2 = jc5Var.Q4;
+                    if (nb5Var2 != null && nb5Var2.isShowing()) {
                         View contentView2 = jc5Var.Q4.getContentView();
                         contentView2.getLocationInWindow(iArr);
                         int i2 = iArr[0];
@@ -54,7 +54,7 @@ public final class dq1 implements View.OnTouchListener {
                             jc5Var.Q4.dismiss();
                         }
                     }
-                } else if (motionEvent.getActionMasked() == 4 && (mb5Var = jc5Var.Q4) != null && mb5Var.isShowing()) {
+                } else if (motionEvent.getActionMasked() == 4 && (nb5Var = jc5Var.Q4) != null && nb5Var.isShowing()) {
                     jc5Var.Q4.dismiss();
                 }
                 return false;

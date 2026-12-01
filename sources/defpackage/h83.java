@@ -31,7 +31,7 @@ public final class h83 implements Runnable {
                 DataSettingsActivity dataSettingsActivity2 = this.b;
                 h83 h83Var = new h83(dataSettingsActivity2, (byte) 1);
                 gl.e3(h83Var, 100L);
-                l71.c0(new p9c(dataSettingsActivity2, h83Var, System.currentTimeMillis(), (byte) 1));
+                l71.c0(new s9c(dataSettingsActivity2, h83Var, System.currentTimeMillis(), (byte) 1));
                 return;
         }
     }

@@ -1,62 +1,175 @@
 package defpackage;
-public final class jf6 implements Runnable {
-    public final byte a;
-    public final ag6 b;
 
-    public jf6(ag6 ag6Var, byte b) {
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.content.Intent;
+import android.graphics.PorterDuff;
+import android.location.Location;
+import android.net.Uri;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.ImageView;
+import org.telegram.messenger.a;
+public final class jf6 implements an5, qm5, ed, cn5, yg0 {
+    public final byte a;
+    public final bg6 b;
+
+    public jf6(bg6 bg6Var, byte b) {
         this.a = b;
-        this.b = ag6Var;
+        this.b = bg6Var;
     }
 
     @Override
-    public final void run() {
+    public final boolean a(MotionEvent motionEvent, q35 q35Var) {
+        MotionEvent motionEvent2;
+        Location location;
         byte b = this.a;
-        ag6 ag6Var = this.b;
+        bg6 bg6Var = this.b;
         switch (b) {
             case 0:
-                ag6Var.t0();
-                return;
-            case 1:
-                sm5 sm5Var = ag6Var.G;
-                if (sm5Var != null) {
-                    ag6Var.F.h(sm5Var);
-                    ag6Var.G = null;
-                    return;
+                bg6Var.C0();
+                if (bg6Var.K != 0.0f) {
+                    motionEvent = MotionEvent.obtain(motionEvent);
+                    motionEvent.offsetLocation(0.0f, (-bg6Var.K) / 2.0f);
+                    motionEvent2 = motionEvent;
+                } else {
+                    motionEvent2 = null;
                 }
-                return;
-            case 2:
-                ag6Var.w0();
-                return;
-            case 3:
-                ag6Var.getLocationController().o(0, ag6Var.m0, true);
-                ag6Var.y = false;
-                return;
-            case 4:
-                m35 m35Var = ag6Var.F;
-                if (m35Var != null) {
-                    m35Var.n(gl.M(70.0f), 0, gl.M(70.0f), ag6Var.n0());
+                boolean booleanValue = q35Var.a(motionEvent).booleanValue();
+                if (motionEvent2 != null) {
+                    motionEvent2.recycle();
                 }
-                if (!ag6Var.O.getRadiusSet()) {
-                    double d = ag6Var.M;
-                    int i = (d > 0.0d ? 1 : (d == 0.0d ? 0 : -1));
-                    jl4 jl4Var = ag6Var.L;
-                    if (i > 0) {
-                        jl4Var.C(d);
-                    } else if (jl4Var != null) {
-                        jl4Var.z();
-                        ag6Var.L = null;
+                return booleanValue;
+            default:
+                if (bg6Var.J0 == null && bg6Var.H0 == null) {
+                    if (motionEvent.getAction() == 0) {
+                        AnimatorSet animatorSet = bg6Var.s0;
+                        if (animatorSet != null) {
+                            animatorSet.cancel();
+                        }
+                        AnimatorSet animatorSet2 = new AnimatorSet();
+                        bg6Var.s0 = animatorSet2;
+                        animatorSet2.setDuration(200L);
+                        bg6Var.s0.playTogether(ObjectAnimator.ofFloat(bg6Var.U, View.TRANSLATION_Y, bg6Var.B0 - gl.M(10.0f)));
+                        bg6Var.s0.start();
+                    } else if (motionEvent.getAction() == 1) {
+                        AnimatorSet animatorSet3 = bg6Var.s0;
+                        if (animatorSet3 != null) {
+                            animatorSet3.cancel();
+                        }
+                        bg6Var.K = 0.0f;
+                        AnimatorSet animatorSet4 = new AnimatorSet();
+                        bg6Var.s0 = animatorSet4;
+                        animatorSet4.setDuration(200L);
+                        bg6Var.s0.playTogether(ObjectAnimator.ofFloat(bg6Var.U, View.TRANSLATION_Y, bg6Var.B0));
+                        bg6Var.s0.start();
+                        bg6Var.Q.H();
+                    }
+                    if (motionEvent.getAction() == 2) {
+                        if (!bg6Var.K0) {
+                            ImageView imageView = bg6Var.a;
+                            int i = ctb.lj;
+                            aub.s(imageView, i, bg6Var.getResourceProvider(), PorterDuff.Mode.MULTIPLY);
+                            bg6Var.a.setTag(Integer.valueOf(i));
+                            bg6Var.K0 = true;
+                        }
+                        n35 n35Var = bg6Var.F;
+                        if (n35Var != null && (location = bg6Var.A0) != null) {
+                            location.setLatitude(((bn5) n35Var.d().b).a);
+                            bg6Var.A0.setLongitude(((bn5) bg6Var.F.d().b).b);
+                        }
+                        bg6Var.Q.L(bg6Var.A0);
                     }
                 }
-                ag6Var.O = null;
-                return;
-            case 5:
-                ag6Var.C0();
-                return;
-            case 6:
-                ag6Var.C0();
+                return q35Var.a(motionEvent).booleanValue();
+        }
+    }
+
+    @Override
+    public final void b() {
+        bg6 bg6Var = this.b;
+        bg6Var.w0 = false;
+        bg6Var.N0();
+    }
+
+    @Override
+    public final void c(int i) {
+        View childAt;
+        yc9 U;
+        int M;
+        bg6 bg6Var = this.b;
+        byte b = bg6Var.N0;
+        if (i == 1) {
+            bg6Var.q0 = -1L;
+            if (bg6Var.r0) {
+                bg6Var.r0 = false;
+                bg6Var.Q0();
+            }
+            if (!bg6Var.N) {
+                if ((b == 0 || b == 1) && bg6Var.R.getChildCount() > 0 && (childAt = bg6Var.R.getChildAt(0)) != null) {
+                    eu euVar = bg6Var.R;
+                    View G = euVar.G(childAt);
+                    if (G == null) {
+                        U = null;
+                    } else {
+                        U = euVar.U(G);
+                    }
+                    if (U != null && U.b() == 0) {
+                        if (b == 0) {
+                            M = 0;
+                        } else {
+                            M = gl.M(66.0f);
+                        }
+                        int top = childAt.getTop();
+                        if (top < (-M)) {
+                            m16 d = bg6Var.F.d();
+                            bg6Var.I = ((q9f) a.j()).newCameraUpdateLatLngZoom((bn5) d.b, d.c);
+                            bg6Var.R.A0(0, top + M, null);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @Override
+    public final void onLocationChanged(Location location) {
+        if (location == null) {
+            return;
+        }
+        bg6 bg6Var = this.b;
+        bg6Var.D0(location);
+        bg6Var.getLocationController().n(location, bg6Var.l0);
+        bg6Var.l0 = false;
+    }
+
+    @Override
+    public final void r(hd hdVar, int i) {
+        byte b = this.a;
+        bg6 bg6Var = this.b;
+        switch (b) {
+            case 4:
+                if (bg6Var.getParentActivity() != null) {
+                    try {
+                        Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                        intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+                        bg6Var.getParentActivity().startActivity(intent);
+                        return;
+                    } catch (Exception e) {
+                        ae4.g(e, true);
+                        return;
+                    }
+                }
                 return;
             default:
-                gl.d3(new jf6(ag6Var, (byte) 1));
+                if (bg6Var.getParentActivity() != null) {
+                    try {
+                        bg6Var.getParentActivity().startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
+                        return;
+                    } catch (Exception unused) {
+                        return;
+                    }
+                }
                 return;
         }
     }

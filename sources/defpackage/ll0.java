@@ -70,8 +70,8 @@ public final class ll0 extends Drawable {
             double d2 = d / ((1.0d - d) * 6.0d);
             double d3 = 1.0d + d2;
             double sqrt = ((-d3) + Math.sqrt((d3 * d3) - (((-d2) * 4.0d) * (-d)))) / ((-2.0d) * d2);
-            int b = xye.b((int) (d2 * sqrt * 255.0d), 0, 255);
-            int b2 = xye.b((int) (sqrt * 255.0d), 0, 255);
+            int b = aze.b((int) (d2 * sqrt * 255.0d), 0, 255);
+            int b2 = aze.b((int) (sqrt * 255.0d), 0, 255);
             if (b2 > 0 && this.c != null) {
                 Paint paint = this.a;
                 paint.setAlpha(b2);

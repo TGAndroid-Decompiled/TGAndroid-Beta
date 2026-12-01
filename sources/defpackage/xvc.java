@@ -1,220 +1,117 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.app.ActivityManager;
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.text.style.ForegroundColorSpan;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.ShapeDrawable;
 import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
 import android.widget.TextView;
-public final class xvc extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public final FrameLayout c;
-    public final FrameLayout d;
-    public final FrameLayout e;
-    public uv2 f;
-    public boolean h;
-    public boolean n;
-    public ValueAnimator r;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+public final class xvc extends FrameLayout implements vsb {
+    public final ysb a;
+    public final x0 b;
+    public final TextView[] c;
+    public int d;
+    public boolean e;
+    public final lm f;
+    public final Paint h;
 
-    public xvc(Context context, String str) {
+    public xvc(Context context, CharSequence[] charSequenceArr, km9 km9Var, ysb ysbVar) {
         super(context);
-        float f;
-        char c;
-        ActivityManager activityManager;
-        addView(new pvc(context, str), rxe.e(-1, -1, 17));
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.c = frameLayout;
-        frameLayout.setBackground(zsb.b0(gl.M(20.0f), -1));
-        frameLayout.setCameraDistance(gl.M(8000.0f));
-        addView(frameLayout, rxe.d(212, 244.0f, 49, 0.0f, 22.0f, 0.0f, 0.0f));
-        FrameLayout frameLayout2 = new FrameLayout(context);
-        this.d = frameLayout2;
-        frameLayout.addView(frameLayout2, rxe.c(-1.0f, -1));
-        FrameLayout frameLayout3 = new FrameLayout(context);
-        frameLayout2.addView(frameLayout3, rxe.d(164, 164.0f, 49, 0.0f, 24.0f, 0.0f, 0.0f));
-        f39 c2 = g39.c("ton://transfer/".concat(str), 768, y54.H, 1.0f, new ColorDrawable(0));
-        frameLayout3.addView(new un4(context, c2), rxe.c(-1.0f, -1));
-        if (c2 == null) {
-            f = 0.0f;
-        } else {
-            f = c2.k / c2.b;
-        }
-        if (f > 0.0f) {
-            if (sja.o() != 0 && !mb6.f() && (activityManager = (ActivityManager) context.getSystemService("activity")) != null && activityManager.getDeviceConfigurationInfo().reqGlEsVersion >= 196608) {
-                int round = Math.round(f * 164.0f * 1.35f);
-                frameLayout3.addView(new qyc(context), rxe.e(round, round, 17));
+        int i;
+        this.d = 0;
+        this.e = false;
+        this.h = new Paint(1);
+        this.a = ysbVar;
+        x0 x0Var = new x0(this, context, ysbVar);
+        this.b = x0Var;
+        this.f = new lm(new wvc(this, (byte) 0), 420L, q53.h);
+        x0Var.setOrientation(0);
+        x0Var.setPadding(gl.M(3.0f), gl.M(3.0f), gl.M(3.0f), gl.M(3.0f));
+        this.c = new TextView[charSequenceArr.length];
+        for (int i2 = 0; i2 < charSequenceArr.length; i2++) {
+            TextView textView = new TextView(context);
+            textView.setPadding(gl.M(12.0f), gl.M(6.0f), gl.M(12.0f), gl.M(6.0f));
+            textView.setTypeface(gl.o());
+            textView.setTextSize(1, 14.0f);
+            textView.setText(charSequenceArr[i2]);
+            textView.setOnClickListener(new zd(this, km9Var, i2, (byte) 21));
+            f4f.a(textView);
+            x0 x0Var2 = this.b;
+            if (i2 == 0) {
+                i = 0;
             } else {
-                ImageView imageView = new ImageView(context);
-                imageView.setScaleType(ImageView.ScaleType.FIT_XY);
-                imageView.setImageResource(2131231964);
-                int round2 = Math.round(f * 164.0f);
-                frameLayout3.addView(imageView, rxe.e(round2, round2, 17));
+                i = 3;
             }
+            x0Var2.addView(textView, uxe.q(-2, -2, 0.0f, 19, i, 0, 0, 0));
+            this.c[i2] = textView;
         }
-        TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setText(ue6.M0(2131742795, null));
-        textView.setTextColor(-15556886);
-        textView.setTextSize(1, 14.0f);
-        textView.setGravity(17);
-        textView.setCompoundDrawablePadding(gl.M(4.0f));
-        textView.setTypeface(gl.o1("fonts/rmedium.ttf"));
-        textView.setPadding(gl.M(10.0f), 0, gl.M(12.0f), 0);
-        int M = gl.M(18.0f);
-        textView.setBackground(zsb.i0(M, M, M, M, -984578, -1903620, -1903620));
-        Drawable e = m00.e(context, 2131232841);
-        e.setColorFilter(new PorterDuffColorFilter(-15556886, PorterDuff.Mode.SRC_IN));
-        e.setBounds(0, 0, gl.M(14.0f), gl.M(14.0f));
-        textView.setCompoundDrawables(e, null, null, null);
-        c4f.a(textView);
-        frameLayout2.addView(textView, rxe.d(-2, 28.0f, 49, 0.0f, 202.0f, 0.0f, 0.0f));
-        FrameLayout frameLayout4 = new FrameLayout(context);
-        this.e = frameLayout4;
-        frameLayout4.setVisibility(4);
-        frameLayout4.setRotationY(180.0f);
-        frameLayout.addView(frameLayout4, rxe.c(-1.0f, -1));
-        TextView textView2 = new TextView(context);
-        String replace = str.replace(" ", "");
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        int i = 0;
-        int i2 = 0;
-        while (i < replace.length()) {
-            if (i2 > 0) {
-                if (i2 % 3 == 0) {
-                    c = '\n';
-                } else {
-                    c = ' ';
-                }
-                spannableStringBuilder.append(c);
-            }
-            int length = spannableStringBuilder.length();
-            int i3 = i + 4;
-            spannableStringBuilder.append((CharSequence) replace, i, Math.min(i3, replace.length()));
-            if ((i2 & 1) != 0) {
-                spannableStringBuilder.setSpan(new ForegroundColorSpan(-7434605), length, spannableStringBuilder.length(), 33);
-            }
-            i2++;
-            i = i3;
-        }
-        textView2.setText(spannableStringBuilder);
-        textView2.setTextColor(-16777216);
-        textView2.setTextSize(1, 18.0f);
-        textView2.setTypeface(zvc.r0(context));
-        textView2.setGravity(17);
-        textView2.setIncludeFontPadding(false);
-        textView2.setMaxLines(4);
-        textView2.setLineSpacing(0.0f, 1.0f);
-        TextView l = vo8.l(this.e, textView2, rxe.d(-1, 112.0f, 55, 8.0f, 32.0f, 8.0f, 0.0f), context);
-        l.setText(ue6.M0(2131742843, null));
-        l.setTextColor(-15556886);
-        l.setTextSize(1, 14.0f);
-        l.setTypeface(gl.o1("fonts/rmedium.ttf"));
-        l.setGravity(17);
-        l.setCompoundDrawablePadding(gl.M(3.0f));
-        Drawable mutate = context.getResources().getDrawable(2131232406).mutate();
-        mutate.setColorFilter(new PorterDuffColorFilter(-15556886, PorterDuff.Mode.SRC_IN));
-        mutate.setBounds(0, 0, gl.M(16.0f), gl.M(16.0f));
-        l.setCompoundDrawables(mutate, null, null, null);
-        TextView l2 = vo8.l(this.e, l, rxe.d(-2, 28.0f, 49, 0.0f, 149.0f, 0.0f, 0.0f), context);
-        this.b = l2;
-        l2.setText(ue6.M0(2131742636, null));
-        l2.setTextColor(-15556886);
-        l2.setTextSize(1, 14.0f);
-        l2.setTypeface(gl.o1("fonts/rmedium.ttf"));
-        l2.setGravity(17);
-        l2.setPadding(gl.M(12.0f), 0, gl.M(12.0f), 0);
-        int M2 = gl.M(18.0f);
-        l2.setBackground(zsb.i0(M2, M2, M2, M2, -984578, -1903620, -1903620));
-        c4f.a(l2);
-        this.e.addView(l2, rxe.d(-2, 28.0f, 49, 0.0f, 202.0f, 0.0f, 0.0f));
-        View.OnClickListener onClickListener = new View.OnClickListener(this) {
-            public final xvc b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                xvc xvcVar = this.b;
-                switch (b) {
-                    case 0:
-                        if (!xvcVar.h && !xvcVar.n) {
-                            uv2 uv2Var = xvcVar.f;
-                            if (uv2Var != null) {
-                                uv2Var.run();
-                            }
-                            xvcVar.a(true);
-                            return;
-                        }
-                        return;
-                    default:
-                        xvcVar.a(false);
-                        return;
-                }
-            }
-        };
-        frameLayout3.setOnClickListener(onClickListener);
-        this.a.setOnClickListener(onClickListener);
-        l2.setOnClickListener(new View.OnClickListener(this) {
-            public final xvc b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                xvc xvcVar = this.b;
-                switch (b) {
-                    case 0:
-                        if (!xvcVar.h && !xvcVar.n) {
-                            uv2 uv2Var = xvcVar.f;
-                            if (uv2Var != null) {
-                                uv2Var.run();
-                            }
-                            xvcVar.a(true);
-                            return;
-                        }
-                        return;
-                    default:
-                        xvcVar.a(false);
-                        return;
-                }
-            }
-        });
+        addView(this.b, uxe.e(-2, -2, 17));
+        updateColors();
     }
 
-    public final void a(boolean z) {
-        float f;
-        if (this.h != z && !this.n) {
-            this.n = true;
-            this.h = z;
-            FrameLayout frameLayout = this.c;
-            frameLayout.setLayerType(2, null);
-            float rotationY = frameLayout.getRotationY();
-            if (z) {
-                f = 180.0f;
+    public final void a() {
+        int i = 0;
+        float e = this.f.e(false, this.d);
+        while (true) {
+            TextView[] textViewArr = this.c;
+            if (i < textViewArr.length) {
+                float l = Utilities.l(1.0f - Math.abs(e - i));
+                TextView textView = textViewArr[i];
+                int i2 = ctb.z6;
+                ysb ysbVar = this.a;
+                textView.setTextColor(yn2.f(l, ctb.v0(i2, ysbVar), ctb.v0(ctb.Fi, ysbVar)));
+                i++;
             } else {
-                f = 0.0f;
+                this.b.invalidate();
+                return;
             }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(rotationY, f);
-            this.r = ofFloat;
-            ofFloat.setDuration(420L);
-            this.r.setInterpolator(q53.h);
-            this.r.addUpdateListener(new v1c(this, (byte) 15));
-            this.r.addListener(new neb(this, (byte) 28));
-            this.r.start();
         }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(ctb.z6));
+        hashSet.add(Integer.valueOf(ctb.Fi));
+        hashSet.add(Integer.valueOf(ctb.d6));
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        x0 x0Var;
+        if (this.e && view == (x0Var = this.b)) {
+            float O = gl.O(1.67f);
+            float O2 = gl.O(0.67f);
+            Paint paint = this.h;
+            paint.setShadowLayer(O, 0.0f, O2, 520093696);
+            paint.setColor(ctb.v0(ctb.d6, this.a));
+            RectF rectF = gl.P;
+            rectF.set(x0Var.getX(), x0Var.getY(), x0Var.getX() + x0Var.getWidth(), x0Var.getY() + x0Var.getHeight());
+            canvas.drawRoundRect(rectF, gl.M(18.0f), gl.M(18.0f), paint);
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    public void setSelected(int i) {
+        if (this.d == i) {
+            return;
+        }
+        this.d = i;
+        a();
+    }
+
+    @Override
+    public final void updateColors() {
+        ShapeDrawable b0;
+        a();
+        if (this.e) {
+            b0 = null;
+        } else {
+            b0 = ctb.b0(gl.M(18.0f), ctb.v0(ctb.d6, this.a));
+        }
+        this.b.setBackground(b0);
     }
 }

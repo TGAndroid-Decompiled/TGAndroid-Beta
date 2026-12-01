@@ -1,31 +1,29 @@
 package defpackage;
 public final class yc4 implements Runnable {
     public final byte a;
-    public final dd4 b;
+    public final fd4 b;
+    public final ed4 c;
 
-    public yc4(dd4 dd4Var, byte b) {
+    public yc4(fd4 fd4Var, ed4 ed4Var, byte b) {
         this.a = b;
-        this.b = dd4Var;
+        this.b = fd4Var;
+        this.c = ed4Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        dd4 dd4Var = this.b;
+        ed4 ed4Var = this.c;
+        fd4 fd4Var = this.b;
         switch (b) {
             case 0:
-                Runnable runnable = dd4Var.l;
-                if (runnable != null) {
-                    runnable.run();
-                    return;
-                }
+                fd4Var.k(ed4Var, null);
+                ed4Var.f.freeResources();
                 return;
             default:
-                Runnable runnable2 = dd4Var.l;
-                if (runnable2 != null) {
-                    runnable2.run();
-                    return;
-                }
+                ed4Var.l = null;
+                fd4Var.H0.remove(ed4Var);
+                ed4Var.k = true;
                 return;
         }
     }

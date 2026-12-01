@@ -1,6 +1,8 @@
 package defpackage;
+public abstract class g5b {
+    public final int a;
 
-import java.util.concurrent.atomic.AtomicReference;
-public final class g5b {
-    public final AtomicReference a = new AtomicReference(null);
+    public g5b(int i) {
+        this.a = i;
+    }
 }

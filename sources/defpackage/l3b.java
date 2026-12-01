@@ -1,26 +1,30 @@
 package defpackage;
 
+import android.content.Context;
 import android.text.TextPaint;
 import android.text.style.ClickableSpan;
 import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
 public final class l3b extends ClickableSpan {
     public final yx0[] a;
-    public final long b;
+    public final Context b;
+    public final boolean c;
 
-    public l3b(yx0[] yx0VarArr, long j) {
+    public l3b(yx0[] yx0VarArr, Context context, boolean z) {
         this.a = yx0VarArr;
-        this.b = j;
+        this.b = context;
+        this.c = z;
     }
 
     @Override
     public final void onClick(View view) {
+        int i;
         this.a[0].dismiss();
-        e S = LaunchActivity.S();
-        if (S != null) {
-            S.presentFragment(ov1.fa(this.b));
+        if (this.c) {
+            i = 2131744576;
+        } else {
+            i = 2131744573;
         }
+        y01.u(this.b, ve6.M0(i, null));
     }
 
     @Override

@@ -100,14 +100,14 @@ public final class j61 {
                     float f15 = 1.4142135f * f12;
                     float f16 = f11;
                     double S1 = gl.S1(f7 - f15, f8 + f15, sin);
-                    float d2 = (float) vo8.d(l61.f(f14), S1, f);
+                    float d2 = (float) yo8.d(l61.f(f14), S1, f);
                     float sin2 = (float) ((Math.sin(l61.f(f14)) * S1) + f2);
-                    float A = ksb.A((float) (Math.sin(sin * 3.141592653589793d) - 1.0d), 0.25f, 1.0f, ((Math.abs(sin - 0.5f) * (-1.75f)) + 1.0f) * 0.65f * f10);
+                    float A = nsb.A((float) (Math.sin(sin * 3.141592653589793d) - 1.0d), 0.25f, 1.0f, ((Math.abs(sin - 0.5f) * (-1.75f)) + 1.0f) * 0.65f * f10);
                     int i = width;
                     float f17 = O;
                     Paint paint = this.a;
-                    paint.setAlpha((int) (Math.max(0.0f, Math.min(1.0f, gl.S1(1.0f, Math.min(wye.a(d2, sin2, f3, f4) / gl.O(64.0f), 1.0f), f9) * A)) * 255.0f));
-                    float sin3 = ((float) ((((Math.sin(f14) + 1.0d) * 0.25d) + 0.800000011920929d) * ksb.A((float) (Math.sin(d) - 1.0d), 0.25f, 1.0f, 0.75f))) * f17;
+                    paint.setAlpha((int) (Math.max(0.0f, Math.min(1.0f, gl.S1(1.0f, Math.min(zye.a(d2, sin2, f3, f4) / gl.O(64.0f), 1.0f), f9) * A)) * 255.0f));
+                    float sin3 = ((float) ((((Math.sin(f14) + 1.0d) * 0.25d) + 0.800000011920929d) * nsb.A((float) (Math.sin(d) - 1.0d), 0.25f, 1.0f, 0.75f))) * f17;
                     canvas.save();
                     canvas.translate(d2, sin2);
                     canvas.scale(sin3, sin3);

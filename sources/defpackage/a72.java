@@ -15,10 +15,10 @@ public final class a72 {
     public float q;
     public float r;
     public float s;
-    public ppb u;
+    public spb u;
     public long v;
-    public final y67 x;
-    public final x67 y;
+    public final z67 x;
+    public final y67 y;
     public final b72 z;
     public float a = 0.0f;
     public int b = 0;
@@ -37,14 +37,14 @@ public final class a72 {
     public a72(b72 b72Var) {
         Drawable drawable;
         this.z = b72Var;
-        vsb vsbVar = b72Var.Q.J;
-        if (vsbVar != null) {
-            drawable = vsbVar.getDrawable("drawableMsgOutMedia");
+        ysb ysbVar = b72Var.Q.J;
+        if (ysbVar != null) {
+            drawable = ysbVar.getDrawable("drawableMsgOutMedia");
         } else {
             drawable = null;
         }
-        this.x = (y67) (drawable == null ? zsb.P0("drawableMsgOutMedia") : drawable);
-        this.y = new x67();
+        this.x = (z67) (drawable == null ? ctb.P0("drawableMsgOutMedia") : drawable);
+        this.y = new y67();
     }
 
     public final float a() {
@@ -94,11 +94,11 @@ public final class a72 {
             if (i >= size) {
                 break;
             }
-            rr6 rr6Var = (rr6) arrayList2.get(i);
-            r77 r77Var = (r77) hashMap.get(rr6Var);
+            sr6 sr6Var = (sr6) arrayList2.get(i);
+            s77 s77Var = (s77) hashMap.get(sr6Var);
             long j4 = j3;
             int i2 = i;
-            this.i = Math.max(this.i, rr6Var.N);
+            this.i = Math.max(this.i, sr6Var.N);
             int size2 = arrayList.size();
             int i3 = 0;
             while (true) {
@@ -106,7 +106,7 @@ public final class a72 {
                     break;
                 }
                 z62 z62Var2 = (z62) arrayList.get(i3);
-                if (z62Var2.b == rr6Var) {
+                if (z62Var2.b == sr6Var) {
                     z62Var = z62Var2;
                     break;
                 }
@@ -114,11 +114,11 @@ public final class a72 {
             }
             if (z62Var == null) {
                 z62 z62Var3 = new z62(this);
-                z62Var3.f(rr6Var);
-                z62Var3.d(w62Var, r77Var, z);
+                z62Var3.f(sr6Var);
+                z62Var3.d(w62Var, s77Var, z);
                 arrayList.add(z62Var3);
             } else {
-                z62Var.d(w62Var, r77Var, z);
+                z62Var.d(w62Var, s77Var, z);
             }
             i = i2 + 1;
             j3 = j4;
@@ -130,9 +130,9 @@ public final class a72 {
             z62 z62Var4 = (z62) arrayList.get(i4);
             if (!hashMap.containsKey(z62Var4.b)) {
                 if (z62Var4.k <= 0.0f && z62Var4.h + j5 <= elapsedRealtime) {
-                    hua huaVar = z62Var4.s;
-                    if (huaVar != null) {
-                        huaVar.b(z62Var4.O.z);
+                    kua kuaVar = z62Var4.s;
+                    if (kuaVar != null) {
+                        kuaVar.b(z62Var4.O.z);
                         z62Var4.s = null;
                     }
                     arrayList.remove(i4);

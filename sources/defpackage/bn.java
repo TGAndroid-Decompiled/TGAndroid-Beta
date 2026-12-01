@@ -32,21 +32,21 @@ public final class bn implements ValueAnimator.AnimatorUpdateListener {
                 return;
             case 1:
                 int S0 = gl.S0(valueAnimator.getAnimatedFraction(), 1.0f, i2, i);
-                r69 r69Var = ((ze5) obj).f;
-                r69Var.setColorFilter(new PorterDuffColorFilter(S0, PorterDuff.Mode.SRC_IN));
-                zsb.F1(r69Var.getDrawable(), S0 & 620756991, true);
+                u69 u69Var = ((af5) obj).f;
+                u69Var.setColorFilter(new PorterDuffColorFilter(S0, PorterDuff.Mode.SRC_IN));
+                ctb.F1(u69Var.getDrawable(), S0 & 620756991, true);
                 return;
             case 2:
-                y16 y16Var = (y16) obj;
+                z16 z16Var = (z16) obj;
                 float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                y16Var.A1.a = yn2.f(floatValue, i2, i);
-                y16Var.S0.invalidate();
+                z16Var.A1.a = yn2.f(floatValue, i2, i);
+                z16Var.S0.invalidate();
                 return;
             case 3:
-                i18 i18Var = (i18) obj;
+                l18 l18Var = (l18) obj;
                 float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                i18Var.q1.a = yn2.f(floatValue2, i2, i);
-                i18Var.J0.invalidate();
+                l18Var.q1.a = yn2.f(floatValue2, i2, i);
+                l18Var.J0.invalidate();
                 return;
             case 4:
                 ScrollSlidingTextTabStrip scrollSlidingTextTabStrip = (ScrollSlidingTextTabStrip) obj;
@@ -59,13 +59,13 @@ public final class bn implements ValueAnimator.AnimatorUpdateListener {
                 return;
             default:
                 float animatedFraction = valueAnimator.getAnimatedFraction();
-                q9b q9bVar = (q9b) ((ug8) obj).b;
-                q9bVar.i1.setAlpha(animatedFraction);
-                q9bVar.m1.setAlpha(animatedFraction);
+                t9b t9bVar = (t9b) ((xg8) obj).b;
+                t9bVar.i1.setAlpha(animatedFraction);
+                t9bVar.m1.setAlpha(animatedFraction);
                 if (i2 != 0) {
                     int i4 = (int) ((1.0f - animatedFraction) * i2);
-                    q9bVar.L0(i + i4);
-                    q9bVar.i1.setTranslationY(i4);
+                    t9bVar.L0(i + i4);
+                    t9bVar.i1.setTranslationY(i4);
                     return;
                 }
                 return;

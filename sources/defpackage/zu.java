@@ -10,11 +10,11 @@ import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.Components.CheckBoxBase;
 import org.telegram.ui.o;
-public final class zu extends ViewGroup implements arb, cw {
-    public final xl5 a;
+public final class zu extends ViewGroup implements drb, cw {
+    public final yl5 a;
     public final cx b;
     public aw c;
-    public ab9 d;
+    public db9 d;
     public int e;
     public int f;
     public int h;
@@ -25,9 +25,9 @@ public final class zu extends ViewGroup implements arb, cw {
     public ww x;
     public CheckBoxBase y;
 
-    public zu(Activity activity, xl5 xl5Var, cx cxVar) {
+    public zu(Activity activity, yl5 yl5Var, cx cxVar) {
         super(activity);
-        this.a = xl5Var;
+        this.a = yl5Var;
         this.b = cxVar;
         setWillNotDraw(false);
     }
@@ -43,15 +43,15 @@ public final class zu extends ViewGroup implements arb, cw {
         if (awVar == null) {
             return 0;
         }
-        xl5 xl5Var = this.a;
+        yl5 yl5Var = this.a;
         cx cxVar = this.b;
         if (cxVar != null && cxVar.H) {
-            int h = vo8.h(xl5Var, 18.0f, getMeasuredWidth());
+            int h = yo8.h(yl5Var, 18.0f, getMeasuredWidth());
             xw xwVar = this.x.c;
             return (h - xwVar.b) - (gl.M(20.0f) * xwVar.e);
         }
-        xl5Var.getClass();
-        return jm9.y(20.0f, this.x.c.e, (gl.M(18.0f) + this.x.c.b) - ((int) Math.ceil(awVar.d.getLineWidth(0))));
+        yl5Var.getClass();
+        return mm9.y(20.0f, this.x.c.e, (gl.M(18.0f) + this.x.c.b) - ((int) Math.ceil(awVar.d.getLineWidth(0))));
     }
 
     @Override
@@ -70,9 +70,9 @@ public final class zu extends ViewGroup implements arb, cw {
         if (awVar != null) {
             i = Math.min(i, (awVar.m() + awVar.s) - M);
         }
-        ab9 ab9Var = this.d;
-        if (ab9Var != null) {
-            View view = ab9Var.a;
+        db9 db9Var = this.d;
+        if (db9Var != null) {
+            View view = db9Var.a;
             if ((view instanceof cw) && (boundLeft = ((cw) view).getBoundLeft()) != -1) {
                 i = Math.min(i, this.n + boundLeft);
             }
@@ -99,9 +99,9 @@ public final class zu extends ViewGroup implements arb, cw {
         if (awVar != null) {
             i = Math.max(i, awVar.n() + awVar.s + M);
         }
-        ab9 ab9Var = this.d;
-        if (ab9Var != null) {
-            View view = ab9Var.a;
+        db9 db9Var = this.d;
+        if (db9Var != null) {
+            View view = db9Var.a;
             if ((view instanceof cw) && (boundRight = ((cw) view).getBoundRight()) != -1) {
                 i = Math.max(i, this.n + boundRight);
             }
@@ -117,11 +117,11 @@ public final class zu extends ViewGroup implements arb, cw {
         int lastLineBoundRight;
         aw awVar = this.c;
         if (awVar != null) {
-            return vo8.C(this.a, 18.0f, awVar.o() + awVar.s);
+            return yo8.C(this.a, 18.0f, awVar.o() + awVar.s);
         }
-        ab9 ab9Var = this.d;
-        if (ab9Var != null) {
-            View view = ab9Var.a;
+        db9 db9Var = this.d;
+        if (db9Var != null) {
+            View view = db9Var.a;
             if ((view instanceof cw) && (lastLineBoundRight = ((cw) view).getLastLineBoundRight()) != -1) {
                 return this.n + lastLineBoundRight;
             }
@@ -130,25 +130,25 @@ public final class zu extends ViewGroup implements arb, cw {
     }
 
     public int getMinWidth() {
-        return vo8.a(this);
+        return yo8.a(this);
     }
 
     @Override
     public final void invalidate() {
         super.invalidate();
-        ab9 ab9Var = this.d;
-        if (ab9Var != null) {
-            ab9Var.a.invalidate();
+        db9 db9Var = this.d;
+        if (db9Var != null) {
+            db9Var.a.invalidate();
         }
     }
 
     @Override
     public final void k(ArrayList arrayList) {
-        ab9 ab9Var = this.d;
-        if (ab9Var != null) {
-            View view = ab9Var.a;
-            if (view instanceof arb) {
-                ((arb) view).k(arrayList);
+        db9 db9Var = this.d;
+        if (db9Var != null) {
+            View view = db9Var.a;
+            if (view instanceof drb) {
+                ((drb) view).k(arrayList);
             }
         }
         aw awVar = this.c;
@@ -180,19 +180,19 @@ public final class zu extends ViewGroup implements arb, cw {
         if (this.x != null) {
             int measuredWidth = getMeasuredWidth();
             aw awVar = this.x.i;
-            xl5 xl5Var = this.a;
+            yl5 yl5Var = this.a;
             if (awVar != null) {
                 canvas.save();
                 cx cxVar = this.b;
                 if (cxVar != null && cxVar.H) {
-                    int h = vo8.h(xl5Var, 18.0f, measuredWidth);
+                    int h = yo8.h(yl5Var, 18.0f, measuredWidth);
                     xw xwVar = this.x.c;
                     canvas.translate((h - xwVar.b) - (gl.M(20.0f) * xwVar.e), this.f + this.h);
                 } else {
-                    xl5Var.getClass();
+                    yl5Var.getClass();
                     int M = gl.M(18.0f);
                     ww wwVar = this.x;
-                    canvas.translate(jm9.y(20.0f, this.x.c.e, (M + wwVar.c.b) - ((int) Math.ceil(wwVar.i.d.getLineWidth(0)))), this.f + this.h);
+                    canvas.translate(mm9.y(20.0f, this.x.c.e, (M + wwVar.c.b) - ((int) Math.ceil(wwVar.i.d.getLineWidth(0)))), this.f + this.h);
                 }
                 this.x.i.d(canvas, this);
                 canvas.restore();
@@ -205,7 +205,7 @@ public final class zu extends ViewGroup implements arb, cw {
             if (this.c != null) {
                 canvas.save();
                 canvas.translate(this.e, this.f);
-                o.s(xl5Var, canvas, this, 0);
+                o.s(yl5Var, canvas, this, 0);
                 this.c.d(canvas, this);
                 canvas.restore();
             }
@@ -226,9 +226,9 @@ public final class zu extends ViewGroup implements arb, cw {
 
     @Override
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        ab9 ab9Var = this.d;
-        if (ab9Var != null) {
-            View view = ab9Var.a;
+        db9 db9Var = this.d;
+        if (db9Var != null) {
+            View view = db9Var.a;
             int i5 = this.n;
             view.layout(i5, this.r, view.getMeasuredWidth() + i5, this.d.a.getMeasuredHeight() + this.r);
         }
@@ -252,17 +252,17 @@ public final class zu extends ViewGroup implements arb, cw {
         cx cxVar = this.b;
         if (wwVar2 != wwVar) {
             this.x = wwVar;
-            ab9 ab9Var = this.d;
-            if (ab9Var != null) {
-                removeView(ab9Var.a);
+            db9 db9Var = this.d;
+            if (db9Var != null) {
+                removeView(db9Var.a);
                 this.d = null;
             }
             TL_iv.PageBlock pageBlock = this.x.d;
             if (pageBlock != null && cxVar != null) {
                 int I = cx.I(pageBlock);
                 this.s = I;
-                vc9 x = cxVar.x(this, I);
-                this.d = (ab9) x;
+                yc9 x = cxVar.x(this, I);
+                this.d = (db9) x;
                 addView(x.a);
             }
         }

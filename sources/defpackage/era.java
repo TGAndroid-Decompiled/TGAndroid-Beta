@@ -1,20 +1,21 @@
 package defpackage;
-public final class era extends ey2 {
-    public in7 a;
-    public boolean b;
-    public Object c;
-    public final gra d;
-    public int e;
+public final class era extends bzb {
+    public final short c;
+    public final short d;
 
-    public era(gra graVar, dy2 dy2Var) {
-        super(dy2Var);
-        this.d = graVar;
+    public era(bzb bzbVar, int i, int i2) {
+        super(bzbVar);
+        this.c = (short) i;
+        this.d = (short) i2;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= Integer.MIN_VALUE;
-        return this.d.e(null, this);
+    public final void a(bk0 bk0Var, byte[] bArr) {
+        bk0Var.b(this.c, this.d);
+    }
+
+    public final String toString() {
+        short s = this.d;
+        return "<" + Integer.toBinaryString((this.c & ((1 << s) - 1)) | (1 << s) | (1 << s)).substring(1) + '>';
     }
 }

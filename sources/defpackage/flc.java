@@ -1,9 +1,12 @@
 package defpackage;
-public final class flc extends Exception {
-    public final jq4 a;
+public final class flc {
+    public final double a;
+    public final int b;
+    public final int c;
 
-    public flc(Exception exc, jq4 jq4Var) {
-        super(exc);
-        this.a = jq4Var;
+    public flc(int i, int i2, double d) {
+        this.a = d;
+        this.b = i;
+        this.c = i2;
     }
 }

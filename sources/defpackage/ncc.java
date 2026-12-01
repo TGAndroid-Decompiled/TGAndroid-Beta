@@ -1,51 +1,88 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-public final class ncc extends ViewGroup {
-    public final t28 a;
-    public final pcc b;
+import android.app.Dialog;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class ncc implements Runnable {
+    public final byte a;
+    public final scc b;
+    public final TLRPC.TL_error c;
 
-    public ncc(pcc pccVar, Context context, t28 t28Var) {
-        super(context);
-        this.b = pccVar;
-        this.a = t28Var;
+    public ncc(scc sccVar, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = sccVar;
+        this.c = tL_error;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        a aVar;
-        a aVar2;
-        a aVar3;
-        pcc pccVar = this.b;
-        aVar = ((e) pccVar).actionBar;
-        aVar2 = ((e) pccVar).actionBar;
-        int measuredWidth = aVar2.getMeasuredWidth();
-        aVar3 = ((e) pccVar).actionBar;
-        aVar.layout(0, 0, measuredWidth, aVar3.getMeasuredHeight());
-        m81 m81Var = pccVar.E;
-        m81Var.layout(0, 0, m81Var.getMeasuredWidth(), pccVar.E.getMeasuredHeight());
-        t28 t28Var = this.a;
-        t28Var.layout(0, 0, t28Var.getMeasuredWidth(), t28Var.getMeasuredHeight());
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        a aVar;
-        a aVar2;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        pcc pccVar = this.b;
-        aVar = ((e) pccVar).actionBar;
-        aVar.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), i2);
-        m81 m81Var = pccVar.E;
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, 1073741824);
-        aVar2 = ((e) pccVar).actionBar;
-        m81Var.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(gl.M(3.0f) + aVar2.getMeasuredHeight(), 1073741824));
-        this.a.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), i2);
-        setMeasuredDimension(size, size2);
+    public final void run() {
+        String G;
+        String G2;
+        byte b = this.a;
+        TLRPC.TL_error tL_error = this.c;
+        scc sccVar = this.b;
+        switch (b) {
+            case 0:
+                sccVar.A0();
+                if (tL_error == null) {
+                    sccVar.getMessagesController().v4(0L, "VALIDATE_PASSWORD");
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(sccVar.getParentActivity());
+                    alertDialog$Builder.j(ve6.M0(2131747550, null), new jcc(sccVar, (byte) 3));
+                    String M0 = ve6.M0(2131747155, null);
+                    hd hdVar = alertDialog$Builder.a;
+                    hdVar.U = M0;
+                    hdVar.S = ve6.M0(2131743578, null);
+                    Dialog showDialog = sccVar.showDialog(hdVar);
+                    if (showDialog != null) {
+                        showDialog.setCanceledOnTouchOutside(false);
+                        showDialog.setCancelable(false);
+                        return;
+                    }
+                    return;
+                } else if (tL_error.text.startsWith("FLOOD_WAIT")) {
+                    int intValue = Utilities.z(tL_error.text).intValue();
+                    if (intValue < 60) {
+                        G = ve6.G(intValue, "Seconds", new Object[0]);
+                    } else {
+                        G = ve6.G(intValue / 60, "Minutes", new Object[0]);
+                    }
+                    sccVar.K0(ve6.M0(2131743578, null), ve6.a0("FloodWaitTime", null, 2131750638, G));
+                    return;
+                } else {
+                    sccVar.K0(ve6.M0(2131743578, null), tL_error.text);
+                    return;
+                }
+            case 1:
+                sccVar.A0();
+                if (tL_error == null) {
+                    if (sccVar.getParentActivity() != null) {
+                        sccVar.k0(new icc(sccVar, (byte) 5));
+                        return;
+                    }
+                    return;
+                } else if (tL_error.text.startsWith("CODE_INVALID")) {
+                    sccVar.C0();
+                    return;
+                } else if (tL_error.text.startsWith("FLOOD_WAIT")) {
+                    int intValue2 = Utilities.z(tL_error.text).intValue();
+                    if (intValue2 < 60) {
+                        G2 = ve6.G(intValue2, "Seconds", new Object[0]);
+                    } else {
+                        G2 = ve6.G(intValue2 / 60, "Minutes", new Object[0]);
+                    }
+                    sccVar.K0(ve6.M0(2131689472, null), ve6.a0("FloodWaitTime", null, 2131750638, G2));
+                    return;
+                } else {
+                    sccVar.K0(ve6.M0(2131689472, null), tL_error.text);
+                    return;
+                }
+            case 2:
+                sccVar.v0(tL_error);
+                return;
+            default:
+                sccVar.q0(tL_error);
+                return;
+        }
     }
 }

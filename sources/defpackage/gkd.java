@@ -1,46 +1,32 @@
 package defpackage;
-public final class gkd extends ikd {
-    public final transient int h;
-    public final transient int n;
-    public final ikd r;
 
-    public gkd(ikd ikdVar, int i, int i2) {
-        super((byte) 0);
-        this.r = ikdVar;
-        this.h = i;
-        this.n = i2;
+import android.content.Context;
+public final class gkd implements Runnable {
+    public final byte a;
+    public final cld b;
+
+    public gkd(cld cldVar, byte b) {
+        this.a = b;
+        this.b = cldVar;
     }
 
     @Override
-    public final Object get(int i) {
-        wcf.a(i, this.n);
-        return this.r.get(i + this.h);
-    }
-
-    @Override
-    public final int i() {
-        return this.r.j() + this.h + this.n;
-    }
-
-    @Override
-    public final int j() {
-        return this.r.j() + this.h;
-    }
-
-    @Override
-    public final Object[] k() {
-        return this.r.k();
-    }
-
-    @Override
-    public final ikd subList(int i, int i2) {
-        wcf.b(i, i2, this.n);
-        int i3 = this.h;
-        return this.r.subList(i + i3, i2 + i3);
-    }
-
-    @Override
-    public final int size() {
-        return this.n;
+    public final void run() {
+        byte b = this.a;
+        cld cldVar = this.b;
+        switch (b) {
+            case 0:
+                whb whbVar = cldVar.e;
+                pz6 pz6Var = (pz6) whbVar.c;
+                if (pz6Var == null) {
+                    pz6Var = pz6.d((Context) whbVar.b);
+                    whbVar.c = pz6Var;
+                }
+                pz6Var.h(cldVar);
+                return;
+            default:
+                cldVar.n();
+                return;
+        }
     }
 }

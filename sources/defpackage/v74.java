@@ -1,22 +1,45 @@
 package defpackage;
-public final class v74 implements d37 {
-    public final Object a;
-    public final ro6 b;
-    public zwb c;
 
-    public v74(Object obj, ro6 ro6Var) {
-        this.a = obj;
-        this.b = ro6Var;
-        this.c = ro6Var.o;
+import android.media.MediaFormat;
+public final class v74 implements wjc, zk8 {
+    public wjc a;
+    public v74 b;
+
+    public final void a() {
+        v74 v74Var = this.b;
+        if (v74Var != null) {
+            v74Var.a();
+        }
     }
 
     @Override
-    public final Object a() {
-        return this.a;
+    public final void b(long j, long j2, kq4 kq4Var, MediaFormat mediaFormat) {
+        wjc wjcVar = this.a;
+        if (wjcVar != null) {
+            wjcVar.b(j, j2, kq4Var, mediaFormat);
+        }
+    }
+
+    public final void c() {
+        v74 v74Var = this.b;
+        if (v74Var != null) {
+            v74Var.c();
+        }
     }
 
     @Override
-    public final zwb b() {
-        return this.c;
+    public final void d(int i, Object obj) {
+        if (i != 7) {
+            if (i != 8) {
+                if (i != 10000 || obj == null) {
+                    return;
+                }
+                kic.d();
+                return;
+            }
+            this.b = (v74) obj;
+            return;
+        }
+        this.a = (wjc) obj;
     }
 }

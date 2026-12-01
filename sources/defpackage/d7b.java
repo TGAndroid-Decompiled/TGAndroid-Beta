@@ -1,32 +1,22 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class d7b {
-    public final String a;
-    public final String b;
-    public final e7b c;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+public final class d7b extends BasePendingResult {
+    public final byte o;
 
-    public d7b(String str, String str2, e7b e7bVar) {
-        this.a = str;
-        this.b = str2;
-        this.c = e7bVar;
+    public d7b(gcd gcdVar, byte b) {
+        super(gcdVar);
+        this.o = b;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof d7b) {
-                d7b d7bVar = (d7b) obj;
-                if (this.a.equals(d7bVar.a) && this.b.equals(d7bVar.b) && this.c.equals(d7bVar.c)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    @Override
+    public final dj9 d(Status status) {
+        switch (this.o) {
+            case 0:
+                return status;
+            default:
+                return new hnd(status, (byte) 0);
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b, this.c);
     }
 }

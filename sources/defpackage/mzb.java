@@ -1,11 +1,11 @@
 package defpackage;
-public enum mzb extends s1c {
+public enum mzb extends v1c {
     public mzb() {
-        super("ScriptDataEndTagName", 18);
+        super("RawtextEndTagName", 15);
     }
 
     @Override
-    public final void c(czb czbVar, wk1 wk1Var) {
-        s1c.b(czbVar, wk1Var, s1c.f);
+    public final void c(fzb fzbVar, wk1 wk1Var) {
+        v1c.b(fzbVar, wk1Var, v1c.e);
     }
 }

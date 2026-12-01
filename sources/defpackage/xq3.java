@@ -1,21 +1,21 @@
 package defpackage;
-public final class xq3 implements j19 {
+public final class xq3 implements l19 {
     public static final Object c = new Object();
-    public volatile j19 a;
+    public volatile l19 a;
     public volatile Object b;
 
-    public static j19 a(j19 j19Var) {
-        if (j19Var instanceof xq3) {
-            return j19Var;
+    public static l19 a(l19 l19Var) {
+        if (l19Var instanceof xq3) {
+            return l19Var;
         }
         ?? obj = new Object();
         obj.b = c;
-        obj.a = j19Var;
+        obj.a = l19Var;
         return obj;
     }
 
     @Override
-    public final Object mo14get() {
+    public final Object mo15get() {
         Object obj;
         Object obj2 = this.b;
         Object obj3 = c;
@@ -23,7 +23,7 @@ public final class xq3 implements j19 {
             synchronized (this) {
                 obj = this.b;
                 if (obj == obj3) {
-                    obj = this.a.mo14get();
+                    obj = this.a.mo15get();
                     Object obj4 = this.b;
                     if (obj4 != obj3 && obj4 != obj) {
                         throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");

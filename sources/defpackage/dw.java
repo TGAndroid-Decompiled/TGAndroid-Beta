@@ -12,7 +12,7 @@ import org.telegram.messenger.video.VideoPlayerHolderBase;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class dw extends hh8 {
+public final class dw extends kh8 {
     public final int[] a = new int[2];
     public final List b;
     public final o c;
@@ -28,7 +28,7 @@ public final class dw extends hh8 {
     }
 
     @Override
-    public final oh8 M(z77 z77Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+    public final rh8 M(a87 a87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
         if (i >= 0) {
             List list = this.b;
             if (i < list.size()) {
@@ -36,15 +36,15 @@ public final class dw extends hh8 {
                 int[] iArr = this.a;
                 ImageReceiver e0 = e0(oVar.v0[0].b, (TL_iv.PageBlock) list.get(i), iArr);
                 if (e0 != null) {
-                    oh8 oh8Var = new oh8();
-                    oh8Var.b = iArr[0];
-                    oh8Var.c = iArr[1];
-                    oh8Var.d = oVar.v0[0].b;
-                    oh8Var.a = e0;
-                    oh8Var.e = e0.p();
-                    oh8Var.h = e0.z();
-                    oh8Var.j = oVar.K0;
-                    return oh8Var;
+                    rh8 rh8Var = new rh8();
+                    rh8Var.b = iArr[0];
+                    rh8Var.c = iArr[1];
+                    rh8Var.d = oVar.v0[0].b;
+                    rh8Var.a = e0;
+                    rh8Var.e = e0.p();
+                    rh8Var.h = e0.z();
+                    rh8Var.j = oVar.K0;
+                    return rh8Var;
                 }
                 return null;
             }
@@ -70,7 +70,7 @@ public final class dw extends hh8 {
     }
 
     public final ImageReceiver f0(View view, TL_iv.PageBlock pageBlock, int[] iArr) {
-        ab9 ab9Var;
+        db9 db9Var;
         ImageReceiver f0;
         ImageReceiver f02;
         VideoPlayerHolderBase videoPlayerHolderBase;
@@ -116,12 +116,12 @@ public final class dw extends hh8 {
             }
             return null;
         } else if (view instanceof wu) {
-            ab9 ab9Var2 = ((wu) view).d;
-            if (ab9Var2 != null && (f02 = f0(ab9Var2.a, pageBlock, iArr)) != null) {
+            db9 db9Var2 = ((wu) view).d;
+            if (db9Var2 != null && (f02 = f0(db9Var2.a, pageBlock, iArr)) != null) {
                 return f02;
             }
             return null;
-        } else if ((view instanceof zu) && (ab9Var = ((zu) view).d) != null && (f0 = f0(ab9Var.a, pageBlock, iArr)) != null) {
+        } else if ((view instanceof zu) && (db9Var = ((zu) view).d) != null && (f0 = f0(db9Var.a, pageBlock, iArr)) != null) {
             return f0;
         } else {
             return null;

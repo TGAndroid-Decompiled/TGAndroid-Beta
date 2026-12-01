@@ -12,7 +12,7 @@ import org.telegram.messenger.voip.CallAudioDevice;
 import org.webrtc.CallSessionFileRotatingLogSink;
 import org.webrtc.NativeLifecycleLock;
 import org.webrtc.audio.JavaAudioDeviceModule;
-public final class cn0 implements hu7, ed, ohc, vqa, wqa, xz0, ura, JavaAudioDeviceModule.SamplesReadyCallback, NativeLifecycleLock.NativeDisposer, ue9, rpa, vnc, db9, yl0, gj, nq5 {
+public final class cn0 implements ku7, ed, rhc, yqa, zqa, xz0, xra, JavaAudioDeviceModule.SamplesReadyCallback, NativeLifecycleLock.NativeDisposer, xe9, upa, ync, gb9, yl0, gj, oq5 {
     public final byte a;
 
     public static RenderNode h(Object obj) {
@@ -41,11 +41,11 @@ public final class cn0 implements hu7, ed, ohc, vqa, wqa, xz0, ura, JavaAudioDev
     @Override
     public final void b0(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
         Drawable t = imageReceiver.t();
-        if (t instanceof o69) {
-            o69 o69Var = (o69) t;
-            o69Var.K(0);
-            o69Var.stop();
-            o69Var.O(false, 0.0f);
+        if (t instanceof r69) {
+            r69 r69Var = (r69) t;
+            r69Var.K(0);
+            r69Var.stop();
+            r69Var.O(false, 0.0f);
         }
     }
 
@@ -61,7 +61,7 @@ public final class cn0 implements hu7, ed, ohc, vqa, wqa, xz0, ura, JavaAudioDev
 
     @Override
     public final float d(RecyclerView recyclerView) {
-        return tpa.j(recyclerView);
+        return wpa.j(recyclerView);
     }
 
     @Override
@@ -70,7 +70,7 @@ public final class cn0 implements hu7, ed, ohc, vqa, wqa, xz0, ura, JavaAudioDev
     }
 
     @Override
-    public final Boolean e(cdc cdcVar, View view, Integer num, Float f, Float f2) {
+    public final Boolean e(fdc fdcVar, View view, Integer num, Float f, Float f2) {
         byte b = this.a;
         return Boolean.FALSE;
     }
@@ -88,18 +88,18 @@ public final class cn0 implements hu7, ed, ohc, vqa, wqa, xz0, ura, JavaAudioDev
     @Override
     public final void j(int i) {
         if (i == 0) {
-            sja.z(3);
+            vja.z(3);
         } else if (i == 1) {
-            sja.z(0);
+            vja.z(0);
         } else if (i == 2) {
-            sja.z(1);
+            vja.z(1);
         } else if (i == 3) {
-            sja.z(2);
+            vja.z(2);
         }
     }
 
     @Override
-    public final int l(vsb vsbVar, boolean z) {
+    public final int l(ysb ysbVar, boolean z) {
         return Integer.MIN_VALUE;
     }
 
@@ -110,7 +110,7 @@ public final class cn0 implements hu7, ed, ohc, vqa, wqa, xz0, ura, JavaAudioDev
 
     @Override
     public final void p(RecyclerView recyclerView) {
-        jm9.d(recyclerView);
+        mm9.d(recyclerView);
     }
 
     @Override
@@ -158,15 +158,15 @@ public final class cn0 implements hu7, ed, ohc, vqa, wqa, xz0, ura, JavaAudioDev
     }
 
     @Override
+    public final void L(ImageReceiver imageReceiver) {
+    }
+
+    @Override
     public final void cancel() {
     }
 
     @Override
     public final void m() {
-    }
-
-    @Override
-    public final void L(ImageReceiver imageReceiver) {
     }
 
     @Override

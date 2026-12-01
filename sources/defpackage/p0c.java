@@ -1,38 +1,26 @@
 package defpackage;
-public enum p0c extends s1c {
+public enum p0c extends v1c {
     public p0c() {
-        super("CommentStart", 44);
+        super("SelfClosingStartTag", 41);
     }
 
     @Override
-    public final void c(czb czbVar, wk1 wk1Var) {
-        syb sybVar = czbVar.n;
+    public final void c(fzb fzbVar, wk1 wk1Var) {
         char d = wk1Var.d();
-        r0c r0cVar = s1c.k0;
-        if (d != 0) {
-            if (d != '-') {
-                nzb nzbVar = s1c.a;
-                if (d != '>') {
-                    if (d != 65535) {
-                        sybVar.e.append(d);
-                        czbVar.c = r0cVar;
-                        return;
-                    }
-                    czbVar.l(this);
-                    czbVar.i();
-                    czbVar.c = nzbVar;
-                    return;
-                }
-                czbVar.m(this);
-                czbVar.i();
-                czbVar.c = nzbVar;
+        qzb qzbVar = v1c.a;
+        if (d != '>') {
+            if (d != 65535) {
+                fzbVar.m(this);
+                wk1Var.q();
+                fzbVar.c = v1c.X;
                 return;
             }
-            czbVar.c = s1c.j0;
+            fzbVar.l(this);
+            fzbVar.c = qzbVar;
             return;
         }
-        czbVar.m(this);
-        sybVar.e.append((char) 65533);
-        czbVar.c = r0cVar;
+        fzbVar.i.l = true;
+        fzbVar.k();
+        fzbVar.c = qzbVar;
     }
 }

@@ -1,12 +1,17 @@
 package defpackage;
-public abstract class s2f {
-    public static boolean a(float[] fArr) {
-        if (fArr != null && fArr.length == 8) {
-            float f = fArr[0];
-            if (f == fArr[1] && f == fArr[2] && f == fArr[3] && f == fArr[4] && f == fArr[5] && f == fArr[6] && f == fArr[7]) {
-                return true;
-            }
+public final class s2f implements gv7 {
+    public static final s2f a = new Object();
+
+    static {
+        nsb.z(nsb.q(qsd.class, new kqd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
         }
-        return false;
+        throw new ClassCastException();
     }
 }

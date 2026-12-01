@@ -3,26 +3,26 @@ package defpackage;
 import java.io.IOException;
 public final class tb3 {
     public final a41 a;
-    public final mg9 b;
+    public final pg9 b;
     public final hh0 c;
     public final p73 d;
     public final long e;
     public final long f;
 
-    public tb3(long j, mg9 mg9Var, hh0 hh0Var, a41 a41Var, long j2, p73 p73Var) {
+    public tb3(long j, pg9 pg9Var, hh0 hh0Var, a41 a41Var, long j2, p73 p73Var) {
         this.e = j;
-        this.b = mg9Var;
+        this.b = pg9Var;
         this.c = hh0Var;
         this.f = j2;
         this.a = a41Var;
         this.d = p73Var;
     }
 
-    public final tb3 a(long j, mg9 mg9Var) {
+    public final tb3 a(long j, pg9 pg9Var) {
         long K;
         long j2;
         p73 b = this.b.b();
-        p73 b2 = mg9Var.b();
+        p73 b2 = pg9Var.b();
         if (b != null && b2 != null && b.U() && b.b0(j) != 0 && b2.b0(j) != 0) {
             long b0 = b.b0(j);
             long Z = b.Z();
@@ -46,9 +46,9 @@ public final class tb3 {
             } else {
                 throw new IOException();
             }
-            return new tb3(j, mg9Var, this.c, this.a, j2, b2);
+            return new tb3(j, pg9Var, this.c, this.a, j2, b2);
         }
-        return new tb3(j, mg9Var, this.c, this.a, this.f, b2);
+        return new tb3(j, pg9Var, this.c, this.a, this.f, b2);
     }
 
     public final long b(long j) {

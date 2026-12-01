@@ -1,32 +1,25 @@
 package defpackage;
-public final class dhf extends zof {
-    private static final dhf zzb;
-    private int zzd;
+public final class dhf extends cpf {
+    private static final gpf zzb = new Object();
+    private static final dhf zzd;
     private int zze;
-    private int zzf;
-    private cpf zzg;
-    private cpf zzh;
-    private hpf zzi;
-    private hpf zzj;
-    private int zzk;
+    private boolean zzg;
+    private boolean zzh;
+    private plf zzi;
+    private boolean zzj;
+    private long zzl;
+    private long zzm;
+    private String zzf = "";
+    private fpf zzk = dpf.d;
 
     static {
         dhf dhfVar = new dhf();
-        zzb = dhfVar;
-        zof.e(dhf.class, dhfVar);
-    }
-
-    public dhf() {
-        apf apfVar = apf.d;
-        this.zzg = apfVar;
-        this.zzh = apfVar;
-        vqf vqfVar = vqf.d;
-        this.zzi = vqfVar;
-        this.zzj = vqfVar;
+        zzd = dhfVar;
+        cpf.e(dhf.class, dhfVar);
     }
 
     @Override
-    public final Object h(int i, zof zofVar) {
+    public final Object h(int i, cpf cpfVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -35,13 +28,13 @@ public final class dhf extends zof {
                         if (i2 != 5) {
                             return null;
                         }
-                        return zzb;
+                        return zzd;
                     }
-                    return new yof(zzb);
+                    return new bpf(zzd);
                 }
                 return new dhf();
             }
-            return new wqf(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0004\u0000\u0001င\u0000\u0002᠌\u0001\u0003\u0016\u0004\u0016\u0005\u001a\u0006\u001a\u0007᠌\u0002", new Object[]{"zzd", "zze", "zzf", ncf.s, "zzg", "zzh", "zzi", "zzj", "zzk", tk2.r});
+            return new zqf(zzd, "\u0001\b\u0000\u0001\u0001\b\b\u0000\u0001\u0000\u0001ဈ\u0000\u0002ဇ\u0001\u0003ဉ\u0003\u0004ဇ\u0004\u0005ࠬ\u0006ဇ\u0002\u0007ဂ\u0005\bဂ\u0006", new Object[]{"zze", "zzf", "zzg", "zzi", "zzj", "zzk", dk7.y, "zzh", "zzl", "zzm"});
         }
         return (byte) 1;
     }

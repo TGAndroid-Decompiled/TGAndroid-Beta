@@ -1,60 +1,32 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewGroup;
-public final class uub extends AnimatorListenerAdapter {
-    public final byte a;
-    public final pvb b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
+public final class uub extends FrameLayout {
+    public final int a;
+    public final Rect b;
+    public final svb c;
 
-    public uub(pvb pvbVar, byte b) {
-        this.a = b;
-        this.b = pvbVar;
+    public uub(svb svbVar, Context context, int i, Rect rect) {
+        super(context);
+        this.c = svbVar;
+        this.a = i;
+        this.b = rect;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        pvb pvbVar = this.b;
-        switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                pvbVar.z0.invalidate();
-                pvbVar.y0[1].setVisibility(8);
-                pvbVar.e2 = null;
-                return;
-            case 1:
-                pvbVar.D0 = null;
-                return;
-            case 2:
-                if (pvbVar.F0.getTag() == null) {
-                    pvbVar.F0.setVisibility(4);
-                }
-                pvbVar.J0 = null;
-                return;
-            case 3:
-                if (pvbVar.G0.getTag() == null) {
-                    pvbVar.G0.setVisibility(4);
-                }
-                pvbVar.K0 = null;
-                return;
-            case 4:
-                uh1 uh1Var = pvbVar.j2;
-                if (uh1Var != null) {
-                    if (uh1Var.getParent() != null) {
-                        ((ViewGroup) pvbVar.j2.getParent()).removeView(pvbVar.j2);
-                    }
-                    pvbVar.j2 = null;
-                }
-                pvbVar.l2 = null;
-                super.onAnimationEnd(animator);
-                return;
-            default:
-                if (!pvbVar.r1.b()) {
-                    pvbVar.T1.setVisibility(8);
-                    return;
-                }
-                return;
+    public final void onDraw(Canvas canvas) {
+        svb svbVar = this.c;
+        Drawable drawable = svbVar.r;
+        Rect rect = this.b;
+        if (this.a == 0) {
+            drawable.setBounds(svbVar.X.getLeft() - rect.left, 0, svbVar.X.getRight() + rect.right, getMeasuredHeight());
+        } else {
+            drawable.setBounds(-rect.left, 0, getMeasuredWidth() + rect.right, getMeasuredHeight());
         }
+        svbVar.r.draw(canvas);
     }
 }

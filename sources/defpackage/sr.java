@@ -24,7 +24,7 @@ public final class sr extends BroadcastReceiver {
                 boolean p = a.p();
                 for (int i = 0; i < 4; i++) {
                     ConnectionsManager.getInstance(i).checkConnection();
-                    ud4.K.c(new xfc((byte) 17, ud4.H(i), p));
+                    vd4.K.c(new agc((byte) 17, vd4.H(i), p));
                 }
                 return;
             case 1:
@@ -39,18 +39,18 @@ public final class sr extends BroadcastReceiver {
             default:
                 if (intent.getAction().equals("android.intent.action.SCREEN_OFF")) {
                     if (r11.a) {
-                        zd4.b("screen off");
+                        ae4.b("screen off");
                     }
-                    ConnectionsManager.getInstance(yfc.t0).setAppPaused(true, true);
+                    ConnectionsManager.getInstance(bgc.t0).setAppPaused(true, true);
                     a.w = false;
                 } else if (intent.getAction().equals("android.intent.action.SCREEN_ON")) {
                     if (r11.a) {
-                        zd4.b("screen on");
+                        ae4.b("screen on");
                     }
-                    ConnectionsManager.getInstance(yfc.t0).setAppPaused(false, true);
+                    ConnectionsManager.getInstance(bgc.t0).setAppPaused(false, true);
                     a.w = true;
                 }
-                kr7.e().k(291, new Object[0]);
+                nr7.e().k(291, new Object[0]);
                 return;
         }
     }

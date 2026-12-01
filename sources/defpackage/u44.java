@@ -1,4 +1,4 @@
 package defpackage;
 public interface u44 {
-    u44 a(Class cls, dv7 dv7Var);
+    void a(Object obj, Object obj2);
 }

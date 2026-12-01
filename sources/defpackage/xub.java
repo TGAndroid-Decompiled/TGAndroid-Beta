@@ -2,50 +2,59 @@ package defpackage;
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
-import android.widget.FrameLayout;
+import android.view.ViewGroup;
 public final class xub extends AnimatorListenerAdapter {
-    public final boolean a;
-    public final boolean b;
-    public final int c;
-    public final boolean d;
-    public final pvb e;
+    public final byte a;
+    public final svb b;
 
-    public xub(pvb pvbVar, boolean z, int i, int i2, boolean z2) {
-        this.e = pvbVar;
-        this.a = z;
-        this.b = i;
-        this.c = i2;
-        this.d = z2;
+    public xub(svb svbVar, byte b) {
+        this.a = b;
+        this.b = svbVar;
     }
 
     @Override
     public final void onAnimationEnd(Animator animator) {
-        pvb pvbVar = this.e;
-        pvbVar.t1 = null;
-        FrameLayout[] frameLayoutArr = pvbVar.N0;
-        int i = this.c;
-        boolean z = this.b;
-        if (this.a) {
-            if (frameLayoutArr[z ? 1 : 0].getVisibility() == 0) {
-                frameLayoutArr[z ? 1 : 0].setAlpha(1.0f);
-                frameLayoutArr[z ? 1 : 0].setVisibility(4);
-            }
-        } else {
-            frameLayoutArr[i].setVisibility(4);
-        }
-        byte b = pvbVar.b;
-        char c = 2;
-        if (b != 1 && b != 2) {
-            if (i == 1) {
-                frameLayoutArr[z ? 1 : 0].setAlpha(0.0f);
+        byte b = this.a;
+        svb svbVar = this.b;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                svbVar.z0.invalidate();
+                svbVar.y0[1].setVisibility(8);
+                svbVar.e2 = null;
                 return;
-            }
-            return;
+            case 1:
+                svbVar.D0 = null;
+                return;
+            case 2:
+                if (svbVar.F0.getTag() == null) {
+                    svbVar.F0.setVisibility(4);
+                }
+                svbVar.J0 = null;
+                return;
+            case 3:
+                if (svbVar.G0.getTag() == null) {
+                    svbVar.G0.setVisibility(4);
+                }
+                svbVar.K0 = null;
+                return;
+            case 4:
+                uh1 uh1Var = svbVar.j2;
+                if (uh1Var != null) {
+                    if (uh1Var.getParent() != null) {
+                        ((ViewGroup) svbVar.j2.getParent()).removeView(svbVar.j2);
+                    }
+                    svbVar.j2 = null;
+                }
+                svbVar.l2 = null;
+                super.onAnimationEnd(animator);
+                return;
+            default:
+                if (!svbVar.r1.b()) {
+                    svbVar.T1.setVisibility(8);
+                    return;
+                }
+                return;
         }
-        s0d[] s0dVarArr = pvbVar.L0;
-        if (this.d) {
-            c = 0;
-        }
-        s0dVarArr[c].setVisibility(4);
     }
 }

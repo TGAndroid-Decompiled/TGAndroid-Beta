@@ -10,7 +10,7 @@ public class qp extends SeekBar {
 
     public qp(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, 2130968924);
-        bwb.a(getContext(), this);
+        ewb.a(getContext(), this);
         rp rpVar = new rp(this);
         this.a = rpVar;
         rpVar.z(attributeSet, 2130968924);

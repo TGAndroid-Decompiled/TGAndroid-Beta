@@ -1,99 +1,126 @@
 package defpackage;
-public abstract class rcc {
-    public static final yd3 a = new yd3("UNDEFINED", (byte) 2);
-    public static final yd3 b = new yd3("REUSABLE_CLAIMED", (byte) 2);
 
-    public static void a(int i, Object obj) {
-        if (obj != null && !b(i, obj)) {
-            ClassCastException classCastException = new ClassCastException(rw6.o(obj.getClass().getName(), " cannot be cast to ", jm9.j(i, "kotlin.jvm.functions.Function")));
-            uu5.d(classCastException, rcc.class.getName());
-            throw classCastException;
-        }
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.graphics.Rect;
+import android.os.Build;
+import android.util.Property;
+import android.view.View;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+public final class rcc extends ScrollView {
+    public final int[] a;
+    public final Rect b;
+    public boolean c;
+    public final scc d;
+
+    public rcc(scc sccVar, Context context) {
+        super(context);
+        this.d = sccVar;
+        this.a = new int[2];
+        this.b = new Rect();
+        this.c = true;
     }
 
-    public static boolean b(int i, Object obj) {
-        int i2;
-        if (obj instanceof hu4) {
-            if (obj instanceof qu4) {
-                i2 = ((qu4) obj).getArity();
-            } else if (obj instanceof qt4) {
-                i2 = 0;
-            } else if (obj instanceof st4) {
-                i2 = 1;
-            } else if (obj instanceof gu4) {
-                i2 = 2;
-            } else if (obj instanceof iu4) {
-                i2 = 3;
-            } else {
-                i2 = -1;
-            }
-            if (i2 == i) {
-                return true;
-            }
-        }
-        return false;
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        this.c = false;
+        super.onLayout(z, i, i2, i3, i4);
     }
 
-    public static final void c(dy2 dy2Var, Object obj) {
-        Object br2Var;
-        ydc ydcVar;
-        if (dy2Var instanceof eq3) {
-            eq3 eq3Var = (eq3) dy2Var;
-            ty2 ty2Var = eq3Var.d;
-            ey2 ey2Var = eq3Var.e;
-            Throwable a2 = zi9.a(obj);
-            if (a2 == null) {
-                br2Var = obj;
+    @Override
+    public final void onScrollChanged(int i, int i2, int i3, int i4) {
+        a aVar;
+        boolean z;
+        boolean z2;
+        Integer num;
+        float f;
+        a aVar2;
+        super.onScrollChanged(i, i2, i3, i4);
+        scc sccVar = this.d;
+        TextView textView = sccVar.c;
+        if (textView != null) {
+            int[] iArr = this.a;
+            textView.getLocationOnScreen(iArr);
+            int measuredHeight = sccVar.c.getMeasuredHeight() + iArr[1];
+            aVar = ((e) sccVar).actionBar;
+            if (measuredHeight < aVar.getBottom()) {
+                z = true;
             } else {
-                br2Var = new br2(a2, false);
+                z = false;
             }
-            if (ty2Var.d(ey2Var.getContext())) {
-                eq3Var.f = br2Var;
-                eq3Var.c = 1;
-                ty2Var.c(ey2Var.getContext(), eq3Var);
-                return;
+            if (sccVar.c.getTag() == null) {
+                z2 = true;
+            } else {
+                z2 = false;
             }
-            f64 a3 = cwb.a();
-            if (a3.c >= 4294967296L) {
-                eq3Var.f = br2Var;
-                eq3Var.c = 1;
-                js jsVar = a3.e;
-                if (jsVar == null) {
-                    jsVar = new js();
-                    a3.e = jsVar;
-                }
-                jsVar.addLast(eq3Var);
-                return;
-            }
-            a3.g(true);
-            try {
-                gy5 gy5Var = (gy5) ey2Var.getContext().get(pi5.c);
-                if (gy5Var != null && !gy5Var.isActive()) {
-                    eq3Var.resumeWith(i3f.a(gy5Var.getCancellationException()));
+            if (z != z2) {
+                TextView textView2 = sccVar.c;
+                if (z) {
+                    num = null;
                 } else {
-                    Object obj2 = eq3Var.h;
-                    qy2 context = ey2Var.getContext();
-                    Object c = tnd.c(context, obj2);
-                    if (c != tnd.a) {
-                        ydcVar = mje.c(ey2Var, context, c);
-                    } else {
-                        ydcVar = null;
-                    }
-                    ey2Var.resumeWith(obj);
-                    if (ydcVar == null || ydcVar.S()) {
-                        tnd.a(context, c);
-                    }
+                    num = 1;
                 }
-                do {
-                } while (a3.i());
-            } finally {
-                try {
-                    return;
-                } finally {
+                textView2.setTag(num);
+                AnimatorSet animatorSet = sccVar.L;
+                if (animatorSet != null) {
+                    animatorSet.cancel();
+                    sccVar.L = null;
                 }
+                AnimatorSet animatorSet2 = new AnimatorSet();
+                sccVar.L = animatorSet2;
+                m81 m81Var = sccVar.E;
+                float f2 = 0.0f;
+                if (z) {
+                    f = 1.0f;
+                } else {
+                    f = 0.0f;
+                }
+                float[] fArr = {f};
+                Property property = View.ALPHA;
+                ObjectAnimator ofFloat = ObjectAnimator.ofFloat(m81Var, property, fArr);
+                aVar2 = ((e) sccVar).actionBar;
+                dra titleTextView = aVar2.getTitleTextView();
+                if (z) {
+                    f2 = 1.0f;
+                }
+                animatorSet2.playTogether(ofFloat, ObjectAnimator.ofFloat(titleTextView, property, f2));
+                sccVar.L.setDuration(150L);
+                sccVar.L.addListener(new qeb(this, (byte) 12));
+                sccVar.L.start();
             }
-            return;
         }
-        dy2Var.resumeWith(obj);
+    }
+
+    @Override
+    public final void requestChildFocus(View view, View view2) {
+        if (Build.VERSION.SDK_INT < 29 && view2 != null && !this.c) {
+            scrollToDescendant(view2);
+        }
+        super.requestChildFocus(view, view2);
+    }
+
+    @Override
+    public final void requestLayout() {
+        this.c = true;
+        super.requestLayout();
+    }
+
+    @Override
+    public final void scrollToDescendant(View view) {
+        Rect rect = this.b;
+        view.getDrawingRect(rect);
+        offsetDescendantRectToMyCoords(view, rect);
+        rect.bottom = gl.M(120.0f) + rect.bottom;
+        int computeScrollDeltaToGetChildRectOnScreen = computeScrollDeltaToGetChildRectOnScreen(rect);
+        if (computeScrollDeltaToGetChildRectOnScreen < 0) {
+            computeScrollDeltaToGetChildRectOnScreen -= (getMeasuredHeight() - view.getMeasuredHeight()) / 2;
+        }
+        if (computeScrollDeltaToGetChildRectOnScreen != 0) {
+            smoothScrollBy(0, computeScrollDeltaToGetChildRectOnScreen);
+        }
     }
 }

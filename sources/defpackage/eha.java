@@ -1,27 +1,30 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import org.telegram.messenger.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class eha extends e {
-    @Override
-    public final Context getContext() {
-        return gl.X(LaunchActivity.H1);
+import org.telegram.tgnet.TLRPC;
+public final class eha implements shc {
+    public final byte a;
+    public final ku0 b;
+    public final TLRPC.Document c;
+
+    public eha(ku0 ku0Var, TLRPC.Document document, byte b) {
+        this.a = b;
+        this.b = ku0Var;
+        this.c = document;
     }
 
     @Override
-    public final int getCurrentAccount() {
-        return this.currentAccount;
-    }
-
-    @Override
-    public final Activity getParentActivity() {
-        Activity X = gl.X(a.b);
-        if (X == null) {
-            return LaunchActivity.H1;
+    public final void a(Object obj) {
+        byte b = this.a;
+        TLRPC.Document document = this.c;
+        ku0 ku0Var = this.b;
+        String str = (String) obj;
+        switch (b) {
+            case 0:
+                ku0Var.a(str, document);
+                return;
+            default:
+                ku0Var.a(str, document);
+                return;
         }
-        return X;
     }
 }

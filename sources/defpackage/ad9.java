@@ -1,45 +1,67 @@
 package defpackage;
 
 import android.view.View;
-import android.view.ViewParent;
-import android.widget.FrameLayout;
+import android.view.accessibility.AccessibilityEvent;
 import androidx.recyclerview.widget.RecyclerView;
-public final class ad9 extends FrameLayout {
-    public View a;
+public final class ad9 extends r4 {
+    public final RecyclerView d;
+    public final zc9 e = new zc9(this);
+
+    public ad9(RecyclerView recyclerView) {
+        this.d = recyclerView;
+    }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        View view = this.a;
-        if (view == null) {
-            ViewParent parent = getParent();
-            while (true) {
-                if (parent instanceof View) {
-                    if (parent instanceof RecyclerView) {
-                        view = (RecyclerView) parent;
-                        break;
+    public final void b(View view, AccessibilityEvent accessibilityEvent) {
+        super.b(view, accessibilityEvent);
+        if ((view instanceof RecyclerView) && !e()) {
+            RecyclerView recyclerView = (RecyclerView) view;
+            if (recyclerView.getLayoutManager() != null) {
+                b86 b86Var = (b86) recyclerView.getLayoutManager();
+                RecyclerView recyclerView2 = b86Var.b;
+                qi2 qi2Var = recyclerView2.b;
+                if (accessibilityEvent != null) {
+                    boolean z = true;
+                    if (!recyclerView2.canScrollVertically(1) && !b86Var.b.canScrollVertically(-1) && !b86Var.b.canScrollHorizontally(-1) && !b86Var.b.canScrollHorizontally(1)) {
+                        z = false;
                     }
-                    parent = parent.getParent();
-                } else {
-                    view = null;
-                    break;
+                    accessibilityEvent.setScrollable(z);
+                    bc9 bc9Var = b86Var.b.x;
+                    if (bc9Var != null) {
+                        accessibilityEvent.setItemCount(bc9Var.b());
+                    }
+                }
+                if (b86Var.r() > 0) {
+                    accessibilityEvent.setFromIndex(b86Var.K0());
+                    accessibilityEvent.setToIndex(b86Var.M0());
                 }
             }
         }
-        int i3 = 0;
-        if (view != null) {
-            i3 = Math.max(0, (view.getMeasuredHeight() - view.getPaddingTop()) - view.getPaddingBottom());
-        }
-        if (i3 > 0) {
-            i2 = View.MeasureSpec.makeMeasureSpec(i3, 1073741824);
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
     }
 
-    public void setViewportView(View view) {
-        if (this.a == view) {
-            return;
+    @Override
+    public final void c(View view, v4 v4Var) {
+        this.a.onInitializeAccessibilityNodeInfo(view, v4Var.a);
+        if (!e()) {
+            RecyclerView recyclerView = this.d;
+            if (recyclerView.getLayoutManager() != null) {
+                jc9 layoutManager = recyclerView.getLayoutManager();
+                RecyclerView recyclerView2 = layoutManager.b;
+                layoutManager.R(recyclerView2.b, recyclerView2.v0, v4Var);
+            }
         }
-        this.a = view;
-        requestLayout();
+    }
+
+    @Override
+    public final boolean d(android.view.View r3, int r4, android.os.Bundle r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ad9.d(android.view.View, int, android.os.Bundle):boolean");
+    }
+
+    public final boolean e() {
+        RecyclerView recyclerView = this.d;
+        if (!recyclerView.b0() && !recyclerView.v0.g) {
+            return false;
+        }
+        return true;
     }
 }

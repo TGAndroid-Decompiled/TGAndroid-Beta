@@ -1,129 +1,58 @@
 package defpackage;
 
-import android.content.pm.ShortcutManager;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import com.google.android.gms.tasks.OnFailureListener;
-import java.io.FileNotFoundException;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_bots;
-public final class ska implements ed, jhc, utb, vtb, rpa, OnFailureListener, rhc, Vector.TLDeserializer {
-    public final byte a;
+import android.content.Context;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class ska implements Runnable {
+    public final byte a = 0;
+    public final eoa b;
+    public final ysb c;
+    public final a87 d;
+    public final int e;
 
-    public static ShortcutManager b(Object obj) {
-        return (ShortcutManager) obj;
-    }
-
-    public static Class h() {
-        return ShortcutManager.class;
-    }
-
-    public static void i(Object obj) {
-        throw new IllegalArgumentException(obj.toString());
-    }
-
-    public static void j(Object obj, String str) {
-        throw new FileNotFoundException(str + obj);
-    }
-
-    public static void k(Throwable th) {
-        throw new IllegalStateException(th);
+    public ska(eoa eoaVar, ysb ysbVar, int i, a87 a87Var) {
+        this.b = eoaVar;
+        this.c = ysbVar;
+        this.e = i;
+        this.d = a87Var;
     }
 
     @Override
-    public final void a(int i, View view) {
-        ((e2b) view).setColor(i);
-    }
-
-    @Override
-    public final float d(RecyclerView recyclerView) {
-        return tpa.j(recyclerView);
-    }
-
-    @Override
-    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        switch (this.a) {
-            case 20:
-                return TLRPC.AttachMenuPeerType.TLdeserialize(inputSerializedData, i, z);
-            case 21:
-                return TLRPC.TL_attachMenuBotIcon.TLdeserialize(inputSerializedData, i, z);
-            case 22:
-                return TLRPC.TL_attachMenuBotIconColor.TLdeserialize(inputSerializedData, i, z);
-            case 23:
-                return TLRPC.AttachMenuBot.TLdeserialize(inputSerializedData, i, z);
-            case 24:
-                return TLRPC.User.TLdeserialize(inputSerializedData, i, z);
-            case 25:
-                return TLRPC.RestrictionReason.TLdeserialize(inputSerializedData, i, z);
-            case 26:
-                return TLRPC.TL_username.TLdeserialize(inputSerializedData, i, z);
-            case 27:
-                return TL_bots.BotInfo.TLdeserialize(inputSerializedData, i, z);
-            case 28:
-                return TLRPC.TL_messageRange.TLdeserialize(inputSerializedData, i, z);
-            default:
-                return TLRPC.TL_channelAdminLogEvent.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    @Override
-    public final int e(View view) {
-        return ((e2b) view).y;
-    }
-
-    @Override
-    public final RecyclerView f(View view) {
-        return ((f4b) view).a;
-    }
-
-    @Override
-    public final Object g(Integer num, Object obj) {
-        Integer num2 = (Integer) obj;
-        switch (this.a) {
-            case 5:
-                if (num.intValue() == 0) {
-                    return ue6.G(num2.intValue(), "MaximumReactionsValue", new Object[0]);
-                }
-                return String.valueOf(num2);
-            default:
-                if (num.intValue() == 0) {
-                    if (num2.intValue() == 0) {
-                        return ue6.M0(2131748551, null);
-                    }
-                    return ue6.H(',', "Stars", num2.intValue());
-                }
-                return String.valueOf(num2);
-        }
-    }
-
-    @Override
-    public final void p(RecyclerView recyclerView) {
-        jm9.d(recyclerView);
-    }
-
-    @Override
-    public final void r(hd hdVar, int i) {
+    public final void run() {
         switch (this.a) {
             case 0:
-                hdVar.dismiss();
-                return;
-            case 7:
-                tza.b2(new pcc(6, null));
+                hd[] hdVarArr = {new hd(3, this.c, this.b.getContext())};
+                int i = this.e;
+                int v0 = nca.B(i).v0(this.d, null, new hi0(hdVarArr, (byte) 10));
+                if (v0 != 0) {
+                    gl.e3(new wka(hdVarArr, i, v0, (byte) 0), 500L);
+                    return;
+                }
                 return;
             default:
-                hdVar.dismiss();
+                eoa eoaVar = this.b;
+                Context context = eoaVar.getContext();
+                ysb ysbVar = this.c;
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ysbVar, context);
+                hd hdVar = alertDialog$Builder.a;
+                hdVar.Q0 = false;
+                a87 a87Var = this.d;
+                if (a87Var.b4()) {
+                    hdVar.S = ve6.M0(2131744473, null);
+                    hdVar.U = ve6.M0(2131744474, null);
+                } else {
+                    hdVar.S = ve6.M0(2131744478, null);
+                    hdVar.U = ve6.M0(2131744479, null);
+                }
+                alertDialog$Builder.j(ve6.M0(2131744490, null), new zm(eoaVar, ysbVar, a87Var, this.e, (byte) 10));
+                yo8.y(null, 2131752562, alertDialog$Builder, null);
                 return;
         }
     }
 
-    public ska(byte b) {
-        this.a = b;
-    }
-
-    @Override
-    public final void onFailure(Exception exc) {
+    public ska(eoa eoaVar, ysb ysbVar, a87 a87Var, int i) {
+        this.b = eoaVar;
+        this.c = ysbVar;
+        this.d = a87Var;
+        this.e = i;
     }
 }

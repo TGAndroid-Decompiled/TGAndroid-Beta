@@ -1,27 +1,34 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.widget.TextView;
-public final class dq8 extends sq8 {
-    public final eq8 O;
+import android.app.Activity;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class dq8 extends h6a {
+    public final td7 f2;
+    public final x5a[] g2;
+    public final PremiumPreviewFragment h2;
 
-    public dq8(eq8 eq8Var, Context context) {
-        super(context);
-        this.O = eq8Var;
+    public dq8(PremiumPreviewFragment premiumPreviewFragment, PremiumPreviewFragment premiumPreviewFragment2, Activity activity, Integer num, int i, ysb ysbVar, int i2, td7 td7Var, x5a[] x5aVarArr) {
+        super(premiumPreviewFragment2, activity, true, num, i, true, ysbVar, i2);
+        this.h2 = premiumPreviewFragment;
+        this.f2 = td7Var;
+        this.g2 = x5aVarArr;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        fq8 fq8Var = this.O.d;
-        TextView textView = this.r;
-        if (textView.getVisibility() == 0) {
-            RectF rectF = gl.P;
-            rectF.set(textView.getLeft(), textView.getTop(), textView.getRight(), textView.getBottom());
-            fq8Var.n.o0.d(0, 0.0f, 0, getMeasuredWidth(), -this.n.h, fq8Var.n.P);
-            canvas.drawRoundRect(rectF, gl.M(6.0f), gl.M(6.0f), fq8Var.n.o0.f);
+    public final float getScrimDrawableTranslationY() {
+        return 0.0f;
+    }
+
+    @Override
+    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+        this.f2.a(l, num);
+        x5a x5aVar = this.g2[0];
+        if (x5aVar != null) {
+            this.h2.v0 = null;
+            x5aVar.dismiss();
         }
-        super.dispatchDraw(canvas);
     }
 }

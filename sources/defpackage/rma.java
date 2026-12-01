@@ -1,111 +1,162 @@
 package defpackage;
 
 import android.content.Context;
-import android.util.SparseArray;
+import android.text.TextUtils;
 import android.view.View;
 import android.view.ViewGroup;
-import org.telegram.messenger.ImageReceiver;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class rma extends pb9 {
+import org.telegram.ui.ActionBar.e;
+public final class rma extends sb9 {
     public final Context c;
-    public final coa d;
+    public TLRPC.ChatFull d;
+    public ArrayList e;
+    public final eoa f;
 
-    public rma(coa coaVar, Context context) {
-        this.d = coaVar;
+    public rma(eoa eoaVar, Context context) {
+        this.f = eoaVar;
         this.c = context;
     }
 
     @Override
-    public final boolean D(vc9 vc9Var) {
-        rna[] rnaVarArr = this.d.w1;
-        if (rnaVarArr[5].a.size() == 0 && !rnaVarArr[5].g) {
-            return false;
-        }
+    public final boolean D(yc9 yc9Var) {
         return true;
     }
 
     @Override
     public final int b() {
-        rna[] rnaVarArr = this.d.w1;
-        if (rnaVarArr[5].a.size() == 0 && !rnaVarArr[5].g) {
+        TLRPC.ChatFull chatFull = this.d;
+        if (chatFull != null && chatFull.participants.participants.isEmpty()) {
             return 1;
         }
-        return rnaVarArr[5].a.size();
-    }
-
-    @Override
-    public final long c(int i) {
-        return i;
+        TLRPC.ChatFull chatFull2 = this.d;
+        if (chatFull2 != null) {
+            return chatFull2.participants.participants.size();
+        }
+        return 0;
     }
 
     @Override
     public final int d(int i) {
-        rna[] rnaVarArr = this.d.w1;
-        if (rnaVarArr[5].a.size() == 0 && !rnaVarArr[5].g) {
-            return 11;
+        TLRPC.ChatFull chatFull = this.d;
+        if (chatFull != null && chatFull.participants.participants.isEmpty()) {
+            return 20;
         }
-        return 12;
+        return 21;
     }
 
     @Override
-    public final void t(vc9 vc9Var, int i) {
-        char c;
-        if (vc9Var.f == 12) {
-            coa coaVar = this.d;
-            z77 z77Var = (z77) coaVar.w1[5].a.get(i);
-            TLRPC.Document F0 = z77Var.F0();
-            if (F0 != null) {
-                View view = vc9Var.a;
-                if (view instanceof zx2) {
-                    zx2 zx2Var = (zx2) view;
-                    zx2Var.d(z77Var.k.date, z77Var, F0);
-                    boolean z = false;
-                    if (coaVar.F1) {
-                        SparseArray[] sparseArrayArr = coaVar.c1;
-                        if (z77.B0(z77Var.k) == coaVar.m1) {
-                            c = 0;
+    public final void t(yc9 yc9Var, int i) {
+        TLRPC.ChatParticipant chatParticipant;
+        String str;
+        boolean z;
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        boolean z5;
+        boolean z6;
+        boolean z7;
+        boolean z8;
+        eoa eoaVar = this.f;
+        e eVar = eoaVar.y1;
+        View view = yc9Var.a;
+        if (view instanceof yfc) {
+            yfc yfcVar = (yfc) view;
+            boolean isEmpty = this.e.isEmpty();
+            TLRPC.ChatFull chatFull = this.d;
+            if (!isEmpty) {
+                chatParticipant = chatFull.participants.participants.get(((Integer) this.e.get(i)).intValue());
+            } else {
+                chatParticipant = chatFull.participants.participants.get(i);
+            }
+            if (chatParticipant != null) {
+                boolean z9 = true;
+                if (chatParticipant instanceof TLRPC.TL_chatChannelParticipant) {
+                    TLRPC.ChannelParticipant channelParticipant = ((TLRPC.TL_chatChannelParticipant) chatParticipant).channelParticipant;
+                    String str2 = channelParticipant.rank;
+                    if (channelParticipant instanceof TLRPC.TL_channelParticipantCreator) {
+                        if (TextUtils.isEmpty(str2)) {
+                            str2 = ve6.M0(2131752389, "ChannelCreator");
+                        }
+                        z7 = true;
+                        z8 = true;
+                        z6 = false;
+                    } else if (channelParticipant instanceof TLRPC.TL_channelParticipantAdmin) {
+                        if (TextUtils.isEmpty(str2)) {
+                            str2 = ve6.M0(2131752487, "ChannelAdmin");
+                        }
+                        if (channelParticipant.promoted_by == eVar.getUserConfig().e()) {
+                            z6 = true;
                         } else {
-                            c = 1;
+                            z6 = false;
                         }
-                        if (sparseArrayArr[c].indexOfKey(z77Var.e1()) >= 0) {
-                            z = true;
-                        }
-                        zx2Var.c(z, !coaVar.e1);
-                        return;
+                        z7 = true;
+                        z8 = false;
+                    } else {
+                        z6 = false;
+                        z7 = false;
+                        z8 = false;
                     }
-                    zx2Var.c(false, !coaVar.e1);
+                    boolean z10 = z8;
+                    z3 = z6;
+                    z = z7;
+                    z2 = z10;
+                    str = str2;
+                } else {
+                    String str3 = chatParticipant.rank;
+                    if (chatParticipant instanceof TLRPC.TL_chatParticipantCreator) {
+                        if (TextUtils.isEmpty(str3)) {
+                            str3 = ve6.M0(2131752389, "ChannelCreator");
+                        }
+                        str = str3;
+                        z = true;
+                        z2 = true;
+                        z3 = false;
+                    } else if (chatParticipant instanceof TLRPC.TL_chatParticipantAdmin) {
+                        if (TextUtils.isEmpty(str3)) {
+                            str3 = ve6.M0(2131752487, "ChannelAdmin");
+                        }
+                        if (chatParticipant.inviter_id == eVar.getUserConfig().e()) {
+                            z4 = true;
+                        } else {
+                            z4 = false;
+                        }
+                        z3 = z4;
+                        str = str3;
+                        z = true;
+                        z2 = false;
+                    } else {
+                        str = str3;
+                        z = false;
+                        z2 = false;
+                        z3 = false;
+                    }
                 }
+                TLRPC.User X1 = eVar.getMessagesController().X1(Long.valueOf(chatParticipant.user_id));
+                if (ogc.D(X1) && ae2.h(eVar.getMessagesController().M0(Long.valueOf(-eoaVar.m1)))) {
+                    z5 = true;
+                } else {
+                    z5 = false;
+                }
+                yfcVar.a(str, z, z2, z5, new sv5(this, X1, str, z, z2, z3, (byte) 2));
+                if (i == this.d.participants.participants.size() - 1) {
+                    z9 = false;
+                }
+                yfcVar.d(X1, null, null, z9);
             }
         }
     }
 
     @Override
-    public final vc9 x(ViewGroup viewGroup, int i) {
-        coa coaVar = this.d;
-        vsb vsbVar = coaVar.I1;
-        Context context = this.c;
-        if (i == 11) {
-            bi G = coa.G(5, coaVar.m1, vsbVar, context);
-            G.setLayoutParams(new hc9(-1, -1));
-            return new vc9(G);
+    public final yc9 x(ViewGroup viewGroup, int i) {
+        eoa eoaVar = this.f;
+        if (i == 20) {
+            bi G = eoa.G(7, eoaVar.m1, eoaVar.I1, this.c);
+            G.setLayoutParams(new kc9(-1, -1));
+            return new yc9(G);
         }
-        zx2 zx2Var = new zx2(vsbVar, context, true);
-        zx2Var.setCanPreviewGif(true);
-        return new vc9(zx2Var);
-    }
-
-    @Override
-    public final void y(vc9 vc9Var) {
-        View view = vc9Var.a;
-        if (view instanceof zx2) {
-            ImageReceiver photoImage = ((zx2) view).getPhotoImage();
-            if (this.d.n0[0].F == 5) {
-                photoImage.u0 = true;
-                photoImage.w0(false);
-                return;
-            }
-            photoImage.u0 = false;
-            photoImage.x0();
-        }
+        yfc yfcVar = new yfc(9, 0, eoaVar.I1, this.c, true, false);
+        yfcVar.setLayoutParams(new kc9(-1, -2));
+        return new yc9(yfcVar);
     }
 }

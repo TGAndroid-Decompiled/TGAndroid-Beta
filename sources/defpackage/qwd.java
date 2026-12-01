@@ -1,17 +1,11 @@
 package defpackage;
-public final class qwd implements dv7 {
-    public static final qwd a = new Object();
 
-    static {
-        ksb.z(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, new lgd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
+import com.google.android.gms.common.api.Status;
+public abstract class qwd {
+    public static zn a(Status status) {
+        if (status.c != null) {
+            return new zn(status);
         }
-        throw new ClassCastException();
+        return new zn(status);
     }
 }

@@ -1,29 +1,32 @@
 package defpackage;
 
-import java.util.AbstractMap;
-public final class dsf extends npf {
-    public final kfd h;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class dsf extends c4 {
+    public static final Parcelable.Creator<dsf> CREATOR = new efd((byte) 7);
+    public final boolean a;
 
-    public dsf(kfd kfdVar) {
-        super((byte) 3);
-        this.h = kfdVar;
+    public dsf(boolean z) {
+        this.a = z;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof dsf) || this.a != ((dsf) obj).a) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
     }
 
     @Override
-    public final Object get(int i) {
-        kfd kfdVar = this.h;
-        kdf.a(i, kfdVar.r ? 1 : 0);
-        int i2 = i << 1;
-        Object[] objArr = kfdVar.n;
-        Object obj = objArr[i2];
-        obj.getClass();
-        Object obj2 = objArr[i2 + 1];
-        obj2.getClass();
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
-    }
-
-    @Override
-    public final int size() {
-        return this.h.r ? 1 : 0;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        x3f.s(parcel, r);
     }
 }

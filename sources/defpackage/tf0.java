@@ -4,7 +4,7 @@ import android.content.Context;
 import android.graphics.drawable.Drawable;
 import android.view.ViewConfiguration;
 import android.view.ViewGroup;
-public abstract class tf0 extends ViewGroup implements pra {
+public abstract class tf0 extends ViewGroup implements sra {
     public boolean a;
     public qf0 b;
     public int c;

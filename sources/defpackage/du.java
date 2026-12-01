@@ -22,12 +22,12 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class du extends FrameLayout implements arb, ssb {
+public final class du extends FrameLayout implements drb, vsb {
     public AnimatorSet E;
     public final boolean F;
     public TL_iv.pageBlockChannel G;
     public int a;
-    public final xl5 b;
+    public final yl5 b;
     public final cx c;
     public final ay2 d;
     public final TextView e;
@@ -40,11 +40,11 @@ public final class du extends FrameLayout implements arb, ssb {
     public int x;
     public final Paint y;
 
-    public du(Context context, xl5 xl5Var, cx cxVar, int i) {
+    public du(Context context, yl5 yl5Var, cx cxVar, int i) {
         super(context);
         this.s = gl.M(18.0f);
         this.w = gl.M(11.0f);
-        this.b = xl5Var;
+        this.b = yl5Var;
         this.c = cxVar;
         setWillNotDraw(false);
         this.y = new Paint();
@@ -53,18 +53,18 @@ public final class du extends FrameLayout implements arb, ssb {
         this.e = textView;
         textView.setTextSize(1, 14.0f);
         textView.setTypeface(gl.o());
-        textView.setText(ue6.M0(2131752361, null));
+        textView.setText(ve6.M0(2131752361, null));
         textView.setGravity(19);
-        addView(textView, rxe.e(-2, 39, 53));
-        textView.setOnClickListener(new t(this, xl5Var, (byte) 18));
+        addView(textView, uxe.e(-2, 39, 53));
+        textView.setOnClickListener(new t(this, yl5Var, (byte) 18));
         ImageView imageView = new ImageView(context);
         this.f = imageView;
         imageView.setImageResource(2131231629);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, rxe.e(39, 39, 53));
+        addView(imageView, uxe.e(39, 39, 53));
         ay2 ay2Var = new ay2(context, 0);
         this.d = ay2Var;
-        addView(ay2Var, rxe.e(39, 39, 53));
+        addView(ay2Var, uxe.e(39, 39, 53));
     }
 
     public final void a(int i, boolean z) {
@@ -218,9 +218,9 @@ public final class du extends FrameLayout implements arb, ssb {
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(zsb.M6));
-        hashSet.add(Integer.valueOf(zsb.J6));
-        hashSet.add(Integer.valueOf(zsb.y6));
+        hashSet.add(Integer.valueOf(ctb.M6));
+        hashSet.add(Integer.valueOf(ctb.J6));
+        hashSet.add(Integer.valueOf(ctb.y6));
     }
 
     @Override
@@ -314,7 +314,7 @@ public final class du extends FrameLayout implements arb, ssb {
             String str = pageblockchannel.channel.title;
             int M = (size - gl.M(52.0f)) - this.r;
             TL_iv.pageBlockChannel pageblockchannel2 = this.G;
-            Layout.Alignment[] alignmentArr = j5b.a;
+            Layout.Alignment[] alignmentArr = m5b.a;
             if (alignmentArr.length >= 5) {
                 alignment = alignmentArr[3];
             } else {
@@ -355,29 +355,29 @@ public final class du extends FrameLayout implements arb, ssb {
         ImageView imageView = this.f;
         Paint paint = this.y;
         TextView textView = this.e;
-        xl5 xl5Var = this.b;
+        yl5 yl5Var = this.b;
         if (!z) {
-            int i = zsb.M6;
-            o oVar = (o) xl5Var;
+            int i = ctb.M6;
+            o oVar = (o) yl5Var;
             oVar.getClass();
-            int w0 = zsb.w0(null, i, false);
+            int w0 = ctb.w0(null, i, false);
             int red = Color.red(w0);
             int green = Color.green(w0);
             int blue = Color.blue(w0);
             oVar.getClass();
-            textView.setTextColor(zsb.w0(null, zsb.J6, false));
+            textView.setTextColor(ctb.w0(null, ctb.J6, false));
             paint.setColor(Color.argb(34, red, green, blue));
             oVar.getClass();
-            this.a = zsb.w0(null, zsb.y6, false);
+            this.a = ctb.w0(null, ctb.y6, false);
             imageView.setColorFilter(new PorterDuffColorFilter(this.a, PorterDuff.Mode.MULTIPLY));
         } else {
             textView.setTextColor(-1);
             paint.setColor(2130706432);
             imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.MULTIPLY));
         }
-        TLRPC.Chat M0 = fg7.s1(((o) xl5Var).Y).M0(Long.valueOf(pageblockchannel.channel.id));
+        TLRPC.Chat M0 = fg7.s1(((o) yl5Var).Y).M0(Long.valueOf(pageblockchannel.channel.id));
         if (M0 != null && !M0.min) {
-            xl5Var.n = M0;
+            yl5Var.n = M0;
             if (M0.left && !M0.kicked) {
                 a(0, false);
             } else {
@@ -386,13 +386,13 @@ public final class du extends FrameLayout implements arb, ssb {
             duVar = this;
         } else {
             TLRPC.Chat chat = pageblockchannel.channel;
-            if (!xl5Var.r && ae2.t0(chat)) {
-                xl5Var.r = true;
-                int i2 = ((o) xl5Var).Y;
+            if (!yl5Var.r && ae2.t0(chat)) {
+                yl5Var.r = true;
+                int i2 = ((o) yl5Var).Y;
                 TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername = new TLRPC.TL_contacts_resolveUsername();
                 tL_contacts_resolveUsername.username = chat.username;
                 duVar = this;
-                ConnectionsManager.getInstance(i2).sendRequest(tL_contacts_resolveUsername, new kh(xl5Var, this.c, i2, duVar, (byte) 1));
+                ConnectionsManager.getInstance(i2).sendRequest(tL_contacts_resolveUsername, new kh(yl5Var, this.c, i2, duVar, (byte) 1));
             } else {
                 duVar = this;
             }
@@ -408,10 +408,10 @@ public final class du extends FrameLayout implements arb, ssb {
         Paint paint;
         try {
             if (!this.F && this.G != null && this.b != null && (textView = this.e) != null && (imageView = this.f) != null && (paint = this.y) != null) {
-                int w0 = zsb.w0(null, zsb.M6, false);
-                textView.setTextColor(zsb.w0(null, zsb.J6, false));
+                int w0 = ctb.w0(null, ctb.M6, false);
+                textView.setTextColor(ctb.w0(null, ctb.J6, false));
                 paint.setColor(Color.argb(34, Color.red(w0), Color.green(w0), Color.blue(w0)));
-                int w02 = zsb.w0(null, zsb.y6, false);
+                int w02 = ctb.w0(null, ctb.y6, false);
                 if (w02 != this.a) {
                     this.a = w02;
                     imageView.setColorFilter(new PorterDuffColorFilter(w02, PorterDuff.Mode.MULTIPLY));
@@ -419,7 +419,7 @@ public final class du extends FrameLayout implements arb, ssb {
                 invalidate();
             }
         } catch (Exception e) {
-            zd4.g(e, true);
+            ae4.g(e, true);
         }
     }
 }

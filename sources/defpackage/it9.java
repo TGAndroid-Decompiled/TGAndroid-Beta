@@ -1,12 +1,36 @@
 package defpackage;
-public final class it9 {
-    public final long a;
-    public final long b;
-    public final String c;
 
-    public it9(long j, long j2, String str) {
-        this.a = j;
-        this.b = j2;
-        this.c = str;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import org.telegram.messenger.camera.CameraView;
+public final class it9 extends CameraView {
+    private final Path a;
+    public final jt9 b;
+
+    public it9(jt9 jt9Var, Context context) {
+        super(context, true, false);
+        this.b = jt9Var;
+        this.a = new Path();
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        this.a.rewind();
+        this.a.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, Math.min(getWidth() / 2.0f, getHeight() / 2.0f), Path.Direction.CW);
+        canvas.clipPath(this.a);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final void receivedAmplitude(double d) {
+        ((kc1) this.b).G.setAmplitude(d);
+    }
+
+    @Override
+    public final boolean square() {
+        return true;
     }
 }

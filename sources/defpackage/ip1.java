@@ -4,7 +4,7 @@ import android.content.Intent;
 import android.net.Uri;
 import android.view.View;
 import org.telegram.messenger.a;
-public final class ip1 implements mi8, rv7, ed {
+public final class ip1 implements pi8, uv7, ed {
     public final byte a;
     public final ov1 b;
 
@@ -21,10 +21,10 @@ public final class ip1 implements mi8, rv7, ed {
     }
 
     @Override
-    public final b8d q0(View view, b8d b8dVar) {
+    public final e8d q0(View view, e8d e8dVar) {
         ov1 ov1Var = this.b;
-        b8d P6 = ov1Var.P6(b8dVar);
-        kt5 I0 = gl.I0(P6, false);
+        e8d P6 = ov1Var.P6(e8dVar);
+        lt5 I0 = gl.I0(P6, false);
         int i = I0.a;
         int i2 = I0.c;
         if (ov1Var.Gb != i || ov1Var.Hb != i2) {
@@ -47,9 +47,9 @@ public final class ip1 implements mi8, rv7, ed {
         }
         vr1 vr1Var = ov1Var.F1;
         if (vr1Var != null) {
-            imc.b(vr1Var, P6);
+            lmc.b(vr1Var, P6);
         }
-        return b8d.b;
+        return e8d.b;
     }
 
     @Override
@@ -64,7 +64,7 @@ public final class ip1 implements mi8, rv7, ed {
                     ov1Var.getParentActivity().startActivity(intent);
                     return;
                 } catch (Exception e) {
-                    zd4.g(e, true);
+                    ae4.g(e, true);
                     return;
                 }
             case 3:
@@ -78,7 +78,7 @@ public final class ip1 implements mi8, rv7, ed {
                 ov1Var.finishFragment();
                 return;
             default:
-                ov1Var.presentFragment(new pcc(6, null));
+                ov1Var.presentFragment(new scc(6, null));
                 return;
         }
     }

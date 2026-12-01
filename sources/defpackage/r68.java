@@ -3,7 +3,7 @@ package defpackage;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.p;
-public final class r68 implements f78 {
+public final class r68 implements i78 {
     public final p a;
 
     public r68(p pVar) {
@@ -23,10 +23,10 @@ public final class r68 implements f78 {
     }
 
     @Override
-    public final void b() {
+    public final void a(TL_account.Password password) {
     }
 
     @Override
-    public final void a(TL_account.Password password) {
+    public final void b() {
     }
 }

@@ -47,7 +47,7 @@ public abstract class ec {
         }
         int i2 = 0;
         if (!bh3.B(j)) {
-            nv6 d0 = nv6.d0(i);
+            ov6 d0 = ov6.d0(i);
             d0.k();
             TL_aicompose.inputAiComposeStyle inputaicomposestyle = (TL_aicompose.inputAiComposeStyle) d0.r1.f(j);
             if (inputaicomposestyle != null) {
@@ -73,14 +73,14 @@ public abstract class ec {
                 }
                 String str4 = obj.c;
                 if (str4 != null) {
-                    String z0 = r8c.z0(r8c.E0(str4, null, null));
+                    String z0 = u8c.z0(u8c.E0(str4, null, null));
                     if (str3 != null) {
-                        z0 = rw6.o(str3, " ", z0);
+                        z0 = sw6.o(str3, " ", z0);
                     }
                     obj.e = z0;
                 } else {
                     if (str3 == null) {
-                        str3 = ue6.M0(2131754960, null);
+                        str3 = ve6.M0(2131754960, null);
                     }
                     obj.e = str3;
                 }
@@ -209,7 +209,7 @@ public abstract class ec {
                 }
             }
             if (!bh3.B(j)) {
-                nv6 d0 = nv6.d0(i);
+                ov6 d0 = ov6.d0(i);
                 if (dcVar != null && !z) {
                     inputaicomposestyle = new TL_aicompose.inputAiComposeStyle();
                     inputaicomposestyle.tone = d(dcVar.d);
@@ -227,17 +227,17 @@ public abstract class ec {
                     TLRPC.InputPeer j1 = d0.getMessagesController().j1(j);
                     d0.k();
                     TL_aicompose.inputAiComposeStyle inputaicomposestyle3 = (TL_aicompose.inputAiComposeStyle) d0.r1.f(j);
-                    if (nv6.A0(inputaicomposestyle)) {
+                    if (ov6.A0(inputaicomposestyle)) {
                         inputaicomposestyle2 = null;
                     } else {
                         inputaicomposestyle2 = inputaicomposestyle;
                     }
-                    if (!nv6.j(inputaicomposestyle3, inputaicomposestyle2)) {
+                    if (!ov6.j(inputaicomposestyle3, inputaicomposestyle2)) {
                         d0.G1(j, inputaicomposestyle2);
                         TL_aicompose.setChatStyle setchatstyle = new TL_aicompose.setChatStyle();
                         setchatstyle.peer = j1;
                         setchatstyle.style = inputaicomposestyle2;
-                        d0.getConnectionsManager().sendRequestTyped(setchatstyle, new hc((byte) 0), new en3(d0, j, inputaicomposestyle2, inputaicomposestyle3));
+                        d0.getConnectionsManager().sendRequestTyped(setchatstyle, new hc((byte) 0), new fn3(d0, j, inputaicomposestyle2, inputaicomposestyle3));
                     }
                 }
             }

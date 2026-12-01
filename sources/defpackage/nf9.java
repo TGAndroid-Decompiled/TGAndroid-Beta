@@ -1,28 +1,34 @@
 package defpackage;
 
-import android.view.animation.Interpolator;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.List;
-public final class nf9 implements Iterable {
-    public final fa6 a;
+import android.app.Activity;
+import android.widget.ImageView;
+public final class nf9 extends z21 {
+    public final of9 c;
 
-    public nf9(mf9 mf9Var, Interpolator interpolator, long j) {
-        this.a = new fa6(new zo4(this, mf9Var, false, (byte) 23), interpolator, j);
-    }
-
-    public final void h(Object obj, boolean z) {
-        List list;
-        if (obj != null) {
-            list = Collections.singletonList(obj);
-        } else {
-            list = null;
-        }
-        this.a.m(list, z);
+    public nf9(Activity activity, String str) {
+        super(activity, null);
+        this.b.setText(str);
+        this.b.setTranslationY(-1.0f);
+        ImageView imageView = this.a;
+        of9 of9Var = new of9();
+        this.c = of9Var;
+        imageView.setImageDrawable(of9Var);
     }
 
     @Override
-    public final Iterator iterator() {
-        return this.a.b.iterator();
+    public final void onEnterTransitionEnd() {
+        super.onEnterTransitionEnd();
+        of9 of9Var = this.c;
+        of9Var.getClass();
+        of9Var.g = System.currentTimeMillis();
+        of9Var.invalidateSelf();
+    }
+
+    @Override
+    public final void onExitTransitionEnd() {
+        super.onExitTransitionEnd();
+        of9 of9Var = this.c;
+        of9Var.g = -1L;
+        of9Var.invalidateSelf();
     }
 }

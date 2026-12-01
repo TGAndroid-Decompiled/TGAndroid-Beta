@@ -8,10 +8,10 @@ public final class w31 {
     public final r31 a;
 
     public w31(byte[] bArr) {
-        lr5 p = or5.p();
+        mr5 p = pr5.p();
         int length = bArr.length;
         int i = b;
-        int g = ghc.g(length, i);
+        int g = jhc.g(length, i);
         for (int i2 = 0; i2 < g; i2++) {
             Bundle bundle = new Bundle();
             int i3 = i2 * i;
@@ -25,11 +25,11 @@ public final class w31 {
         IBinder binder = bundle.getBinder(x31.g);
         if (binder != null) {
             try {
-                or5 a = r31.a(binder);
+                pr5 a = r31.a(binder);
                 if (a.isEmpty()) {
-                    return ghc.b;
+                    return jhc.b;
                 }
-                byte[] byteArray = ((Bundle) wve.b(a)).getByteArray("bytes");
+                byte[] byteArray = ((Bundle) zve.b(a)).getByteArray("bytes");
                 if (byteArray != null) {
                     int size = a.size() - 1;
                     int i = b;
@@ -45,7 +45,7 @@ public final class w31 {
                     return bArr;
                 }
             } catch (RuntimeException e) {
-                xkd.g("BundleableByteArray", "Failed to read byte array from bundle list retriever", e);
+                ald.g("BundleableByteArray", "Failed to read byte array from bundle list retriever", e);
                 return null;
             }
         }

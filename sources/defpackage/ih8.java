@@ -1,73 +1,84 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.widget.ImageView;
-import org.telegram.ui.PhotoViewer;
-public final class ih8 extends ImageView {
-    public static final int r = 0;
-    public int a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public lkc e;
-    public final q53 f;
-    public ValueAnimator h;
-    public final PhotoViewer n;
+import android.widget.FrameLayout;
+import androidx.core.widget.NestedScrollView;
+public final class ih8 extends zrb {
+    public boolean a;
+    public float b;
+    public NestedScrollView c;
+    public FrameLayout d;
 
-    public ih8(Context context, PhotoViewer photoViewer) {
+    public ih8(Context context) {
         super(context);
-        this.n = photoViewer;
-        this.a = 0;
-        this.b = false;
-        this.c = false;
-        this.d = false;
-        this.f = q53.i;
-        setAlpha(0.0f);
+        this.a = false;
+        this.b = 1.0f;
     }
 
-    public final void a() {
-        PhotoViewer photoViewer = this.n;
-        lkc lkcVar = photoViewer.G2;
-        if (lkcVar != null && lkcVar.U() != -9223372036854775807L) {
-            long max = Math.max(0L, photoViewer.G2.U() - photoViewer.G2.S());
-            float max2 = 1.0f - Math.max(Math.min(((float) max) / 250.0f, 1.0f), 0.0f);
-            if (max2 <= 0.0f) {
-                ValueAnimator valueAnimator = this.h;
-                if (valueAnimator != null) {
-                    valueAnimator.cancel();
-                    this.h = null;
-                }
-                setAlpha(0.0f);
-                return;
-            }
-            boolean c0 = photoViewer.G2.c0();
-            ValueAnimator valueAnimator2 = this.h;
-            if (c0) {
-                if (valueAnimator2 == null) {
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(max2, 1.0f);
-                    this.h = ofFloat;
-                    ofFloat.addUpdateListener(new ss7(this, (byte) 11));
-                    this.h.setDuration(max);
-                    this.h.setInterpolator(this.f);
-                    this.h.start();
-                    setAlpha(max2);
-                    return;
-                }
-                return;
-            }
-            if (valueAnimator2 != null) {
-                valueAnimator2.cancel();
-                this.h = null;
-            }
-            setAlpha(max2);
-            return;
+    public final void b(int i, boolean z) {
+        super.setVisibility(i);
+        if (this.a && z) {
+            this.c.setVisibility(i);
         }
-        ValueAnimator valueAnimator3 = this.h;
-        if (valueAnimator3 != null) {
-            valueAnimator3.cancel();
-            this.h = null;
+    }
+
+    @Override
+    public float getAlpha() {
+        if (this.a) {
+            return this.b;
         }
-        setAlpha(0.0f);
+        return super.getAlpha();
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        if (this.d != null && getParent() == this.d) {
+            this.a = true;
+            this.c.setVisibility(getVisibility());
+            this.c.setAlpha(this.b);
+            super.setAlpha(1.0f);
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        if (this.a) {
+            this.a = false;
+            this.c.setVisibility(8);
+            super.setAlpha(this.b);
+        }
+    }
+
+    @Override
+    public void setAlpha(float f) {
+        this.b = f;
+        if (this.a) {
+            this.c.setAlpha(f);
+        } else {
+            super.setAlpha(f);
+        }
+    }
+
+    public void setContainer(FrameLayout frameLayout) {
+        this.d = frameLayout;
+    }
+
+    public void setScrollView(NestedScrollView nestedScrollView) {
+        this.c = nestedScrollView;
+    }
+
+    @Override
+    public void setTranslationY(float f) {
+        super.setTranslationY(f);
+        if (this.a) {
+            this.c.invalidate();
+        }
+    }
+
+    @Override
+    public void setVisibility(int i) {
+        b(i, true);
     }
 }

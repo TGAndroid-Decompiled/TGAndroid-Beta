@@ -3,7 +3,7 @@ package defpackage;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_communities;
-public final class oo2 implements ihc {
+public final class oo2 implements lhc {
     public final byte a;
     public final to2 b;
 
@@ -21,15 +21,15 @@ public final class oo2 implements ihc {
         switch (b) {
             case 0:
                 ArrayList arrayList = (ArrayList) obj;
-                lec lecVar = (lec) obj2;
-                arrayList.add(cdc.l(0, to2Var.h));
-                cdc c = cdc.c(1, 2131232184, ue6.M0(2131751896, null));
+                oec oecVar = (oec) obj2;
+                arrayList.add(fdc.l(0, to2Var.h));
+                fdc c = fdc.c(1, 2131232184, ve6.M0(2131751896, null));
                 c.r = true;
                 arrayList.add(c);
-                arrayList.add(cdc.E(2, gl.M(14.0f)));
+                arrayList.add(fdc.F(2, gl.M(14.0f)));
                 ArrayList arrayList2 = to2Var.n;
                 if (arrayList2 != null && !arrayList2.isEmpty()) {
-                    arrayList.add(cdc.t(3, ue6.M0(2131751926, null)));
+                    arrayList.add(fdc.u(3, ve6.M0(2131751926, null)));
                     ArrayList arrayList3 = to2Var.n;
                     int size = arrayList3.size();
                     int i2 = 0;
@@ -38,9 +38,9 @@ public final class oo2 implements ihc {
                         i2++;
                         TLRPC.Chat chat = (TLRPC.Chat) obj3;
                         TLRPC.ChatFull N0 = to2Var.getMessagesController().N0(chat.id);
-                        cdc w = cdc.w(chat);
+                        fdc x = fdc.x(chat);
                         long j = chat.id;
-                        w.d = (int) (j ^ (j >>> 32));
+                        x.d = (int) (j ^ (j >>> 32));
                         if (N0 != null) {
                             ArrayList<TL_communities.CommunityPeer> arrayList4 = N0.linked_peers;
                             if (arrayList4 != null) {
@@ -48,12 +48,12 @@ public final class oo2 implements ihc {
                             } else {
                                 i = 0;
                             }
-                            M0 = ue6.G(i, "Chats", new Object[0]);
+                            M0 = ve6.G(i, "Chats", new Object[0]);
                         } else {
-                            M0 = ue6.M0(2131748525, null);
+                            M0 = ve6.M0(2131748525, null);
                         }
-                        w.n = M0;
-                        arrayList.add(w);
+                        x.n = M0;
+                        arrayList.add(x);
                     }
                     return;
                 }

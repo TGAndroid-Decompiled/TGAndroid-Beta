@@ -16,7 +16,7 @@ public final class nk4 {
             return false;
         }
         nk4 nk4Var = (nk4) obj;
-        if (uu5.a(this.a, nk4Var.a) && uu5.a(this.b, nk4Var.b)) {
+        if (vu5.a(this.a, nk4Var.a) && vu5.a(this.b, nk4Var.b)) {
             return true;
         }
         return false;

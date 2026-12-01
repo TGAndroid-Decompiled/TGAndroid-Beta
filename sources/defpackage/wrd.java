@@ -1,46 +1,54 @@
 package defpackage;
-public final class wrd extends dsd {
-    public final transient int r;
-    public final transient int s;
-    public final dsd w;
 
-    public wrd(dsd dsdVar, int i, int i2) {
-        super((byte) 4);
-        this.w = dsdVar;
-        this.r = i;
-        this.s = i2;
+import j$.util.Objects;
+public final class wrd extends opd {
+    public static final wrd e = new wrd(0, new Object[0]);
+    public final transient Object[] c;
+    public final transient int d;
+
+    public wrd(int i, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
     }
 
     @Override
     public final Object get(int i) {
-        uaf.a(i, this.s);
-        return this.w.get(i + this.r);
+        qaf.a(i, this.d);
+        Object obj = this.c[i];
+        Objects.requireNonNull(obj);
+        return obj;
     }
 
     @Override
-    public final int q() {
-        return this.w.s() + this.r + this.s;
+    public final int h(Object[] objArr) {
+        Object[] objArr2 = this.c;
+        int i = this.d;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
     }
 
     @Override
-    public final int s() {
-        return this.w.s() + this.r;
+    public final int i() {
+        return this.d;
+    }
+
+    @Override
+    public final int j() {
+        return 0;
+    }
+
+    @Override
+    public final boolean l() {
+        return false;
+    }
+
+    @Override
+    public final Object[] m() {
+        return this.c;
     }
 
     @Override
     public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final Object[] v() {
-        return this.w.v();
-    }
-
-    @Override
-    public final dsd subList(int i, int i2) {
-        uaf.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+        return this.d;
     }
 }

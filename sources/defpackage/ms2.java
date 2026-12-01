@@ -19,10 +19,10 @@ public abstract class ms2 {
                 num2 = (Integer) c.second;
             }
             ls2 ls2Var2 = new ls2(num2.intValue(), 1);
-            ?? uw3Var = new uw3();
-            uw3Var.c = ls2Var;
-            uw3Var.d = ls2Var2;
-            return uw3Var;
+            ?? vw3Var = new vw3();
+            vw3Var.c = ls2Var;
+            vw3Var.d = ls2Var2;
+            return vw3Var;
         }
         return null;
     }

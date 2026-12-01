@@ -1,16 +1,27 @@
 package defpackage;
+public final class fga implements Runnable {
+    public final byte a;
+    public final qga b;
 
-import android.content.Context;
-public final class fga extends uw8 {
-    public final nga H;
-
-    public fga(nga ngaVar, nga ngaVar2, Context context) {
-        super(ngaVar2, context);
-        this.H = ngaVar;
+    public fga(qga qgaVar, byte b) {
+        this.a = b;
+        this.b = qgaVar;
     }
 
     @Override
-    public final void f() {
-        this.H.c.g3.O(true);
+    public final void run() {
+        byte b = this.a;
+        qga qgaVar = this.b;
+        switch (b) {
+            case 0:
+                qgaVar.b0();
+                return;
+            case 1:
+                y01.u(qgaVar.getParentActivity(), ve6.M0(2131752111, null));
+                return;
+            default:
+                qgaVar.c.g3.O(true);
+                return;
+        }
     }
 }

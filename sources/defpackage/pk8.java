@@ -1,198 +1,66 @@
 package defpackage;
-
-import android.os.Looper;
-import android.view.SurfaceHolder;
-import java.util.List;
 public interface pk8 {
-    int A();
+    void A(int i, qk8 qk8Var, qk8 qk8Var2);
 
-    void A0(int i, iw6 iw6Var);
+    void B(rw6 rw6Var);
 
-    hlc B();
+    void C(rw6 rw6Var);
 
-    Looper B0();
+    void D(cxb cxbVar, int i);
 
-    void C();
+    void E(l74 l74Var);
 
-    void C0();
+    void F(l74 l74Var);
 
-    float D();
+    void G(ce9 ce9Var);
 
-    void D0(iw6 iw6Var);
+    void H(int i, boolean z);
 
-    void E();
+    void J(ck8 ck8Var);
 
-    void E0();
+    void K(nk8 nk8Var);
 
-    a00 F();
+    void L(gj7 gj7Var);
 
-    boolean F0();
+    void M(int i, int i2);
 
-    void G(int i, boolean z);
+    void P(boolean z);
 
-    c7c G0();
+    void a(klc klcVar);
 
-    cg3 H();
+    void b(int i);
 
-    long H0();
+    void c(ok8 ok8Var);
 
-    void I();
+    void d(boolean z);
 
-    void I0(int i);
+    void e(int i);
 
-    void J(int i, int i2);
+    void f(int i);
 
-    void J0();
+    void g(int i);
 
-    void K(int i);
+    void i(boolean z);
 
-    void K0();
+    void l(a00 a00Var);
 
-    int L();
+    void m(f7c f7cVar);
 
-    void L0();
+    void o(boolean z);
 
-    void M(c7c c7cVar);
+    void onRenderedFirstFrame();
 
-    qw6 M0();
+    void p(int i, boolean z);
 
-    boolean N();
+    void q(float f);
 
-    void N0(List list);
+    void r(int i, jw6 jw6Var);
 
-    void O(int i);
-
-    long O0();
-
-    void P(int i, int i2);
-
-    boolean P0();
-
-    void Q(SurfaceHolder surfaceHolder);
-
-    void R(float f);
-
-    void S();
-
-    void T(List list, int i, long j);
-
-    k74 U();
-
-    void V(boolean z);
-
-    void W(int i);
-
-    long X();
-
-    long Y();
-
-    void Z(int i, List list);
-
-    void a();
-
-    void a0();
-
-    void b();
-
-    long b0();
-
-    void c(ak8 ak8Var);
-
-    boolean c0();
-
-    void d(long j);
-
-    void d0();
-
-    void e(float f);
-
-    void e0(int i);
-
-    boolean f();
-
-    f7c f0();
-
-    boolean g();
-
-    qw6 g0();
-
-    long getDuration();
-
-    int h();
-
-    t53 h0();
-
-    ak8 i();
-
-    void i0(a00 a00Var, boolean z);
-
-    void j();
-
-    void j0(qw6 qw6Var);
-
-    long k();
-
-    int k0();
-
-    int l();
-
-    int l0();
-
-    boolean m();
-
-    boolean m0(int i);
-
-    long n();
-
-    void n0(int i);
-
-    long o();
-
-    void o0(boolean z);
-
-    void p(int i, long j);
-
-    void p0(nk8 nk8Var);
-
-    lk8 q();
-
-    void q0(iw6 iw6Var);
-
-    void r(iw6 iw6Var, long j);
-
-    void r0(List list, int i, int i2);
-
-    boolean s();
-
-    void s0(int i, int i2);
-
-    void stop();
-
-    void t();
-
-    void t0(int i, int i2, int i3);
-
-    iw6 u();
-
-    boolean u0();
+    void t(int i);
 
     void v(boolean z);
 
-    int v0();
+    void x(t53 t53Var);
 
-    int w();
-
-    void w0(List list);
-
-    long x();
-
-    int x0();
-
-    void y(nk8 nk8Var);
-
-    zwb y0();
-
-    long z();
-
-    boolean z0();
+    void z(i7c i7cVar);
 }

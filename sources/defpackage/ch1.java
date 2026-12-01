@@ -1,10 +1,10 @@
 package defpackage;
 public interface ch1 {
-    void a(vod vodVar);
+    void a(yod yodVar);
 
-    void b(vod vodVar);
+    void b(yod yodVar);
 
-    void c(vod vodVar);
+    void c(yod yodVar);
 
-    void d(vod vodVar);
+    void d(yod yodVar);
 }

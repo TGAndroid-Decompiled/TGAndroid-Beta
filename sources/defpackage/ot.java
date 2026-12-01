@@ -2,7 +2,7 @@ package defpackage;
 
 import android.net.Uri;
 import org.telegram.ui.o;
-public final class ot implements hhc {
+public final class ot implements khc {
     public final o a;
     public final String b;
     public final boolean[] c;

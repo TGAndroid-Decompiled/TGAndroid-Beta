@@ -1,19 +1,15 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
 public abstract class xxe {
-    public static Parcelable a(Parcelable parcelable, Parcelable.Creator creator) {
-        if (parcelable == null) {
-            return null;
-        }
-        Parcel obtain = Parcel.obtain();
-        try {
-            parcelable.writeToParcel(obtain, 0);
-            obtain.setDataPosition(0);
-            return (Parcelable) creator.createFromParcel(obtain);
-        } finally {
-            obtain.recycle();
-        }
+    public static k56 a(rt4 rt4Var) {
+        qi5 qi5Var = qi5.d;
+        ?? obj = new Object();
+        obj.a = rt4Var;
+        obj.b = qi5Var;
+        return obj;
+    }
+
+    public static vlb b(rt4 rt4Var) {
+        rt4Var.getClass();
+        return new vlb(rt4Var);
     }
 }

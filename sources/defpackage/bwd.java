@@ -1,101 +1,82 @@
 package defpackage;
+public abstract class bwd {
+    public abstract void a(uk0 uk0Var);
 
-import java.util.Iterator;
-public final class bwd extends tsd {
-    public static final Object[] F;
-    public static final bwd G;
-    public final transient int E;
-    public final transient Object[] s;
-    public final transient int w;
-    public final transient Object[] x;
-    public final transient int y;
+    public abstract void b(s11 s11Var);
 
-    static {
-        Object[] objArr = new Object[0];
-        F = objArr;
-        G = new bwd(0, 0, 0, objArr, objArr);
+    public void c(al2 al2Var) {
+        v(al2Var);
     }
 
-    public bwd(int i, int i2, int i3, Object[] objArr, Object[] objArr2) {
-        super((byte) 4);
-        this.s = objArr;
-        this.w = i;
-        this.x = objArr2;
-        this.y = i2;
-        this.E = i3;
+    public void d(m63 m63Var) {
+        v(m63Var);
     }
 
-    @Override
-    public final dsd B() {
-        return dsd.A(this.E, this.s);
+    public void e(y34 y34Var) {
+        v(y34Var);
     }
 
-    @Override
-    public final boolean contains(Object obj) {
-        if (obj != null) {
-            Object[] objArr = this.x;
-            if (objArr.length != 0) {
-                int rotateLeft = (int) (Integer.rotateLeft((int) (obj.hashCode() * (-862048943)), 15) * 461845907);
-                while (true) {
-                    int i = rotateLeft & this.y;
-                    Object obj2 = objArr[i];
-                    if (obj2 != null) {
-                        if (obj2.equals(obj)) {
-                            return true;
-                        }
-                        rotateLeft = i + 1;
-                    } else {
-                        return false;
-                    }
-                }
-            } else {
-                return false;
-            }
-        } else {
-            return false;
+    public void f(mc4 mc4Var) {
+        v(mc4Var);
+    }
+
+    public void g(oi5 oi5Var) {
+        v(oi5Var);
+    }
+
+    public void h(fl5 fl5Var) {
+        v(fl5Var);
+    }
+
+    public void i(ep5 ep5Var) {
+        v(ep5Var);
+    }
+
+    public void j(ks5 ks5Var) {
+        v(ks5Var);
+    }
+
+    public abstract void k(ga6 ga6Var);
+
+    public void l(na6 na6Var) {
+        v(na6Var);
+    }
+
+    public abstract void m(ky7 ky7Var);
+
+    public abstract void n(i28 i28Var);
+
+    public void o(tpb tpbVar) {
+        v(tpbVar);
+    }
+
+    public void p(lsb lsbVar) {
+        v(lsbVar);
+    }
+
+    public void q(al2 al2Var) {
+        v(al2Var);
+    }
+
+    public void r(y34 y34Var) {
+        v(y34Var);
+    }
+
+    public void s(ep5 ep5Var) {
+        v(ep5Var);
+    }
+
+    public void t(y34 y34Var) {
+        v(y34Var);
+    }
+
+    public void u(y34 y34Var) {
+        v(y34Var);
+    }
+
+    public final void v(fm6 fm6Var) {
+        for (fm6 fm6Var2 = (fm6) fm6Var.c; fm6Var2 != null; fm6Var2 = (fm6) fm6Var2.f) {
+            fm6Var2.a(this);
         }
-    }
-
-    @Override
-    public final int hashCode() {
-        return this.w;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return A().listIterator(0);
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        Object[] objArr2 = this.s;
-        int i = this.E;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override
-    public final int q() {
-        return this.E;
-    }
-
-    @Override
-    public final int s() {
-        return 0;
-    }
-
-    @Override
-    public final int size() {
-        return this.E;
-    }
-
-    @Override
-    public final vec u() {
-        return A().listIterator(0);
-    }
-
-    @Override
-    public final Object[] v() {
-        return this.s;
     }
 }

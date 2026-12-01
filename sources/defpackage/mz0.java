@@ -10,10 +10,10 @@ public final class mz0 {
     public final Object f;
     public final Object g;
 
-    public mz0(qpb qpbVar, int i, mz0 mz0Var, uf3 uf3Var, boolean z) {
+    public mz0(tpb tpbVar, int i, mz0 mz0Var, uf3 uf3Var, boolean z) {
         this.c = true;
         this.d = false;
-        this.e = qpbVar;
+        this.e = tpbVar;
         this.b = i;
         this.a = z;
         this.f = mz0Var;

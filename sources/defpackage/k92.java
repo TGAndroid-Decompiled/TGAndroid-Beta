@@ -6,15 +6,15 @@ import android.view.View;
 import android.widget.ImageView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
-public final class k92 extends sf0 implements ssb {
+public final class k92 extends sf0 implements vsb {
     public int E;
     public final ImageView s;
     public j92 w;
     public TLRPC.Chat x;
     public boolean y;
 
-    public k92(Context context, vsb vsbVar) {
-        super(context, vsbVar);
+    public k92(Context context, ysb ysbVar) {
+        super(context, ysbVar);
         int i;
         float f;
         float f2;
@@ -24,13 +24,13 @@ public final class k92 extends sf0 implements ssb {
         this.s = imageView;
         imageView.setFocusable(false);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        int w0 = zsb.w0(null, zsb.Mi, false);
+        int w0 = ctb.w0(null, ctb.Mi, false);
         this.E = w0;
-        imageView.setBackground(zsb.f0(w0, 1, -1));
+        imageView.setBackground(ctb.f0(w0, 1, -1));
         imageView.setImageResource(2131232580);
-        xtb.s(imageView, zsb.m6, null, PorterDuff.Mode.MULTIPLY);
-        imageView.setContentDescription(ue6.M0(2131751555, null));
-        boolean z = ue6.a0;
+        aub.s(imageView, ctb.m6, null, PorterDuff.Mode.MULTIPLY);
+        imageView.setContentDescription(ve6.M0(2131751555, null));
+        boolean z = ve6.a0;
         if (z) {
             i = 3;
         } else {
@@ -47,14 +47,14 @@ public final class k92 extends sf0 implements ssb {
         } else {
             f2 = 3.0f;
         }
-        addView(imageView, rxe.d(48, 50.0f, i2, f, 0.0f, f2, 0.0f));
+        addView(imageView, uxe.d(48, 50.0f, i2, f, 0.0f, f2, 0.0f));
         pf0 pf0Var = this.d;
-        if (ue6.a0) {
+        if (ve6.a0) {
             f3 = 24.0f;
         } else {
             f3 = 0.0f;
         }
-        pf0Var.setPadding(gl.M(f3), 0, gl.M(ue6.a0 ? 0.0f : 24.0f), 0);
+        pf0Var.setPadding(gl.M(f3), 0, gl.M(ve6.a0 ? 0.0f : 24.0f), 0);
     }
 
     public final void f(TLRPC.Chat chat, int i, boolean z, int i2) {
@@ -72,7 +72,7 @@ public final class k92 extends sf0 implements ssb {
         ne0Var.g(chat, bc0Var);
         String str3 = chat.title;
         pf0 pf0Var = this.d;
-        pf0Var.k(yw3.m(str3, pf0Var.getPaint().getFontMetricsInt(), false, null, 0));
+        pf0Var.k(zw3.m(str3, pf0Var.getPaint().getFontMetricsInt(), false, null, 0));
         boolean V = ae2.V(chat);
         if (z) {
             if (i2 >= 1) {
@@ -81,14 +81,14 @@ public final class k92 extends sf0 implements ssb {
                 } else {
                     str2 = "Members";
                 }
-                M0 = ue6.G(i2, str2, new Object[0]);
+                M0 = ve6.G(i2, str2, new Object[0]);
             } else {
                 if (V) {
                     i3 = 2131751347;
                 } else {
                     i3 = 2131754872;
                 }
-                M0 = ue6.M0(i3, null);
+                M0 = ve6.M0(i3, null);
             }
             setSubtitle(M0);
         } else {
@@ -97,9 +97,9 @@ public final class k92 extends sf0 implements ssb {
             } else {
                 str = "BoostingGroupWillReceiveBoost";
             }
-            setSubtitle(ue6.G(i, str, new Object[0]));
+            setSubtitle(ve6.G(i, str, new Object[0]));
         }
-        xtb.W(this.e, zsb.r5, this.a);
+        aub.W(this.e, ctb.r5, this.a);
         setDivider(true);
         ImageView imageView = this.s;
         if (z) {
@@ -127,15 +127,15 @@ public final class k92 extends sf0 implements ssb {
     @Override
     public final void updateColors() {
         try {
-            int w0 = zsb.w0(null, zsb.Mi, false);
+            int w0 = ctb.w0(null, ctb.Mi, false);
             ImageView imageView = this.s;
             if (imageView != null && w0 != this.E) {
                 this.E = w0;
-                zsb.F1(imageView.getBackground(), w0, true);
+                ctb.F1(imageView.getBackground(), w0, true);
                 imageView.invalidate();
             }
         } catch (Exception e) {
-            zd4.g(e, true);
+            ae4.g(e, true);
         }
     }
 

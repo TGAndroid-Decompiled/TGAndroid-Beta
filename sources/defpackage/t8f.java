@@ -1,37 +1,25 @@
 package defpackage;
+
+import android.os.Build;
+import android.webkit.WebView;
+import java.lang.reflect.InvocationHandler;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 public abstract class t8f {
-    public static int a(int i) {
-        if (i != 1) {
-            if (i == 2) {
-                return 1;
+    public static InvocationHandler a() {
+        ClassLoader classLoader;
+        if (Build.VERSION.SDK_INT >= 28) {
+            classLoader = fo.v();
+        } else {
+            try {
+                Method declaredMethod = WebView.class.getDeclaredMethod("getFactory", null);
+                declaredMethod.setAccessible(true);
+                classLoader = declaredMethod.invoke(null, null).getClass().getClassLoader();
+            } catch (IllegalAccessException | NoSuchMethodException | InvocationTargetException e) {
+                qmb.h(e);
+                return null;
             }
-            if (i == 4) {
-                return 2;
-            }
-            if (i != 8) {
-                if (i == 16) {
-                    return 4;
-                }
-                if (i != 32) {
-                    if (i != 64) {
-                        if (i != 128) {
-                            if (i == 256) {
-                                return 8;
-                            }
-                            if (i == 512) {
-                                return 9;
-                            }
-                            te6.j(jm9.j(i, "type needs to be >= FIRST and <= LAST, type="));
-                            return 0;
-                        }
-                        return 7;
-                    }
-                    return 6;
-                }
-                return 5;
-            }
-            return 3;
         }
-        return 0;
+        return (InvocationHandler) Class.forName("org.chromium.support_lib_glue.SupportLibReflectionUtil", false, classLoader).getDeclaredMethod("createWebViewProviderFactory", null).invoke(null, null);
     }
 }

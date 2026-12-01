@@ -17,7 +17,7 @@ public final class np1 implements Runnable {
     public final void run() {
         as1 as1Var;
         yc2 yc2Var;
-        z77 primaryMessageObject;
+        a87 primaryMessageObject;
         TLRPC.Message message;
         byte b = this.a;
         ov1 ov1Var = this.b;
@@ -53,7 +53,7 @@ public final class np1 implements Runnable {
                 ov1Var.E5();
                 return;
             case 3:
-                y2c e0 = y2c.e0(-ov1Var.l6, 0L);
+                b3c e0 = b3c.e0(-ov1Var.l6, 0L);
                 e0.E = ov1Var;
                 ov1Var.presentFragment(e0);
                 return;
@@ -84,7 +84,7 @@ public final class np1 implements Runnable {
                 return;
             default:
                 if (ov1Var.getParentLayout() != null) {
-                    t4c.L0(ov1Var);
+                    w4c.L0(ov1Var);
                     return;
                 }
                 return;

@@ -1,55 +1,90 @@
 package defpackage;
 
-import android.util.Log;
-import com.google.android.gms.common.api.Status;
-public final class pff {
-    public final byte a;
-    public final fx6 b;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.ServiceConnection;
+import android.os.Build;
+import android.os.IBinder;
+import android.os.StrictMode;
+import java.util.HashMap;
+public final class pff implements ServiceConnection {
+    public final HashMap a = new HashMap();
+    public byte b = 2;
+    public boolean c;
+    public IBinder d;
+    public final fdf e;
+    public ComponentName f;
+    public final rjf h;
 
-    public pff(fx6 fx6Var, byte b) {
-        this.a = b;
-        this.b = fx6Var;
+    public pff(rjf rjfVar, fdf fdfVar) {
+        this.h = rjfVar;
+        this.e = fdfVar;
     }
 
-    public final void a(aj9 aj9Var) {
-        byte b = this.a;
-        fx6 fx6Var = this.b;
-        end endVar = (end) aj9Var;
-        switch (b) {
-            case 0:
-                Status a = endVar.a();
-                int i = a.a;
-                if (i != 0) {
-                    oh6 oh6Var = fx6Var.a;
-                    String str = a.b;
-                    Log.w(oh6Var.a, oh6Var.d("Error fetching queue item ids, statusCode=" + i + ", statusMessage=" + str, new Object[0]));
+    public final zt2 a(String str) {
+        try {
+            Intent a = khd.a(this.h.b, this.e);
+            this.b = (byte) 3;
+            StrictMode.VmPolicy vmPolicy = StrictMode.getVmPolicy();
+            if (Build.VERSION.SDK_INT >= 31) {
+                StrictMode.setVmPolicy(qrd.a(new StrictMode.VmPolicy.Builder(vmPolicy)).build());
+            }
+            try {
+                rjf rjfVar = this.h;
+                m25 m25Var = rjfVar.d;
+                Context context = rjfVar.b;
+                fdf fdfVar = this.e;
+                boolean S = m25Var.S(context, str, a, this, 4225);
+                this.c = S;
+                if (S) {
+                    rjfVar.c.sendMessageDelayed(rjfVar.c.obtainMessage(1, fdfVar), rjfVar.f);
+                    return zt2.f;
                 }
-                fx6Var.l = null;
-                if (!fx6Var.h.isEmpty()) {
-                    rd9 rd9Var = fx6Var.i;
-                    ey3 ey3Var = fx6Var.j;
-                    rd9Var.removeCallbacks(ey3Var);
-                    rd9Var.postDelayed(ey3Var, 500L);
-                    return;
+                this.b = (byte) 2;
+                try {
+                    rjfVar.d.Q(rjfVar.b, this);
+                } catch (IllegalArgumentException unused) {
                 }
-                return;
-            default:
-                Status a2 = endVar.a();
-                int i2 = a2.a;
-                if (i2 != 0) {
-                    oh6 oh6Var2 = fx6Var.a;
-                    String str2 = a2.b;
-                    Log.w(oh6Var2.a, oh6Var2.d("Error fetching queue items, statusCode=" + i2 + ", statusMessage=" + str2, new Object[0]));
-                }
-                fx6Var.k = null;
-                if (!fx6Var.h.isEmpty()) {
-                    rd9 rd9Var2 = fx6Var.i;
-                    ey3 ey3Var2 = fx6Var.j;
-                    rd9Var2.removeCallbacks(ey3Var2);
-                    rd9Var2.postDelayed(ey3Var2, 500L);
-                    return;
-                }
-                return;
+                return new zt2(16, null, null);
+            } finally {
+                StrictMode.setVmPolicy(vmPolicy);
+            }
+        } catch (zgd e) {
+            return e.a;
+        }
+    }
+
+    @Override
+    public final void onBindingDied(ComponentName componentName) {
+        onServiceDisconnected(componentName);
+    }
+
+    @Override
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        rjf rjfVar = this.h;
+        synchronized (rjfVar.a) {
+            rjfVar.c.removeMessages(1, this.e);
+            this.d = iBinder;
+            this.f = componentName;
+            for (ServiceConnection serviceConnection : this.a.values()) {
+                serviceConnection.onServiceConnected(componentName, iBinder);
+            }
+            this.b = (byte) 1;
+        }
+    }
+
+    @Override
+    public final void onServiceDisconnected(ComponentName componentName) {
+        rjf rjfVar = this.h;
+        synchronized (rjfVar.a) {
+            rjfVar.c.removeMessages(1, this.e);
+            this.d = null;
+            this.f = componentName;
+            for (ServiceConnection serviceConnection : this.a.values()) {
+                serviceConnection.onServiceDisconnected(componentName);
+            }
+            this.b = (byte) 2;
         }
     }
 }

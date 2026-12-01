@@ -3,10 +3,10 @@ package defpackage;
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 public final class kv1 extends AnimatorListenerAdapter {
-    public final sk7 a;
+    public final tk7 a;
 
-    public kv1(sk7 sk7Var) {
-        this.a = sk7Var;
+    public kv1(tk7 tk7Var) {
+        this.a = tk7Var;
     }
 
     @Override

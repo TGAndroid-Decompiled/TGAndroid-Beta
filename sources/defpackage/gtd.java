@@ -1,22 +1,17 @@
 package defpackage;
+public final class gtd implements gv7 {
+    public static final gtd a = new Object();
 
-import java.util.AbstractMap;
-public final class gtd extends dsd {
-    public final mtd r;
-
-    public gtd(mtd mtdVar) {
-        super((byte) 4);
-        this.r = mtdVar;
+    static {
+        nsb.z(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, new mhd(1)), 2)), 3)));
     }
 
     @Override
-    public final Object get(int i) {
-        utd utdVar = this.r.s;
-        return new AbstractMap.SimpleImmutableEntry(utdVar.c.x.get(i), utdVar.d.get(i));
-    }
-
-    @Override
-    public final int size() {
-        return this.r.s.d.size();
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

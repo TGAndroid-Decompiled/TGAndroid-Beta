@@ -1,16 +1,17 @@
 package defpackage;
-public abstract class on6 {
-    public static final nn6 a;
-    public static final nn6 b;
-
-    static {
-        d19 d19Var = d19.c;
-        nn6 nn6Var = null;
-        try {
-            nn6Var = (nn6) Class.forName("androidx.datastore.preferences.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+public final class on6 {
+    public static nn6 a(Object obj, Object obj2) {
+        nn6 nn6Var = (nn6) obj;
+        nn6 nn6Var2 = (nn6) obj2;
+        if (!nn6Var2.isEmpty()) {
+            if (!nn6Var.a) {
+                nn6Var = nn6Var.c();
+            }
+            nn6Var.b();
+            if (!nn6Var2.isEmpty()) {
+                nn6Var.putAll(nn6Var2);
+            }
         }
-        a = nn6Var;
-        b = new Object();
+        return nn6Var;
     }
 }

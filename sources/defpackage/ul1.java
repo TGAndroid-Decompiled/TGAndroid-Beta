@@ -3,7 +3,7 @@ package defpackage;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.tgnet.tl.TL_stories;
-public final class ul1 implements phc {
+public final class ul1 implements shc {
     public final byte a;
     public final ov1 b;
 
@@ -91,9 +91,9 @@ public final class ul1 implements phc {
                 }
             case 5:
                 Long l = (Long) obj;
-                l6c l6cVar = ov1Var.g2;
-                if (l6cVar != null) {
-                    l6cVar.k(l.longValue(), true);
+                o6c o6cVar = ov1Var.g2;
+                if (o6cVar != null) {
+                    o6cVar.k(l.longValue(), true);
                     return;
                 }
                 return;

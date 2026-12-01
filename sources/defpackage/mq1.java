@@ -4,24 +4,24 @@ public final class mq1 implements Runnable {
     public final boolean b;
     public final int c;
     public final boolean d;
-    public final w89 e;
+    public final y89 e;
     public final float f;
     public final float h;
-    public final k99 n;
-    public final z77 r;
+    public final m99 n;
+    public final a87 r;
     public final ov1 s;
 
-    public mq1(ov1 ov1Var, boolean z, boolean z2, int i, boolean z3, w89 w89Var, float f, float f2, k99 k99Var, z77 z77Var) {
+    public mq1(ov1 ov1Var, boolean z, boolean z2, int i, boolean z3, y89 y89Var, float f, float f2, m99 m99Var, a87 a87Var) {
         this.s = ov1Var;
         this.a = z;
         this.b = z2;
         this.c = i;
         this.d = z3;
-        this.e = w89Var;
+        this.e = y89Var;
         this.f = f;
         this.h = f2;
-        this.n = k99Var;
-        this.r = z77Var;
+        this.n = m99Var;
+        this.r = a87Var;
     }
 
     @Override

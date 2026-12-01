@@ -1,6 +1,70 @@
 package defpackage;
-public final class j8b extends d31 {
-    public j8b(android.content.Context r15, org.telegram.tgnet.TLObject r16, int r17, int r18, org.telegram.tgnet.TLRPC.Document r19, defpackage.vsb r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.j8b.<init>(android.content.Context, org.telegram.tgnet.TLObject, int, int, org.telegram.tgnet.TLRPC$Document, vsb):void");
+
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class j8b {
+    public String a;
+    public String b;
+    public String c;
+    public CharSequence d;
+    public TLRPC.TL_inputStickerSetItem e;
+    public TLRPC.TL_messageMediaDocument f;
+    public TLRPC.InputFile g;
+    public boolean h;
+    public long i;
+    public TLRPC.StickerSet j;
+    public TLRPC.Document k;
+    public String l;
+    public c m;
+    public gy1 n;
+    public boolean o;
+    public ArrayList p;
+    public ArrayList q;
+    public a87 r;
+    public sjc s;
+    public float t;
+    public float u;
+
+    public final void a() {
+        ArrayList arrayList = this.q;
+        ArrayList arrayList2 = this.p;
+        int size = arrayList2.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList2.get(i2);
+            i2++;
+            try {
+                ((File) obj).delete();
+            } catch (Exception e) {
+                ae4.g(e, true);
+            }
+        }
+        arrayList2.clear();
+        int size2 = arrayList.size();
+        while (i < size2) {
+            Object obj2 = arrayList.get(i);
+            i++;
+            try {
+                ((File) obj2).delete();
+            } catch (Exception e2) {
+                ae4.g(e2, true);
+            }
+        }
+        arrayList.clear();
+    }
+
+    public final float b() {
+        float f;
+        if (this.m == null) {
+            f = 0.9f;
+        } else {
+            f = 1.0f;
+        }
+        if (this.s == null) {
+            return f * this.u;
+        }
+        return nsb.A(this.u, 0.5f, this.t * 0.5f, f);
     }
 }

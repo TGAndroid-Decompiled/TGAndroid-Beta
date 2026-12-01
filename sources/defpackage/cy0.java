@@ -5,7 +5,7 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.view.View;
 import java.util.HashSet;
-public final class cy0 extends View implements ssb {
+public final class cy0 extends View implements vsb {
     public final ey0 a;
 
     public cy0(ey0 ey0Var, Context context) {
@@ -32,7 +32,7 @@ public final class cy0 extends View implements ssb {
             py0 py0Var = ey0Var.a;
             if (py0Var != null) {
                 boolean z = false;
-                int e = py0Var.e(zsb.w0(null, zsb.a7, false));
+                int e = py0Var.e(ctb.w0(null, ctb.a7, false));
                 if (paint.getColor() != e) {
                     paint.setColor(e);
                     invalidate();
@@ -44,7 +44,7 @@ public final class cy0 extends View implements ssb {
                 }
             }
         } catch (Exception e2) {
-            zd4.g(e2, true);
+            ae4.g(e2, true);
         }
     }
 

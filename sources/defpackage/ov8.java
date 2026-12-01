@@ -1,13 +1,20 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-public final class ov8 extends jh4 {
+import android.content.Context;
+import android.graphics.RectF;
+import org.telegram.ui.ProfileActivity;
+public final class ov8 extends kqa {
+    public final ProfileActivity Q0;
+
+    public ov8(ProfileActivity profileActivity, Context context, ysb ysbVar) {
+        super(context, ysbVar);
+        this.Q0 = profileActivity;
+    }
+
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        canvas.save();
-        canvas.translate(gl.M(2.0f), 0.0f);
-        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
-        canvas.restore();
+    public final void v(int i, float f, float f2, aa4 aa4Var) {
+        super.v(i, f, f2, aa4Var);
+        RectF rectF = ProfileActivity.Z6;
+        this.Q0.R3();
     }
 }

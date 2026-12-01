@@ -29,7 +29,7 @@ import org.telegram.ui.Dictation.DictationLid;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PrivacyControlActivity;
 import org.telegram.ui.ProfileActivity;
-public final class vg implements hu7, nq5, xz0, mi7, gj, fb9, ro3, fb6, wf6, ed, bb9, ru2, ohc {
+public final class vg implements ku7, oq5, xz0, ni7, gj, ib9, so3, fb6, xf6, ed, eb9, ru2, rhc {
     public final byte a;
     public final int b;
     public final Object c;
@@ -50,30 +50,30 @@ public final class vg implements hu7, nq5, xz0, mi7, gj, fb9, ro3, fb6, wf6, ed,
         Object obj;
         switch (this.a) {
             case 7:
-                ip3 ip3Var = (ip3) this.c;
+                jp3 jp3Var = (jp3) this.c;
                 int i2 = this.b;
-                if (!ip3Var.h && i2 == ip3Var.p) {
+                if (!jp3Var.h && i2 == jp3Var.p) {
                     if (fArr != null && DictationAsr.E()) {
-                        ip3Var.c.d(DictationLid.d, fArr, i);
+                        jp3Var.c.d(DictationLid.d, fArr, i);
                     }
-                    so3 l = DictationLid.l(Math.min(0.6f, DictationLid.h(i)), fArr);
-                    un3 un3Var = null;
+                    to3 l = DictationLid.l(Math.min(0.6f, DictationLid.h(i)), fArr);
+                    vn3 vn3Var = null;
                     if (l != null) {
                         if (l.c) {
                             String str = l.a;
-                            un3 un3Var2 = ip3Var.l;
-                            sn3 M = DictationAsr.M(str, un3Var2, false, false);
+                            vn3 vn3Var2 = jp3Var.l;
+                            tn3 M = DictationAsr.M(str, vn3Var2, false, false);
                             if (M != null) {
-                                un3Var = new un3(M, str, (ArrayList) un3Var2.d, (byte) 0);
+                                vn3Var = new vn3(M, str, (ArrayList) vn3Var2.d, (byte) 0);
                             }
-                            if (un3Var != null) {
+                            if (vn3Var != null) {
                                 DictationLid.j(l.a);
-                                ip3Var.k(l.a);
+                                jp3Var.k(l.a);
                             }
                         } else {
-                            un3Var = DictationAsr.Z(DictationLid.d, fArr, ip3Var.l, false);
-                            if (un3Var != null) {
-                                ip3Var.k(un3Var.u());
+                            vn3Var = DictationAsr.Z(DictationLid.d, fArr, jp3Var.l, false);
+                            if (vn3Var != null) {
+                                jp3Var.k(vn3Var.u());
                             }
                         }
                     }
@@ -84,22 +84,22 @@ public final class vg implements hu7, nq5, xz0, mi7, gj, fb9, ro3, fb6, wf6, ed,
                     sb.append(" ms: ");
                     sb.append(l);
                     sb.append(" → ");
-                    if (un3Var != null) {
-                        obj = un3Var;
+                    if (vn3Var != null) {
+                        obj = vn3Var;
                     } else {
                         obj = "-";
                     }
                     sb.append(obj);
                     Log.d("Dictation", sb.toString());
-                    if (un3Var != null) {
-                        sn3 sn3Var = (sn3) un3Var.b;
-                        un3 un3Var3 = ip3Var.l;
-                        if (sn3Var != ((sn3) un3Var3.b) || !((String) un3Var.c).equals((String) un3Var3.c)) {
-                            ip3Var.i(un3Var);
+                    if (vn3Var != null) {
+                        tn3 tn3Var = (tn3) vn3Var.b;
+                        vn3 vn3Var3 = jp3Var.l;
+                        if (tn3Var != ((tn3) vn3Var3.b) || !((String) vn3Var.c).equals((String) vn3Var3.c)) {
+                            jp3Var.i(vn3Var);
                             return;
                         }
                     }
-                    ip3Var.e();
+                    jp3Var.e();
                     return;
                 }
                 return;
@@ -112,49 +112,49 @@ public final class vg implements hu7, nq5, xz0, mi7, gj, fb9, ro3, fb6, wf6, ed,
 
     @Override
     public final void accept(Object obj) {
-        w56 w56Var;
-        w56 w56Var2;
-        a07 a07Var = (a07) this.c;
+        x56 x56Var;
+        x56 x56Var2;
+        b07 b07Var = (b07) this.c;
         int i = this.b;
         try {
             try {
-                w56Var2 = (w56) ((bb6) obj).get();
-                u1f.l(w56Var2, "LibraryResult must not be null");
+                x56Var2 = (x56) ((bb6) obj).get();
+                x1f.l(x56Var2, "LibraryResult must not be null");
             } catch (InterruptedException e) {
                 e = e;
-                xkd.g("MediaSessionStub", "Library operation failed", e);
-                String str = w56.d;
-                nea neaVar = new nea("no error message provided", -1, Bundle.EMPTY);
-                w56Var = new w56(neaVar.a, SystemClock.elapsedRealtime(), neaVar);
-                w56Var2 = w56Var;
-                zz6 zz6Var = a07Var.e;
-                zz6Var.getClass();
-                zz6Var.d(i, w56Var2);
+                ald.g("MediaSessionStub", "Library operation failed", e);
+                String str = x56.d;
+                qea qeaVar = new qea("no error message provided", -1, Bundle.EMPTY);
+                x56Var = new x56(qeaVar.a, SystemClock.elapsedRealtime(), qeaVar);
+                x56Var2 = x56Var;
+                a07 a07Var = b07Var.e;
+                a07Var.getClass();
+                a07Var.d(i, x56Var2);
             } catch (CancellationException e2) {
-                xkd.g("MediaSessionStub", "Library operation cancelled", e2);
-                String str2 = w56.d;
-                nea neaVar2 = new nea("no error message provided", 1, Bundle.EMPTY);
-                w56Var = new w56(neaVar2.a, SystemClock.elapsedRealtime(), neaVar2);
-                w56Var2 = w56Var;
-                zz6 zz6Var2 = a07Var.e;
-                zz6Var2.getClass();
-                zz6Var2.d(i, w56Var2);
+                ald.g("MediaSessionStub", "Library operation cancelled", e2);
+                String str2 = x56.d;
+                qea qeaVar2 = new qea("no error message provided", 1, Bundle.EMPTY);
+                x56Var = new x56(qeaVar2.a, SystemClock.elapsedRealtime(), qeaVar2);
+                x56Var2 = x56Var;
+                a07 a07Var2 = b07Var.e;
+                a07Var2.getClass();
+                a07Var2.d(i, x56Var2);
             } catch (ExecutionException e3) {
                 e = e3;
-                xkd.g("MediaSessionStub", "Library operation failed", e);
-                String str3 = w56.d;
-                nea neaVar3 = new nea("no error message provided", -1, Bundle.EMPTY);
-                w56Var = new w56(neaVar3.a, SystemClock.elapsedRealtime(), neaVar3);
-                w56Var2 = w56Var;
-                zz6 zz6Var22 = a07Var.e;
-                zz6Var22.getClass();
-                zz6Var22.d(i, w56Var2);
+                ald.g("MediaSessionStub", "Library operation failed", e);
+                String str3 = x56.d;
+                qea qeaVar3 = new qea("no error message provided", -1, Bundle.EMPTY);
+                x56Var = new x56(qeaVar3.a, SystemClock.elapsedRealtime(), qeaVar3);
+                x56Var2 = x56Var;
+                a07 a07Var22 = b07Var.e;
+                a07Var22.getClass();
+                a07Var22.d(i, x56Var2);
             }
-            zz6 zz6Var222 = a07Var.e;
-            zz6Var222.getClass();
-            zz6Var222.d(i, w56Var2);
+            a07 a07Var222 = b07Var.e;
+            a07Var222.getClass();
+            a07Var222.d(i, x56Var2);
         } catch (RemoteException e4) {
-            xkd.g("MediaSessionStub", "Failed to send result to browser " + a07Var, e4);
+            ald.g("MediaSessionStub", "Failed to send result to browser " + b07Var, e4);
         }
     }
 
@@ -162,9 +162,9 @@ public final class vg implements hu7, nq5, xz0, mi7, gj, fb9, ro3, fb6, wf6, ed,
     public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
         String str = LaunchActivity.C1;
         for (Map.Entry entry : ((HashMap) this.c).entrySet()) {
-            z77 z77Var = (z77) entry.getValue();
+            a87 a87Var = (a87) entry.getValue();
             TLRPC.MessageMedia messageMedia2 = messageMedia;
-            kca.B(this.b).q0(ica.d(messageMedia2, z77.B0(z77Var.k), z77Var, null, null, null, true, 0));
+            nca.B(this.b).q0(lca.d(messageMedia2, a87.B0(a87Var.k), a87Var, null, null, null, true, 0));
             messageMedia = messageMedia2;
         }
     }
@@ -215,7 +215,7 @@ public final class vg implements hu7, nq5, xz0, mi7, gj, fb9, ro3, fb6, wf6, ed,
         calendar.set(2, 0);
         calendar.add(2, i - 120);
         if (calendar.get(1) == i2) {
-            ue6 D0 = ue6.D0();
+            ve6 D0 = ve6.D0();
             if (D0.r == null) {
                 synchronized (D0) {
                     if (D0.r == null) {
@@ -223,13 +223,13 @@ public final class vg implements hu7, nq5, xz0, mi7, gj, fb9, ro3, fb6, wf6, ed,
                         if (locale == null) {
                             locale = Locale.getDefault();
                         }
-                        D0.r = ue6.k(D0.O0(2131742316, "formatterMonthOnly", null), "MMMM", locale);
+                        D0.r = ve6.k(D0.O0(2131742316, "formatterMonthOnly", null), "MMMM", locale);
                     }
                 }
             }
             return D0.r.format(calendar.getTimeInMillis());
         }
-        return ue6.D0().u0().format(calendar.getTimeInMillis());
+        return ve6.D0().u0().format(calendar.getTimeInMillis());
     }
 
     @Override
@@ -238,8 +238,8 @@ public final class vg implements hu7, nq5, xz0, mi7, gj, fb9, ro3, fb6, wf6, ed,
     }
 
     @Override
-    public final Boolean e(cdc cdcVar, View view, Integer num, Float f, Float f2) {
-        return ((dq7) this.c).D0(this.b, cdcVar, view);
+    public final Boolean e(fdc fdcVar, View view, Integer num, Float f, Float f2) {
+        return ((gq7) this.c).F0(this.b, fdcVar, view);
     }
 
     @Override
@@ -258,23 +258,23 @@ public final class vg implements hu7, nq5, xz0, mi7, gj, fb9, ro3, fb6, wf6, ed,
                 ((ContactsActivity) obj).k0(view, i2, i);
                 return;
             default:
-                am7 am7Var = (am7) obj;
-                xl7 xl7Var = am7Var.P1;
-                HashSet hashSet = am7Var.U1;
-                if (view instanceof w7a) {
-                    TLRPC.User user = ((w7a) view).getUser();
+                bm7 bm7Var = (bm7) obj;
+                yl7 yl7Var = bm7Var.P1;
+                HashSet hashSet = bm7Var.U1;
+                if (view instanceof z7a) {
+                    TLRPC.User user = ((z7a) view).getUser();
                     long j = user.id;
                     if (hashSet.contains(Long.valueOf(j))) {
                         hashSet.remove(Long.valueOf(j));
                     } else {
                         hashSet.add(Long.valueOf(j));
-                        am7Var.Z1.put(Long.valueOf(j), user);
+                        bm7Var.Z1.put(Long.valueOf(j), user);
                     }
                     if (hashSet.size() == i2 + 1) {
                         hashSet.remove(Long.valueOf(j));
-                        String G = ue6.G(am7Var.g2, "BotMultiContactsSelectorLimit", new Object[0]);
-                        px0 px0Var = am7Var.c;
-                        new p31(px0Var, am7Var.H0).Q(2131623982, 36, G).k(true);
+                        String G = ve6.G(bm7Var.g2, "BotMultiContactsSelectorLimit", new Object[0]);
+                        px0 px0Var = bm7Var.c;
+                        new p31(px0Var, bm7Var.H0).Q(2131623982, 36, G).k(true);
                         try {
                             px0Var.performHapticFeedback(3, 2);
                             return;
@@ -282,13 +282,13 @@ public final class vg implements hu7, nq5, xz0, mi7, gj, fb9, ro3, fb6, wf6, ed,
                             return;
                         }
                     }
-                    xl7Var.b(true, hashSet, new tl7(am7Var, (byte) 2), null);
-                    am7Var.W0(true, false);
-                    if (!TextUtils.isEmpty(am7Var.a2)) {
-                        am7Var.a2 = null;
-                        xl7Var.setText("");
-                        gl.r(am7Var.k2);
-                        am7Var.V0(true, true);
+                    yl7Var.b(true, hashSet, new ul7(bm7Var, (byte) 2), null);
+                    bm7Var.W0(true, false);
+                    if (!TextUtils.isEmpty(bm7Var.a2)) {
+                        bm7Var.a2 = null;
+                        yl7Var.setText("");
+                        gl.r(bm7Var.k2);
+                        bm7Var.V0(true, true);
                         return;
                     }
                     return;
@@ -309,12 +309,12 @@ public final class vg implements hu7, nq5, xz0, mi7, gj, fb9, ro3, fb6, wf6, ed,
             }
         }
         if (i != 15) {
-            kr7 notificationCenter = ov1Var.getNotificationCenter();
-            int i2 = kr7.s;
+            nr7 notificationCenter = ov1Var.getNotificationCenter();
+            int i2 = nr7.s;
             notificationCenter.n(ov1Var, i2);
             ov1Var.getNotificationCenter().k(i2, new Object[0]);
             ov1Var.finishFragment();
-            ov1Var.getNotificationCenter().k(kr7.J2, Long.valueOf(ov1Var.l6), ov1Var.f, ov1Var.e, Boolean.valueOf(z));
+            ov1Var.getNotificationCenter().k(nr7.J2, Long.valueOf(ov1Var.l6), ov1Var.f, ov1Var.e, Boolean.valueOf(z));
             return;
         }
         ov1Var.Ga(ov1Var.s4, z);
@@ -322,8 +322,8 @@ public final class vg implements hu7, nq5, xz0, mi7, gj, fb9, ro3, fb6, wf6, ed,
 
     @Override
     public final void invoke(Object obj) {
-        nk8 nk8Var = (nk8) obj;
-        nk8Var.r(this.b, (iw6) this.c);
+        pk8 pk8Var = (pk8) obj;
+        pk8Var.r(this.b, (jw6) this.c);
     }
 
     @Override
@@ -341,15 +341,15 @@ public final class vg implements hu7, nq5, xz0, mi7, gj, fb9, ro3, fb6, wf6, ed,
                 }
                 return;
             case 13:
-                xk6 xk6Var = ((wk6) obj).h0;
-                if (yfc.t0 != i2) {
-                    ((LaunchActivity) xk6Var.getParentActivity()).N0(i2);
+                yk6 yk6Var = ((xk6) obj).h0;
+                if (bgc.t0 != i2) {
+                    ((LaunchActivity) yk6Var.getParentActivity()).N0(i2);
                 }
-                xk6Var.finishFragment();
+                yk6Var.finishFragment();
                 return;
             case 17:
-                h58 h58Var = ((r48) obj).a;
-                h58Var.B1(h58Var.Z[i2]);
+                j58 j58Var = ((u48) obj).a;
+                j58Var.B1(j58Var.Z[i2]);
                 return;
             case 18:
                 ((PrivacyControlActivity) obj).presentFragment(new PrivacyControlActivity(i2, false), true);
@@ -375,10 +375,10 @@ public final class vg implements hu7, nq5, xz0, mi7, gj, fb9, ro3, fb6, wf6, ed,
 
     @Override
     public final int run() {
-        a86 a86Var = ((ub6) this.c).c;
+        b86 b86Var = ((ub6) this.c).c;
         int M = gl.M(60.0f);
         int i = this.b;
-        a86Var.g1(i, M);
+        b86Var.g1(i, M);
         return i;
     }
 

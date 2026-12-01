@@ -1,17 +1,21 @@
 package defpackage;
-public final class paf {
-    public final boolean equals(Object obj) {
-        if (obj == this || (obj instanceof paf)) {
-            return true;
+
+import java.util.Iterator;
+import java.util.Map;
+public abstract class paf {
+    public static final void a(StringBuilder sb, Iterator it, smd smdVar) {
+        if (it.hasNext()) {
+            Map.Entry entry = (Map.Entry) it.next();
+            sb.append(smd.a(entry.getKey()));
+            sb.append(" : ");
+            sb.append(smd.a(entry.getValue()));
+            while (it.hasNext()) {
+                sb.append(",\n  ");
+                Map.Entry entry2 = (Map.Entry) it.next();
+                sb.append(smd.a(entry2.getKey()));
+                sb.append(" : ");
+                sb.append(smd.a(entry2.getValue()));
+            }
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return 1269983555;
-    }
-
-    public final String toString() {
-        return "MLKitLoggingOptions{libraryName=vision-common, enableFirelog=true, firelogEventType=1}";
     }
 }

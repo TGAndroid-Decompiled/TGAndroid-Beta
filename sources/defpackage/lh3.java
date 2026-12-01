@@ -34,18 +34,18 @@ public final class lh3 implements Runnable {
                 Bundle bundle = new Bundle();
                 yk3 yk3Var2 = nj3Var.P0;
                 i = ((e) yk3Var2).currentAccount;
-                bundle.putLong("dialog_id", yfc.h(i).e());
+                bundle.putLong("dialog_id", bgc.h(i).e());
                 bundle.putInt("type", 1);
                 bundle.putInt("start_from", 9);
-                yk3Var2.presentFragment(new jp6(bundle, null));
+                yk3Var2.presentFragment(new kp6(bundle, null));
                 return;
             default:
                 Bundle bundle2 = new Bundle();
                 yk3 yk3Var3 = nj3Var.P0;
                 i2 = ((e) yk3Var3).currentAccount;
-                bundle2.putLong("dialog_id", yfc.h(i2).e());
+                bundle2.putLong("dialog_id", bgc.h(i2).e());
                 bundle2.putInt("type", 1);
-                yk3Var3.presentFragment(new jp6(bundle2, null));
+                yk3Var3.presentFragment(new kp6(bundle2, null));
                 return;
         }
     }

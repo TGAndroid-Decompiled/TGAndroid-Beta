@@ -1,25 +1,30 @@
 package defpackage;
-public final class h6c {
-    public static final h6c a;
-    public static final h6c b;
-    public static final h6c c;
-    public static final h6c[] d;
 
-    static {
-        ?? r0 = new Enum("TOP", 0);
-        a = r0;
-        ?? r1 = new Enum("LEFT", 1);
-        b = r1;
-        ?? r3 = new Enum("BOTTOM", 2);
-        c = r3;
-        d = new h6c[]{r0, r1, r3};
+import android.animation.ValueAnimator;
+public final class h6c implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final j6c b;
+
+    public h6c(j6c j6cVar, byte b) {
+        this.a = b;
+        this.b = j6cVar;
     }
 
-    public static h6c valueOf(String str) {
-        return (h6c) Enum.valueOf(h6c.class, str);
-    }
-
-    public static h6c[] values() {
-        return (h6c[]) d.clone();
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        j6c j6cVar = this.b;
+        switch (b) {
+            case 0:
+                vn4 vn4Var = j6cVar.f;
+                vn4Var.setScaleX(Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
+                vn4Var.setScaleY(Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
+                vn4Var.invalidate();
+                return;
+            default:
+                j6cVar.G = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                j6cVar.h();
+                return;
+        }
     }
 }

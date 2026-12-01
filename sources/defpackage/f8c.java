@@ -1,33 +1,36 @@
 package defpackage;
-public final class f8c implements Runnable {
-    public final byte a;
-    public final ihc b;
-    public final String c;
 
-    public f8c(ihc ihcVar, String str, byte b) {
-        this.a = b;
-        this.b = ihcVar;
-        this.c = str;
+import android.content.Context;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
+public final class f8c extends tb9 {
+    public final u8c f3;
+
+    public f8c(u8c u8cVar, Context context) {
+        super(context, null);
+        this.f3 = u8cVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        String str = this.c;
-        ihc ihcVar = this.b;
-        switch (b) {
-            case 0:
-                ihcVar.a(str, Boolean.FALSE);
-                return;
-            case 1:
-                ihcVar.a(null, str);
-                return;
-            case 2:
-                ihcVar.a(null, str);
-                return;
-            default:
-                ihcVar.a(null, str);
-                return;
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            float y = motionEvent.getY();
+            u8c u8cVar = this.f3;
+            if (y < u8cVar.A0(true) - getTop()) {
+                u8cVar.dismiss();
+                return true;
+            }
         }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final boolean onRequestFocusInDescendants(int i, Rect rect) {
+        return true;
+    }
+
+    @Override
+    public final void requestChildFocus(View view, View view2) {
     }
 }

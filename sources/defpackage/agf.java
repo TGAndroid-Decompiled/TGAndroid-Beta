@@ -1,29 +1,34 @@
 package defpackage;
+public final class agf extends cpf {
+    private static final agf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-public final class agf extends k9d implements fgf {
-    public final yff Z(fv7 fv7Var, ngf ngfVar) {
-        yff k9dVar;
-        Parcel R = R();
-        int i = brd.a;
-        R.writeStrongBinder(fv7Var);
-        R.writeInt(1);
-        ngfVar.writeToParcel(R, 0);
-        Parcel T = T(R, 1);
-        IBinder readStrongBinder = T.readStrongBinder();
-        if (readStrongBinder == null) {
-            k9dVar = 0;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.mlkit.vision.label.aidls.IImageLabeler");
-            if (queryLocalInterface instanceof yff) {
-                k9dVar = (yff) queryLocalInterface;
-            } else {
-                k9dVar = new k9d(readStrongBinder, "com.google.mlkit.vision.label.aidls.IImageLabeler", (byte) 7);
+    static {
+        ?? cpfVar = new cpf();
+        zzb = cpfVar;
+        cpf.e(agf.class, cpfVar);
+    }
+
+    @Override
+    public final Object h(int i, cpf cpfVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new bpf(zzb);
+                }
+                return new cpf();
             }
+            return new zqf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002᠌\u0001", new Object[]{"zzd", "zze", qcf.r, "zzf", mge.h});
         }
-        T.recycle();
-        return k9dVar;
+        return (byte) 1;
     }
 }

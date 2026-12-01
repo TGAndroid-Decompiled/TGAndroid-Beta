@@ -1,208 +1,92 @@
 package defpackage;
 
-import android.app.ApplicationExitInfo;
-import android.database.Cursor;
-import android.database.sqlite.SQLiteDatabase;
-import android.net.Uri;
-import android.util.Base64;
-import android.util.Log;
-import android.view.View;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import java.io.File;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import org.webrtc.MediaStreamTrack;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.RtpParameters;
-import org.webrtc.RtpReceiver;
-import org.webrtc.RtpSender;
-import org.webrtc.RtpTransceiver;
-public final class aw9 implements n94, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativePointerRunnable, rw9, ru2, ed, utb, vtb, vqa, wqa, Continuation, bx4 {
-    public final byte a;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import java.nio.ByteBuffer;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLRPC;
+import org.webrtc.JavaI420Buffer;
+import org.webrtc.VideoFrame;
+public final class aw9 {
+    public final ImageReceiver a;
+    public VideoFrame b;
 
-    public static ApplicationExitInfo c(Object obj) {
-        return (ApplicationExitInfo) obj;
-    }
-
-    public static void g(String str, Object obj, Throwable th) {
-        throw new RuntimeException(str + obj, th);
-    }
-
-    @Override
-    public final void a(int i, View view) {
-        int i2 = c2a.x;
-        ((c2a) view).setTextColor(i);
-    }
-
-    @Override
-    public final void accept(Object obj) {
-        ((mx9) obj).b.release();
-    }
-
-    @Override
-    public final Object apply(Object obj) {
-        byte[] decode;
-        Cursor rawQuery = ((SQLiteDatabase) obj).rawQuery("SELECT distinct t._id, t.backend_name, t.priority, t.extras FROM transport_contexts AS t, events AS e WHERE e.context_id = t._id", new String[0]);
-        try {
-            ArrayList arrayList = new ArrayList();
-            while (rawQuery.moveToNext()) {
-                u07 a = db0.a();
-                a.o0(rawQuery.getString(1));
-                a.d = er8.b(rawQuery.getInt(2));
-                String string = rawQuery.getString(3);
-                if (string == null) {
-                    decode = null;
-                } else {
-                    decode = Base64.decode(string, 0);
-                }
-                a.c = decode;
-                arrayList.add(a.v());
-            }
-            return arrayList;
-        } finally {
-            rawQuery.close();
-        }
-    }
-
-    @Override
-    public final void b(Object obj, float f) {
-        wca wcaVar = (wca) obj;
-        wcaVar.n = f;
-        wcaVar.invalidate();
-    }
-
-    @Override
-    public final Object call(long j) {
-        RtpParameters lambda$getParameters$0;
-        String lambda$id$1;
-        String lambda$id$6;
-        RtpParameters lambda$getParameters$5;
-        List lambda$getStreams$3;
-        RtpTransceiver.RtpTransceiverDirection lambda$getCurrentDirection$4;
-        String lambda$getMid$1;
-        Boolean lambda$isStopped$2;
-        RtpTransceiver.RtpTransceiverDirection lambda$getDirection$3;
-        MediaStreamTrack.MediaType lambda$getMediaType$0;
-        switch (this.a) {
-            case 1:
-                lambda$getParameters$0 = RtpReceiver.lambda$getParameters$0(j);
-                return lambda$getParameters$0;
-            case 2:
-                lambda$id$1 = RtpReceiver.lambda$id$1(j);
-                return lambda$id$1;
-            case 3:
-                lambda$id$6 = RtpSender.lambda$id$6(j);
-                return lambda$id$6;
-            case 4:
-                lambda$getParameters$5 = RtpSender.lambda$getParameters$5(j);
-                return lambda$getParameters$5;
-            case 5:
-                lambda$getStreams$3 = RtpSender.lambda$getStreams$3(j);
-                return lambda$getStreams$3;
-            case 6:
-                lambda$getCurrentDirection$4 = RtpTransceiver.lambda$getCurrentDirection$4(j);
-                return lambda$getCurrentDirection$4;
-            case 7:
-            case 10:
-            default:
-                lambda$getMediaType$0 = RtpTransceiver.lambda$getMediaType$0(j);
-                return lambda$getMediaType$0;
-            case 8:
-                lambda$getMid$1 = RtpTransceiver.lambda$getMid$1(j);
-                return lambda$getMid$1;
-            case 9:
-                lambda$isStopped$2 = RtpTransceiver.lambda$isStopped$2(j);
-                return lambda$isStopped$2;
-            case 11:
-                lambda$getDirection$3 = RtpTransceiver.lambda$getDirection$3(j);
-                return lambda$getDirection$3;
-        }
-    }
-
-    @Override
-    public final int e(View view) {
-        return ((c2a) view).w;
-    }
-
-    @Override
-    public final k94[] f(Uri uri, Map map) {
-        return new k94[]{new od3()};
-    }
-
-    @Override
-    public final float get(Object obj) {
-        return ((wca) obj).n;
-    }
-
-    @Override
-    public final Object i(Object obj) {
-        Integer num = (Integer) obj;
-        int i = fja.P2;
-        return 0;
-    }
-
-    @Override
-    public final void r(hd hdVar, int i) {
-        switch (this.a) {
-            case 17:
-                hdVar.dismiss();
-                return;
-            case 18:
-                hdVar.dismiss();
-                return;
-            case 27:
-                return;
-            case 28:
-                hdVar.dismiss();
-                return;
-            default:
-                hdVar.dismiss();
-                return;
-        }
-    }
-
-    @Override
-    public final void run(long j) {
-        switch (this.a) {
-            case 7:
-                RtpTransceiver.lambda$stop$6(j);
-                return;
-            case 10:
-                RtpTransceiver.lambda$stopInternal$8(j);
-                return;
-            default:
-                RtpTransceiver.lambda$stopStandard$9(j);
-                return;
-        }
-    }
-
-    @Override
-    public final Object then(Task task) {
-        boolean z;
-        if (task.isSuccessful()) {
-            n80 n80Var = (n80) task.getResult();
-            jge jgeVar = jge.b;
-            jgeVar.g("Crashlytics report successfully enqueued to DataTransport: " + n80Var.b);
-            File file = n80Var.c;
-            if (file.delete()) {
-                jgeVar.g("Deleted report file: " + file.getPath());
-            } else {
-                jgeVar.l("Crashlytics could not delete report file: " + file.getPath(), null);
-            }
-            z = true;
+    public aw9() {
+        TLRPC.Chat chat;
+        ImageReceiver imageReceiver = new ImageReceiver(null);
+        this.a = imageReceiver;
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null) {
+            chat = sharedInstance.getChat();
         } else {
-            Log.w("FirebaseCrashlytics", "Crashlytics report could not be enqueued to DataTransport", task.getException());
-            z = false;
+            chat = null;
         }
-        return Boolean.valueOf(z);
+        bc0 bc0Var = new bc0((ysb) null);
+        if (chat != null) {
+            sharedInstance.getAccount();
+            bc0Var.p(chat);
+            imageReceiver.d = sharedInstance.getAccount();
+        }
+        imageReceiver.q0(60);
+        imageReceiver.h1 = new fg9(this, (byte) 14);
+        imageReceiver.I();
+        imageReceiver.d0(chat != null ? jq5.a(1, chat) : null, "100_100", bc0Var, null, chat, 0);
+        a();
     }
 
-    public aw9(byte b) {
-        this.a = b;
-    }
-
-    private final void h(hd hdVar, int i) {
+    public final void a() {
+        ByteBuffer byteBuffer;
+        Bitmap createBitmap = Bitmap.createBitmap(640, 360, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(createBitmap);
+        canvas.drawColor(-14999773);
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.i0(260.0f, 120.0f, 120.0f, 120.0f);
+        imageReceiver.h(canvas, null);
+        int width = createBitmap.getWidth();
+        int height = createBitmap.getHeight();
+        int[] iArr = new int[width * height];
+        createBitmap.getPixels(iArr, 0, width, 0, 0, width, height);
+        JavaI420Buffer allocate = JavaI420Buffer.allocate(width, height);
+        ByteBuffer dataY = allocate.getDataY();
+        ByteBuffer dataU = allocate.getDataU();
+        ByteBuffer dataV = allocate.getDataV();
+        int strideY = allocate.getStrideY();
+        int strideU = allocate.getStrideU();
+        int strideV = allocate.getStrideV();
+        for (int i = 0; i < height; i++) {
+            int i2 = 0;
+            while (i2 < width) {
+                int i3 = iArr[(i * width) + i2];
+                Bitmap bitmap = createBitmap;
+                int i4 = (i3 >> 16) & 255;
+                int i5 = (i3 >> 8) & 255;
+                int i6 = i3 & 255;
+                int[] iArr2 = iArr;
+                int i7 = width;
+                dataY.put((i * strideY) + i2, (byte) (((((i6 * 25) + ((i5 * 129) + (i4 * 66))) + 128) >> 8) + 16));
+                if ((i & 1) == 0 && (i2 & 1) == 0) {
+                    int i8 = i >> 1;
+                    int i9 = i2 >> 1;
+                    byteBuffer = dataY;
+                    dataU.put((i8 * strideU) + i9, (byte) (((((i6 * 112) + ((i4 * (-38)) - (i5 * 74))) + 128) >> 8) + 128));
+                    dataV.put((i8 * strideV) + i9, (byte) ((((((i4 * 112) - (i5 * 94)) - (i6 * 18)) + 128) >> 8) + 128));
+                } else {
+                    byteBuffer = dataY;
+                }
+                i2++;
+                createBitmap = bitmap;
+                iArr = iArr2;
+                width = i7;
+                dataY = byteBuffer;
+            }
+        }
+        VideoFrame videoFrame = new VideoFrame(allocate, 0, 0L);
+        createBitmap.recycle();
+        VideoFrame videoFrame2 = this.b;
+        if (videoFrame2 != null) {
+            videoFrame2.release();
+        }
+        this.b = videoFrame;
     }
 }

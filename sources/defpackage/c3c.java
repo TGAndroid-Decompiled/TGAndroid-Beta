@@ -1,73 +1,46 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.view.MotionEvent;
 import android.view.View;
-public abstract class c3c extends View {
-    public final d3c a;
-    public phc b;
-    public final vsb c;
-    public int d;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class c3c extends FrameLayout implements vsb {
+    public boolean a;
+    public ne0 b;
+    public TextView c;
+    public TextView d;
 
-    public c3c(int i, vsb vsbVar, Context context) {
-        super(context);
-        this.c = vsbVar;
-        d3c d3cVar = new d3c(i, this, vsbVar, false);
-        this.a = d3cVar;
-        d3cVar.s = new cxb(this, (byte) 4);
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(ctb.c9));
     }
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
         super.dispatchDraw(canvas);
-        vsb vsbVar = this.c;
-        if (vsbVar != null) {
-            vsbVar.c(0.0f, 0.0f, getMeasuredWidth(), this.d);
-        } else {
-            zsb.q(0.0f, 0.0f, getMeasuredWidth(), this.d);
+        if (this.a) {
+            canvas.drawLine(gl.M(72.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, ctb.j0);
         }
-        this.a.c(canvas, getWidth(), 0.0f, 0.0f, 0.75f, 1.0f, true);
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.a();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.b();
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(33.0f), 1073741824));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(56.0f), 1073741824));
     }
 
     @Override
-    public boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!this.a.d(motionEvent, false) && !super.onTouchEvent(motionEvent)) {
-            return false;
+    public final void updateColors() {
+        ne0 ne0Var = this.b;
+        if (ne0Var != null) {
+            try {
+                if (ne0Var.getImageReceiver() != null && (ne0Var.getImageReceiver().t() instanceof qq4)) {
+                    ((qq4) ne0Var.getImageReceiver().t()).a(ctb.w0(null, ctb.c9, false));
+                    ne0Var.invalidate();
+                }
+            } catch (Exception e) {
+                ae4.g(e, true);
+            }
         }
-        return true;
-    }
-
-    public void set(z77 z77Var) {
-        d3c d3cVar = this.a;
-        d3cVar.e(z77Var);
-        if (isAttachedToWindow()) {
-            d3cVar.a();
-        }
-    }
-
-    public void setBackgroundHeight(int i) {
-        this.d = i;
-    }
-
-    public void setOnTopicClickListener(phc phcVar) {
-        this.b = phcVar;
     }
 }

@@ -1,46 +1,51 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.widget.TextView;
-public final class bz7 extends TextView {
-    public final cz7 a;
+import android.view.ViewGroup;
+public final class bz7 extends sb9 {
+    public w47 c;
+    public Integer d;
+    public sb e;
+    public boolean f;
+    public int h;
 
-    public bz7(cz7 cz7Var, Context context, int i) {
-        super(context);
-        this.a = cz7Var;
+    @Override
+    public final boolean D(yc9 yc9Var) {
+        if (yc9Var.b() == 0) {
+            return false;
+        }
+        return this.c.D(yc9Var);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        cz7 cz7Var = this.a;
-        if (cz7Var.e.getAdapter() instanceof q24) {
-            ((q24) cz7Var.e.getAdapter()).getClass();
+    public final int b() {
+        w47 w47Var = this.c;
+        int K = w47Var.K();
+        w47Var.N0 = K;
+        return K + 1;
+    }
+
+    @Override
+    public final int d(int i) {
+        if (i == 0) {
+            return -983904;
+        }
+        return this.c.d(i - 1);
+    }
+
+    @Override
+    public final void t(yc9 yc9Var, int i) {
+        if (i > 0) {
+            this.c.t(yc9Var, i - 1);
         }
     }
 
     @Override
-    public final void setSelected(boolean z) {
-        float f;
-        float f2;
-        super.setSelected(z);
-        Drawable background = getBackground();
-        cz7 cz7Var = this.a;
-        if (background != null) {
-            if (z) {
-                f2 = 0.1f;
-            } else {
-                f2 = 0.05f;
-            }
-            zsb.F1(background, cz7Var.b(f2), true);
+    public final yc9 x(ViewGroup viewGroup, int i) {
+        if (i == -983904) {
+            sb sbVar = new sb((byte) 23, viewGroup.getContext(), this);
+            this.e = sbVar;
+            return new yc9(sbVar);
         }
-        if (z) {
-            f = 0.8f;
-        } else {
-            f = 0.6f;
-        }
-        setTextColor(cz7Var.b(f));
+        return this.c.x(viewGroup, i);
     }
 }

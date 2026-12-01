@@ -34,18 +34,18 @@ public final class tv0 implements TextView.OnEditorActionListener {
                 boolean[] zArr = (boolean[]) obj4;
                 if (!zArr[0]) {
                     zArr[0] = true;
-                    ((JsPromptResult) obj3).confirm(((fv3) obj2).getText().toString());
+                    ((JsPromptResult) obj3).confirm(((gv3) obj2).getText().toString());
                     ((hd) obj).dismiss();
                 }
                 return true;
             default:
-                ey8 ey8Var = (ey8) obj4;
+                hy8 hy8Var = (hy8) obj4;
                 if (i != 6) {
                     return false;
                 }
-                String obj5 = ey8Var.getText().toString();
+                String obj5 = hy8Var.getText().toString();
                 if (obj5.length() > 0 && obj5.length() <= 12) {
-                    ((phc) obj3).a(obj5);
+                    ((shc) obj3).a(obj5);
                     hd hdVar = ((hd[]) obj2)[0];
                     if (hdVar != null) {
                         hdVar.dismiss();
@@ -55,7 +55,7 @@ public final class tv0 implements TextView.OnEditorActionListener {
                         view.requestFocus();
                     }
                 } else {
-                    gl.A3(ey8Var);
+                    gl.A3(hy8Var);
                 }
                 return true;
         }

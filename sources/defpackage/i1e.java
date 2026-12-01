@@ -1,19 +1,78 @@
 package defpackage;
-public abstract class i1e {
-    public static final Object a(qy2 qy2Var, Object obj, Object obj2, gu4 gu4Var, dy2 dy2Var) {
-        Object c = tnd.c(qy2Var, obj2);
-        try {
-            cva cvaVar = new cva(dy2Var, qy2Var);
-            rcc.a(2, gu4Var);
-            Object invoke = gu4Var.invoke(obj, cvaVar);
-            tnd.a(qy2Var, c);
-            if (invoke == zy2.a) {
-                dy2Var.getClass();
+
+import java.io.Serializable;
+import java.lang.reflect.Array;
+import java.util.AbstractCollection;
+import java.util.Arrays;
+import java.util.Collection;
+public abstract class i1e extends AbstractCollection implements Serializable {
+    public static final Object[] a = new Object[0];
+
+    @Override
+    public final boolean add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean addAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void clear() {
+        throw new UnsupportedOperationException();
+    }
+
+    public abstract int h(Object[] objArr);
+
+    public abstract int i();
+
+    public int j() {
+        return 0;
+    }
+
+    public boolean k() {
+        return true;
+    }
+
+    public abstract Object[] l();
+
+    @Override
+    public final boolean remove(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean removeAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean retainAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final Object[] toArray(Object[] objArr) {
+        objArr.getClass();
+        int size = size();
+        int length = objArr.length;
+        if (length < size) {
+            Object[] l = l();
+            if (l == null) {
+                objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), size);
+            } else {
+                return Arrays.copyOfRange(l, j(), i(), objArr.getClass());
             }
-            return invoke;
-        } catch (Throwable th) {
-            tnd.a(qy2Var, c);
-            throw th;
+        } else if (length > size) {
+            objArr[size] = null;
         }
+        h(objArr);
+        return objArr;
+    }
+
+    @Override
+    public final Object[] toArray() {
+        return toArray(a);
     }
 }

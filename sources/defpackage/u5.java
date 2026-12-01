@@ -31,18 +31,18 @@ public final class u5 extends r6 {
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        sra sraVar = this.h.L0;
-        if (sraVar != null) {
-            sraVar.P.add(this);
+        vra vraVar = this.h.L0;
+        if (vraVar != null) {
+            vraVar.P.add(this);
         }
     }
 
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        sra sraVar = this.h.L0;
-        if (sraVar != null) {
-            sraVar.P.remove(this);
+        vra vraVar = this.h.L0;
+        if (vraVar != null) {
+            vraVar.P.remove(this);
         }
     }
 

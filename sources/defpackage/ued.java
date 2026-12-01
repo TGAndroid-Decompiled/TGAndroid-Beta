@@ -1,18 +1,3 @@
 package defpackage;
-
-import android.os.Process;
-public final class ued extends Thread {
-    @Override
-    public final void run() {
-        Process.setThreadPriority(19);
-        synchronized (this) {
-            while (true) {
-                try {
-                    wait();
-                } catch (InterruptedException unused) {
-                    return;
-                }
-            }
-        }
-    }
+public final class ued extends n9d {
 }

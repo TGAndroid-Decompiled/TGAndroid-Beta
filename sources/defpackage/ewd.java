@@ -1,250 +1,101 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.Collections;
-import java.util.Comparator;
 import java.util.Iterator;
-import java.util.NoSuchElementException;
-import java.util.Set;
-public final class ewd extends cud {
-    public static final ewd y;
-    public final transient dsd x;
+public final class ewd extends wsd {
+    public static final Object[] F;
+    public static final ewd G;
+    public final transient int E;
+    public final transient Object[] s;
+    public final transient int w;
+    public final transient Object[] x;
+    public final transient int y;
 
     static {
-        jqd jqdVar = dsd.n;
-        y = new ewd(vvd.w, jvd.b);
+        Object[] objArr = new Object[0];
+        F = objArr;
+        G = new ewd(0, 0, 0, objArr, objArr);
     }
 
-    public ewd(dsd dsdVar, Comparator comparator) {
-        super(comparator);
-        this.x = dsdVar;
-    }
-
-    @Override
-    public final dsd A() {
-        return this.x;
-    }
-
-    public final int F(Object obj, boolean z) {
-        obj.getClass();
-        int binarySearch = Collections.binarySearch(this.x, obj, this.s);
-        if (binarySearch >= 0) {
-            if (z) {
-                return binarySearch + 1;
-            }
-            return binarySearch;
-        }
-        return ~binarySearch;
-    }
-
-    public final int G(Object obj, boolean z) {
-        obj.getClass();
-        int binarySearch = Collections.binarySearch(this.x, obj, this.s);
-        if (binarySearch >= 0) {
-            if (z) {
-                return binarySearch;
-            }
-            return binarySearch + 1;
-        }
-        return ~binarySearch;
-    }
-
-    public final ewd H(int i, int i2) {
-        dsd dsdVar = this.x;
-        if (i == 0) {
-            if (i2 != dsdVar.size()) {
-                i = 0;
-            } else {
-                return this;
-            }
-        }
-        Comparator comparator = this.s;
-        if (i < i2) {
-            return new ewd(dsdVar.subList(i, i2), comparator);
-        }
-        return cud.E(comparator);
+    public ewd(int i, int i2, int i3, Object[] objArr, Object[] objArr2) {
+        super((byte) 4);
+        this.s = objArr;
+        this.w = i;
+        this.x = objArr2;
+        this.y = i2;
+        this.E = i3;
     }
 
     @Override
-    public final Object ceiling(Object obj) {
-        int G = G(obj, true);
-        dsd dsdVar = this.x;
-        if (G == dsdVar.size()) {
-            return null;
-        }
-        return dsdVar.get(G);
+    public final gsd B() {
+        return gsd.A(this.E, this.s);
     }
 
     @Override
     public final boolean contains(Object obj) {
         if (obj != null) {
-            try {
-                if (Collections.binarySearch(this.x, obj, this.s) >= 0) {
-                    return true;
-                }
-            } catch (ClassCastException unused) {
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean containsAll(Collection collection) {
-        if (collection instanceof ivd) {
-            collection = ((ivd) collection).zza();
-        }
-        Comparator comparator = this.s;
-        if (qbf.a(comparator, collection) && collection.size() > 1) {
-            jqd listIterator = this.x.listIterator(0);
-            Iterator it = collection.iterator();
-            if (listIterator.hasNext()) {
-                Object next = it.next();
-                Object next2 = listIterator.next();
+            Object[] objArr = this.x;
+            if (objArr.length != 0) {
+                int rotateLeft = (int) (Integer.rotateLeft((int) (obj.hashCode() * (-862048943)), 15) * 461845907);
                 while (true) {
-                    try {
-                        int compare = comparator.compare(next2, next);
-                        if (compare < 0) {
-                            if (!listIterator.hasNext()) {
-                                break;
-                            }
-                            next2 = listIterator.next();
-                        } else if (compare != 0) {
-                            break;
-                        } else if (!it.hasNext()) {
+                    int i = rotateLeft & this.y;
+                    Object obj2 = objArr[i];
+                    if (obj2 != null) {
+                        if (obj2.equals(obj)) {
                             return true;
-                        } else {
-                            next = it.next();
                         }
-                    } catch (ClassCastException | NullPointerException unused) {
-                    }
-                }
-            }
-            return false;
-        }
-        return super.containsAll(collection);
-    }
-
-    @Override
-    public final Iterator descendingIterator() {
-        return this.x.y().listIterator(0);
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof Set) {
-                Set set = (Set) obj;
-                dsd dsdVar = this.x;
-                if (dsdVar.size() == set.size()) {
-                    if (!isEmpty()) {
-                        Comparator comparator = this.s;
-                        if (qbf.a(comparator, set)) {
-                            Iterator it = set.iterator();
-                            try {
-                                jqd listIterator = dsdVar.listIterator(0);
-                                while (listIterator.hasNext()) {
-                                    Object next = listIterator.next();
-                                    Object next2 = it.next();
-                                    if (next2 != null) {
-                                        if (comparator.compare(next, next2) != 0) {
-                                        }
-                                    }
-                                }
-                                return true;
-                            } catch (ClassCastException | NoSuchElementException unused) {
-                            }
-                        } else {
-                            return containsAll(set);
-                        }
+                        rotateLeft = i + 1;
                     } else {
-                        return true;
+                        return false;
                     }
                 }
+            } else {
+                return false;
             }
+        } else {
             return false;
         }
-        return true;
     }
 
     @Override
-    public final Object first() {
-        if (!isEmpty()) {
-            return this.x.get(0);
-        }
-        a95.m();
-        return null;
-    }
-
-    @Override
-    public final Object floor(Object obj) {
-        int F = F(obj, true) - 1;
-        if (F == -1) {
-            return null;
-        }
-        return this.x.get(F);
-    }
-
-    @Override
-    public final Object higher(Object obj) {
-        int G = G(obj, false);
-        dsd dsdVar = this.x;
-        if (G == dsdVar.size()) {
-            return null;
-        }
-        return dsdVar.get(G);
+    public final int hashCode() {
+        return this.w;
     }
 
     @Override
     public final Iterator iterator() {
-        return this.x.listIterator(0);
-    }
-
-    @Override
-    public final Object last() {
-        if (!isEmpty()) {
-            dsd dsdVar = this.x;
-            return dsdVar.get(dsdVar.size() - 1);
-        }
-        a95.m();
-        return null;
-    }
-
-    @Override
-    public final Object lower(Object obj) {
-        int F = F(obj, false) - 1;
-        if (F == -1) {
-            return null;
-        }
-        return this.x.get(F);
+        return A().listIterator(0);
     }
 
     @Override
     public final int p(Object[] objArr) {
-        return this.x.p(objArr);
+        Object[] objArr2 = this.s;
+        int i = this.E;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
     }
 
     @Override
     public final int q() {
-        return this.x.q();
+        return this.E;
     }
 
     @Override
     public final int s() {
-        return this.x.s();
+        return 0;
     }
 
     @Override
     public final int size() {
-        return this.x.size();
+        return this.E;
     }
 
     @Override
-    public final vec u() {
-        return this.x.listIterator(0);
+    public final yec u() {
+        return A().listIterator(0);
     }
 
     @Override
     public final Object[] v() {
-        return this.x.v();
+        return this.s;
     }
 }

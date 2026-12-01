@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.ui.ActionBar.e;
-public final class tn1 implements phc {
+public final class tn1 implements shc {
     public final byte a;
     public final long b;
     public final long c;
@@ -29,7 +29,7 @@ public final class tn1 implements phc {
                 Boolean bool = (Boolean) obj;
                 i = ((e) ((cr1) obj2).b).currentAccount;
                 boolean z = false;
-                f2b v = f2b.v(i, false);
+                i2b v = i2b.v(i, false);
                 if (this.d.longValue() > 0 && bool.booleanValue()) {
                     z = true;
                 }

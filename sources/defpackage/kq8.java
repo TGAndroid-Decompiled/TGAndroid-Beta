@@ -1,85 +1,150 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.Locale;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class kq8 extends xp8 {
-    public static kq8 J2;
-    public final n8 H2;
-    public final String I2;
+public final class kq8 {
+    public final TLRPC.TL_premiumSubscriptionOption a;
+    public int b;
+    public long c;
+    public long d;
+    public long e;
+    public ot8 f;
+    public nt8 g;
+    public int h;
 
-    public kq8(e eVar, int i, TLRPC.User user, dz4 dz4Var, String str, boolean z, vsb vsbVar) {
-        super(eVar, i, user, dz4Var, null, vsbVar);
-        this.I2 = str;
-        h31.a((FrameLayout) this.b, new az((byte) 12));
-        if (!z) {
-            qb9 qb9Var = this.j1;
-            int i2 = this.s0;
-            qb9Var.setPadding(i2, 0, i2, gl.M(68.0f));
-            n8 n8Var = new n8(getContext(), this.H0);
-            this.H2 = n8Var;
-            n8Var.setOnClickListener(new uu7(this, (byte) 26));
-            n8 n8Var2 = this.H2;
-            n8Var2.e = true;
-            o51 o51Var = n8Var2.a;
-            o51Var.setEnabled(true);
-            o51Var.i(ue6.M0(2131749456, null), false, true);
-            xtb.h(zsb.h5, n8Var2.c, n8Var2.b);
-            this.b.addView(this.H2, rxe.d(-1, 68.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
+    public kq8(TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption) {
+        this.a = tL_premiumSubscriptionOption;
+    }
+
+    public final void a() {
+        ot8 ot8Var = this.f;
+        if (ot8Var != null && this.g == null) {
+            ArrayList arrayList = ot8Var.h;
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                nt8 nt8Var = (nt8) obj;
+                String str = ((mt8) nt8Var.b.a.get(0)).d;
+                int i2 = this.a.months;
+                if (i2 == 12) {
+                    if (str.equals("P1Y")) {
+                        this.g = nt8Var;
+                        return;
+                    }
+                } else {
+                    Locale locale = Locale.ROOT;
+                    if (str.equals("P" + i2 + "M")) {
+                        this.g = nt8Var;
+                        return;
+                    }
+                }
+            }
         }
-        G();
     }
 
-    @Override
-    public final void F() {
-        super.F();
-        J2 = null;
-    }
-
-    @Override
-    public final int V0() {
-        return 6;
-    }
-
-    @Override
-    public final void W0(View view) {
-        ((n86) view).setSlug(this.I2);
-    }
-
-    @Override
-    public final View X0(Context context, int i) {
-        if (i == 6) {
-            n86 n86Var = new n86(context, this.H0);
-            n86Var.setPadding(0, 0, 0, gl.M(8.0f));
-            return n86Var;
+    public final String b() {
+        boolean b = r11.b();
+        TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption = this.a;
+        if (!b && tL_premiumSubscriptionOption.store_product != null) {
+            if (this.f != null) {
+                a();
+                nt8 nt8Var = this.g;
+                if (nt8Var == null) {
+                    return "";
+                }
+                return ((mt8) nt8Var.b.a.get(0)).c;
+            }
+            return "";
         }
-        return null;
+        return tL_premiumSubscriptionOption.currency;
     }
 
-    @Override
-    public final void Z0(boolean z) {
-        super.Z0(z);
-        this.G2.setLineSpacing(gl.M(2.0f), 1.0f);
-        ((ViewGroup.MarginLayoutParams) this.G2.getLayoutParams()).bottomMargin = gl.M(14.0f);
-        ((ViewGroup.MarginLayoutParams) this.G2.getLayoutParams()).topMargin = gl.M(12.0f);
-        this.G2.setText(gl.H2(gl.O2(ue6.M0(2131749460, "GiftPremiumAboutThisLink"), zsb.Xc, 0, new iq8(this, (byte) 0), null), gl.T2(ue6.M0(2131749459, "GiftPremiumAboutThisLinkEnd")), "%1$s"));
+    public final int c() {
+        if (this.b == 0) {
+            if (h() == 0) {
+                return 0;
+            }
+            if (this.e != 0) {
+                int i = (int) ((1.0d - (i() / this.e)) * 100.0d);
+                this.b = i;
+                if (i == 0) {
+                    this.b = -1;
+                }
+            }
+        }
+        return this.b;
     }
 
-    @Override
-    public final void a1() {
-        int i = this.W1;
-        this.X1 = i;
-        this.Y1 = i + 1;
-        int i2 = i + 2;
-        this.W1 = i2;
-        this.Z1 = i2;
-        this.a2 = i2;
-        int size = this.O1.size() + i2;
-        this.b2 = size;
-        this.W1 = size + 1;
-        this.c2 = size;
+    public final String d() {
+        if (!r11.b() && this.a.store_product != null) {
+            if (this.f == null) {
+                return "";
+            }
+            ni0.h();
+            return ni0.f(b(), 6, g(), false);
+        }
+        return ni0.h().e(g(), b());
+    }
+
+    public final String e() {
+        if (!r11.b() && this.a.store_product != null) {
+            if (this.f == null) {
+                return "";
+            }
+            ni0.h();
+            return ni0.f(b(), 6, h(), false);
+        }
+        return ni0.h().e(h(), b());
+    }
+
+    public final String f() {
+        if (!r11.b() && this.a.store_product != null) {
+            if (this.f == null) {
+                return "";
+            }
+            ni0.h();
+            return ni0.f(b(), 6, i(), false);
+        }
+        return ni0.h().e(i(), b());
+    }
+
+    public final long g() {
+        boolean b = r11.b();
+        TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption = this.a;
+        if (!b && tL_premiumSubscriptionOption.store_product != null) {
+            if (this.f != null) {
+                a();
+                nt8 nt8Var = this.g;
+                if (nt8Var == null) {
+                    return 0L;
+                }
+                return ((mt8) nt8Var.b.a.get(0)).b;
+            }
+            return 0L;
+        }
+        return tL_premiumSubscriptionOption.amount;
+    }
+
+    public final long h() {
+        if (this.c == 0) {
+            long g = g();
+            if (g != 0) {
+                this.c = g / this.a.months;
+            }
+        }
+        return this.c;
+    }
+
+    public final long i() {
+        if (this.d == 0) {
+            long g = g();
+            if (g != 0) {
+                this.d = (long) ((g / this.a.months) * 12.0d);
+            }
+        }
+        return this.d;
     }
 }

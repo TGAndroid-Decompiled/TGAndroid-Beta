@@ -6,14 +6,14 @@ import android.view.View;
 import android.view.ViewPropertyAnimator;
 public final class bm3 extends AnimatorListenerAdapter {
     public final byte a = 1;
-    public final vc9 b;
+    public final yc9 b;
     public final View c;
     public final ViewPropertyAnimator d;
     public final xi3 e;
 
-    public bm3(xi3 xi3Var, vc9 vc9Var, ViewPropertyAnimator viewPropertyAnimator, View view) {
+    public bm3(xi3 xi3Var, yc9 yc9Var, ViewPropertyAnimator viewPropertyAnimator, View view) {
         this.e = xi3Var;
-        this.b = vc9Var;
+        this.b = yc9Var;
         this.d = viewPropertyAnimator;
         this.c = view;
     }
@@ -33,23 +33,23 @@ public final class bm3 extends AnimatorListenerAdapter {
     @Override
     public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        vc9 vc9Var = this.b;
+        yc9 yc9Var = this.b;
         xi3 xi3Var = this.e;
         ViewPropertyAnimator viewPropertyAnimator = this.d;
         switch (b) {
             case 0:
                 viewPropertyAnimator.setListener(null);
                 this.c.setAlpha(1.0f);
-                xi3Var.d(vc9Var);
-                xi3Var.x.remove(vc9Var);
+                xi3Var.d(yc9Var);
+                xi3Var.x.remove(yc9Var);
                 xi3Var.A();
                 return;
             default:
                 viewPropertyAnimator.setListener(null);
-                xi3Var.u(vc9Var);
-                xi3Var.v.remove(vc9Var);
+                xi3Var.u(yc9Var);
+                xi3Var.v.remove(yc9Var);
                 xi3Var.A();
-                View view = vc9Var.a;
+                View view = yc9Var.a;
                 if (view instanceof tg3) {
                     ((tg3) view).setMoving(false);
                     return;
@@ -69,9 +69,9 @@ public final class bm3 extends AnimatorListenerAdapter {
         }
     }
 
-    public bm3(xi3 xi3Var, vc9 vc9Var, View view, ViewPropertyAnimator viewPropertyAnimator) {
+    public bm3(xi3 xi3Var, yc9 yc9Var, View view, ViewPropertyAnimator viewPropertyAnimator) {
         this.e = xi3Var;
-        this.b = vc9Var;
+        this.b = yc9Var;
         this.c = view;
         this.d = viewPropertyAnimator;
     }

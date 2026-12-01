@@ -1,15 +1,14 @@
 package defpackage;
 
-import android.graphics.RectF;
+import java.util.ArrayList;
 public final class fgc {
-    public final ppb a;
-    public ppb b;
-    public final boolean c;
-    public final RectF d = new RectF();
+    public final int a;
+    public boolean b;
+    public boolean c;
+    public final ArrayList d = new ArrayList();
+    public final ArrayList e = new ArrayList();
 
-    public fgc(CharSequence charSequence, String str, boolean z) {
-        this.a = new ppb(str, 12.0f, null);
-        this.b = new ppb(charSequence, 12.0f, gl.o());
-        this.c = z;
+    public fgc(int i) {
+        this.a = i;
     }
 }

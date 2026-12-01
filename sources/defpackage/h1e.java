@@ -1,17 +1,23 @@
 package defpackage;
-public final class h1e implements dv7 {
-    public static final h1e a = new Object();
 
-    static {
-        ksb.z(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, new lgd(1)), 2)), 3)), 4)), 5)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class h1e extends c4 {
+    public static final Parcelable.Creator<h1e> CREATOR = new zzd((byte) 3);
+    public final int a;
+    public final ajd b;
+
+    public h1e(int i, ajd ajdVar) {
+        this.a = i;
+        this.b = ajdVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        x3f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        x3f.k(parcel, 3, this.b, i);
+        x3f.s(parcel, r);
     }
 }

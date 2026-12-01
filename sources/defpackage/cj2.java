@@ -28,13 +28,13 @@ public final class cj2 implements ValueAnimator.AnimatorUpdateListener {
                 gj2Var.invalidateSelf();
                 return;
             case 1:
-                s8b s8bVar = (s8b) obj2;
-                s8bVar.b = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                s8bVar.invalidate();
-                ((nz9) obj).invalidate();
+                v8b v8bVar = (v8b) obj2;
+                v8bVar.b = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                v8bVar.invalidate();
+                ((qz9) obj).invalidate();
                 return;
             default:
-                ((unc) obj2).F((View) obj, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                ((xnc) obj2).F((View) obj, ((Float) valueAnimator.getAnimatedValue()).floatValue());
                 return;
         }
     }

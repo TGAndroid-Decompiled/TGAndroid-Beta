@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.os.Build;
-public final class cy extends z6d {
+public final class cy extends c7d {
     public final jy g;
 
     public cy(jy jyVar, gy gyVar) {
@@ -10,21 +10,21 @@ public final class cy extends z6d {
     }
 
     @Override
-    public final void b(m7d m7dVar) {
-        if ((m7dVar.a.c() & 8) != 0) {
+    public final void b(p7d p7dVar) {
+        if ((p7dVar.a.c() & 8) != 0) {
             jy jyVar = this.g;
             jyVar.U = false;
             jyVar.b.removeCallbacks(jyVar.V);
         }
-        super.b(m7dVar);
+        super.b(p7dVar);
     }
 
     @Override
-    public final void c(m7d m7dVar) {
+    public final void c(p7d p7dVar) {
         jy jyVar = this.g;
         zx zxVar = jyVar.V;
         gy gyVar = jyVar.b;
-        if (Build.VERSION.SDK_INT >= 30 && (m7dVar.a.c() & 8) != 0) {
+        if (Build.VERSION.SDK_INT >= 30 && (p7dVar.a.c() & 8) != 0) {
             jyVar.U = true;
             gyVar.removeCallbacks(zxVar);
             gyVar.postDelayed(zxVar, 150L);
@@ -32,13 +32,13 @@ public final class cy extends z6d {
     }
 
     @Override
-    public final thb e(m7d m7dVar, thb thbVar) {
-        if ((m7dVar.a.c() & 8) != 0) {
+    public final whb e(p7d p7dVar, whb whbVar) {
+        if ((p7dVar.a.c() & 8) != 0) {
             jy jyVar = this.g;
             jyVar.U = false;
             jyVar.b.removeCallbacks(jyVar.V);
         }
-        super.e(m7dVar, thbVar);
-        return thbVar;
+        super.e(p7dVar, whbVar);
+        return whbVar;
     }
 }

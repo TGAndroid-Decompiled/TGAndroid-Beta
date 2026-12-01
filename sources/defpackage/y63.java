@@ -1,10 +1,10 @@
 package defpackage;
 public final class y63 {
-    public final x49 a;
+    public final a59 a;
     public final boolean b;
 
-    public y63(x49 x49Var, boolean z) {
-        this.a = x49Var;
+    public y63(a59 a59Var, boolean z) {
+        this.a = a59Var;
         this.b = z;
     }
 

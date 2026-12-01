@@ -23,7 +23,7 @@ public final class e90 {
         if ((this.h & 1) == 0) {
             sb.append(" uiOrientation");
         }
-        nmb.g(et2.n("Missing required properties:", sb));
+        qmb.g(et2.n("Missing required properties:", sb));
         return null;
     }
 }

@@ -1,4 +1,4 @@
 package defpackage;
 public interface pe3 {
-    zd9 i(int i, t6c t6cVar, int[] iArr);
+    ce9 i(int i, w6c w6cVar, int[] iArr);
 }

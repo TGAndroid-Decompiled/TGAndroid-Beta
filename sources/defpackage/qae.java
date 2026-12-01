@@ -1,28 +1,17 @@
 package defpackage;
+public final class qae implements gv7 {
+    public static final qae a = new Object();
 
-import java.lang.ref.WeakReference;
-public final class qae extends WeakReference {
-    public final int a;
-
-    public qae(Exception exc) {
-        super(exc, null);
-        this.a = System.identityHashCode(exc);
+    static {
+        nsb.z(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, new ogd(1)), 2)));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj != null && obj.getClass() == qae.class) {
-            if (this == obj) {
-                return true;
-            }
-            qae qaeVar = (qae) obj;
-            if (this.a == qaeVar.a && get() == qaeVar.get()) {
-                return true;
-            }
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a;
+        throw new ClassCastException();
     }
 }

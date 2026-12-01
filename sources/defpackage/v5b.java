@@ -1,12 +1,7 @@
 package defpackage;
-
-import android.graphics.Canvas;
-public final class v5b extends v6b {
+public final class v5b extends fd3 {
     @Override
-    public final void onDraw(Canvas canvas) {
-        if (getTranslationY() != 0.0f) {
-            canvas.drawColor(zsb.w0(null, zsb.d6, false));
-        }
-        super.onDraw(canvas);
+    public final long K(long j, long j2, long j3) {
+        return j;
     }
 }

@@ -12,7 +12,7 @@ public final class a23 extends c4 {
         this.a = pendingIntent;
         this.b = g23Var;
         if (pendingIntent == null && g23Var == null) {
-            te6.j("pendingIntent or createCredentialResponse must be specified.");
+            ue6.j("pendingIntent or createCredentialResponse must be specified.");
             throw null;
         }
     }
@@ -20,9 +20,9 @@ public final class a23 extends c4 {
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
         parcel.getClass();
-        int r = u3f.r(parcel, 20293);
-        u3f.k(parcel, 1, this.a, i);
-        u3f.k(parcel, 2, this.b, i);
-        u3f.s(parcel, r);
+        int r = x3f.r(parcel, 20293);
+        x3f.k(parcel, 1, this.a, i);
+        x3f.k(parcel, 2, this.b, i);
+        x3f.s(parcel, r);
     }
 }

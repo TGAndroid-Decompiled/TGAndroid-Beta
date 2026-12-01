@@ -1,8 +1,9 @@
 package defpackage;
-public enum obe implements hye {
-    CLASSIFICATION_UNKNOWN(0),
-    CLASSIFICATION_NONE(1),
-    CLASSIFICATION_ALL(2);
+public enum obe implements kye {
+    RESULT_UNKNOWN(0),
+    RESULT_SUCCESS(1),
+    RESULT_FAIL(2),
+    RESULT_SKIPPED(3);
     
     public final byte a;
 

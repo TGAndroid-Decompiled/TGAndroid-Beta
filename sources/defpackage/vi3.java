@@ -8,7 +8,7 @@ import org.telegram.ui.ActionBar.e;
 public final class vi3 implements RequestDelegate {
     public final byte a = 1;
     public final long b;
-    public final gr7 c;
+    public final jr7 c;
     public final Object d;
     public final Object e;
     public final TLObject f;
@@ -30,13 +30,13 @@ public final class vi3 implements RequestDelegate {
         TLObject tLObject2 = this.f;
         Object obj2 = this.d;
         Object obj3 = this.e;
-        gr7 gr7Var = this.c;
+        jr7 jr7Var = this.c;
         switch (b) {
             case 0:
-                gl.d3(new ji3((yk3) gr7Var, (hd) obj2, tLObject, (TLRPC.User) obj3, (TLRPC.Chat) tLObject2, this.b, tL_error, (TLRPC.TL_messages_checkHistoryImportPeer) obj));
+                gl.d3(new ji3((yk3) jr7Var, (hd) obj2, tLObject, (TLRPC.User) obj3, (TLRPC.Chat) tLObject2, this.b, tL_error, (TLRPC.TL_messages_checkHistoryImportPeer) obj));
                 return;
             case 1:
-                fg7 fg7Var = (fg7) gr7Var;
+                fg7 fg7Var = (fg7) jr7Var;
                 Runnable runnable = (Runnable) obj2;
                 e eVar = (e) obj3;
                 TLRPC.TL_messages_editChatAdmin tL_messages_editChatAdmin = (TLRPC.TL_messages_editChatAdmin) tLObject2;
@@ -52,9 +52,9 @@ public final class vi3 implements RequestDelegate {
                 }
                 return;
             default:
-                tza tzaVar = (tza) gr7Var;
-                tzaVar.getClass();
-                gl.d3(new ji3(tzaVar, (x01) obj3, (hd) obj2, tLObject, (TL_stars.TL_starGiftUnique) tLObject2, tL_error, this.b, (CharSequence) obj));
+                wza wzaVar = (wza) jr7Var;
+                wzaVar.getClass();
+                gl.d3(new ji3(wzaVar, (x01) obj3, (hd) obj2, tLObject, (TL_stars.TL_starGiftUnique) tLObject2, tL_error, this.b, (CharSequence) obj));
                 return;
         }
     }
@@ -68,8 +68,8 @@ public final class vi3 implements RequestDelegate {
         this.g = rf7Var;
     }
 
-    public vi3(tza tzaVar, x01 x01Var, hd hdVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, CharSequence charSequence) {
-        this.c = tzaVar;
+    public vi3(wza wzaVar, x01 x01Var, hd hdVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, CharSequence charSequence) {
+        this.c = wzaVar;
         this.e = x01Var;
         this.d = hdVar;
         this.f = tL_starGiftUnique;

@@ -1,243 +1,170 @@
 package defpackage;
 
-import android.util.Pair;
-public abstract class zwb {
-    public static final vwb a = new Object();
-    public static final String b;
-    public static final String c;
-    public static final String d;
+import j$.util.Objects;
+public final class zwb {
+    public static final String g;
+    public static final String h;
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public Object a;
+    public Object b;
+    public int c;
+    public long d;
+    public long e;
+    public boolean f;
 
     static {
-        String str = ghc.a;
-        b = "0";
-        c = "1";
-        d = "2";
+        String str = jhc.a;
+        g = "0";
+        h = "1";
+        i = "2";
+        j = "3";
+        k = "4";
+        l = "5";
+        m = "6";
     }
 
-    public int a(boolean z) {
-        if (p()) {
-            return -1;
+    public zwb() {
+        da daVar = da.c;
+    }
+
+    public final long a(int i2, int i3) {
+        ba a = da.c.a(i2);
+        if (a.a != -1) {
+            return a.e[i3];
         }
-        return 0;
+        return -9223372036854775807L;
     }
 
-    public int b(Object obj) {
-        if (obj == po6.h) {
-            return 0;
+    public final int b(long j2) {
+        int i2;
+        ba a;
+        int i3;
+        da daVar = da.c;
+        long j3 = this.d;
+        int i4 = daVar.a;
+        if (j2 != Long.MIN_VALUE && (j3 == -9223372036854775807L || j2 < j3)) {
+            int i5 = 0;
+            while (i5 < i4) {
+                daVar.a(i5).getClass();
+                daVar.a(i5).getClass();
+                if (0 > j2 && ((i3 = (a = daVar.a(i5)).a) == -1 || a.a(-1) < i3)) {
+                    break;
+                }
+                i5++;
+            }
+            if (i5 < i4) {
+                if (i2 != 0) {
+                    daVar.a(i5).getClass();
+                    if (0 <= j3) {
+                    }
+                }
+                return i5;
+            }
         }
         return -1;
     }
 
-    public int c(boolean z) {
-        if (p()) {
-            return -1;
+    public final int c(long j2) {
+        da daVar = da.c;
+        int i2 = daVar.a;
+        int i3 = i2 - 1;
+        if (i3 == i2 - 1) {
+            daVar.a(i3).getClass();
         }
-        return o() - 1;
-    }
-
-    public final int d(int i, wwb wwbVar, ywb ywbVar, int i2, boolean z) {
-        int i3 = f(i, wwbVar, false).c;
-        if (m(i3, ywbVar, 0L).n == i) {
-            int e = e(i3, i2, z);
-            if (e == -1) {
-                return -1;
+        while (i3 >= 0 && j2 != Long.MIN_VALUE) {
+            daVar.a(i3).getClass();
+            if (j2 >= 0) {
+                break;
             }
-            return m(e, ywbVar, 0L).m;
+            i3--;
         }
-        return i + 1;
-    }
-
-    public int e(int i, int i2, boolean z) {
-        if (i2 != 0) {
-            if (i2 != 1) {
-                if (i2 == 2) {
-                    if (i == c(z)) {
-                        return a(z);
+        if (i3 >= 0) {
+            ba a = daVar.a(i3);
+            int i4 = a.a;
+            if (i4 != -1) {
+                for (int i5 = 0; i5 < i4; i5++) {
+                    int i6 = a.d[i5];
+                    if (i6 != 0 && i6 != 1) {
                     }
-                } else {
-                    nmb.c();
-                    return 0;
                 }
-            } else {
-                return i;
             }
-        } else if (i == c(z)) {
-            return -1;
+            return i3;
         }
-        return i + 1;
+        return -1;
+    }
+
+    public final long d(int i2) {
+        da.c.a(i2).getClass();
+        return 0L;
+    }
+
+    public final int e(int i2) {
+        return da.c.a(i2).a(-1);
     }
 
     public final boolean equals(Object obj) {
-        int c2;
         if (this != obj) {
-            if (obj instanceof zwb) {
+            if (obj != null && zwb.class.equals(obj.getClass())) {
                 zwb zwbVar = (zwb) obj;
-                if (zwbVar.o() == o() && zwbVar.h() == h()) {
-                    ywb ywbVar = new ywb();
-                    wwb wwbVar = new wwb();
-                    ywb ywbVar2 = new ywb();
-                    wwb wwbVar2 = new wwb();
-                    int i = 0;
-                    while (true) {
-                        if (i < o()) {
-                            if (!m(i, ywbVar, 0L).equals(zwbVar.m(i, ywbVar2, 0L))) {
-                                break;
-                            }
-                            i++;
-                        } else {
-                            int i2 = 0;
-                            while (true) {
-                                if (i2 < h()) {
-                                    if (!f(i2, wwbVar, true).equals(zwbVar.f(i2, wwbVar2, true))) {
-                                        break;
-                                    }
-                                    i2++;
-                                } else {
-                                    int a2 = a(true);
-                                    if (a2 == zwbVar.a(true) && (c2 = c(true)) == zwbVar.c(true)) {
-                                        while (a2 != c2) {
-                                            int e = e(a2, 0, true);
-                                            if (e == zwbVar.e(a2, 0, true)) {
-                                                a2 = e;
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
+                if (Objects.equals(this.a, zwbVar.a) && Objects.equals(this.b, zwbVar.b) && this.c == zwbVar.c && this.d == zwbVar.d && this.e == zwbVar.e && this.f == zwbVar.f) {
+                    da daVar = da.c;
+                    if (daVar.equals(daVar)) {
+                        return true;
                     }
+                    return false;
                 }
+                return false;
             }
             return false;
         }
         return true;
     }
 
-    public wwb f(int i, wwb wwbVar, boolean z) {
-        Integer num;
-        Object obj;
-        if (z) {
-            num = 0;
-            obj = po6.h;
-        } else {
-            num = null;
-            obj = null;
-        }
+    public final boolean f(int i2) {
         da daVar = da.c;
-        wwbVar.h(num, obj, 0, -9223372036854775807L, 0L, true);
-        return wwbVar;
+        int i3 = daVar.a;
+        if (i2 == i3 - 1 && i2 == i3 - 1) {
+            daVar.a(i2).getClass();
+            return false;
+        }
+        return false;
     }
 
-    public wwb g(Object obj, wwb wwbVar) {
-        return f(b(obj), wwbVar, true);
+    public final boolean g(int i2) {
+        da.c.a(i2).getClass();
+        return false;
     }
 
-    public int h() {
-        return 1;
+    public final void h(Object obj, Object obj2, int i2, long j2, long j3, boolean z) {
+        da daVar = da.c;
+        this.a = obj;
+        this.b = obj2;
+        this.c = i2;
+        this.d = j2;
+        this.e = j3;
+        this.f = z;
     }
 
     public final int hashCode() {
-        int i;
-        ywb ywbVar = new ywb();
-        wwb wwbVar = new wwb();
-        int o = o() + 217;
+        int hashCode;
+        Object obj = this.a;
         int i2 = 0;
-        while (true) {
-            i = o * 31;
-            if (i2 >= o()) {
-                break;
-            }
-            o = i + m(i2, ywbVar, 0L).hashCode();
-            i2++;
+        if (obj == null) {
+            hashCode = 0;
+        } else {
+            hashCode = obj.hashCode();
         }
-        int h = h() + i;
-        for (int i3 = 0; i3 < h(); i3++) {
-            h = (h * 31) + f(i3, wwbVar, true).hashCode();
+        int i3 = (217 + hashCode) * 31;
+        Object obj2 = this.b;
+        if (obj2 != null) {
+            i2 = obj2.hashCode();
         }
-        int a2 = a(true);
-        while (a2 != -1) {
-            h = (h * 31) + a2;
-            a2 = e(a2, 0, true);
-        }
-        return h;
-    }
-
-    public final Pair i(ywb ywbVar, wwb wwbVar, int i, long j) {
-        Pair j2 = j(ywbVar, wwbVar, i, j, 0L);
-        j2.getClass();
-        return j2;
-    }
-
-    public final Pair j(ywb ywbVar, wwb wwbVar, int i, long j, long j2) {
-        u1f.j(i, o());
-        m(i, ywbVar, j2);
-        if (j == -9223372036854775807L) {
-            j = ywbVar.k;
-            if (j == -9223372036854775807L) {
-                return null;
-            }
-        }
-        int i2 = ywbVar.m;
-        f(i2, wwbVar, false);
-        while (i2 < ywbVar.n && wwbVar.e != j) {
-            int i3 = i2 + 1;
-            if (f(i3, wwbVar, false).e > j) {
-                break;
-            }
-            i2 = i3;
-        }
-        f(i2, wwbVar, true);
-        long j3 = j - wwbVar.e;
-        long j4 = wwbVar.d;
-        if (j4 != -9223372036854775807L) {
-            j3 = Math.min(j3, j4 - 1);
-        }
-        long max = Math.max(0L, j3);
-        Object obj = wwbVar.b;
-        obj.getClass();
-        return Pair.create(obj, Long.valueOf(max));
-    }
-
-    public int k(int i, int i2, boolean z) {
-        if (i2 != 0) {
-            if (i2 != 1) {
-                if (i2 == 2) {
-                    if (i == a(z)) {
-                        return c(z);
-                    }
-                } else {
-                    nmb.c();
-                    return 0;
-                }
-            } else {
-                return i;
-            }
-        } else if (i == a(z)) {
-            return -1;
-        }
-        return i - 1;
-    }
-
-    public Object l(int i) {
-        return po6.h;
-    }
-
-    public ywb m(int i, ywb ywbVar, long j) {
-        throw new IndexOutOfBoundsException();
-    }
-
-    public final void n(int i, ywb ywbVar) {
-        m(i, ywbVar, 0L);
-    }
-
-    public int o() {
-        return 1;
-    }
-
-    public final boolean p() {
-        if (o() == 0) {
-            return true;
-        }
-        return false;
+        long j2 = this.d;
+        long j3 = this.e;
+        return da.c.hashCode() + ((((((((((i3 + i2) * 31) + this.c) * 31) + ((int) (j2 ^ (j2 >>> 32)))) * 31) + ((int) (j3 ^ (j3 >>> 32)))) * 31) + (this.f ? 1 : 0)) * 31);
     }
 }

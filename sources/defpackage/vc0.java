@@ -19,7 +19,7 @@ public final class vc0 extends Drawable {
     public final int e;
     public final int f;
     public final float g;
-    public final fa6 c = new fa6(new l25(this), q53.h, 380);
+    public final fa6 c = new fa6(new m25(this), q53.h, 380);
     public final ArrayList h = new ArrayList();
     public int i = 255;
 
@@ -87,7 +87,7 @@ public final class vc0 extends Drawable {
                 float f7 = f2 + f5;
                 canvas.save();
                 canvas.scale(c, c, f6, f7);
-                canvas.drawCircle(f6, f7, f5 + this.g, zsb.Gm);
+                canvas.drawCircle(f6, f7, f5 + this.g, ctb.Gm);
                 uc0 uc0Var = (uc0) obj;
                 uc0Var.a.i0(f4, f2, width, width);
                 uc0Var.a.setAlpha((this.i / 255.0f) * i.c());

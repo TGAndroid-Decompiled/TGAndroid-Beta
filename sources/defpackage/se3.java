@@ -11,20 +11,20 @@ import java.util.List;
 import java.util.Map;
 import java.util.RandomAccess;
 public final class se3 {
-    public static final iy7 l = new pq2(new i13((byte) 4));
-    public i84 a;
+    public static final ly7 l = new pq2(new i13((byte) 4));
+    public j84 a;
     public rb3 b;
-    public ow4 c;
+    public pw4 c;
     public final Context d;
-    public final tff e;
+    public final wff e;
     public ne3 f;
     public ne3 g;
     public volatile Thread h;
-    public ita i;
+    public lta i;
     public a00 j;
     public Boolean k;
 
-    public se3(Context context, tff tffVar) {
+    public se3(Context context, wff wffVar) {
         Context context2;
         ne3 ne3Var = ne3.F0;
         if (context != null) {
@@ -33,7 +33,7 @@ public final class se3 {
             context2 = null;
         }
         this.d = context2;
-        this.e = tffVar;
+        this.e = wffVar;
         if (ne3Var == null) {
             ne3Var.getClass();
             me3 me3Var = new me3(ne3Var);
@@ -44,86 +44,86 @@ public final class se3 {
         this.g = ne3Var;
         this.j = a00.i;
         if (ne3Var.A0 && context == null) {
-            xkd.f("DefaultTrackSelector", "Audio channel count constraints cannot be applied without reference to Context. Build the track selector instance with one of the non-deprecated constructors that take a Context argument.");
+            ald.f("DefaultTrackSelector", "Audio channel count constraints cannot be applied without reference to Context. Build the track selector instance with one of the non-deprecated constructors that take a Context argument.");
         }
     }
 
-    public static void a(ow4 ow4Var, ne3 ne3Var, j84[] j84VarArr) {
-        int i = ow4Var.a;
+    public static void a(pw4 pw4Var, ne3 ne3Var, k84[] k84VarArr) {
+        int i = pw4Var.a;
         for (int i2 = 0; i2 < i; i2++) {
-            u6c u6cVar = ((u6c[]) ow4Var.c)[i2];
+            x6c x6cVar = ((x6c[]) pw4Var.c)[i2];
             Map map = (Map) ne3Var.D0.get(i2);
-            if (map != null && map.containsKey(u6cVar)) {
+            if (map != null && map.containsKey(x6cVar)) {
                 Map map2 = (Map) ne3Var.D0.get(i2);
-                if (map2 != null && map2.get(u6cVar) != null) {
-                    hic.d();
+                if (map2 != null && map2.get(x6cVar) != null) {
+                    kic.d();
                     return;
                 }
-                j84VarArr[i2] = null;
+                k84VarArr[i2] = null;
             }
         }
     }
 
-    public static void b(ow4 ow4Var, ne3 ne3Var, j84[] j84VarArr) {
-        for (int i = 0; i < ow4Var.a; i++) {
-            int i2 = ((int[]) ow4Var.b)[i];
+    public static void b(pw4 pw4Var, ne3 ne3Var, k84[] k84VarArr) {
+        for (int i = 0; i < pw4Var.a; i++) {
+            int i2 = ((int[]) pw4Var.b)[i];
             if (ne3Var.E0.get(i) || ne3Var.I.contains(Integer.valueOf(i2))) {
-                j84VarArr[i] = null;
+                k84VarArr[i] = null;
             }
         }
     }
 
-    public static void c(ow4 ow4Var, ne3 ne3Var, j84[] j84VarArr) {
-        j84 j84Var;
-        int i = ow4Var.a;
-        u6c[] u6cVarArr = (u6c[]) ow4Var.c;
+    public static void c(pw4 pw4Var, ne3 ne3Var, k84[] k84VarArr) {
+        k84 k84Var;
+        int i = pw4Var.a;
+        x6c[] x6cVarArr = (x6c[]) pw4Var.c;
         HashMap hashMap = new HashMap();
         for (int i2 = 0; i2 < i; i2++) {
-            d(u6cVarArr[i2], ne3Var, hashMap);
+            d(x6cVarArr[i2], ne3Var, hashMap);
         }
-        d((u6c) ow4Var.f, ne3Var, hashMap);
+        d((x6c) pw4Var.f, ne3Var, hashMap);
         for (int i3 = 0; i3 < i; i3++) {
-            z6c z6cVar = (z6c) hashMap.get(Integer.valueOf(((int[]) ow4Var.b)[i3]));
-            if (z6cVar != null) {
-                t6c t6cVar = z6cVar.a;
-                or5 or5Var = z6cVar.b;
-                if (!or5Var.isEmpty() && u6cVarArr[i3].b(t6cVar) != -1) {
-                    j84Var = new j84(t6cVar, sve.e(or5Var));
+            c7c c7cVar = (c7c) hashMap.get(Integer.valueOf(((int[]) pw4Var.b)[i3]));
+            if (c7cVar != null) {
+                w6c w6cVar = c7cVar.a;
+                pr5 pr5Var = c7cVar.b;
+                if (!pr5Var.isEmpty() && x6cVarArr[i3].b(w6cVar) != -1) {
+                    k84Var = new k84(w6cVar, vve.e(pr5Var));
                 } else {
-                    j84Var = null;
+                    k84Var = null;
                 }
-                j84VarArr[i3] = j84Var;
+                k84VarArr[i3] = k84Var;
             }
         }
     }
 
-    public static void d(u6c u6cVar, ne3 ne3Var, HashMap hashMap) {
-        for (int i = 0; i < u6cVar.a; i++) {
-            z6c z6cVar = (z6c) ne3Var.H.get(u6cVar.a(i));
-            if (z6cVar != null) {
-                t6c t6cVar = z6cVar.a;
-                z6c z6cVar2 = (z6c) hashMap.get(Integer.valueOf(t6cVar.c));
-                if (z6cVar2 == null || (z6cVar2.b.isEmpty() && !z6cVar.b.isEmpty())) {
-                    hashMap.put(Integer.valueOf(t6cVar.c), z6cVar);
+    public static void d(x6c x6cVar, ne3 ne3Var, HashMap hashMap) {
+        for (int i = 0; i < x6cVar.a; i++) {
+            c7c c7cVar = (c7c) ne3Var.H.get(x6cVar.a(i));
+            if (c7cVar != null) {
+                w6c w6cVar = c7cVar.a;
+                c7c c7cVar2 = (c7c) hashMap.get(Integer.valueOf(w6cVar.c));
+                if (c7cVar2 == null || (c7cVar2.b.isEmpty() && !c7cVar.b.isEmpty())) {
+                    hashMap.put(Integer.valueOf(w6cVar.c), c7cVar);
                 }
             }
         }
     }
 
-    public static Pair e(j84[] j84VarArr, int i) {
-        for (int i2 = 0; i2 < j84VarArr.length; i2++) {
-            j84 j84Var = j84VarArr[i2];
-            if (j84Var != null && j84Var.a.c == i) {
-                return Pair.create(j84Var, Integer.valueOf(i2));
+    public static Pair e(k84[] k84VarArr, int i) {
+        for (int i2 = 0; i2 < k84VarArr.length; i2++) {
+            k84 k84Var = k84VarArr[i2];
+            if (k84Var != null && k84Var.a.c == i) {
+                return Pair.create(k84Var, Integer.valueOf(i2));
             }
         }
         return null;
     }
 
-    public static int f(jq4 jq4Var, zd9 zd9Var) {
-        for (int i = 0; i < zd9Var.d; i++) {
-            for (int i2 = 0; i2 < jq4Var.c.size(); i2++) {
-                if (((z16) jq4Var.c.get(i2)).b.equals(zd9Var.get(i))) {
+    public static int f(kq4 kq4Var, ce9 ce9Var) {
+        for (int i = 0; i < ce9Var.d; i++) {
+            for (int i2 = 0; i2 < kq4Var.c.size(); i2++) {
+                if (((a26) kq4Var.c.get(i2)).b.equals(ce9Var.get(i))) {
                     return i;
                 }
             }
@@ -131,15 +131,15 @@ public final class se3 {
         return Integer.MAX_VALUE;
     }
 
-    public static int g(jq4 jq4Var, String str, boolean z) {
-        if (!TextUtils.isEmpty(str) && str.equals(jq4Var.d)) {
+    public static int g(kq4 kq4Var, String str, boolean z) {
+        if (!TextUtils.isEmpty(str) && str.equals(kq4Var.d)) {
             return 4;
         }
         String h = h(str);
-        String h2 = h(jq4Var.d);
+        String h2 = h(kq4Var.d);
         if (h2 != null && h != null) {
             if (!h2.startsWith(h) && !h.startsWith(h2)) {
-                String str2 = ghc.a;
+                String str2 = jhc.a;
                 if (!h2.split("-", 2)[0].equals(h.split("-", 2)[0])) {
                     return 0;
                 }
@@ -160,18 +160,18 @@ public final class se3 {
         return null;
     }
 
-    public static boolean j(ne3 ne3Var, int i, jq4 jq4Var) {
+    public static boolean j(ne3 ne3Var, int i, kq4 kq4Var) {
         boolean z;
         boolean z2;
         if ((i & 3584) == 0) {
             return false;
         }
-        a7c a7cVar = ne3Var.w;
-        if (a7cVar.c && (i & 2048) == 0) {
+        d7c d7cVar = ne3Var.w;
+        if (d7cVar.c && (i & 2048) == 0) {
             return false;
         }
-        if (a7cVar.b) {
-            if (jq4Var.R == 0 && jq4Var.S == 0) {
+        if (d7cVar.b) {
+            if (kq4Var.R == 0 && kq4Var.S == 0) {
                 z = false;
             } else {
                 z = true;
@@ -188,47 +188,47 @@ public final class se3 {
         return true;
     }
 
-    public static j84 k(u6c u6cVar, int[][] iArr, ne3 ne3Var) {
+    public static k84 k(x6c x6cVar, int[][] iArr, ne3 ne3Var) {
         if (ne3Var.w.a != 2) {
             int i = 0;
-            t6c t6cVar = null;
+            w6c w6cVar = null;
             le3 le3Var = null;
-            for (int i2 = 0; i2 < u6cVar.a; i2++) {
-                t6c a = u6cVar.a(i2);
+            for (int i2 = 0; i2 < x6cVar.a; i2++) {
+                w6c a = x6cVar.a(i2);
                 int[] iArr2 = iArr[i2];
                 for (int i3 = 0; i3 < a.a; i3++) {
-                    if (rw6.c(iArr2[i3], ne3Var.B0)) {
+                    if (sw6.c(iArr2[i3], ne3Var.B0)) {
                         le3 le3Var2 = new le3(a.d[i3], iArr2[i3]);
                         if (le3Var != null) {
                             if (sq2.a.c(le3Var2.b, le3Var.b).c(le3Var2.a, le3Var.a).e() <= 0) {
                             }
                         }
-                        t6cVar = a;
+                        w6cVar = a;
                         i = i3;
                         le3Var = le3Var2;
                     }
                 }
             }
-            if (t6cVar != null) {
-                return new j84(t6cVar, i);
+            if (w6cVar != null) {
+                return new k84(w6cVar, i);
             }
         }
         return null;
     }
 
-    public static Pair l(int i, ow4 ow4Var, int[][][] iArr, pe3 pe3Var, Comparator comparator) {
+    public static Pair l(int i, pw4 pw4Var, int[][][] iArr, pe3 pe3Var, Comparator comparator) {
         int i2;
         RandomAccess randomAccess;
-        ow4 ow4Var2 = ow4Var;
+        pw4 pw4Var2 = pw4Var;
         ArrayList arrayList = new ArrayList();
-        int i3 = ow4Var2.a;
+        int i3 = pw4Var2.a;
         int i4 = 0;
         while (i4 < i3) {
-            if (i == ((int[]) ow4Var2.b)[i4]) {
-                u6c u6cVar = ((u6c[]) ow4Var2.c)[i4];
-                for (int i5 = 0; i5 < u6cVar.a; i5++) {
-                    t6c a = u6cVar.a(i5);
-                    zd9 i6 = pe3Var.i(i4, a, iArr[i4][i5]);
+            if (i == ((int[]) pw4Var2.b)[i4]) {
+                x6c x6cVar = ((x6c[]) pw4Var2.c)[i4];
+                for (int i5 = 0; i5 < x6cVar.a; i5++) {
+                    w6c a = x6cVar.a(i5);
+                    ce9 i6 = pe3Var.i(i4, a, iArr[i4][i5]);
                     int i7 = a.a;
                     boolean[] zArr = new boolean[i7];
                     int i8 = 0;
@@ -237,7 +237,7 @@ public final class se3 {
                         int a2 = qe3Var.a();
                         if (!zArr[i8] && a2 != 0) {
                             if (a2 == 1) {
-                                randomAccess = or5.u(qe3Var);
+                                randomAccess = pr5.u(qe3Var);
                             } else {
                                 ArrayList arrayList2 = new ArrayList();
                                 arrayList2.add(qe3Var);
@@ -265,7 +265,7 @@ public final class se3 {
                 }
             }
             i4++;
-            ow4Var2 = ow4Var;
+            pw4Var2 = pw4Var;
             i3 = i3;
         }
         if (arrayList.isEmpty()) {
@@ -277,28 +277,28 @@ public final class se3 {
             iArr2[i11] = ((qe3) list.get(i11)).c;
         }
         qe3 qe3Var3 = (qe3) list.get(0);
-        return Pair.create(new j84(qe3Var3.b, iArr2), Integer.valueOf(qe3Var3.a));
+        return Pair.create(new k84(qe3Var3.b, iArr2), Integer.valueOf(qe3Var3.a));
     }
 
-    public final void i(c7c c7cVar) {
-        if (c7cVar == null) {
+    public final void i(f7c f7cVar) {
+        if (f7cVar == null) {
             return;
         }
-        if (c7cVar instanceof ne3) {
-            this.g = (ne3) c7cVar;
+        if (f7cVar instanceof ne3) {
+            this.g = (ne3) f7cVar;
             return;
         }
         me3 me3Var = new me3(this.g);
-        me3Var.d(c7cVar);
+        me3Var.d(f7cVar);
         this.g = new ne3(me3Var);
     }
 
-    public final void m(c7c c7cVar) {
-        if (c7cVar instanceof ne3) {
-            n((ne3) c7cVar);
+    public final void m(f7c f7cVar) {
+        if (f7cVar instanceof ne3) {
+            n((ne3) f7cVar);
         }
         me3 me3Var = new me3(this.f);
-        me3Var.d(c7cVar);
+        me3Var.d(f7cVar);
         n(new ne3(me3Var));
     }
 
@@ -307,11 +307,11 @@ public final class se3 {
         this.f = ne3Var;
         if (!equals) {
             if (ne3Var.A0 && this.d == null) {
-                xkd.f("DefaultTrackSelector", "Audio channel count constraints cannot be applied without reference to Context. Build the track selector instance with one of the non-deprecated constructors that take a Context argument.");
+                ald.f("DefaultTrackSelector", "Audio channel count constraints cannot be applied without reference to Context. Build the track selector instance with one of the non-deprecated constructors that take a Context argument.");
             }
-            i84 i84Var = this.a;
-            if (i84Var != null) {
-                i84Var.h.c(10, ne3Var).b();
+            j84 j84Var = this.a;
+            if (j84Var != null) {
+                j84Var.h.c(10, ne3Var).b();
             }
         }
     }

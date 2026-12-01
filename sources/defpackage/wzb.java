@@ -1,11 +1,22 @@
 package defpackage;
-public enum wzb extends s1c {
+public enum wzb extends v1c {
     public wzb() {
-        super("ScriptDataDoubleEscapeStart", 27);
+        super("ScriptDataEscapedLessthanSign", 24);
     }
 
     @Override
-    public final void c(czb czbVar, wk1 wk1Var) {
-        s1c.a(czbVar, wk1Var, s1c.S, s1c.L);
+    public final void c(fzb fzbVar, wk1 wk1Var) {
+        if (wk1Var.o()) {
+            fzbVar.e();
+            fzbVar.h.append(wk1Var.i());
+            fzbVar.h("<" + wk1Var.i());
+            fzbVar.a(v1c.R);
+        } else if (wk1Var.m('/')) {
+            fzbVar.e();
+            fzbVar.a(v1c.P);
+        } else {
+            fzbVar.f('<');
+            fzbVar.c = v1c.L;
+        }
     }
 }

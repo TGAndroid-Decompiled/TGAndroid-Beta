@@ -1,3 +1,5 @@
 package defpackage;
-public interface qb4 {
+public final class qb4 {
+    public pb4 a;
+    public int b;
 }

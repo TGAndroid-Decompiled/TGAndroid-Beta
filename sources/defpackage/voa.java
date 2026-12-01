@@ -1,87 +1,138 @@
 package defpackage;
 
-import android.location.Address;
-import android.location.Geocoder;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import org.telegram.messenger.a;
-public final class voa implements Runnable {
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.Map;
+public final class voa extends alb implements hu4 {
     public final byte a;
-    public final FrameLayout b;
-    public final double c;
-    public final double d;
+    public Object b;
+    public final xoa c;
 
-    public voa(FrameLayout frameLayout, double d, double d2, byte b) {
+    public voa(xoa xoaVar, dy2 dy2Var, byte b) {
+        super(2, dy2Var);
         this.a = b;
-        this.b = frameLayout;
-        this.c = d;
-        this.d = d2;
+        this.c = xoaVar;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
+    public final dy2 create(Object obj, dy2 dy2Var) {
+        byte b = this.a;
+        xoa xoaVar = this.c;
+        switch (b) {
             case 0:
-                xoa xoaVar = (xoa) this.b;
-                double d = this.c;
-                double d2 = this.d;
-                try {
-                    List<Address> fromLocation = new Geocoder(a.b, ue6.D0().y).getFromLocation(d, d2, 1);
-                    if (fromLocation.isEmpty()) {
-                        String c = og6.c(d2, d);
-                        xoaVar.L = c;
-                        if (c == null) {
-                            xoaVar.L = "";
-                        } else {
-                            xoaVar.L = "🌊 " + ((Object) xoaVar.L);
-                        }
-                    } else {
-                        Address address = fromLocation.get(0);
-                        StringBuilder sb = new StringBuilder();
-                        HashSet hashSet = new HashSet();
-                        hashSet.add(address.getSubAdminArea());
-                        hashSet.add(address.getAdminArea());
-                        hashSet.add(address.getLocality());
-                        hashSet.add(address.getCountryName());
-                        Iterator it = hashSet.iterator();
-                        while (it.hasNext()) {
-                            String str = (String) it.next();
-                            if (!TextUtils.isEmpty(str)) {
-                                if (sb.length() > 0) {
-                                    sb.append(", ");
-                                }
-                                sb.append(str);
+                voa voaVar = new voa(xoaVar, dy2Var, (byte) 0);
+                voaVar.b = obj;
+                return voaVar;
+            default:
+                voa voaVar2 = new voa(xoaVar, dy2Var, (byte) 1);
+                voaVar2.b = obj;
+                return voaVar2;
+        }
+    }
+
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        jec jecVar = jec.a;
+        lea leaVar = (lea) obj;
+        dy2 dy2Var = (dy2) obj2;
+        switch (b) {
+            case 0:
+                return ((voa) create(leaVar, dy2Var)).invokeSuspend(jecVar);
+            default:
+                return ((voa) create(leaVar, dy2Var)).invokeSuspend(jecVar);
+        }
+    }
+
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        boolean z;
+        pea peaVar;
+        z18 z18Var;
+        byte b = this.a;
+        xoa xoaVar = this.c;
+        switch (b) {
+            case 0:
+                l3f.b(obj);
+                xoaVar.d.getClass();
+                return lea.a((lea) this.b, null, uwb.a(), null, 5);
+            default:
+                l3f.b(obj);
+                lea leaVar = (lea) this.b;
+                ct8 ct8Var = xoaVar.f;
+                boolean d = xoaVar.d(leaVar);
+                Map map = leaVar.c;
+                if (map != null) {
+                    ct8Var.getClass();
+                    z = false;
+                    if (!ct8Var.f) {
+                        ArrayList c = t4.c(ct8Var.a);
+                        ArrayList arrayList = new ArrayList();
+                        int size = c.size();
+                        int i = 0;
+                        while (i < size) {
+                            Object obj2 = c.get(i);
+                            i++;
+                            et8 et8Var = (et8) obj2;
+                            at8 at8Var = (at8) map.get(et8Var.a);
+                            if (at8Var != null) {
+                                z18Var = new z18(et8Var, at8Var);
+                            } else {
+                                z18Var = null;
+                            }
+                            if (z18Var != null) {
+                                arrayList.add(z18Var);
                             }
                         }
-                        xoaVar.L = sb.toString();
-                        String b = og6.b(address.getCountryCode());
-                        if (b != null && yw3.g(b) != null) {
-                            xoaVar.L = b + " " + ((Object) xoaVar.L);
+                        if (!arrayList.isEmpty()) {
+                            int size2 = arrayList.size();
+                            int i2 = 0;
+                            while (i2 < size2) {
+                                Object obj3 = arrayList.get(i2);
+                                i2++;
+                                z18 z18Var2 = (z18) obj3;
+                                et8 et8Var2 = (et8) z18Var2.a;
+                                at8 at8Var2 = (at8) z18Var2.b;
+                                boolean a = vu5.a(ct8Var.a(), et8Var2.a);
+                                int i3 = et8Var2.b;
+                                if (a) {
+                                    if (i3 == at8Var2.a && vu5.a((String) ct8Var.d.getValue(), at8Var2.b)) {
+                                    }
+                                } else if (i3 != at8Var2.a) {
+                                }
+                            }
                         }
+                        z = true;
                     }
-                } catch (Exception unused) {
+                    if (z) {
+                        Log.d("FirebaseSessions", "Cold app start detected");
+                    }
+                } else {
+                    Log.d("FirebaseSessions", "No process data map");
+                    z = true;
                 }
-                gl.d3(new voa(xoaVar, d, d2, (byte) 1));
-                return;
-            case 1:
-                xoa xoaVar2 = (xoa) this.b;
-                double d3 = this.c;
-                double d4 = this.d;
-                xoaVar2.I = d3;
-                xoaVar2.J = d4;
-                xoaVar2.H = false;
-                CharSequence charSequence = xoaVar2.L;
-                ara araVar = xoaVar2.d;
-                CharSequence m = yw3.m(charSequence, araVar.getPaint().getFontMetricsInt(), false, null, 0);
-                xoaVar2.L = m;
-                araVar.l(m, false);
-                return;
-            default:
-                ((p52) this.b).v0(this.c, this.d);
-                return;
+                boolean c2 = xoaVar.c(leaVar);
+                if (z) {
+                    map = ct8Var.b(h44.a);
+                } else if (c2) {
+                    map = ct8Var.b(map);
+                }
+                if (z) {
+                    peaVar = null;
+                } else {
+                    peaVar = leaVar.a;
+                }
+                if (!d && !z) {
+                    if (c2) {
+                        return lea.a(leaVar, null, null, ct8Var.b(map), 3);
+                    }
+                    return leaVar;
+                }
+                pea a2 = xoaVar.b.a(peaVar);
+                vea veaVar = xoaVar.c;
+                j0e.b(ike.a(veaVar.e), new tea(veaVar, a2, null));
+                ct8Var.f = true;
+                return new lea(a2, null, map);
         }
     }
 }

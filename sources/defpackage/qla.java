@@ -1,58 +1,46 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-public final class qla extends rm4 {
-    public final dla V;
-    public final coa W;
+import androidx.recyclerview.widget.RecyclerView;
+public final class qla extends oc9 {
+    public final gla a;
+    public final hla b;
+    public final eoa c;
 
-    public qla(coa coaVar, Context context, dla dlaVar) {
-        super(context, null);
-        this.W = coaVar;
-        this.V = dlaVar;
+    public qla(eoa eoaVar, gla glaVar, hla hlaVar) {
+        this.c = eoaVar;
+        this.a = glaVar;
+        this.b = hlaVar;
     }
 
     @Override
-    public final int getColumnsCount() {
-        return this.W.p1[coa.j0(this.V.F) ? 1 : 0];
+    public final void a(RecyclerView recyclerView, int i) {
+        boolean z;
+        if (i != 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.c.e1 = z;
     }
 
     @Override
-    public final int getViewType() {
-        setIsSingleCell(false);
-        int i = this.V.F;
-        if (i == 0 || i == 5) {
-            return 2;
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        int i3;
+        int i4;
+        eoa eoaVar = this.c;
+        tna[] tnaVarArr = eoaVar.w1;
+        hla hlaVar = this.b;
+        gla glaVar = this.a;
+        eoaVar.z(glaVar, (tb9) recyclerView, hlaVar);
+        if (i2 != 0 && ((i4 = eoaVar.n0[0].F) == 0 || i4 == 5)) {
+            tnaVarArr[0].a.isEmpty();
         }
-        if (i == 1) {
-            return 3;
+        if (i2 != 0 && ((i3 = glaVar.F) == 0 || eoa.j0(i3))) {
+            eoa.m1(glaVar, tnaVarArr, true);
         }
-        if (i != 2 && i != 4) {
-            if (i == 3) {
-                return 5;
-            }
-            if (i != 7) {
-                if (i == 6) {
-                    if (this.W.L0.getTabsCount() == 1) {
-                        setIsSingleCell(true);
-                        return 1;
-                    }
-                } else if (coa.j0(i)) {
-                    return 27;
-                }
-                return 1;
-            }
+        glaVar.h.P0(true);
+        if (glaVar.G != null) {
+            glaVar.invalidate();
         }
-        return 6;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        coa coaVar = this.W;
-        Paint paint = coaVar.W0;
-        paint.setColor(coaVar.c0(zsb.d6));
-        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint);
-        super.onDraw(canvas);
     }
 }

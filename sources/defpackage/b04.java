@@ -1,8 +1,8 @@
 package defpackage;
-public final class b04 extends pp8 {
+public final class b04 extends sp8 {
     @Override
     public final void invalidate() {
-        if (rl5.b(this)) {
+        if (sl5.b(this)) {
             return;
         }
         super.invalidate();
@@ -10,7 +10,7 @@ public final class b04 extends pp8 {
 
     @Override
     public final void invalidate(int i, int i2, int i3, int i4) {
-        if (rl5.b(this)) {
+        if (sl5.b(this)) {
             return;
         }
         super.invalidate(i, i2, i3, i4);

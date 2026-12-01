@@ -4,7 +4,7 @@ import android.util.Log;
 import java.io.PrintWriter;
 import java.lang.reflect.Modifier;
 import java.util.ArrayList;
-public final class ud0 implements fs4 {
+public final class ud0 implements gs4 {
     public final ArrayList a;
     public int b;
     public int c;
@@ -21,25 +21,25 @@ public final class ud0 implements fs4 {
     public ArrayList n;
     public boolean o;
     public ArrayList p;
-    public final is4 q;
+    public final js4 q;
     public boolean r;
     public int s;
 
-    public ud0(is4 is4Var) {
-        is4Var.H();
-        hr4 hr4Var = is4Var.w;
-        if (hr4Var != null) {
-            hr4Var.b.getClassLoader();
+    public ud0(js4 js4Var) {
+        js4Var.H();
+        ir4 ir4Var = js4Var.w;
+        if (ir4Var != null) {
+            ir4Var.b.getClassLoader();
         }
         this.a = new ArrayList();
         this.o = false;
         this.s = -1;
-        this.q = is4Var;
+        this.q = js4Var;
     }
 
     @Override
     public final boolean a(ArrayList arrayList, ArrayList arrayList2) {
-        if (is4.K(2)) {
+        if (js4.K(2)) {
             Log.v("FragmentManager", "Run: " + this);
         }
         arrayList.add(this);
@@ -51,28 +51,28 @@ public final class ud0 implements fs4 {
         return true;
     }
 
-    public final void b(ys4 ys4Var) {
-        this.a.add(ys4Var);
-        ys4Var.d = this.b;
-        ys4Var.e = this.c;
-        ys4Var.f = this.d;
-        ys4Var.g = this.e;
+    public final void b(zs4 zs4Var) {
+        this.a.add(zs4Var);
+        zs4Var.d = this.b;
+        zs4Var.e = this.c;
+        zs4Var.f = this.d;
+        zs4Var.g = this.e;
     }
 
     public final void c(int i) {
-        ys4 ys4Var;
+        zs4 zs4Var;
         if (this.g) {
-            if (is4.K(2)) {
+            if (js4.K(2)) {
                 Log.v("FragmentManager", "Bump nesting in " + this + " by " + i);
             }
             ArrayList arrayList = this.a;
             int size = arrayList.size();
             for (int i2 = 0; i2 < size; i2++) {
-                fr4 fr4Var = ((ys4) arrayList.get(i2)).b;
-                if (fr4Var != null) {
-                    fr4Var.J += i;
-                    if (is4.K(2)) {
-                        Log.v("FragmentManager", "Bump nesting of " + ys4Var.b + " to " + ys4Var.b.J);
+                gr4 gr4Var = ((zs4) arrayList.get(i2)).b;
+                if (gr4Var != null) {
+                    gr4Var.J += i;
+                    if (js4.K(2)) {
+                        Log.v("FragmentManager", "Bump nesting of " + zs4Var.b + " to " + zs4Var.b.J);
                     }
                 }
             }
@@ -83,19 +83,19 @@ public final class ud0 implements fs4 {
         ArrayList arrayList = this.a;
         int size = arrayList.size() - 1;
         while (size >= 0) {
-            ys4 ys4Var = (ys4) arrayList.get(size);
-            if (ys4Var.c) {
-                if (ys4Var.a == 8) {
-                    ys4Var.c = false;
+            zs4 zs4Var = (zs4) arrayList.get(size);
+            if (zs4Var.c) {
+                if (zs4Var.a == 8) {
+                    zs4Var.c = false;
                     arrayList.remove(size - 1);
                     size--;
                 } else {
-                    int i = ys4Var.b.P;
-                    ys4Var.a = 2;
-                    ys4Var.c = false;
+                    int i = zs4Var.b.P;
+                    zs4Var.a = 2;
+                    zs4Var.c = false;
                     for (int i2 = size - 1; i2 >= 0; i2--) {
-                        ys4 ys4Var2 = (ys4) arrayList.get(i2);
-                        if (ys4Var2.c && ys4Var2.b.P == i) {
+                        zs4 zs4Var2 = (zs4) arrayList.get(i2);
+                        if (zs4Var2.c && zs4Var2.b.P == i) {
                             arrayList.remove(i2);
                             size--;
                         }
@@ -108,69 +108,69 @@ public final class ud0 implements fs4 {
 
     public final int e(boolean z, boolean z2) {
         if (!this.r) {
-            if (is4.K(2)) {
+            if (js4.K(2)) {
                 Log.v("FragmentManager", "Commit: " + this);
-                PrintWriter printWriter = new PrintWriter(new mh6());
+                PrintWriter printWriter = new PrintWriter(new nh6());
                 g("  ", printWriter, true);
                 printWriter.close();
             }
             this.r = true;
             boolean z3 = this.g;
-            is4 is4Var = this.q;
+            js4 js4Var = this.q;
             if (z3) {
-                this.s = is4Var.k.getAndIncrement();
+                this.s = js4Var.k.getAndIncrement();
             } else {
                 this.s = -1;
             }
             if (z2) {
-                is4Var.y(this, z);
+                js4Var.y(this, z);
             }
             return this.s;
         }
-        nmb.g("commit already called");
+        qmb.g("commit already called");
         return 0;
     }
 
-    public final void f(int i, fr4 fr4Var, String str) {
-        String str2 = fr4Var.c0;
+    public final void f(int i, gr4 gr4Var, String str) {
+        String str2 = gr4Var.c0;
         if (str2 != null) {
-            xs4.c(fr4Var, str2);
+            ys4.c(gr4Var, str2);
         }
-        Class<?> cls = fr4Var.getClass();
+        Class<?> cls = gr4Var.getClass();
         int modifiers = cls.getModifiers();
         if (!cls.isAnonymousClass() && Modifier.isPublic(modifiers) && (!cls.isMemberClass() || Modifier.isStatic(modifiers))) {
             if (str != null) {
-                String str3 = fr4Var.Q;
+                String str3 = gr4Var.Q;
                 if (str3 != null && !str.equals(str3)) {
                     StringBuilder sb = new StringBuilder("Can't change tag of fragment ");
-                    sb.append(fr4Var);
+                    sb.append(gr4Var);
                     sb.append(": was ");
-                    nmb.g(rw6.p(fr4Var.Q, " now ", str, sb));
+                    qmb.g(sw6.p(gr4Var.Q, " now ", str, sb));
                     return;
                 }
-                fr4Var.Q = str;
+                gr4Var.Q = str;
             }
             if (i != 0) {
                 if (i != -1) {
-                    int i2 = fr4Var.O;
+                    int i2 = gr4Var.O;
                     if (i2 != 0 && i2 != i) {
                         StringBuilder sb2 = new StringBuilder("Can't change container ID of fragment ");
-                        sb2.append(fr4Var);
-                        int i3 = fr4Var.O;
+                        sb2.append(gr4Var);
+                        int i3 = gr4Var.O;
                         sb2.append(": was ");
                         sb2.append(i3);
                         sb2.append(" now ");
                         sb2.append(i);
                         throw new IllegalStateException(sb2.toString());
                     }
-                    fr4Var.O = i;
-                    fr4Var.P = i;
+                    gr4Var.O = i;
+                    gr4Var.P = i;
                 } else {
-                    throw new IllegalArgumentException("Can't add fragment " + fr4Var + " with tag " + str + " to container view with no id");
+                    throw new IllegalArgumentException("Can't add fragment " + gr4Var + " with tag " + str + " to container view with no id");
                 }
             }
-            b(new ys4(1, fr4Var));
-            fr4Var.K = this.q;
+            b(new zs4(1, gr4Var));
+            gr4Var.K = this.q;
             return;
         }
         String canonicalName = cls.getCanonicalName();
@@ -227,8 +227,8 @@ public final class ud0 implements fs4 {
             printWriter.println("Operations:");
             int size = arrayList.size();
             for (int i = 0; i < size; i++) {
-                ys4 ys4Var = (ys4) arrayList.get(i);
-                switch (ys4Var.a) {
+                zs4 zs4Var = (zs4) arrayList.get(i);
+                switch (zs4Var.a) {
                     case 0:
                         str2 = "NULL";
                         break;
@@ -263,7 +263,7 @@ public final class ud0 implements fs4 {
                         str2 = "OP_SET_MAX_LIFECYCLE";
                         break;
                     default:
-                        str2 = "cmd=" + ys4Var.a;
+                        str2 = "cmd=" + zs4Var.a;
                         break;
                 }
                 printWriter.print(str);
@@ -272,33 +272,33 @@ public final class ud0 implements fs4 {
                 printWriter.print(": ");
                 printWriter.print(str2);
                 printWriter.print(" ");
-                printWriter.println(ys4Var.b);
+                printWriter.println(zs4Var.b);
                 if (z) {
-                    if (ys4Var.d != 0 || ys4Var.e != 0) {
+                    if (zs4Var.d != 0 || zs4Var.e != 0) {
                         printWriter.print(str);
                         printWriter.print("enterAnim=#");
-                        printWriter.print(Integer.toHexString(ys4Var.d));
+                        printWriter.print(Integer.toHexString(zs4Var.d));
                         printWriter.print(" exitAnim=#");
-                        printWriter.println(Integer.toHexString(ys4Var.e));
+                        printWriter.println(Integer.toHexString(zs4Var.e));
                     }
-                    if (ys4Var.f != 0 || ys4Var.g != 0) {
+                    if (zs4Var.f != 0 || zs4Var.g != 0) {
                         printWriter.print(str);
                         printWriter.print("popEnterAnim=#");
-                        printWriter.print(Integer.toHexString(ys4Var.f));
+                        printWriter.print(Integer.toHexString(zs4Var.f));
                         printWriter.print(" popExitAnim=#");
-                        printWriter.println(Integer.toHexString(ys4Var.g));
+                        printWriter.println(Integer.toHexString(zs4Var.g));
                     }
                 }
             }
         }
     }
 
-    public final void h(fr4 fr4Var) {
-        is4 is4Var = fr4Var.K;
-        if (is4Var != null && is4Var != this.q) {
-            throw new IllegalStateException("Cannot remove Fragment attached to a different FragmentManager. Fragment " + fr4Var.toString() + " is already attached to a FragmentManager.");
+    public final void h(gr4 gr4Var) {
+        js4 js4Var = gr4Var.K;
+        if (js4Var != null && js4Var != this.q) {
+            throw new IllegalStateException("Cannot remove Fragment attached to a different FragmentManager. Fragment " + gr4Var.toString() + " is already attached to a FragmentManager.");
         }
-        b(new ys4(3, fr4Var));
+        b(new zs4(3, gr4Var));
     }
 
     public final String toString() {

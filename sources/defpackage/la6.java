@@ -1,19 +1,19 @@
 package defpackage;
 public final class la6 {
-    public static ou5 a(long j, Object obj) {
+    public static pu5 a(long j, Object obj) {
         int i;
-        ou5 ou5Var = (ou5) dfc.h(j, obj);
-        if (!((t3) ou5Var).a) {
-            int size = ou5Var.size();
+        pu5 pu5Var = (pu5) gfc.h(j, obj);
+        if (!((t3) pu5Var).a) {
+            int size = pu5Var.size();
             if (size == 0) {
                 i = 10;
             } else {
                 i = size << 1;
             }
-            e19 j2 = ((e19) ou5Var).j(i);
-            dfc.o(j, obj, j2);
+            h19 j2 = ((h19) pu5Var).j(i);
+            gfc.o(j, obj, j2);
             return j2;
         }
-        return ou5Var;
+        return pu5Var;
     }
 }

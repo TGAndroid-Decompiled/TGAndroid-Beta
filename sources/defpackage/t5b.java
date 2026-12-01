@@ -1,98 +1,60 @@
 package defpackage;
 
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.UsersSelectActivity;
-import org.telegram.ui.WallpapersListActivity;
-public final class t5b extends lc9 {
-    public final byte a;
-    public final Object b;
+import android.widget.FrameLayout;
+public final class t5b extends pnc {
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public final FrameLayout d;
+    public final v6b e;
 
-    public t5b(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public t5b(v6b v6bVar, boolean z, boolean z2, boolean z3, FrameLayout frameLayout) {
+        this.e = v6bVar;
+        this.a = z;
+        this.b = z2;
+        this.c = z3;
+        this.d = frameLayout;
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, int i) {
-        ab9 ab9Var;
-        tyc tycVar;
-        byte b = this.a;
-        boolean z = false;
-        Object obj = this.b;
-        switch (b) {
-            case 3:
-                if (i == 0) {
-                    ((pvb) obj).t0 = false;
-                    return;
-                }
-                return;
-            case 4:
-                if (i == 1) {
-                    gl.u1(((wxb) obj).getParentActivity().getCurrentFocus());
-                    return;
-                }
-                return;
-            case 5:
-                if (i == 1) {
-                    gl.u1(((c2c) obj).getParentActivity().getCurrentFocus());
-                    return;
-                }
-                return;
-            case 6:
-            case 10:
-            case 12:
-            case 13:
-            default:
-                return;
-            case 7:
-                if (i == 1) {
-                    gl.u1(((sgc) obj).Q1.getEditText());
-                    return;
-                }
-                return;
-            case 8:
-                xgc xgcVar = (xgc) obj;
-                y0a y0aVar = xgcVar.j1;
-                if (i == 0 && xgcVar.w1) {
-                    if (gl.M(13.0f) + xgcVar.t1 + xgcVar.r0 < (gl.m << 1) && y0aVar.canScrollVertically(1) && (ab9Var = (ab9) y0aVar.L(0)) != null) {
-                        View view = ab9Var.a;
-                        if (view.getTop() > 0) {
-                            y0aVar.A0(0, view.getTop(), null);
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 9:
-                if (i == 1) {
-                    gl.u1(((UsersSelectActivity) obj).c);
-                    return;
-                }
-                return;
-            case 11:
-                if (i == 1 && (tycVar = ((zvc) obj).o0) != null) {
-                    tycVar.a();
-                    return;
-                }
-                return;
-            case 14:
-                WallpapersListActivity wallpapersListActivity = (WallpapersListActivity) obj;
-                if (i == 1) {
-                    gl.u1(wallpapersListActivity.getParentActivity().getCurrentFocus());
-                }
-                if (i != 0) {
-                    z = true;
-                }
-                wallpapersListActivity.g0 = z;
-                return;
+    public final View d(int i) {
+        v6b v6bVar = this.e;
+        if (v6bVar.o0) {
+            return v6bVar.j0;
         }
+        if (this.a) {
+            if (i != 0) {
+                i--;
+            }
+            return this.d;
+        }
+        if (this.b) {
+            if (i == 0) {
+                return v6bVar.j0;
+            }
+            i--;
+        }
+        if (this.c && i == 0) {
+            return v6bVar.k0;
+        }
+        return this.d;
     }
 
     @Override
-    public final void b(androidx.recyclerview.widget.RecyclerView r5, int r6, int r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.t5b.b(androidx.recyclerview.widget.RecyclerView, int, int):void");
+    public final int e() {
+        if (this.e.o0) {
+            return 1;
+        }
+        return (this.a ? 1 : 0) + (this.b ? 1 : 0) + (this.c ? 1 : 0);
+    }
+
+    @Override
+    public final int h(int i) {
+        return i;
+    }
+
+    @Override
+    public final void b(View view, int i, int i2) {
     }
 }

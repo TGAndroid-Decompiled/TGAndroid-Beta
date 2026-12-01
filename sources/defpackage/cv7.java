@@ -1,83 +1,56 @@
 package defpackage;
+public final class cv7 {
+    public final Object a;
+    public int b;
+    public final dv7 c;
 
-import java.lang.reflect.Modifier;
-import java.nio.ByteBuffer;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Map;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-public abstract class cv7 {
-    public static final Logger a = Logger.getLogger(cv7.class.getName());
-    public static final HashMap b = new HashMap();
-
-    static {
-        HashSet hashSet = new HashSet();
-        hashSet.add(db3.class);
-        hashSet.add(pw9.class);
-        hashSet.add(dg0.class);
-        hashSet.add(y84.class);
-        hashSet.add(bv7.class);
-        hashSet.add(ez8.class);
-        hashSet.add(i40.class);
-        hashSet.add(z84.class);
-        hashSet.add(iu3.class);
-        hashSet.add(ua3.class);
-        Iterator it = hashSet.iterator();
-        while (it.hasNext()) {
-            Class cls = (Class) it.next();
-            yf3 yf3Var = (yf3) cls.getAnnotation(yf3.class);
-            int[] tags = yf3Var.tags();
-            int objectTypeIndication = yf3Var.objectTypeIndication();
-            Map map = (Map) b.get(Integer.valueOf(objectTypeIndication));
-            if (map == null) {
-                map = new HashMap();
-            }
-            for (int i : tags) {
-                map.put(Integer.valueOf(i), cls);
-            }
-            b.put(Integer.valueOf(objectTypeIndication), map);
-        }
+    public cv7(dv7 dv7Var, int i) {
+        this.c = dv7Var;
+        this.a = dv7Var.a[i];
+        this.b = i;
     }
 
-    public static dg0 a(int i, ByteBuffer byteBuffer) {
-        dg0 dg0Var;
-        int i2 = tve.i(byteBuffer);
-        Integer valueOf = Integer.valueOf(i);
-        HashMap hashMap = b;
-        Map map = (Map) hashMap.get(valueOf);
-        if (map == null) {
-            map = (Map) hashMap.get(-1);
+    public final int a() {
+        int i = this.b;
+        Object obj = this.a;
+        dv7 dv7Var = this.c;
+        if (i == -1 || i >= dv7Var.c || !p0f.a(obj, dv7Var.a[i])) {
+            this.b = dv7Var.c(obj);
         }
-        Class cls = (Class) map.get(Integer.valueOf(i2));
-        Logger logger = a;
-        if (cls != null && !cls.isInterface() && !Modifier.isAbstract(cls.getModifiers())) {
-            try {
-                dg0Var = (dg0) cls.newInstance();
-            } catch (Exception e) {
-                logger.log(Level.SEVERE, "Couldn't instantiate BaseDescriptor class " + cls + " for objectTypeIndication " + i + " and tag " + i2, (Throwable) e);
-                nmb.h(e);
-                return null;
+        int i2 = this.b;
+        if (i2 == -1) {
+            return 0;
+        }
+        return dv7Var.b[i2];
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof cv7) {
+            cv7 cv7Var = (cv7) obj;
+            if (a() == cv7Var.a() && p0f.a(this.a, cv7Var.a)) {
+                return true;
             }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int hashCode;
+        Object obj = this.a;
+        if (obj == null) {
+            hashCode = 0;
         } else {
-            logger.warning("No ObjectDescriptor found for objectTypeIndication " + Integer.toHexString(i) + " and tag " + Integer.toHexString(i2) + " found: " + cls);
-            dg0Var = new Object();
+            hashCode = obj.hashCode();
         }
-        dg0Var.a = i2;
-        int a2 = tve.a(byteBuffer.get());
-        dg0Var.b = a2 & 127;
-        int i3 = 1;
-        while ((a2 >>> 7) == 1) {
-            a2 = tve.a(byteBuffer.get());
-            i3++;
-            dg0Var.b = (dg0Var.b << 7) | (a2 & 127);
+        return hashCode ^ a();
+    }
+
+    public final String toString() {
+        String valueOf = String.valueOf(this.a);
+        int a = a();
+        if (a == 1) {
+            return valueOf;
         }
-        dg0Var.c = i3;
-        ByteBuffer slice = byteBuffer.slice();
-        slice.limit(dg0Var.b);
-        dg0Var.b(slice);
-        byteBuffer.position(byteBuffer.position() + dg0Var.b);
-        return dg0Var;
+        return valueOf + " x " + a;
     }
 }

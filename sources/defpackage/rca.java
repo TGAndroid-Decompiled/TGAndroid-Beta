@@ -1,33 +1,25 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-public final class rca extends FrameLayout {
-    public final uca a;
+import android.widget.LinearLayout;
+public final class rca extends LinearLayout {
+    public final int a;
+    public final int b;
 
-    public rca(uca ucaVar, Context context) {
+    public rca(Context context, int i, int i2) {
         super(context);
-        this.a = ucaVar;
+        this.a = i;
+        this.b = i2;
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        uca ucaVar = this.a;
-        View contentView = ucaVar.getContentView();
-        contentView.getLocationInWindow(r3);
-        int[] iArr = {iArr[0] + ucaVar.E, iArr[1] + ucaVar.F};
-        int[] iArr2 = new int[2];
-        getLocationInWindow(iArr2);
-        if ((motionEvent.getAction() != 0 || motionEvent.getX() > iArr[0]) && motionEvent.getX() < contentView.getWidth() + iArr[0] && motionEvent.getY() > iArr[1] && motionEvent.getY() < contentView.getHeight() + iArr[1]) {
-            motionEvent.offsetLocation(iArr2[0] - iArr[0], (gl.m + iArr2[1]) - iArr[1]);
-            return contentView.dispatchTouchEvent(motionEvent);
-        }
-        if (!ucaVar.A && !ucaVar.D) {
-            ucaVar.D = true;
-            ucaVar.l(new qua[0]);
-        }
-        return true;
+    public final int getSuggestedMinimumWidth() {
+        return gl.M(260.0f);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), this.a), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), this.b), View.MeasureSpec.getMode(i2)));
     }
 }

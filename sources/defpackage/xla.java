@@ -1,31 +1,28 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class xla implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final wma b;
-    public final coa c;
+import android.content.Context;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.FragmentContextView;
+public final class xla extends FragmentContextView {
+    public final eoa X0;
 
-    public xla(coa coaVar, wma wmaVar, byte b) {
-        this.a = b;
-        this.c = coaVar;
-        this.b = wmaVar;
+    public xla(eoa eoaVar, Context context, e eVar, eoa eoaVar2, ysb ysbVar) {
+        super(context, eVar, eoaVar2, false, ysbVar);
+        this.X0 = eoaVar;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        wma wmaVar = this.b;
-        coa coaVar = this.c;
-        switch (b) {
-            case 0:
-                coaVar.q1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                wmaVar.h.invalidate();
-                return;
-            default:
-                coaVar.q1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                wmaVar.h.invalidate();
-                return;
+    public final void setVisibility(int i) {
+        boolean z;
+        eoa eoaVar = this.X0;
+        bl3 bl3Var = eoaVar.S0;
+        FrameLayout frameLayout = eoaVar.T0;
+        if (i == 0) {
+            z = true;
+        } else {
+            z = false;
         }
+        bl3Var.j(frameLayout, z, true);
     }
 }

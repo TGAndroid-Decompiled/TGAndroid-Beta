@@ -43,7 +43,7 @@ public final class ic {
                     }
                 }
             } catch (Exception e) {
-                zd4.g(e, true);
+                ae4.g(e, true);
             }
         }
         if (this.f < 0 && System.currentTimeMillis() - this.g >= 1800000) {
@@ -54,7 +54,7 @@ public final class ic {
     }
 
     public final void c() {
-        kr7.f(this.a).k(kr7.a4, this);
+        nr7.f(this.a).k(nr7.a4, this);
     }
 
     public final void d() {

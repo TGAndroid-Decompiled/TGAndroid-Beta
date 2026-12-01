@@ -1,40 +1,67 @@
 package defpackage;
-public abstract class ql6 {
-    public final int a;
-    public final int b;
 
-    public ql6(int i, int i2) {
+import java.util.LinkedHashMap;
+public class ql6 {
+    public final byte a;
+    public final mi4 b;
+    public final dk7 c;
+    public int d;
+    public int e;
+    public int f;
+
+    public ql6(int i) {
         this.a = i;
-        this.b = i2;
+        if (i > 0) {
+            this.b = new mi4((byte) 13);
+            this.c = new dk7((byte) 21);
+            return;
+        }
+        ue6.j("maxSize <= 0");
+        throw null;
     }
 
-    public abstract byte[] a();
+    public final Object a(Object obj) {
+        synchronized (this.c) {
+            Object obj2 = ((LinkedHashMap) this.b.b).get(obj);
+            if (obj2 != null) {
+                this.e++;
+                return obj2;
+            }
+            this.f++;
+            return null;
+        }
+    }
 
-    public abstract byte[] b(int i, byte[] bArr);
+    public final Object b(Object obj, Object obj2) {
+        Object put;
+        synchronized (this.c) {
+            this.d++;
+            put = ((LinkedHashMap) this.b.b).put(obj, obj2);
+            if (put != null) {
+                this.d--;
+            }
+        }
+        c(this.a);
+        return put;
+    }
+
+    public final void c(int r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ql6.c(int):void");
+    }
 
     public final String toString() {
-        char c;
-        int i = this.a;
-        byte[] bArr = new byte[i];
-        int i2 = this.b;
-        StringBuilder sb = new StringBuilder((i + 1) * i2);
-        for (int i3 = 0; i3 < i2; i3++) {
-            bArr = b(i3, bArr);
-            for (int i4 = 0; i4 < i; i4++) {
-                int i5 = bArr[i4] & 255;
-                if (i5 < 64) {
-                    c = '#';
-                } else if (i5 < 128) {
-                    c = '+';
-                } else if (i5 < 192) {
-                    c = '.';
-                } else {
-                    c = ' ';
-                }
-                sb.append(c);
+        int i;
+        String str;
+        synchronized (this.c) {
+            int i2 = this.e;
+            int i3 = this.f + i2;
+            if (i3 != 0) {
+                i = (i2 * 100) / i3;
+            } else {
+                i = 0;
             }
-            sb.append('\n');
+            str = "LruCache[maxSize=" + ((int) this.a) + ",hits=" + this.e + ",misses=" + this.f + ",hitRate=" + i + "%]";
         }
-        return sb.toString();
+        return str;
     }
 }

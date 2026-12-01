@@ -1,17 +1,11 @@
 package defpackage;
-public enum yzb extends s1c {
+public enum yzb extends v1c {
     public yzb() {
-        super("CharacterReferenceInData", 1);
+        super("ScriptDataEscapedEndTagName", 26);
     }
 
     @Override
-    public final void c(czb czbVar, wk1 wk1Var) {
-        int[] c = czbVar.c(null, false);
-        if (c == null) {
-            czbVar.f('&');
-        } else {
-            czbVar.h(new String(c, 0, c.length));
-        }
-        czbVar.c = s1c.a;
+    public final void c(fzb fzbVar, wk1 wk1Var) {
+        v1c.b(fzbVar, wk1Var, v1c.L);
     }
 }

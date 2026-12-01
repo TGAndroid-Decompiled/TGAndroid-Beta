@@ -1,24 +1,32 @@
 package defpackage;
+public final class wy7 implements kj2 {
+    public final Class a;
 
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
-public final class wy7 {
-    public Paint a;
-    public Paint b;
-    public View c;
-    public oq1 d;
-    public long e;
-    public RectF f;
-    public float g;
-    public float h;
-    public float i;
-    private Path j;
-    public boolean k;
-    public boolean l;
+    public wy7(Class cls) {
+        cls.getClass();
+        this.a = cls;
+    }
 
-    public final void a(android.graphics.Canvas r28, int r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wy7.a(android.graphics.Canvas, int):void");
+    @Override
+    public final Class a() {
+        return this.a;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof wy7) {
+            if (vu5.a(this.a, ((wy7) obj).a)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a + " (Kotlin reflection is not available)";
     }
 }

@@ -1,17 +1,12 @@
 package defpackage;
-public final class rke implements dv7 {
-    public static final rke a = new Object();
 
-    static {
-        ksb.z(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, new lgd(1)), 2)));
-    }
+import j$.util.concurrent.ConcurrentHashMap;
+public final class rke {
+    public static final rke c = new rke();
+    public final ConcurrentHashMap b = new ConcurrentHashMap();
+    public final m25 a = new m25((byte) 2);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final defpackage.jle a(java.lang.Class r39) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rke.a(java.lang.Class):jle");
     }
 }

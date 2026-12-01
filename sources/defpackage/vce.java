@@ -1,17 +1,17 @@
 package defpackage;
-public final class vce implements dv7 {
-    public static final vce a = new Object();
 
-    static {
-        ksb.z(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, new lgd(1)), 2)));
+import com.google.android.gms.common.api.Status;
+public final class vce implements dj9 {
+    public final Status a;
+    public final int b;
+
+    public vce(Status status, int i) {
+        this.a = status;
+        this.b = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Status a() {
+        return this.a;
     }
 }

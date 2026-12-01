@@ -2,7 +2,7 @@ package defpackage;
 
 import android.view.View;
 import android.view.WindowInsets;
-public final class qz2 implements qs4, rv7 {
+public final class qz2 implements rs4, uv7 {
     public final vz2 a;
 
     public qz2(vz2 vz2Var) {
@@ -24,18 +24,18 @@ public final class qz2 implements qs4, rv7 {
     }
 
     @Override
-    public final b8d q0(View view, b8d b8dVar) {
+    public final e8d q0(View view, e8d e8dVar) {
         boolean z;
-        WindowInsets g = b8dVar.g();
+        WindowInsets g = e8dVar.g();
         vz2 vz2Var = this.a;
         vz2Var.m0(g);
         qm0 qm0Var = vz2Var.P1;
-        if (b8dVar.a.f(8).d > 0) {
+        if (e8dVar.a.f(8).d > 0) {
             z = true;
         } else {
             z = false;
         }
         qm0Var.a(z, true);
-        return b8d.b;
+        return e8d.b;
     }
 }

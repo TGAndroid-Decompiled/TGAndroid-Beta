@@ -202,83 +202,83 @@ public abstract class ae2 {
         if (i == 23) {
             if (chat != null && !P(i, chat)) {
                 if (gl.C1(chat.banned_rights)) {
-                    return ue6.a0("AttachGifRestrictedForever", null, 2131753954, new Object[0]);
+                    return ve6.a0("AttachGifRestrictedForever", null, 2131753954, new Object[0]);
                 }
-                return ue6.a0("AttachGifRestricted", null, 2131753955, ue6.v(chat.banned_rights.until_date));
+                return ve6.a0("AttachGifRestricted", null, 2131753955, ve6.v(chat.banned_rights.until_date));
             }
-            return ue6.M0(2131749308, null);
+            return ve6.M0(2131749308, null);
         } else if (i == 8) {
             if (chat != null && !P(i, chat)) {
                 if (gl.C1(chat.banned_rights)) {
-                    return ue6.a0("AttachStickersRestrictedForever", null, 2131753919, new Object[0]);
+                    return ve6.a0("AttachStickersRestrictedForever", null, 2131753919, new Object[0]);
                 }
-                return ue6.a0("AttachStickersRestricted", null, 2131753920, ue6.v(chat.banned_rights.until_date));
+                return ve6.a0("AttachStickersRestricted", null, 2131753920, ve6.v(chat.banned_rights.until_date));
             }
-            return ue6.M0(2131749302, null);
+            return ve6.M0(2131749302, null);
         } else if (i == 16) {
             if (chat != null && !P(i, chat)) {
                 if (gl.C1(chat.banned_rights)) {
-                    return ue6.a0("AttachPhotoRestrictedForever", null, 2131753930, new Object[0]);
+                    return ve6.a0("AttachPhotoRestrictedForever", null, 2131753930, new Object[0]);
                 }
-                return ue6.a0("AttachPhotoRestricted", null, 2131753931, ue6.v(chat.banned_rights.until_date));
+                return ve6.a0("AttachPhotoRestricted", null, 2131753931, ve6.v(chat.banned_rights.until_date));
             }
-            return ue6.M0(2131749305, null);
+            return ve6.M0(2131749305, null);
         } else if (i == 17) {
             if (chat != null && !P(i, chat)) {
                 if (gl.C1(chat.banned_rights)) {
-                    return ue6.a0("AttachVideoRestrictedForever", null, 2131753915, new Object[0]);
+                    return ve6.a0("AttachVideoRestrictedForever", null, 2131753915, new Object[0]);
                 }
-                return ue6.a0("AttachVideoRestricted", null, 2131753916, ue6.v(chat.banned_rights.until_date));
+                return ve6.a0("AttachVideoRestricted", null, 2131753916, ve6.v(chat.banned_rights.until_date));
             }
-            return ue6.M0(2131749301, null);
+            return ve6.M0(2131749301, null);
         } else if (i == 19) {
             if (chat != null && !P(i, chat)) {
                 if (gl.C1(chat.banned_rights)) {
-                    return ue6.a0("AttachDocumentsRestrictedForever", null, 2131753958, new Object[0]);
+                    return ve6.a0("AttachDocumentsRestrictedForever", null, 2131753958, new Object[0]);
                 }
-                return ue6.a0("AttachDocumentsRestricted", null, 2131753959, ue6.v(chat.banned_rights.until_date));
+                return ve6.a0("AttachDocumentsRestricted", null, 2131753959, ve6.v(chat.banned_rights.until_date));
             }
-            return ue6.M0(2131749310, null);
+            return ve6.M0(2131749310, null);
         } else if (i == 7) {
             if (chat != null && !P(i, chat)) {
                 if (gl.C1(chat.banned_rights)) {
-                    return ue6.a0("AttachMediaRestrictedForever", null, 2131753940, new Object[0]);
+                    return ve6.a0("AttachMediaRestrictedForever", null, 2131753940, new Object[0]);
                 }
-                return ue6.a0("AttachMediaRestricted", null, 2131753941, ue6.v(chat.banned_rights.until_date));
+                return ve6.a0("AttachMediaRestricted", null, 2131753941, ve6.v(chat.banned_rights.until_date));
             }
-            return ue6.M0(2131749306, null);
+            return ve6.M0(2131749306, null);
         } else if (i == 18) {
             if (chat != null && !P(i, chat)) {
                 if (gl.C1(chat.banned_rights)) {
-                    return ue6.a0("AttachAudioRestrictedForever", null, 2131753965, new Object[0]);
+                    return ve6.a0("AttachAudioRestrictedForever", null, 2131753965, new Object[0]);
                 }
-                return ue6.a0("AttachAudioRestricted", null, 2131753966, ue6.v(chat.banned_rights.until_date));
+                return ve6.a0("AttachAudioRestricted", null, 2131753966, ve6.v(chat.banned_rights.until_date));
             }
-            return ue6.M0(2131749311, null);
+            return ve6.M0(2131749311, null);
         } else if (i == 22) {
             if (chat != null && !P(i, chat)) {
                 if (gl.C1(chat.banned_rights)) {
-                    return ue6.a0("AttachPlainRestrictedForever", null, 2131753928, new Object[0]);
+                    return ve6.a0("AttachPlainRestrictedForever", null, 2131753928, new Object[0]);
                 }
-                return ue6.a0("AttachPlainRestricted", null, 2131753929, ue6.v(chat.banned_rights.until_date));
+                return ve6.a0("AttachPlainRestricted", null, 2131753929, ve6.v(chat.banned_rights.until_date));
             }
-            return ue6.M0(2131749304, null);
+            return ve6.M0(2131749304, null);
         } else if (i == 21) {
             if (chat != null && !P(i, chat)) {
                 if (gl.C1(chat.banned_rights)) {
-                    return ue6.a0("AttachRoundRestrictedForever", null, 2131753923, new Object[0]);
+                    return ve6.a0("AttachRoundRestrictedForever", null, 2131753923, new Object[0]);
                 }
-                return ue6.a0("AttachRoundRestricted", null, 2131753924, ue6.v(chat.banned_rights.until_date));
+                return ve6.a0("AttachRoundRestricted", null, 2131753924, ve6.v(chat.banned_rights.until_date));
             }
-            return ue6.M0(2131749303, null);
+            return ve6.M0(2131749303, null);
         } else if (i == 20) {
             if (chat != null && !P(i, chat)) {
                 if (gl.C1(chat.banned_rights)) {
-                    return ue6.a0("AttachVoiceRestrictedForever", null, 2131753912, new Object[0]);
+                    return ve6.a0("AttachVoiceRestrictedForever", null, 2131753912, new Object[0]);
                 }
-                return ue6.a0("AttachVoiceRestricted", null, 2131753913, ue6.v(chat.banned_rights.until_date));
+                return ve6.a0("AttachVoiceRestricted", null, 2131753913, ve6.v(chat.banned_rights.until_date));
             }
-            return ue6.M0(2131749300, null);
+            return ve6.M0(2131749300, null);
         } else {
             return "";
         }
@@ -308,7 +308,7 @@ public abstract class ae2 {
                 return j;
             }
         } else {
-            return yfc.h(yfc.t0).e();
+            return bgc.h(bgc.t0).e();
         }
         return -j;
     }
@@ -427,7 +427,7 @@ public abstract class ae2 {
     }
 
     public static boolean a(TLRPC.Chat chat) {
-        if (!sja.m) {
+        if (!vja.m) {
             if (chat == null || !chat.forum_tabs) {
                 return false;
             }
@@ -498,13 +498,13 @@ public abstract class ae2 {
             if (!w(13, chat)) {
                 if (q0(i, tL_forumTopic) && (message = tL_forumTopic.topMessage) != null && (message2 = tL_forumTopic.topicStartMessage) != null) {
                     int i2 = message.id - message2.id;
-                    ArrayList<z77> arrayList = tL_forumTopic.groupedMessages;
+                    ArrayList<a87> arrayList = tL_forumTopic.groupedMessages;
                     if (arrayList == null) {
                         size = 0;
                     } else {
                         size = arrayList.size();
                     }
-                    if (i2 > Math.max(1, size) || !z77.u5(tL_forumTopic.from_id, tL_forumTopic.topMessage.from_id)) {
+                    if (i2 > Math.max(1, size) || !a87.u5(tL_forumTopic.from_id, tL_forumTopic.topMessage.from_id)) {
                     }
                 }
             }
@@ -545,7 +545,7 @@ public abstract class ae2 {
                 TL_communities.CommunityPeer communityPeer = arrayList.get(i2);
                 i2++;
                 TL_communities.CommunityPeer communityPeer2 = communityPeer;
-                if (bh3.n(communityPeer2.peer) == j2 && xyd.a(communityPeer2.flags, 1) && !communityPeer2.visible) {
+                if (bh3.n(communityPeer2.peer) == j2 && azd.a(communityPeer2.flags, 1) && !communityPeer2.visible) {
                     return true;
                 }
             }
@@ -576,7 +576,7 @@ public abstract class ae2 {
 
     public static boolean h0(TLRPC.Chat chat) {
         if (chat != null) {
-            return i0(fg7.s1(yfc.t0).N0(chat.id));
+            return i0(fg7.s1(bgc.t0).N0(chat.id));
         }
         return false;
     }
@@ -727,7 +727,7 @@ public abstract class ae2 {
         if (tL_forumTopic != null) {
             if (!tL_forumTopic.my) {
                 TLRPC.Peer peer = tL_forumTopic.from_id;
-                if ((peer instanceof TLRPC.TL_peerUser) && peer.user_id == yfc.h(i).n) {
+                if ((peer instanceof TLRPC.TL_peerUser) && peer.user_id == bgc.h(i).n) {
                     return true;
                 }
                 return false;
@@ -763,7 +763,7 @@ public abstract class ae2 {
 
     public static boolean s0(TLRPC.Chat chat) {
         TLRPC.ChatFull N0;
-        if (chat == null || (N0 = fg7.s1(yfc.t0).N0(chat.id)) == null || N0.boosts_unrestrict <= 0) {
+        if (chat == null || (N0 = fg7.s1(bgc.t0).N0(chat.id)) == null || N0.boosts_unrestrict <= 0) {
             return false;
         }
         return true;

@@ -2,23 +2,23 @@ package defpackage;
 
 import android.graphics.drawable.Drawable;
 import org.telegram.messenger.ImageReceiver;
-public final class bx3 implements nq5 {
+public final class bx3 implements oq5 {
     public final cx3 a;
     public final boolean b;
-    public final z77 c;
+    public final a87 c;
     public final dx3 d;
 
-    public bx3(dx3 dx3Var, cx3 cx3Var, boolean z, z77 z77Var) {
+    public bx3(dx3 dx3Var, cx3 cx3Var, boolean z, a87 a87Var) {
         this.d = dx3Var;
         this.a = cx3Var;
         this.b = z;
-        this.c = z77Var;
+        this.c = a87Var;
     }
 
     @Override
     public final void L(ImageReceiver imageReceiver) {
-        z77 z77Var;
-        if (this.b && (z77Var = this.c) != null && z77Var.F2() && imageReceiver.y() != null && imageReceiver.y().y == null) {
+        a87 a87Var;
+        if (this.b && (a87Var = this.c) != null && a87Var.F2() && imageReceiver.y() != null && imageReceiver.y().y == null) {
             try {
                 this.d.H.performHapticFeedback(3, 1);
             } catch (Exception unused) {

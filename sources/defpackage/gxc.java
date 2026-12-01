@@ -1,39 +1,20 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.WalletEngine2;
-public final class gxc implements Runnable {
-    public final byte a;
-    public final WalletEngine2 b;
-    public final ihc c;
-    public final TL_wallet.sendTransfer d;
-    public final String e;
+import android.content.Context;
+import android.view.MotionEvent;
+public final class gxc extends en3 {
+    public final ixc M;
 
-    public gxc(WalletEngine2 walletEngine2, ihc ihcVar, TL_wallet.sendTransfer sendtransfer, String str, byte b) {
-        this.a = b;
-        this.b = walletEngine2;
-        this.c = ihcVar;
-        this.d = sendtransfer;
-        this.e = str;
+    public gxc(ixc ixcVar, Context context) {
+        super(context);
+        this.M = ixcVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        String str = this.e;
-        TL_wallet.sendTransfer sendtransfer = this.d;
-        ihc ihcVar = this.c;
-        WalletEngine2 walletEngine2 = this.b;
-        switch (b) {
-            case 0:
-                walletEngine2.lambda$prepareTonConnectTransfer$4(ihcVar, sendtransfer, str);
-                return;
-            case 1:
-                walletEngine2.lambda$prepareTonConnectTransferPair$7(ihcVar, sendtransfer, str);
-                return;
-            default:
-                walletEngine2.lambda$prepareSendNFT$28(ihcVar, sendtransfer, str);
-                return;
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!this.M.y && super.onTouchEvent(motionEvent)) {
+            return true;
         }
+        return false;
     }
 }

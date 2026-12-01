@@ -1,53 +1,110 @@
 package defpackage;
 
 import android.graphics.Canvas;
-import android.text.TextUtils;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
 import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.a;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadialProgress2;
-public final class tl8 extends ll8 {
-    public final z77 b;
-    public final RadialProgress2 c;
+public final class tl8 extends ol8 implements Drawable.Callback, z94 {
+    public final String b;
+    public final Drawable d;
+    public final fj2 f;
+    public nl8 h;
+    public TLRPC.WebPage n;
+    public final qm0 r;
+    public final qm0 s;
+    public final jp c = new jp((byte) 12, false);
+    public final Paint e = new Paint(1);
 
-    public tl8(z77 z77Var) {
-        this.b = z77Var;
-        RadialProgress2 radialProgress2 = new RadialProgress2(null, null);
-        this.c = radialProgress2;
-        TLRPC.Document F0 = z77Var.F0();
-        if (z77.W2(F0)) {
-            TLRPC.PhotoSize x = ud4.x(F0.thumbs, gl.M(22.0f), true, null, false);
-            radialProgress2.j(ud4.x(F0.thumbs, gl.M(44.0f), true, x, true), x, F0, z77Var);
-        } else {
-            String t0 = z77.t0(F0, true);
-            if (!TextUtils.isEmpty(t0)) {
-                radialProgress2.h(t0);
-            } else {
-                radialProgress2.i(null, null, null);
-            }
-        }
-        radialProgress2.g(zsb.Ze, zsb.af, zsb.ld, zsb.md);
+    public tl8(String str) {
+        fj2 fj2Var = new fj2(-1);
+        this.f = fj2Var;
+        q53 q53Var = q53.h;
+        this.r = new qm0(0, this, q53Var, 320L, false);
+        this.s = new qm0(0, this, q53Var, 320L, false);
+        this.b = str;
+        this.a.q0(gl.M(7.0f));
+        this.d = m00.e(a.b, 2131231752);
+        fj2Var.setCallback(this);
+        fj2Var.b(ctb.w0(null, ctb.o7, false));
+        fj2Var.a = gl.M(15.0f);
     }
 
     @Override
     public final void a(View view) {
         super.a(view);
-        RadialProgress2 radialProgress2 = this.c;
-        radialProgress2.m(view);
-        radialProgress2.e();
-        radialProgress2.setIcon(0, false, false);
+        this.h = (nl8) view;
     }
 
     @Override
     public final void b() {
         super.b();
-        this.c.f();
+        this.h = null;
     }
 
     @Override
     public final void c(Canvas canvas, int i, int i2) {
-        RadialProgress2 radialProgress2 = this.c;
-        radialProgress2.setCircleRadius(i / 2);
-        radialProgress2.p(0, 0, i, i2);
-        radialProgress2.draw(canvas);
+        float f = i;
+        float f2 = i2;
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.i0(0.0f, 0.0f, f, f2);
+        imageReceiver.h(canvas, null);
+        fj2 fj2Var = this.f;
+        fj2Var.setBounds(0, 0, i, i2);
+        int w0 = ctb.w0(null, ctb.a7, false);
+        qm0 qm0Var = this.s;
+        int f3 = yn2.f(qm0Var.e, w0, 1073741824);
+        Paint paint = this.e;
+        paint.setColor(f3);
+        canvas.drawRoundRect(0.0f, 0.0f, f, f2, gl.M(7.0f), gl.M(7.0f), paint);
+        int f4 = yn2.f(qm0Var.e, ctb.w0(null, ctb.o7, false), -1);
+        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+        jp jpVar = this.c;
+        jpVar.getClass();
+        PorterDuffColorFilter porterDuffColorFilter = (PorterDuffColorFilter) jpVar.c;
+        if (porterDuffColorFilter == null || jpVar.b != f4 || ((PorterDuff.Mode) jpVar.d) != mode) {
+            porterDuffColorFilter = new PorterDuffColorFilter(f4, mode);
+            jpVar.c = porterDuffColorFilter;
+            jpVar.b = f4;
+            jpVar.d = mode;
+        }
+        Drawable drawable = this.d;
+        drawable.setColorFilter(porterDuffColorFilter);
+        js3.e(this.d, f / 2.0f, f2 / 2.0f, gl.M(24.0f), gl.M(24.0f), 17);
+        qm0 qm0Var2 = this.r;
+        js3.b(canvas, drawable, 1.0f - qm0Var2.e);
+        js3.b(canvas, fj2Var, qm0Var2.e);
+    }
+
+    @Override
+    public final void invalidateDrawable(Drawable drawable) {
+        nl8 nl8Var = this.h;
+        if (nl8Var != null) {
+            nl8Var.invalidate();
+        }
+    }
+
+    @Override
+    public final void v(int i, float f, float f2, aa4 aa4Var) {
+        nl8 nl8Var = this.h;
+        if (nl8Var != null) {
+            nl8Var.invalidate();
+        }
+    }
+
+    @Override
+    public final void D(float f, int i) {
+    }
+
+    @Override
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+    }
+
+    @Override
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
     }
 }

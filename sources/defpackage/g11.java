@@ -15,7 +15,7 @@ public final class g11 extends h11 {
         if (i >= 0 && i <= list.size()) {
             return (g11) list.get(i);
         }
-        a95.j("Shape type must be in range from 0 to ", list.size() - 1, ", but got ", i);
+        b95.j("Shape type must be in range from 0 to ", list.size() - 1, ", but got ", i);
         return null;
     }
 
@@ -69,15 +69,15 @@ public final class g11 extends h11 {
     public final String m() {
         switch (this.b) {
             case 0:
-                return ue6.M0(2131747395, null);
+                return ve6.M0(2131747395, null);
             case 1:
-                return ue6.M0(2131747393, null);
+                return ve6.M0(2131747393, null);
             case 2:
-                return ue6.M0(2131747392, null);
+                return ve6.M0(2131747392, null);
             case 3:
-                return ue6.M0(2131747381, null);
+                return ve6.M0(2131747381, null);
             default:
-                return ue6.M0(2131747380, null);
+                return ve6.M0(2131747380, null);
         }
     }
 

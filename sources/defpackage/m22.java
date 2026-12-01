@@ -3,7 +3,7 @@ package defpackage;
 import android.text.TextUtils;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class m22 implements ihc {
+public final class m22 implements lhc {
     public final byte a;
     public final t22 b;
     public final fg7 c;
@@ -53,7 +53,7 @@ public final class m22 implements ihc {
                                 TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
                                 tL_message.from_id = tL_peerUser;
                                 TLRPC.Peer peer = tL_message.peer_id;
-                                long e = yfc.h(i).e();
+                                long e = bgc.h(i).e();
                                 tL_peerUser.user_id = e;
                                 peer.user_id = e;
                                 tL_message.date = (int) (System.currentTimeMillis() / 1000);
@@ -64,9 +64,9 @@ public final class m22 implements ihc {
                                 tL_messageMediaDocument.document = tL_botInlineMediaResult.document;
                                 tL_message.flags |= 768;
                                 ?? obj3 = new Object();
-                                z77 z77Var = new z77(i, tL_message, false, true);
-                                obj3.e = z77Var;
-                                TLRPC.Document F0 = z77Var.F0();
+                                a87 a87Var = new a87(i, tL_message, false, true);
+                                obj3.e = a87Var;
+                                TLRPC.Document F0 = a87Var.F0();
                                 if (F0 != null) {
                                     int i4 = 0;
                                     while (true) {
@@ -112,9 +112,9 @@ public final class m22 implements ihc {
                         TLRPC.Message message = arrayList3.get(i5);
                         i5++;
                         ?? obj4 = new Object();
-                        z77 z77Var2 = new z77(i, message, false, true);
-                        obj4.e = z77Var2;
-                        TLRPC.Document F02 = z77Var2.F0();
+                        a87 a87Var2 = new a87(i, message, false, true);
+                        obj4.e = a87Var2;
+                        TLRPC.Document F02 = a87Var2.F0();
                         if (F02 != null) {
                             int i6 = 0;
                             while (true) {

@@ -33,7 +33,7 @@ public final class ze implements TextView.OnEditorActionListener {
         switch (b) {
             case 0:
                 hj hjVar = (hj) editTextBoldCursor;
-                si7 si7Var = (si7) obj;
+                ti7 ti7Var = (ti7) obj;
                 if (i != 6) {
                     return false;
                 }
@@ -41,7 +41,7 @@ public final class ze implements TextView.OnEditorActionListener {
                 if (obj2.length() > i2) {
                     gl.A3(hjVar);
                 } else {
-                    si7Var.a(obj2);
+                    ti7Var.a(obj2);
                     hd hdVar = hdVarArr[0];
                     if (hdVar != null) {
                         hdVar.dismiss();

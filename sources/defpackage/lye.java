@@ -1,44 +1,23 @@
 package defpackage;
-public final class lye extends ice {
-    private static final lye zzb;
-    private int zzd;
-    private gde zze = uke.e;
-    private String zzf = "";
-    private boolean zzg;
 
-    static {
-        lye lyeVar = new lye();
-        zzb = lyeVar;
-        ice.k(lye.class, lyeVar);
+import java.util.AbstractList;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.RandomAccess;
+public abstract class lye {
+    public static ArrayList a(Object... objArr) {
+        int length = objArr.length;
+        e2e.b(length, "arraySize");
+        ArrayList arrayList = new ArrayList(vve.d(length + 5 + (length / 10)));
+        Collections.addAll(arrayList, objArr);
+        return arrayList;
     }
 
-    public static void n(lye lyeVar, boolean z) {
-        lyeVar.zzd |= 2;
-        lyeVar.zzg = z;
-    }
-
-    public static lye o() {
-        return zzb;
-    }
-
-    @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new kae(zzb);
-                }
-                return new lye();
-            }
-            return new ale(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001\u001b\u0002ဈ\u0000\u0003ဇ\u0001", new Object[]{"zzd", "zze", bye.class, "zzf", "zzg"});
+    public static AbstractList b(List list, du4 du4Var) {
+        if (list instanceof RandomAccess) {
+            return new kb6(list, du4Var);
         }
-        return (byte) 1;
+        return new lb6(list, du4Var);
     }
 }

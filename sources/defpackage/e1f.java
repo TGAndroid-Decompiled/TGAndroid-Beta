@@ -1,17 +1,12 @@
 package defpackage;
-public final class e1f implements dv7 {
-    public static final e1f a = new Object();
-
-    static {
-        ksb.z(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, new hqd(1)), 2)), 3)));
+public final class e1f extends nae {
+    public final void c(boolean z) {
+        b();
+        m1f.n((m1f) this.b, z);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void d(int i) {
+        b();
+        m1f.o((m1f) this.b, i);
     }
 }

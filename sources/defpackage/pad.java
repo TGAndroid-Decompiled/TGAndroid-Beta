@@ -1,21 +1,43 @@
 package defpackage;
 
+import android.os.Bundle;
 import android.os.Parcel;
 import android.os.Parcelable;
-public final class pad extends c4 {
-    public static final Parcelable.Creator<pad> CREATOR = new p07((byte) 25);
-    public final String a;
-
-    public pad(String str) {
-        str.getClass();
-        this.a = str;
-    }
-
+public abstract class pad extends cad {
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = u3f.r(parcel, 20293);
-        u3f.l(parcel, 1, this.a);
-        u3f.s(parcel, r);
+    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i != 2) {
+            if (i != 3) {
+                if (i != 4) {
+                    if (i != 5) {
+                        return false;
+                    }
+                    Parcelable.Creator creator = Bundle.CREATOR;
+                    had.b(parcel);
+                    b((Bundle) had.a(parcel));
+                    return true;
+                }
+                Parcelable.Creator creator2 = Bundle.CREATOR;
+                had.b(parcel);
+                d((Bundle) had.a(parcel));
+                return true;
+            }
+            Parcelable.Creator creator3 = Bundle.CREATOR;
+            had.b(parcel);
+            c((Bundle) had.a(parcel));
+            return true;
+        }
+        Parcelable.Creator creator4 = Bundle.CREATOR;
+        had.b(parcel);
+        e((Bundle) had.a(parcel));
+        return true;
     }
+
+    public abstract void b(Bundle bundle);
+
+    public abstract void c(Bundle bundle);
+
+    public abstract void d(Bundle bundle);
+
+    public abstract void e(Bundle bundle);
 }

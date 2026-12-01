@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class ie7 implements oi7 {
+public final class ie7 implements pi7 {
     public final fg7 a;
     public final long b;
     public final int c;

@@ -22,7 +22,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.tgnet.tl.TL_bots;
 import org.telegram.ui.Components.EditTextBoldCursor;
-public final class ef implements ed, sk3, iwb, ResultCallback {
+public final class ef implements ed, sk3, lwb, ResultCallback {
     public final byte a = 2;
     public final int b;
     public final long c;
@@ -44,27 +44,27 @@ public final class ef implements ed, sk3, iwb, ResultCallback {
     @Override
     public final void onComplete(Object obj) {
         int i;
-        zvb zvbVar = (zvb) this.d;
+        cwb cwbVar = (cwb) this.d;
         qf2 qf2Var = (qf2) this.e;
         Pair pair = (Pair) obj;
         if (pair != null && ((Long) pair.first).longValue() == this.c) {
             Drawable drawable = qf2Var.b;
-            if (drawable instanceof sk7) {
-                sk7 sk7Var = (sk7) drawable;
+            if (drawable instanceof tk7) {
+                tk7 tk7Var = (tk7) drawable;
                 if (this.b >= 0) {
                     i = 100;
                 } else {
                     i = -100;
                 }
-                sk7Var.r(i, zvb.f((Bitmap) pair.second));
-                sk7Var.s(zvbVar.M);
+                tk7Var.r(i, cwb.f((Bitmap) pair.second));
+                tk7Var.s(cwbVar.M);
             }
-            zvbVar.invalidate();
+            cwbVar.invalidate();
         }
     }
 
     @Override
-    public final boolean q(yk3 yk3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, t4c t4cVar) {
+    public final boolean q(yk3 yk3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, w4c w4cVar) {
         boolean z3;
         Activity activity;
         String str;
@@ -78,10 +78,10 @@ public final class ef implements ed, sk3, iwb, ResultCallback {
         if (arrayList.isEmpty()) {
             return false;
         }
-        final long j = ((ti7) arrayList.get(0)).a;
+        final long j = ((ui7) arrayList.get(0)).a;
         Activity parentActivity = yk3Var2.getParentActivity();
         final int i4 = this.b;
-        final cu0 cu0Var = new cu0(t4cVar, yk3Var2, j, i4);
+        final cu0 cu0Var = new cu0(w4cVar, yk3Var2, j, i4);
         if (parentActivity == null) {
             return true;
         }
@@ -91,7 +91,7 @@ public final class ef implements ed, sk3, iwb, ResultCallback {
         int i5 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
         if (i5 >= 0) {
             TLRPC.User X1 = fg7.s1(i4).X1(Long.valueOf(j));
-            str2 = lgc.l(X1);
+            str2 = ogc.l(X1);
             z3 = true;
             if (X1.bot_verification_icon == botVerifierSettings.icon) {
                 hu0.a(parentActivity, i4, j2, j, botVerifierSettings, cu0Var);
@@ -121,8 +121,8 @@ public final class ef implements ed, sk3, iwb, ResultCallback {
             user2 = M0;
         }
         boolean z4 = z3;
-        final yx0 i6 = vo8.i(activity, z4, z4 ? 1 : 0, null);
-        LinearLayout l = nf4.l(activity, z4 ? 1 : 0);
+        final yx0 i6 = yo8.i(activity, z4, z4 ? 1 : 0, null);
+        LinearLayout l = of4.l(activity, z4 ? 1 : 0);
         TLRPC.User user3 = user;
         TLRPC.Chat chat2 = chat;
         l.setPadding(gl.M(16.0f), gl.M(20.0f), gl.M(16.0f), gl.M(8.0f));
@@ -131,60 +131,60 @@ public final class ef implements ed, sk3, iwb, ResultCallback {
         FrameLayout frameLayout = new FrameLayout(activity);
         int M = gl.M(28.0f);
         int M2 = gl.M(28.0f);
-        int i7 = zsb.Ti;
-        ShapeDrawable c0 = zsb.c0(M, M2, zsb.w0(null, i7, false));
-        ttb M3 = xtb.M(i7);
+        int i7 = ctb.Ti;
+        ShapeDrawable c0 = ctb.c0(M, M2, ctb.w0(null, i7, false));
+        wtb M3 = aub.M(i7);
         frameLayout.setBackground(c0);
-        xtb.j(frameLayout, c0, M3, null, null);
+        aub.j(frameLayout, c0, M3, null, null);
         ne0 ne0Var = new ne0(activity);
         ne0Var.setRoundRadius(gl.M(28.0f));
-        bc0 bc0Var = new bc0((vsb) null);
+        bc0 bc0Var = new bc0((ysb) null);
         bc0Var.k(user2);
         ne0Var.g(user2, bc0Var);
-        frameLayout.addView(ne0Var, rxe.e(28, 28, 51));
+        frameLayout.addView(ne0Var, uxe.e(28, 28, 51));
         ne0 ne0Var2 = new ne0(activity);
-        ne0Var2.setEmojiColorFilter(new PorterDuffColorFilter(zsb.w0(null, zsb.z9, false), PorterDuff.Mode.SRC_IN));
+        ne0Var2.setEmojiColorFilter(new PorterDuffColorFilter(ctb.w0(null, ctb.z9, false), PorterDuff.Mode.SRC_IN));
         int i8 = 3;
         ne0Var2.setAnimatedEmojiDrawable(vl.m(i4, botVerifierSettings.icon, null, 3));
-        frameLayout.addView(ne0Var2, rxe.d(20, 20.0f, 19, 34.0f, 0.0f, 0.0f, 0.0f));
-        ara araVar = new ara(activity);
-        xtb.W(araVar, zsb.j5, null);
-        araVar.setTextSize(13);
-        araVar.setEllipsizeByGradient(true);
-        araVar.l(str2, false);
-        araVar.setWidthWrapContent(true);
-        frameLayout.addView(araVar, rxe.d(-2, -2.0f, 19, 57.0f, 0.0f, 10.0f, 0.0f));
-        l.addView(frameLayout, rxe.t(-2, -2, 1, 16, 0, 16, 0));
+        frameLayout.addView(ne0Var2, uxe.d(20, 20.0f, 19, 34.0f, 0.0f, 0.0f, 0.0f));
+        dra draVar = new dra(activity);
+        aub.W(draVar, ctb.j5, null);
+        draVar.setTextSize(13);
+        draVar.setEllipsizeByGradient(true);
+        draVar.l(str2, false);
+        draVar.setWidthWrapContent(true);
+        frameLayout.addView(draVar, uxe.d(-2, -2.0f, 19, 57.0f, 0.0f, 10.0f, 0.0f));
+        l.addView(frameLayout, uxe.t(-2, -2, 1, 16, 0, 16, 0));
         TextView textView = new TextView(activity);
-        int i9 = zsb.G6;
-        xtb.X(textView, i9, null);
+        int i9 = ctb.G6;
+        aub.X(textView, i9, null);
         textView.setTextSize(1, 20.0f);
         textView.setGravity(17);
-        if (lgc.v(user3)) {
-            textView.setText(ue6.M0(2131752901, null));
+        if (ogc.v(user3)) {
+            textView.setText(ve6.M0(2131752901, null));
         } else if (user3 != null) {
-            textView.setText(ue6.M0(2131752894, null));
+            textView.setText(ve6.M0(2131752894, null));
         } else if (ae2.V(chat2)) {
-            textView.setText(ue6.M0(2131752900, null));
+            textView.setText(ve6.M0(2131752900, null));
         } else {
-            textView.setText(ue6.M0(2131752896, null));
+            textView.setText(ve6.M0(2131752896, null));
         }
         textView.setTypeface(gl.o());
-        l.addView(textView, rxe.k(24.0f, 21.0f, 24.0f, 8.33f, -1, -2));
+        l.addView(textView, uxe.k(24.0f, 21.0f, 24.0f, 8.33f, -1, -2));
         TextView textView2 = new TextView(activity);
-        xtb.X(textView2, i9, null);
+        aub.X(textView2, i9, null);
         textView2.setTextSize(1, 14.0f);
         textView2.setGravity(17);
-        kr7.i(textView2);
-        textView2.setText(yw3.m(gl.T2(ue6.a0(null, null, 2131752895, str2)), textView2.getPaint().getFontMetricsInt(), false, null, 0));
-        l.addView(textView2, rxe.k(24.0f, 0.0f, 24.0f, 22.0f, -1, -2));
+        nr7.i(textView2);
+        textView2.setText(zw3.m(gl.T2(ve6.a0(null, null, 2131752895, str2)), textView2.getPaint().getFontMetricsInt(), false, null, 0));
+        l.addView(textView2, uxe.k(24.0f, 0.0f, 24.0f, 22.0f, -1, -2));
         final int f = fg7.s1(i4).l4.O2.f();
         final EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(activity);
-        final oy7 oy7Var = new oy7(activity, null);
-        oy7Var.setForceForceUseCenter(true);
-        oy7Var.setText(ue6.M0(2131752899, null));
-        oy7Var.setLeftPadding(gl.M(2.0f));
-        xtb.X(editTextBoldCursor, i9, null);
+        final ry7 ry7Var = new ry7(activity, null);
+        ry7Var.setForceForceUseCenter(true);
+        ry7Var.setText(ve6.M0(2131752899, null));
+        ry7Var.setLeftPadding(gl.M(2.0f));
+        aub.X(editTextBoldCursor, i9, null);
         editTextBoldCursor.setCursorSize(gl.M(20.0f));
         editTextBoldCursor.setCursorWidth(1.5f);
         editTextBoldCursor.setBackground(null);
@@ -193,18 +193,18 @@ public final class ef implements ed, sk3, iwb, ResultCallback {
         editTextBoldCursor.setInputType(180225);
         editTextBoldCursor.setTypeface(Typeface.DEFAULT);
         editTextBoldCursor.setSelectAllOnFocus(true);
-        xtb.C(editTextBoldCursor, zsb.lg, null);
-        xtb.l(editTextBoldCursor, 36, zsb.mg, null);
-        if (ue6.a0) {
+        aub.C(editTextBoldCursor, ctb.lg, null);
+        aub.l(editTextBoldCursor, 36, ctb.mg, null);
+        if (ve6.a0) {
             i8 = 5;
         }
         editTextBoldCursor.setGravity(i8);
-        editTextBoldCursor.setOnFocusChangeListener(new du0(oy7Var, editTextBoldCursor, (byte) 0));
-        oy7Var.e(editTextBoldCursor);
-        oy7Var.addView(editTextBoldCursor, rxe.d(-1, -2.0f, 48, 12.0f, 4.0f, 12.0f, 4.0f));
-        l.addView(oy7Var, rxe.o(-1, -2));
+        editTextBoldCursor.setOnFocusChangeListener(new du0(ry7Var, editTextBoldCursor, (byte) 0));
+        ry7Var.e(editTextBoldCursor);
+        ry7Var.addView(editTextBoldCursor, uxe.d(-1, -2.0f, 48, 12.0f, 4.0f, 12.0f, 4.0f));
+        l.addView(ry7Var, uxe.o(-1, -2));
         editTextBoldCursor.addTextChangedListener(new fi());
-        editTextBoldCursor.addTextChangedListener(new gu0(editTextBoldCursor, f, oy7Var));
+        editTextBoldCursor.addTextChangedListener(new gu0(editTextBoldCursor, f, ry7Var));
         TLRPC.TL_textWithEntities tL_textWithEntities = botVerifierSettings.custom_description;
         if (tL_textWithEntities != null && !TextUtils.isEmpty(tL_textWithEntities.text)) {
             editTextBoldCursor.setText(botVerifierSettings.custom_description.text);
@@ -214,26 +214,26 @@ public final class ef implements ed, sk3, iwb, ResultCallback {
                 editTextBoldCursor.setFocusableInTouchMode(false);
             }
         } else if (!botVerifierSettings.can_modify_custom_description) {
-            oy7Var.setVisibility(8);
+            ry7Var.setVisibility(8);
         }
         if (botVerifierSettings.can_modify_custom_description) {
             TextView textView3 = new TextView(activity);
-            xtb.X(textView3, zsb.B6, null);
+            aub.X(textView3, ctb.B6, null);
             textView3.setTextSize(1, 12.0f);
             if (i5 >= 0) {
                 i3 = 2131752898;
             } else {
                 i3 = 2131752897;
             }
-            textView3.setText(ue6.M0(i3, null));
+            textView3.setText(ve6.M0(i3, null));
             textView3.setPadding(gl.M(14.0f), gl.M(7.0f), gl.M(14.0f), gl.M(27.0f));
-            l.addView(textView3, rxe.c(-2.0f, -1));
+            l.addView(textView3, uxe.c(-2.0f, -1));
         } else {
-            l.addView(new View(activity), rxe.c(12.0f, -1));
+            l.addView(new View(activity), uxe.c(12.0f, -1));
         }
         final o51 o51Var = new o51(null, activity, true);
         o51Var.i(textView.getText(), false, true);
-        l.addView(o51Var, rxe.o(-1, 48));
+        l.addView(o51Var, uxe.o(-1, 48));
         i6.N = l;
         o51Var.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -246,9 +246,9 @@ public final class ef implements ed, sk3, iwb, ResultCallback {
                 boolean z5 = botVerifierSettings2.can_modify_custom_description;
                 EditTextBoldCursor editTextBoldCursor2 = editTextBoldCursor;
                 if (z5 && editTextBoldCursor2.getText().length() > f) {
-                    oy7 oy7Var2 = oy7Var;
-                    oy7Var2.a(1.0f);
-                    gl.B3(-6.0f, oy7Var2, null);
+                    ry7 ry7Var2 = ry7Var;
+                    ry7Var2.a(1.0f);
+                    gl.B3(-6.0f, ry7Var2, null);
                     return;
                 }
                 o51Var2.setLoading(true);
@@ -311,16 +311,16 @@ public final class ef implements ed, sk3, iwb, ResultCallback {
                         X1.first_name = obj3;
                         updateprofile.last_name = obj4;
                         X1.last_name = obj4;
-                        TLRPC.User X12 = fg7.s1(i2).X1(Long.valueOf(yfc.h(i2).e()));
+                        TLRPC.User X12 = fg7.s1(i2).X1(Long.valueOf(bgc.h(i2).e()));
                         if (X12 != null) {
                             X12.first_name = updateprofile.first_name;
                             X12.last_name = updateprofile.last_name;
                         }
-                        yfc.h(i2).u(true);
-                        kr7.f(i2).k(47, new Object[0]);
-                        kr7.f(i2).k(2, 1);
+                        bgc.h(i2).u(true);
+                        nr7.f(i2).k(47, new Object[0]);
+                        nr7.f(i2).k(2, 1);
                         ConnectionsManager.getInstance(i2).sendRequest(updateprofile, new ag2((byte) 0));
-                        kr7.e().k(296, 3, Long.valueOf(j));
+                        nr7.e().k(296, 3, Long.valueOf(j));
                     } else {
                         long j2 = -j;
                         TLRPC.Chat M0 = fg7.s1(i2).M0(Long.valueOf(j2));
@@ -331,9 +331,9 @@ public final class ef implements ed, sk3, iwb, ResultCallback {
                             return;
                         }
                         M0.title = obj5;
-                        kr7.f(i2).k(2, 16);
+                        nr7.f(i2).k(2, 16);
                         fg7.s1(i2).A(j2, obj5, null);
-                        kr7.e().k(296, 3, Long.valueOf(j));
+                        nr7.e().k(296, 3, Long.valueOf(j));
                     }
                     hdVar.dismiss();
                     return;
@@ -346,8 +346,8 @@ public final class ef implements ed, sk3, iwb, ResultCallback {
                 tL_messages_toggleBotInAttachMenu.enabled = false;
                 ConnectionsManager.getInstance(i2).sendRequest(tL_messages_toggleBotInAttachMenu, new qw0(i2, (byte) 0), 66);
                 ((TLRPC.TL_attachMenuBot) obj2).show_in_side_menu = false;
-                kr7.f(i2).k(303, new Object[0]);
-                nv6.d0(i2).l2(nv6.f2 ? 1 : 0, j);
+                nr7.f(i2).k(303, new Object[0]);
+                ov6.d0(i2).l2(ov6.f2 ? 1 : 0, j);
                 if (runnable != null) {
                     runnable.run();
                     return;
@@ -358,8 +358,8 @@ public final class ef implements ed, sk3, iwb, ResultCallback {
 
     @Override
     public final void run() {
-        pp6 pp6Var = (pp6) this.d;
-        pp6Var.e1.set(((pb3) pp6Var.c1).m(this.c, this.b, (ByteBuffer) this.e));
+        qp6 qp6Var = (qp6) this.d;
+        qp6Var.e1.set(((pb3) qp6Var.c1).m(this.c, this.b, (ByteBuffer) this.e));
     }
 
     @Override
@@ -378,15 +378,15 @@ public final class ef implements ed, sk3, iwb, ResultCallback {
         this.e = botVerifierSettings;
     }
 
-    public ef(pp6 pp6Var, ByteBuffer byteBuffer, long j, int i) {
-        this.d = pp6Var;
+    public ef(qp6 qp6Var, ByteBuffer byteBuffer, long j, int i) {
+        this.d = qp6Var;
         this.e = byteBuffer;
         this.c = j;
         this.b = i;
     }
 
-    public ef(zvb zvbVar, long j, qf2 qf2Var, int i) {
-        this.d = zvbVar;
+    public ef(cwb cwbVar, long j, qf2 qf2Var, int i) {
+        this.d = cwbVar;
         this.c = j;
         this.e = qf2Var;
         this.b = i;

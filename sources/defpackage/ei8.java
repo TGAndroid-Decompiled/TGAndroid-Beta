@@ -1,21 +1,8 @@
 package defpackage;
+public final class ei8 {
+    public final boolean a;
 
-import android.widget.TextView;
-public final class ei8 extends s56 {
-    public TextView N;
-    public TextView O;
-
-    @Override
-    public final void b() {
-        TextView textView = this.N;
-        if (textView == null) {
-            return;
-        }
-        super.b();
-        xtb.X(textView, zsb.j5, null);
-    }
-
-    @Override
-    public void setSize(int i) {
+    public ei8(boolean z) {
+        this.a = z;
     }
 }

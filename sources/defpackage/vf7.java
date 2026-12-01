@@ -122,18 +122,18 @@ public final class vf7 {
         return h(z);
     }
 
-    public final int e(int i, vsb vsbVar) {
+    public final int e(int i, ysb ysbVar) {
         boolean o;
         int[] iArr;
         int i2;
         if (i >= 0 && i <= 5) {
             if (this.b && (i2 = this.c) >= 0 && i2 < 7) {
-                return zsb.v0(zsb.r8[i2], vsbVar);
+                return ctb.v0(ctb.r8[i2], ysbVar);
             }
-            if (vsbVar != null) {
-                o = vsbVar.b();
+            if (ysbVar != null) {
+                o = ysbVar.b();
             } else {
-                o = zsb.I.o();
+                o = ctb.I.o();
             }
             if (o) {
                 iArr = this.h;
@@ -147,7 +147,7 @@ public final class vf7 {
 
     public final int f() {
         int[] iArr;
-        if (zsb.I.o()) {
+        if (ctb.I.o()) {
             iArr = this.h;
         } else {
             iArr = this.g;
@@ -157,7 +157,7 @@ public final class vf7 {
 
     public final int g() {
         int[] iArr;
-        if (zsb.I.o()) {
+        if (ctb.I.o()) {
             iArr = this.h;
         } else {
             iArr = this.g;
@@ -177,7 +177,7 @@ public final class vf7 {
 
     public final int i() {
         int[] iArr;
-        if (zsb.I.o()) {
+        if (ctb.I.o()) {
             iArr = this.h;
         } else {
             iArr = this.g;
@@ -197,7 +197,7 @@ public final class vf7 {
 
     public final int k() {
         int[] iArr;
-        if (zsb.I.o()) {
+        if (ctb.I.o()) {
             iArr = this.h;
         } else {
             iArr = this.g;

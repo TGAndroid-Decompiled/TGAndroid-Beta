@@ -25,7 +25,7 @@ public final class vl1 implements Runnable {
                     ov1Var.getMessagesController().M4(str, ov1Var.f);
                     return;
                 } else {
-                    ov1Var.getSendMessagesHelper().q0(ica.b("/start", ov1Var.l6, null, null, null, false, null, null, null, true, 0, 0, null, false));
+                    ov1Var.getSendMessagesHelper().q0(lca.b("/start", ov1Var.l6, null, null, null, false, null, null, null, true, 0, 0, null, false));
                     return;
                 }
             case 1:
@@ -41,7 +41,7 @@ public final class vl1 implements Runnable {
                 ov1 ov1Var2 = this.b;
                 String str2 = this.c;
                 ov1Var2.getClass();
-                ov1Var2.presentFragment(new kzc(str2));
+                ov1Var2.presentFragment(new nzc(str2));
                 return;
             case 5:
                 ov1 ov1Var3 = this.b;
@@ -61,7 +61,7 @@ public final class vl1 implements Runnable {
             case 7:
                 ov1 ov1Var4 = this.b;
                 gl.g(this.c);
-                p31.b0(ov1Var4).i(ue6.M0(2131747014, null)).j();
+                p31.b0(ov1Var4).i(ve6.M0(2131747014, null)).j();
                 return;
             case 8:
                 this.b.V8(this.c);
@@ -72,7 +72,7 @@ public final class vl1 implements Runnable {
             case 10:
                 ov1 ov1Var5 = this.b;
                 gl.g(this.c);
-                p31.b0(ov1Var5).i(ue6.M0(2131747014, null)).j();
+                p31.b0(ov1Var5).i(ve6.M0(2131747014, null)).j();
                 return;
             default:
                 y01.u(this.b.getParentActivity(), "https://fragment.com/username/".concat(this.c));

@@ -6,8 +6,8 @@ import android.view.ViewGroup;
 import java.util.ArrayList;
 import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
-public final class q32 extends lb9 {
-    public final int r = yfc.t0;
+public final class q32 extends ob9 {
+    public final int r = bgc.t0;
     public final Context s;
     public final w32 w;
 
@@ -66,7 +66,7 @@ public final class q32 extends lb9 {
     }
 
     @Override
-    public final boolean V(int i, int i2, vc9 vc9Var) {
+    public final boolean V(int i, int i2, yc9 yc9Var) {
         if (i != 0 && i != R() - 1) {
             int i3 = this.r;
             if (i2 < ((ArrayList) pw2.r(i3).c0.get(pw2.r(i3).d0.get(i - 1))).size()) {
@@ -78,10 +78,10 @@ public final class q32 extends lb9 {
     }
 
     @Override
-    public final void W(int i, int i2, vc9 vc9Var) {
+    public final void W(int i, int i2, yc9 yc9Var) {
         TLRPC.User user;
-        if (vc9Var.f == 0) {
-            v32 v32Var = (v32) vc9Var.a;
+        if (yc9Var.f == 0) {
+            v32 v32Var = (v32) yc9Var.a;
             Object O = O(i, i2);
             boolean z = true;
             if (i == R() - 2 && i2 == M(i) - 1) {
@@ -117,7 +117,7 @@ public final class q32 extends lb9 {
     }
 
     @Override
-    public final vc9 x(ViewGroup viewGroup, int i) {
+    public final yc9 x(ViewGroup viewGroup, int i) {
         View v32Var;
         Context context = this.s;
         if (i != 0) {
@@ -126,12 +126,12 @@ public final class q32 extends lb9 {
                 v32Var.setTag(-33024);
             } else {
                 v32Var = new View(context);
-                v32Var.setLayoutParams(new hc9(-1, gl.M(56.0f)));
+                v32Var.setLayoutParams(new kc9(-1, gl.M(56.0f)));
                 v32Var.setTag(-33024);
             }
         } else {
             v32Var = new v32(context, this.w.c);
         }
-        return new vc9(v32Var);
+        return new yc9(v32Var);
     }
 }

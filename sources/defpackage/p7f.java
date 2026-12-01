@@ -1,24 +1,17 @@
 package defpackage;
+public final class p7f implements gv7 {
+    public static final p7f a = new Object();
 
-import java.util.Arrays;
-public final class p7f {
-    public final Float a;
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof p7f)) {
-            return false;
-        }
-        p7f p7fVar = (p7f) obj;
-        if (o0f.a(null, null) && o0f.a(this.a, p7fVar.a) && o0f.a(null, null)) {
-            return true;
-        }
-        return false;
+    static {
+        nsb.z(nsb.q(qsd.class, new kqd(1)));
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{null, this.a, null});
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

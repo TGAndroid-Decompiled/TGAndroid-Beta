@@ -4,7 +4,7 @@ import android.content.Context;
 import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
-public final class d82 extends lb9 {
+public final class d82 extends ob9 {
     public final ArrayList r;
     public final int s;
     public final Context w;
@@ -14,10 +14,10 @@ public final class d82 extends lb9 {
         this.x = g82Var;
         ArrayList arrayList = new ArrayList();
         this.r = arrayList;
-        int i = yfc.t0;
+        int i = bgc.t0;
         this.s = i;
         this.w = context;
-        arrayList.addAll(o59.f(i).e());
+        arrayList.addAll(r59.f(i).e());
     }
 
     @Override
@@ -26,7 +26,7 @@ public final class d82 extends lb9 {
     }
 
     @Override
-    public final void G(qb9 qb9Var, float f, int[] iArr) {
+    public final void G(tb9 tb9Var, float f, int[] iArr) {
         iArr[0] = 0;
         iArr[1] = 0;
     }
@@ -56,7 +56,7 @@ public final class d82 extends lb9 {
     }
 
     @Override
-    public final boolean V(int i, int i2, vc9 vc9Var) {
+    public final boolean V(int i, int i2, yc9 yc9Var) {
         if (i != 0 && i != 2 && i2 < this.r.size()) {
             return true;
         }
@@ -64,18 +64,18 @@ public final class d82 extends lb9 {
     }
 
     @Override
-    public final void W(int i, int i2, vc9 vc9Var) {
-        if (vc9Var.f == 0) {
-            j59 j59Var = (j59) vc9Var.a;
+    public final void W(int i, int i2, yc9 yc9Var) {
+        if (yc9Var.f == 0) {
+            m59 m59Var = (m59) yc9Var.a;
             Object O = O(i, i2);
             boolean z = true;
             if (i == 1 && i2 == M(i) - 1) {
                 z = false;
             }
-            if (O instanceof n59) {
-                n59 n59Var = (n59) O;
-                j59Var.a(n59Var, null, z);
-                j59Var.d.a(this.x.N.contains(Integer.valueOf(n59Var.a)), false);
+            if (O instanceof q59) {
+                q59 q59Var = (q59) O;
+                m59Var.a(q59Var, null, z);
+                m59Var.d.a(this.x.N.contains(Integer.valueOf(q59Var.a)), false);
             }
         }
     }
@@ -84,27 +84,27 @@ public final class d82 extends lb9 {
     public final void f() {
         ArrayList arrayList = this.r;
         arrayList.clear();
-        arrayList.addAll(o59.f(this.s).e());
+        arrayList.addAll(r59.f(this.s).e());
         X(false);
         this.x.d0();
     }
 
     @Override
-    public final vc9 x(ViewGroup viewGroup, int i) {
-        View j59Var;
+    public final yc9 x(ViewGroup viewGroup, int i) {
+        View m59Var;
         Context context = this.w;
         if (i != 0) {
             if (i != 1) {
-                j59Var = new View(context);
-                j59Var.setTag(-33024);
+                m59Var = new View(context);
+                m59Var.setTag(-33024);
             } else {
-                j59Var = new View(context);
-                j59Var.setLayoutParams(new hc9(-1, gl.M(56.0f)));
-                j59Var.setTag(-33024);
+                m59Var = new View(context);
+                m59Var.setLayoutParams(new kc9(-1, gl.M(56.0f)));
+                m59Var.setTag(-33024);
             }
         } else {
-            j59Var = new j59(this.x.c, context, false);
+            m59Var = new m59(this.x.c, context, false);
         }
-        return new vc9(j59Var);
+        return new yc9(m59Var);
     }
 }

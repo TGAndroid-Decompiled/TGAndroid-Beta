@@ -1,146 +1,114 @@
 package defpackage;
 
-import j$.util.Comparator$CC;
-import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.os.Build;
+import android.view.View;
+import java.util.Iterator;
 public final class ix8 {
-    public final int a;
-    public boolean b;
-    public boolean c;
-    public int e;
-    public long f;
-    public int g;
-    public final ArrayList d = new ArrayList();
-    public final ArrayList h = new ArrayList();
+    public static final float[] m = new ColorMatrix().getArray();
+    public static final float[] n;
+    public static final lof o;
+    public final y05 a;
+    public final x05 b;
+    public final wl0 c;
+    public final wl0 d;
+    public final wl0 e;
+    public final f25 f;
+    public final kd9 g;
+    public final kd9 h;
+    public int i;
+    public boolean j;
+    public float k;
+    public float l;
 
-    public ix8(int i) {
-        this.a = i;
+    static {
+        ColorMatrix colorMatrix = new ColorMatrix();
+        gl.i(colorMatrix, 0.65f);
+        gl.m2(colorMatrix, 0.5f);
+        n = colorMatrix.getArray();
+        o = new lof((byte) 23);
+    }
+
+    public ix8(k15 k15Var, pg0 pg0Var) {
+        x05 x05Var;
+        kd9 kd9Var = new kd9(0, false);
+        this.g = kd9Var;
+        kd9 kd9Var2 = new kd9(0, false);
+        this.h = kd9Var2;
+        if (Build.VERSION.SDK_INT >= 31) {
+            pg0Var.l = true;
+            y05 y05Var = pg0Var.g;
+            this.a = y05Var;
+            if (y05Var != null) {
+                x05Var = y05Var.d(4);
+            } else {
+                x05Var = null;
+            }
+            this.b = x05Var;
+        } else {
+            this.a = null;
+            this.b = null;
+        }
+        hx8 hx8Var = new hx8(this, null);
+        hx8 hx8Var2 = new hx8(this, new gx8(pg0Var.c));
+        wl0 wl0Var = new wl0(hx8Var, hx8Var, hx8Var);
+        wl0Var.j = k15Var;
+        wl0Var.g = kd9Var;
+        wl0Var.f = kd9Var2;
+        this.c = wl0Var;
+        wl0 wl0Var2 = new wl0(hx8Var2, hx8Var2, hx8Var2);
+        wl0Var2.j = k15Var;
+        wl0Var2.g = kd9Var;
+        wl0Var2.f = kd9Var2;
+        this.d = wl0Var2;
+        wl0Var2.k = true;
+        f25 f25Var = new f25(hx8Var2, new gx8(pg0Var.f));
+        this.f = f25Var;
+        wl0 wl0Var3 = new wl0(f25Var, f25Var, f25Var);
+        wl0Var3.j = k15Var;
+        wl0Var3.g = kd9Var;
+        wl0Var3.f = kd9Var2;
+        this.e = wl0Var3;
+        wl0Var3.k = true;
     }
 
     public final void a() {
-        int i = 0;
-        this.b = false;
-        this.c = true;
-        ArrayList arrayList = this.h;
-        int size = arrayList.size();
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((Runnable) obj).run();
+        Iterator it = this.h.iterator();
+        while (it.hasNext()) {
+            ((ul0) it.next()).updateColors();
         }
-        arrayList.clear();
+        Iterator it2 = this.g.iterator();
+        while (it2.hasNext()) {
+            ((View) it2.next()).invalidate();
+        }
     }
 
-    public final void b(TLRPC.UserFull userFull) {
-        ArrayList arrayList = this.d;
-        if (userFull != null && (userFull.flags2 & 64) != 0) {
-            long j = userFull.personal_channel_id;
-            int i = userFull.personal_channel_message;
-            if (this.c || this.b) {
-                if (this.f == j && this.g == i) {
-                    return;
-                }
-                this.c = false;
-                arrayList.clear();
-            }
-            int i2 = this.e + 1;
-            this.e = i2;
-            this.b = true;
-            this.f = j;
-            this.g = i;
-            int i3 = this.a;
-            long e = yfc.h(i3).e();
-            ui7 a0 = ui7.a0(i3);
-            a0.a.c(new ah7(this, i, a0, j, e, i2));
-            return;
-        }
-        this.e++;
-        this.c = true;
-        arrayList.clear();
-        a();
-    }
-
-    public final void c(TLObject tLObject, ui7 ui7Var, long j, int i, ArrayList arrayList) {
-        if (tLObject instanceof TLRPC.messages_Messages) {
-            TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
-            int i2 = this.a;
-            fg7.s1(i2).j4(messages_messages.users, false);
-            fg7.s1(i2).c4(messages_messages.chats, false);
-            ui7Var.n1(messages_messages.users, messages_messages.chats, true, true);
-            ui7Var.i1(3, 0, 0, -j, 0L, messages_messages, false);
-            if (i == this.e && !messages_messages.messages.isEmpty()) {
-                ArrayList arrayList2 = this.d;
-                arrayList2.clear();
-                Collections.sort(arrayList, Comparator$CC.comparingInt(new mm((byte) 10)));
-                TLRPC.Message message = (TLRPC.Message) m00.g(1, messages_messages.messages);
-                long j2 = message.grouped_id;
-                if (j2 != 0) {
-                    ArrayList<TLRPC.Message> arrayList3 = messages_messages.messages;
-                    int size = arrayList3.size();
-                    int i3 = 0;
-                    while (i3 < size) {
-                        TLRPC.Message message2 = arrayList3.get(i3);
-                        i3++;
-                        TLRPC.Message message3 = message2;
-                        if (message3.grouped_id == j2) {
-                            arrayList2.add(new z77(i2, message3, false, true));
-                        }
+    public final void b(float f) {
+        y05 y05Var;
+        ColorMatrixColorFilter colorMatrixColorFilter;
+        if (this.k != f) {
+            this.k = f;
+            if (Build.VERSION.SDK_INT >= 31 && (y05Var = this.a) != null) {
+                if (f > 0.0f) {
+                    float[] fArr = m;
+                    int length = fArr.length;
+                    float[] fArr2 = new float[length];
+                    for (int i = 0; i < length; i++) {
+                        fArr2[i] = gl.S1(fArr[i], n[i], f);
                     }
+                    colorMatrixColorFilter = new ColorMatrixColorFilter(fArr2);
                 } else {
-                    arrayList2.add(new z77(i2, message, false, true));
+                    colorMatrixColorFilter = null;
                 }
-                if (!arrayList2.isEmpty()) {
-                    a();
+                if (y05Var.k != colorMatrixColorFilter) {
+                    y05Var.k = colorMatrixColorFilter;
+                    for (int i2 = 0; i2 < y05Var.b; i2++) {
+                        ((w05) y05Var.a.get(i2)).c(colorMatrixColorFilter);
+                    }
                 }
             }
-        } else if (i != this.e) {
-        } else {
             a();
         }
-    }
-
-    public final void d(int i, int i2, long j, ui7 ui7Var, ArrayList arrayList) {
-        if (i != this.e) {
-            return;
-        }
-        boolean isEmpty = arrayList.isEmpty();
-        int i3 = this.a;
-        if (!isEmpty) {
-            ArrayList arrayList2 = this.d;
-            arrayList2.clear();
-            Collections.sort(arrayList, Comparator$CC.comparingInt(new mm((byte) 9)));
-            TLRPC.Message message = (TLRPC.Message) arrayList.get(arrayList.size() - 1);
-            long j2 = message.grouped_id;
-            if (j2 != 0) {
-                int size = arrayList.size();
-                int i4 = 0;
-                while (i4 < size) {
-                    Object obj = arrayList.get(i4);
-                    i4++;
-                    TLRPC.Message message2 = (TLRPC.Message) obj;
-                    if (message2.grouped_id == j2) {
-                        arrayList2.add(new z77(i3, message2, false, true));
-                    }
-                }
-            } else {
-                arrayList2.add(new z77(i3, message, false, true));
-            }
-            if (!arrayList2.isEmpty()) {
-                a();
-                return;
-            }
-        }
-        TLRPC.TL_channels_getMessages tL_channels_getMessages = new TLRPC.TL_channels_getMessages();
-        tL_channels_getMessages.channel = fg7.s1(i3).h1(j);
-        for (int i5 = 10; i5 >= 0; i5--) {
-            int i6 = i2 - i5;
-            if (i6 >= 0) {
-                tL_channels_getMessages.id.add(Integer.valueOf(i6));
-            }
-        }
-        ConnectionsManager.getInstance(i3).sendRequest(tL_channels_getMessages, new ve7(this, ui7Var, j, i, arrayList));
     }
 }

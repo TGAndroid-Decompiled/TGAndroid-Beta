@@ -27,8 +27,8 @@ public final class ExtendedDefaultDataSource implements n83 {
     private final LongSparseArray<Uri> mtprotoUris;
     private n83 rawResourceDataSource;
     private n83 rtmpDataSource;
-    private ef4 streamLoadOperation;
-    private final List<v7c> transferListeners;
+    private ff4 streamLoadOperation;
+    private final List<y7c> transferListeners;
 
     public ExtendedDefaultDataSource(Context context, n83 n83Var, LongSparseArray<Uri> longSparseArray) {
         this.context = context.getApplicationContext();
@@ -91,9 +91,9 @@ public final class ExtendedDefaultDataSource implements n83 {
 
     private n83 getRawResourceDataSource() {
         if (this.rawResourceDataSource == null) {
-            k79 k79Var = new k79(this.context);
-            this.rawResourceDataSource = k79Var;
-            addListenersToDataSource(k79Var);
+            n79 n79Var = new n79(this.context);
+            this.rawResourceDataSource = n79Var;
+            addListenersToDataSource(n79Var);
         }
         return this.rawResourceDataSource;
     }
@@ -108,7 +108,7 @@ public final class ExtendedDefaultDataSource implements n83 {
             } catch (ClassNotFoundException unused) {
                 Log.w("ExtendedDefaultDataSource", "Attempting to play RTMP stream without depending on the RTMP extension");
             } catch (Exception e) {
-                hic.g("Error instantiating RTMP extension", e);
+                kic.g("Error instantiating RTMP extension", e);
                 return null;
             }
             n83 n83Var3 = this.rtmpDataSource;
@@ -124,29 +124,29 @@ public final class ExtendedDefaultDataSource implements n83 {
 
     private n83 getStreamDataSource() {
         if (this.streamLoadOperation == null) {
-            ef4 ef4Var = new ef4();
-            this.streamLoadOperation = ef4Var;
-            addListenersToDataSource(ef4Var);
+            ff4 ff4Var = new ff4();
+            this.streamLoadOperation = ff4Var;
+            addListenersToDataSource(ff4Var);
         }
         return this.streamLoadOperation;
     }
 
-    private void maybeAddListenerToDataSource(n83 n83Var, v7c v7cVar) {
+    private void maybeAddListenerToDataSource(n83 n83Var, y7c y7cVar) {
         if (n83Var != null) {
-            n83Var.addTransferListener(v7cVar);
+            n83Var.addTransferListener(y7cVar);
         }
     }
 
     @Override
-    public void addTransferListener(v7c v7cVar) {
-        this.baseDataSource.addTransferListener(v7cVar);
-        this.transferListeners.add(v7cVar);
-        maybeAddListenerToDataSource(this.fileDataSource, v7cVar);
-        maybeAddListenerToDataSource(this.assetDataSource, v7cVar);
-        maybeAddListenerToDataSource(this.contentDataSource, v7cVar);
-        maybeAddListenerToDataSource(this.rtmpDataSource, v7cVar);
-        maybeAddListenerToDataSource(this.dataSchemeDataSource, v7cVar);
-        maybeAddListenerToDataSource(this.rawResourceDataSource, v7cVar);
+    public void addTransferListener(y7c y7cVar) {
+        this.baseDataSource.addTransferListener(y7cVar);
+        this.transferListeners.add(y7cVar);
+        maybeAddListenerToDataSource(this.fileDataSource, y7cVar);
+        maybeAddListenerToDataSource(this.assetDataSource, y7cVar);
+        maybeAddListenerToDataSource(this.contentDataSource, y7cVar);
+        maybeAddListenerToDataSource(this.rtmpDataSource, y7cVar);
+        maybeAddListenerToDataSource(this.dataSchemeDataSource, y7cVar);
+        maybeAddListenerToDataSource(this.rawResourceDataSource, y7cVar);
     }
 
     @Override
@@ -188,7 +188,7 @@ public final class ExtendedDefaultDataSource implements n83 {
         } else {
             z = false;
         }
-        u1f.p(z);
+        x1f.p(z);
         Uri uri = t83Var.a;
         if ("mtproto".equals(uri.getScheme())) {
             uri = this.mtprotoUris.get(Long.parseLong(t83Var.a.toString().substring(8)));
@@ -197,7 +197,7 @@ public final class ExtendedDefaultDataSource implements n83 {
             t83Var = a.a();
         }
         String scheme = uri.getScheme();
-        String str = ghc.a;
+        String str = jhc.a;
         String scheme2 = uri.getScheme();
         if (!TextUtils.isEmpty(scheme2) && !Objects.equals(scheme2, "file")) {
             if ("tg".equals(scheme)) {
@@ -246,7 +246,7 @@ public final class ExtendedDefaultDataSource implements n83 {
     }
 
     public ExtendedDefaultDataSource(Context context, String str, int i, int i2, boolean z) {
-        this(context, new vc3(str, i, i2, z, new zo4()), (LongSparseArray<Uri>) null);
+        this(context, new vc3(str, i, i2, z, new ap4()), (LongSparseArray<Uri>) null);
     }
 
     public ExtendedDefaultDataSource(Context context, String str, boolean z) {
@@ -254,11 +254,11 @@ public final class ExtendedDefaultDataSource implements n83 {
     }
 
     @Deprecated
-    public ExtendedDefaultDataSource(Context context, v7c v7cVar, n83 n83Var, LongSparseArray<Uri> longSparseArray) {
+    public ExtendedDefaultDataSource(Context context, y7c y7cVar, n83 n83Var, LongSparseArray<Uri> longSparseArray) {
         this(context, n83Var, longSparseArray);
-        if (v7cVar != null) {
-            this.transferListeners.add(v7cVar);
-            n83Var.addTransferListener(v7cVar);
+        if (y7cVar != null) {
+            this.transferListeners.add(y7cVar);
+            n83Var.addTransferListener(y7cVar);
         }
     }
 }

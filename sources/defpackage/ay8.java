@@ -1,31 +1,29 @@
 package defpackage;
-public final class ay8 implements Runnable {
-    public final byte a;
-    public final py8 b;
-    public final int c;
+public final class ay8 implements z94, mhc {
+    public final bla a;
 
-    public ay8(py8 py8Var, int i, byte b) {
-        this.a = b;
-        this.b = py8Var;
-        this.c = i;
+    public ay8(bla blaVar) {
+        this.a = blaVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        py8 py8Var = this.b;
-        switch (b) {
-            case 0:
-                py8Var.f.scrollBy(0, i);
-                return;
-            default:
-                va vaVar = py8Var.f;
-                if (vaVar != null) {
-                    vaVar.setSpanCount(i);
-                    return;
-                }
-                return;
+    public final Object g(Integer num, Object obj) {
+        Integer num2 = (Integer) obj;
+        bla blaVar = this.a;
+        blaVar.i();
+        if (num.intValue() == -1) {
+            blaVar.h(new by8(blaVar, (byte) 1), null);
+            return Boolean.TRUE;
         }
+        return Boolean.FALSE;
+    }
+
+    @Override
+    public final void v(int i, float f, float f2, aa4 aa4Var) {
+        this.a.l();
+    }
+
+    @Override
+    public final void D(float f, int i) {
     }
 }

@@ -80,10 +80,10 @@ public final class g20 extends FrameLayout {
             RectF rectF = this.a;
             if (!z && f2 != 1.0f) {
                 f3 = 20.0f;
-                zsb.s0.setColor(zsb.v0(zsb.h5, s20Var.H0));
+                ctb.s0.setColor(ctb.v0(ctb.h5, s20Var.H0));
                 f4 = 4.0f;
                 rectF.set(s20Var.s0, s20Var.r0 + i4, getMeasuredWidth() - s20Var.s0, gl.M(24.0f) + s20Var.r0 + i4);
-                canvas.drawRoundRect(rectF, gl.M(12.0f) * f2, gl.M(12.0f) * f2, zsb.s0);
+                canvas.drawRoundRect(rectF, gl.M(12.0f) * f2, gl.M(12.0f) * f2, ctb.s0);
             } else {
                 f3 = 20.0f;
                 f4 = 4.0f;
@@ -91,16 +91,16 @@ public final class g20 extends FrameLayout {
             if (!z && f2 != 0.0f) {
                 int M5 = gl.M(36.0f);
                 rectF.set((getMeasuredWidth() - M5) / 2, i5, (getMeasuredWidth() + M5) / 2, gl.M(f4) + i5);
-                int v0 = zsb.v0(zsb.zj, s20Var.H0);
+                int v0 = ctb.v0(ctb.zj, s20Var.H0);
                 int alpha = Color.alpha(v0);
-                zsb.s0.setColor(v0);
-                zsb.s0.setAlpha((int) (alpha * 1.0f * f2));
-                canvas.drawRoundRect(rectF, gl.M(2.0f), gl.M(2.0f), zsb.s0);
+                ctb.s0.setColor(v0);
+                ctb.s0.setAlpha((int) (alpha * 1.0f * f2));
+                canvas.drawRoundRect(rectF, gl.M(2.0f), gl.M(2.0f), ctb.s0);
             }
             if (z) {
                 h20Var.setVisibility(0);
                 int i6 = (i4 - gl.m) - s20Var.r0;
-                float max = Math.max(0.0f, nf4.A(1.0f, s20Var.G2, gl.M(6.0f), gl.M(f3) + i6) - h20Var.getTop());
+                float max = Math.max(0.0f, of4.A(1.0f, s20Var.G2, gl.M(6.0f), gl.M(f3) + i6) - h20Var.getTop());
                 h20Var.setTranslationY(max);
                 s20Var.j1.setTranslationY(max);
             }

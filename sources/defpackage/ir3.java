@@ -1,52 +1,39 @@
 package defpackage;
 
-import android.net.Uri;
-public final class ir3 implements phc {
+import java.io.File;
+import org.telegram.messenger.MediaController;
+public final class ir3 implements Runnable {
     public final byte a;
-    public final mr3 b;
+    public final nr3 b;
+    public final File c;
 
-    public ir3(mr3 mr3Var, byte b) {
+    public ir3(nr3 nr3Var, File file, byte b) {
         this.a = b;
-        this.b = mr3Var;
+        this.b = nr3Var;
+        this.c = file;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
         byte b = this.a;
-        mr3 mr3Var = this.b;
+        File file = this.c;
+        nr3 nr3Var = this.b;
         switch (b) {
             case 0:
-                Float f = (Float) obj;
-                lr3 lr3Var = mr3Var.n;
-                if (lr3Var != null) {
-                    lr3Var.setProgress(f.floatValue());
+                if (nr3Var.c && nr3Var.r != null) {
+                    MediaController.g0(file.getAbsolutePath(), nr3Var.getContext(), 1, null, null, new jr3(nr3Var, (byte) 1));
                     return;
                 }
                 return;
             case 1:
-                Uri uri = (Uri) obj;
-                if (mr3Var.c && mr3Var.r != null) {
-                    mr3Var.n.b(2131624056, 3500, ue6.N0("VideoSavedHint"));
-                    mr3Var.c = false;
-                    mr3Var.d();
-                    mr3Var.w = uri;
+                nr3Var.r.c(file);
+                if (nr3Var.c && nr3Var.r != null) {
+                    gl.d3(new ir3(nr3Var, file, (byte) 2));
                     return;
                 }
                 return;
             default:
-                Uri uri2 = (Uri) obj;
-                mr3Var.c = false;
-                mr3Var.d();
-                lr3 lr3Var2 = mr3Var.n;
-                if (lr3Var2 != null) {
-                    lr3Var2.a();
-                    mr3Var.n = null;
-                }
-                lr3 lr3Var3 = new lr3(mr3Var.getContext());
-                mr3Var.n = lr3Var3;
-                lr3Var3.b(2131624056, 2500, ue6.N0("PhotoSavedHint"));
-                mr3Var.b.addView(mr3Var.n);
-                mr3Var.w = uri2;
+                MediaController.g0(file.getAbsolutePath(), nr3Var.getContext(), 0, null, null, new jr3(nr3Var, (byte) 2));
                 return;
         }
     }

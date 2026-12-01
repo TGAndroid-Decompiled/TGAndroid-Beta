@@ -7,7 +7,7 @@ import android.view.View;
 import android.view.ViewPropertyAnimator;
 import android.view.animation.DecelerateInterpolator;
 import java.util.ArrayList;
-public final class xi3 extends yqa {
+public final class xi3 extends bra {
     public static final DecelerateInterpolator F = new DecelerateInterpolator();
     public boolean A;
     public int B;
@@ -39,28 +39,28 @@ public final class xi3 extends yqa {
         }
     }
 
-    public final void B(ArrayList arrayList, vc9 vc9Var) {
+    public final void B(ArrayList arrayList, yc9 yc9Var) {
         for (int size = arrayList.size() - 1; size >= 0; size--) {
             cm3 cm3Var = (cm3) arrayList.get(size);
-            if (C(cm3Var, vc9Var) && cm3Var.a == null && cm3Var.b == null) {
+            if (C(cm3Var, yc9Var) && cm3Var.a == null && cm3Var.b == null) {
                 arrayList.remove(cm3Var);
             }
         }
     }
 
-    public final boolean C(cm3 cm3Var, vc9 vc9Var) {
-        if (cm3Var.b == vc9Var) {
+    public final boolean C(cm3 cm3Var, yc9 yc9Var) {
+        if (cm3Var.b == yc9Var) {
             cm3Var.b = null;
-        } else if (cm3Var.a == vc9Var) {
+        } else if (cm3Var.a == yc9Var) {
             cm3Var.a = null;
         } else {
             return false;
         }
-        View view = vc9Var.a;
+        View view = yc9Var.a;
         view.setAlpha(1.0f);
         view.setTranslationX(0.0f);
         view.setTranslationY(0.0f);
-        d(vc9Var);
+        d(yc9Var);
         return true;
     }
 
@@ -71,14 +71,14 @@ public final class xi3 extends yqa {
         this.A = false;
     }
 
-    public final void E(vc9 vc9Var) {
-        vc9Var.a.animate().setInterpolator(F);
-        f(vc9Var);
+    public final void E(yc9 yc9Var) {
+        yc9Var.a.animate().setInterpolator(F);
+        f(yc9Var);
     }
 
     @Override
-    public final void f(vc9 vc9Var) {
-        View view = vc9Var.a;
+    public final void f(yc9 yc9Var) {
+        View view = yc9Var.a;
         view.animate().cancel();
         ArrayList arrayList = this.q;
         int size = arrayList.size();
@@ -86,34 +86,34 @@ public final class xi3 extends yqa {
             size--;
             if (size < 0) {
                 break;
-            } else if (((dm3) arrayList.get(size)).a == vc9Var) {
+            } else if (((dm3) arrayList.get(size)).a == yc9Var) {
                 view.setTranslationY(0.0f);
                 view.setTranslationX(0.0f);
-                v(vc9Var);
+                v(yc9Var);
                 arrayList.remove(size);
             }
         }
-        B(this.r, vc9Var);
-        if (this.o.remove(vc9Var)) {
+        B(this.r, yc9Var);
+        if (this.o.remove(yc9Var)) {
             if (view instanceof tg3) {
                 ((tg3) view).setClipProgress(0.0f);
             } else {
                 view.setAlpha(1.0f);
             }
-            d(vc9Var);
+            d(yc9Var);
         }
-        if (this.p.remove(vc9Var)) {
+        if (this.p.remove(yc9Var)) {
             if (view instanceof tg3) {
                 ((tg3) view).setClipProgress(0.0f);
             } else {
                 view.setAlpha(1.0f);
             }
-            u(vc9Var);
+            u(yc9Var);
         }
         ArrayList arrayList2 = this.u;
         for (int size2 = arrayList2.size() - 1; size2 >= 0; size2--) {
             ArrayList arrayList3 = (ArrayList) arrayList2.get(size2);
-            B(arrayList3, vc9Var);
+            B(arrayList3, yc9Var);
             if (arrayList3.isEmpty()) {
                 arrayList2.remove(size2);
             }
@@ -125,10 +125,10 @@ public final class xi3 extends yqa {
             while (true) {
                 if (size4 < 0) {
                     break;
-                } else if (((dm3) arrayList5.get(size4)).a == vc9Var) {
+                } else if (((dm3) arrayList5.get(size4)).a == yc9Var) {
                     view.setTranslationY(0.0f);
                     view.setTranslationX(0.0f);
-                    v(vc9Var);
+                    v(yc9Var);
                     arrayList5.remove(size4);
                     if (arrayList5.isEmpty()) {
                         arrayList4.remove(size3);
@@ -141,22 +141,22 @@ public final class xi3 extends yqa {
         ArrayList arrayList6 = this.s;
         for (int size5 = arrayList6.size() - 1; size5 >= 0; size5--) {
             ArrayList arrayList7 = (ArrayList) arrayList6.get(size5);
-            if (arrayList7.remove(vc9Var)) {
+            if (arrayList7.remove(yc9Var)) {
                 if (view instanceof tg3) {
                     ((tg3) view).setClipProgress(1.0f);
                 } else {
                     view.setAlpha(1.0f);
                 }
-                u(vc9Var);
+                u(yc9Var);
                 if (arrayList7.isEmpty()) {
                     arrayList6.remove(size5);
                 }
             }
         }
-        this.x.remove(vc9Var);
-        this.v.remove(vc9Var);
-        this.y.remove(vc9Var);
-        this.w.remove(vc9Var);
+        this.x.remove(yc9Var);
+        this.v.remove(yc9Var);
+        this.y.remove(yc9Var);
+        this.w.remove(yc9Var);
         A();
     }
 
@@ -178,11 +178,11 @@ public final class xi3 extends yqa {
         }
         ArrayList arrayList2 = this.o;
         for (int size2 = arrayList2.size() - 1; size2 >= 0; size2--) {
-            vc9 vc9Var = (vc9) arrayList2.get(size2);
-            View view2 = vc9Var.a;
+            yc9 yc9Var = (yc9) arrayList2.get(size2);
+            View view2 = yc9Var.a;
             view2.setTranslationY(0.0f);
             view2.setTranslationX(0.0f);
-            d(vc9Var);
+            d(yc9Var);
             arrayList2.remove(size2);
         }
         ArrayList arrayList3 = this.p;
@@ -192,26 +192,26 @@ public final class xi3 extends yqa {
             if (size3 < 0) {
                 break;
             }
-            vc9 vc9Var2 = (vc9) arrayList3.get(size3);
-            View view3 = vc9Var2.a;
+            yc9 yc9Var2 = (yc9) arrayList3.get(size3);
+            View view3 = yc9Var2.a;
             if (view3 instanceof tg3) {
                 ((tg3) view3).setClipProgress(0.0f);
             } else {
                 view3.setAlpha(1.0f);
             }
-            u(vc9Var2);
+            u(yc9Var2);
             arrayList3.remove(size3);
         }
         ArrayList arrayList4 = this.r;
         for (int size4 = arrayList4.size() - 1; size4 >= 0; size4--) {
             cm3 cm3Var = (cm3) arrayList4.get(size4);
-            vc9 vc9Var3 = cm3Var.a;
-            if (vc9Var3 != null) {
-                C(cm3Var, vc9Var3);
+            yc9 yc9Var3 = cm3Var.a;
+            if (yc9Var3 != null) {
+                C(cm3Var, yc9Var3);
             }
-            vc9 vc9Var4 = cm3Var.b;
-            if (vc9Var4 != null) {
-                C(cm3Var, vc9Var4);
+            yc9 yc9Var4 = cm3Var.b;
+            if (yc9Var4 != null) {
+                C(cm3Var, yc9Var4);
             }
         }
         arrayList4.clear();
@@ -237,14 +237,14 @@ public final class xi3 extends yqa {
         for (int size7 = arrayList7.size() - 1; size7 >= 0; size7--) {
             ArrayList arrayList8 = (ArrayList) arrayList7.get(size7);
             for (int size8 = arrayList8.size() - 1; size8 >= 0; size8--) {
-                vc9 vc9Var5 = (vc9) arrayList8.get(size8);
-                View view5 = vc9Var5.a;
+                yc9 yc9Var5 = (yc9) arrayList8.get(size8);
+                View view5 = yc9Var5.a;
                 if (view5 instanceof tg3) {
                     ((tg3) view5).setClipProgress(0.0f);
                 } else {
                     view5.setAlpha(1.0f);
                 }
-                u(vc9Var5);
+                u(yc9Var5);
                 arrayList8.remove(size8);
                 if (arrayList8.isEmpty()) {
                     arrayList7.remove(arrayList8);
@@ -256,13 +256,13 @@ public final class xi3 extends yqa {
             ArrayList arrayList10 = (ArrayList) arrayList9.get(size9);
             for (int size10 = arrayList10.size() - 1; size10 >= 0; size10--) {
                 cm3 cm3Var2 = (cm3) arrayList10.get(size10);
-                vc9 vc9Var6 = cm3Var2.a;
-                if (vc9Var6 != null) {
-                    C(cm3Var2, vc9Var6);
+                yc9 yc9Var6 = cm3Var2.a;
+                if (yc9Var6 != null) {
+                    C(cm3Var2, yc9Var6);
                 }
-                vc9 vc9Var7 = cm3Var2.b;
-                if (vc9Var7 != null) {
-                    C(cm3Var2, vc9Var7);
+                yc9 yc9Var7 = cm3Var2.b;
+                if (yc9Var7 != null) {
+                    C(cm3Var2, yc9Var7);
                 }
                 if (arrayList10.isEmpty()) {
                     arrayList9.remove(arrayList10);
@@ -315,9 +315,9 @@ public final class xi3 extends yqa {
         while (i2 < size) {
             Object obj = arrayList2.get(i2);
             i2++;
-            vc9 vc9Var = (vc9) obj;
-            View view = vc9Var.a;
-            this.x.add(vc9Var);
+            yc9 yc9Var = (yc9) obj;
+            View view = yc9Var.a;
+            this.x.add(yc9Var);
             if ((view instanceof tg3) && !this.A) {
                 tg3 tg3Var = (tg3) view;
                 tg3 tg3Var2 = this.z;
@@ -341,7 +341,7 @@ public final class xi3 extends yqa {
                     tg3Var.setOutlineProvider(null);
                     ObjectAnimator duration = ObjectAnimator.ofFloat(tg3Var, rn.h, 1.0f).setDuration(180L);
                     duration.setInterpolator(decelerateInterpolator);
-                    duration.addListener(new am3(this, vc9Var, tg3Var, (byte) 0));
+                    duration.addListener(new am3(this, yc9Var, tg3Var, (byte) 0));
                     duration.start();
                     j2 = j;
                 } else {
@@ -349,7 +349,7 @@ public final class xi3 extends yqa {
                     j2 = j;
                     ObjectAnimator duration2 = ObjectAnimator.ofFloat(tg3Var, View.ALPHA, 1.0f).setDuration(180L);
                     duration2.setInterpolator(decelerateInterpolator);
-                    duration2.addListener(new am3(this, vc9Var, tg3Var, (byte) 1));
+                    duration2.addListener(new am3(this, yc9Var, tg3Var, (byte) 1));
                     duration2.start();
                 }
             } else {
@@ -357,7 +357,7 @@ public final class xi3 extends yqa {
                 i = size;
                 j2 = j;
                 ViewPropertyAnimator animate = view.animate();
-                animate.setDuration(180L).setStartDelay(0L).alpha(0.0f).setListener(new bm3(this, vc9Var, animate, view)).start();
+                animate.setDuration(180L).setStartDelay(0L).alpha(0.0f).setListener(new bm3(this, yc9Var, animate, view)).start();
             }
             arrayList2 = arrayList;
             size = i;
@@ -391,12 +391,12 @@ public final class xi3 extends yqa {
                                     Object obj2 = arrayList7.get(i4);
                                     i4++;
                                     dm3 dm3Var = (dm3) obj2;
-                                    vc9 vc9Var2 = dm3Var.a;
+                                    yc9 yc9Var2 = dm3Var.a;
                                     int i5 = dm3Var.b;
                                     int i6 = dm3Var.c;
                                     int i7 = dm3Var.d;
                                     int i8 = dm3Var.e;
-                                    View view2 = vc9Var2.a;
+                                    View view2 = yc9Var2.a;
                                     int i9 = i7 - i5;
                                     int i10 = i8 - i6;
                                     if (i9 != 0) {
@@ -426,8 +426,8 @@ public final class xi3 extends yqa {
                                         }
                                     }
                                     ViewPropertyAnimator animate2 = view2.animate();
-                                    xi3Var.w.add(vc9Var2);
-                                    animate2.setDuration(180L).setStartDelay(0L).setListener(new bd3(xi3Var, vc9Var2, i9, view2, i10, animate2, (byte) 1)).start();
+                                    xi3Var.w.add(yc9Var2);
+                                    animate2.setDuration(180L).setStartDelay(0L).setListener(new bd3(xi3Var, yc9Var2, i9, view2, i10, animate2, (byte) 1)).start();
                                 } else {
                                     arrayList7.clear();
                                     xi3Var.t.remove(arrayList7);
@@ -444,17 +444,17 @@ public final class xi3 extends yqa {
                                     i12++;
                                     cm3 cm3Var = (cm3) obj3;
                                     ArrayList arrayList8 = xi3Var2.y;
-                                    vc9 vc9Var3 = cm3Var.a;
-                                    vc9 vc9Var4 = cm3Var.b;
-                                    if (vc9Var3 != null && vc9Var4 != null) {
+                                    yc9 yc9Var3 = cm3Var.a;
+                                    yc9 yc9Var4 = cm3Var.b;
+                                    if (yc9Var3 != null && yc9Var4 != null) {
                                         AnimatorSet animatorSet = new AnimatorSet();
                                         animatorSet.setDuration(j4);
-                                        View view3 = vc9Var3.a;
+                                        View view3 = yc9Var3.a;
                                         Property property = View.ALPHA;
-                                        animatorSet.playTogether(ObjectAnimator.ofFloat(view3, property, 0.0f), ObjectAnimator.ofFloat(vc9Var4.a, property, 1.0f));
+                                        animatorSet.playTogether(ObjectAnimator.ofFloat(view3, property, 0.0f), ObjectAnimator.ofFloat(yc9Var4.a, property, 1.0f));
                                         arrayList8.add(cm3Var.a);
                                         arrayList8.add(cm3Var.b);
-                                        animatorSet.addListener(new o12(xi3Var2, cm3Var, vc9Var3, animatorSet, (byte) 2));
+                                        animatorSet.addListener(new o12(xi3Var2, cm3Var, yc9Var3, animatorSet, (byte) 2));
                                         animatorSet.start();
                                     }
                                     j4 = 180;
@@ -495,12 +495,12 @@ public final class xi3 extends yqa {
                                     Object obj2 = arrayList72.get(i4);
                                     i4++;
                                     dm3 dm3Var = (dm3) obj2;
-                                    vc9 vc9Var2 = dm3Var.a;
+                                    yc9 yc9Var2 = dm3Var.a;
                                     int i5 = dm3Var.b;
                                     int i6 = dm3Var.c;
                                     int i7 = dm3Var.d;
                                     int i8 = dm3Var.e;
-                                    View view2 = vc9Var2.a;
+                                    View view2 = yc9Var2.a;
                                     int i9 = i7 - i5;
                                     int i10 = i8 - i6;
                                     if (i9 != 0) {
@@ -530,8 +530,8 @@ public final class xi3 extends yqa {
                                         }
                                     }
                                     ViewPropertyAnimator animate2 = view2.animate();
-                                    xi3Var.w.add(vc9Var2);
-                                    animate2.setDuration(180L).setStartDelay(0L).setListener(new bd3(xi3Var, vc9Var2, i9, view2, i10, animate2, (byte) 1)).start();
+                                    xi3Var.w.add(yc9Var2);
+                                    animate2.setDuration(180L).setStartDelay(0L).setListener(new bd3(xi3Var, yc9Var2, i9, view2, i10, animate2, (byte) 1)).start();
                                 } else {
                                     arrayList72.clear();
                                     xi3Var.t.remove(arrayList72);
@@ -548,17 +548,17 @@ public final class xi3 extends yqa {
                                     i12++;
                                     cm3 cm3Var = (cm3) obj3;
                                     ArrayList arrayList8 = xi3Var2.y;
-                                    vc9 vc9Var3 = cm3Var.a;
-                                    vc9 vc9Var4 = cm3Var.b;
-                                    if (vc9Var3 != null && vc9Var4 != null) {
+                                    yc9 yc9Var3 = cm3Var.a;
+                                    yc9 yc9Var4 = cm3Var.b;
+                                    if (yc9Var3 != null && yc9Var4 != null) {
                                         AnimatorSet animatorSet = new AnimatorSet();
                                         animatorSet.setDuration(j4);
-                                        View view3 = vc9Var3.a;
+                                        View view3 = yc9Var3.a;
                                         Property property = View.ALPHA;
-                                        animatorSet.playTogether(ObjectAnimator.ofFloat(view3, property, 0.0f), ObjectAnimator.ofFloat(vc9Var4.a, property, 1.0f));
+                                        animatorSet.playTogether(ObjectAnimator.ofFloat(view3, property, 0.0f), ObjectAnimator.ofFloat(yc9Var4.a, property, 1.0f));
                                         arrayList8.add(cm3Var.a);
                                         arrayList8.add(cm3Var.b);
-                                        animatorSet.addListener(new o12(xi3Var2, cm3Var, vc9Var3, animatorSet, (byte) 2));
+                                        animatorSet.addListener(new o12(xi3Var2, cm3Var, yc9Var3, animatorSet, (byte) 2));
                                         animatorSet.start();
                                     }
                                     j4 = 180;
@@ -596,11 +596,11 @@ public final class xi3 extends yqa {
                         if (i4 < size2) {
                             Object obj2 = arrayList9.get(i4);
                             i4++;
-                            vc9 vc9Var2 = (vc9) obj2;
-                            View view2 = vc9Var2.a;
-                            xi3Var.v.add(vc9Var2);
+                            yc9 yc9Var2 = (yc9) obj2;
+                            View view2 = yc9Var2.a;
+                            xi3Var.v.add(yc9Var2);
                             ViewPropertyAnimator animate2 = view2.animate();
-                            animate2.alpha(1.0f).setDuration(180L).setStartDelay(j4).setListener(new bm3(xi3Var, vc9Var2, view2, animate2)).start();
+                            animate2.alpha(1.0f).setDuration(180L).setStartDelay(j4).setListener(new bm3(xi3Var, yc9Var2, view2, animate2)).start();
                         } else {
                             arrayList9.clear();
                             xi3Var.s.remove(arrayList9);
@@ -614,37 +614,37 @@ public final class xi3 extends yqa {
     }
 
     @Override
-    public final void p(vc9 vc9Var) {
-        E(vc9Var);
-        View view = vc9Var.a;
+    public final void p(yc9 yc9Var) {
+        E(yc9Var);
+        View view = yc9Var.a;
         if (!(view instanceof tg3)) {
             view.setAlpha(0.0f);
         }
         ArrayList arrayList = this.p;
-        arrayList.add(vc9Var);
+        arrayList.add(yc9Var);
         if (arrayList.size() > 2) {
             for (int i = 0; i < arrayList.size(); i++) {
-                ((vc9) arrayList.get(i)).a.setAlpha(0.0f);
-                if (((vc9) arrayList.get(i)).a instanceof tg3) {
-                    ((tg3) ((vc9) arrayList.get(i)).a).setMoving(true);
+                ((yc9) arrayList.get(i)).a.setAlpha(0.0f);
+                if (((yc9) arrayList.get(i)).a instanceof tg3) {
+                    ((tg3) ((yc9) arrayList.get(i)).a).setMoving(true);
                 }
             }
         }
     }
 
     @Override
-    public final boolean q(vc9 vc9Var, vc9 vc9Var2, z49 z49Var, int i, int i2, int i3, int i4) {
-        View view = vc9Var.a;
+    public final boolean q(yc9 yc9Var, yc9 yc9Var2, c59 c59Var, int i, int i2, int i3, int i4) {
+        View view = yc9Var.a;
         if (view instanceof tg3) {
-            E(vc9Var);
-            E(vc9Var2);
-            View view2 = vc9Var2.a;
+            E(yc9Var);
+            E(yc9Var2);
+            View view2 = yc9Var2.a;
             view.setAlpha(1.0f);
             view2.setAlpha(0.0f);
             view2.setTranslationX(0.0f);
             ?? obj = new Object();
-            obj.a = vc9Var;
-            obj.b = vc9Var2;
+            obj.a = yc9Var;
+            obj.b = yc9Var2;
             obj.c = i;
             obj.d = i2;
             obj.e = i3;
@@ -656,17 +656,17 @@ public final class xi3 extends yqa {
     }
 
     @Override
-    public final boolean r(vc9 vc9Var, z49 z49Var, int i, int i2, int i3, int i4) {
-        View view = vc9Var.a;
+    public final boolean r(yc9 yc9Var, c59 c59Var, int i, int i2, int i3, int i4) {
+        View view = yc9Var.a;
         int translationX = i + ((int) view.getTranslationX());
-        View view2 = vc9Var.a;
+        View view2 = yc9Var.a;
         int translationY = i2 + ((int) view2.getTranslationY());
-        E(vc9Var);
+        E(yc9Var);
         int i5 = i3 - translationX;
         int i6 = i4 - translationY;
         if (i5 == 0) {
             if (i6 == 0) {
-                v(vc9Var);
+                v(yc9Var);
                 return false;
             }
         } else {
@@ -681,7 +681,7 @@ public final class xi3 extends yqa {
             ((il3) view2).a = true;
         }
         ?? obj = new Object();
-        obj.a = vc9Var;
+        obj.a = yc9Var;
         obj.b = translationX;
         obj.c = translationY;
         obj.d = i3;
@@ -691,9 +691,9 @@ public final class xi3 extends yqa {
     }
 
     @Override
-    public final void s(vc9 vc9Var, z49 z49Var) {
-        E(vc9Var);
-        this.o.add(vc9Var);
+    public final void s(yc9 yc9Var, c59 c59Var) {
+        E(yc9Var);
+        this.o.add(yc9Var);
         if (!this.A) {
             tg3 tg3Var = null;
             int i = 0;
@@ -708,7 +708,7 @@ public final class xi3 extends yqa {
                 }
                 i++;
             }
-            if (vc9Var.a == tg3Var) {
+            if (yc9Var.a == tg3Var) {
                 this.z = tg3Var;
             }
         }
@@ -734,7 +734,7 @@ public final class xi3 extends yqa {
 
     public final void z(ArrayList arrayList) {
         for (int size = arrayList.size() - 1; size >= 0; size--) {
-            ((vc9) arrayList.get(size)).a.animate().cancel();
+            ((yc9) arrayList.get(size)).a.animate().cancel();
         }
     }
 }

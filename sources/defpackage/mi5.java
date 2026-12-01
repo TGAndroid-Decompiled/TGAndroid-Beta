@@ -1,137 +1,252 @@
 package defpackage;
 
+import android.animation.ObjectAnimator;
 import android.content.Context;
+import android.os.Build;
+import android.text.TextUtils;
 import android.view.View;
+import android.view.ViewPropertyAnimator;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
-public final class mi5 extends nec {
-    public boolean e;
+import java.util.WeakHashMap;
+public class mi5 extends FrameLayout {
+    public int a;
+    public final byte b;
+    public final byte c;
+    public final TextView d;
+    public final hn e;
+    public final dra f;
+    public int h;
+    public final boolean n;
 
-    @Override
-    public final void Y(ArrayList arrayList, lec lecVar) {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        jqa jqaVar = (jqa) hnd.j.a();
-        iqa iqaVar = (iqa) hnd.k.a();
-        arrayList.add(cdc.u(ue6.M0(2131749086, null)));
-        cdc x = cdc.x(11, ue6.M0(2131749085, null));
-        boolean z4 = false;
-        if (jqaVar == jqa.b) {
-            z = true;
-        } else {
-            z = false;
-        }
-        x.L(z);
-        arrayList.add(x);
-        cdc x2 = cdc.x(10, ue6.M0(2131749084, null));
-        if (jqaVar == jqa.a) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        x2.L(z2);
-        arrayList.add(x2);
-        arrayList.add(cdc.C(ue6.M0(2131749083, null)));
-        arrayList.add(cdc.u(ue6.M0(2131749079, null)));
-        cdc x3 = cdc.x(20, ue6.M0(2131749078, null));
-        if (iqaVar == iqa.a) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        x3.L(z3);
-        arrayList.add(x3);
-        cdc x4 = cdc.x(21, ue6.M0(2131749077, null));
-        if (iqaVar == iqa.b) {
-            z4 = true;
-        }
-        x4.L(z4);
-        arrayList.add(x4);
-        arrayList.add(cdc.C(null));
-        arrayList.add(cdc.u(ue6.M0(2131749082, null)));
-        cdc i = cdc.i(30, ue6.M0(2131749081, null));
-        i.L(this.e);
-        arrayList.add(i);
-        arrayList.add(cdc.C(ue6.M0(2131749080, null)));
-    }
-
-    @Override
-    public final CharSequence Z() {
-        return ue6.M0(2131749076, null);
-    }
-
-    @Override
-    public final void a0(cdc cdcVar, View view) {
-        jqa jqaVar;
-        iqa iqaVar;
-        int i = cdcVar.d;
-        if (i != 10 && i != 11) {
-            if (i != 20 && i != 21) {
-                if (i != 30) {
-                    return;
-                }
-                this.e = !this.e;
-                this.simpleActionBar.getDoneButton().a(this.e, true);
+    public mi5(Context context, int i, int i2, int i3, int i4, boolean z, boolean z2, ysb ysbVar) {
+        super(context);
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        int i9;
+        this.h = 40;
+        this.b = i2;
+        this.c = i4;
+        this.n = z2;
+        if (z2) {
+            hn hnVar = new hn(getContext(), false, false, false);
+            this.e = hnVar;
+            hnVar.setTextSize(gl.M(14.0f));
+            hnVar.setTypeface(gl.o());
+            if (ve6.a0) {
+                i8 = 5;
             } else {
-                if (i == 21) {
-                    iqaVar = iqa.b;
-                } else {
-                    iqaVar = iqa.a;
-                }
-                hnd.k.b(iqaVar);
-                c0();
+                i8 = 3;
             }
-        } else {
-            if (i == 10) {
-                jqaVar = jqa.a;
+            hnVar.setGravity(i8 | 16);
+            aub.U(hnVar, i, ysbVar);
+            hnVar.setTag(Integer.valueOf(i));
+            hnVar.getDrawable().r(true, false);
+            float f = this.h - i3;
+            if (ve6.a0) {
+                i9 = 5;
             } else {
-                jqaVar = jqa.b;
+                i9 = 3;
             }
-            hnd.j.b(jqaVar);
-            c0();
+            int i10 = i9 | 48;
+            float f2 = i2;
+            addView(hnVar, uxe.d(-1, f, i10, f2, i3, f2, z ? 0.0f : i4));
+        } else {
+            TextView textView = new TextView(getContext());
+            this.d = textView;
+            et2.s(textView, 1, 14.0f);
+            textView.setEllipsize(TextUtils.TruncateAt.END);
+            if (ve6.a0) {
+                i5 = 5;
+            } else {
+                i5 = 3;
+            }
+            textView.setGravity(i5 | 16);
+            textView.setMinHeight(gl.M(this.h - i3));
+            aub.X(textView, i, ysbVar);
+            textView.setTag(Integer.valueOf(i));
+            if (ve6.a0) {
+                i6 = 5;
+            } else {
+                i6 = 3;
+            }
+            int i11 = i6 | 48;
+            float f3 = i2;
+            addView(textView, uxe.d(-1, -1.0f, i11, f3, i3, f3, z ? 0.0f : i4));
         }
-        this.a.g3.O(true);
-    }
-
-    @Override
-    public final boolean b0(cdc cdcVar, View view) {
-        return false;
-    }
-
-    public final void c0() {
-        hqa hqaVar = this.simpleActionBar;
-        kqa kqaVar = hqaVar.n;
-        if (kqaVar != null) {
-            hqaVar.removeView(kqaVar);
-            hqaVar.n = null;
-            hqaVar.r();
-            hqaVar.requestLayout();
+        if (z) {
+            dra draVar = new dra(getContext());
+            this.f = draVar;
+            draVar.setTextSize(13);
+            if (ve6.a0) {
+                i7 = 3;
+            } else {
+                i7 = 5;
+            }
+            draVar.setGravity(i7 | 48);
+            float f4 = i2;
+            addView(draVar, uxe.d(-1, -1.0f, (ve6.a0 ? 3 : 5) | 48, f4, 21.0f, f4, i4));
         }
-        this.simpleActionBar.C(1, ue6.M0(2131745666, null), null, null).a(this.e, false);
+        WeakHashMap weakHashMap = lmc.a;
+        new zlc(2131296686, Boolean.class, 0, 28, (byte) 2).a(this, Boolean.TRUE);
+    }
+
+    public final void a(ArrayList arrayList, boolean z) {
+        float f = 0.5f;
+        TextView textView = this.d;
+        if (arrayList != null) {
+            if (z) {
+                f = 1.0f;
+            }
+            arrayList.add(ObjectAnimator.ofFloat(textView, View.ALPHA, f));
+            return;
+        }
+        if (z) {
+            f = 1.0f;
+        }
+        textView.setAlpha(f);
+    }
+
+    public final void b(boolean z) {
+        float f;
+        super.setEnabled(z);
+        ViewPropertyAnimator animate = this.d.animate();
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.5f;
+        }
+        animate.alpha(f).start();
+    }
+
+    public final void c(CharSequence charSequence, boolean z) {
+        boolean z2 = ve6.a0;
+        int i = 3;
+        if (this.n) {
+            if (z2) {
+                i = 5;
+            }
+            hn hnVar = this.e;
+            hnVar.setGravity(i | 16);
+            hnVar.c(charSequence, z, true);
+            return;
+        }
+        if (z2) {
+            i = 5;
+        }
+        TextView textView = this.d;
+        textView.setGravity(i | 16);
+        textView.setText(charSequence);
+    }
+
+    public float getAnimatedWidth() {
+        return this.e.getDrawable().c();
+    }
+
+    public TextView getTextView() {
+        return this.d;
+    }
+
+    public dra getTextView2() {
+        return this.f;
     }
 
     @Override
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.fragmentView = super.createView(context);
-        this.a.x1();
-        this.a.setSectionsDrawBackground(true);
-        c0();
-        return this.fragmentView;
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        if (Build.VERSION.SDK_INT >= 28) {
+            accessibilityNodeInfo.setHeading(true);
+        } else {
+            AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo = accessibilityNodeInfo.getCollectionItemInfo();
+            if (collectionItemInfo != null) {
+                accessibilityNodeInfo.setCollectionItemInfo(AccessibilityNodeInfo.CollectionItemInfo.obtain(collectionItemInfo.getRowIndex(), collectionItemInfo.getRowSpan(), collectionItemInfo.getColumnIndex(), collectionItemInfo.getColumnSpan(), true));
+            }
+        }
+        accessibilityNodeInfo.setEnabled(true);
     }
 
     @Override
-    public final qb9 getListViewForSimpleGlass() {
-        return this.a;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), 0);
     }
 
-    @Override
-    public final boolean isSupportEdgeToEdge() {
-        return true;
+    public void setBottomMargin(int i) {
+        float f = i;
+        ((FrameLayout.LayoutParams) this.d.getLayoutParams()).bottomMargin = gl.M(f);
+        dra draVar = this.f;
+        if (draVar != null) {
+            ((FrameLayout.LayoutParams) draVar.getLayoutParams()).bottomMargin = gl.M(f);
+        }
     }
 
-    @Override
-    public final boolean useSimpleActionBar() {
-        return true;
+    public void setHeight(int i) {
+        this.h = i;
+        int M = gl.M(i);
+        TextView textView = this.d;
+        int i2 = M - ((FrameLayout.LayoutParams) textView.getLayoutParams()).topMargin;
+        if (textView.getMinHeight() != i2) {
+            textView.setMinHeight(i2);
+            requestLayout();
+        }
+    }
+
+    public void setOnWidthUpdateListener(Runnable runnable) {
+        this.e.setOnWidthUpdatedListener(runnable);
+    }
+
+    public void setText(CharSequence charSequence) {
+        c(charSequence, false);
+    }
+
+    public void setText2(CharSequence charSequence) {
+        dra draVar = this.f;
+        if (draVar == null) {
+            return;
+        }
+        draVar.l(charSequence, false);
+    }
+
+    public void setTextColor(int i) {
+        TextView textView = this.d;
+        if (textView != null) {
+            textView.setTextColor(i);
+        }
+        hn hnVar = this.e;
+        if (hnVar != null) {
+            hnVar.setTextColor(i);
+        }
+    }
+
+    public void setTextSize(float f) {
+        if (this.n) {
+            this.e.setTextSize(gl.M(f));
+            return;
+        }
+        this.d.setTextSize(1, f);
+    }
+
+    public void setTopMargin(int i) {
+        ((FrameLayout.LayoutParams) this.d.getLayoutParams()).topMargin = gl.M(i);
+        setHeight(this.h);
+    }
+
+    public mi5(Context context, ysb ysbVar) {
+        this(context, ctb.L6, 20, 7, false, ysbVar);
+    }
+
+    public mi5(Context context, int i) {
+        this(context, ctb.L6, i, 7, false, null);
+    }
+
+    public mi5(Context context, int i, int i2, int i3, boolean z, ysb ysbVar) {
+        this(context, i, i2, i3, 0, z, false, ysbVar);
+    }
+
+    public mi5(Context context) {
+        this(context, ctb.L6, 20, 7, false, null);
     }
 }

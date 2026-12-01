@@ -25,10 +25,10 @@ public final class cr {
         this.h = ni2Var;
     }
 
-    public static cr a(Context context, yo5 yo5Var, String str, String str2, ArrayList arrayList, ni2 ni2Var) {
+    public static cr a(Context context, zo5 zo5Var, String str, String str2, ArrayList arrayList, ni2 ni2Var) {
         String num;
         String packageName = context.getPackageName();
-        String d = yo5Var.d();
+        String d = zo5Var.d();
         PackageInfo packageInfo = context.getPackageManager().getPackageInfo(packageName, 0);
         if (Build.VERSION.SDK_INT >= 28) {
             num = Long.toString(packageInfo.getLongVersionCode());

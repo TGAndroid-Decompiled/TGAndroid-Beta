@@ -1,35 +1,18 @@
 package defpackage;
+public final class xne implements gv7 {
+    public static final xne a = new Object();
+    public static final qc4 b = new qc4("imageFormat", m00.n(nsb.q(qsd.class, new kqd(1))));
+    public static final qc4 c = new qc4("originalImageSize", m00.n(nsb.q(qsd.class, new kqd(2))));
+    public static final qc4 d = new qc4("compressedImageSize", m00.n(nsb.q(qsd.class, new kqd(3))));
+    public static final qc4 e = new qc4("isOdmlImage", m00.n(nsb.q(qsd.class, new kqd(4))));
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.os.Build;
-public abstract class xne {
-    public static Boolean a;
-    public static Boolean b;
-    public static Boolean c;
-    public static Boolean d;
-
-    public static boolean a(Context context) {
-        PackageManager packageManager = context.getPackageManager();
-        Boolean bool = a;
-        if (bool == null) {
-            bool = Boolean.valueOf(packageManager.hasSystemFeature("android.hardware.type.watch"));
-            a = bool;
-        }
-        if (!bool.booleanValue() || Build.VERSION.SDK_INT >= 24) {
-            Boolean bool2 = b;
-            if (bool2 == null) {
-                bool2 = Boolean.valueOf(context.getPackageManager().hasSystemFeature("cn.google"));
-                b = bool2;
-            }
-            if (bool2.booleanValue()) {
-                if (!m1f.a() || Build.VERSION.SDK_INT >= 30) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        ydf ydfVar = (ydf) obj;
+        hv7 hv7Var = (hv7) obj2;
+        hv7Var.a(b, ydfVar.a);
+        hv7Var.a(c, ydfVar.b);
+        hv7Var.a(d, null);
+        hv7Var.a(e, null);
     }
 }

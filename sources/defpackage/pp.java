@@ -25,7 +25,7 @@ public abstract class pp {
                 cx2Var.c = (byte) 3;
                 bx2Var = cx2Var;
             }
-            imc.j(textView, bx2Var.build());
+            lmc.j(textView, bx2Var.build());
             textView.endBatchEdit();
             return true;
         } catch (Throwable th) {
@@ -46,7 +46,7 @@ public abstract class pp {
             cx2Var.c = (byte) 3;
             bx2Var = cx2Var;
         }
-        imc.j(view, bx2Var.build());
+        lmc.j(view, bx2Var.build());
         return true;
     }
 }

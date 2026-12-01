@@ -4,24 +4,24 @@ import android.content.Context;
 import android.content.pm.PackageManager;
 import android.util.Log;
 public final class dk2 {
-    public static final yn j = new yn("ClearcutLogger.API", new ru5((byte) 10), new Object());
+    public static final yn j = new yn("ClearcutLogger.API", new su5((byte) 10), new Object());
     public final Context a;
     public final String b;
     public final int c;
     public final String d;
     public final int e;
-    public final mhe f;
-    public final nc4 g;
-    public final jge h;
-    public final thf i;
+    public final phe f;
+    public final oc4 g;
+    public final mge h;
+    public final whf i;
 
     public dk2(Context context) {
-        ?? w25Var = new w25(context, j, (vn) null, new iof((byte) 13));
-        jge jgeVar = jge.a;
-        thf thfVar = new thf(context);
+        ?? x25Var = new x25(context, j, (vn) null, new lof((byte) 13));
+        mge mgeVar = mge.a;
+        whf whfVar = new whf(context);
         this.e = -1;
-        mhe mheVar = mhe.DEFAULT;
-        this.f = mheVar;
+        phe pheVar = phe.DEFAULT;
+        this.f = pheVar;
         this.a = context;
         this.b = context.getPackageName();
         int i = 0;
@@ -33,9 +33,9 @@ public final class dk2 {
         this.c = i;
         this.e = -1;
         this.d = "VISION";
-        this.g = w25Var;
-        this.h = jgeVar;
-        this.f = mheVar;
-        this.i = thfVar;
+        this.g = x25Var;
+        this.h = mgeVar;
+        this.f = pheVar;
+        this.i = whfVar;
     }
 }

@@ -1,60 +1,28 @@
 package defpackage;
+public final class inf {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final eod e;
+    public final String f;
+    public final Boolean g;
+    public final Boolean h;
+    public final Boolean i;
+    public final Integer j;
+    public final Integer k;
 
-import java.util.concurrent.Callable;
-import java.util.concurrent.RunnableFuture;
-import java.util.concurrent.locks.LockSupport;
-public final class inf extends zlf implements RunnableFuture {
-    public volatile gbc n;
-
-    public inf(Callable callable) {
-        this.n = new gbc(this, callable);
-    }
-
-    @Override
-    public final String a() {
-        gbc gbcVar = this.n;
-        if (gbcVar != null) {
-            return rw6.o("task=[", gbcVar.toString(), "]");
-        }
-        return super.a();
-    }
-
-    @Override
-    public final void d() {
-        gbc gbcVar;
-        Object obj = this.a;
-        if ((obj instanceof rlf) && ((rlf) obj).a && (gbcVar = this.n) != null) {
-            rv rvVar = gbc.h;
-            rv rvVar2 = gbc.f;
-            Runnable runnable = (Runnable) gbcVar.get();
-            if (runnable instanceof Thread) {
-                nmf nmfVar = new nmf(gbcVar);
-                nmf.a(nmfVar, Thread.currentThread());
-                if (gbcVar.compareAndSet(runnable, nmfVar)) {
-                    try {
-                        Thread thread = (Thread) runnable;
-                        thread.interrupt();
-                        if (((Runnable) gbcVar.getAndSet(rvVar2)) == rvVar) {
-                            LockSupport.unpark(thread);
-                        }
-                    } catch (Throwable th) {
-                        if (((Runnable) gbcVar.getAndSet(rvVar2)) == rvVar) {
-                            LockSupport.unpark((Thread) runnable);
-                        }
-                        throw th;
-                    }
-                }
-            }
-        }
-        this.n = null;
-    }
-
-    @Override
-    public final void run() {
-        gbc gbcVar = this.n;
-        if (gbcVar != null) {
-            gbcVar.run();
-        }
-        this.n = null;
+    public inf(y2f y2fVar) {
+        this.a = y2fVar.a;
+        this.b = y2fVar.b;
+        this.c = y2fVar.c;
+        this.d = y2fVar.d;
+        this.e = (eod) y2fVar.k;
+        this.f = y2fVar.e;
+        this.g = y2fVar.f;
+        this.h = y2fVar.g;
+        this.i = y2fVar.h;
+        this.j = y2fVar.i;
+        this.k = y2fVar.j;
     }
 }

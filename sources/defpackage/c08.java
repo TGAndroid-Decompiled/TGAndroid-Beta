@@ -1,67 +1,18 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-public final class c08 extends qb9 implements gr7 {
-    private Path f3;
-    public su2 g3;
+import java.io.RandomAccessFile;
+public final class c08 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
 
-    public c08(Context context) {
-        super(context, null);
-        this.f3 = new Path();
-        setWillNotDraw(false);
-        setLayoutManager(new a86());
-        setAdapter(new yb9());
-        setPadding(0, gl.M(8.0f), 0, gl.M(8.0f));
-        setClipToPadding(false);
-    }
-
-    @Override
-    public final Integer a1(int i) {
-        return 285212671;
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == kr7.F5) {
-            getAdapter().f();
-        }
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        su2 su2Var = this.g3;
-        if (su2Var != null) {
-            su2Var.accept(this.f3);
-            canvas.save();
-            canvas.clipPath(this.f3);
-        }
-        super.draw(canvas);
-        if (this.g3 != null) {
-            canvas.restore();
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        kr7.e().b(this, kr7.F5);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        kr7.e().n(this, kr7.F5);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, vo8.E(16.0f, gl.M(48.0f) * Math.min(a08.a().size(), 6), 1073741824));
-    }
-
-    public void setMaskProvider(su2 su2Var) {
-        this.g3 = su2Var;
-        invalidate();
+    public c08(RandomAccessFile randomAccessFile) {
+        randomAccessFile.readUnsignedShort();
+        this.a = randomAccessFile.readUnsignedShort();
+        randomAccessFile.readUnsignedShort();
+        this.b = randomAccessFile.readUnsignedShort();
+        this.c = randomAccessFile.readUnsignedShort();
+        this.d = randomAccessFile.readUnsignedShort();
     }
 }

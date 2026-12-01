@@ -1,4 +1,7 @@
 package defpackage;
-public interface hr7 {
-    void a();
+
+import android.os.SystemClock;
+public final class hr7 {
+    public int[] a;
+    public final long b = SystemClock.elapsedRealtime();
 }

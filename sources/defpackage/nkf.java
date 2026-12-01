@@ -1,20 +1,17 @@
 package defpackage;
-public final class nkf extends zof {
+public final class nkf extends cpf {
     private static final nkf zzb;
     private int zzd;
-    private long zze;
-    private boolean zzf;
-    private long zzg;
-    private boolean zzh;
+    private jdf zze;
 
     static {
-        ?? zofVar = new zof();
-        zzb = zofVar;
-        zof.e(nkf.class, zofVar);
+        ?? cpfVar = new cpf();
+        zzb = cpfVar;
+        cpf.e(nkf.class, cpfVar);
     }
 
     @Override
-    public final Object h(int i, zof zofVar) {
+    public final Object h(int i, cpf cpfVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -25,11 +22,11 @@ public final class nkf extends zof {
                         }
                         return zzb;
                     }
-                    return new yof(zzb);
+                    return new bpf(zzb);
                 }
-                return new zof();
+                return new cpf();
             }
-            return new wqf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001ဂ\u0000\u0002ဇ\u0001\u0003ဂ\u0002\u0004ဇ\u0003", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh"});
+            return new zqf(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001ဉ\u0000", new Object[]{"zzd", "zze"});
         }
         return (byte) 1;
     }

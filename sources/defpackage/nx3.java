@@ -9,9 +9,9 @@ import android.util.SparseArray;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-public final class nx3 extends qb9 {
+public final class nx3 extends tb9 {
     public static final int q3 = 0;
-    public kz6 f3;
+    public lz6 f3;
     public boolean g3;
     public float h3;
     public float i3;
@@ -36,25 +36,25 @@ public final class nx3 extends qb9 {
 
     public final void F1(int i, int i2) {
         int i3;
-        if (this.f3 != null && (getLayoutManager() instanceof r85)) {
-            r85 r85Var = (r85) getLayoutManager();
-            View m = r85Var.m(i);
-            int K0 = r85Var.K0();
-            if ((m == null && Math.abs(i - K0) > r85Var.J * 9.0f) || !sja.c()) {
-                kz6 kz6Var = this.f3;
-                if (r85Var.K0() < i) {
+        if (this.f3 != null && (getLayoutManager() instanceof s85)) {
+            s85 s85Var = (s85) getLayoutManager();
+            View m = s85Var.m(i);
+            int K0 = s85Var.K0();
+            if ((m == null && Math.abs(i - K0) > s85Var.J * 9.0f) || !vja.c()) {
+                lz6 lz6Var = this.f3;
+                if (s85Var.K0() < i) {
                     i3 = 0;
                 } else {
                     i3 = 1;
                 }
-                kz6Var.b = i3;
+                lz6Var.b = i3;
                 this.f3.n(i, i2, false, false);
                 return;
             }
             kx3 kx3Var = new kx3((byte) 0, getContext(), this);
             kx3Var.a = i;
             kx3Var.p = i2;
-            r85Var.v0(kx3Var);
+            s85Var.v0(kx3Var);
         }
     }
 
@@ -115,7 +115,7 @@ public final class nx3 extends qb9 {
                     ArrayList arrayList4 = (ArrayList) sparseArray.get(top);
                     if (arrayList4 == null) {
                         if (!arrayList.isEmpty()) {
-                            arrayList4 = (ArrayList) nf4.m(1, arrayList);
+                            arrayList4 = (ArrayList) of4.m(1, arrayList);
                         } else {
                             arrayList4 = new ArrayList();
                         }
@@ -158,7 +158,7 @@ public final class nx3 extends qb9 {
             }
             if (lx3Var == null) {
                 if (!arrayList2.isEmpty()) {
-                    lx3Var = (lx3) nf4.m(1, arrayList2);
+                    lx3Var = (lx3) of4.m(1, arrayList2);
                 } else {
                     lx3Var = new lx3(this);
                     lx3Var.l(7);
@@ -204,14 +204,14 @@ public final class nx3 extends qb9 {
     }
 
     @Override
-    public final void setLayoutManager(gc9 gc9Var) {
-        super.setLayoutManager(gc9Var);
+    public final void setLayoutManager(jc9 jc9Var) {
+        super.setLayoutManager(jc9Var);
         this.f3 = null;
-        if (gc9Var instanceof a86) {
-            kz6 kz6Var = new kz6(this, (a86) gc9Var);
-            this.f3 = kz6Var;
-            kz6Var.r = new jx3(this, (byte) 0);
-            kz6Var.n = new ov3(this, (byte) 2);
+        if (jc9Var instanceof b86) {
+            lz6 lz6Var = new lz6(this, (b86) jc9Var);
+            this.f3 = lz6Var;
+            lz6Var.r = new jx3(this, (byte) 0);
+            lz6Var.n = new pv3(this, (byte) 2);
         }
     }
 }

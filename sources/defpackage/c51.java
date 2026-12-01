@@ -15,12 +15,12 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 public final class c51 implements Runnable {
     public final byte a;
-    public final ui7 b;
+    public final vi7 b;
     public final ArrayList c;
 
-    public c51(ui7 ui7Var, ArrayList arrayList, byte b) {
+    public c51(vi7 vi7Var, ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = ui7Var;
+        this.b = vi7Var;
         this.c = arrayList;
     }
 
@@ -32,7 +32,7 @@ public final class c51 implements Runnable {
         int i;
         SQLiteCursor queryFinalized;
         TLRPC.PhotoSize x;
-        z77 z77Var;
+        a87 a87Var;
         boolean z;
         byte b = this.a;
         SQLitePreparedStatement sQLitePreparedStatement = null;
@@ -45,13 +45,13 @@ public final class c51 implements Runnable {
         sQLitePreparedStatement = null;
         sQLitePreparedStatement = null;
         int i2 = 0;
-        ui7 ui7Var = this.b;
+        vi7 vi7Var = this.b;
         ArrayList arrayList = this.c;
         switch (b) {
             case 0:
                 try {
                     try {
-                        SQLiteDatabase sQLiteDatabase3 = ui7Var.b;
+                        SQLiteDatabase sQLiteDatabase3 = vi7Var.b;
                         sQLiteDatabase3.executeFast("DELETE FROM business_links").stepThis().dispose();
                         sQLitePreparedStatement2 = sQLiteDatabase3.executeFast("REPLACE INTO business_links VALUES(?, ?)");
                         while (i2 < arrayList.size()) {
@@ -74,7 +74,7 @@ public final class c51 implements Runnable {
                         throw th;
                     }
                 } catch (Exception e) {
-                    zd4.g(e, true);
+                    ae4.g(e, true);
                     if (sQLitePreparedStatement2 == null) {
                         return;
                     }
@@ -83,62 +83,62 @@ public final class c51 implements Runnable {
                 return;
             case 1:
                 try {
-                    SQLiteDatabase sQLiteDatabase4 = ui7Var.b;
+                    SQLiteDatabase sQLiteDatabase4 = vi7Var.b;
                     if (sQLiteDatabase4 != null) {
                         sQLiteDatabase4.executeFast("DELETE FROM story_drafts WHERE id IN (" + TextUtils.join(", ", arrayList) + ")").stepThis().dispose();
                         return;
                     }
                     return;
                 } catch (Exception e2) {
-                    zd4.g(e2, true);
+                    ae4.g(e2, true);
                     return;
                 }
             case 2:
-                if (ui7Var.getMessagesController().F1().p(arrayList)) {
-                    ui7Var.getMessagesController().F1().k();
+                if (vi7Var.getMessagesController().F1().p(arrayList)) {
+                    vi7Var.getMessagesController().F1().k();
                     return;
                 }
                 return;
             case 3:
-                ui7 ui7Var2 = this.b;
+                vi7 vi7Var2 = this.b;
                 try {
                     try {
                         String join = TextUtils.join(",", arrayList);
-                        SQLiteDatabase sQLiteDatabase5 = ui7Var2.b;
+                        SQLiteDatabase sQLiteDatabase5 = vi7Var2.b;
                         Locale locale = Locale.US;
                         queryFinalized = sQLiteDatabase5.queryFinalized("SELECT mid, uid FROM randoms_v2 WHERE random_id IN(" + join + ")", new Object[0]);
                     } catch (Throwable th2) {
                         th = th2;
                     }
                     try {
-                        fl6 fl6Var = new fl6();
+                        gl6 gl6Var = new gl6();
                         while (queryFinalized.next()) {
                             long longValue = queryFinalized.longValue(1);
-                            ArrayList arrayList2 = (ArrayList) fl6Var.f(longValue);
+                            ArrayList arrayList2 = (ArrayList) gl6Var.f(longValue);
                             if (arrayList2 == null) {
                                 arrayList2 = new ArrayList();
-                                fl6Var.k(longValue, arrayList2);
+                                gl6Var.k(longValue, arrayList2);
                             }
                             arrayList2.add(Integer.valueOf(queryFinalized.intValue(0)));
                         }
                         queryFinalized.dispose();
-                        if (!fl6Var.i()) {
-                            int m = fl6Var.m();
+                        if (!gl6Var.i()) {
+                            int m = gl6Var.m();
                             while (i2 < m) {
-                                long j = fl6Var.j(i2);
-                                ArrayList arrayList3 = (ArrayList) fl6Var.n(i2);
-                                gl.d3(new c51(ui7Var2, arrayList3, (byte) 10));
-                                ui7Var2.W1(arrayList3, null, null, null, null);
-                                ui7 ui7Var3 = ui7Var2;
+                                long j = gl6Var.j(i2);
+                                ArrayList arrayList3 = (ArrayList) gl6Var.n(i2);
+                                gl.d3(new c51(vi7Var2, arrayList3, (byte) 10));
+                                vi7Var2.W1(arrayList3, null, null, null, null);
+                                vi7 vi7Var3 = vi7Var2;
                                 try {
-                                    ui7Var3.Q0(0, 0, j, arrayList3, true);
-                                    ui7Var3.U1(j, 0L, arrayList3, null);
-                                    ui7Var2 = ui7Var3;
+                                    vi7Var3.Q0(0, 0, j, arrayList3, true);
+                                    vi7Var3.U1(j, 0L, arrayList3, null);
+                                    vi7Var2 = vi7Var3;
                                     i2++;
                                 } catch (Exception e3) {
                                     e = e3;
-                                    ui7Var2 = ui7Var3;
-                                    ui7Var2.p(e, true);
+                                    vi7Var2 = vi7Var3;
+                                    vi7Var2.p(e, true);
                                     if (sQLiteCursor2 != null) {
                                         sQLiteCursor2.dispose();
                                         return;
@@ -164,72 +164,72 @@ public final class c51 implements Runnable {
                     e = e5;
                 }
             case 4:
-                ui7Var.getFileLoader().h(arrayList);
+                vi7Var.getFileLoader().h(arrayList);
                 return;
             case 5:
-                if (ui7Var.getMessagesController().F1().p(arrayList)) {
-                    ui7Var.getMessagesController().F1().k();
+                if (vi7Var.getMessagesController().F1().p(arrayList)) {
+                    vi7Var.getMessagesController().F1().k();
                     return;
                 }
                 return;
             case 6:
                 HashSet hashSet = new HashSet();
-                fl6 fl6Var2 = new fl6();
-                fl6 fl6Var3 = new fl6();
+                gl6 gl6Var2 = new gl6();
+                gl6 gl6Var3 = new gl6();
                 int i3 = 0;
                 boolean z2 = false;
                 while (i3 < arrayList.size()) {
-                    ri7 ri7Var = (ri7) arrayList.get(i3);
-                    TLRPC.TL_messageReactions tL_messageReactions = ri7Var.b;
-                    long j2 = ri7Var.a;
-                    TLRPC.TL_messageReactions tL_messageReactions2 = ri7Var.c;
-                    fl6Var2.b();
-                    fl6Var3.b();
+                    si7 si7Var = (si7) arrayList.get(i3);
+                    TLRPC.TL_messageReactions tL_messageReactions = si7Var.b;
+                    long j2 = si7Var.a;
+                    TLRPC.TL_messageReactions tL_messageReactions2 = si7Var.c;
+                    gl6Var2.b();
+                    gl6Var3.b();
                     if (tL_messageReactions != null && tL_messageReactions.results != null && tL_messageReactions.reactions_as_tags) {
                         int i4 = 0;
                         while (i4 < tL_messageReactions.results.size()) {
-                            k99 d = k99.d(tL_messageReactions.results.get(i4).reaction);
-                            fl6Var2.k(d.h, d);
+                            m99 d = m99.d(tL_messageReactions.results.get(i4).reaction);
+                            gl6Var2.k(d.h, d);
                             i4++;
-                            ui7Var = ui7Var;
+                            vi7Var = vi7Var;
                         }
                     }
-                    ui7 ui7Var4 = ui7Var;
+                    vi7 vi7Var4 = vi7Var;
                     if (tL_messageReactions2 != null && tL_messageReactions2.results != null && tL_messageReactions2.reactions_as_tags) {
                         for (int i5 = 0; i5 < tL_messageReactions2.results.size(); i5++) {
-                            k99 d2 = k99.d(tL_messageReactions2.results.get(i5).reaction);
-                            fl6Var3.k(d2.h, d2);
+                            m99 d2 = m99.d(tL_messageReactions2.results.get(i5).reaction);
+                            gl6Var3.k(d2.h, d2);
                         }
                     }
-                    for (int i6 = 0; i6 < fl6Var2.m(); i6++) {
-                        long j3 = fl6Var2.j(i6);
-                        k99 k99Var = (k99) fl6Var2.n(i6);
-                        if (!fl6Var3.d(j3) && ui7Var4.getMessagesController().G5(j2, k99Var, false)) {
+                    for (int i6 = 0; i6 < gl6Var2.m(); i6++) {
+                        long j3 = gl6Var2.j(i6);
+                        m99 m99Var = (m99) gl6Var2.n(i6);
+                        if (!gl6Var3.d(j3) && vi7Var4.getMessagesController().G5(j2, m99Var, false)) {
                             hashSet.add(Long.valueOf(j2));
                             z2 = true;
                         }
                     }
-                    for (int i7 = 0; i7 < fl6Var3.m(); i7++) {
-                        long j4 = fl6Var3.j(i7);
-                        k99 k99Var2 = (k99) fl6Var3.n(i7);
-                        if (!fl6Var2.d(j4) && ui7Var4.getMessagesController().G5(j2, k99Var2, true)) {
+                    for (int i7 = 0; i7 < gl6Var3.m(); i7++) {
+                        long j4 = gl6Var3.j(i7);
+                        m99 m99Var2 = (m99) gl6Var3.n(i7);
+                        if (!gl6Var2.d(j4) && vi7Var4.getMessagesController().G5(j2, m99Var2, true)) {
                             hashSet.add(Long.valueOf(j2));
                             z2 = true;
                         }
                     }
                     i3++;
-                    ui7Var = ui7Var4;
+                    vi7Var = vi7Var4;
                 }
-                ui7 ui7Var5 = ui7Var;
+                vi7 vi7Var5 = vi7Var;
                 if (z2 && !hashSet.isEmpty()) {
-                    ui7Var5.getMessagesController().F5(hashSet);
+                    vi7Var5.getMessagesController().F5(hashSet);
                     return;
                 }
                 return;
             case 7:
-                ArrayList arrayList4 = ui7Var.I;
+                ArrayList arrayList4 = vi7Var.I;
                 arrayList4.clear();
-                SparseArray sparseArray = ui7Var.J;
+                SparseArray sparseArray = vi7Var.J;
                 sparseArray.clear();
                 arrayList4.addAll(arrayList);
                 while (i2 < arrayList.size()) {
@@ -237,35 +237,35 @@ public final class c51 implements Runnable {
                     sparseArray.put(((lf7) arrayList.get(i2)).a, (lf7) arrayList.get(i2));
                     i2++;
                 }
-                ui7Var.A1();
+                vi7Var.A1();
                 return;
             case 8:
-                ui7Var.getNotificationCenter().k(59, arrayList);
+                vi7Var.getNotificationCenter().k(59, arrayList);
                 return;
             case 9:
-                ui7Var.getFileLoader().h(arrayList);
+                vi7Var.getFileLoader().h(arrayList);
                 return;
             case 10:
-                ui7Var.getNotificationCenter().k(7, arrayList, 0L, Boolean.FALSE);
+                vi7Var.getNotificationCenter().k(7, arrayList, 0L, Boolean.FALSE);
                 return;
             case 11:
-                sr3 downloadController = ui7Var.getDownloadController();
+                tr3 downloadController = vi7Var.getDownloadController();
                 downloadController.getClass();
                 int size = arrayList.size();
                 for (int i8 = 0; i8 < size; i8++) {
-                    tr3 tr3Var = (tr3) downloadController.h.get((Pair) arrayList.get(i8));
-                    if (tr3Var != null) {
-                        TLObject tLObject = tr3Var.a;
+                    ur3 ur3Var = (ur3) downloadController.h.get((Pair) arrayList.get(i8));
+                    if (ur3Var != null) {
+                        TLObject tLObject = ur3Var.a;
                         if (tLObject instanceof TLRPC.Document) {
                             downloadController.getFileLoader().g((TLRPC.Document) tLObject);
-                        } else if ((tLObject instanceof TLRPC.Photo) && (x = ud4.x(((TLRPC.Photo) tLObject).sizes, gl.Z0(false), false, null, false)) != null) {
+                        } else if ((tLObject instanceof TLRPC.Photo) && (x = vd4.x(((TLRPC.Photo) tLObject).sizes, gl.Z0(false), false, null, false)) != null) {
                             downloadController.getFileLoader().f(x);
                         }
                     }
                 }
                 return;
             case 12:
-                ui7Var.getFileLoader().h(arrayList);
+                vi7Var.getFileLoader().h(arrayList);
                 return;
             case 13:
                 HashSet hashSet2 = new HashSet();
@@ -273,28 +273,28 @@ public final class c51 implements Runnable {
                 int i9 = 0;
                 boolean z3 = false;
                 while (i9 < arrayList.size()) {
-                    nv6 mediaDataController = ui7Var.getMediaDataController();
+                    ov6 mediaDataController = vi7Var.getMediaDataController();
                     int intValue = ((Integer) arrayList.get(i9)).intValue();
                     ArrayList arrayList5 = mediaDataController.d1;
                     int i10 = 0;
                     while (true) {
                         if (i10 < arrayList5.size()) {
-                            if (((z77) arrayList5.get(i10)).e1() == intValue) {
-                                z77Var = (z77) arrayList5.get(i10);
+                            if (((a87) arrayList5.get(i10)).e1() == intValue) {
+                                a87Var = (a87) arrayList5.get(i10);
                             } else {
                                 i10++;
                             }
                         } else {
-                            z77Var = null;
+                            a87Var = null;
                         }
                     }
-                    if (z77Var != null && z77.B0(z77Var.k) == mediaDataController.getUserConfig().e()) {
-                        z = mediaDataController.getMessagesController().Q3(z77Var.k);
-                        jArr[0] = z77.Q1(mediaDataController.getUserConfig().e(), z77Var.k);
+                    if (a87Var != null && a87.B0(a87Var.k) == mediaDataController.getUserConfig().e()) {
+                        z = mediaDataController.getMessagesController().Q3(a87Var.k);
+                        jArr[0] = a87.Q1(mediaDataController.getUserConfig().e(), a87Var.k);
                     } else {
                         z = false;
                     }
-                    arrayList5.remove(z77Var);
+                    arrayList5.remove(a87Var);
                     if (z) {
                         hashSet2.add(Long.valueOf(jArr[0]));
                         z3 = true;
@@ -303,24 +303,24 @@ public final class c51 implements Runnable {
                     z3 = z3;
                 }
                 if (z3) {
-                    ui7Var.getMessagesController().F5(hashSet2);
+                    vi7Var.getMessagesController().F5(hashSet2);
                     return;
                 }
                 return;
             case 14:
                 for (int i11 = 0; i11 < arrayList.size(); i11++) {
-                    ui7Var.getNotificationCenter().k(49, arrayList.get(i11));
+                    vi7Var.getNotificationCenter().k(49, arrayList.get(i11));
                 }
                 return;
             case 15:
-                ui7Var.getFileLoader().h(arrayList);
+                vi7Var.getFileLoader().h(arrayList);
                 return;
             case 16:
                 try {
                     try {
-                        ui7Var.b.beginTransaction();
+                        vi7Var.b.beginTransaction();
                         try {
-                            executeFast = ui7Var.b.executeFast("UPDATE messages_v2 SET imp = ? WHERE mid = ? AND uid = ?");
+                            executeFast = vi7Var.b.executeFast("UPDATE messages_v2 SET imp = ? WHERE mid = ? AND uid = ?");
                         } catch (Exception e6) {
                             e = e6;
                         } catch (Throwable th4) {
@@ -347,18 +347,18 @@ public final class c51 implements Runnable {
                         }
                         executeFast.bindInteger(1, i);
                         executeFast.bindInteger(2, message.id);
-                        executeFast.bindLong(3, z77.B0(message));
+                        executeFast.bindLong(3, a87.B0(message));
                         executeFast.step();
                     }
                     executeFast.dispose();
-                    ui7Var.b.commitTransaction();
+                    vi7Var.b.commitTransaction();
                     return;
                 } catch (Exception e8) {
                     e = e8;
                     sQLitePreparedStatement = executeFast;
                     i2 = 1;
-                    ui7Var.p(e, true);
-                    if (i2 != 0 && (sQLiteDatabase2 = ui7Var.b) != null) {
+                    vi7Var.p(e, true);
+                    if (i2 != 0 && (sQLiteDatabase2 = vi7Var.b) != null) {
                         sQLiteDatabase2.commitTransaction();
                     }
                     if (sQLitePreparedStatement != null) {
@@ -370,7 +370,7 @@ public final class c51 implements Runnable {
                     th = th6;
                     sQLitePreparedStatement = executeFast;
                     i2 = 1;
-                    if (i2 != 0 && (sQLiteDatabase = ui7Var.b) != null) {
+                    if (i2 != 0 && (sQLiteDatabase = vi7Var.b) != null) {
                         sQLiteDatabase.commitTransaction();
                     }
                     if (sQLitePreparedStatement != null) {
@@ -379,35 +379,35 @@ public final class c51 implements Runnable {
                     throw th;
                 }
             case 17:
-                if (ui7Var.getMessagesController().F1().p(arrayList)) {
-                    ui7Var.getMessagesController().F1().k();
+                if (vi7Var.getMessagesController().F1().p(arrayList)) {
+                    vi7Var.getMessagesController().F1().k();
                     return;
                 }
                 return;
             case 18:
                 try {
                     String join2 = TextUtils.join(",", arrayList);
-                    ui7Var.b.executeFast("DELETE FROM contacts WHERE uid IN(" + join2 + ")").stepThis().dispose();
+                    vi7Var.b.executeFast("DELETE FROM contacts WHERE uid IN(" + join2 + ")").stepThis().dispose();
                     return;
                 } catch (Exception e9) {
-                    ui7Var.p(e9, true);
+                    vi7Var.p(e9, true);
                     return;
                 }
             case 19:
-                ui7Var.getFileLoader().h(arrayList);
+                vi7Var.getFileLoader().h(arrayList);
                 return;
             case 20:
-                ui7Var.getMessagesController().c4(arrayList, true);
+                vi7Var.getMessagesController().c4(arrayList, true);
                 return;
             case 21:
-                ui7Var.getMessagesController().j4(arrayList, true);
+                vi7Var.getMessagesController().j4(arrayList, true);
                 return;
             case 22:
                 int size3 = arrayList.size();
                 while (i2 < size3) {
                     Object obj = arrayList.get(i2);
                     i2++;
-                    ui7Var.getMessagesController().z3((z77) obj);
+                    vi7Var.getMessagesController().z3((a87) obj);
                 }
                 return;
             case 23:
@@ -417,15 +417,15 @@ public final class c51 implements Runnable {
                     Object obj2 = arrayList.get(i14);
                     i14++;
                     Pair pair = (Pair) obj2;
-                    ui7Var.getMessagesController().y4(((Integer) pair.second).intValue(), ((Long) pair.first).longValue(), false);
+                    vi7Var.getMessagesController().y4(((Integer) pair.second).intValue(), ((Long) pair.first).longValue(), false);
                 }
                 return;
             default:
                 try {
-                    ui7Var.b.executeFast("DELETE FROM quick_replies_messages WHERE topic_id IN (" + TextUtils.join(", ", arrayList) + ")").stepThis().dispose();
+                    vi7Var.b.executeFast("DELETE FROM quick_replies_messages WHERE topic_id IN (" + TextUtils.join(", ", arrayList) + ")").stepThis().dispose();
                     return;
                 } catch (Exception e10) {
-                    zd4.g(e10, true);
+                    ae4.g(e10, true);
                     return;
                 }
         }

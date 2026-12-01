@@ -1,76 +1,17 @@
 package defpackage;
 
-import org.telegram.SQLite.SQLitePreparedStatement;
-public final class m45 implements Runnable {
+import org.telegram.tgnet.RequestDelegate;
+public final class m45 implements RequestDelegate {
     public final byte a;
-    public final long b;
-    public final long c;
-    public final int d;
-    public final int e;
-    public final Object f;
+    public final Object b;
 
-    public m45(int i, long j, long j2, int i2, cq2 cq2Var) {
-        this.a = (byte) 0;
-        this.d = i;
-        this.b = j;
-        this.c = j2;
-        this.e = i2;
-        this.f = cq2Var;
+    public m45(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void run() {
-        SQLitePreparedStatement executeFast;
-        int i;
-        byte b = this.a;
-        int i2 = this.e;
-        long j = this.b;
-        Object obj = this.f;
-        switch (b) {
-            case 0:
-                o45.a(this.d, this.b, this.c, i2 + 1, (cq2) obj);
-                return;
-            case 1:
-                nv6 nv6Var = (nv6) obj;
-                long j2 = this.c;
-                int i3 = this.d;
-                int i4 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-                try {
-                    if (i4 != 0) {
-                        executeFast = nv6Var.getMessagesStorage().b.executeFast("REPLACE INTO media_counts_topics VALUES(?, ?, ?, ?, ?)");
-                    } else {
-                        executeFast = nv6Var.getMessagesStorage().b.executeFast("REPLACE INTO media_counts_v2 VALUES(?, ?, ?, ?)");
-                    }
-                    executeFast.requery();
-                    executeFast.bindLong(1, j2);
-                    if (i4 != 0) {
-                        executeFast.bindLong(2, j);
-                        i = 3;
-                    } else {
-                        i = 2;
-                    }
-                    executeFast.bindInteger(i, i3);
-                    executeFast.bindInteger(i + 1, i2);
-                    executeFast.bindInteger(i + 2, 0);
-                    executeFast.step();
-                    executeFast.dispose();
-                    return;
-                } catch (Exception e) {
-                    zd4.g(e, true);
-                    return;
-                }
-            default:
-                ((ui7) obj).g2(this.d, this.e, -j, this.c);
-                return;
-        }
-    }
-
-    public m45(bg0 bg0Var, long j, long j2, int i, int i2, byte b) {
-        this.a = b;
-        this.f = bg0Var;
-        this.b = j;
-        this.c = j2;
-        this.d = i;
-        this.e = i2;
+    public final void run(org.telegram.tgnet.TLObject r18, org.telegram.tgnet.TLRPC.TL_error r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.m45.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
     }
 }

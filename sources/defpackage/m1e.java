@@ -1,17 +1,37 @@
 package defpackage;
-public final class m1e implements dv7 {
-    public static final m1e a = new Object();
-
-    static {
-        ksb.z(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, new jhd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
+public abstract class m1e {
+    public static l11 a(int i, j11 j11Var, int i2) {
+        int i3 = i2 & 2;
+        j11 j11Var2 = j11.a;
+        if (i3 != 0) {
+            j11Var = j11Var2;
         }
-        throw new ClassCastException();
+        if (i != -2) {
+            if (i != -1) {
+                if (i != 0) {
+                    if (i != Integer.MAX_VALUE) {
+                        if (j11Var == j11Var2) {
+                            return new l11(i);
+                        }
+                        return new st2(i, j11Var);
+                    }
+                    return new l11(Integer.MAX_VALUE);
+                } else if (j11Var == j11Var2) {
+                    return new l11(0);
+                } else {
+                    return new st2(1, j11Var);
+                }
+            } else if (j11Var == j11Var2) {
+                return new st2(1, j11.b);
+            } else {
+                ue6.j("CONFLATED capacity cannot be used with non-default onBufferOverflow");
+                return null;
+            }
+        } else if (j11Var == j11Var2) {
+            lf1.p.getClass();
+            return new l11(kf1.b);
+        } else {
+            return new st2(1, j11Var);
+        }
     }
 }

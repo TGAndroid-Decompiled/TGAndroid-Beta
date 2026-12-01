@@ -21,10 +21,10 @@ public final class ox2 extends m8 {
         }
         View view = vx2Var.h;
         if (view != null) {
-            if (view instanceof u7b) {
+            if (view instanceof x7b) {
+                ((x7b) view).setScaled(false);
+            } else if (view instanceof u7b) {
                 ((u7b) view).setScaled(false);
-            } else if (view instanceof r7b) {
-                ((r7b) view).setScaled(false);
             } else if (view instanceof zx2) {
                 ((zx2) view).setScaled(false);
             }

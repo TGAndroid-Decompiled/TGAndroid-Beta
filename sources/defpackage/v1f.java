@@ -1,9 +1,17 @@
 package defpackage;
-public abstract class v1f {
-    public static void a(Object obj, String str) {
-        if (obj != null) {
-            return;
+public final class v1f implements gv7 {
+    public static final v1f a = new Object();
+
+    static {
+        nsb.z(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, nsb.u(nsb.q(qsd.class, new kqd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
         }
-        p5d.j(str);
+        throw new ClassCastException();
     }
 }

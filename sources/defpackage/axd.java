@@ -1,17 +1,12 @@
 package defpackage;
-public final class axd implements dv7 {
-    public static final axd a = new Object();
 
-    static {
-        ksb.z(ksb.p(qid.class, ksb.t(ksb.p(qid.class, ksb.t(ksb.p(qid.class, new jhd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
+import java.io.IOException;
+public abstract class axd {
+    public static void a(Appendable appendable, char c) {
+        try {
+            appendable.append(c);
+        } catch (IOException e) {
+            qmb.h(e);
         }
-        throw new ClassCastException();
     }
 }

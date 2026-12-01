@@ -1,34 +1,17 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class bcd {
-    public final go a;
-    public final ga4 b;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+public abstract class bcd {
+    public static final ExecutorService a;
 
-    public bcd(go goVar, ga4 ga4Var) {
-        this.a = goVar;
-        this.b = ga4Var;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof bcd) {
-            bcd bcdVar = (bcd) obj;
-            if (o0f.a(this.a, bcdVar.a) && o0f.a(this.b, bcdVar.b)) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
-
-    public final String toString() {
-        zo4 zo4Var = new zo4(this);
-        zo4Var.a(this.a, "key");
-        zo4Var.a(this.b, "feature");
-        return zo4Var.toString();
+    static {
+        ru7 ru7Var = new ru7();
+        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(2, 2, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue(), ru7Var);
+        threadPoolExecutor.allowCoreThreadTimeOut(true);
+        a = Executors.unconfigurableExecutorService(threadPoolExecutor);
     }
 }

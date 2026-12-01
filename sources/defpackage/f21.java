@@ -1,5 +1,5 @@
 package defpackage;
-public final class f21 extends tm4 {
+public final class f21 extends um4 {
     public final byte a;
 
     public f21(byte b) {
@@ -12,9 +12,9 @@ public final class f21 extends tm4 {
             case 0:
                 return ((l21) obj).inOutOffset;
             case 1:
-                return ((nm6) obj).O;
+                return ((om6) obj).O;
             default:
-                return ((nm6) obj).N;
+                return ((om6) obj).N;
         }
     }
 
@@ -25,14 +25,14 @@ public final class f21 extends tm4 {
                 l21.b((l21) obj, f);
                 return;
             case 1:
-                nm6 nm6Var = (nm6) obj;
-                nm6Var.O = f;
-                nm6Var.invalidate();
+                om6 om6Var = (om6) obj;
+                om6Var.O = f;
+                om6Var.invalidate();
                 return;
             default:
-                nm6 nm6Var2 = (nm6) obj;
-                nm6Var2.N = f;
-                nm6Var2.invalidate();
+                om6 om6Var2 = (om6) obj;
+                om6Var2.N = f;
+                om6Var2.invalidate();
                 return;
         }
     }

@@ -1,28 +1,48 @@
 package defpackage;
-
-import android.view.View;
-public final class qm8 implements View.OnClickListener {
+public final class qm8 implements Runnable {
     public final byte a;
-    public final hx5 b;
+    public final zm8 b;
 
-    public qm8(hx5 hx5Var, byte b) {
-        this.a = b;
-        this.b = hx5Var;
+    public qm8(zm8 zm8Var, boolean z) {
+        this.a = (byte) 0;
+        this.b = zm8Var;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void run() {
         byte b = this.a;
-        hx5 hx5Var = this.b;
+        zm8 zm8Var = this.b;
         switch (b) {
             case 0:
-                h31.e();
-                hx5Var.s();
+                gl.d3(new qm8(zm8Var, (byte) 3));
+                yc2 yc2Var = zm8Var.M;
+                if (yc2Var != null) {
+                    yc2Var.setVisibility(0);
+                    yc2 yc2Var2 = zm8Var.M;
+                    yc2Var2.d6 = null;
+                    yc2Var2.invalidate();
+                }
+                hu1 hu1Var = zm8Var.f0;
+                if (hu1Var != null) {
+                    gl.d3(hu1Var);
+                    zm8Var.f0 = null;
+                    return;
+                }
+                return;
+            case 1:
+                zm8Var.b(false);
+                return;
+            case 2:
+                zm8Var.b(false);
                 return;
             default:
-                h31.e();
-                hx5Var.s();
+                zm8Var.c();
                 return;
         }
+    }
+
+    public qm8(zm8 zm8Var, byte b) {
+        this.a = b;
+        this.b = zm8Var;
     }
 }

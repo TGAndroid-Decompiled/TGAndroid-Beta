@@ -1,81 +1,46 @@
 package defpackage;
 
-import android.view.View;
-import android.view.Window;
-public class c8d extends v8f {
-    public final Window a;
-    public final fc9 b;
-
-    public c8d(Window window, fc9 fc9Var) {
-        this.a = window;
-        this.b = fc9Var;
-    }
-
-    @Override
-    public final void a() {
-        for (int i = 1; i <= 512; i <<= 1) {
-            if ((519 & i) != 0) {
-                if (i != 1) {
-                    if (i != 2) {
-                        if (i == 8) {
-                            ((tm8) this.b.b).s();
+import android.view.WindowInsets;
+public abstract class c8d {
+    public static int a(int i) {
+        int statusBars;
+        int i2 = 0;
+        for (int i3 = 1; i3 <= 512; i3 <<= 1) {
+            if ((i & i3) != 0) {
+                if (i3 != 1) {
+                    if (i3 != 2) {
+                        if (i3 != 4) {
+                            if (i3 != 8) {
+                                if (i3 != 16) {
+                                    if (i3 != 32) {
+                                        if (i3 != 64) {
+                                            if (i3 == 128) {
+                                                statusBars = WindowInsets.Type.displayCutout();
+                                            }
+                                        } else {
+                                            statusBars = WindowInsets.Type.tappableElement();
+                                        }
+                                    } else {
+                                        statusBars = WindowInsets.Type.mandatorySystemGestures();
+                                    }
+                                } else {
+                                    statusBars = WindowInsets.Type.systemGestures();
+                                }
+                            } else {
+                                statusBars = WindowInsets.Type.ime();
+                            }
+                        } else {
+                            statusBars = WindowInsets.Type.captionBar();
                         }
                     } else {
-                        f(2);
+                        statusBars = WindowInsets.Type.navigationBars();
                     }
                 } else {
-                    f(4);
+                    statusBars = WindowInsets.Type.statusBars();
                 }
+                i2 |= statusBars;
             }
         }
-    }
-
-    @Override
-    public final void c(boolean z) {
-        if (z) {
-            Window window = this.a;
-            window.clearFlags(67108864);
-            window.addFlags(Integer.MIN_VALUE);
-            f(8192);
-            return;
-        }
-        g(8192);
-    }
-
-    @Override
-    public final void d() {
-        this.a.getDecorView().setTag(356039078, 2);
-        g(2048);
-        f(4096);
-    }
-
-    @Override
-    public final void e() {
-        for (int i = 1; i <= 512; i <<= 1) {
-            if ((519 & i) != 0) {
-                if (i != 1) {
-                    if (i != 2) {
-                        if (i == 8) {
-                            ((tm8) this.b.b).T();
-                        }
-                    } else {
-                        g(2);
-                    }
-                } else {
-                    g(4);
-                    this.a.clearFlags(1024);
-                }
-            }
-        }
-    }
-
-    public final void f(int i) {
-        View decorView = this.a.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | i);
-    }
-
-    public final void g(int i) {
-        View decorView = this.a.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() & (~i));
+        return i2;
     }
 }

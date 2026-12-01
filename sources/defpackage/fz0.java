@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.os.SystemClock;
-public final class fz0 implements pv7 {
+public final class fz0 implements sv7 {
     public long a;
     public long b;
     public Object c;
@@ -14,24 +14,24 @@ public final class fz0 implements pv7 {
         } else {
             z = false;
         }
-        u1f.p(z);
+        x1f.p(z);
         this.a = j;
         this.b = j + i;
     }
 
     @Override
-    public final q3a D() {
+    public final t3a D() {
         boolean z;
         if (this.a != -1) {
             z = true;
         } else {
             z = false;
         }
-        u1f.p(z);
-        return new ad0((em4) this.c, this.a, (byte) 1);
+        x1f.p(z);
+        return new ad0((fm4) this.c, this.a, (byte) 1);
     }
 
-    public final cc4 a(int i, long j) {
+    public final dc4 a(int i, long j) {
         boolean z;
         String str;
         boolean z2;
@@ -48,13 +48,13 @@ public final class fz0 implements pv7 {
             }
             z |= z2;
         }
-        cc4 cc4Var = (cc4) this.c;
+        dc4 dc4Var = (dc4) this.c;
         if (z) {
             str = "opened";
         } else {
             str = "neighbour";
         }
-        return new cc4(cc4Var.a, cc4Var.b, str);
+        return new dc4(dc4Var.a, dc4Var.b, str);
     }
 
     public final void b(Exception exc) {
@@ -93,8 +93,8 @@ public final class fz0 implements pv7 {
 
     @Override
     public final void n0(long j) {
-        long[] jArr = (long[]) ((t07) this.d).b;
-        this.b = jArr[ghc.f(jArr, j, true)];
+        long[] jArr = (long[]) ((u07) this.d).b;
+        this.b = jArr[jhc.f(jArr, j, true)];
     }
 
     @Override

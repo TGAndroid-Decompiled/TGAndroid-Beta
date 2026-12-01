@@ -1,28 +1,27 @@
 package defpackage;
+public final class t18 implements Runnable {
+    public final byte a;
+    public final v18 b;
+    public final px c;
 
-import android.content.Context;
-import android.view.MotionEvent;
-public final class t18 extends uv3 {
-    public final byte i2;
-
-    public t18(Context context, byte b) {
-        super(context);
-        this.i2 = b;
+    public t18(v18 v18Var, px pxVar, byte b) {
+        this.a = b;
+        this.b = v18Var;
+        this.c = pxVar;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        byte b = this.i2;
-        return false;
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.i2) {
+    public final void run() {
+        byte b = this.a;
+        px pxVar = this.c;
+        v18 v18Var = this.b;
+        switch (b) {
             case 0:
-                return false;
+                v18Var.p(pxVar, true);
+                return;
             default:
-                return super.onTouchEvent(motionEvent);
+                v18Var.f.f(new t18(v18Var, pxVar, (byte) 0));
+                return;
         }
     }
 }

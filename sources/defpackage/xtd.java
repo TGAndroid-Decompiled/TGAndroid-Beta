@@ -1,184 +1,338 @@
 package defpackage;
-public abstract class xtd {
-    public static final ri0 a;
-    public static final ri0 b;
-    public static final ri0 c;
-    public static final ri0 d;
-    public static final ri0 e;
-    public static final ri0 f;
-    public static final ri0 g;
-    public static final ri0 h;
-    public static final ri0 i;
-    public static final ri0 j;
-    public static final ri0 k;
-    public static final ri0 l;
-    public static final ri0 m;
-    public static final ri0 n;
-    public static final ri0 o;
-    public static final ri0 p;
+
+import j$.util.Map;
+import j$.util.Objects;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Comparator;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.NavigableMap;
+import java.util.NavigableSet;
+import java.util.Set;
+import java.util.SortedMap;
+import java.util.TreeMap;
+public final class xtd extends msd implements NavigableMap, Map {
+    public static final xtd f;
+    public final transient hwd c;
+    public final transient gsd d;
+    public final transient xtd e;
 
     static {
-        h1 a2 = ri0.a();
-        a2.a = 3;
-        a2.c = "Google Play In-app Billing API version is less than 3";
-        a2.a();
-        h1 a3 = ri0.a();
-        a3.a = 3;
-        a3.c = "Google Play In-app Billing API version is less than 9";
-        a3.a();
-        h1 a4 = ri0.a();
-        a4.a = 3;
-        a4.c = "Billing service unavailable on device.";
-        a = a4.a();
-        h1 a5 = ri0.a();
-        a5.a = 2;
-        a5.c = "Billing service unavailable on device.";
-        b = a5.a();
-        h1 a6 = ri0.a();
-        a6.a = 5;
-        a6.c = "Client is already in the process of connecting to billing service.";
-        c = a6.a();
-        h1 a7 = ri0.a();
-        a7.a = 5;
-        a7.c = "The list of SKUs can't be empty.";
-        a7.a();
-        h1 a8 = ri0.a();
-        a8.a = 5;
-        a8.c = "SKU type can't be empty.";
-        a8.a();
-        h1 a9 = ri0.a();
-        a9.a = 5;
-        a9.c = "Product type can't be empty.";
-        d = a9.a();
-        h1 a10 = ri0.a();
-        a10.a = -2;
-        a10.c = "Client does not support extra params.";
-        e = a10.a();
-        h1 a11 = ri0.a();
-        a11.a = 5;
-        a11.c = "Invalid purchase token.";
-        a11.a();
-        h1 a12 = ri0.a();
-        a12.a = 6;
-        a12.c = "An internal error occurred.";
-        f = a12.a();
-        h1 a13 = ri0.a();
-        a13.a = 5;
-        a13.c = "SKU can't be null.";
-        a13.a();
-        h1 a14 = ri0.a();
-        a14.a = 0;
-        g = a14.a();
-        h1 a15 = ri0.a();
-        a15.a = -1;
-        a15.c = "Service connection is disconnected.";
-        h = a15.a();
-        h1 a16 = ri0.a();
-        a16.a = 2;
-        a16.c = "Timeout communicating with service.";
-        i = a16.a();
-        h1 a17 = ri0.a();
-        a17.a = -2;
-        a17.c = "Client does not support subscriptions.";
-        j = a17.a();
-        h1 a18 = ri0.a();
-        a18.a = -2;
-        a18.c = "Client does not support subscriptions update.";
-        a18.a();
-        h1 a19 = ri0.a();
-        a19.a = -2;
-        a19.c = "Client does not support get purchase history.";
-        a19.a();
-        h1 a20 = ri0.a();
-        a20.a = -2;
-        a20.c = "Client does not support price change confirmation.";
-        a20.a();
-        h1 a21 = ri0.a();
-        a21.a = -2;
-        a21.c = "Play Store version installed does not support cross selling products.";
-        a21.a();
-        h1 a22 = ri0.a();
-        a22.a = -2;
-        a22.c = "Client does not support multi-item purchases.";
-        k = a22.a();
-        h1 a23 = ri0.a();
-        a23.a = -2;
-        a23.c = "Client does not support offer_id_token.";
-        l = a23.a();
-        h1 a24 = ri0.a();
-        a24.a = -2;
-        a24.c = "Client does not support ProductDetails.";
-        m = a24.a();
-        h1 a25 = ri0.a();
-        a25.a = -2;
-        a25.c = "Client does not support in-app messages.";
-        a25.a();
-        h1 a26 = ri0.a();
-        a26.a = -2;
-        a26.c = "Client does not support user choice billing.";
-        a26.a();
-        h1 a27 = ri0.a();
-        a27.a = -2;
-        a27.c = "Play Store version installed does not support external offer.";
-        a27.a();
-        h1 a28 = ri0.a();
-        a28.a = -2;
-        a28.c = "Play Store version installed does not support multi-item purchases with season pass in one cart.";
-        a28.a();
-        h1 a29 = ri0.a();
-        a29.a = -2;
-        a29.c = "Play Store version installed does not support querying AutoPay plan purchase.";
-        a29.a();
-        h1 a30 = ri0.a();
-        a30.a = -2;
-        a30.c = "Play Store version installed does not support including suspended subscriptions.";
-        a30.a();
-        h1 a31 = ri0.a();
-        a31.a = 5;
-        a31.c = "Unknown feature";
-        a31.a();
-        h1 a32 = ri0.a();
-        a32.a = -2;
-        a32.c = "Play Store version installed does not support get billing config.";
-        a32.a();
-        h1 a33 = ri0.a();
-        a33.a = -2;
-        a33.c = "Query product details with serialized docid is not supported.";
-        a33.a();
-        h1 a34 = ri0.a();
-        a34.a = -2;
-        a34.c = "Play Store version installed does not support launching external offer flow.";
-        a34.a();
-        h1 a35 = ri0.a();
-        a35.a = 4;
-        a35.c = "Item is unavailable for purchase.";
-        n = a35.a();
-        h1 a36 = ri0.a();
-        a36.a = -2;
-        a36.c = "Query product details with developer specified account is not supported.";
-        a36.a();
-        h1 a37 = ri0.a();
-        a37.a = -2;
-        a37.c = "Play Store version installed does not support alternative billing only.";
-        a37.a();
-        h1 a38 = ri0.a();
-        a38.a = 5;
-        a38.c = "To use this API you must specify a PurchasesUpdateListener when initializing a BillingClient.";
-        o = a38.a();
-        h1 a39 = ri0.a();
-        a39.a = 6;
-        a39.c = "An error occurred while retrieving billing override.";
-        p = a39.a();
-        h1 a40 = ri0.a();
-        a40.a = -2;
-        a40.c = "Play Store version installed does not support the provided billing program.";
-        a40.a();
+        hwd E = fud.E(mvd.b);
+        mqd mqdVar = gsd.n;
+        f = new xtd(E, yvd.w, null);
     }
 
-    public static ri0 a(int i2, String str) {
-        h1 a2 = ri0.a();
-        a2.a = i2;
-        a2.c = str;
-        return a2.a();
+    public xtd(hwd hwdVar, gsd gsdVar, xtd xtdVar) {
+        this.c = hwdVar;
+        this.d = gsdVar;
+        this.e = xtdVar;
+    }
+
+    public static xtd c(TreeMap treeMap) {
+        boolean z;
+        mvd mvdVar = mvd.b;
+        Comparator comparator = treeMap.comparator();
+        int i = 1;
+        int i2 = 0;
+        if (comparator != null && mvdVar != comparator) {
+            z = false;
+        } else {
+            z = true;
+        }
+        Set entrySet = treeMap.entrySet();
+        if (entrySet == null) {
+            Iterator it = entrySet.iterator();
+            ArrayList arrayList = new ArrayList();
+            it.getClass();
+            while (it.hasNext()) {
+                arrayList.add(it.next());
+            }
+            entrySet = arrayList;
+        }
+        Map.Entry[] entryArr = (Map.Entry[]) entrySet.toArray(msd.b);
+        int length = entryArr.length;
+        if (length != 0) {
+            if (length != 1) {
+                Object[] objArr = new Object[length];
+                Object[] objArr2 = new Object[length];
+                if (z) {
+                    while (i2 < length) {
+                        Map.Entry entry = entryArr[i2];
+                        Objects.requireNonNull(entry);
+                        Object key = entry.getKey();
+                        Object value = entry.getValue();
+                        dbf.a(key, value);
+                        objArr[i2] = key;
+                        objArr2[i2] = value;
+                        i2++;
+                    }
+                } else {
+                    Arrays.sort(entryArr, 0, length, new sx6((byte) 15));
+                    Map.Entry entry2 = entryArr[0];
+                    Objects.requireNonNull(entry2);
+                    Object key2 = entry2.getKey();
+                    objArr[0] = key2;
+                    Object value2 = entry2.getValue();
+                    objArr2[0] = value2;
+                    dbf.a(objArr[0], value2);
+                    while (i < length) {
+                        Map.Entry entry3 = entryArr[i - 1];
+                        Objects.requireNonNull(entry3);
+                        Map.Entry entry4 = entryArr[i];
+                        Objects.requireNonNull(entry4);
+                        Object key3 = entry4.getKey();
+                        Object value3 = entry4.getValue();
+                        dbf.a(key3, value3);
+                        objArr[i] = key3;
+                        objArr2[i] = value3;
+                        if (mvdVar.compare(key2, key3) != 0) {
+                            i++;
+                            key2 = key3;
+                        } else {
+                            ue6.j(of4.r("Multiple entries with same key: ", String.valueOf(entry3), " and ", String.valueOf(entry4)));
+                            return null;
+                        }
+                    }
+                }
+                return new xtd(new hwd(gsd.A(length, objArr), mvdVar), gsd.A(length, objArr2), null);
+            }
+            Map.Entry entry5 = entryArr[0];
+            Objects.requireNonNull(entry5);
+            Object key4 = entry5.getKey();
+            Object value4 = entry5.getValue();
+            Object[] objArr3 = {key4};
+            for (int i3 = 0; i3 < 1; i3++) {
+                if (objArr3[i3] == null) {
+                    s5d.j(mm9.j(i3, "at index "));
+                    return null;
+                }
+            }
+            hwd hwdVar = new hwd(gsd.A(1, objArr3), mvdVar);
+            Object[] objArr4 = {value4};
+            while (i2 < 1) {
+                if (objArr4[i2] != null) {
+                    i2++;
+                } else {
+                    s5d.j(mm9.j(i2, "at index "));
+                    return null;
+                }
+            }
+            return new xtd(hwdVar, gsd.A(1, objArr4), null);
+        }
+        return d(mvdVar);
+    }
+
+    public static xtd d(Comparator comparator) {
+        if (mvd.b != comparator) {
+            hwd E = fud.E(comparator);
+            mqd mqdVar = gsd.n;
+            return new xtd(E, yvd.w, null);
+        }
+        return f;
+    }
+
+    @Override
+    public final Map.Entry ceilingEntry(Object obj) {
+        return tailMap(obj, true).firstEntry();
+    }
+
+    @Override
+    public final Object ceilingKey(Object obj) {
+        Map.Entry ceilingEntry = ceilingEntry(obj);
+        if (ceilingEntry == null) {
+            return null;
+        }
+        return ceilingEntry.getKey();
+    }
+
+    @Override
+    public final Comparator comparator() {
+        return this.c.s;
+    }
+
+    @Override
+    public final NavigableSet descendingKeySet() {
+        return this.c.descendingSet();
+    }
+
+    @Override
+    public final NavigableMap descendingMap() {
+        uvd xpdVar;
+        xtd xtdVar = this.e;
+        if (xtdVar == null) {
+            boolean isEmpty = isEmpty();
+            hwd hwdVar = this.c;
+            if (isEmpty) {
+                Comparator comparator = hwdVar.s;
+                if (comparator instanceof uvd) {
+                    xpdVar = (uvd) comparator;
+                } else {
+                    xpdVar = new xpd(comparator);
+                }
+                return d(xpdVar.a());
+            }
+            return new xtd((hwd) hwdVar.descendingSet(), this.d.y(), this);
+        }
+        return xtdVar;
+    }
+
+    @Override
+    public final xtd headMap(Object obj, boolean z) {
+        obj.getClass();
+        return h(0, this.c.F(obj, z));
+    }
+
+    @Override
+    public final xtd subMap(Object obj, boolean z, Object obj2, boolean z2) {
+        obj.getClass();
+        obj2.getClass();
+        if (this.c.s.compare(obj, obj2) <= 0) {
+            return headMap(obj2, z2).tailMap(obj, z);
+        }
+        ue6.j(zaf.a("expected fromKey <= toKey but %s > %s", obj, obj2));
+        return null;
+    }
+
+    @Override
+    public final Map.Entry firstEntry() {
+        if (isEmpty()) {
+            return null;
+        }
+        return (Map.Entry) entrySet().A().get(0);
+    }
+
+    @Override
+    public final Object firstKey() {
+        return this.c.first();
+    }
+
+    @Override
+    public final Map.Entry floorEntry(Object obj) {
+        return headMap(obj, true).lastEntry();
+    }
+
+    @Override
+    public final Object floorKey(Object obj) {
+        Map.Entry floorEntry = floorEntry(obj);
+        if (floorEntry == null) {
+            return null;
+        }
+        return floorEntry.getKey();
+    }
+
+    @Override
+    public final xtd tailMap(Object obj, boolean z) {
+        obj.getClass();
+        return h(this.c.G(obj, z), this.d.size());
+    }
+
+    @Override
+    public final java.lang.Object get(java.lang.Object r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xtd.get(java.lang.Object):java.lang.Object");
+    }
+
+    public final xtd h(int i, int i2) {
+        gsd gsdVar = this.d;
+        if (i == 0) {
+            if (i2 != gsdVar.size()) {
+                i = 0;
+            } else {
+                return this;
+            }
+        }
+        hwd hwdVar = this.c;
+        if (i == i2) {
+            return d(hwdVar.s);
+        }
+        return new xtd(hwdVar.H(i, i2), gsdVar.subList(i, i2), null);
+    }
+
+    @Override
+    public final SortedMap headMap(Object obj) {
+        return headMap(obj, false);
+    }
+
+    @Override
+    public final Map.Entry higherEntry(Object obj) {
+        return tailMap(obj, false).firstEntry();
+    }
+
+    @Override
+    public final Object higherKey(Object obj) {
+        Map.Entry higherEntry = higherEntry(obj);
+        if (higherEntry == null) {
+            return null;
+        }
+        return higherEntry.getKey();
+    }
+
+    @Override
+    public final Set keySet() {
+        return this.c;
+    }
+
+    @Override
+    public final Map.Entry lastEntry() {
+        if (isEmpty()) {
+            return null;
+        }
+        return (Map.Entry) entrySet().A().get(this.d.size() - 1);
+    }
+
+    @Override
+    public final Object lastKey() {
+        return this.c.last();
+    }
+
+    @Override
+    public final Map.Entry lowerEntry(Object obj) {
+        return headMap(obj, false).lastEntry();
+    }
+
+    @Override
+    public final Object lowerKey(Object obj) {
+        Map.Entry lowerEntry = lowerEntry(obj);
+        if (lowerEntry == null) {
+            return null;
+        }
+        return lowerEntry.getKey();
+    }
+
+    @Override
+    public final NavigableSet navigableKeySet() {
+        return this.c;
+    }
+
+    @Override
+    public final Map.Entry pollFirstEntry() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final Map.Entry pollLastEntry() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final int size() {
+        return this.d.size();
+    }
+
+    @Override
+    public final SortedMap subMap(Object obj, Object obj2) {
+        return subMap(obj, true, obj2, false);
+    }
+
+    @Override
+    public final SortedMap tailMap(Object obj) {
+        return tailMap(obj, true);
+    }
+
+    @Override
+    public final Collection values() {
+        return this.d;
     }
 }

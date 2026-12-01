@@ -1,15 +1,12 @@
 package defpackage;
-public final class nb8 implements jo7, gj {
-    public final xb8 a;
-
-    public nb8(xb8 xb8Var) {
-        this.a = xb8Var;
-    }
-
-    @Override
-    public final void y(int i, int i2, boolean z) {
-        xb8 xb8Var = this.a;
-        xb8Var.A1.b(xb8Var.D1, z, i, 0L);
-        xb8Var.dismiss();
-    }
+public final class nb8 {
+    public final m28 a = new m28();
+    public final int[] b = new int[256];
+    public boolean c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
 }

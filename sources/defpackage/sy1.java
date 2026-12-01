@@ -35,12 +35,12 @@ public final class sy1 implements Runnable {
         boolean z = false;
         switch (this.a) {
             case 0:
-                ((qsc) this.b).a((gn3) this.c);
+                ((tsc) this.b).a((hn3) this.c);
                 return;
             case 1:
                 c cVar = (c) this.b;
                 cVar.getClass();
-                gl.C2((xsc) this.c);
+                gl.C2((atc) this.c);
                 ChatActivityEnterView chatActivityEnterView = cVar.a;
                 chatActivityEnterView.t1 = false;
                 ChatActivityEnterView.RecordCircle recordCircle = chatActivityEnterView.C2;
@@ -72,9 +72,9 @@ public final class sy1 implements Runnable {
                             if (max2 - max >= Math.min(r30Var.c, j)) {
                                 r30Var.r = max;
                                 r30Var.s = max2;
-                                y74 y74Var = r30Var.A;
-                                if (y74Var != null) {
-                                    y74Var.k1(max);
+                                z74 z74Var = r30Var.A;
+                                if (z74Var != null) {
+                                    z74Var.k1(max);
                                 }
                                 r30Var.f.getClass();
                                 r30Var.m();
@@ -83,18 +83,18 @@ public final class sy1 implements Runnable {
                             }
                         }
                     }
-                    vo8.q(audioRightMs, vo8.o(audioLeftMs, "AudioRecorderV2 trim rejected: ", ".."));
+                    yo8.q(audioRightMs, yo8.o(audioLeftMs, "AudioRecorderV2 trim rejected: ", ".."));
                     gl.d3(no1Var);
                     return;
                 } else if (z2.k1 == null) {
                     gl.d3(no1Var);
                     return;
                 } else {
-                    z2.N1.c(new vx4(z2, new ar6(ud4.A(1), System.currentTimeMillis() + "_" + ud4.s(null, z2.g1), (byte) 0), audioLeftMs, audioRightMs, no1Var, (byte) 5));
+                    z2.N1.c(new wx4(z2, new br6(vd4.A(1), System.currentTimeMillis() + "_" + vd4.s(null, z2.g1), (byte) 0), audioLeftMs, audioRightMs, no1Var, (byte) 5));
                     return;
                 }
             case 4:
-                ((j22) this.b).d.removeView((kj5) this.c);
+                ((j22) this.b).d.removeView((lj5) this.c);
                 return;
             case 5:
                 e eVar = (e) this.c;
@@ -118,7 +118,7 @@ public final class sy1 implements Runnable {
                 tL_attachMenuBot.side_menu_disclaimer_needed = false;
                 tL_attachMenuBot.inactive = false;
                 j22Var2.a1(tL_attachMenuBot.bot_id, null, false, true);
-                nv6 d0 = nv6.d0(j22Var2.N2);
+                ov6 d0 = ov6.d0(j22Var2.N2);
                 TLRPC.TL_attachMenuBots tL_attachMenuBots = d0.b;
                 if (tL_attachMenuBots != null) {
                     d0.getMessagesStorage().a.c(new bb7(d0, tL_attachMenuBots, d0.a, d0.e, (byte) 7));
@@ -127,7 +127,7 @@ public final class sy1 implements Runnable {
                 return;
             case 8:
                 j22 j22Var3 = (j22) this.b;
-                nv6.d0(j22Var3.N2).H0(false, true, null);
+                ov6.d0(j22Var3.N2).H0(false, true, null);
                 if (j22Var3.H1 == j22Var3.G1.get(((TLRPC.TL_attachMenuBot) this.c).bot_id)) {
                     j22Var3.d1(j22Var3.p1);
                     return;
@@ -181,7 +181,7 @@ public final class sy1 implements Runnable {
                 boolean z3 = p42Var.n0;
                 d42 d42Var = p42Var.K;
                 if (z3) {
-                    yb9 adapter = d42Var.getAdapter();
+                    bc9 adapter = d42Var.getAdapter();
                     o42 o42Var3 = p42Var.P;
                     if (adapter != o42Var3) {
                         d42Var.setAdapter(o42Var3);
@@ -196,7 +196,7 @@ public final class sy1 implements Runnable {
                 j22Var4.k1.presentFragment(ov1.fa(((TLRPC.User) this.c).id));
                 return;
             case 17:
-                et2.u(null, 2131742844, new p31((c52) this.b, (vsb) this.c), 2131623994, 36);
+                et2.u(null, 2131742844, new p31((c52) this.b, (ysb) this.c), 2131623994, 36);
                 return;
             case 18:
                 float[] fArr = (float[]) this.c;
@@ -239,12 +239,12 @@ public final class sy1 implements Runnable {
                 u92 u92Var2 = (u92) this.b;
                 TLRPC.TL_error tL_error2 = (TLRPC.TL_error) this.c;
                 if (u92Var2.X != null && tL_error2.text.equals("BOOSTS_REQUIRED")) {
-                    n99.f(-u92Var2.T, u92Var2.Y, u92Var2.X);
+                    p99.f(-u92Var2.T, u92Var2.Y, u92Var2.X);
                     return;
                 }
                 String str2 = tL_error2.text;
                 if (str2.equals("REACTIONS_TOO_MANY")) {
-                    str2 = ue6.G(u92Var2.O, "ReactionMaxCountError", new Object[0]);
+                    str2 = ve6.G(u92Var2.O, "ReactionMaxCountError", new Object[0]);
                 }
                 p31.b0(u92Var2).t(str2, null).j();
                 return;
@@ -271,7 +271,7 @@ public final class sy1 implements Runnable {
             case 24:
                 ha2 ha2Var = (ha2) this.b;
                 ha2Var.getClass();
-                ha2Var.presentFragment(s6b.d0((TLRPC.Chat) this.c, true));
+                ha2Var.presentFragment(v6b.d0((TLRPC.Chat) this.c, true));
                 return;
             case 25:
                 wa2 wa2Var = (wa2) this.b;

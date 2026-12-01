@@ -2,11 +2,11 @@ package defpackage;
 
 import android.content.Context;
 import android.view.MotionEvent;
-public final class nz0 extends l3a {
+public final class nz0 extends o3a {
     public final byte n0;
 
-    public nz0(Context context, qub qubVar) {
-        super(qubVar, context, false);
+    public nz0(Context context, tub tubVar) {
+        super(tubVar, context, false);
         this.n0 = (byte) 3;
     }
 
@@ -36,8 +36,8 @@ public final class nz0 extends l3a {
         }
     }
 
-    public nz0(Context context, boolean z, vsb vsbVar, byte b) {
-        super(vsbVar, context, z);
+    public nz0(Context context, boolean z, ysb ysbVar, byte b) {
+        super(ysbVar, context, z);
         this.n0 = b;
     }
 

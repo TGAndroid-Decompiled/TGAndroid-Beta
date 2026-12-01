@@ -11,7 +11,7 @@ public abstract class uy2 {
         try {
             Iterator it = Arrays.asList(new dk()).iterator();
             it.getClass();
-            a = eda.a(new ou2(new fda(it, (byte) 1)));
+            a = hda.a(new ou2(new ida(it, (byte) 1)));
         } catch (Throwable th) {
             throw new ServiceConfigurationError(th.getMessage(), th);
         }

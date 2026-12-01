@@ -1,50 +1,50 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-public final class uhf extends s25 {
-    @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.fido.fido2.internal.regular.IFido2AppService");
-        if (queryLocalInterface instanceof umf) {
-            return (umf) queryLocalInterface;
-        }
-        return new umf(iBinder, "com.google.android.gms.fido.fido2.internal.regular.IFido2AppService");
+import android.os.Parcel;
+public final class uhf extends n9d {
+    public final bo5 Z(iv7 iv7Var, String str, int i) {
+        Parcel R = R();
+        vqd.b(R, iv7Var);
+        R.writeString(str);
+        R.writeInt(i);
+        Parcel P = P(R, 2);
+        bo5 T = iv7.T(P.readStrongBinder());
+        P.recycle();
+        return T;
     }
 
-    @Override
-    public final ga4[] f() {
-        return new ga4[]{mod.b, mod.a};
+    public final bo5 a0(iv7 iv7Var, String str, int i) {
+        Parcel R = R();
+        vqd.b(R, iv7Var);
+        R.writeString(str);
+        R.writeInt(i);
+        Parcel P = P(R, 4);
+        bo5 T = iv7.T(P.readStrongBinder());
+        P.recycle();
+        return T;
     }
 
-    @Override
-    public final Bundle h() {
-        Bundle bundle = new Bundle();
-        bundle.putString("FIDO2_ACTION_START_SERVICE", "com.google.android.gms.fido.fido2.regular.START");
-        return bundle;
+    public final bo5 b0(iv7 iv7Var, String str, boolean z, long j) {
+        Parcel R = R();
+        vqd.b(R, iv7Var);
+        R.writeString(str);
+        R.writeInt(z ? 1 : 0);
+        R.writeLong(j);
+        Parcel P = P(R, 7);
+        bo5 T = iv7.T(P.readStrongBinder());
+        P.recycle();
+        return T;
     }
 
-    @Override
-    public final int i() {
-        return 13000000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.fido.fido2.internal.regular.IFido2AppService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.fido.fido2.regular.START";
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
+    public final bo5 c0(iv7 iv7Var, String str, int i, iv7 iv7Var2) {
+        Parcel R = R();
+        vqd.b(R, iv7Var);
+        R.writeString(str);
+        R.writeInt(i);
+        vqd.b(R, iv7Var2);
+        Parcel P = P(R, 8);
+        bo5 T = iv7.T(P.readStrongBinder());
+        P.recycle();
+        return T;
     }
 }

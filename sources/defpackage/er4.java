@@ -1,14 +1,6 @@
 package defpackage;
-
-import android.view.View;
-public final class er4 {
-    public boolean a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public Object f;
-    public Object g;
-    public Object h;
-    public View i;
+public final class er4 implements i66 {
+    @Override
+    public final void b(l66 l66Var, b66 b66Var) {
+    }
 }

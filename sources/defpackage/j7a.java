@@ -1,41 +1,43 @@
 package defpackage;
-
-import android.util.Pair;
-import java.util.ArrayList;
-import java.util.List;
-public final class j7a implements phc {
+public final class j7a implements Runnable {
     public final byte a;
-    public final l7a b;
-    public final boolean c;
+    public final o7a b;
 
-    public j7a(l7a l7aVar, boolean z, byte b) {
+    public j7a(o7a o7aVar, byte b) {
         this.a = b;
-        this.b = l7aVar;
-        this.c = z;
+        this.b = o7aVar;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
         byte b = this.a;
-        boolean z = this.c;
-        l7a l7aVar = this.b;
+        o7a o7aVar = this.b;
         switch (b) {
             case 0:
-                List list = (List) obj;
-                ArrayList arrayList = l7aVar.X1;
-                if (z) {
-                    l7aVar.Y1.addAll(list);
-                }
-                if (l7aVar.i2 == 1) {
-                    arrayList.clear();
-                    arrayList.addAll(list);
-                    l7aVar.d1(true, true);
-                    l7aVar.Z0(true);
-                    return;
-                }
+                o7aVar.Y0(true);
+                return;
+            case 1:
+                o7aVar.d1(true, false);
+                return;
+            case 2:
+                o7aVar.T0();
+                return;
+            case 3:
+                o7aVar.d1(true, false);
+                return;
+            case 4:
+                o7aVar.d1(true, false);
+                return;
+            case 5:
+                o7aVar.d1(true, false);
+                return;
+            case 6:
+                o7aVar.V1.clear();
+                o7aVar.W1.clear();
+                o7aVar.dismiss();
                 return;
             default:
-                l7aVar.U0(z, (Pair) obj);
+                o7aVar.dismiss();
                 return;
         }
     }

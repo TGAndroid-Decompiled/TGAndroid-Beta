@@ -1,19 +1,13 @@
 package defpackage;
 
-import android.util.Base64;
-import java.util.LinkedHashMap;
-import org.json.JSONException;
-import org.json.JSONObject;
+import android.content.Context;
+import android.content.SharedPreferences;
 public abstract class q2f {
-    public static byte[] a(JSONObject jSONObject) {
-        LinkedHashMap linkedHashMap = k29.a;
-        String optString = jSONObject.optString("challenge", "");
-        optString.getClass();
-        if (optString.length() != 0) {
-            byte[] decode = Base64.decode(optString, 11);
-            decode.getClass();
-            return decode;
+    public static SharedPreferences a(Context context) {
+        Context applicationContext = context.getApplicationContext();
+        if (applicationContext != null) {
+            context = applicationContext;
         }
-        throw new JSONException("Challenge not found in request or is unexpectedly empty");
+        return context.getSharedPreferences("com.google.firebase.messaging", 0);
     }
 }

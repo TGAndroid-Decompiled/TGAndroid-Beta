@@ -1,5 +1,5 @@
 package defpackage;
-public final class kj extends cj9 {
+public final class kj extends fj9 {
     public final float c;
 
     public kj(float f, float f2, float f3) {

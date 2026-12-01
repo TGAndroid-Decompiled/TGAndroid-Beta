@@ -2,7 +2,7 @@ package defpackage;
 
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
-public final class ue2 implements sn8 {
+public final class ue2 implements vn8 {
     public final byte a;
     public final ViewGroup b;
 
@@ -26,7 +26,7 @@ public final class ue2 implements sn8 {
                 ve2Var.b();
                 return;
             default:
-                ((qqa) viewGroup).invalidate();
+                ((tqa) viewGroup).invalidate();
                 return;
         }
     }

@@ -1,97 +1,73 @@
 package defpackage;
-public final class rve extends ice {
-    private static final rve zzb;
-    private int zzd;
-    private String zze = "";
-    private String zzf = "";
-    private String zzg = "";
-    private int zzh;
-    private long zzi;
-    private long zzj;
-    private boolean zzk;
-    private int zzl;
-    private int zzm;
-    private long zzn;
 
-    static {
-        rve rveVar = new rve();
-        zzb = rveVar;
-        ice.k(rve.class, rveVar);
-    }
-
-    public static void n(rve rveVar, int i) {
-        rveVar.zzd |= 128;
-        rveVar.zzl = i;
-    }
-
-    public static void o(rve rveVar, int i) {
-        rveVar.zzd |= 256;
-        rveVar.zzm = i;
-    }
-
-    public static void p(rve rveVar, int i) {
-        rveVar.zzd |= 8;
-        rveVar.zzh = i;
-    }
-
-    public static void q(rve rveVar, long j) {
-        rveVar.zzd |= 16;
-        rveVar.zzi = j;
-    }
-
-    public static void r(rve rveVar, long j) {
-        rveVar.zzd |= 32;
-        rveVar.zzj = j;
-    }
-
-    public static void s(rve rveVar) {
-        rveVar.zzd |= 512;
-        rveVar.zzn = 772604006L;
-    }
-
-    public static void t(rve rveVar, String str) {
-        str.getClass();
-        rveVar.zzd |= 4;
-        rveVar.zzg = str;
-    }
-
-    public static void u(rve rveVar) {
-        rveVar.zzd |= 64;
-        rveVar.zzk = false;
-    }
-
-    public static void v(rve rveVar) {
-        rveVar.zzd |= 1;
-        rveVar.zze = "8.0.0";
-    }
-
-    public static void w(rve rveVar, String str) {
-        rveVar.zzd |= 2;
-        rveVar.zzf = str;
-    }
-
-    public static gve x() {
-        return (gve) zzb.f();
-    }
-
-    @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new kae(zzb);
-                }
-                return new rve();
-            }
-            return new ale(zzb, "\u0004\n\u0000\u0001\u0001\n\n\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0002\u0003င\u0003\u0004ဂ\u0004\u0005ဈ\u0001\u0006ဂ\u0005\u0007ဇ\u0006\bင\u0007\tင\b\nဂ\t", new Object[]{"zzd", "zze", "zzg", "zzh", "zzi", "zzf", "zzj", "zzk", "zzl", "zzm", "zzn"});
+import java.math.RoundingMode;
+public abstract class rve {
+    public static int a(int i, int i2) {
+        boolean z;
+        long j = i + i2;
+        int i3 = (int) j;
+        if (j == i3) {
+            z = true;
+        } else {
+            z = false;
         }
-        return (byte) 1;
+        if (z) {
+            return i3;
+        }
+        throw new ArithmeticException("overflow: checkedAdd(" + i + ", " + i2 + ")");
+    }
+
+    public static int b(int i, int i2) {
+        RoundingMode roundingMode = RoundingMode.CEILING;
+        roundingMode.getClass();
+        if (i2 != 0) {
+            int i3 = i / i2;
+            int i4 = i - (i2 * i3);
+            if (i4 != 0) {
+                boolean z = true;
+                int i5 = ((i ^ i2) >> 31) | 1;
+                switch (hu5.a[roundingMode.ordinal()]) {
+                    case 1:
+                        if (i4 != 0) {
+                            z = false;
+                        }
+                        xye.b(z);
+                        return i3;
+                    case 2:
+                        return i3;
+                    case 3:
+                        if (i5 >= 0) {
+                            return i3;
+                        }
+                        break;
+                    case 4:
+                        break;
+                    case 5:
+                        if (i5 <= 0) {
+                            return i3;
+                        }
+                        break;
+                    case 6:
+                    case 7:
+                    case 8:
+                        int abs = Math.abs(i4);
+                        int abs2 = abs - (Math.abs(i2) - abs);
+                        if (abs2 == 0) {
+                            RoundingMode roundingMode2 = RoundingMode.HALF_UP;
+                            RoundingMode roundingMode3 = RoundingMode.HALF_EVEN;
+                            return i3;
+                        } else if (abs2 <= 0) {
+                            return i3;
+                        }
+                        break;
+                    default:
+                        b95.g();
+                        return 0;
+                }
+                return i3 + i5;
+            }
+            return i3;
+        }
+        throw new ArithmeticException("/ by zero");
     }
 }

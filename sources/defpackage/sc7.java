@@ -91,7 +91,7 @@ public final class sc7 implements RequestDelegate {
                     fg7Var.U3(messages_messages, messages_messages.messages.size(), j, this.i, i5, i3, i6, false, i4, this.g, this.j, this.k, this.l, this.m, false, this.n, this.o, this.p, this.q, this.r, this.s, this.t, null);
                     return;
                 }
-                gl.d3(new a76(fg7Var, i4, tL_messages_getSavedHistory, tL_error, (byte) 7));
+                gl.d3(new b76(fg7Var, i4, tL_messages_getSavedHistory, tL_error, (byte) 7));
                 return;
             case 1:
                 TLRPC.TL_messages_getReplies tL_messages_getReplies = (TLRPC.TL_messages_getReplies) tLObject2;
@@ -144,7 +144,7 @@ public final class sc7 implements RequestDelegate {
                     fg7Var2.U3(messages_messages2, messages_messages2.messages.size(), this.h, this.i, i8, i2, i9, false, i7, i, this.k, this.l, this.m, i10, false, this.n, this.o, this.p, this.q, this.r, this.s, this.t, null);
                     return;
                 }
-                gl.d3(new a76(fg7Var2, i7, tL_messages_getReplies, tL_error, (byte) 6));
+                gl.d3(new b76(fg7Var2, i7, tL_messages_getReplies, tL_error, (byte) 6));
                 return;
             default:
                 TLRPC.TL_messages_getHistory tL_messages_getHistory = (TLRPC.TL_messages_getHistory) tLObject2;
@@ -178,7 +178,7 @@ public final class sc7 implements RequestDelegate {
                     fg7Var3.U3(messages_messages3, messages_messages3.messages.size(), j2, this.i, i15, i3, i16, false, i14, this.g, this.j, this.k, this.l, this.m, false, this.n, this.o, this.p, this.q, this.r, this.s, this.t, null);
                     return;
                 }
-                gl.d3(new a76(fg7Var3, i14, tL_messages_getHistory, tL_error, (byte) 9));
+                gl.d3(new b76(fg7Var3, i14, tL_messages_getHistory, tL_error, (byte) 9));
                 return;
         }
     }

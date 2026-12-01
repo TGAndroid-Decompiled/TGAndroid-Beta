@@ -1,10 +1,6 @@
 package defpackage;
 public interface k3a {
-    CharSequence getContentDescription();
+    void g(float f);
 
-    int j0();
-
-    void n(boolean z, float f);
-
-    void x();
+    void i(float f);
 }

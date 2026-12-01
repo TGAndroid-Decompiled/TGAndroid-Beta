@@ -1,26 +1,35 @@
 package defpackage;
 
-import org.webrtc.MediaStreamTrack;
 import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnectionFactory;
-public final class w88 implements NativeLifecycleLock.NativePointerCallable {
+import org.webrtc.PeerConnection;
+import org.webrtc.SdpObserver;
+import org.webrtc.SessionDescription;
+public final class w88 implements NativeLifecycleLock.NativeRunnable {
     public final byte a;
-    public final MediaStreamTrack.MediaType b;
+    public final PeerConnection b;
+    public final SdpObserver c;
+    public final SessionDescription d;
 
-    public w88(MediaStreamTrack.MediaType mediaType, byte b) {
+    public w88(PeerConnection peerConnection, SdpObserver sdpObserver, SessionDescription sessionDescription, byte b) {
         this.a = b;
-        this.b = mediaType;
+        this.b = peerConnection;
+        this.c = sdpObserver;
+        this.d = sessionDescription;
     }
 
     @Override
-    public final Object call(long j) {
+    public final void run() {
         byte b = this.a;
-        MediaStreamTrack.MediaType mediaType = this.b;
+        SessionDescription sessionDescription = this.d;
+        SdpObserver sdpObserver = this.c;
+        PeerConnection peerConnection = this.b;
         switch (b) {
             case 0:
-                return PeerConnectionFactory.f(mediaType, j);
+                peerConnection.lambda$setLocalDescription$7(sdpObserver, sessionDescription);
+                return;
             default:
-                return PeerConnectionFactory.b(mediaType, j);
+                peerConnection.lambda$setRemoteDescription$8(sdpObserver, sessionDescription);
+                return;
         }
     }
 }

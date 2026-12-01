@@ -2,9 +2,9 @@ package defpackage;
 
 import android.os.Looper;
 import java.util.concurrent.Executor;
-public class xj0 extends nmc {
+public class xj0 extends qmc {
     public Executor b;
-    public syd c;
+    public vyd c;
     public tj0 d;
     public sj0 e;
     public f50 f;
@@ -16,49 +16,49 @@ public class xj0 extends nmc {
     public boolean m;
     public boolean n;
     public boolean o;
-    public bn7 p;
-    public bn7 q;
-    public bn7 r;
-    public bn7 s;
-    public bn7 t;
-    public bn7 v;
-    public bn7 x;
-    public bn7 y;
+    public cn7 p;
+    public cn7 q;
+    public cn7 r;
+    public cn7 s;
+    public cn7 t;
+    public cn7 v;
+    public cn7 x;
+    public cn7 y;
     public byte j = 0;
     public boolean u = true;
     public int w = 0;
 
-    public static void f(bn7 bn7Var, Object obj) {
+    public static void f(cn7 cn7Var, Object obj) {
         if (Thread.currentThread() == Looper.getMainLooper().getThread()) {
-            bn7Var.i(obj);
+            cn7Var.i(obj);
         } else {
-            bn7Var.g(obj);
+            cn7Var.g(obj);
         }
     }
 
     public final int c() {
         tj0 tj0Var = this.d;
         if (tj0Var != null) {
-            return ayd.a(tj0Var, this.e);
+            return dyd.a(tj0Var, this.e);
         }
         return 0;
     }
 
     public final void d(int i) {
-        bn7 bn7Var = this.x;
-        if (bn7Var == null) {
-            bn7Var = new bn7();
-            this.x = bn7Var;
+        cn7 cn7Var = this.x;
+        if (cn7Var == null) {
+            cn7Var = new cn7();
+            this.x = cn7Var;
         }
-        f(bn7Var, Integer.valueOf(i));
+        f(cn7Var, Integer.valueOf(i));
     }
 
     public final void e(boolean z) {
-        bn7 bn7Var = this.t;
-        if (bn7Var == null) {
-            bn7Var = new bn7();
-            this.t = bn7Var;
+        cn7 cn7Var = this.t;
+        if (cn7Var == null) {
+            cn7Var = new cn7();
+            this.t = cn7Var;
         }
-        f(bn7Var, Boolean.valueOf(z));
+        f(cn7Var, Boolean.valueOf(z));
     }
 }

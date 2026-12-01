@@ -1,31 +1,17 @@
 package defpackage;
-public abstract class wne {
-    public static final Object a(long j, dy2 dy2Var) {
-        if (j > 0) {
-            jb1 jb1Var = new jb1(1, pve.a(dy2Var));
-            jb1Var.s();
-            if (j < Long.MAX_VALUE) {
-                b(jb1Var.e).b(j, jb1Var);
-            }
-            Object q = jb1Var.q();
-            if (q == zy2.a) {
-                return q;
-            }
-        }
-        return gec.a;
+public final class wne implements gv7 {
+    public static final wne a = new Object();
+
+    static {
+        nsb.z(nsb.r(uud.class, new mtd(1)));
     }
 
-    public static final cf3 b(qy2 qy2Var) {
-        cf3 cf3Var;
-        oy2 oy2Var = qy2Var.get(tk2.b);
-        if (oy2Var instanceof cf3) {
-            cf3Var = (cf3) oy2Var;
-        } else {
-            cf3Var = null;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
         }
-        if (cf3Var == null) {
-            return hc3.a;
-        }
-        return cf3Var;
+        throw new ClassCastException();
     }
 }

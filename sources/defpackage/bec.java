@@ -1,34 +1,56 @@
 package defpackage;
+public final class bec extends cz9 {
+    public final ThreadLocal f;
+    private volatile boolean threadLocalIsSet;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.UUID;
-public final class bec {
-    public aec a;
-    public final HashMap b = new HashMap();
-    public final ArrayList c = new ArrayList();
-
-    public final boolean a() {
-        return !this.c.isEmpty();
+    public bec(defpackage.dy2 r3, defpackage.qy2 r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bec.<init>(dy2, qy2):void");
     }
 
-    public final void b(UUID uuid, Runnable runnable) {
-        this.b.put(uuid, runnable);
-        this.c.add(uuid);
-        gl.d3(new cxb(this, (byte) 14));
-    }
-
-    public final void c() {
-        ArrayList arrayList = this.c;
-        if (arrayList.size() == 0) {
-            return;
+    public final boolean S() {
+        boolean z;
+        if (this.threadLocalIsSet && this.f.get() == null) {
+            z = true;
+        } else {
+            z = false;
         }
-        int size = arrayList.size() - 1;
-        UUID uuid = (UUID) arrayList.get(size);
-        HashMap hashMap = this.b;
-        hashMap.remove(uuid);
-        arrayList.remove(size);
-        ((Runnable) hashMap.get(uuid)).run();
-        gl.d3(new cxb(this, (byte) 14));
+        this.f.remove();
+        return !z;
+    }
+
+    public final void T(qy2 qy2Var, Object obj) {
+        this.threadLocalIsSet = true;
+        this.f.set(new z18(qy2Var, obj));
+    }
+
+    @Override
+    public final void g(Object obj) {
+        if (this.threadLocalIsSet) {
+            z18 z18Var = (z18) this.f.get();
+            if (z18Var != null) {
+                wnd.a((qy2) z18Var.a, z18Var.b);
+            }
+            this.f.remove();
+        }
+        Object a = m4e.a(obj);
+        dy2 dy2Var = this.e;
+        qy2 context = dy2Var.getContext();
+        bec becVar = null;
+        Object c = wnd.c(context, null);
+        if (c != wnd.a) {
+            becVar = pje.c(dy2Var, context, c);
+        }
+        try {
+            this.e.resumeWith(a);
+            if (becVar != null && !becVar.S()) {
+                return;
+            }
+            wnd.a(context, c);
+        } catch (Throwable th) {
+            if (becVar == null || becVar.S()) {
+                wnd.a(context, c);
+            }
+            throw th;
+        }
     }
 }

@@ -1,13 +1,28 @@
 package defpackage;
+public enum zme implements kye {
+    UNKNOWN_FORMAT(0),
+    CONTACT_INFO(1),
+    EMAIL(2),
+    ISBN(3),
+    PHONE(4),
+    PRODUCT(5),
+    SMS(6),
+    TEXT(7),
+    URL(8),
+    WIFI(9),
+    GEO(10),
+    CALENDAR_EVENT(11),
+    DRIVER_LICENSE(12),
+    BOARDING_PASS(13);
+    
+    public final byte a;
 
-import java.io.IOException;
-public abstract class zme {
-    public static void a(n83 n83Var) {
-        if (n83Var != null) {
-            try {
-                n83Var.close();
-            } catch (IOException unused) {
-            }
-        }
+    zme(int i) {
+        this.a = i;
+    }
+
+    @Override
+    public final String toString() {
+        return "<" + zme.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
     }
 }

@@ -7,16 +7,16 @@ public final class pl4 {
     public Serializable c;
     public Object d;
 
-    public final void a(t06 t06Var, boolean z) {
-        tb5 tb5Var = (tb5) this.d;
-        if (((t06) this.c) != t06Var) {
-            gl.r(tb5Var);
-            this.c = t06Var;
+    public final void a(u06 u06Var, boolean z) {
+        kc5 kc5Var = (kc5) this.d;
+        if (((u06) this.c) != u06Var) {
+            gl.r(kc5Var);
+            this.c = u06Var;
             if (z) {
-                ((j8d) this.b).a(t06Var);
+                ((m8d) this.b).a(u06Var);
             }
-            if (t06Var == t06.b || t06Var == t06.c) {
-                gl.e3(tb5Var, this.a);
+            if (u06Var == u06.b || u06Var == u06.c) {
+                gl.e3(kc5Var, this.a);
             }
         }
     }

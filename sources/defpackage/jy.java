@@ -33,7 +33,7 @@ import java.util.WeakHashMap;
 import org.telegram.messenger.a;
 public abstract class jy extends Dialog {
     public static final DecelerateInterpolator q0 = new DecelerateInterpolator(1.5f);
-    public static final da4 r0 = new da4((byte) 0);
+    public static final ea4 r0 = new ea4((byte) 0);
     public byte E;
     public Interpolator F;
     public boolean G;
@@ -48,7 +48,7 @@ public abstract class jy extends Dialog {
     public boolean P;
     public int Q;
     public DialogInterface.OnDismissListener R;
-    public cic S;
+    public fic S;
     public iy T;
     public boolean U;
     public final zx V;
@@ -56,7 +56,7 @@ public abstract class jy extends Dialog {
     public float X;
     public float Y;
     public TimeAnimator Z;
-    public final vsb a;
+    public final ysb a;
     public float a0;
     public final gy b;
     public int b0;
@@ -64,7 +64,7 @@ public abstract class jy extends Dialog {
     public int c0;
     public s12 d;
     public boolean d0;
-    public final j15 e;
+    public final k15 e;
     public final zx e0;
     public final x9 f;
     public boolean f0;
@@ -86,9 +86,9 @@ public abstract class jy extends Dialog {
     public j22 x;
     public AnimatorSet y;
 
-    public jy(Context context, vsb vsbVar) {
+    public jy(Context context, ysb ysbVar) {
         super(context, 2131755352);
-        this.e = new j15();
+        this.e = new k15();
         x9 x9Var = new x9(new zx(this, (byte) 0));
         this.f = x9Var;
         this.h = true;
@@ -106,7 +106,7 @@ public abstract class jy extends Dialog {
         this.j0 = new Rect();
         this.n0 = -1;
         this.p0 = new int[2];
-        this.a = vsbVar;
+        this.a = ysbVar;
         Window window = getWindow();
         gl.T(window);
         int i = Build.VERSION.SDK_INT;
@@ -118,7 +118,7 @@ public abstract class jy extends Dialog {
         Rect rect = new Rect();
         Drawable e = m00.e(context, 2131232747);
         this.r = e;
-        e.setColorFilter(new PorterDuffColorFilter(zsb.v0(zsb.h5, vsbVar), PorterDuff.Mode.MULTIPLY));
+        e.setColorFilter(new PorterDuffColorFilter(ctb.v0(ctb.h5, ysbVar), PorterDuff.Mode.MULTIPLY));
         e.getPadding(rect);
         this.w = rect.left;
         this.s = rect.top;
@@ -134,8 +134,8 @@ public abstract class jy extends Dialog {
         }
         x9Var.setAlpha(0);
         m0 m0Var = new m0(this, (byte) 22);
-        WeakHashMap weakHashMap = imc.a;
-        amc.i(gyVar, m0Var);
+        WeakHashMap weakHashMap = lmc.a;
+        dmc.i(gyVar, m0Var);
         cy cyVar = new cy(this, gyVar);
         this.I = cyVar;
         ayVar.E = cyVar;
@@ -150,7 +150,7 @@ public abstract class jy extends Dialog {
         try {
             super.dismiss();
         } catch (Exception e) {
-            zd4.g(e, false);
+            ae4.g(e, false);
         }
     }
 
@@ -248,13 +248,13 @@ public abstract class jy extends Dialog {
 
     public abstract ArrayList h();
 
-    public final boolean i(b8d b8dVar) {
+    public final boolean i(e8d e8dVar) {
         if (this.L) {
             if (Build.VERSION.SDK_INT < 30) {
-                y7d y7dVar = b8dVar.a;
-                int i = y7dVar.f(8).d;
-                kt5 g = y7dVar.g(2);
-                kt5 f = y7dVar.f(519);
+                b8d b8dVar = e8dVar.a;
+                int i = b8dVar.f(8).d;
+                lt5 g = b8dVar.g(2);
+                lt5 f = b8dVar.f(519);
                 if (i <= Math.max(Math.max(g.a, g.c), Math.max(g.d, Math.max(f.d, Math.max(f.a, f.c))))) {
                     return false;
                 }
@@ -281,7 +281,7 @@ public abstract class jy extends Dialog {
                     inputMethodManager.hideSoftInputFromWindow(view.getWindowToken(), 0);
                 }
             } catch (Exception e) {
-                zd4.g(e, true);
+                ae4.g(e, true);
             }
         }
     }
@@ -353,11 +353,11 @@ public abstract class jy extends Dialog {
         ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -1);
         gy gyVar = this.b;
         setContentView(gyVar, layoutParams);
-        if (zsb.w0(null, zsb.s8, true) == -1) {
+        if (ctb.w0(null, ctb.s8, true) == -1) {
             gyVar.setSystemUiVisibility(gyVar.getSystemUiVisibility() | 8192);
         }
         this.d.setVisibility(4);
-        gyVar.addView(this.d, 0, rxe.e(-1, -2, 80));
+        gyVar.addView(this.d, 0, uxe.e(-1, -2, 80));
         View view = this.c;
         view.setFocusable(true);
         view.setFocusableInTouchMode(true);
@@ -617,7 +617,7 @@ public abstract class jy extends Dialog {
                 float f8 = this.c;
                 float min = Math.min(f8, Math.min((float) j6, this.d) + f7);
                 fArr2[0] = min;
-                jyVar.Y = this.g.getInterpolation(xye.a((((min / f8) * ((float) (j7 + j8))) - ((float) j7)) / ((float) j8), 0.0f, 1.0f));
+                jyVar.Y = this.g.getInterpolation(aze.a((((min / f8) * ((float) (j7 + j8))) - ((float) j7)) / ((float) j8), 0.0f, 1.0f));
                 if (fArr2[0] >= f8) {
                     jyVar.Z = null;
                     jyVar.W = false;

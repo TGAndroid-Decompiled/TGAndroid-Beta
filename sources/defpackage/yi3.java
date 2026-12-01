@@ -31,7 +31,7 @@ public final class yi3 implements Runnable {
                         z = false;
                     }
                     float f = yk3Var.O;
-                    a86 a86Var = (a86) xk3Var.a.getLayoutManager();
+                    b86 b86Var = (b86) xk3Var.a.getLayoutManager();
                     View view = null;
                     int i2 = Integer.MAX_VALUE;
                     int i3 = -1;
@@ -55,7 +55,7 @@ public final class yi3 implements Runnable {
                             } else {
                                 i = i3;
                             }
-                            a86Var.g1(i, (int) top);
+                            b86Var.g1(i, (int) top);
                             return;
                         }
                         return;

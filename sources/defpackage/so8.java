@@ -1,3 +1,3 @@
 package defpackage;
-public final class so8 extends vw4 {
+public final class so8 extends ww4 {
 }

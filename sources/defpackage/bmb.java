@@ -1,4 +1,9 @@
 package defpackage;
+
+import android.content.Context;
+import android.media.MediaRouter2;
 public abstract class bmb {
-    public static final int a = Runtime.getRuntime().availableProcessors();
+    public static MediaRouter2 a(Context context) {
+        return MediaRouter2.getInstance(context);
+    }
 }

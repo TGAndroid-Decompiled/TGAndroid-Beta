@@ -5,7 +5,7 @@ import android.graphics.Paint;
 import android.graphics.RectF;
 import android.view.View;
 import java.util.HashSet;
-public final class e71 extends View implements ssb {
+public final class e71 extends View implements vsb {
     public Paint a;
     public Paint b;
     public float c;
@@ -25,12 +25,12 @@ public final class e71 extends View implements ssb {
     public final void updateColors() {
         try {
             Paint paint = this.a;
-            int i = zsb.N6;
-            paint.setColor(zsb.w0(null, i, false));
-            this.b.setColor(zsb.p1(0.2f, zsb.w0(null, i, false)));
+            int i = ctb.N6;
+            paint.setColor(ctb.w0(null, i, false));
+            this.b.setColor(ctb.p1(0.2f, ctb.w0(null, i, false)));
             invalidate();
         } catch (Exception e) {
-            zd4.g(e, true);
+            ae4.g(e, true);
         }
     }
 

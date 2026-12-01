@@ -1,9 +1,10 @@
 package defpackage;
-public abstract class d9a {
-    public static final int a = j5f.b(100, 12, "kotlinx.coroutines.semaphore.maxSpinCycles");
-    public static final yd3 b = new yd3("PERMIT", (byte) 2);
-    public static final yd3 c = new yd3("TAKEN", (byte) 2);
-    public static final yd3 d = new yd3("BROKEN", (byte) 2);
-    public static final yd3 e = new yd3("CANCELLED", (byte) 2);
-    public static final int f = j5f.b(16, 12, "kotlinx.coroutines.semaphore.segmentSize");
+public final class d9a extends tu4 implements hu4 {
+    public static final d9a a = new tu4(2, g9a.class, "createSegment", "createSegment(JLkotlinx/coroutines/sync/SemaphoreSegment;)Lkotlinx/coroutines/sync/SemaphoreSegment;", 1);
+
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        int i = g9a.a;
+        return new h9a(((Number) obj).longValue(), (h9a) obj2, 0);
+    }
 }

@@ -5,7 +5,7 @@ import android.content.SharedPreferences;
 import android.os.Build;
 import java.io.File;
 import java.util.LinkedHashSet;
-public final class d83 extends xkb implements st4 {
+public final class d83 extends alb implements tt4 {
     public final byte a;
     public boolean b;
     public final Object c;
@@ -22,7 +22,7 @@ public final class d83 extends xkb implements st4 {
         Object obj = this.c;
         switch (b) {
             case 0:
-                return new d83((koa) obj, dy2Var, (byte) 0);
+                return new d83((noa) obj, dy2Var, (byte) 0);
             default:
                 return new d83((q93) obj, dy2Var, (byte) 1);
         }
@@ -31,13 +31,13 @@ public final class d83 extends xkb implements st4 {
     @Override
     public final Object invoke(Object obj) {
         byte b = this.a;
-        gec gecVar = gec.a;
+        jec jecVar = jec.a;
         dy2 dy2Var = (dy2) obj;
         switch (b) {
             case 0:
-                return ((d83) create(dy2Var)).invokeSuspend(gecVar);
+                return ((d83) create(dy2Var)).invokeSuspend(jecVar);
             default:
-                return ((d83) create(dy2Var)).invokeSuspend(gecVar);
+                return ((d83) create(dy2Var)).invokeSuspend(jecVar);
         }
     }
 
@@ -49,20 +49,20 @@ public final class d83 extends xkb implements st4 {
         switch (b) {
             case 0:
                 boolean z = this.b;
-                gec gecVar = gec.a;
+                jec jecVar = jec.a;
                 if (z) {
                     if (z) {
-                        i3f.b(obj);
-                        return gecVar;
+                        l3f.b(obj);
+                        return jecVar;
                     }
-                    nmb.g("call to 'resume' before 'invoke' with coroutine");
+                    qmb.g("call to 'resume' before 'invoke' with coroutine");
                     return null;
                 }
-                i3f.b(obj);
-                koa koaVar = (koa) obj2;
+                l3f.b(obj);
+                noa noaVar = (noa) obj2;
                 this.b = true;
-                SharedPreferences.Editor edit = ((SharedPreferences) koaVar.e.getValue()).edit();
-                LinkedHashSet<String> linkedHashSet = koaVar.f;
+                SharedPreferences.Editor edit = ((SharedPreferences) noaVar.e.getValue()).edit();
+                LinkedHashSet<String> linkedHashSet = noaVar.f;
                 if (linkedHashSet == null) {
                     edit.clear();
                 } else {
@@ -71,11 +71,11 @@ public final class d83 extends xkb implements st4 {
                     }
                 }
                 if (edit.commit()) {
-                    if (((SharedPreferences) koaVar.e.getValue()).getAll().isEmpty()) {
-                        Context context = koaVar.c;
-                        String str2 = koaVar.d;
+                    if (((SharedPreferences) noaVar.e.getValue()).getAll().isEmpty()) {
+                        Context context = noaVar.c;
+                        String str2 = noaVar.d;
                         if (Build.VERSION.SDK_INT >= 24) {
-                            ioa.a(context, str2);
+                            loa.a(context, str2);
                         } else {
                             File file = new File(new File(context.getApplicationInfo().dataDir, "shared_prefs"), str2.concat(".xml"));
                             File file2 = new File(file.getPath() + ".bak");
@@ -86,24 +86,24 @@ public final class d83 extends xkb implements st4 {
                     if (linkedHashSet != null) {
                         linkedHashSet.clear();
                     }
-                    if (gecVar == zy2Var) {
+                    if (jecVar == zy2Var) {
                         return zy2Var;
                     }
-                    return gecVar;
+                    return jecVar;
                 }
-                dt3.d("Unable to delete migrated keys from SharedPreferences.");
+                et3.d("Unable to delete migrated keys from SharedPreferences.");
                 return null;
             default:
                 boolean z2 = this.b;
                 if (z2) {
                     if (z2) {
-                        i3f.b(obj);
+                        l3f.b(obj);
                         return obj;
                     }
-                    nmb.g("call to 'resume' before 'invoke' with coroutine");
+                    qmb.g("call to 'resume' before 'invoke' with coroutine");
                     return null;
                 }
-                i3f.b(obj);
+                l3f.b(obj);
                 this.b = true;
                 Object invoke = ((q93) obj2).invoke(this);
                 if (invoke == zy2Var) {

@@ -32,11 +32,11 @@ public final class lm2 extends VideoPlayerHolderBase {
                 mm2Var.p.invalidate();
                 return;
             default:
-                zkc zkcVar = (zkc) obj;
-                TextureView textureView = zkcVar.K;
-                if (textureView != null && !zkcVar.G) {
+                clc clcVar = (clc) obj;
+                TextureView textureView = clcVar.K;
+                if (textureView != null && !clcVar.G) {
                     textureView.setAlpha(0.0f);
-                    textureView.animate().alpha(1.0f).setListener(new neb(this, (byte) 17)).setDuration(200L);
+                    textureView.animate().alpha(1.0f).setListener(new qeb(this, (byte) 17)).setDuration(200L);
                     return;
                 }
                 return;
@@ -47,12 +47,12 @@ public final class lm2 extends VideoPlayerHolderBase {
     public final void onStateChanged(boolean z, int i) {
         switch (this.a) {
             case 1:
-                zkc zkcVar = (zkc) this.b;
-                lm2 lm2Var = zkcVar.I;
+                clc clcVar = (clc) this.b;
+                lm2 lm2Var = clcVar.I;
                 if (lm2Var != null) {
                     if (i == 4) {
                         lm2Var.seekTo(0L);
-                        zkcVar.I.play();
+                        clcVar.I.play();
                         return;
                     } else if (i == 1) {
                         lm2Var.play();

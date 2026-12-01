@@ -1,152 +1,138 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-public final class s8b extends FrameLayout {
-    public static int H;
-    public float E;
-    public boolean F;
-    public float G;
-    public final byte a;
-    public float b;
-    public boolean c;
-    public boolean d;
-    public final ne0 e;
-    public final ImageView f;
-    public final p59 h;
-    public final View n;
-    public boolean r;
-    public final int s;
-    public flb w;
-    public boolean x;
-    public ValueAnimator y;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class s8b extends Drawable {
+    public final int a;
+    public final int b;
+    public final vl[] c;
+    public final boolean e;
+    public int d = 255;
+    public final RectF f = new RectF();
+    public boolean g = false;
 
-    public s8b(Context context, int i) {
-        super(context);
-        this.a = i;
-        int i2 = H;
-        H = i2 + 1;
-        this.s = i2;
-        if (i == 2) {
-            ne0 ne0Var = new ne0(getContext());
-            this.e = ne0Var;
-            ne0Var.setLayerNum(1);
-            ne0Var.setAspectFit(false);
-            ne0Var.setRoundRadius(gl.M(6.0f));
-            addView(ne0Var, rxe.e(26, 26, 17));
-            this.n = ne0Var;
-        } else if (i == 1) {
-            ImageView imageView = new ImageView(context);
-            this.f = imageView;
-            imageView.setScaleType(ImageView.ScaleType.CENTER_CROP);
-            addView(imageView, rxe.e(24, 24, 17));
-            this.n = imageView;
+    public s8b(int i, ArrayList arrayList, boolean z) {
+        int i2;
+        this.e = z;
+        int max = (int) Math.max(1.0d, Math.sqrt(arrayList.size()));
+        this.a = max;
+        int min = Math.min(max * max, arrayList.size());
+        this.b = min;
+        this.c = new vl[min];
+        if (!arrayList.isEmpty()) {
+            a87.H2((TLRPC.Document) arrayList.get(0));
+        }
+        if (max < 2) {
+            i2 = 1;
         } else {
-            ne0 ne0Var2 = new ne0(getContext());
-            this.e = ne0Var2;
-            ne0Var2.setLayerNum(1);
-            ne0Var2.setAspectFit(true);
-            ne0Var2.setRoundRadius(gl.M(6.0f));
-            addView(ne0Var2, rxe.e(26, 26, 17));
-            this.n = ne0Var2;
+            i2 = 0;
         }
-        p59 p59Var = new p59(context, (byte) 5);
-        this.h = p59Var;
-        p59Var.addOnLayoutChangeListener(new dl1(this, (byte) 9));
-        p59Var.setLines(1);
-        p59Var.setEllipsize(TextUtils.TruncateAt.END);
-        p59Var.setTextSize(1, 11.0f);
-        p59Var.setGravity(1);
-        xtb.X(p59Var, zsb.G6, null);
-        addView(p59Var, rxe.d(-1, -2.0f, 81, 8.0f, 0.0f, 8.0f, 10.0f));
-        p59Var.setVisibility(8);
+        for (int i3 = 0; i3 < this.b; i3++) {
+            this.c[i3] = vl.l(i, i2, (TLRPC.Document) arrayList.get(i3));
+        }
     }
 
-    public final void a(float f) {
-        float f2;
-        float f3;
-        byte b = this.a;
-        if (b == 2) {
+    public final void a(yc2 yc2Var) {
+        for (int i = 0; i < this.b; i++) {
+            this.c[i].o(yc2Var);
+        }
+    }
+
+    public final boolean b(ArrayList arrayList) {
+        long j;
+        vl[] vlVarArr = this.c;
+        if (vlVarArr.length == arrayList.size()) {
+            for (int i = 0; i < vlVarArr.length; i++) {
+                TLRPC.Document document = vlVarArr[i].e;
+                if (document == null) {
+                    j = 0;
+                } else {
+                    j = document.id;
+                }
+                if (j == ((TLRPC.Document) arrayList.get(i)).id) {
+                }
+            }
+            return true;
+        }
+        return false;
+    }
+
+    public final void c() {
+        this.g = false;
+    }
+
+    public final void d() {
+        this.g = true;
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        vl vlVar;
+        PorterDuffColorFilter porterDuffColorFilter;
+        if (this.d <= 0) {
             return;
         }
-        boolean z = this.r;
-        View view = this.n;
-        if (z) {
-            if (b == 1) {
-                f2 = 24.0f;
-                f3 = 38.0f;
-            } else {
-                f2 = 26.0f;
-                f3 = 44.0f;
-            }
-            int i = nz9.u0;
-            float f4 = 1.0f - f;
-            view.setTranslationY((((gl.M(36.0f - f2) / 2.0f) - (gl.M(86.0f - f3) / 2.0f)) * f4) - (gl.M(8.0f) * f));
-            view.setTranslationX(((gl.M(33.0f - f2) / 2.0f) - (gl.M(64.0f - f3) / 2.0f)) * f4);
-            float max = Math.max(0.0f, (f - 0.5f) / 0.5f);
-            p59 p59Var = this.h;
-            p59Var.setAlpha(max);
-            p59Var.setTranslationY((-gl.M(40.0f)) * f4);
-            p59Var.setTranslationX((-gl.M(12.0f)) * f4);
-            view.setPivotX(0.0f);
-            view.setPivotY(0.0f);
-            float f5 = ((f2 / f3) * f4) + f;
-            view.setScaleX(f5);
-            view.setScaleY(f5);
-            return;
-        }
-        view.setTranslationX(0.0f);
-        view.setTranslationY(0.0f);
-        view.setScaleX(1.0f);
-        view.setScaleY(1.0f);
-    }
-
-    public float getTextWidth() {
-        return this.G;
-    }
-
-    public void setExpanded(boolean z) {
-        float f;
-        float f2;
-        float f3;
-        int i;
-        byte b = this.a;
-        if (b != 2) {
-            this.r = z;
-            if (b == 1) {
-                f = 24.0f;
-                f2 = 38.0f;
-            } else {
-                f = 26.0f;
-                f2 = 44.0f;
-            }
-            View view = this.n;
-            ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
-            if (z) {
-                f3 = f2;
-            } else {
-                f3 = f;
-            }
-            layoutParams.width = gl.M(f3);
-            ViewGroup.LayoutParams layoutParams2 = view.getLayoutParams();
-            if (z) {
-                f = f2;
-            }
-            layoutParams2.height = gl.M(f);
-            if (z) {
-                i = 0;
-            } else {
-                i = 8;
-            }
-            this.h.setVisibility(i);
-            if (b != 1 && this.x) {
-                this.e.setRoundRadius(gl.M(view.getLayoutParams().width / 2.0f));
+        Rect bounds = getBounds();
+        RectF rectF = this.f;
+        rectF.set(bounds);
+        float centerX = rectF.centerX() - (gl.M(48.0f) / 2.0f);
+        float centerY = rectF.centerY() - (gl.M(48.0f) / 2.0f);
+        int M = gl.M(48.0f);
+        int i = this.a;
+        float f = M / i;
+        float M2 = gl.M(48.0f) / i;
+        canvas.save();
+        canvas.clipRect(centerX, centerY, gl.M(48.0f) + centerX, gl.M(48.0f) + centerY);
+        for (int i2 = 0; i2 < i; i2++) {
+            for (int i3 = 0; i3 < i; i3++) {
+                int i4 = (i2 * i) + i3;
+                if (i4 >= 0) {
+                    vl[] vlVarArr = this.c;
+                    if (i4 < vlVarArr.length && (vlVar = vlVarArr[i4]) != null) {
+                        vlVar.setBounds((int) ((i3 * f) + centerX), (int) ((i2 * M2) + centerY), (int) (((i3 + 1) * f) + centerX), (int) (((i2 + 1) * M2) + centerY));
+                        vlVarArr[i4].setAlpha(this.d);
+                        vl vlVar2 = vlVarArr[i4];
+                        if (this.e) {
+                            porterDuffColorFilter = ctb.w3;
+                        } else {
+                            porterDuffColorFilter = ctb.v3;
+                        }
+                        vlVar2.setColorFilter(porterDuffColorFilter);
+                        vlVarArr[i4].draw(canvas);
+                    }
+                }
             }
         }
+        canvas.restore();
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return gl.M(48.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return gl.M(48.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.d = i;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

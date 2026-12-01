@@ -1,165 +1,93 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.RadialProgressView;
-public final class j44 extends FrameLayout {
-    public final vsb a;
-    public final TextView b;
-    public final RadialProgressView c;
-    public final r69 d;
-    public boolean e;
-    public int f;
+import java.io.Serializable;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Set;
+public final class j44 implements Set, Serializable {
+    public static final j44 a = new Object();
 
-    public j44(Context context, vsb vsbVar) {
-        super(context);
-        this.a = vsbVar;
-        RadialProgressView radialProgressView = new RadialProgressView(context, null);
-        addView(radialProgressView, rxe.c(-2.0f, -2));
-        this.c = radialProgressView;
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setPadding(gl.M(20.0f), 0, gl.M(20.0f), 0);
-        linearLayout.setGravity(1);
-        linearLayout.setClipChildren(false);
-        linearLayout.setClipToPadding(false);
-        linearLayout.setOrientation(1);
-        ?? imageView = new ImageView(context);
-        this.d = imageView;
-        imageView.setScaleType(ImageView.ScaleType.FIT_XY);
-        imageView.setImportantForAccessibility(2);
-        imageView.setVisibility(8);
-        linearLayout.addView((View) imageView, rxe.t(150, 150, 17, 0, 0, 0, 20));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTextSize(1, 20.0f);
-        xtb.X(textView, zsb.c7, vsbVar);
-        jm9.p(textView, 1, null, 2131747890);
-        linearLayout.addView(textView, rxe.r(-2, -2, 17));
-        addView(linearLayout, rxe.c(-2.0f, -2));
-        gl.U3(textView, false, 2.0f, true, false);
-        gl.U3(radialProgressView, false, 1.0f, true, false);
-        setOnTouchListener(new q02((byte) 9));
-    }
-
-    public final void a(int i, int i2, int i3) {
-        int i4;
-        if (i != 0) {
-            i4 = 0;
-        } else {
-            i4 = 8;
-        }
-        r69 r69Var = this.d;
-        r69Var.setVisibility(i4);
-        if (i != 0) {
-            r69Var.f(i, i2, i3, null);
-            r69Var.d();
-        }
-    }
-
-    public final void b() {
-        gl.U3(this.b, false, 0.9f, true, true);
-        gl.U3(this.c, true, 1.0f, true, true);
-    }
-
-    public final void c() {
-        gl.U3(this.b, true, 0.9f, true, true);
-        gl.U3(this.c, false, 1.0f, true, true);
+    @Override
+    public final boolean add(Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
     @Override
-    public final boolean hasOverlappingRendering() {
+    public final boolean addAll(Collection collection) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override
+    public final void clear() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
         return false;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int measuredHeight;
-        int paddingTop;
-        this.e = true;
-        int i5 = i3 - i;
-        int i6 = i4 - i2;
-        int childCount = getChildCount();
-        for (int i7 = 0; i7 < childCount; i7++) {
-            View childAt = getChildAt(i7);
-            if (childAt.getVisibility() != 8) {
-                int measuredWidth = (i5 - childAt.getMeasuredWidth()) / 2;
-                int i8 = this.f;
-                if (i8 == 2) {
-                    measuredHeight = (gl.M(100.0f) - childAt.getMeasuredHeight()) / 2;
-                    paddingTop = getPaddingTop();
-                } else if (i8 == 1) {
-                    measuredHeight = ((i6 / 2) - childAt.getMeasuredHeight()) / 2;
-                    paddingTop = getPaddingTop();
-                } else {
-                    measuredHeight = (i6 - childAt.getMeasuredHeight()) / 2;
-                    paddingTop = getPaddingTop();
-                }
-                int i9 = paddingTop + measuredHeight;
-                childAt.layout(measuredWidth, i9, childAt.getMeasuredWidth() + measuredWidth, childAt.getMeasuredHeight() + i9);
-            }
-        }
-        this.e = false;
+    public final boolean containsAll(Collection collection) {
+        collection.getClass();
+        return collection.isEmpty();
     }
 
     @Override
-    public final void requestLayout() {
-        if (!this.e) {
-            super.requestLayout();
+    public final boolean equals(Object obj) {
+        if ((obj instanceof Set) && ((Set) obj).isEmpty()) {
+            return true;
         }
+        return false;
     }
 
-    public void setProgressBarColor(int i) {
-        RadialProgressView radialProgressView = this.c;
-        if (vo8.A(radialProgressView)) {
-            radialProgressView.setProgressColor(i);
-        }
+    @Override
+    public final int hashCode() {
+        return 0;
     }
 
-    public void setShowAtCenter(boolean z) {
-        this.f = z ? 1 : 0;
+    @Override
+    public final boolean isEmpty() {
+        return true;
     }
 
-    public void setShowAtTop(boolean z) {
-        int i;
-        if (z) {
-            i = 2;
-        } else {
-            i = 0;
-        }
-        this.f = i;
+    @Override
+    public final Iterator iterator() {
+        return f44.a;
     }
 
-    public void setText(String str) {
-        this.b.setText(str);
+    @Override
+    public final boolean remove(Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    public void setTextColor(int i) {
-        TextView textView = this.b;
-        xtb.q(textView);
-        textView.setTextColor(i);
+    @Override
+    public final boolean removeAll(Collection collection) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    public void setTextSize(int i) {
-        this.b.setTextSize(1, i);
+    @Override
+    public final boolean retainAll(Collection collection) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    public void setTopImage(int i) {
-        TextView textView = this.b;
-        if (i == 0) {
-            textView.setCompoundDrawablesWithIntrinsicBounds((Drawable) null, (Drawable) null, (Drawable) null, (Drawable) null);
-            return;
-        }
-        Drawable mutate = getContext().getResources().getDrawable(i).mutate();
-        if (mutate != null) {
-            xtb.x(this, mutate, zsb.c7, this.a, PorterDuff.Mode.MULTIPLY);
-        }
-        textView.setCompoundDrawablesWithIntrinsicBounds((Drawable) null, mutate, (Drawable) null, (Drawable) null);
-        textView.setCompoundDrawablePadding(gl.M(1.0f));
+    @Override
+    public final int size() {
+        return 0;
+    }
+
+    @Override
+    public final Object[] toArray(Object[] objArr) {
+        objArr.getClass();
+        return ra3.c(this, objArr);
+    }
+
+    public final String toString() {
+        return "[]";
+    }
+
+    @Override
+    public final Object[] toArray() {
+        return ra3.b(this);
     }
 }

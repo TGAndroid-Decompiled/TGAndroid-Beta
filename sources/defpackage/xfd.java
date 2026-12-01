@@ -1,57 +1,64 @@
 package defpackage;
 
-import android.content.ContentResolver;
-import android.database.Cursor;
-import android.database.sqlite.SQLiteException;
-import android.net.Uri;
-import android.util.Log;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-public final class xfd {
-    public static final ConcurrentHashMap h = new ConcurrentHashMap();
-    public static final String[] i = {"key", "value"};
-    public final ContentResolver a;
-    public final Uri b;
-    public volatile HashMap e;
-    public final Object d = new Object();
-    public final Object f = new Object();
-    public final ArrayList g = new ArrayList();
-    public final z53 c = new z53(this, (byte) 2);
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+import java.util.Locale;
+public final class xfd extends c4 {
+    public static final Parcelable.Creator<xfd> CREATOR = new efd((byte) 10);
+    public double a;
+    public boolean b;
+    public int c;
+    public vr d;
+    public int e;
+    public mkd f;
+    public double h;
 
-    public xfd(ContentResolver contentResolver, Uri uri) {
-        this.a = contentResolver;
-        this.b = uri;
-    }
-
-    public final HashMap a() {
-        try {
-            HashMap hashMap = new HashMap();
-            Cursor query = this.a.query(this.b, i, null, null, null);
-            if (query != null) {
-                while (query.moveToNext()) {
-                    hashMap.put(query.getString(0), query.getString(1));
-                }
-                query.close();
-                return hashMap;
-            }
-            return hashMap;
-        } catch (SQLiteException | SecurityException unused) {
-            Log.e("ConfigurationContentLoader", "PhenotypeFlag unable to load ContentProvider, using default values");
-            return null;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-    }
-
-    public final void b() {
-        synchronized (this.f) {
-            Iterator it = this.g.iterator();
-            if (it.hasNext()) {
-                if (it.next() == null) {
-                    throw null;
-                }
-                throw new ClassCastException();
+        if (!(obj instanceof xfd)) {
+            return false;
+        }
+        xfd xfdVar = (xfd) obj;
+        if (this.a == xfdVar.a && this.b == xfdVar.b && this.c == xfdVar.c && ee1.d(this.d, xfdVar.d) && this.e == xfdVar.e) {
+            mkd mkdVar = this.f;
+            if (ee1.d(mkdVar, mkdVar) && this.h == xfdVar.h) {
+                return true;
             }
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Double.valueOf(this.a), Boolean.valueOf(this.b), Integer.valueOf(this.c), this.d, Integer.valueOf(this.e), this.f, Double.valueOf(this.h)});
+    }
+
+    public final String toString() {
+        return String.format(Locale.ROOT, "volume=%f", Double.valueOf(this.a));
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = x3f.r(parcel, 20293);
+        double d = this.a;
+        x3f.q(parcel, 2, 8);
+        parcel.writeDouble(d);
+        boolean z = this.b;
+        x3f.q(parcel, 3, 4);
+        parcel.writeInt(z ? 1 : 0);
+        int i2 = this.c;
+        x3f.q(parcel, 4, 4);
+        parcel.writeInt(i2);
+        x3f.k(parcel, 5, this.d, i);
+        int i3 = this.e;
+        x3f.q(parcel, 6, 4);
+        parcel.writeInt(i3);
+        x3f.k(parcel, 7, this.f, i);
+        double d2 = this.h;
+        x3f.q(parcel, 8, 8);
+        parcel.writeDouble(d2);
+        x3f.s(parcel, r);
     }
 }

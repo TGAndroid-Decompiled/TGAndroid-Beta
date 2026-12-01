@@ -1,8 +1,17 @@
 package defpackage;
+public final class rvd implements gv7 {
+    public static final rvd a = new Object();
 
-import java.util.Comparator;
-public abstract class rvd implements Comparator {
-    public rvd a() {
-        return new owd(this);
+    static {
+        nsb.z(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, nsb.s(nsb.o(rhd.class, new ogd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

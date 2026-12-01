@@ -1,3 +1,10 @@
 package defpackage;
-public final class yld extends k9d implements ao5 {
+
+import java.util.ArrayList;
+public interface yld {
+    ArrayList a(jt5 jt5Var);
+
+    void zzb();
+
+    void zzc();
 }

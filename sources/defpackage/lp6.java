@@ -1,10 +1,22 @@
 package defpackage;
-public interface lp6 {
-    public static final ncf z = new ncf((byte) 21);
+public abstract class lp6 extends ti2 {
+    public final long s;
 
-    long a();
+    public lp6(n83 n83Var, t83 t83Var, kq4 kq4Var, int i, Object obj, long j, long j2, long j3, String str) {
+        super(n83Var, t83Var, 1, kq4Var, i, obj, j, j2, str);
+        kq4Var.getClass();
+        this.s = j3;
+    }
 
-    long i();
+    public long b() {
+        long j = this.s;
+        if (j == -1) {
+            return -1L;
+        }
+        return j + 1;
+    }
 
-    boolean next();
+    public boolean c() {
+        throw null;
+    }
 }

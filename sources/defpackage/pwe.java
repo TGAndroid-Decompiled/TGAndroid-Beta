@@ -1,14 +1,19 @@
 package defpackage;
-
-import java.lang.reflect.Field;
-import java.lang.reflect.Method;
 public abstract class pwe {
-    public static boolean a = false;
-    public static Method b = null;
-    public static boolean c = false;
-    public static Field d;
-
-    public static boolean a(defpackage.q06 r7, android.view.View r8, android.view.Window.Callback r9, android.view.KeyEvent r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pwe.a(q06, android.view.View, android.view.Window$Callback, android.view.KeyEvent):boolean");
+    public static qmc a(Class cls) {
+        try {
+            Object newInstance = cls.getDeclaredConstructor(null).newInstance(null);
+            newInstance.getClass();
+            return (qmc) newInstance;
+        } catch (IllegalAccessException e) {
+            dw9.g("Cannot create an instance of ", cls, e);
+            return null;
+        } catch (InstantiationException e2) {
+            dw9.g("Cannot create an instance of ", cls, e2);
+            return null;
+        } catch (NoSuchMethodException e3) {
+            dw9.g("Cannot create an instance of ", cls, e3);
+            return null;
+        }
     }
 }

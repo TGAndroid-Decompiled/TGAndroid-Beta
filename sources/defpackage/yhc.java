@@ -1,3 +1,4 @@
 package defpackage;
-public interface yhc extends t44 {
+public final class yhc {
+    public static final yhc a = new Object();
 }

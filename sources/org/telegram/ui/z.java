@@ -139,7 +139,7 @@ public final class z extends FrameLayout {
             }
             CheckBox checkBox = photoViewer.O0;
             if (checkBox != null) {
-                checkBox.post(new b58(this, (byte) 24));
+                checkBox.post(new a78(this, (byte) 22));
             }
         }
         if (photoViewer.T5) {

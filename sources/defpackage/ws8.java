@@ -1,6 +1,12 @@
 package defpackage;
-public final class ws8 {
-    public final i06 serializer() {
-        return vs8.a;
+
+import org.webrtc.RendererCommon;
+public final class ws8 implements RendererCommon.RendererEvents {
+    @Override
+    public final void onFirstFrameRendered() {
+    }
+
+    @Override
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
     }
 }

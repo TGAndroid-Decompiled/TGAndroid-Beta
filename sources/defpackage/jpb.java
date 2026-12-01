@@ -1,25 +1,18 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class jpb implements vn {
-    public static final jpb b = new jpb(null);
-    public final String a;
+import org.telegram.tgnet.TLRPC;
+public final class jpb {
+    public final long a;
+    public final TLRPC.InputFile b;
+    public final TLRPC.InputEncryptedFile c;
+    public final byte[] d;
+    public final byte[] e;
 
-    public jpb(String str) {
-        this.a = str;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof jpb)) {
-            return false;
-        }
-        return o0f.a(this.a, ((jpb) obj).a);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
+    public jpb(long j, TLRPC.InputFile inputFile, TLRPC.InputEncryptedFile inputEncryptedFile, byte[] bArr, byte[] bArr2) {
+        this.a = j;
+        this.b = inputFile;
+        this.c = inputEncryptedFile;
+        this.d = bArr;
+        this.e = bArr2;
     }
 }

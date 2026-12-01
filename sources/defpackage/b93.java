@@ -1,14 +1,14 @@
 package defpackage;
 
 import android.util.Log;
-public final class b93 extends xkb implements gu4 {
+public final class b93 extends alb implements hu4 {
     public final byte a;
     public Object b;
 
-    public b93(fea feaVar, dy2 dy2Var) {
+    public b93(iea ieaVar, dy2 dy2Var) {
         super(2, dy2Var);
         this.a = (byte) 2;
-        this.b = feaVar;
+        this.b = ieaVar;
     }
 
     @Override
@@ -23,22 +23,22 @@ public final class b93 extends xkb implements gu4 {
                 b93Var2.b = obj;
                 return b93Var2;
             default:
-                return new b93((fea) this.b, dy2Var);
+                return new b93((iea) this.b, dy2Var);
         }
     }
 
     @Override
     public final Object invoke(Object obj, Object obj2) {
         byte b = this.a;
-        gec gecVar = gec.a;
+        jec jecVar = jec.a;
         switch (b) {
             case 0:
-                return ((b93) create((d5b) obj, (dy2) obj2)).invokeSuspend(gecVar);
+                return ((b93) create((g5b) obj, (dy2) obj2)).invokeSuspend(jecVar);
             case 1:
-                ((b93) create((String) obj, (dy2) obj2)).invokeSuspend(gecVar);
-                return gecVar;
+                ((b93) create((String) obj, (dy2) obj2)).invokeSuspend(jecVar);
+                return jecVar;
             default:
-                return ((b93) create((fea) obj, (dy2) obj2)).invokeSuspend(gecVar);
+                return ((b93) create((iea) obj, (dy2) obj2)).invokeSuspend(jecVar);
         }
     }
 
@@ -46,15 +46,15 @@ public final class b93 extends xkb implements gu4 {
     public final Object invokeSuspend(Object obj) {
         switch (this.a) {
             case 0:
-                i3f.b(obj);
-                return Boolean.valueOf(!(((d5b) this.b) instanceof tj4));
+                l3f.b(obj);
+                return Boolean.valueOf(!(((g5b) this.b) instanceof tj4));
             case 1:
-                i3f.b(obj);
+                l3f.b(obj);
                 Log.e("FirebaseSessions", "Error failed to fetch the remote configs: " + ((String) this.b));
-                return gec.a;
+                return jec.a;
             default:
-                i3f.b(obj);
-                return (fea) this.b;
+                l3f.b(obj);
+                return (iea) this.b;
         }
     }
 

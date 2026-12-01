@@ -1,52 +1,12 @@
 package defpackage;
+public interface tx9 {
+    int a();
 
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-import java.util.List;
-public final class tx9 extends h2 {
-    public static final li4 f;
-    public static final li4 h;
-    public static final li4 n;
-    public List e;
+    void g();
 
-    static {
-        aa4 aa4Var = new aa4(tx9.class, "SampleToChunkBox.java");
-        f = aa4Var.e(aa4Var.d("getEntries", "com.coremedia.iso.boxes.SampleToChunkBox", "", "", "java.util.List"));
-        h = aa4Var.e(aa4Var.d("setEntries", "com.coremedia.iso.boxes.SampleToChunkBox", "java.util.List", "entries", "void"));
-        n = aa4Var.e(aa4Var.d("toString", "com.coremedia.iso.boxes.SampleToChunkBox", "", "", "java.lang.String"));
-        aa4Var.e(aa4Var.d("blowup", "com.coremedia.iso.boxes.SampleToChunkBox", "int", "chunkCount", "[J"));
-    }
+    boolean i();
 
-    @Override
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        int a = b1e.a(tve.g(byteBuffer));
-        this.e = new ArrayList(a);
-        for (int i = 0; i < a; i++) {
-            this.e.add(new sx9(tve.g(byteBuffer), tve.g(byteBuffer), tve.g(byteBuffer)));
-        }
-    }
+    int m(long j);
 
-    @Override
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        byteBuffer.putInt(this.e.size());
-        for (sx9 sx9Var : this.e) {
-            byteBuffer.putInt((int) sx9Var.a);
-            byteBuffer.putInt((int) sx9Var.b);
-            byteBuffer.putInt((int) sx9Var.c);
-        }
-    }
-
-    @Override
-    public final long getContentSize() {
-        return (this.e.size() * 12) + 8;
-    }
-
-    public final String toString() {
-        a4d b = aa4.b(n, this, this);
-        rg9.a().getClass();
-        rg9.b(b);
-        return "SampleToChunkBox[entryCount=" + this.e.size() + "]";
-    }
+    int p(jl4 jl4Var, ya3 ya3Var, int i);
 }

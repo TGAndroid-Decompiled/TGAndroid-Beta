@@ -1,9 +1,10 @@
 package defpackage;
 
-import android.media.MediaExtractor;
-import java.io.Closeable;
+import java.util.ArrayList;
 public interface mcb {
-    Closeable A(MediaExtractor mediaExtractor);
+    void a(ArrayList arrayList);
 
-    String o();
+    void c(long j, long j2, boolean z);
+
+    void e();
 }

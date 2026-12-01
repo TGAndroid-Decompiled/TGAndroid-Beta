@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.io.File;
-public final class g93 extends xkb implements gu4 {
+public final class g93 extends alb implements hu4 {
     public final byte a;
     public byte b;
     public Object c;
@@ -33,12 +33,12 @@ public final class g93 extends xkb implements gu4 {
     @Override
     public final Object invoke(Object obj, Object obj2) {
         byte b = this.a;
-        gec gecVar = gec.a;
+        jec jecVar = jec.a;
         switch (b) {
             case 0:
-                return ((g93) create((mo4) obj, (dy2) obj2)).invokeSuspend(gecVar);
+                return ((g93) create((no4) obj, (dy2) obj2)).invokeSuspend(jecVar);
             default:
-                return ((g93) create((ht8) obj, (dy2) obj2)).invokeSuspend(gecVar);
+                return ((g93) create((kt8) obj, (dy2) obj2)).invokeSuspend(jecVar);
         }
     }
 

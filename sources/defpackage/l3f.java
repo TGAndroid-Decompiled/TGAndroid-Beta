@@ -1,17 +1,14 @@
 package defpackage;
-public final class l3f implements dv7 {
-    public static final l3f a = new Object();
-
-    static {
-        ksb.z(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, ksb.u(ksb.q(nsd.class, new hqd(1)), 2)), 3)), 4)), 5)), 6)));
+public abstract class l3f {
+    public static final bj9 a(Throwable th) {
+        th.getClass();
+        return new bj9(th);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
+    public static final void b(Object obj) {
+        if (!(obj instanceof bj9)) {
+            return;
         }
-        throw new ClassCastException();
+        throw ((bj9) obj).a;
     }
 }

@@ -48,27 +48,27 @@ public final class gc2 extends AccessibilityNodeProvider {
         return null;
     }
 
-    public final so9 b(int[] iArr, int i) {
-        wp9 wp9Var;
+    public final vo9 b(int[] iArr, int i) {
+        zp9 zp9Var;
         int i2;
-        z77 z77Var = this.a.Q5;
-        if (z77Var != null && (wp9Var = z77Var.y2) != null) {
-            ArrayList arrayList = wp9Var.g;
+        a87 a87Var = this.a.Q5;
+        if (a87Var != null && (zp9Var = a87Var.y2) != null) {
+            ArrayList arrayList = zp9Var.g;
             int i3 = i - 6000;
             if (i3 >= 0) {
                 int i4 = 0;
                 for (int i5 = 0; i5 < arrayList.size(); i5++) {
-                    so9 so9Var = (so9) arrayList.get(i5);
-                    if (so9Var.T()) {
-                        if (so9Var.r == null) {
+                    vo9 vo9Var = (vo9) arrayList.get(i5);
+                    if (vo9Var.T()) {
+                        if (vo9Var.r == null) {
                             i2 = 0;
                         } else {
                             i2 = 1;
                         }
-                        int D = so9Var.D() + i2 + i4;
+                        int D = vo9Var.D() + i2 + i4;
                         if (i3 < D) {
                             iArr[0] = i3 - i4;
-                            return so9Var;
+                            return vo9Var;
                         }
                         i4 = D;
                     }

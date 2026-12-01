@@ -1,66 +1,89 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
-import java.util.ArrayList;
-public final class reb extends AnimatorListenerAdapter {
-    public final byte a;
-    public final ArrayList b;
-    public final s7a c;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.widget.LinearLayout;
+public final class reb extends LinearLayout {
+    public float a;
+    public float b;
+    public ValueAnimator c;
+    public ValueAnimator d;
+    public final Paint e;
+    public final lm f;
+    public final teb h;
 
-    public reb(s7a s7aVar, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.c = s7aVar;
-        this.b = arrayList;
+    public reb(teb tebVar, Context context) {
+        super(context);
+        this.h = tebVar;
+        this.e = new Paint(1);
+        this.f = new lm(this);
+    }
+
+    public final void a(boolean z, boolean z2) {
+        ValueAnimator valueAnimator = this.c;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        float f = 0.0f;
+        int i = 0;
+        if (z2) {
+            setVisibility(0);
+            float f2 = this.b;
+            if (z) {
+                f = getMeasuredHeight();
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+            this.c = ofFloat;
+            ofFloat.addUpdateListener(new peb(this, (byte) 0));
+            this.c.addListener(new c6a((byte) 4, this, z));
+            this.c.setDuration(320L);
+            this.c.setInterpolator(q53.h);
+            this.c.start();
+            return;
+        }
+        if (z) {
+            i = 8;
+        }
+        setVisibility(i);
+        if (z) {
+            f = getMeasuredHeight();
+        }
+        this.b = f;
+        super.setTranslationY(f + this.a);
+    }
+
+    public final void b(ValueAnimator valueAnimator) {
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        this.b = floatValue;
+        super.setTranslationY(floatValue + this.a);
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        s7a s7aVar = this.c;
-        ArrayList arrayList = this.b;
-        switch (b) {
-            case 0:
-                for (int i = 0; i < arrayList.size(); i++) {
-                    s7aVar.removeView((View) arrayList.get(i));
-                }
-                s7aVar.getClass();
-                seb sebVar = (seb) s7aVar.n;
-                s7aVar.h.clear();
-                s7aVar.b = null;
-                s7aVar.c = false;
-                sebVar.b.setAllowDrawCursor(true);
-                geb gebVar = sebVar.h;
-                if (gebVar != null) {
-                    gebVar.run();
-                }
-                if (sebVar.M) {
-                    sebVar.fullScroll(130);
-                    sebVar.M = false;
-                    return;
-                }
-                return;
-            default:
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    s7aVar.removeView((View) arrayList.get(i2));
-                }
-                ArrayList arrayList2 = s7aVar.h;
-                seb sebVar2 = (seb) s7aVar.n;
-                arrayList2.clear();
-                s7aVar.b = null;
-                s7aVar.c = false;
-                sebVar2.b.setAllowDrawCursor(true);
-                geb gebVar2 = sebVar2.h;
-                if (gebVar2 != null) {
-                    gebVar2.run();
-                }
-                if (sebVar2.M) {
-                    sebVar2.fullScroll(130);
-                    sebVar2.M = false;
-                    return;
-                }
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        super.dispatchDraw(canvas);
+        int i = ctb.a7;
+        teb tebVar = this.h;
+        yeb yebVar = tebVar.a0;
+        int i2 = yeb.T1;
+        int v0 = ctb.v0(i, yebVar.H0);
+        Paint paint = this.e;
+        paint.setColor(v0);
+        if (tebVar.f.canScrollVertically(1)) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
         }
+        paint.setAlpha((int) (this.f.e(false, f) * 255.0f));
+        canvas.drawRect(0.0f, 0.0f, getWidth(), 1.0f, paint);
+    }
+
+    @Override
+    public final void setTranslationY(float f) {
+        float f2 = this.b;
+        this.a = f;
+        super.setTranslationY(f2 + f);
     }
 }

@@ -1,53 +1,46 @@
 package defpackage;
 
-import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLObject;
 public final class iaa implements Runnable {
-    public final la7 E;
-    public final xm8 F;
-    public final ArrayList G;
-    public final ArrayList H;
-    public final ArrayList a;
-    public final ArrayList b;
-    public final k5 c;
-    public final ArrayList d;
-    public final long e;
-    public final z77 f;
-    public final z77 h;
-    public final dv1 n;
-    public final boolean r;
-    public final int s;
-    public final u9a w;
-    public final long x;
-    public final long y;
+    public final byte a;
+    public final nca b;
+    public final TLObject c;
+    public final a87 d;
+    public final String e;
+    public final yba f;
+    public final boolean h;
+    public final yba n;
+    public final Object r;
+    public final HashMap s;
+    public final boolean w;
 
-    public iaa(ArrayList arrayList, ArrayList arrayList2, k5 k5Var, ArrayList arrayList3, long j, z77 z77Var, z77 z77Var2, dv1 dv1Var, boolean z, int i, u9a u9aVar, long j2, long j3, la7 la7Var, xm8 xm8Var, ArrayList arrayList4, ArrayList arrayList5) {
-        this.a = arrayList;
-        this.b = arrayList2;
-        this.c = k5Var;
-        this.d = arrayList3;
-        this.e = j;
-        this.f = z77Var;
-        this.h = z77Var2;
-        this.n = dv1Var;
-        this.r = z;
-        this.s = i;
-        this.w = u9aVar;
-        this.x = j2;
-        this.y = j3;
-        this.E = la7Var;
-        this.F = xm8Var;
-        this.G = arrayList4;
-        this.H = arrayList5;
+    public iaa(nca ncaVar, TLObject tLObject, a87 a87Var, String str, yba ybaVar, boolean z, yba ybaVar2, Object obj, HashMap hashMap, boolean z2, byte b) {
+        this.a = b;
+        this.b = ncaVar;
+        this.c = tLObject;
+        this.d = a87Var;
+        this.e = str;
+        this.f = ybaVar;
+        this.h = z;
+        this.n = ybaVar2;
+        this.r = obj;
+        this.s = hashMap;
+        this.w = z2;
     }
 
     @Override
     public final void run() {
-        ArrayList arrayList = this.a;
-        boolean isEmpty = arrayList.isEmpty();
-        ArrayList arrayList2 = this.b;
-        if (isEmpty && arrayList2.isEmpty()) {
-            return;
+        switch (this.a) {
+            case 0:
+                this.b.N(this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w);
+                return;
+            case 1:
+                this.b.N(this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w);
+                return;
+            default:
+                this.b.N(this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w);
+                return;
         }
-        kca.U(this.s, this.e, 0L, this.x, this.y, this.c, this.n, null, this.f, this.h, null, this.E, this.F, this.w, null, null, arrayList, this.d, arrayList2, null, this.G, this.H, null, this.r, false);
     }
 }

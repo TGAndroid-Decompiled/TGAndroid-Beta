@@ -35,6 +35,6 @@ public final class ja0 {
         sb.append(", tokenExpirationTimestamp=");
         sb.append(this.b);
         sb.append(", tokenCreationTimestamp=");
-        return rw6.q(sb, this.c, "}");
+        return sw6.q(sb, this.c, "}");
     }
 }

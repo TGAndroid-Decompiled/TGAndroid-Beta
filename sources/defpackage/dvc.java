@@ -1,81 +1,56 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
+import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
-import java.nio.charset.StandardCharsets;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class dvc extends EditTextBoldCursor {
-    public int N1;
-    public final kl O1;
-    public final gn P1;
-    public final vsb Q1;
+import android.graphics.drawable.InsetDrawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class dvc extends pnc {
+    public final ArrayList a;
+    public final Context b;
+    public final ysb c;
+    public final Rect d;
+    public final int e;
+    public final wo7[] f;
 
-    public dvc(Context context, vsb vsbVar) {
-        super(context);
-        this.Q1 = vsbVar;
-        this.N1 = 960;
-        this.O1 = new kl(this);
-        gn gnVar = new gn(false, true, true);
-        this.P1 = gnVar;
-        gnVar.n(0.2f, 160L, q53.h);
-        gnVar.w(gl.M(15.33f));
-        gnVar.b = 5;
-        gnVar.setCallback(this);
+    public dvc(ArrayList arrayList, Context context, ysb ysbVar, Rect rect, int i, wo7[] wo7VarArr) {
+        this.a = arrayList;
+        this.b = context;
+        this.c = ysbVar;
+        this.d = rect;
+        this.e = i;
+        this.f = wo7VarArr;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int i;
-        super.dispatchDraw(canvas);
-        if (this.N1 <= 0) {
-            i = zsb.p7;
-        } else {
-            i = zsb.P5;
-        }
-        int a = this.O1.a(zsb.v0(i, this.Q1), false);
-        gn gnVar = this.P1;
-        gnVar.u(a);
-        int scrollX = getScrollX();
-        int M = gl.M(48.0f) + ((getWidth() + scrollX) - getPaddingRight());
-        int height = getHeight() + getScrollY();
-        gnVar.setBounds(M - gl.M(48.0f), height - Math.min(gl.M(44.0f), getHeight()), M, height);
-        gnVar.draw(canvas);
+    public final void b(View view, int i, int i2) {
+        FrameLayout frameLayout = (FrameLayout) view;
+        frameLayout.removeAllViews();
+        wo7[] wo7VarArr = this.f;
+        frameLayout.addView(cwc.j0(this.b, this.e, (TL_wallet.walletTransaction) this.a.get(i), null, null, null, null, this.c, wo7VarArr, true), uxe.c(-2.0f, -1));
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(getPaddingLeft() + getScrollX(), getScrollY(), (getWidth() + getScrollX()) - getPaddingRight(), getHeight() + getScrollY());
-        super.onDraw(canvas);
-        canvas.restore();
+    public final View d(int i) {
+        FrameLayout frameLayout = new FrameLayout(this.b);
+        int M = gl.M(20.0f);
+        int i2 = ctb.d6;
+        ysb ysbVar = this.c;
+        ShapeDrawable c0 = ctb.c0(M, 0, ctb.v0(i2, ysbVar));
+        Rect rect = this.d;
+        InsetDrawable insetDrawable = new InsetDrawable((Drawable) c0, rect.left, 0, rect.right, 0);
+        wtb M2 = aub.M(i2);
+        frameLayout.setBackground(insetDrawable);
+        aub.j(frameLayout, insetDrawable, M2, null, ysbVar);
+        return frameLayout;
     }
 
     @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        String str;
-        super.onTextChanged(charSequence, i, i2, i3);
-        gn gnVar = this.P1;
-        if (gnVar == null) {
-            return;
-        }
-        this.N1 = 960 - charSequence.toString().getBytes(StandardCharsets.UTF_8).length;
-        gnVar.a();
-        int i4 = this.N1;
-        if (i4 <= 100) {
-            str = Integer.toString(i4);
-        } else {
-            str = "";
-        }
-        gnVar.t(str, isAttachedToWindow(), true);
-        invalidate();
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.P1 && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
+    public final int e() {
+        return this.a.size();
     }
 }

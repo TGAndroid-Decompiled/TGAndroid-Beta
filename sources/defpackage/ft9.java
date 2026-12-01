@@ -2,35 +2,57 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Path;
-import org.telegram.messenger.camera.CameraView;
-public final class ft9 extends CameraView {
-    private final Path a;
-    public final gt9 b;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+public final class ft9 extends FrameLayout {
+    public final Paint a;
+    public final zu8 b;
+    public final RectF c;
+    public final float d;
+    public float e;
 
-    public ft9(gt9 gt9Var, Context context) {
-        super(context, true, false);
-        this.b = gt9Var;
-        this.a = new Path();
+    public ft9(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        zu8 zu8Var = new zu8(this, (byte) 1);
+        this.b = zu8Var;
+        this.c = new RectF();
+        this.d = (gl.M(3.0f) * 0.5f) + gl.M(5.0f);
+        a(paint, 0.2f);
+        a(zu8Var, 1.0f);
+        setWillNotDraw(false);
+    }
+
+    public static void a(Paint paint, float f) {
+        paint.setColor(-1);
+        paint.setAlpha(Math.round(f * 255.0f));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(gl.M(3.0f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
     }
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        this.a.rewind();
-        this.a.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, Math.min(getWidth() / 2.0f, getHeight() / 2.0f), Path.Direction.CW);
-        canvas.clipPath(this.a);
         super.dispatchDraw(canvas);
-        canvas.restore();
+        float f = this.d;
+        RectF rectF = this.c;
+        rectF.set(f, f, getWidth() - f, getHeight() - f);
+        canvas.drawOval(rectF, this.a);
+        canvas.drawArc(rectF, -90.0f, this.e * 360.0f, false, this.b);
     }
 
-    @Override
-    public final void receivedAmplitude(double d) {
-        ((kc1) this.b).G.setAmplitude(d);
+    public Paint getPaint() {
+        return this.b;
     }
 
-    @Override
-    public final boolean square() {
-        return true;
+    public void setProgress(float f) {
+        float max = Math.max(0.0f, Math.min(1.0f, f));
+        if (this.e == max) {
+            return;
+        }
+        this.e = max;
+        invalidate();
     }
 }

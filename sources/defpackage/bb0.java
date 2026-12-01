@@ -12,11 +12,11 @@ public final class bb0 {
                 this.a = z;
                 return;
             } else {
-                p5d.j("Null osCodeName");
+                s5d.j("Null osCodeName");
                 throw null;
             }
         }
-        p5d.j("Null osRelease");
+        s5d.j("Null osRelease");
         throw null;
     }
 

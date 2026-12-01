@@ -2,7 +2,7 @@ package defpackage;
 
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.TwoStepVerificationActivity;
-public final class ke2 implements ed, rf7, pi7 {
+public final class ke2 implements ed, rf7, qi7 {
     public final byte a;
     public final te2 b;
 
@@ -58,7 +58,7 @@ public final class ke2 implements ed, rf7, pi7 {
             case 3:
             default:
                 te2Var.getClass();
-                te2Var.presentFragment(new pcc(6, null));
+                te2Var.presentFragment(new scc(6, null));
                 return;
             case 4:
                 te2Var.finishFragment();

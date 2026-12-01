@@ -1,32 +1,17 @@
 package defpackage;
+public final class n2e implements gv7 {
+    public static final n2e a = new Object();
 
-import java.util.Arrays;
-public final class n2e {
-    public final rff a;
-    public final Boolean b;
-    public final smf c;
-
-    public n2e(jxd jxdVar) {
-        this.a = (rff) jxdVar.b;
-        this.b = (Boolean) jxdVar.c;
-        this.c = (smf) jxdVar.d;
+    static {
+        nsb.z(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, new mhd(1)), 2)), 3)), 4)));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
         }
-        if (!(obj instanceof n2e)) {
-            return false;
-        }
-        n2e n2eVar = (n2e) obj;
-        if (o0f.a(this.a, n2eVar.a) && o0f.a(this.b, n2eVar.b) && o0f.a(null, null) && o0f.a(this.c, n2eVar.c)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
+        throw new ClassCastException();
     }
 }

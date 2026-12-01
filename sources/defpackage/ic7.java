@@ -9,17 +9,17 @@ public final class ic7 implements Runnable {
     public final ArrayList d;
     public final boolean e;
     public final TLRPC.TL_messages_peerDialogs f;
-    public final fl6 h;
+    public final gl6 h;
     public final TLRPC.TL_messages_dialogs n;
 
-    public ic7(fg7 fg7Var, int i, ArrayList arrayList, boolean z, TLRPC.TL_messages_peerDialogs tL_messages_peerDialogs, fl6 fl6Var, TLRPC.TL_messages_dialogs tL_messages_dialogs, byte b) {
+    public ic7(fg7 fg7Var, int i, ArrayList arrayList, boolean z, TLRPC.TL_messages_peerDialogs tL_messages_peerDialogs, gl6 gl6Var, TLRPC.TL_messages_dialogs tL_messages_dialogs, byte b) {
         this.a = b;
         this.b = fg7Var;
         this.c = i;
         this.d = arrayList;
         this.e = z;
         this.f = tL_messages_peerDialogs;
-        this.h = fl6Var;
+        this.h = gl6Var;
         this.n = tL_messages_dialogs;
     }
 

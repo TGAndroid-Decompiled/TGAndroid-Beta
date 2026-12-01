@@ -1,18 +1,18 @@
 package defpackage;
 public final class cg3 {
-    public static final cg3 c = new cg3(new ck7((byte) 18));
+    public static final cg3 c = new cg3(new dk7((byte) 18));
     public static final String d;
     public static final String e;
     public final int a = 0;
     public final int b = 0;
 
     static {
-        String str = ghc.a;
+        String str = jhc.a;
         d = "1";
         e = "2";
     }
 
-    public cg3(ck7 ck7Var) {
+    public cg3(dk7 dk7Var) {
     }
 
     public final boolean equals(Object obj) {

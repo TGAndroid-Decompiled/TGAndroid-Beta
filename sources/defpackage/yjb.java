@@ -1,105 +1,303 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.view.animation.OvershootInterpolator;
-public final class yjb extends View {
-    public static final int h = 0;
-    public String a;
-    public Drawable b;
-    public boolean c;
-    public int d;
-    public final lm e;
-    public final zjb f;
+import android.graphics.Paint;
+import android.text.SpannableStringBuilder;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class yjb implements tx2 {
+    public final ckb a;
 
-    public yjb(zjb zjbVar, Context context) {
-        super(context);
-        this.f = zjbVar;
-        this.d = 0;
-        this.e = new lm(350L, this, new OvershootInterpolator(5.0f));
+    public yjb(ckb ckbVar) {
+        this.a = ckbVar;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        if (isPressed()) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
+    public final boolean A() {
+        return false;
+    }
+
+    @Override
+    public final boolean B(TLRPC.Document document) {
+        if (this.a.E) {
+            return false;
         }
-        float e = ((1.0f - this.e.e(false, f)) * 0.2f) + 0.8f;
-        if (this.b != null) {
-            int height = getHeight() - getPaddingBottom();
-            this.b.setBounds(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-            canvas.scale(e, e, getWidth() / 2, (getPaddingTop() + height) / 2);
-            Drawable drawable = this.b;
-            if (drawable instanceof vl) {
-                ((vl) drawable).p(System.currentTimeMillis());
+        return bgc.h(bgc.t0).p();
+    }
+
+    @Override
+    public final String D(boolean z) {
+        return null;
+    }
+
+    @Override
+    public final void F(TLRPC.Document document) {
+        akb akbVar;
+        SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(a87.U(document));
+        valueOf.setSpan(new gm(document, (Paint.FontMetricsInt) null), 0, valueOf.length(), 33);
+        if (gl.g(valueOf) && (akbVar = this.a.c) != null) {
+            p31.b0(akbVar.getParentFragment()).i(ve6.M0(2131751141, null)).j();
+        }
+    }
+
+    @Override
+    public final boolean H() {
+        return false;
+    }
+
+    @Override
+    public final ix5 J(ViewGroup viewGroup) {
+        return null;
+    }
+
+    @Override
+    public final boolean M() {
+        return false;
+    }
+
+    @Override
+    public final boolean R(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override
+    public final Boolean T(TLRPC.Document document) {
+        TLRPC.User f;
+        boolean z;
+        if (this.a.F || !bgc.h(bgc.t0).p() || (f = bgc.h(bgc.t0).f()) == null) {
+            return null;
+        }
+        Long i = ogc.i(f);
+        if (document != null && (i == null || i.longValue() != document.id)) {
+            z = true;
+        } else {
+            z = false;
+        }
+        return Boolean.valueOf(z);
+    }
+
+    @Override
+    public final boolean U() {
+        return true;
+    }
+
+    @Override
+    public final long a() {
+        return 0L;
+    }
+
+    @Override
+    public final boolean b() {
+        return false;
+    }
+
+    @Override
+    public final boolean c() {
+        akb akbVar = this.a.c;
+        if (akbVar != null) {
+            e parentFragment = akbVar.getParentFragment();
+            if (parentFragment instanceof ov1) {
+                return ((ov1) parentFragment).V7();
             }
-            this.b.draw(canvas);
+            return false;
         }
+        return false;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        Drawable drawable = this.b;
-        if (drawable instanceof vl) {
-            ((vl) drawable).b(this);
-        }
-        this.c = true;
+    public final TLRPC.TL_messageMediaPoll d() {
+        return null;
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        Drawable drawable = this.b;
-        if (drawable instanceof vl) {
-            ((vl) drawable).o(this);
-        }
-        this.c = false;
+    public final boolean e(TLRPC.Document document) {
+        return false;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        float f;
-        int M = gl.M(3.0f);
-        float f2 = 6.66f;
-        if (this.d == 0) {
-            f = 0.0f;
+    public final boolean f() {
+        return false;
+    }
+
+    @Override
+    public final TLRPC.PollAnswer g() {
+        return null;
+    }
+
+    @Override
+    public final boolean h() {
+        return true;
+    }
+
+    @Override
+    public final boolean i() {
+        return false;
+    }
+
+    @Override
+    public final boolean j(int i) {
+        akb akbVar = this.a.c;
+        if (akbVar != null) {
+            e parentFragment = akbVar.getParentFragment();
+            if (parentFragment instanceof ov1) {
+                ov1 ov1Var = (ov1) parentFragment;
+                if (ov1Var.M4()) {
+                    if (!bgc.h(bgc.t0).p()) {
+                        if (ov1Var.i() != null && ogc.D(ov1Var.i())) {
+                            return true;
+                        }
+                        return false;
+                    }
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean n() {
+        return false;
+    }
+
+    @Override
+    public final void r(TLRPC.Document document) {
+        TLRPC.EmojiStatus emojiStatus;
+        Object obj;
+        e parentFragment;
+        ckb ckbVar = this.a;
+        ysb ysbVar = ckbVar.b;
+        if (document == null) {
+            emojiStatus = new TLRPC.TL_emojiStatusEmpty();
         } else {
-            f = 6.66f;
+            TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
+            tL_emojiStatus.document_id = document.id;
+            emojiStatus = tL_emojiStatus;
         }
-        int M2 = gl.M(f + 3.0f);
-        int M3 = gl.M(3.0f);
-        if (this.d != 0) {
-            f2 = 0.0f;
+        TLRPC.User f = bgc.h(bgc.t0).f();
+        if (f == null) {
+            obj = new TLRPC.TL_emojiStatusEmpty();
+        } else {
+            obj = f.emoji_status;
         }
-        setPadding(M, M2, M3, gl.M(f2 + 3.0f));
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(gl.M(44.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(52.0f), 1073741824));
-    }
-
-    public void setDirection(int i) {
-        this.d = i;
-        invalidate();
-    }
-
-    public void setImageDrawable(Drawable drawable) {
-        Drawable drawable2 = this.b;
-        if (drawable2 instanceof vl) {
-            ((vl) drawable2).o(this);
+        fg7.s1(ckbVar.a).v5(emojiStatus, null);
+        sdb sdbVar = new sdb(this, obj, (byte) 7);
+        akb akbVar = ckbVar.c;
+        if (akbVar == null) {
+            parentFragment = null;
+        } else {
+            parentFragment = akbVar.getParentFragment();
         }
-        this.b = drawable;
-        if ((drawable instanceof vl) && this.c) {
-            ((vl) drawable).b(this);
+        if (parentFragment != null) {
+            if (document == null) {
+                z21 z21Var = new z21(ckbVar.getContext(), ysbVar);
+                z21Var.b.setText(ve6.M0(2131746006, null));
+                z21Var.a.setImageResource(2131232370);
+                f31 f31Var = new f31(ysbVar, ckbVar.getContext(), true);
+                f31Var.b = sdbVar;
+                z21Var.setButton(f31Var);
+                h31.g(parentFragment, z21Var, 1500).j();
+                return;
+            }
+            p31.b0(parentFragment).r(document, ve6.M0(2131745265, null), ve6.M0(2131743532, null), sdbVar).j();
         }
     }
 
     @Override
-    public void setPressed(boolean z) {
-        super.setPressed(z);
-        invalidate();
+    public final boolean t() {
+        return true;
+    }
+
+    @Override
+    public final a87 x() {
+        return null;
+    }
+
+    @Override
+    public final boolean y() {
+        return false;
+    }
+
+    @Override
+    public final void z(TLRPC.Document document) {
+        ckb ckbVar = this.a;
+        akb akbVar = ckbVar.c;
+        if (akbVar != null) {
+            e parentFragment = akbVar.getParentFragment();
+            if (parentFragment instanceof ov1) {
+                ((ov1) parentFragment).xb(document);
+                ckbVar.c.setFieldText("");
+            }
+        }
+    }
+
+    @Override
+    public final void C(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void K(gca gcaVar) {
+    }
+
+    @Override
+    public final void N() {
+    }
+
+    @Override
+    public final void P() {
+    }
+
+    @Override
+    public final void S(String str) {
+    }
+
+    @Override
+    public final void l(String str) {
+    }
+
+    @Override
+    public final void m(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void o(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void p() {
+    }
+
+    @Override
+    public final void q() {
+    }
+
+    @Override
+    public final void w(String str) {
+    }
+
+    @Override
+    public final void L(Object obj, Object obj2) {
+    }
+
+    @Override
+    public final void Q(TLRPC.InputStickerSet inputStickerSet, boolean z) {
+    }
+
+    @Override
+    public final void s(TLRPC.StickerSet stickerSet, String str) {
+    }
+
+    @Override
+    public final void E(CharSequence charSequence, String str, gy1 gy1Var) {
+    }
+
+    @Override
+    public final void u(Object obj, Object obj2, boolean z, int i, int i2) {
+    }
+
+    @Override
+    public final void k(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
     }
 }

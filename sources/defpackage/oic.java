@@ -1,45 +1,93 @@
 package defpackage;
-public abstract class oic extends nic {
-    public w58[] a;
-    public String b;
-    public int c;
 
-    public oic(oic oicVar) {
-        this.a = null;
-        this.c = 0;
-        this.b = oicVar.b;
-        this.a = c1f.e(oicVar.a);
-    }
+import android.graphics.Paint;
+public final class oic extends ric {
+    public jp d;
+    public float e;
+    public jp f;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public float k;
+    public Paint.Cap l;
+    public Paint.Join m;
+    public float n;
 
-    public w58[] getPathData() {
-        return this.a;
-    }
-
-    public String getPathName() {
-        return this.b;
-    }
-
-    public void setPathData(w58[] w58VarArr) {
-        if (!c1f.a(this.a, w58VarArr)) {
-            this.a = c1f.e(w58VarArr);
-            return;
+    @Override
+    public final boolean a() {
+        if (!this.f.n() && !this.d.n()) {
+            return false;
         }
-        w58[] w58VarArr2 = this.a;
-        for (int i = 0; i < w58VarArr.length; i++) {
-            w58VarArr2[i].a = w58VarArr[i].a;
-            int i2 = 0;
-            while (true) {
-                float[] fArr = w58VarArr[i].b;
-                if (i2 < fArr.length) {
-                    w58VarArr2[i].b[i2] = fArr[i2];
-                    i2++;
-                }
-            }
-        }
+        return true;
     }
 
-    public oic() {
-        this.a = null;
-        this.c = 0;
+    @Override
+    public final boolean b(int[] r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.oic.b(int[]):boolean");
+    }
+
+    public float getFillAlpha() {
+        return this.h;
+    }
+
+    public int getFillColor() {
+        return this.f.b;
+    }
+
+    public float getStrokeAlpha() {
+        return this.g;
+    }
+
+    public int getStrokeColor() {
+        return this.d.b;
+    }
+
+    public float getStrokeWidth() {
+        return this.e;
+    }
+
+    public float getTrimPathEnd() {
+        return this.j;
+    }
+
+    public float getTrimPathOffset() {
+        return this.k;
+    }
+
+    public float getTrimPathStart() {
+        return this.i;
+    }
+
+    public void setFillAlpha(float f) {
+        this.h = f;
+    }
+
+    public void setFillColor(int i) {
+        this.f.b = i;
+    }
+
+    public void setStrokeAlpha(float f) {
+        this.g = f;
+    }
+
+    public void setStrokeColor(int i) {
+        this.d.b = i;
+    }
+
+    public void setStrokeWidth(float f) {
+        this.e = f;
+    }
+
+    public void setTrimPathEnd(float f) {
+        this.j = f;
+    }
+
+    public void setTrimPathOffset(float f) {
+        this.k = f;
+    }
+
+    public void setTrimPathStart(float f) {
+        this.i = f;
     }
 }

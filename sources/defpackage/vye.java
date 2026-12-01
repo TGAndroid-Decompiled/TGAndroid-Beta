@@ -1,17 +1,25 @@
 package defpackage;
-public final class vye implements dv7 {
-    public static final vye a = new Object();
 
-    static {
-        ksb.z(ksb.q(nsd.class, new hqd(1)));
+import java.util.Map;
+public abstract class vye {
+    public static int a(int i) {
+        if (i < 3) {
+            e2e.b(i, "expectedSize");
+            return i + 1;
+        } else if (i < 1073741824) {
+            return (int) Math.ceil(i / 0.75d);
+        } else {
+            return Integer.MAX_VALUE;
+        }
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
+    public static boolean b(Map map, Object obj) {
+        if (map == obj) {
+            return true;
         }
-        throw new ClassCastException();
+        if (obj instanceof Map) {
+            return map.entrySet().equals(((Map) obj).entrySet());
+        }
+        return false;
     }
 }

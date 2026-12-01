@@ -1,18 +1,15 @@
 package defpackage;
-public enum z2f implements fud {
-    TYPE_UNKNOWN(0),
-    TYPE_THIN(1),
-    TYPE_THICK(2),
-    TYPE_GMV(3);
-    
-    public final byte a;
 
-    z2f(int i) {
-        this.a = i;
+import android.view.View;
+public abstract class z2f {
+    public abstract void a();
+
+    public void b() {
     }
 
-    @Override
-    public final int zza() {
-        return this.a;
+    public void c() {
+    }
+
+    public void d(View view) {
     }
 }

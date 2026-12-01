@@ -1,39 +1,31 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 public final class l2a implements Runnable {
     public final byte a;
-    public final n2a b;
-    public final ArrayList c;
+    public final q2a b;
+    public final TLRPC.TL_encryptedChatDiscarded c;
 
-    public l2a(n2a n2aVar, ArrayList arrayList, byte b) {
+    public l2a(q2a q2aVar, TLRPC.TL_encryptedChatDiscarded tL_encryptedChatDiscarded, byte b) {
         this.a = b;
-        this.b = n2aVar;
-        this.c = arrayList;
+        this.b = q2aVar;
+        this.c = tL_encryptedChatDiscarded;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        ArrayList arrayList = this.c;
-        n2a n2aVar = this.b;
+        TLRPC.TL_encryptedChatDiscarded tL_encryptedChatDiscarded = this.c;
+        q2a q2aVar = this.b;
         switch (b) {
             case 0:
-                for (int i = 0; i < arrayList.size(); i++) {
-                    z77 z77Var = new z77(n2aVar.currentAccount, (TLRPC.Message) arrayList.get(i), false, true);
-                    z77Var.C0 = true;
-                    n2aVar.getSendMessagesHelper().j0(0L, z77Var, true);
-                }
+                q2aVar.getMessagesController().f4(tL_encryptedChatDiscarded, false);
+                q2aVar.getNotificationCenter().k(36, tL_encryptedChatDiscarded);
                 return;
             default:
-                n2aVar.getClass();
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    z77 z77Var2 = (z77) n2aVar.getMessagesController().T.f(((Long) arrayList.get(i2)).longValue());
-                    if (z77Var2 != null) {
-                        z77Var2.Z = true;
-                    }
-                }
+                q2aVar.getMessagesController().f4(tL_encryptedChatDiscarded, false);
+                q2aVar.getMessagesStorage().X1(tL_encryptedChatDiscarded);
+                q2aVar.getNotificationCenter().k(36, tL_encryptedChatDiscarded);
                 return;
         }
     }

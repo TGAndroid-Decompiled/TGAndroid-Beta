@@ -1,4 +1,14 @@
 package defpackage;
-public abstract class ome extends j9d implements cse {
-    public static final int b = 0;
+
+import java.util.concurrent.Executor;
+public final class ome {
+    public static final ome d = new ome(null, null);
+    public final Runnable a;
+    public final Executor b;
+    public ome c;
+
+    public ome(Runnable runnable, Executor executor) {
+        this.a = runnable;
+        this.b = executor;
+    }
 }

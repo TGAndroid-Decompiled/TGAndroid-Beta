@@ -1,12 +1,17 @@
 package defpackage;
-public final class cp5 {
-    public static final mo8 c = new mo8("|S||P|");
-    public static final mo8 d = new mo8("|S|id");
-    public static final String[] e = {"*", "FCM", "GCM", ""};
-    public final cy5 a;
-    public final String b;
+public final class cp5 extends t25 {
+    @Override
+    public final ha4[] f() {
+        return apd.c;
+    }
 
-    public cp5(defpackage.ik4 r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cp5.<init>(ik4):void");
+    @Override
+    public final boolean p() {
+        return true;
+    }
+
+    @Override
+    public final boolean x() {
+        return true;
     }
 }

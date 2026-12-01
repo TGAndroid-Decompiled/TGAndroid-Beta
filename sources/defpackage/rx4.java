@@ -1,25 +1,8 @@
 package defpackage;
+public final class rx4 extends o33 {
+    public final String e;
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class rx4 implements h5b {
-    public final TaskCompletionSource a;
-
-    public rx4(TaskCompletionSource taskCompletionSource) {
-        this.a = taskCompletionSource;
-    }
-
-    @Override
-    public final boolean a(Exception exc) {
-        return false;
-    }
-
-    @Override
-    public final boolean b(sa0 sa0Var) {
-        int i = sa0Var.b;
-        if (i == 3 || i == 4 || i == 5) {
-            this.a.trySetResult(sa0Var.a);
-            return true;
-        }
-        return false;
+    public rx4(java.lang.String r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rx4.<init>(java.lang.String):void");
     }
 }

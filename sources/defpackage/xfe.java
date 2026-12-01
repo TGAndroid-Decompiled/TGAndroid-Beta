@@ -1,18 +1,29 @@
 package defpackage;
-public final class xfe implements dv7 {
-    public static final xfe a = new Object();
-    public static final pc4 b = new pc4("imageFormat", m00.n(ksb.r(rud.class, new jtd(1))));
-    public static final pc4 c = new pc4("originalImageSize", m00.n(ksb.r(rud.class, new jtd(2))));
-    public static final pc4 d = new pc4("compressedImageSize", m00.n(ksb.r(rud.class, new jtd(3))));
-    public static final pc4 e = new pc4("isOdmlImage", m00.n(ksb.r(rud.class, new jtd(4))));
+
+import java.util.AbstractMap;
+public final class xfe extends dee {
+    public final dge r;
+
+    public xfe(dge dgeVar) {
+        super((byte) 5);
+        this.r = dgeVar;
+    }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        z0f z0fVar = (z0f) obj;
-        ev7 ev7Var = (ev7) obj2;
-        ev7Var.a(b, z0fVar.a);
-        ev7Var.a(c, z0fVar.b);
-        ev7Var.a(d, null);
-        ev7Var.a(e, null);
+    public final Object get(int i) {
+        dge dgeVar = this.r;
+        ccf.a(i, dgeVar.x);
+        Object[] objArr = dgeVar.w;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        obj.getClass();
+        Object obj2 = objArr[i2 + 1];
+        obj2.getClass();
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    }
+
+    @Override
+    public final int size() {
+        return this.r.x;
     }
 }

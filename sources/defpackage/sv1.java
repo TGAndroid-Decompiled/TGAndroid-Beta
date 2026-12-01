@@ -10,7 +10,7 @@ import android.widget.FrameLayout;
 import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.ui.Components.RadialProgressView;
-public final class sv1 extends FrameLayout implements ssb {
+public final class sv1 extends FrameLayout implements vsb {
     private Path a;
     public float b;
     public int c;
@@ -23,7 +23,7 @@ public final class sv1 extends FrameLayout implements ssb {
     public sv1(Context context) {
         super(context);
         this.a = new Path();
-        this.c = zsb.w0(null, zsb.Fi, false);
+        this.c = ctb.w0(null, ctb.Fi, false);
         this.d = true;
         TextView textView = new TextView(context);
         textView.setTextSize(1, 14.0f);
@@ -31,28 +31,28 @@ public final class sv1 extends FrameLayout implements ssb {
         textView.setAlpha(0.0f);
         textView.setGravity(17);
         textView.setTypeface(gl.o());
-        addView(textView, rxe.d(-1, -1.0f, 3, 0.0f, 0.0f, 0.0f, 0.0f));
+        addView(textView, uxe.d(-1, -1.0f, 3, 0.0f, 0.0f, 0.0f, 0.0f));
         RadialProgressView radialProgressView = new RadialProgressView(context, null);
         radialProgressView.setSize(gl.M(18.0f));
         radialProgressView.setAlpha(0.0f);
         radialProgressView.setScaleX(0.0f);
         radialProgressView.setScaleY(0.0f);
-        addView(radialProgressView, rxe.d(28, 28.0f, 21, 0.0f, 0.0f, 12.0f, 0.0f));
+        addView(radialProgressView, uxe.d(28, 28.0f, 21, 0.0f, 0.0f, 12.0f, 0.0f));
         View view = new View(context);
         this.h = view;
-        int i = zsb.Hi;
-        Drawable f0 = zsb.f0(zsb.w0(null, i, false), 2, -1);
-        ttb M = xtb.M(i);
+        int i = ctb.Hi;
+        Drawable f0 = ctb.f0(ctb.w0(null, i, false), 2, -1);
+        wtb M = aub.M(i);
         view.setBackground(f0);
-        xtb.j(view, f0, null, M, null);
-        addView(view, rxe.d(-1, -1.0f, 3, 0.0f, 0.0f, 0.0f, 0.0f));
+        aub.j(view, f0, null, M, null);
+        addView(view, uxe.d(-1, -1.0f, 3, 0.0f, 0.0f, 0.0f, 0.0f));
         setWillNotDraw(false);
     }
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(zsb.Uf));
-        hashSet.add(Integer.valueOf(zsb.Fi));
+        hashSet.add(Integer.valueOf(ctb.Uf));
+        hashSet.add(Integer.valueOf(ctb.Fi));
     }
 
     @Override
@@ -108,7 +108,7 @@ public final class sv1 extends FrameLayout implements ssb {
 
     public void setProgress(float f) {
         this.b = f;
-        this.e = yn2.f(f, zsb.w0(null, zsb.Uf, false), this.c);
+        this.e = yn2.f(f, ctb.w0(null, ctb.Uf, false), this.c);
         for (int i = 0; i < getChildCount(); i++) {
             getChildAt(i).setAlpha(f);
         }
@@ -119,14 +119,14 @@ public final class sv1 extends FrameLayout implements ssb {
     public final void updateColors() {
         try {
             if (this.d) {
-                this.c = zsb.w0(null, zsb.Fi, false);
+                this.c = ctb.w0(null, ctb.Fi, false);
             }
             if (this.e != 0) {
-                this.e = yn2.f(this.b, zsb.w0(null, zsb.Uf, false), this.c);
+                this.e = yn2.f(this.b, ctb.w0(null, ctb.Uf, false), this.c);
                 invalidate();
             }
         } catch (Exception e) {
-            zd4.g(e, true);
+            ae4.g(e, true);
         }
     }
 }

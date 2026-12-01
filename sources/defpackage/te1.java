@@ -22,8 +22,8 @@ public final class te1 {
     public boolean l;
     public float m;
     public float n;
-    public zkc o;
-    public xi8 p;
+    public clc o;
+    public dl8 p;
 
     public te1(int i, int i2, int i3) {
         Paint paint = new Paint(1);
@@ -84,9 +84,9 @@ public final class te1 {
                     this.g = f;
                     if (f > this.m) {
                         this.g = 0.0f;
-                        xi8 xi8Var = this.p;
-                        if (xi8Var != null) {
-                            xi8Var.run();
+                        dl8 dl8Var = this.p;
+                        if (dl8Var != null) {
+                            dl8Var.run();
                         }
                     }
                     this.h = currentTimeMillis;

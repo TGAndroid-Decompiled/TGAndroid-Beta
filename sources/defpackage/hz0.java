@@ -2,7 +2,7 @@ package defpackage;
 
 import android.graphics.drawable.Drawable;
 import org.telegram.ui.PhotoViewer;
-public final class hz0 implements mlc {
+public final class hz0 implements plc {
     public int a;
     public boolean b;
     public Object c;
@@ -12,23 +12,23 @@ public final class hz0 implements mlc {
         this.d = photoViewer;
     }
 
-    public final dda a(afa afaVar) {
-        dda ddaVar;
+    public final gda a(dfa dfaVar) {
+        gda gdaVar;
         synchronized (this.c) {
             int d = d();
-            ddaVar = new dda(d, afaVar);
+            gdaVar = new gda(d, dfaVar);
             if (this.b) {
-                ddaVar.o();
+                gdaVar.o();
             } else {
-                ((os) this.d).put(Integer.valueOf(d), ddaVar);
+                ((os) this.d).put(Integer.valueOf(d), gdaVar);
             }
         }
-        return ddaVar;
+        return gdaVar;
     }
 
     public final void b(int i) {
         PhotoViewer photoViewer = (PhotoViewer) this.d;
-        Object obj = nlc.g0;
+        Object obj = qlc.g0;
         if (i == 2) {
             Drawable[] drawableArr = PhotoViewer.e9;
             photoViewer.m();
@@ -37,12 +37,12 @@ public final class hz0 implements mlc {
                 photoViewer.k();
                 photoViewer.b8 = -1L;
             }
-            wg8 wg8Var = photoViewer.g0;
-            if (wg8Var != null && wg8Var.y) {
-                z = wg8Var.H;
+            zg8 zg8Var = photoViewer.g0;
+            if (zg8Var != null && zg8Var.y) {
+                z = zg8Var.H;
             } else {
-                lkc lkcVar = photoViewer.G2;
-                if (lkcVar == null || !lkcVar.c0()) {
+                okc okcVar = photoViewer.G2;
+                if (okcVar == null || !okcVar.c0()) {
                     z = false;
                 }
             }
@@ -57,16 +57,16 @@ public final class hz0 implements mlc {
 
     public final void c(int i) {
         PhotoViewer photoViewer = (PhotoViewer) this.d;
-        b58 b58Var = (b58) this.c;
-        if (b58Var != null) {
-            gl.r(b58Var);
-            ((b58) this.c).run();
+        a78 a78Var = (a78) this.c;
+        if (a78Var != null) {
+            gl.r(a78Var);
+            ((a78) this.c).run();
         }
         Drawable[] drawableArr = PhotoViewer.e9;
         photoViewer.m();
         int i2 = photoViewer.d2;
         if (i2 == 1 && photoViewer.A2 != null) {
-            Object obj = nlc.g0;
+            Object obj = qlc.g0;
             if (i == 2) {
                 photoViewer.k();
                 photoViewer.b8 = photoViewer.B8;
@@ -95,11 +95,11 @@ public final class hz0 implements mlc {
 
     public final void e(float f) {
         PhotoViewer photoViewer = (PhotoViewer) this.d;
-        lkc lkcVar = photoViewer.G2;
-        if (lkcVar == null) {
+        okc okcVar = photoViewer.G2;
+        if (okcVar == null) {
             return;
         }
-        if (lkcVar.c0()) {
+        if (okcVar.c0()) {
             photoViewer.H2 = false;
             photoViewer.G2.f0();
             photoViewer.f0.invalidate();
@@ -114,7 +114,7 @@ public final class hz0 implements mlc {
     public final void f(float f) {
         PhotoViewer photoViewer = (PhotoViewer) this.d;
         this.a = (int) (photoViewer.o8 * f);
-        if (sja.o() == 2) {
+        if (vja.o() == 2) {
             photoViewer.C1(this.a);
             if (photoViewer.d2 == 1) {
                 long j = this.a;
@@ -124,10 +124,10 @@ public final class hz0 implements mlc {
                 }
             }
             this.c = null;
-        } else if (((b58) this.c) == null) {
-            b58 b58Var = new b58(this, (byte) 15);
-            this.c = b58Var;
-            gl.e3(b58Var, 100L);
+        } else if (((a78) this.c) == null) {
+            a78 a78Var = new a78(this, (byte) 13);
+            this.c = a78Var;
+            gl.e3(a78Var, 100L);
         }
     }
 

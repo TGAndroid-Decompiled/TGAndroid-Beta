@@ -1,20 +1,17 @@
 package defpackage;
-public final class qtd implements Runnable {
-    public final yyd a;
-    public final exd b;
+public final class qtd implements gv7 {
+    public static final qtd a = new Object();
 
-    public qtd(yyd yydVar, exd exdVar) {
-        this.a = yydVar;
-        this.b = exdVar;
+    static {
+        nsb.z(nsb.p(tid.class, nsb.t(nsb.p(tid.class, nsb.t(nsb.p(tid.class, new mhd(1)), 2)), 3)));
     }
 
     @Override
-    public final void run() {
-        if (this.a.a == this) {
-            exd exdVar = this.b;
-            if (hud.h.f(this.a, this, yyd.h(exdVar))) {
-                yyd.j(this.a);
-            }
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

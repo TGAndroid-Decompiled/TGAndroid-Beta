@@ -5,7 +5,7 @@ import android.widget.FrameLayout;
 import java.io.File;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-public final class l10 implements phc {
+public final class l10 implements shc {
     public final byte a;
     public final s20 b;
 
@@ -21,8 +21,8 @@ public final class l10 implements phc {
         s20 s20Var = this.b;
         switch (b) {
             case 0:
-                z77 z77Var = (z77) obj;
-                if (z77Var != null && s20Var.l2 != null && (F0 = z77Var.F0()) != null) {
+                a87 a87Var = (a87) obj;
+                if (a87Var != null && s20Var.l2 != null && (F0 = a87Var.F0()) != null) {
                     if (F0.id != 0) {
                         TLRPC.TL_account_saveMusic tL_account_saveMusic = new TLRPC.TL_account_saveMusic();
                         TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
@@ -43,9 +43,9 @@ public final class l10 implements phc {
                     }
                     hd hdVar = new hd(3, null, s20Var.getContext());
                     hdVar.q(180L);
-                    File file = new File(z77Var.k.attachPath);
+                    File file = new File(a87Var.k.attachPath);
                     if (file.exists()) {
-                        ud4.H(s20Var.a).h0(new et(s20Var, hdVar, F0, (byte) 4), file.getAbsolutePath());
+                        vd4.H(s20Var.a).h0(new et(s20Var, hdVar, F0, (byte) 4), file.getAbsolutePath());
                         return;
                     }
                     return;
@@ -53,8 +53,8 @@ public final class l10 implements phc {
                 return;
             default:
                 Uri uri = (Uri) obj;
-                vsb vsbVar = s20Var.H0;
-                new p31((FrameLayout) s20Var.b, vsbVar).o(o31.G, vsbVar).j();
+                ysb ysbVar = s20Var.H0;
+                new p31((FrameLayout) s20Var.b, ysbVar).o(o31.G, ysbVar).j();
                 return;
         }
     }

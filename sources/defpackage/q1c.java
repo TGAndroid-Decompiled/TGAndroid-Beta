@@ -1,31 +1,33 @@
 package defpackage;
-public enum q1c extends s1c {
+public enum q1c extends v1c {
     public q1c() {
-        super("TagOpen", 7);
+        super("CdataSection", 66);
     }
 
     @Override
-    public final void c(czb czbVar, wk1 wk1Var) {
-        char i = wk1Var.i();
-        if (i != '!') {
-            if (i != '/') {
-                if (i != '?') {
-                    if (wk1Var.o()) {
-                        czbVar.d(true);
-                        czbVar.c = s1c.r;
-                        return;
-                    }
-                    czbVar.m(this);
-                    czbVar.f('<');
-                    czbVar.c = s1c.a;
-                    return;
-                }
-                czbVar.a(s1c.g0);
-                return;
-            }
-            czbVar.a(s1c.n);
+    public final void c(fzb fzbVar, wk1 wk1Var) {
+        String c;
+        StringBuilder sb = fzbVar.h;
+        String[] strArr = wk1Var.h;
+        char[] cArr = wk1Var.a;
+        int p = wk1Var.p("]]>");
+        if (p != -1) {
+            c = wk1.c(cArr, strArr, wk1Var.e, p);
+            wk1Var.e += p;
+        } else {
+            wk1Var.b();
+            int i = wk1Var.e;
+            c = wk1.c(cArr, strArr, i, wk1Var.c - i);
+            wk1Var.e = wk1Var.c;
+        }
+        sb.append(c);
+        if (!wk1Var.k("]]>") && !wk1Var.j()) {
             return;
         }
-        czbVar.a(s1c.h0);
+        String sb2 = sb.toString();
+        ?? lx5Var = new lx5(5, (byte) 2);
+        lx5Var.e = sb2;
+        fzbVar.g(lx5Var);
+        fzbVar.c = v1c.a;
     }
 }

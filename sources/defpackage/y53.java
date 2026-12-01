@@ -25,7 +25,7 @@ public final class y53 {
         try {
             this.f = a.b.getSharedPreferences("gram_wallet", 0).getString("currency", g());
         } catch (Exception e) {
-            zd4.e("[gram-wallet] failed to load currency prefs", e);
+            ae4.e("[gram-wallet] failed to load currency prefs", e);
         }
         if (!TextUtils.equals(g(), "USD")) {
             f();
@@ -92,7 +92,7 @@ public final class y53 {
         TL_wallet.currencyRate currencyrate = new TL_wallet.currencyRate();
         currencyrate.currency = "USD";
         currencyrate.rate = 1.0d;
-        currencyrate.title = ue6.M0(2131742790, null);
+        currencyrate.title = ve6.M0(2131742790, null);
         currencyrate.symbol = "$";
         currencyrate.thousandsSeparator = ",";
         currencyrate.decimalSeparator = ".";
@@ -112,7 +112,7 @@ public final class y53 {
             this.c = true;
             ConnectionsManager.getInstance(this.a).sendRequestTyped(new TL_wallet.getCurrencyRates(), new hc((byte) 0), new o92(this, (byte) 16));
         } else {
-            Locale locale = ue6.D0().y;
+            Locale locale = ve6.D0().y;
             if (locale == null || TextUtils.isEmpty(locale.getLanguage())) {
                 str = "en";
             } else {

@@ -1,46 +1,18 @@
 package defpackage;
-public final class smd extends vmd {
-    public final transient int h;
-    public final transient int n;
-    public final vmd r;
 
-    public smd(vmd vmdVar, int i, int i2) {
-        super((byte) 1);
-        this.r = vmdVar;
-        this.h = i;
-        this.n = i2;
+import j$.util.Objects;
+public final class smd implements wr2, gpf {
+    public static final CharSequence a(Object obj) {
+        Objects.requireNonNull(obj);
+        if (obj instanceof CharSequence) {
+            return (CharSequence) obj;
+        }
+        return obj.toString();
     }
 
     @Override
-    public final Object get(int i) {
-        wef.a(i, this.n);
-        return this.r.get(i + this.h);
-    }
-
-    @Override
-    public final int i() {
-        return this.r.j() + this.h + this.n;
-    }
-
-    @Override
-    public final int j() {
-        return this.r.j() + this.h;
-    }
-
-    @Override
-    public final Object[] k() {
-        return this.r.k();
-    }
-
-    @Override
-    public final vmd subList(int i, int i2) {
-        wef.b(i, i2, this.n);
-        int i3 = this.h;
-        return this.r.subList(i + i3, i2 + i3);
-    }
-
-    @Override
-    public final int size() {
-        return this.n;
+    public final Object X(dn2 dn2Var) {
+        rj2 rj2Var = (rj2) dn2Var.a(rj2.class);
+        return new tk2((byte) 0);
     }
 }

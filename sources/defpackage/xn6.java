@@ -1,4 +1,3 @@
 package defpackage;
-public interface xn6 {
-    Object d(Object obj, Object obj2);
+public final class xn6 extends a8c {
 }

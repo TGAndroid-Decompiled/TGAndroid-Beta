@@ -1,29 +1,8 @@
 package defpackage;
-public final class qjb {
-    public static final qjb c = new qjb(-9223372036854775807L, false);
-    public long a;
-    public boolean b;
+public class qjb extends ya3 {
+    public long r;
 
-    public qjb(long j, boolean z) {
-        this.a = j;
-        this.b = z;
-    }
-
-    public final void a(long j) {
-        this.a = nv6.r(this.a, j);
-    }
-
-    public final void b(boolean z) {
-        long j;
-        if (z) {
-            j = 1;
-        } else {
-            j = 0;
-        }
-        a(j);
-    }
-
-    public final void c(float f) {
-        a(Float.floatToIntBits(f));
+    public qjb() {
+        super(1, 0);
     }
 }

@@ -40,7 +40,7 @@ public final class v0 implements View.OnLongClickListener {
                 float f = MediaController.z().r0;
                 v7 v7Var = s20Var.M1;
                 v7Var.e(false, f);
-                xtb.h(zsb.G8, (vsb) obj, v7Var);
+                aub.h(ctb.G8, (ysb) obj, v7Var);
                 s20Var.Q0(false);
                 r7 r7Var = s20Var.K1;
                 r7Var.setDimMenu(0.15f);
@@ -48,57 +48,57 @@ public final class v0 implements View.OnLongClickListener {
                 fg7.f1().edit().putInt("speedhint", -15).apply();
                 return true;
             case 2:
-                hx5 hx5Var = (hx5) obj2;
+                ix5 ix5Var = (ix5) obj2;
                 ((bi3) obj).run();
-                if (hx5Var.O) {
-                    hx5Var.v();
+                if (ix5Var.O) {
+                    ix5Var.v();
                 }
                 return true;
             case 3:
-                dq7 dq7Var = (dq7) obj2;
-                if (gl.g(((eq7) obj).f)) {
-                    p31.b0(dq7Var).k(false).j();
+                gq7 gq7Var = (gq7) obj2;
+                if (gl.g(((hq7) obj).f)) {
+                    p31.b0(gq7Var).k(false).j();
                 }
                 return true;
             case 4:
-                ua8 ua8Var = (ua8) obj2;
-                khb khbVar = (khb) obj;
-                a98 a98Var = ua8Var.p3;
-                if (a98Var != null) {
-                    gl.r(a98Var);
-                    ua8Var.p3 = null;
+                xa8 xa8Var = (xa8) obj2;
+                nhb nhbVar = (nhb) obj;
+                d98 d98Var = xa8Var.p3;
+                if (d98Var != null) {
+                    gl.r(d98Var);
+                    xa8Var.p3 = null;
                 }
-                sja.G(true);
-                kj5 kj5Var = ua8Var.x0;
-                if (kj5Var != null) {
-                    kj5Var.f(true);
+                vja.G(true);
+                lj5 lj5Var = xa8Var.x0;
+                if (lj5Var != null) {
+                    lj5Var.f(true);
                 }
-                w89 w89Var = ua8Var.h3;
-                if (w89Var == null) {
-                    w89 w89Var2 = new w89(2, ua8Var.s2, new bv0(ua8Var.r0, (byte) 7), ua8Var.getContext(), LaunchActivity.Q());
-                    ua8Var.h3 = w89Var2;
-                    w89Var2.setPadding(0, 0, 0, gl.M(22.0f));
-                    ua8Var.addView(ua8Var.h3, ua8Var.getChildCount() - 1, rxe.d(-2, 74.0f, 53, 0.0f, 0.0f, 12.0f, 64.0f));
-                    ua8Var.h3.setVisibility(8);
-                    ua8Var.h3.setDelegate(new y98(ua8Var));
-                    ua8Var.h3.m(null, null, true);
+                y89 y89Var = xa8Var.h3;
+                if (y89Var == null) {
+                    y89 y89Var2 = new y89(2, xa8Var.s2, new bv0(xa8Var.r0, (byte) 7), xa8Var.getContext(), LaunchActivity.Q());
+                    xa8Var.h3 = y89Var2;
+                    y89Var2.setPadding(0, 0, 0, gl.M(22.0f));
+                    xa8Var.addView(xa8Var.h3, xa8Var.getChildCount() - 1, uxe.d(-2, 74.0f, 53, 0.0f, 0.0f, 12.0f, 64.0f));
+                    xa8Var.h3.setVisibility(8);
+                    xa8Var.h3.setDelegate(new ba8(xa8Var));
+                    xa8Var.h3.m(null, null, true);
                 } else {
-                    ua8Var.bringChildToFront(w89Var);
-                    ua8Var.h3.k();
+                    xa8Var.bringChildToFront(y89Var);
+                    xa8Var.h3.k();
                 }
-                ua8Var.h3.setFragment(LaunchActivity.Q());
-                khbVar.s.dispatchTouchEvent(gl.S());
-                ua8Var.W0(true);
+                xa8Var.h3.setFragment(LaunchActivity.Q());
+                nhbVar.s.dispatchTouchEvent(gl.S());
+                xa8Var.W0(true);
                 return true;
             case 5:
                 PhotoViewer photoViewer = (PhotoViewer) obj2;
                 d73 d73Var = (d73) obj;
                 Drawable[] drawableArr = PhotoViewer.e9;
-                z77 z77Var = photoViewer.S4;
-                if (z77Var == null) {
+                a87 a87Var = photoViewer.S4;
+                if (a87Var == null) {
                     return false;
                 }
-                if (gl.g(z77Var.T0)) {
+                if (gl.g(a87Var.T0)) {
                     new p31(a21.a(photoViewer.F), d73Var).k(false).j();
                 }
                 return true;
@@ -167,29 +167,29 @@ public final class v0 implements View.OnLongClickListener {
                 }
                 return true;
             default:
-                b6b b6bVar = (b6b) obj2;
-                r76 r76Var = (r76) obj;
-                c6b c6bVar = b6bVar.d;
-                qm4 qm4Var = b6bVar.a;
-                if (!qm4Var.c) {
+                e6b e6bVar = (e6b) obj2;
+                s76 s76Var = (s76) obj;
+                f6b f6bVar = e6bVar.d;
+                rm4 rm4Var = e6bVar.a;
+                if (!rm4Var.c) {
                     return false;
                 }
-                c6bVar.f();
-                ArrayList arrayList = c6bVar.n;
-                zf0 zf0Var = c6bVar.c;
+                f6bVar.f();
+                ArrayList arrayList = f6bVar.n;
+                zf0 zf0Var = f6bVar.c;
                 int size = arrayList.size();
                 for (int i = 0; i < size; i++) {
-                    ((b6b) arrayList.get(i)).a.setChecked(false);
-                    ((b6b) arrayList.get(i)).b.n = false;
-                    if (c6bVar.r.c > 0 && i < zf0Var.d.size()) {
-                        ((r76) zf0Var.d.get(i)).n = false;
+                    ((e6b) arrayList.get(i)).a.setChecked(false);
+                    ((e6b) arrayList.get(i)).b.n = false;
+                    if (f6bVar.r.c > 0 && i < zf0Var.d.size()) {
+                        ((s76) zf0Var.d.get(i)).n = false;
                     }
                 }
-                qm4Var.setChecked(true);
-                r76Var.n = true;
-                c6bVar.b.z();
-                if (c6bVar.r.c > 0) {
-                    ((r76) zf0Var.d.get(b6bVar.c)).n = true;
+                rm4Var.setChecked(true);
+                s76Var.n = true;
+                f6bVar.b.z();
+                if (f6bVar.r.c > 0) {
+                    ((s76) zf0Var.d.get(e6bVar.c)).n = true;
                     zf0Var.z();
                 }
                 return true;

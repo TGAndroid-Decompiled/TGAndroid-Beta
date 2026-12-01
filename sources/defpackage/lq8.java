@@ -1,36 +1,31 @@
 package defpackage;
+public final class lq8 implements Runnable {
+    public final byte a;
+    public final nq8 b;
 
-import android.graphics.Canvas;
-import android.text.TextPaint;
-import android.view.View;
-import java.util.HashSet;
-public final class lq8 extends View implements ssb {
-    public TextPaint a;
-    public int b;
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float measuredWidth = getMeasuredWidth() / 2.0f;
-        float measuredHeight = getMeasuredHeight() / 2.0f;
-        TextPaint textPaint = this.a;
-        canvas.drawCircle(measuredWidth, measuredHeight, getMeasuredWidth() / 2.0f, textPaint);
-        op8.d().f(-gl.M(10.0f), 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        canvas.drawCircle(measuredWidth, measuredHeight, (getMeasuredWidth() / 2.0f) - gl.M(1.5f), op8.d().e());
-        float descent = textPaint.descent();
-        canvas.drawText("+" + this.b, measuredWidth, (int) (measuredHeight - ((textPaint.ascent() + descent) / 2.0f)), textPaint);
+    public lq8(nq8 nq8Var, byte b) {
+        this.a = b;
+        this.b = nq8Var;
     }
 
     @Override
-    public final void updateColors() {
-        try {
-            this.a.setColor(zsb.w0(null, zsb.a7, false));
-            invalidate();
-        } catch (Exception e) {
-            zd4.g(e, true);
+    public final void run() {
+        byte b = this.a;
+        nq8 nq8Var = this.b;
+        switch (b) {
+            case 0:
+                yk3 yk3Var = new yk3(of4.j(3, "onlySelect", "dialogsType", true));
+                yk3Var.E2 = new vc8(nq8Var, "https://t.me/giftcode/" + nq8Var.I2, (byte) 9);
+                nq8Var.n1.presentFragment(yk3Var);
+                nq8Var.dismiss();
+                return;
+            default:
+                aq8 aq8Var = new aq8(nq8Var.n1, bgc.t0, null, null, null, nq8Var.H0);
+                aq8Var.A2 = true;
+                aq8Var.B2 = true;
+                aq8Var.T1 = true;
+                nq8Var.n1.showDialog(aq8Var);
+                return;
         }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -4,14 +4,14 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 public final class b00 extends BroadcastReceiver {
-    public final t74 a;
-    public final wlb b;
+    public final u74 a;
+    public final zlb b;
     public final wj4 c;
 
-    public b00(wj4 wj4Var, wlb wlbVar, t74 t74Var) {
+    public b00(wj4 wj4Var, zlb zlbVar, u74 u74Var) {
         this.c = wj4Var;
-        this.b = wlbVar;
-        this.a = t74Var;
+        this.b = zlbVar;
+        this.a = u74Var;
     }
 
     @Override

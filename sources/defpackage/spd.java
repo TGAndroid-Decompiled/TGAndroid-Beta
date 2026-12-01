@@ -1,17 +1,17 @@
 package defpackage;
-public final class spd implements dv7 {
-    public static final spd a = new Object();
+public final class spd {
+    public final Object a;
+    public final Object b;
+    public final Object c;
 
-    static {
-        ksb.z(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, ksb.s(ksb.o(ohd.class, new lgd(1)), 2)), 3)), 4)));
+    public spd(Object obj, Object obj2, Object obj3) {
+        this.a = obj;
+        this.b = obj2;
+        this.c = obj3;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final IllegalArgumentException a() {
+        Object obj = this.a;
+        return new IllegalArgumentException(sw6.p(String.valueOf(obj), "=", String.valueOf(this.c), nsb.m("Multiple entries with same key: ", String.valueOf(obj), "=", String.valueOf(this.b), " and ")));
     }
 }

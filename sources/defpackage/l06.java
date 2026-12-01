@@ -1,19 +1,13 @@
 package defpackage;
+public final class l06 {
+    public static final l06[] a = {new Enum("PUBLIC", 0), new Enum("PROTECTED", 1), new Enum("INTERNAL", 2), new Enum("PRIVATE", 3)};
+    l06 EF5;
 
-import android.os.Bundle;
-public final class l06 extends p61 {
-    public final yk3 f;
-
-    public l06(Bundle bundle, yk3 yk3Var) {
-        super(bundle);
-        this.f = yk3Var;
+    public static l06 valueOf(String str) {
+        return (l06) Enum.valueOf(l06.class, str);
     }
 
-    @Override
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        super.onTransitionAnimationEnd(z, z2);
-        if (z && !z2) {
-            this.f.removeSelfFromStack();
-        }
+    public static l06[] values() {
+        return (l06[]) a.clone();
     }
 }

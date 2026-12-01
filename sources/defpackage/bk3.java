@@ -5,7 +5,7 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PhotoViewer;
-public final class bk3 extends hh8 {
+public final class bk3 extends kh8 {
     public final boolean[] a;
     public final yk3 b;
 
@@ -17,7 +17,7 @@ public final class bk3 extends hh8 {
     @Override
     public final CharSequence B(int i) {
         yk3 yk3Var = this.b;
-        if (i >= 0 && i < yk3Var.F2.size() && ((rr6) yk3Var.F2.get(i)).b) {
+        if (i >= 0 && i < yk3Var.F2.size() && ((sr6) yk3Var.F2.get(i)).b) {
             return null;
         }
         return yk3Var.D2();
@@ -27,10 +27,10 @@ public final class bk3 extends hh8 {
     public final void C() {
         int i;
         yk3 yk3Var = this.b;
-        nja njaVar = yk3Var.I2;
-        if (njaVar != null) {
+        qja qjaVar = yk3Var.I2;
+        if (qjaVar != null) {
             i = ((e) yk3Var).currentAccount;
-            njaVar.i(i, yk3Var.F2);
+            qjaVar.i(i, yk3Var.F2);
         }
     }
 
@@ -49,23 +49,23 @@ public final class bk3 extends hh8 {
     }
 
     @Override
-    public final void L(int i, pjc pjcVar, boolean z, int i2, int i3, boolean z2) {
+    public final void L(int i, sjc sjcVar, boolean z, int i2, int i3, boolean z2) {
         int i4;
         ArrayList arrayList;
         yk3 yk3Var = this.b;
         ArrayList arrayList2 = yk3Var.K2;
         if (yk3Var.D1 != null && (arrayList = yk3Var.F2) != null && !arrayList.isEmpty()) {
             gj3 gj3Var = yk3Var.D1;
-            CharSequence charSequence = ((rr6) yk3Var.F2.get(0)).a;
+            CharSequence charSequence = ((sr6) yk3Var.F2.get(0)).a;
             if (charSequence == null) {
                 charSequence = "";
             }
             gj3Var.setFieldText(charSequence);
         }
-        nja njaVar = yk3Var.I2;
-        if (njaVar != null) {
+        qja qjaVar = yk3Var.I2;
+        if (qjaVar != null) {
             i4 = ((e) yk3Var).currentAccount;
-            njaVar.i(i4, yk3Var.F2);
+            qjaVar.i(i4, yk3Var.F2);
         }
         if ((!z || i2 != 0 || z2) && yk3Var.E2 != null && !arrayList2.isEmpty()) {
             yk3Var.L2 = z;
@@ -73,7 +73,7 @@ public final class bk3 extends hh8 {
             yk3Var.O2 = z2;
             ArrayList arrayList3 = new ArrayList();
             for (int i5 = 0; i5 < arrayList2.size(); i5++) {
-                arrayList3.add(ti7.a(((Long) arrayList2.get(i5)).longValue(), 0L));
+                arrayList3.add(ui7.a(((Long) arrayList2.get(i5)).longValue(), 0L));
             }
             PhotoViewer.r0().A(true, false);
             yk3Var.E2.q(yk3Var, arrayList3, yk3Var.D1.getFieldText(), false, z, i2, i3, null);
@@ -83,12 +83,12 @@ public final class bk3 extends hh8 {
     }
 
     @Override
-    public final oh8 M(z77 z77Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+    public final rh8 M(a87 a87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
         ne0 ne0Var;
         yk3 yk3Var = this.b;
-        nja njaVar = yk3Var.I2;
-        if (njaVar != null) {
-            ne0Var = njaVar.f(i);
+        qja qjaVar = yk3Var.I2;
+        if (qjaVar != null) {
+            ne0Var = qjaVar.f(i);
         } else {
             ne0Var = null;
         }
@@ -97,16 +97,16 @@ public final class bk3 extends hh8 {
         }
         int[] iArr = new int[2];
         ne0Var.getLocationInWindow(iArr);
-        oh8 oh8Var = new oh8();
-        oh8Var.b = iArr[0];
-        oh8Var.c = iArr[1];
-        oh8Var.d = yk3Var.I2;
+        rh8 rh8Var = new rh8();
+        rh8Var.b = iArr[0];
+        rh8Var.c = iArr[1];
+        rh8Var.d = yk3Var.I2;
         ImageReceiver imageReceiver = ne0Var.getImageReceiver();
-        oh8Var.a = imageReceiver;
-        oh8Var.e = imageReceiver.p();
-        oh8Var.k = ne0Var.getScaleX();
-        oh8Var.h = new int[]{gl.M(6.0f), gl.M(6.0f), gl.M(6.0f), gl.M(6.0f)};
-        return oh8Var;
+        rh8Var.a = imageReceiver;
+        rh8Var.e = imageReceiver.p();
+        rh8Var.k = ne0Var.getScaleX();
+        rh8Var.h = new int[]{gl.M(6.0f), gl.M(6.0f), gl.M(6.0f), gl.M(6.0f)};
+        return rh8Var;
     }
 
     @Override
@@ -150,12 +150,12 @@ public final class bk3 extends hh8 {
         int size = yk3Var.F2.size();
         ArrayList arrayList2 = yk3Var.F2;
         if (size == 1) {
-            if (((rr6) arrayList2.get(0)).b) {
+            if (((sr6) arrayList2.get(0)).b) {
                 i2 = 2131753918;
             } else {
                 i2 = 2131753933;
             }
-            return ue6.M0(i2, null);
+            return ve6.M0(i2, null);
         }
         int size2 = arrayList2.size();
         int i3 = 0;
@@ -164,19 +164,19 @@ public final class bk3 extends hh8 {
         while (i5 < size2) {
             Object obj = arrayList2.get(i5);
             i5++;
-            if (((rr6) obj).b) {
+            if (((sr6) obj).b) {
                 i3++;
             } else {
                 i4++;
             }
         }
         if (i3 == 0) {
-            return ue6.G(size, "ShareSendPhotos", new Object[0]);
+            return ve6.G(size, "ShareSendPhotos", new Object[0]);
         }
         if (i4 == 0) {
-            return ue6.G(size, "ShareSendVideos", new Object[0]);
+            return ve6.G(size, "ShareSendVideos", new Object[0]);
         }
-        return ue6.G(size, "ShareSendItems", new Object[0]);
+        return ve6.G(size, "ShareSendItems", new Object[0]);
     }
 
     @Override
@@ -193,7 +193,7 @@ public final class bk3 extends hh8 {
             while (i < size) {
                 Object obj = arrayList.get(i);
                 i++;
-                ((rr6) obj).a = charSequence;
+                ((sr6) obj).a = charSequence;
             }
         }
     }
@@ -214,7 +214,7 @@ public final class bk3 extends hh8 {
                     TLRPC.User X1 = messagesController.X1(l);
                     if (X1 != null) {
                         if (!X1.bot) {
-                            if (lgc.D(X1)) {
+                            if (ogc.D(X1)) {
                             }
                         }
                     }
@@ -226,11 +226,11 @@ public final class bk3 extends hh8 {
     }
 
     @Override
-    public final lq5 k(int i) {
+    public final mq5 k(int i) {
         ne0 ne0Var;
-        nja njaVar = this.b.I2;
-        if (njaVar != null) {
-            ne0Var = njaVar.f(i);
+        qja qjaVar = this.b.I2;
+        if (qjaVar != null) {
+            ne0Var = qjaVar.f(i);
         } else {
             ne0Var = null;
         }
@@ -260,7 +260,7 @@ public final class bk3 extends hh8 {
             while (i < size) {
                 Object obj = arrayList.get(i);
                 i++;
-                ((rr6) obj).a = charSequence;
+                ((sr6) obj).a = charSequence;
             }
         }
     }
@@ -271,7 +271,7 @@ public final class bk3 extends hh8 {
     }
 
     @Override
-    public final int D(int i, pjc pjcVar) {
+    public final int D(int i, sjc sjcVar) {
         return i;
     }
 }

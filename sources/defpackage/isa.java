@@ -1,49 +1,38 @@
 package defpackage;
+public final class isa implements Runnable {
+    public final byte a;
+    public final ksa b;
 
-import j$.util.Objects;
-import java.util.Locale;
-public final class isa {
-    public final long a;
-    public final long b;
-    public final int c;
-
-    public isa(long j, int i, long j2) {
-        boolean z;
-        if (j < j2) {
-            z = true;
-        } else {
-            z = false;
-        }
-        u1f.f(z);
-        this.a = j;
-        this.b = j2;
-        this.c = i;
+    public isa(ksa ksaVar, byte b) {
+        this.a = b;
+        this.b = ksaVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        ksa ksaVar = this.b;
+        switch (b) {
+            case 0:
+                ksaVar.W0 = false;
+                if (!ksaVar.Z0 && ksaVar.X0) {
+                    ksaVar.x(true);
+                    return;
+                }
+                return;
+            case 1:
+                ksaVar.W0 = false;
+                return;
+            case 2:
+                ksaVar.Z0 = false;
+                if (!ksaVar.W0 && ksaVar.X0) {
+                    ksaVar.x(true);
+                    return;
+                }
+                return;
+            default:
+                ksaVar.Z0 = false;
+                return;
         }
-        if (obj != null && isa.class == obj.getClass()) {
-            isa isaVar = (isa) obj;
-            if (this.a == isaVar.a && this.b == isaVar.b && this.c == isaVar.c) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b), Integer.valueOf(this.c));
-    }
-
-    public final String toString() {
-        String str = ghc.a;
-        Locale locale = Locale.US;
-        StringBuilder o = vo8.o(this.a, "Segment: startTimeMs=", ", endTimeMs=");
-        o.append(this.b);
-        o.append(", speedDivisor=");
-        o.append(this.c);
-        return o.toString();
     }
 }

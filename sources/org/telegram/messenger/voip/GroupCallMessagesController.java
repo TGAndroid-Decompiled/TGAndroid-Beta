@@ -112,13 +112,13 @@ public class GroupCallMessagesController extends bg0 {
                 if ((update2 instanceof TL_update.TL_updateGroupCallMessage) && (inputGroupCall = (tL_updateGroupCallMessage = (TL_update.TL_updateGroupCallMessage) update2).call) != null && inputGroupCall.id == j && (groupCallMessage2 = tL_updateGroupCallMessage.message) != null && bh3.n(groupCallMessage2.from_id) == j2) {
                     String str = j + "_" + tL_updateGroupCallMessage.message.id;
                     if (this.sentMessageIds.add(str)) {
-                        gl.e3(new nh4(this, str, (byte) 22), 60000L);
+                        gl.e3(new oh4(this, str, (byte) 22), 60000L);
                     }
                 }
             }
             getMessagesController().Y3(updates, false);
         }
-        gl.d3(new yc5(groupCallMessage, (byte) 0));
+        gl.d3(new zc5(groupCallMessage, (byte) 0));
     }
 
     public void lambda$pushMessageToList$7(long j) {
@@ -184,7 +184,7 @@ public class GroupCallMessagesController extends bg0 {
             if (this.sentMessageIds.contains(j + "_" + j2)) {
                 return;
             }
-            gl.d3(new xc5(this, j, new GroupCallMessage(this.currentAccount, n, j2, tL_updateGroupCallMessage.message.message), (byte) 0));
+            gl.d3(new yc5(this, j, new GroupCallMessage(this.currentAccount, n, j2, tL_updateGroupCallMessage.message.message), (byte) 0));
         }
     }
 
@@ -195,7 +195,7 @@ public class GroupCallMessagesController extends bg0 {
         VoIPService sharedInstance = VoIPService.getSharedInstance();
         if (sharedInstance != null && sharedInstance.getAccount() == this.currentAccount) {
             getSendMessagesHelper().getClass();
-            long D = kca.D();
+            long D = nca.D();
             if (sharedInstance.isConference()) {
                 ConferenceCall conferenceCall = sharedInstance.conference;
                 if (conferenceCall != null && (groupCall = conferenceCall.groupCall) != null && groupCall.id == j2) {
@@ -230,9 +230,9 @@ public class GroupCallMessagesController extends bg0 {
             GroupCallMessage groupCallMessage = new GroupCallMessage(this.currentAccount, j, D, tL_textWithEntities);
             groupCallMessage.setIsOut(true);
             lambda$processUpdate$2(j2, groupCallMessage);
-            yc5 yc5Var = new yc5(groupCallMessage, (byte) 1);
-            gl.e3(yc5Var, 1000L);
-            getConnectionsManager().sendRequest(sendgroupcallmessage3, new zc5(this, yc5Var, groupCallMessage, j2, j));
+            zc5 zc5Var = new zc5(groupCallMessage, (byte) 1);
+            gl.e3(zc5Var, 1000L);
+            getConnectionsManager().sendRequest(sendgroupcallmessage3, new ad5(this, zc5Var, groupCallMessage, j2, j));
             return true;
         }
         return false;

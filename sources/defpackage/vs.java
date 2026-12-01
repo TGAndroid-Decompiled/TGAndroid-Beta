@@ -3,7 +3,7 @@ package defpackage;
 import android.view.KeyEvent;
 import android.view.View;
 import org.telegram.ui.o;
-public final class vs implements mi8, gb9, k8 {
+public final class vs implements pi8, jb9, k8 {
     public final o a;
 
     public vs(o oVar) {

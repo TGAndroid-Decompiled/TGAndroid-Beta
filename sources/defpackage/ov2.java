@@ -30,7 +30,7 @@ public final class ov2 implements TextWatcher {
                 }
             }
         } catch (Exception e) {
-            zd4.g(e, true);
+            ae4.g(e, true);
         }
     }
 

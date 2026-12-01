@@ -1,39 +1,33 @@
 package defpackage;
-public enum a0c extends s1c {
+public enum a0c extends v1c {
     public a0c() {
-        super("ScriptDataDoubleEscapedDashDash", 30);
+        super("ScriptDataDoubleEscaped", 28);
     }
 
     @Override
-    public final void c(czb czbVar, wk1 wk1Var) {
-        char d = wk1Var.d();
-        xzb xzbVar = s1c.S;
-        if (d != 0) {
-            if (d != '-') {
-                if (d != '<') {
-                    if (d != '>') {
-                        if (d != 65535) {
-                            czbVar.f(d);
-                            czbVar.c = xzbVar;
-                            return;
-                        }
-                        czbVar.l(this);
-                        czbVar.c = s1c.a;
+    public final void c(fzb fzbVar, wk1 wk1Var) {
+        char i = wk1Var.i();
+        if (i != 0) {
+            if (i != '-') {
+                if (i != '<') {
+                    if (i != 65535) {
+                        fzbVar.h(wk1Var.g('-', '<', 0));
                         return;
                     }
-                    czbVar.f(d);
-                    czbVar.c = s1c.f;
+                    fzbVar.l(this);
+                    fzbVar.c = v1c.a;
                     return;
                 }
-                czbVar.f(d);
-                czbVar.c = s1c.V;
+                fzbVar.f(i);
+                fzbVar.a(v1c.V);
                 return;
             }
-            czbVar.f(d);
+            fzbVar.f(i);
+            fzbVar.a(v1c.T);
             return;
         }
-        czbVar.m(this);
-        czbVar.f((char) 65533);
-        czbVar.c = xzbVar;
+        fzbVar.m(this);
+        wk1Var.a();
+        fzbVar.f((char) 65533);
     }
 }

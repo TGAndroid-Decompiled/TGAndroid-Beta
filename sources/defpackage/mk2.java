@@ -1,13 +1,13 @@
 package defpackage;
-public final class mk2 implements qx9 {
-    public final qx9 a;
+public final class mk2 implements tx9 {
+    public final tx9 a;
     public final boolean b;
     public boolean c;
     public final nk2 d;
 
-    public mk2(nk2 nk2Var, qx9 qx9Var, boolean z) {
+    public mk2(nk2 nk2Var, tx9 tx9Var, boolean z) {
         this.d = nk2Var;
-        this.a = qx9Var;
+        this.a = tx9Var;
         this.b = z;
     }
 
@@ -62,10 +62,10 @@ public final class mk2 implements qx9 {
         if (p == -5) {
             long j = nk2Var.n;
             long j2 = nk2Var.r;
-            jq4 jq4Var = (jq4) jl4Var.c;
-            jq4Var.getClass();
-            int i2 = jq4Var.S;
-            int i3 = jq4Var.R;
+            kq4 kq4Var = (kq4) jl4Var.c;
+            kq4Var.getClass();
+            int i2 = kq4Var.S;
+            int i3 = kq4Var.R;
             if (i3 != 0 || i2 != 0) {
                 if (j != 0) {
                     i3 = 0;
@@ -73,10 +73,10 @@ public final class mk2 implements qx9 {
                 if (j2 != Long.MIN_VALUE) {
                     i2 = 0;
                 }
-                iq4 a = jq4Var.a();
+                jq4 a = kq4Var.a();
                 a.Q = i3;
                 a.R = i2;
-                jl4Var.c = new jq4(a);
+                jl4Var.c = new kq4(a);
             }
             return -5;
         }

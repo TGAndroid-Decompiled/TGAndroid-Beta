@@ -7,7 +7,7 @@ import android.widget.ImageView;
 import java.util.ArrayList;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
-public final class qj3 extends hr9 {
+public final class qj3 extends kr9 {
     public boolean T;
     public xk3 U;
     public final rk3 V;
@@ -64,7 +64,7 @@ public final class qj3 extends hr9 {
     public final void e(boolean z) {
         int i;
         float f;
-        j15 j15Var;
+        k15 k15Var;
         int i2;
         yk3 yk3Var = this.a0;
         yk3Var.E = true;
@@ -73,9 +73,9 @@ public final class qj3 extends hr9 {
         xk3 xk3Var = yk3Var.f0[0];
         this.U = xk3Var;
         if (xk3Var.G == null) {
-            xk3Var.G = new qb9(this.W, null);
-            j15Var = ((e) yk3Var).glassEngine;
-            j15Var.b(this.U.G);
+            xk3Var.G = new tb9(this.W, null);
+            k15Var = ((e) yk3Var).glassEngine;
+            k15Var.b(this.U.G);
             this.U.G.setLayoutManager(new pj3(this, this.U));
             xk3 xk3Var2 = this.U;
             int i3 = this.U.s;
@@ -98,7 +98,7 @@ public final class qj3 extends hr9 {
             } else {
                 i = 0;
             }
-            vc9 M = this.U.a.M(i, false);
+            yc9 M = this.U.a.M(i, false);
             if (M != null && M.a.getTop() >= this.U.a.getPaddingTop()) {
                 f = 0.0f;
             } else {
@@ -194,7 +194,7 @@ public final class qj3 extends hr9 {
         }
         if (yk3Var.Y2 != 0 || yk3Var.a3 != 0) {
             Paint paint = yk3Var.h1;
-            int i = zsb.d6;
+            int i = ctb.d6;
             paint.setColor(yn2.f(f, yk3Var.getThemedColor(i), yk3Var.getThemedColor(i)));
         }
         xk3 xk3Var = this.U;

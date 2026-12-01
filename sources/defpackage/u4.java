@@ -19,7 +19,7 @@ public abstract class u4 {
         }
         String type = serializableExtra.getType();
         type.getClass();
-        return bje.a(serializableExtra.getMessage(), type);
+        return eje.a(serializableExtra.getMessage(), type);
     }
 
     public static h23 b(String str, Intent intent) {
@@ -29,10 +29,10 @@ public abstract class u4 {
         }
         Bundle data = createCredentialResponse.getData();
         data.getClass();
-        return qke.a(str, data);
+        return tke.a(str, data);
     }
 
-    public static mx4 c(Intent intent) {
+    public static nx4 c(Intent intent) {
         intent.getClass();
         GetCredentialException serializableExtra = intent.getSerializableExtra("android.service.credentials.extra.GET_CREDENTIAL_EXCEPTION", GetCredentialException.class);
         if (serializableExtra == null) {
@@ -40,10 +40,10 @@ public abstract class u4 {
         }
         String type = serializableExtra.getType();
         type.getClass();
-        return bje.b(serializableExtra.getMessage(), type);
+        return eje.b(serializableExtra.getMessage(), type);
     }
 
-    public static px4 d(Intent intent) {
+    public static qx4 d(Intent intent) {
         intent.getClass();
         GetCredentialResponse getCredentialResponse = (GetCredentialResponse) intent.getParcelableExtra("android.service.credentials.extra.GET_CREDENTIAL_RESPONSE", GetCredentialResponse.class);
         if (getCredentialResponse == null) {
@@ -55,7 +55,7 @@ public abstract class u4 {
         type.getClass();
         Bundle data = credential.getData();
         data.getClass();
-        return new px4(hle.a(type, data));
+        return new qx4(kle.a(type, data));
     }
 
     public static AccessibilityNodeInfo.AccessibilityAction e() {

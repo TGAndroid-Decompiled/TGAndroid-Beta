@@ -1,6 +1,10 @@
 package defpackage;
+public interface wz7 {
+    void a();
 
-import java.util.ArrayList;
-public final class wz7 {
-    public ArrayList a;
+    void s(h11 h11Var);
+
+    jb8 w();
+
+    void z();
 }

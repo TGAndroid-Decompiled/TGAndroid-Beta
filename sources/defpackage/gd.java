@@ -5,18 +5,18 @@ import android.graphics.ColorFilter;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import java.util.HashSet;
-public final class gd extends Drawable implements ssb {
-    public final r69 a;
+public final class gd extends Drawable implements vsb {
+    public final u69 a;
     public final GradientDrawable b;
     public final int c;
     public final int d;
-    public final vsb e;
+    public final ysb e;
 
-    public gd(r69 r69Var, int i, int i2, int i3, vsb vsbVar) {
-        this.a = r69Var;
+    public gd(u69 u69Var, int i, int i2, int i3, ysb ysbVar) {
+        this.a = u69Var;
         this.c = i2;
         this.d = i3;
-        this.e = vsbVar;
+        this.e = ysbVar;
         GradientDrawable gradientDrawable = new GradientDrawable();
         this.b = gradientDrawable;
         gradientDrawable.setColor(i);
@@ -25,11 +25,11 @@ public final class gd extends Drawable implements ssb {
 
     @Override
     public final void draw(Canvas canvas) {
-        r69 r69Var = this.a;
-        int width = r69Var.getWidth();
+        u69 u69Var = this.a;
+        int width = u69Var.getWidth();
         int i = this.c;
         GradientDrawable gradientDrawable = this.b;
-        gradientDrawable.setBounds((int) ((width - i) / 2.0f), (int) ((r69Var.getHeight() - i) / 2.0f), (int) ((r69Var.getWidth() + i) / 2.0f), (int) ((r69Var.getHeight() + i) / 2.0f));
+        gradientDrawable.setBounds((int) ((width - i) / 2.0f), (int) ((u69Var.getHeight() - i) / 2.0f), (int) ((u69Var.getWidth() + i) / 2.0f), (int) ((u69Var.getHeight() + i) / 2.0f));
         gradientDrawable.draw(canvas);
     }
 
@@ -52,7 +52,7 @@ public final class gd extends Drawable implements ssb {
     public final void updateColors() {
         int i = this.d;
         if (i >= 0) {
-            this.b.setColor(zsb.v0(i, this.e));
+            this.b.setColor(ctb.v0(i, this.e));
             invalidateSelf();
         }
     }

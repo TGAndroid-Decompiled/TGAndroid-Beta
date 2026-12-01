@@ -1,16 +1,30 @@
 package defpackage;
 
-import android.content.Context;
-public final class onc extends b86 {
-    public final rg2 r;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+public final class onc extends AnimatorListenerAdapter {
+    public boolean a;
+    public final View b;
+    public final float c;
+    public final xnc d;
 
-    public onc(rg2 rg2Var, Context context) {
-        super(context);
-        this.r = rg2Var;
+    public onc(xnc xncVar, View view, float f) {
+        this.d = xncVar;
+        this.b = view;
+        this.c = f;
     }
 
     @Override
-    public final void g(android.view.View r6, defpackage.qc9 r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.onc.g(android.view.View, qc9):void");
+    public final void onAnimationCancel(Animator animator) {
+        super.onAnimationCancel(animator);
+        this.a = true;
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        if (!this.a) {
+            this.d.F(this.b, this.c);
+        }
     }
 }

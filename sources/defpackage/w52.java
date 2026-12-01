@@ -26,13 +26,13 @@ public final class w52 implements su2 {
                 ArrayList arrayList = (ArrayList) obj2;
                 View view = (View) obj;
                 boolean z3 = ChatAttachAlertPhotoLayout.J1;
-                if (view instanceof jc8) {
-                    jc8 jc8Var = (jc8) view;
-                    rr6 photoEntry = jc8Var.getPhotoEntry();
+                if (view instanceof mc8) {
+                    mc8 mc8Var = (mc8) view;
+                    sr6 photoEntry = mc8Var.getPhotoEntry();
                     if (photoEntry != null && arrayList.contains(Integer.valueOf(photoEntry.C)) && z2) {
                         z = true;
                     }
-                    jc8Var.setHasSpoiler(z);
+                    mc8Var.setHasSpoiler(z);
                     return;
                 }
                 return;
@@ -40,13 +40,13 @@ public final class w52 implements su2 {
                 ArrayList arrayList2 = (ArrayList) obj2;
                 View view2 = (View) obj;
                 boolean z4 = ChatAttachAlertPhotoLayout.J1;
-                if (view2 instanceof jc8) {
-                    jc8 jc8Var2 = (jc8) view2;
-                    rr6 photoEntry2 = jc8Var2.getPhotoEntry();
+                if (view2 instanceof mc8) {
+                    mc8 mc8Var2 = (mc8) view2;
+                    sr6 photoEntry2 = mc8Var2.getPhotoEntry();
                     if (photoEntry2 != null && arrayList2.contains(Integer.valueOf(photoEntry2.C)) && z2) {
                         z = true;
                     }
-                    jc8Var2.setHighQuality(z);
+                    mc8Var2.setHighQuality(z);
                     return;
                 }
                 return;

@@ -1,38 +1,21 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class zz9 implements h0a {
-    public final lv2 a;
-
-    public zz9(lv2 lv2Var) {
-        this.a = lv2Var;
-    }
-
+import android.app.Activity;
+import android.content.Intent;
+import android.os.Build;
+import android.os.Bundle;
+import org.telegram.messenger.GoogleVoiceClientService;
+public abstract class zz9 extends Activity {
     @Override
-    public final boolean F1(int i) {
-        return true;
-    }
-
-    @Override
-    public final fl6 G0() {
-        return null;
-    }
-
-    @Override
-    public final fl6 e1() {
-        return null;
-    }
-
-    @Override
-    public final void o(int i) {
-        lv2 lv2Var = this.a;
-        lv2Var.f();
-        if (i != 0) {
-            lv2Var.F();
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        Intent intent = new Intent(this, GoogleVoiceClientService.class);
+        intent.putExtra("SearchActionVerificationClientExtraIntent", getIntent());
+        if (Build.VERSION.SDK_INT >= 26) {
+            startForegroundService(intent);
+        } else {
+            startService(intent);
         }
-    }
-
-    @Override
-    public final void a2(ArrayList arrayList) {
+        finish();
     }
 }

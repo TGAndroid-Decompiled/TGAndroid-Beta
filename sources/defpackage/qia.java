@@ -1,133 +1,92 @@
 package defpackage;
 
-import android.graphics.Typeface;
 import android.view.View;
-public final class qia extends gb {
-    public final ria x;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicReference;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.a;
+public final class qia implements jr7 {
+    public final TLRPC.Dialog a;
+    public final AtomicReference b;
+    public final View c;
+    public final ija d;
 
-    public qia(ria riaVar, ria riaVar2) {
-        super(riaVar2);
-        this.x = riaVar;
+    public qia(ija ijaVar, TLRPC.Dialog dialog, AtomicReference atomicReference, View view) {
+        this.d = ijaVar;
+        this.a = dialog;
+        this.b = atomicReference;
+        this.c = view;
     }
 
     @Override
-    public final boolean b() {
-        fja fjaVar = this.x.w0;
-        if (!fjaVar.I && fjaVar.P1) {
-            return !fjaVar.j1.o();
-        }
-        return false;
-    }
-
-    @Override
-    public final void e(float f, float f2, boolean z) {
-        ria riaVar = this.x;
-        fja fjaVar = riaVar.w0;
-        int i = fja.P2;
-        for (int i2 = 0; i2 < fjaVar.b.getChildCount(); i2++) {
-            View childAt = fjaVar.b.getChildAt(i2);
-            if (childAt != fjaVar.m1 && childAt != fjaVar.r1 && childAt != fjaVar.J1[1] && childAt != fjaVar.t1 && childAt != fjaVar.i1 && childAt != fjaVar.T1 && childAt != fjaVar.l1) {
-                childAt.setTranslationY(f);
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        boolean z;
+        float f;
+        ija ijaVar = this.d;
+        tb9 tb9Var = ijaVar.v1;
+        gja gjaVar = ijaVar.C1;
+        a aVar = ijaVar.q2;
+        long longValue = ((Long) objArr[0]).longValue();
+        TLRPC.Dialog dialog = this.a;
+        if (longValue == (-dialog.id)) {
+            ArrayList arrayList = gjaVar.f;
+            AtomicReference atomicReference = this.b;
+            if ((arrayList == null && fg7.s1(ijaVar.a).h4.l(-dialog.id) != null) || atomicReference.get() == null) {
+                z = true;
+            } else {
+                z = false;
             }
-        }
-        fia fiaVar = fjaVar.w1;
-        fjaVar.k2 = f;
-        int i3 = riaVar.r0;
-        if (i3 != -1) {
-            if (!z) {
-                f2 = 1.0f - f2;
-            }
-            float f3 = 1.0f - f2;
-            int i4 = riaVar.s0;
-            fjaVar.g2 = (int) ((i4 * f2) + (i3 * f3));
-            float f4 = ((i3 - i4) * f3) + f;
-            fiaVar.setTranslationY(f4);
+            gjaVar.f = fg7.s1(ijaVar.a).h4.l(-dialog.id);
+            gjaVar.d = ogc.w(fg7.s1(ijaVar.a).X1(Long.valueOf(dialog.id)));
+            gjaVar.e = ogc.x(fg7.s1(ijaVar.a).X1(Long.valueOf(dialog.id)));
             if (z) {
-                fjaVar.x1.setTranslationY(f4);
-            } else {
-                fjaVar.x1.setTranslationY(f4 + fjaVar.w1.getPaddingTop());
+                gjaVar.f();
             }
-        } else {
-            int i5 = riaVar.t0;
-            if (i5 != -1) {
-                float f5 = 1.0f - f2;
-                int i6 = riaVar.u0;
-                fjaVar.g2 = (int) ((i6 * f2) + (i5 * f5));
-                if (!z) {
-                    f5 = f2;
-                }
-                if (z) {
-                    fiaVar.setTranslationY(f - ((i5 - i6) * f2));
+            if (gjaVar.f != null) {
+                nr7.f(ijaVar.a).n(this, nr7.t5);
+            }
+            if (z) {
+                tb9Var.setVisibility(0);
+                tb9Var.setAlpha(0.0f);
+                aVar.setVisibility(0);
+                aVar.setAlpha(0.0f);
+                if (ogc.w(fg7.s1(ijaVar.a).X1(Long.valueOf(dialog.id)))) {
+                    aVar.setTitle(bh3.t(fg7.s1(ijaVar.a).X1(Long.valueOf(dialog.id))));
+                    aVar.setSubtitle(ve6.M0(2131745389, null));
+                } else if (ae2.o0(ijaVar.a, dialog.id)) {
+                    int i3 = ijaVar.a;
+                    aVar.setTitle(rq4.j(i3, fg7.s1(i3).M0(Long.valueOf(-dialog.id)), false));
+                    aVar.setSubtitle(ve6.M0(2131745389, null));
                 } else {
-                    fiaVar.setTranslationY(((i6 - i5) * f5) + f);
+                    aVar.setTitle(fg7.s1(ijaVar.a).M0(Long.valueOf(-dialog.id)).title);
+                    aVar.setSubtitle(ve6.M0(2131745369, null));
+                }
+                ijaVar.D2 = ijaVar.C2;
+                tua tuaVar = ijaVar.s2;
+                if (tuaVar != null) {
+                    tuaVar.d();
+                }
+                int[] iArr = new int[2];
+                tua tuaVar2 = new tua(new wm4(0.0f));
+                uua uuaVar = new uua(1000.0f);
+                ov1 ov1Var = ijaVar.W1;
+                if (ov1Var != null && ov1Var.b) {
+                    f = 10.0f;
+                } else {
+                    f = 800.0f;
+                }
+                uuaVar.b(f);
+                uuaVar.a(1.0f);
+                tuaVar2.m = uuaVar;
+                ijaVar.s2 = tuaVar2;
+                tuaVar2.b(new aia(this, this.c, iArr, (byte) 1));
+                ijaVar.s2.a(new tw0(this, (byte) 12));
+                ijaVar.s2.h();
+                if (atomicReference.get() != null) {
+                    gl.r((Runnable) atomicReference.get());
+                    atomicReference.set(null);
                 }
             }
         }
-        fjaVar.w1.setTopGlowOffset((int) (fjaVar.g2 + fjaVar.k2));
-        fjaVar.h1.setTranslationY(fjaVar.g2 + fjaVar.k2);
-        fjaVar.H1.setTranslationY(fjaVar.g2 + fjaVar.k2);
-        fjaVar.i1.invalidate();
-        fjaVar.D0 = fjaVar.k2;
-        fjaVar.c.invalidate();
-        fjaVar.O0();
-        riaVar.invalidate();
-    }
-
-    @Override
-    public final void f() {
-        fja fjaVar = this.x.w0;
-        kia kiaVar = fjaVar.j1;
-        if (kiaVar == null || !kiaVar.o()) {
-            Typeface typeface = gl.a;
-        }
-        fjaVar.i2 = false;
-        int i = fjaVar.g2;
-        fjaVar.h2 = i;
-        fjaVar.w1.setTopGlowOffset(i);
-        fjaVar.h1.setTranslationY(fjaVar.g2);
-        fjaVar.H1.setTranslationY(fjaVar.g2);
-        fjaVar.w1.setTranslationY(0.0f);
-        fjaVar.x1.setTranslationY(0.0f);
-        fjaVar.O0();
-    }
-
-    @Override
-    public final void g(boolean z) {
-        ria riaVar = this.x;
-        fja fjaVar = riaVar.w0;
-        int i = fjaVar.h2;
-        int i2 = fjaVar.g2;
-        if (i != i2) {
-            riaVar.r0 = i;
-            riaVar.s0 = i2;
-            fjaVar.i2 = true;
-            fjaVar.g2 = i;
-            i2 = i;
-        } else {
-            riaVar.r0 = -1;
-            i = -1;
-        }
-        int i3 = riaVar.p0;
-        int i4 = riaVar.q0;
-        if (i3 != i4) {
-            riaVar.t0 = 0;
-            riaVar.u0 = 0;
-            fjaVar.i2 = true;
-            int i5 = i3 - i4;
-            if (!z) {
-                riaVar.u0 = 0 - i5;
-                i = riaVar.s0;
-            } else {
-                riaVar.u0 = i5;
-            }
-            fjaVar.g2 = i;
-            i2 = i;
-        } else {
-            riaVar.t0 = -1;
-        }
-        fjaVar.w1.setTopGlowOffset((int) (fjaVar.k2 + i2));
-        fjaVar.h1.setTranslationY(fjaVar.k2 + fjaVar.g2);
-        fjaVar.H1.setTranslationY(fjaVar.k2 + fjaVar.g2);
-        riaVar.invalidate();
     }
 }

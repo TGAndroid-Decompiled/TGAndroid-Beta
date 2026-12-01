@@ -30,17 +30,17 @@ public final class j71 extends ka {
     }
 
     @Override
-    public final boolean D(vc9 vc9Var) {
+    public final boolean D(yc9 yc9Var) {
         int i;
         switch (this.d) {
             case 0:
                 l71 l71Var = (l71) this.f;
-                if (vc9Var.b() != l71Var.K && (((i = vc9Var.f) != 2 || l71Var.H <= 0 || l71Var.L) && i != 5 && i != 7 && i != 11)) {
+                if (yc9Var.b() != l71Var.K && (((i = yc9Var.f) != 2 || l71Var.H <= 0 || l71Var.L) && i != 5 && i != 7 && i != 11)) {
                     return false;
                 }
                 return true;
             default:
-                int i2 = vc9Var.f;
+                int i2 = yc9Var.f;
                 if (i2 == 0 || i2 == 4) {
                     return false;
                 }
@@ -70,17 +70,17 @@ public final class j71 extends ka {
             default:
                 ArrayList arrayList = ((NotificationsCustomSettingsActivity) eVar).J;
                 if (i >= 0 && i < arrayList.size()) {
-                    return ((ut7) arrayList.get(i)).a;
+                    return ((xt7) arrayList.get(i)).a;
                 }
                 return 5;
         }
     }
 
     @Override
-    public final void t(vc9 vc9Var, int i) {
+    public final void t(yc9 yc9Var, int i) {
         int i2;
         String str;
-        spb spbVar;
+        vpb vpbVar;
         float f;
         float f2;
         boolean z;
@@ -97,8 +97,8 @@ public final class j71 extends ka {
                 l71 l71Var = (l71) eVar;
                 ArrayList arrayList = l71Var.g0;
                 h71 h71Var = (h71) arrayList.get(i);
-                int i3 = vc9Var.f;
-                View view = vc9Var.a;
+                int i3 = yc9Var.f;
+                View view = yc9Var.a;
                 if (i3 != 0) {
                     if (i3 != 1) {
                         if (i3 != 2) {
@@ -155,7 +155,7 @@ public final class j71 extends ka {
                                             }
                                             SpannableString spannableString = new SpannableString(format);
                                             spannableString.setSpan(new RelativeSizeSpan(0.834f), 0, spannableString.length(), 33);
-                                            spannableString.setSpan(new zcc(gl.o()), 0, spannableString.length(), 33);
+                                            spannableString.setSpan(new cdc(gl.o()), 0, spannableString.length(), 33);
                                             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str2);
                                             spannableStringBuilder.append((CharSequence) "  ");
                                             spannableStringBuilder.append((CharSequence) spannableString);
@@ -167,7 +167,7 @@ public final class j71 extends ka {
                                             }
                                             vh2Var.e(spannableStringBuilder, j0, z5, z2, false);
                                             int i8 = h71Var.h;
-                                            int i9 = zsb.k7;
+                                            int i9 = ctb.k7;
                                             qh2 qh2Var = vh2Var.r;
                                             if (qh2Var != null) {
                                                 qh2Var.b(i8, i8, i9);
@@ -189,58 +189,58 @@ public final class j71 extends ka {
                                             return;
                                     }
                                 }
-                                spb spbVar2 = (spb) view;
+                                vpb vpbVar2 = (vpb) view;
                                 i61 i61Var = l71Var.getMessagesController().i4;
                                 int i10 = h71Var.c;
                                 int size = i61Var.d(((h71) arrayList.get(i)).c).size();
                                 if (size > 0) {
-                                    str = ue6.G(size, "ExceptionShort", Integer.valueOf(size));
+                                    str = ve6.G(size, "ExceptionShort", Integer.valueOf(size));
                                 } else {
                                     str = null;
                                 }
                                 String f4 = i61.f(i61Var.c(i10));
                                 if (((h71) arrayList.get(i)).c == 0) {
-                                    spbVar = spbVar2;
-                                    spbVar.r(ue6.M0(2131746474, null), f4, true, 2131232157, -11565578, -13276952, true);
+                                    vpbVar = vpbVar2;
+                                    vpbVar.r(ve6.M0(2131746474, null), f4, true, 2131232157, -11565578, -13276952, true);
                                 } else {
-                                    spbVar = spbVar2;
+                                    vpbVar = vpbVar2;
                                     if (((h71) arrayList.get(i)).c == 1) {
-                                        spbVar.r(ue6.M0(2131749203, null), f4, true, 2131232156, -11154873, -14175180, true);
+                                        vpbVar.r(ve6.M0(2131749203, null), f4, true, 2131232156, -11154873, -14175180, true);
                                     } else if (((h71) arrayList.get(i)).c == 2) {
-                                        spbVar.r(ue6.M0(2131752623, null), f4, true, 2131232155, -1007845, -1996271, true);
+                                        vpbVar.r(ve6.M0(2131752623, null), f4, true, 2131232155, -1007845, -1996271, true);
                                     } else if (((h71) arrayList.get(i)).c == 3) {
-                                        spbVar.r(ue6.M0(2131752619, null), f4, false, 2131232162, -765355, -2148011, false);
+                                        vpbVar.r(ve6.M0(2131752619, null), f4, false, 2131232162, -765355, -2148011, false);
                                     }
                                 }
-                                spbVar.setSubtitle(str);
+                                vpbVar.setSubtitle(str);
                                 return;
                             }
-                            li5 li5Var = (li5) view;
-                            li5Var.setText(((h71) arrayList.get(i)).d);
+                            mi5 mi5Var = (mi5) view;
+                            mi5Var.setText(((h71) arrayList.get(i)).d);
                             ((h71) arrayList.get(i)).getClass();
-                            li5Var.setTopMargin(15);
+                            mi5Var.setTopMargin(15);
                             ((h71) arrayList.get(i)).getClass();
-                            li5Var.setBottomMargin(0);
+                            mi5Var.setBottomMargin(0);
                             return;
                         }
-                        final cab cabVar = (cab) view;
+                        final fab fabVar = (fab) view;
                         boolean z6 = l71Var.L;
                         long j4 = l71Var.e;
                         long j5 = l71Var.H;
                         long j6 = l71Var.J;
                         long j7 = l71Var.I;
-                        wj4 wj4Var = cabVar.J;
-                        View view2 = cabVar.x;
-                        TextView textView = cabVar.n;
-                        TextView textView2 = cabVar.h;
-                        TextView textView3 = cabVar.w;
-                        qrb qrbVar = cabVar.E;
-                        cabVar.e = z6;
-                        TextView textView4 = cabVar.r;
-                        textView4.setText(ue6.a0("TotalDeviceFreeSize", null, 2131743620, gl.j0(j6, false, false)));
-                        TextView textView5 = cabVar.s;
+                        wj4 wj4Var = fabVar.J;
+                        View view2 = fabVar.x;
+                        TextView textView = fabVar.n;
+                        TextView textView2 = fabVar.h;
+                        TextView textView3 = fabVar.w;
+                        trb trbVar = fabVar.E;
+                        fabVar.e = z6;
+                        TextView textView4 = fabVar.r;
+                        textView4.setText(ve6.a0("TotalDeviceFreeSize", null, 2131743620, gl.j0(j6, false, false)));
+                        TextView textView5 = fabVar.s;
                         long j8 = j7 - j6;
-                        textView5.setText(ue6.a0("TotalDeviceSize", null, 2131743619, gl.j0(j8, false, false)));
+                        textView5.setText(ve6.a0("TotalDeviceSize", null, 2131743619, gl.j0(j8, false, false)));
                         if (z6) {
                             textView3.setVisibility(0);
                             textView2.setVisibility(8);
@@ -248,9 +248,9 @@ public final class j71 extends ka {
                             textView5.setVisibility(8);
                             textView.setVisibility(8);
                             view2.setVisibility(8);
-                            qrbVar.setVisibility(8);
-                            cabVar.F = 0.0f;
-                            cabVar.G = 0.0f;
+                            trbVar.setVisibility(8);
+                            fabVar.F = 0.0f;
+                            fabVar.G = 0.0f;
                             if (wj4Var != null) {
                                 wj4Var.e(textView3);
                             }
@@ -262,161 +262,161 @@ public final class j71 extends ka {
                             if (j5 > 0) {
                                 i2 = 0;
                                 view2.setVisibility(0);
-                                qrbVar.setVisibility(0);
+                                trbVar.setVisibility(0);
                                 textView2.setVisibility(0);
                                 textView.setVisibility(8);
-                                qrbVar.c(ue6.M0(2131752004, null), gl.j0(j5, false, false), false, true);
-                                textView2.setText(ue6.a0("TelegramCacheSize", null, 2131743891, gl.j0(j5 + j4, false, false)));
+                                trbVar.c(ve6.M0(2131752004, null), gl.j0(j5, false, false), false, true);
+                                textView2.setText(ve6.a0("TelegramCacheSize", null, 2131743891, gl.j0(j5 + j4, false, false)));
                             } else {
                                 i2 = 0;
                                 textView2.setVisibility(8);
                                 textView.setVisibility(0);
-                                textView.setText(ue6.a0("LocalDatabaseSize", null, 2131748515, gl.j0(j4, false, false)));
+                                textView.setText(ve6.a0("LocalDatabaseSize", null, 2131748515, gl.j0(j4, false, false)));
                                 view2.setVisibility(8);
-                                qrbVar.setVisibility(8);
+                                trbVar.setVisibility(8);
                             }
                             textView4.setVisibility(i2);
                             textView5.setVisibility(i2);
                             float f5 = (float) j7;
                             float f6 = ((float) (j5 + j4)) / f5;
                             float f7 = ((float) j8) / f5;
-                            if (cabVar.F != f6) {
-                                ValueAnimator valueAnimator = cabVar.H;
+                            if (fabVar.F != f6) {
+                                ValueAnimator valueAnimator = fabVar.H;
                                 if (valueAnimator != null) {
                                     valueAnimator.cancel();
                                 }
-                                ValueAnimator ofFloat = ValueAnimator.ofFloat(cabVar.F, f6);
-                                cabVar.H = ofFloat;
+                                ValueAnimator ofFloat = ValueAnimator.ofFloat(fabVar.F, f6);
+                                fabVar.H = ofFloat;
                                 ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
                                     @Override
                                     public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
                                         byte b2 = r2;
-                                        cab cabVar2 = cabVar;
-                                        cabVar2.getClass();
+                                        fab fabVar2 = fabVar;
+                                        fabVar2.getClass();
                                         switch (b2) {
                                             case 0:
-                                                cabVar2.F = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                                                cabVar2.invalidate();
+                                                fabVar2.F = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                                                fabVar2.invalidate();
                                                 return;
                                             default:
-                                                cabVar2.G = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                                                cabVar2.invalidate();
+                                                fabVar2.G = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                                                fabVar2.invalidate();
                                                 return;
                                         }
                                     }
                                 });
-                                cabVar.H.start();
+                                fabVar.H.start();
                             }
-                            if (cabVar.G != f7) {
-                                ValueAnimator valueAnimator2 = cabVar.I;
+                            if (fabVar.G != f7) {
+                                ValueAnimator valueAnimator2 = fabVar.I;
                                 if (valueAnimator2 != null) {
                                     valueAnimator2.cancel();
                                 }
-                                ValueAnimator ofFloat2 = ValueAnimator.ofFloat(cabVar.G, f7);
-                                cabVar.I = ofFloat2;
+                                ValueAnimator ofFloat2 = ValueAnimator.ofFloat(fabVar.G, f7);
+                                fabVar.I = ofFloat2;
                                 ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
                                     @Override
                                     public final void onAnimationUpdate(ValueAnimator valueAnimator22) {
                                         byte b2 = r2;
-                                        cab cabVar2 = cabVar;
-                                        cabVar2.getClass();
+                                        fab fabVar2 = fabVar;
+                                        fabVar2.getClass();
                                         switch (b2) {
                                             case 0:
-                                                cabVar2.F = ((Float) valueAnimator22.getAnimatedValue()).floatValue();
-                                                cabVar2.invalidate();
+                                                fabVar2.F = ((Float) valueAnimator22.getAnimatedValue()).floatValue();
+                                                fabVar2.invalidate();
                                                 return;
                                             default:
-                                                cabVar2.G = ((Float) valueAnimator22.getAnimatedValue()).floatValue();
-                                                cabVar2.invalidate();
+                                                fabVar2.G = ((Float) valueAnimator22.getAnimatedValue()).floatValue();
+                                                fabVar2.invalidate();
                                                 return;
                                         }
                                     }
                                 });
-                                cabVar.I.start();
+                                fabVar.I.start();
                             }
                         }
-                        xtb.X(qrbVar.getTextView(), zsb.G6, null);
-                        cabVar.requestLayout();
+                        aub.X(trbVar.getTextView(), ctb.G6, null);
+                        fabVar.requestLayout();
                         return;
                     }
-                    ((iqb) view).setText(gl.T2(h71Var.e));
+                    ((lqb) view).setText(gl.T2(h71Var.e));
                     return;
                 }
-                qrb qrbVar2 = (qrb) view;
+                trb trbVar2 = (trb) view;
                 if (i == l71Var.K) {
-                    qrbVar2.c(ue6.M0(2131748180, null), null, false, false);
+                    trbVar2.c(ve6.M0(2131748180, null), null, false, false);
                     return;
                 }
                 return;
             default:
                 ArrayList arrayList2 = ((NotificationsCustomSettingsActivity) eVar).J;
                 if (i >= 0 && i < arrayList2.size()) {
-                    ut7 ut7Var = (ut7) arrayList2.get(i);
+                    xt7 xt7Var = (xt7) arrayList2.get(i);
                     int i11 = i + 1;
-                    if (i11 < arrayList2.size() && ((ut7) arrayList2.get(i11)).a != 4) {
+                    if (i11 < arrayList2.size() && ((xt7) arrayList2.get(i11)).a != 4) {
                         z3 = true;
                     } else {
                         z3 = false;
                     }
-                    int i12 = vc9Var.f;
-                    View view3 = vc9Var.a;
+                    int i12 = yc9Var.f;
+                    View view3 = yc9Var.a;
                     switch (i12) {
                         case 0:
-                            ((li5) view3).setText(ut7Var.e);
+                            ((mi5) view3).setText(xt7Var.e);
                             return;
                         case 1:
-                            ((wpb) view3).f(String.valueOf(ut7Var.e), ut7Var.i, z3);
+                            ((zpb) view3).f(String.valueOf(xt7Var.e), xt7Var.i, z3);
                             return;
                         case 2:
-                            ((vfc) view3).f(ut7Var.g, null, z3);
+                            ((yfc) view3).f(xt7Var.g, null, z3);
                             return;
                         case 3:
-                            ((ypb) view3).b(ut7Var.h, String.valueOf(ut7Var.e), z3);
+                            ((bqb) view3).b(xt7Var.h, String.valueOf(xt7Var.e), z3);
                             return;
                         case 4:
-                            iqb iqbVar = (iqb) view3;
-                            if (ut7Var.e == null) {
-                                iqbVar.setFixedSize(12);
-                                iqbVar.setText(null);
+                            lqb lqbVar = (lqb) view3;
+                            if (xt7Var.e == null) {
+                                lqbVar.setFixedSize(12);
+                                lqbVar.setText(null);
                                 return;
                             }
-                            iqbVar.setFixedSize(0);
-                            iqbVar.setText(ut7Var.e);
+                            lqbVar.setFixedSize(0);
+                            lqbVar.setText(xt7Var.e);
                             return;
                         case 5:
-                            ((qrb) view3).c(ut7Var.e, ut7Var.f, false, z3);
+                            ((trb) view3).c(xt7Var.e, xt7Var.f, false, z3);
                             return;
                         case 6:
-                            ws7 ws7Var = (ws7) view3;
-                            ws7Var.setDrawLine(true);
-                            ws7Var.setChecked(ut7Var.i);
-                            ws7Var.b(ut7Var.e, ut7Var.f, ut7Var.d, ut7Var.i, 0, false, z3, true);
+                            zs7 zs7Var = (zs7) view3;
+                            zs7Var.setDrawLine(true);
+                            zs7Var.setChecked(xt7Var.i);
+                            zs7Var.b(xt7Var.e, xt7Var.f, xt7Var.d, xt7Var.i, 0, false, z3, true);
                             return;
                         case 7:
-                            spb spbVar3 = (spb) view3;
-                            if (ut7Var.d == 0) {
-                                spbVar3.g(-1, zsb.p7);
-                                spbVar3.k(String.valueOf(ut7Var.e), z3);
+                            vpb vpbVar3 = (vpb) view3;
+                            if (xt7Var.d == 0) {
+                                vpbVar3.g(-1, ctb.p7);
+                                vpbVar3.k(String.valueOf(xt7Var.e), z3);
                                 return;
                             }
-                            spbVar3.g(zsb.v6, zsb.u6);
-                            spbVar3.o(ut7Var.d, String.valueOf(ut7Var.e), z3);
+                            vpbVar3.g(ctb.v6, ctb.u6);
+                            vpbVar3.o(xt7Var.d, String.valueOf(xt7Var.e), z3);
                             return;
                         case 8:
-                            tt7 tt7Var = (tt7) view3;
-                            tt7Var.g(zsb.v6, zsb.u6);
-                            String str3 = ut7Var.e;
-                            if (ut7Var.d != 1) {
+                            wt7 wt7Var = (wt7) view3;
+                            wt7Var.g(ctb.v6, ctb.u6);
+                            String str3 = xt7Var.e;
+                            if (xt7Var.d != 1) {
                                 z4 = false;
                             }
-                            ViewPropertyAnimator animate = tt7Var.a0.animate();
+                            ViewPropertyAnimator animate = wt7Var.a0.animate();
                             if (z4) {
                                 f3 = 0.0f;
                             } else {
                                 f3 = 180.0f;
                             }
-                            vo8.t(animate.rotation(f3), q53.h, 340L);
-                            tt7Var.k(str3, z3);
+                            yo8.t(animate.rotation(f3), q53.h, 340L);
+                            wt7Var.k(str3, z3);
                             return;
                         default:
                             return;
@@ -427,12 +427,12 @@ public final class j71 extends ka {
     }
 
     @Override
-    public final vc9 x(ViewGroup viewGroup, int i) {
-        rm4 rm4Var;
+    public final yc9 x(ViewGroup viewGroup, int i) {
+        sm4 sm4Var;
         int i2;
         i71 i71Var;
-        vsb vsbVar;
-        FrameLayout ws7Var;
+        ysb ysbVar;
+        FrameLayout zs7Var;
         byte b = this.d;
         int i3 = 5;
         Context context = this.e;
@@ -465,19 +465,19 @@ public final class j71 extends ka {
                             paint2.setStrokeCap(cap);
                             paint3.setStrokeCap(cap);
                             paint4.setStrokeCap(cap);
-                            ev8 ev8Var = new ev8((byte) 12, context, frameLayout);
-                            frameLayout.f = ev8Var;
-                            frameLayout.addView(ev8Var, rxe.c(-2.0f, -1));
+                            hv8 hv8Var = new hv8((byte) 12, context, frameLayout);
+                            frameLayout.f = hv8Var;
+                            frameLayout.addView(hv8Var, uxe.c(-2.0f, -1));
                             LinearLayout linearLayout = new LinearLayout(context);
                             linearLayout.setOrientation(1);
-                            frameLayout.addView(linearLayout, rxe.c(-2.0f, -1));
-                            xv8 xv8Var = new xv8(context, (byte) 14);
-                            linearLayout.addView(xv8Var, rxe.k(21.0f, 40.0f, 21.0f, 16.0f, -1, -2));
+                            frameLayout.addView(linearLayout, uxe.c(-2.0f, -1));
+                            aw8 aw8Var = new aw8(context, (byte) 14);
+                            linearLayout.addView(aw8Var, uxe.k(21.0f, 40.0f, 21.0f, 16.0f, -1, -2));
                             TextView textView = new TextView(context);
                             frameLayout.w = textView;
-                            int i4 = zsb.y6;
-                            xtb.X(textView, i4, null);
-                            String M0 = ue6.M0(2131752616, "CalculatingSize");
+                            int i4 = ctb.y6;
+                            aub.X(textView, i4, null);
+                            String M0 = ve6.M0(2131752616, "CalculatingSize");
                             int indexOf = M0.indexOf("...");
                             if (indexOf >= 0) {
                                 SpannableString spannableString = new SpannableString(M0);
@@ -491,113 +491,113 @@ public final class j71 extends ka {
                             TextView textView2 = new TextView(context);
                             frameLayout.h = textView2;
                             textView2.setCompoundDrawablePadding(gl.M(6.0f));
-                            xtb.X(textView2, i4, null);
+                            aub.X(textView2, i4, null);
                             TextView textView3 = new TextView(context);
                             frameLayout.n = textView3;
                             textView3.setCompoundDrawablePadding(gl.M(6.0f));
-                            xtb.X(textView3, i4, null);
+                            aub.X(textView3, i4, null);
                             TextView textView4 = new TextView(context);
                             frameLayout.r = textView4;
                             textView4.setCompoundDrawablePadding(gl.M(6.0f));
-                            xtb.X(textView4, i4, null);
+                            aub.X(textView4, i4, null);
                             TextView textView5 = new TextView(context);
                             frameLayout.s = textView5;
                             textView5.setCompoundDrawablePadding(gl.M(6.0f));
-                            xtb.X(textView5, i4, null);
-                            frameLayout.y = zsb.w0(null, zsb.Mj, false);
-                            textView2.setCompoundDrawablesWithIntrinsicBounds(zsb.K(gl.M(10.0f), frameLayout.y), (Drawable) null, (Drawable) null, (Drawable) null);
+                            aub.X(textView5, i4, null);
+                            frameLayout.y = ctb.w0(null, ctb.Mj, false);
+                            textView2.setCompoundDrawablesWithIntrinsicBounds(ctb.K(gl.M(10.0f), frameLayout.y), (Drawable) null, (Drawable) null, (Drawable) null);
                             textView2.setCompoundDrawablePadding(gl.M(6.0f));
-                            textView4.setCompoundDrawablesWithIntrinsicBounds(zsb.K(gl.M(10.0f), yn2.o(frameLayout.y, 64)), (Drawable) null, (Drawable) null, (Drawable) null);
+                            textView4.setCompoundDrawablesWithIntrinsicBounds(ctb.K(gl.M(10.0f), yn2.o(frameLayout.y, 64)), (Drawable) null, (Drawable) null, (Drawable) null);
                             textView4.setCompoundDrawablePadding(gl.M(6.0f));
-                            textView5.setCompoundDrawablesWithIntrinsicBounds(zsb.K(gl.M(10.0f), yn2.o(frameLayout.y, 127)), (Drawable) null, (Drawable) null, (Drawable) null);
+                            textView5.setCompoundDrawablesWithIntrinsicBounds(ctb.K(gl.M(10.0f), yn2.o(frameLayout.y, 127)), (Drawable) null, (Drawable) null, (Drawable) null);
                             textView5.setCompoundDrawablePadding(gl.M(6.0f));
-                            textView3.setCompoundDrawablesWithIntrinsicBounds(zsb.K(gl.M(10.0f), frameLayout.y), (Drawable) null, (Drawable) null, (Drawable) null);
+                            textView3.setCompoundDrawablesWithIntrinsicBounds(ctb.K(gl.M(10.0f), frameLayout.y), (Drawable) null, (Drawable) null, (Drawable) null);
                             textView3.setCompoundDrawablePadding(gl.M(6.0f));
-                            xv8Var.addView(textView, rxe.c(-2.0f, -2));
-                            xv8Var.addView(textView3, rxe.c(-2.0f, -2));
-                            xv8Var.addView(textView2, rxe.c(-2.0f, -2));
-                            xv8Var.addView(textView5, rxe.c(-2.0f, -2));
-                            xv8Var.addView(textView4, rxe.c(-2.0f, -2));
+                            aw8Var.addView(textView, uxe.c(-2.0f, -2));
+                            aw8Var.addView(textView3, uxe.c(-2.0f, -2));
+                            aw8Var.addView(textView2, uxe.c(-2.0f, -2));
+                            aw8Var.addView(textView5, uxe.c(-2.0f, -2));
+                            aw8Var.addView(textView4, uxe.c(-2.0f, -2));
                             View view = new View(frameLayout.getContext());
                             frameLayout.x = view;
-                            linearLayout.addView(view, rxe.t(-1, -2, 0, 21, 0, 0, 0));
+                            linearLayout.addView(view, uxe.t(-1, -2, 0, 21, 0, 0, 0));
                             view.getLayoutParams().height = 1;
-                            xtb.h(zsb.d7, null, view);
-                            qrb qrbVar = new qrb(frameLayout.getContext());
-                            frameLayout.E = qrbVar;
-                            linearLayout.addView(qrbVar, rxe.o(-1, -2));
-                            rm4Var = frameLayout;
+                            aub.h(ctb.d7, null, view);
+                            trb trbVar = new trb(frameLayout.getContext());
+                            frameLayout.E = trbVar;
+                            linearLayout.addView(trbVar, uxe.o(-1, -2));
+                            sm4Var = frameLayout;
                             break;
                         case 3:
-                            rm4Var = new li5(context);
+                            sm4Var = new mi5(context);
                             break;
                         case 4:
-                            vra vraVar = new vra(context, null);
-                            vraVar.setCallback(new cn0((byte) 15));
-                            int i5 = sja.F;
+                            yra yraVar = new yra(context, null);
+                            yraVar.setCallback(new cn0((byte) 15));
+                            int i5 = vja.F;
                             if (i5 == 3) {
                                 i2 = 0;
                             } else {
                                 i2 = i5 + 1;
                             }
-                            vraVar.b(i2, null, ue6.G(3, "Days", new Object[0]), ue6.G(1, "Weeks", new Object[0]), ue6.G(1, "Months", new Object[0]), ue6.M0(2131748805, null));
-                            rm4Var = vraVar;
+                            yraVar.b(i2, null, ve6.G(3, "Days", new Object[0]), ve6.G(1, "Weeks", new Object[0]), ve6.G(1, "Months", new Object[0]), ve6.M0(2131748805, null));
+                            sm4Var = yraVar;
                             break;
                         case 5:
-                            rm4Var = new k71(l71Var.getParentActivity(), l71Var.getResourceProvider());
+                            sm4Var = new k71(l71Var.getParentActivity(), l71Var.getResourceProvider());
                             break;
                         case 6:
-                            rm4 rm4Var2 = new rm4(l71Var.getParentActivity(), null);
-                            rm4Var2.setIsSingleCell(true);
-                            rm4Var2.setItemsCount(3);
-                            rm4Var2.setIgnoreHeightCheck(true);
-                            rm4Var2.setViewType(25);
-                            rm4Var = rm4Var2;
+                            sm4 sm4Var2 = new sm4(l71Var.getParentActivity(), null);
+                            sm4Var2.setIsSingleCell(true);
+                            sm4Var2.setItemsCount(3);
+                            sm4Var2.setIgnoreHeightCheck(true);
+                            sm4Var2.setViewType(25);
+                            sm4Var = sm4Var2;
                             break;
                         case 7:
-                            rm4Var = new spb(context);
+                            sm4Var = new vpb(context);
                             break;
                         case 8:
-                            tpa tpaVar = l71Var.c0;
-                            tpaVar.getClass();
-                            View ev8Var2 = new ev8((byte) 8, context, tpaVar);
-                            ev8Var2.setTag(-33024);
-                            ev8Var2.setLayoutParams(new hc9(-1, -1));
-                            i71Var = ev8Var2;
-                            rm4Var = i71Var;
+                            wpa wpaVar = l71Var.c0;
+                            wpaVar.getClass();
+                            View hv8Var2 = new hv8((byte) 8, context, wpaVar);
+                            hv8Var2.setTag(-33024);
+                            hv8Var2.setLayoutParams(new kc9(-1, -1));
+                            i71Var = hv8Var2;
+                            sm4Var = i71Var;
                             break;
                         case 9:
                             i71 i71Var2 = new i71(this, context);
                             l71Var.X = i71Var2;
                             i71Var2.setTag(-33024);
                             i71Var = i71Var2;
-                            rm4Var = i71Var;
+                            sm4Var = i71Var;
                             break;
                         case 10:
                             z61 z61Var = new z61(l71Var, context);
                             l71Var.Y = z61Var;
                             z61Var.setTag(-33024);
-                            rm4Var = z61Var;
+                            sm4Var = z61Var;
                             break;
                         case 11:
                             i71Var = new vh2(this.e, 4, 21, false, l71Var.getResourceProvider());
-                            rm4Var = i71Var;
+                            sm4Var = i71Var;
                             break;
                         case 12:
-                            rm4 rm4Var3 = new rm4(l71Var.getParentActivity(), null);
-                            rm4Var3.setIsSingleCell(true);
-                            rm4Var3.setItemsCount(1);
-                            rm4Var3.setIgnoreHeightCheck(true);
-                            rm4Var3.setViewType(26);
-                            rm4Var = rm4Var3;
+                            sm4 sm4Var3 = new sm4(l71Var.getParentActivity(), null);
+                            sm4Var3.setIsSingleCell(true);
+                            sm4Var3.setItemsCount(1);
+                            sm4Var3.setIgnoreHeightCheck(true);
+                            sm4Var3.setViewType(26);
+                            sm4Var = sm4Var3;
                             break;
                         case 13:
                             d71 d71Var = new d71(l71Var, context);
                             l71Var.Z = d71Var;
-                            rm4Var = d71Var;
+                            sm4Var = d71Var;
                             break;
                         case 14:
-                            vra vraVar2 = new vra(context, null);
+                            yra yraVar2 = new yra(context, null);
                             float f = ((int) ((l71Var.I / 1024) / 1024)) / 1000.0f;
                             ArrayList arrayList = new ArrayList();
                             if (f <= 17.0f) {
@@ -618,78 +618,78 @@ public final class j71 extends ka {
                                 if (((Integer) arrayList.get(i6)).intValue() == 1) {
                                     strArr[i6] = "300 MB";
                                 } else if (((Integer) arrayList.get(i6)).intValue() == Integer.MAX_VALUE) {
-                                    strArr[i6] = ue6.M0(2131747925, null);
+                                    strArr[i6] = ve6.M0(2131747925, null);
                                 } else {
                                     strArr[i6] = String.format("%d GB", arrayList.get(i6));
                                 }
                             }
-                            vraVar2.setCallback(new ng0(arrayList, (byte) 24));
-                            int indexOf2 = arrayList.indexOf(Integer.valueOf(sja.q().getInt("cache_limit", Integer.MAX_VALUE)));
+                            yraVar2.setCallback(new ng0(arrayList, (byte) 24));
+                            int indexOf2 = arrayList.indexOf(Integer.valueOf(vja.q().getInt("cache_limit", Integer.MAX_VALUE)));
                             if (indexOf2 < 0) {
                                 indexOf2 = arrayList.size() - 1;
                             }
-                            vraVar2.b(indexOf2, null, strArr);
-                            rm4Var = vraVar2;
+                            yraVar2.b(indexOf2, null, strArr);
+                            sm4Var = yraVar2;
                             break;
                         default:
-                            rm4Var = new iqb(context);
+                            sm4Var = new lqb(context);
                             break;
                     }
                 } else {
-                    rm4Var = new qrb(context);
+                    sm4Var = new trb(context);
                 }
-                return new vc9(rm4Var);
+                return new yc9(sm4Var);
             default:
                 NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = (NotificationsCustomSettingsActivity) eVar;
                 switch (i) {
                     case 0:
-                        ws7Var = new li5(context);
+                        zs7Var = new mi5(context);
                         break;
                     case 1:
-                        ws7Var = new wpb(context);
+                        zs7Var = new zpb(context);
                         break;
                     case 2:
-                        ws7Var = new vfc(context, 6, 0, false);
+                        zs7Var = new yfc(context, 6, 0, false);
                         break;
                     case 3:
-                        ws7Var = new ypb(context, null);
+                        zs7Var = new bqb(context, null);
                         break;
                     case 4:
-                        ws7Var = new iqb(context);
+                        zs7Var = new lqb(context);
                         break;
                     case 5:
-                        ws7Var = new qrb(context);
+                        zs7Var = new trb(context);
                         break;
                     case 6:
-                        vsbVar = ((e) notificationsCustomSettingsActivity).resourceProvider;
-                        ws7Var = new ws7(this.e, 21, 64, true, vsbVar);
+                        ysbVar = ((e) notificationsCustomSettingsActivity).resourceProvider;
+                        zs7Var = new zs7(this.e, 21, 64, true, ysbVar);
                         break;
                     case 7:
                     default:
-                        ws7Var = new spb(context);
+                        zs7Var = new vpb(context);
                         break;
                     case 8:
-                        ?? spbVar = new spb(context);
+                        ?? vpbVar = new vpb(context);
                         ImageView imageView = new ImageView(context);
-                        spbVar.a0 = imageView;
+                        vpbVar.a0 = imageView;
                         imageView.setScaleType(ImageView.ScaleType.CENTER);
-                        xtb.s(imageView, zsb.v6, notificationsCustomSettingsActivity.getResourceProvider(), PorterDuff.Mode.SRC_IN);
+                        aub.s(imageView, ctb.v6, notificationsCustomSettingsActivity.getResourceProvider(), PorterDuff.Mode.SRC_IN);
                         imageView.setImageResource(2131232138);
-                        if (ue6.a0) {
+                        if (ve6.a0) {
                             i3 = 3;
                         }
-                        spbVar.addView(imageView, rxe.d(24, 24.0f, i3 | 16, 17.0f, 0.0f, 17.0f, 0.0f));
-                        ws7Var = spbVar;
+                        vpbVar.addView(imageView, uxe.d(24, 24.0f, i3 | 16, 17.0f, 0.0f, 17.0f, 0.0f));
+                        zs7Var = vpbVar;
                         break;
                 }
-                return new vc9(ws7Var);
+                return new yc9(zs7Var);
         }
     }
 
     @Override
-    public final void y(vc9 vc9Var) {
+    public final void y(yc9 yc9Var) {
         boolean v;
-        ut7 ut7Var;
+        xt7 xt7Var;
         ArrayList arrayList;
         ArrayList arrayList2;
         switch (this.d) {
@@ -708,31 +708,31 @@ public final class j71 extends ka {
                     } else {
                         v = notificationsCustomSettingsActivity.getNotificationsController().v(i);
                     }
-                    int b = vc9Var.b();
-                    View view = vc9Var.a;
+                    int b = yc9Var.b();
+                    View view = yc9Var.a;
                     if (b >= 0 && b < arrayList3.size()) {
-                        ut7Var = (ut7) arrayList3.get(b);
+                        xt7Var = (xt7) arrayList3.get(b);
                     } else {
-                        ut7Var = null;
+                        xt7Var = null;
                     }
-                    if (ut7Var == null || ut7Var.c != 102) {
-                        int i2 = vc9Var.f;
+                    if (xt7Var == null || xt7Var.c != 102) {
+                        int i2 = yc9Var.f;
                         if (i2 != 0) {
                             if (i2 != 1) {
                                 if (i2 != 3) {
                                     if (i2 == 5) {
-                                        ((qrb) view).a(null, v);
+                                        ((trb) view).a(null, v);
                                         return;
                                     }
                                     return;
                                 }
-                                ((ypb) view).a(null, v);
+                                ((bqb) view).a(null, v);
                                 return;
                             }
-                            ((wpb) view).e(null, v);
+                            ((zpb) view).e(null, v);
                             return;
                         }
-                        ((li5) view).a(null, v);
+                        ((mi5) view).a(null, v);
                         return;
                     }
                     return;

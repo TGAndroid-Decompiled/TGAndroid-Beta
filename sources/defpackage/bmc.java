@@ -3,19 +3,16 @@ package defpackage;
 import android.view.View;
 import android.view.WindowInsets;
 public abstract class bmc {
-    public static b8d a(View view) {
-        WindowInsets rootWindowInsets = view.getRootWindowInsets();
-        if (rootWindowInsets == null) {
-            return null;
-        }
-        b8d h = b8d.h(null, rootWindowInsets);
-        y7d y7dVar = h.a;
-        y7dVar.r(h);
-        y7dVar.d(view.getRootView());
-        return h;
+    public static WindowInsets a(View view, WindowInsets windowInsets) {
+        int i = nmc.a;
+        return view.dispatchApplyWindowInsets(windowInsets);
     }
 
-    public static void b(View view, int i, int i2) {
-        view.setScrollIndicators(i, i2);
+    public static WindowInsets b(View view, WindowInsets windowInsets) {
+        return view.onApplyWindowInsets(windowInsets);
+    }
+
+    public static void c(View view) {
+        view.requestApplyInsets();
     }
 }

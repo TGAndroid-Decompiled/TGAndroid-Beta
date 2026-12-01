@@ -1,12 +1,21 @@
 package defpackage;
 
-import android.content.SharedPreferences;
+import java.nio.ByteBuffer;
 public abstract class fue {
-    public static void a() {
-        SharedPreferences.Editor edit = fg7.e1().edit();
-        for (mj5 mj5Var : mj5.values()) {
-            edit.remove(mj5Var.a);
+    public static int a(ByteBuffer byteBuffer, int i, int i2) {
+        int i3 = 0;
+        while (i < i2) {
+            int i4 = byteBuffer.get(i) & 255;
+            if (i3 >= 2 && i4 == 1) {
+                return i - 2;
+            }
+            if (i4 == 0) {
+                i3++;
+            } else {
+                i3 = 0;
+            }
+            i++;
         }
-        edit.apply();
+        return i2;
     }
 }

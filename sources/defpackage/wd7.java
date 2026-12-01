@@ -55,13 +55,13 @@ public final class wd7 implements Runnable {
             }
             Object obj = arrayList.get(i2);
             i2++;
-            m04 m04Var = (m04) obj;
+            n04 n04Var = (n04) obj;
             HashMap hashMap = dg2Var.e;
-            cub cubVar = m04Var.c;
-            if (cubVar != null && (str = cubVar.b) == null) {
-                str = cubVar.a;
+            fub fubVar = n04Var.c;
+            if (fubVar != null && (str = fubVar.b) == null) {
+                str = fubVar.a;
             }
-            hashMap.put(str, m04Var);
+            hashMap.put(str, n04Var);
         }
         int size2 = arrayList2.size();
         while (i < size2) {
@@ -76,19 +76,19 @@ public final class wd7 implements Runnable {
     private final void b() {
         dh2 dh2Var = (dh2) this.b;
         ArrayList arrayList = (ArrayList) this.d;
-        fl6 fl6Var = (fl6) this.e;
+        gl6 gl6Var = (gl6) this.e;
         ArrayList arrayList2 = (ArrayList) this.f;
         ArrayList arrayList3 = (ArrayList) this.c;
-        i0a i0aVar = dh2Var.h;
+        l0a l0aVar = dh2Var.h;
         eh2 eh2Var = dh2Var.E;
         if (eh2Var.o1) {
             dh2Var.s = false;
             dh2Var.d = arrayList;
-            dh2Var.e = fl6Var;
+            dh2Var.e = gl6Var;
             dh2Var.f = arrayList2;
-            i0aVar.f(arrayList, null);
+            l0aVar.f(arrayList, null);
             if (!ae2.T(eh2Var.n)) {
-                ArrayList arrayList4 = i0aVar.g;
+                ArrayList arrayList4 = l0aVar.g;
                 arrayList4.clear();
                 arrayList4.addAll(arrayList3);
             }
@@ -97,7 +97,7 @@ public final class wd7 implements Runnable {
             if (dh2Var.r > i) {
                 eh2Var.B0(i);
             }
-            if (!i0aVar.e() && dh2Var.r == 0) {
+            if (!l0aVar.e() && dh2Var.r == 0) {
                 eh2Var.b.e(false, true);
             }
         }
@@ -122,7 +122,7 @@ public final class wd7 implements Runnable {
                 if (!stickerSet.emojis && !stickerSet.masks) {
                     TLRPC.TL_inputStickerSetID tL_inputStickerSetID = new TLRPC.TL_inputStickerSetID();
                     tL_inputStickerSetID.id = stickerSetCovered2.set.id;
-                    TLRPC.TL_messages_stickerSet n0 = nv6.d0(vx2Var.r).n0(tL_inputStickerSetID, true);
+                    TLRPC.TL_messages_stickerSet n0 = ov6.d0(vx2Var.r).n0(tL_inputStickerSetID, true);
                     if (n0 == null || n0.documents.size() < 120) {
                         arrayList.add(stickerSetCovered2);
                     }
@@ -136,7 +136,7 @@ public final class wd7 implements Runnable {
     }
 
     private final void d() {
-        w94 w94Var = (w94) this.b;
+        x94 x94Var = (x94) this.b;
         TLObject tLObject = (TLObject) this.d;
         TLRPC.TL_getFactCheck tL_getFactCheck = (TLRPC.TL_getFactCheck) this.e;
         ArrayList arrayList = (ArrayList) this.f;
@@ -158,19 +158,19 @@ public final class wd7 implements Runnable {
         }
         int i3 = 0;
         for (int i4 = 0; i4 < tL_getFactCheck.msg_id.size(); i4++) {
-            v94 v94Var = (v94) arrayList.get(i4);
+            w94 w94Var = (w94) arrayList.get(i4);
             Integer num2 = tL_getFactCheck.msg_id.get(i4);
             num2.getClass();
             TLRPC.TL_factCheck tL_factCheck = (TLRPC.TL_factCheck) hashMap2.get(num2);
-            phc phcVar = (phc) hashMap.get(v94Var);
-            if (tL_factCheck != null && !tL_factCheck.need_check && phcVar != null) {
-                phcVar.a(tL_factCheck);
+            shc shcVar = (shc) hashMap.get(w94Var);
+            if (tL_factCheck != null && !tL_factCheck.need_check && shcVar != null) {
+                shcVar.a(tL_factCheck);
                 i3++;
-                w94Var.d.remove(v94Var);
+                x94Var.d.remove(w94Var);
             }
         }
         if (i3 > 0) {
-            kr7.f(w94Var.a).k(kr7.C3, new Object[0]);
+            nr7.f(x94Var.a).k(nr7.C3, new Object[0]);
         }
     }
 
@@ -206,13 +206,13 @@ public final class wd7 implements Runnable {
         this.c = tL_error;
     }
 
-    public wd7(TLRPC.TL_error tL_error, phc phcVar, TLObject tLObject, fg7 fg7Var, phc phcVar2, byte b) {
+    public wd7(TLRPC.TL_error tL_error, shc shcVar, TLObject tLObject, fg7 fg7Var, shc shcVar2, byte b) {
         this.a = b;
         this.c = tL_error;
-        this.d = phcVar;
+        this.d = shcVar;
         this.e = tLObject;
         this.b = fg7Var;
-        this.f = phcVar2;
+        this.f = shcVar2;
     }
 
     public wd7(e eVar, String str, TLRPC.TL_error tL_error, TLObject tLObject, TLObject tLObject2, byte b) {

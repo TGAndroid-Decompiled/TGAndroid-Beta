@@ -1,37 +1,27 @@
 package defpackage;
 
+import android.media.AudioManager;
 import org.telegram.messenger.voip.VoIPService;
+import org.telegram.messenger.voip.VoipAudioManager;
 public final class erc implements Runnable {
     public final byte a;
-    public final VoIPService b;
+    public final AudioManager b;
 
-    public erc(VoIPService voIPService, byte b) {
+    public erc(AudioManager audioManager, byte b) {
         this.a = b;
-        this.b = voIPService;
+        this.b = audioManager;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        VoIPService voIPService = this.b;
+        AudioManager audioManager = this.b;
         switch (b) {
             case 0:
-                voIPService.destroyConverting();
-                return;
-            case 1:
-                voIPService.lambda$updateConnectionState$79();
-                return;
-            case 2:
-                voIPService.lambda$updateConnectionState$80();
-                return;
-            case 3:
-                voIPService.lambda$playConnectedSound$85();
-                return;
-            case 4:
-                voIPService.lambda$onConnectionStateChanged$114();
+                VoIPService.lambda$onDestroy$95(audioManager);
                 return;
             default:
-                voIPService.lambda$onConnectionStateChanged$115();
+                VoipAudioManager.a(audioManager);
                 return;
         }
     }

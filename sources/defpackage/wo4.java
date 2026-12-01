@@ -1,20 +1,23 @@
 package defpackage;
-public final class wo4 extends ey2 {
-    public xo4 a;
-    public Object b;
-    public Object c;
-    public final xo4 d;
-    public int e;
 
-    public wo4(xo4 xo4Var, dy2 dy2Var) {
-        super(dy2Var);
-        this.d = xo4Var;
+import java.io.Serializable;
+public final class wo4 implements no4 {
+    public final byte a = 1;
+    public final no4 b;
+    public final Serializable c;
+
+    public wo4(no4 no4Var, id9 id9Var) {
+        this.b = no4Var;
+        this.c = id9Var;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= Integer.MIN_VALUE;
-        return this.d.c(null, this);
+    public final java.lang.Object c(java.lang.Object r10, defpackage.dy2 r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wo4.c(java.lang.Object, dy2):java.lang.Object");
+    }
+
+    public wo4(b93 b93Var, no4 no4Var) {
+        this.c = b93Var;
+        this.b = no4Var;
     }
 }

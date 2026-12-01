@@ -1,17 +1,11 @@
 package defpackage;
-public final class tze implements dv7 {
-    public static final tze a = new Object();
 
-    static {
-        ksb.z(ksb.q(nsd.class, new hqd(1)));
-    }
+import java.util.List;
+import java.util.RandomAccess;
+public interface tze extends List, RandomAccess {
+    tze zza(int i);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            ev7 ev7Var = (ev7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    boolean zza();
+
+    void zzb();
 }

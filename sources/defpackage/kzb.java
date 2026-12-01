@@ -1,24 +1,17 @@
 package defpackage;
-public enum kzb extends s1c {
+public enum kzb extends v1c {
     public kzb() {
-        super("ScriptDataLessthanSign", 16);
+        super("RawtextLessthanSign", 13);
     }
 
     @Override
-    public final void c(czb czbVar, wk1 wk1Var) {
-        char d = wk1Var.d();
-        if (d != '!') {
-            if (d != '/') {
-                czbVar.h("<");
-                wk1Var.q();
-                czbVar.c = s1c.f;
-                return;
-            }
-            czbVar.e();
-            czbVar.c = s1c.H;
+    public final void c(fzb fzbVar, wk1 wk1Var) {
+        if (wk1Var.m('/')) {
+            fzbVar.e();
+            fzbVar.a(v1c.E);
             return;
         }
-        czbVar.h("<!");
-        czbVar.c = s1c.J;
+        fzbVar.f('<');
+        fzbVar.c = v1c.e;
     }
 }

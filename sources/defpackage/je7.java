@@ -20,16 +20,16 @@ public final class je7 implements Runnable {
         switch (b) {
             case 0:
                 if (r11.a) {
-                    zd4.b("checkLastDialogMessage for " + dialog.id + " has not message");
+                    ae4.b("checkLastDialogMessage for " + dialog.id + " has not message");
                 }
                 if (fg7Var.getMediaDataController().T(dialog.id, 0L) == null) {
                     TLRPC.Dialog dialog2 = (TLRPC.Dialog) fg7Var.R.f(dialog.id);
                     if (dialog2 == null) {
                         if (r11.a) {
-                            zd4.b("checkLastDialogMessage for " + dialog.id + " current dialog not found");
+                            ae4.b("checkLastDialogMessage for " + dialog.id + " current dialog not found");
                         }
-                        ui7 messagesStorage = fg7Var.getMessagesStorage();
-                        messagesStorage.a.c(new ft6(messagesStorage, dialog.id, new je7(fg7Var, dialog, (byte) 2), (byte) 19));
+                        vi7 messagesStorage = fg7Var.getMessagesStorage();
+                        messagesStorage.a.c(new gt6(messagesStorage, dialog.id, new je7(fg7Var, dialog, (byte) 2), (byte) 19));
                         return;
                     }
                     if (r11.a) {

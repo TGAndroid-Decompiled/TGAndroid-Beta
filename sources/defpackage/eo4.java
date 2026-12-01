@@ -1,25 +1,21 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class eo4 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final io4 b;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.widget.ImageButton;
+public final class eo4 extends ImageButton {
+    public final jo4 a;
 
-    public eo4(io4 io4Var, byte b) {
-        this.a = b;
-        this.b = io4Var;
+    public eo4(jo4 jo4Var, Context context) {
+        super(context);
+        this.a = jo4Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        switch (this.a) {
-            case 0:
-                kr7.f(yfc.t0).d(new lj4(this, (byte) 7));
-                return;
-            default:
-                kr7.f(yfc.t0).d(new lj4(this, (byte) 8));
-                return;
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (this.a.N) {
+            return false;
         }
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

@@ -42,7 +42,7 @@ public final class zh0 {
         try {
             return a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionName;
         } catch (Exception e) {
-            zd4.g(e, true);
+            ae4.g(e, true);
             return "";
         }
     }
@@ -51,7 +51,7 @@ public final class zh0 {
         try {
             return a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode;
         } catch (Exception e) {
-            zd4.g(e, true);
+            ae4.g(e, true);
             return 0;
         }
     }
@@ -90,7 +90,7 @@ public final class zh0 {
             }
             this.h = true;
             this.g = false;
-            new ol5(new y0(this, runnable, (byte) 3)).execute("null");
+            new pl5(new y0(this, runnable, (byte) 3)).execute("https://telegram.org/dl/android/apk-public-beta.json");
         }
     }
 
@@ -98,7 +98,7 @@ public final class zh0 {
         if (!this.j && TextUtils.isEmpty(this.d)) {
             this.j = true;
             this.k = 0.0f;
-            kr7.e().k(kr7.U4, new Object[0]);
+            nr7.e().k(nr7.U4, new Object[0]);
             if (TextUtils.isEmpty(this.f)) {
                 if (!z) {
                     a(new xh0(this, (byte) 1), true);
@@ -108,7 +108,7 @@ public final class zh0 {
                     return;
                 }
             }
-            HttpGetFileTask overrideExtension = new HttpGetFileTask(new phc(this) {
+            HttpGetFileTask overrideExtension = new HttpGetFileTask(new shc(this) {
                 public final zh0 b;
 
                 {
@@ -125,11 +125,11 @@ public final class zh0 {
                             return;
                         default:
                             zh0Var.k = ((Float) obj).floatValue();
-                            kr7.e().k(298, new Object[0]);
+                            nr7.e().k(298, new Object[0]);
                             return;
                     }
                 }
-            }, new phc(this) {
+            }, new shc(this) {
                 public final zh0 b;
 
                 {
@@ -146,7 +146,7 @@ public final class zh0 {
                             return;
                         default:
                             zh0Var.k = ((Float) obj).floatValue();
-                            kr7.e().k(298, new Object[0]);
+                            nr7.e().k(298, new Object[0]);
                             return;
                     }
                 }

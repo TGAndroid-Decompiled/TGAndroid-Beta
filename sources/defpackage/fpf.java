@@ -1,3 +1,3 @@
 package defpackage;
-public interface fpf extends hpf {
+public interface fpf extends kpf {
 }

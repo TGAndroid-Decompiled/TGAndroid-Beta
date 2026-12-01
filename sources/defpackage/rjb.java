@@ -1,10 +1,41 @@
 package defpackage;
-public interface rjb {
-    void B(byte[] bArr, int i, int i2, qjb qjbVar, ru2 ru2Var);
 
-    int L();
+import java.util.List;
+public abstract class rjb extends ab3 implements kjb {
+    public kjb a;
+    public long b;
 
-    void reset();
+    @Override
+    public final void clear() {
+        super.clear();
+        this.a = null;
+    }
 
-    hjb s(int i, int i2, byte[] bArr);
+    @Override
+    public final int h(long j) {
+        kjb kjbVar = this.a;
+        kjbVar.getClass();
+        return kjbVar.h(j - this.b);
+    }
+
+    @Override
+    public final long u(int i) {
+        kjb kjbVar = this.a;
+        kjbVar.getClass();
+        return kjbVar.u(i) + this.b;
+    }
+
+    @Override
+    public final List w(long j) {
+        kjb kjbVar = this.a;
+        kjbVar.getClass();
+        return kjbVar.w(j - this.b);
+    }
+
+    @Override
+    public final int y() {
+        kjb kjbVar = this.a;
+        kjbVar.getClass();
+        return kjbVar.y();
+    }
 }

@@ -41,7 +41,7 @@ public final class ng2 implements qe2 {
                 }
                 TLObject tLObject = (TLObject) arrayList.get(i3);
                 if (tLObject instanceof TLRPC.ChannelParticipant) {
-                    if (z77.B1(((TLRPC.ChannelParticipant) tLObject).peer) == j) {
+                    if (a87.B1(((TLRPC.ChannelParticipant) tLObject).peer) == j) {
                         if (i == 1) {
                             tL_channelParticipant = new TLRPC.TL_channelParticipantAdmin();
                         } else {

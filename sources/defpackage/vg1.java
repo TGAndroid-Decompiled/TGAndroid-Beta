@@ -24,7 +24,7 @@ public final class vg1 extends ClickableSpan {
         switch (b) {
             case 0:
                 final ut0 ut0Var = (ut0) this.c;
-                hx5 K = hx5.K((bh1) obj, view);
+                ix5 K = ix5.K((bh1) obj, view);
                 boolean z3 = true;
                 int i = this.b;
                 if (i == 3) {
@@ -79,7 +79,7 @@ public final class vg1 extends ClickableSpan {
                                 return;
                         }
                     }
-                }, ue6.M0(2131752445, null), z);
+                }, ve6.M0(2131752445, null), z);
                 if (i == 2) {
                     z2 = true;
                 } else {
@@ -132,7 +132,7 @@ public final class vg1 extends ClickableSpan {
                                 return;
                         }
                     }
-                }, ue6.M0(2131752443, null), z2);
+                }, ve6.M0(2131752443, null), z2);
                 if (i != 1) {
                     z3 = false;
                 }
@@ -183,7 +183,7 @@ public final class vg1 extends ClickableSpan {
                                 return;
                         }
                     }
-                }, ue6.M0(2131752444, null), z3);
+                }, ve6.M0(2131752444, null), z3);
                 K.Y(5);
                 K.t = false;
                 K.s = (short) 0;
@@ -210,14 +210,14 @@ public final class vg1 extends ClickableSpan {
             default:
                 super.updateDrawState(textPaint);
                 textPaint.setUnderlineText(false);
-                textPaint.setColor(zsb.v0(this.b, (vsb) this.c));
+                textPaint.setColor(ctb.v0(this.b, (ysb) this.c));
                 return;
         }
     }
 
-    public vg1(int i, vsb vsbVar, Runnable runnable) {
+    public vg1(int i, ysb ysbVar, Runnable runnable) {
         this.b = i;
-        this.c = vsbVar;
+        this.c = ysbVar;
         this.d = runnable;
     }
 }

@@ -1,21 +1,26 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.concurrent.atomic.AtomicLong;
-public final class e8f {
-    public final nc4 a;
-    public final AtomicLong b;
-
-    public e8f(Context context, byte b) {
-        switch (b) {
-            case 1:
-                this.b = new AtomicLong(-1L);
-                this.a = new w25(context, nc4.o, new jpb("mlkit:vision"), v25.c);
-                return;
-            default:
-                this.b = new AtomicLong(-1L);
-                this.a = new w25(context, nc4.o, new jpb("mlkit:natural_language"), v25.c);
-                return;
+import java.io.UnsupportedEncodingException;
+public abstract class e8f {
+    public static byte[] a(String str) {
+        if (str != null) {
+            try {
+                return str.getBytes("UTF-8");
+            } catch (UnsupportedEncodingException e) {
+                throw new Error(e);
+            }
         }
+        return null;
+    }
+
+    public static int b(String str) {
+        if (str != null) {
+            try {
+                return str.getBytes("UTF-8").length;
+            } catch (UnsupportedEncodingException unused) {
+                throw new RuntimeException();
+            }
+        }
+        return 0;
     }
 }

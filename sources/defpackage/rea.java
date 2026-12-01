@@ -1,18 +1,33 @@
 package defpackage;
-public final class rea extends ey2 {
-    public Object a;
-    public final sea b;
-    public int c;
+public final class rea {
+    public final xea a;
+    public final rr b;
 
-    public rea(sea seaVar, ey2 ey2Var) {
-        super(ey2Var);
-        this.b = seaVar;
+    public rea(xea xeaVar, rr rrVar) {
+        this.a = xeaVar;
+        this.b = rrVar;
     }
 
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.c |= Integer.MIN_VALUE;
-        return this.b.a(this);
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof rea) {
+                rea reaVar = (rea) obj;
+                if (!this.a.equals(reaVar.a) || !this.b.equals(reaVar.b)) {
+                    return false;
+                }
+                return true;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        int hashCode = this.a.hashCode();
+        return this.b.hashCode() + ((hashCode + (q64.SESSION_START.hashCode() * 31)) * 31);
+    }
+
+    public final String toString() {
+        return "SessionEvent(eventType=" + q64.SESSION_START + ", sessionData=" + this.a + ", applicationInfo=" + this.b + ')';
     }
 }

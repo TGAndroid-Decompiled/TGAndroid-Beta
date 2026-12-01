@@ -1,64 +1,68 @@
 package defpackage;
 
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class q67 extends Drawable {
-    public Paint a;
-    public Paint b;
-    public long c;
-    public float d;
-    public boolean e;
-    public boolean f;
-    public float g;
-    public float h;
-    public float i;
-    public float j;
-    public float k;
-    public long l;
-    public yc2 m;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+public abstract class q67 extends FrameLayout implements vsb {
+    public TLRPC.User a;
+    public t96 b;
+    public sm4 c;
+    public boolean d;
+    public int e;
 
-    public final void a() {
-        int i;
-        int i2;
-        Rect bounds = getBounds();
-        float centerX = bounds.centerX();
-        float centerY = bounds.centerY();
-        float f = bounds.left - centerX;
-        float f2 = bounds.top - centerY;
-        this.g = (float) Math.ceil(Math.sqrt(nf4.A(i2, centerY, f2, f * (i - centerX))));
+    @Override
+    public final void onMeasure(int i, int i2) {
+        t96 t96Var = this.b;
+        sm4 sm4Var = this.c;
+        View view = (View) getParent();
+        if (view != null && view.getWidth() > 0) {
+            i = View.MeasureSpec.makeMeasureSpec(view.getWidth(), 1073741824);
+        }
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(gl.M(36.0f), 1073741824);
+        boolean z = true;
+        this.d = true;
+        if (sm4Var.getVisibility() != 0) {
+            z = false;
+        }
+        t96Var.setVisibility(8);
+        if (z) {
+            sm4Var.setVisibility(8);
+        }
+        super.onMeasure(i, makeMeasureSpec);
+        if (z) {
+            sm4Var.getLayoutParams().width = getMeasuredWidth();
+            sm4Var.setVisibility(0);
+        }
+        t96Var.setVisibility(0);
+        t96Var.getLayoutParams().width = getMeasuredWidth() - gl.M(24.0f);
+        this.d = false;
+        super.onMeasure(i, makeMeasureSpec);
     }
 
     @Override
-    public final void draw(android.graphics.Canvas r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.q67.draw(android.graphics.Canvas):void");
+    public final void requestLayout() {
+        if (this.d) {
+            return;
+        }
+        super.requestLayout();
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
+    public final void updateColors() {
+        try {
+            int w0 = ctb.w0(null, ctb.I5, false);
+            if (w0 != this.e) {
+                this.e = w0;
+                ctb.F1(getBackground(), w0, true);
+            }
+            invalidate();
+        } catch (Exception e) {
+            ae4.g(e, true);
+        }
     }
 
     @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override
-    public final void setBounds(int i, int i2, int i3, int i4) {
-        super.setBounds(i, i2, i3, i4);
-        a();
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
-    }
-
-    @Override
-    public final void setBounds(Rect rect) {
-        super.setBounds(rect);
-        a();
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

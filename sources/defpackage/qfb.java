@@ -1,50 +1,30 @@
 package defpackage;
-public final class qfb implements Runnable {
-    public final byte a = 1;
-    public final rfb b;
-    public final Runnable c;
-    public final boolean d;
 
-    public qfb(rfb rfbVar, Runnable runnable, boolean z) {
-        this.b = rfbVar;
-        this.c = runnable;
-        this.d = z;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+public final class qfb extends ym7 {
+    private final Path O;
+    public final ugb P;
+
+    public qfb(ugb ugbVar, Activity activity, d73 d73Var, em0 em0Var) {
+        super(activity, d73Var, em0Var);
+        this.P = ugbVar;
+        this.O = new Path();
     }
 
     @Override
-    public final void run() {
-        int i;
-        byte b = this.a;
-        boolean z = this.d;
-        Runnable runnable = this.c;
-        rfb rfbVar = this.b;
-        switch (b) {
-            case 0:
-                rfbVar.g(runnable, z);
-                return;
-            default:
-                runnable.run();
-                rgb rgbVar = rfbVar.a;
-                gj5 gj5Var = rgbVar.U0;
-                if (z) {
-                    i = 2131744306;
-                } else {
-                    i = 2131744307;
-                }
-                gj5Var.a.t(ue6.M0(i, null), false, true);
-                gj5Var.invalidate();
-                rgbVar.f(true, true);
-                rgbVar.d0(true);
-                rgbVar.J0.a(false, true);
-                rgbVar.K0.b(true, true);
-                rgbVar.i0(true, true);
-                return;
+    public final void a(im0 im0Var, Canvas canvas, RectF rectF, float f) {
+        if (!canvas.isHardwareAccelerated()) {
+            return;
         }
-    }
-
-    public qfb(rfb rfbVar, boolean z, Runnable runnable) {
-        this.b = rfbVar;
-        this.d = z;
-        this.c = runnable;
+        canvas.save();
+        this.O.rewind();
+        this.O.addRoundRect(rectF, f, f, Path.Direction.CW);
+        canvas.clipPath(this.O);
+        canvas.translate(0.0f, 0.0f);
+        im0Var.b(canvas, true);
+        canvas.restore();
     }
 }

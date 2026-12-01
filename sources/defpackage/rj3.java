@@ -6,14 +6,14 @@ import android.view.View;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
-public final class rj3 extends e6a {
-    public final u5a[] f2;
+public final class rj3 extends h6a {
+    public final x5a[] f2;
     public final yk3 g2;
 
-    public rj3(yk3 yk3Var, yk3 yk3Var2, Activity activity, Integer num, vsb vsbVar, u5a[] u5aVarArr) {
-        super(yk3Var2, activity, true, num, 0, vsbVar);
+    public rj3(yk3 yk3Var, yk3 yk3Var2, Activity activity, Integer num, ysb ysbVar, x5a[] x5aVarArr) {
+        super(yk3Var2, activity, true, num, 0, ysbVar);
         this.g2 = yk3Var;
-        this.f2 = u5aVarArr;
+        this.f2 = x5aVarArr;
     }
 
     @Override
@@ -21,7 +21,7 @@ public final class rj3 extends e6a {
         int i;
         if (tL_starGiftUnique != null) {
             i = ((e) this.g2).currentAccount;
-            if (f2b.v(i, false).k(tL_starGiftUnique.id) != null && fg7.e1().getInt("statusgiftpage", 0) < 2) {
+            if (i2b.v(i, false).k(tL_starGiftUnique.id) != null && fg7.e1().getInt("statusgiftpage", 0) < 2) {
                 return false;
             }
             return true;
@@ -34,30 +34,30 @@ public final class rj3 extends e6a {
         int i;
         int i2;
         int i3;
-        vsb vsbVar;
+        ysb ysbVar;
         TLRPC.TL_emojiStatusEmpty tL_emojiStatusEmpty;
-        u5a[] u5aVarArr = this.f2;
+        x5a[] x5aVarArr = this.f2;
         yk3 yk3Var = this.g2;
         if (l == null) {
             tL_emojiStatusEmpty = new TLRPC.TL_emojiStatusEmpty();
         } else if (tL_starGiftUnique != null) {
             i = ((e) yk3Var).currentAccount;
-            TL_stars.SavedStarGift k = f2b.v(i, false).k(tL_starGiftUnique.id);
+            TL_stars.SavedStarGift k = i2b.v(i, false).k(tL_starGiftUnique.id);
             if (k != null && fg7.e1().getInt("statusgiftpage", 0) < 2) {
                 fg7.e1().edit().putInt("statusgiftpage", fg7.e1().getInt("statusgiftpage", 0) + 1).apply();
                 Context context = getContext();
                 i2 = ((e) yk3Var).currentAccount;
                 i3 = ((e) yk3Var).currentAccount;
-                long e = yfc.h(i3).e();
-                vsbVar = ((e) yk3Var).resourceProvider;
-                tza tzaVar = new tza(context, i2, e, vsbVar, null);
-                tzaVar.i2(k, null);
-                tzaVar.n2();
-                tzaVar.show();
-                u5a u5aVar = u5aVarArr[0];
-                if (u5aVar != null) {
+                long e = bgc.h(i3).e();
+                ysbVar = ((e) yk3Var).resourceProvider;
+                wza wzaVar = new wza(context, i2, e, ysbVar, null);
+                wzaVar.i2(k, null);
+                wzaVar.n2();
+                wzaVar.show();
+                x5a x5aVar = x5aVarArr[0];
+                if (x5aVar != null) {
                     yk3Var.N0 = null;
-                    u5aVar.dismiss();
+                    x5aVar.dismiss();
                     return;
                 }
                 return;
@@ -89,10 +89,10 @@ public final class rj3 extends e6a {
             obj.h = longValue;
             ymVar.a(obj);
         }
-        u5a u5aVar2 = u5aVarArr[0];
-        if (u5aVar2 != null) {
+        x5a x5aVar2 = x5aVarArr[0];
+        if (x5aVar2 != null) {
             yk3Var.N0 = null;
-            u5aVar2.dismiss();
+            x5aVar2.dismiss();
         }
     }
 }

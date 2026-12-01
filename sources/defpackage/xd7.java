@@ -64,7 +64,7 @@ public final class xd7 implements Runnable {
                 eVar2.onBecomeFullyVisible();
                 return;
             case 2:
-                ((lt7) obj4).D((ArrayList) obj3, (ArrayList) obj2, this.b, this.c, (CountDownLatch) obj);
+                ((ot7) obj4).D((ArrayList) obj3, (ArrayList) obj2, this.b, this.c, (CountDownLatch) obj);
                 return;
             default:
                 ((TwoStepVerificationActivity) obj4).k0((TLRPC.TL_error) obj3, (TLObject) obj2, this.b, this.c, (Runnable) obj);
@@ -72,9 +72,9 @@ public final class xd7 implements Runnable {
         }
     }
 
-    public xd7(gr7 gr7Var, Object obj, Object obj2, boolean z, boolean z2, Object obj3, byte b) {
+    public xd7(jr7 jr7Var, Object obj, Object obj2, boolean z, boolean z2, Object obj3, byte b) {
         this.a = b;
-        this.e = gr7Var;
+        this.e = jr7Var;
         this.f = obj;
         this.d = obj2;
         this.b = z;

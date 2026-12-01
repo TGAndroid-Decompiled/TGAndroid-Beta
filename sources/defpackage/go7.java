@@ -1,3 +1,3 @@
 package defpackage;
-public interface go7 {
+public abstract class go7 {
 }

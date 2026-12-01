@@ -1,62 +1,43 @@
 package defpackage;
 
-import android.os.DeadObjectException;
-import android.os.RemoteException;
+import android.app.PendingIntent;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Message;
 import android.util.Log;
-import com.google.android.gms.common.api.Status;
-import java.util.Map;
-public final class ucd extends ddd {
-    public final ug0 b;
+public final class ucd extends ud9 {
+    public final Context a;
+    public final y25 b;
 
-    public ucd(int i, ug0 ug0Var) {
-        super(i);
-        this.b = ug0Var;
+    public ucd(defpackage.y25 r2, android.content.Context r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ucd.<init>(y25, android.content.Context):void");
     }
 
     @Override
-    public final void a(Status status) {
-        try {
-            this.b.o(status);
-        } catch (IllegalStateException e) {
-            Log.w("ApiCallRunner", "Exception reporting failure", e);
+    public final void handleMessage(Message message) {
+        PendingIntent activity;
+        int i = message.what;
+        if (i != 1) {
+            StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 39);
+            sb.append("Don't know how to handle this message: ");
+            sb.append(i);
+            Log.w("GoogleApiAvailability", sb.toString());
+            return;
         }
-    }
-
-    @Override
-    public final void b(RuntimeException runtimeException) {
-        String simpleName = runtimeException.getClass().getSimpleName();
-        String localizedMessage = runtimeException.getLocalizedMessage();
-        try {
-            this.b.o(new Status(10, rw6.p(simpleName, ": ", localizedMessage, new StringBuilder(simpleName.length() + 2 + String.valueOf(localizedMessage).length())), null, null));
-        } catch (IllegalStateException e) {
-            Log.w("ApiCallRunner", "Exception reporting failure", e);
+        int i2 = z25.a;
+        y25 y25Var = this.b;
+        Context context = this.a;
+        int c = y25Var.c(context, i2);
+        int i3 = s35.e;
+        if (c != 1 && c != 2 && c != 3 && c != 9) {
+            return;
         }
-    }
-
-    @Override
-    public final void c(mob mobVar, boolean z) {
-        Boolean valueOf = Boolean.valueOf(z);
-        ug0 ug0Var = this.b;
-        ((Map) mobVar.b).put(ug0Var, valueOf);
-        ug0Var.b(new sdd(mobVar, ug0Var));
-    }
-
-    @Override
-    public final void d(acd acdVar) {
-        try {
-            ug0 ug0Var = this.b;
-            try {
-                try {
-                    ug0Var.n(acdVar.b);
-                } catch (DeadObjectException e) {
-                    ug0Var.o(new Status(8, e.getLocalizedMessage(), null, null));
-                    throw e;
-                }
-            } catch (RemoteException e2) {
-                ug0Var.o(new Status(8, e2.getLocalizedMessage(), null, null));
-            }
-        } catch (RuntimeException e3) {
-            b(e3);
+        Intent a = y25Var.a(c, context, "n");
+        if (a == null) {
+            activity = null;
+        } else {
+            activity = PendingIntent.getActivity(context, 0, a, 201326592);
         }
+        y25Var.g(context, c, activity);
     }
 }

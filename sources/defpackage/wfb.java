@@ -1,43 +1,50 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.messenger.Utilities;
-public final class wfb extends it3 {
-    public final rgb c0;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.ViewGroup;
+public final class wfb extends AnimatorListenerAdapter {
+    public final byte a;
+    public final ugb b;
 
-    public wfb(rgb rgbVar, Context context, boolean z) {
-        super(context, z);
-        this.c0 = rgbVar;
+    public wfb(ugb ugbVar, byte b) {
+        this.a = b;
+        this.b = ugbVar;
     }
 
     @Override
-    public final void k0(boolean z) {
-        rgb rgbVar = this.c0;
-        rgbVar.p1.b(rgbVar.d1.getText());
-        rgbVar.p1.a(false, z, rgbVar.l0);
-    }
-
-    @Override
-    public final void receivedAmplitude(double d) {
-        ia9 ia9Var = this.c0.P0;
-        if (ia9Var != null) {
-            ia9Var.h0 = Utilities.i((float) (d / 1800.0d), 1.0f, 0.0f);
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ugb ugbVar = this.b;
+        switch (b) {
+            case 0:
+                ugbVar.k2 = null;
+                ugbVar.r.setTranslationY(0.0f);
+                ugbVar.r.b(0.0f);
+                return;
+            case 1:
+                ugbVar.n.removeView(ugbVar.N0);
+                ugbVar.N0 = null;
+                ugbVar.o2 = null;
+                ugbVar.q2 = null;
+                t06 t06Var = ugbVar.d1.M;
+                boolean z = true;
+                if (ugbVar.g0 == 1) {
+                    z = false;
+                }
+                t06Var.b(z);
+                return;
+            default:
+                egb egbVar = ugbVar.E2;
+                if (egbVar != null) {
+                    if (egbVar.getParent() != null) {
+                        ((ViewGroup) ugbVar.E2.getParent()).removeView(ugbVar.E2);
+                    }
+                    ugbVar.E2 = null;
+                }
+                ugbVar.G2 = null;
+                super.onAnimationEnd(animator);
+                return;
         }
-    }
-
-    @Override
-    public final void toggleDual() {
-        int i;
-        super.toggleDual();
-        rgb rgbVar = this.c0;
-        rgbVar.G0.setValue(isDual());
-        pyb pybVar = rgbVar.G0;
-        if (isDual()) {
-            i = 2131754882;
-        } else {
-            i = 2131754883;
-        }
-        pybVar.setContentDescription(ue6.M0(i, null));
-        rgbVar.e0(rgbVar.B());
     }
 }

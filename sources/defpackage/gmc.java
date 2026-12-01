@@ -1,23 +1,28 @@
 package defpackage;
 
-import android.view.ContentInfo;
 import android.view.View;
-import j$.util.Objects;
 public abstract class gmc {
-    public static String[] a(View view) {
-        return view.getReceiveContentMimeTypes();
+    public static CharSequence a(View view) {
+        return view.getAccessibilityPaneTitle();
     }
 
-    public static fx2 b(View view, fx2 fx2Var) {
-        ContentInfo e = fx2Var.a.e();
-        Objects.requireNonNull(e);
-        ContentInfo performReceiveContent = view.performReceiveContent(e);
-        if (performReceiveContent == null) {
-            return null;
-        }
-        if (performReceiveContent == e) {
-            return fx2Var;
-        }
-        return new fx2(new dx2(performReceiveContent));
+    public static boolean b(View view) {
+        return view.isAccessibilityHeading();
+    }
+
+    public static boolean c(View view) {
+        return view.isScreenReaderFocusable();
+    }
+
+    public static void d(View view, boolean z) {
+        view.setAccessibilityHeading(z);
+    }
+
+    public static void e(View view, CharSequence charSequence) {
+        view.setAccessibilityPaneTitle(charSequence);
+    }
+
+    public static void f(View view, boolean z) {
+        view.setScreenReaderFocusable(z);
     }
 }

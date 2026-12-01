@@ -43,13 +43,13 @@ public final class lm {
         if (!this.i) {
             return 0.0f;
         }
-        return xye.a(((float) ((SystemClock.elapsedRealtime() - this.j) - this.f)) / ((float) this.g), 0.0f, 1.0f);
+        return aze.a(((float) ((SystemClock.elapsedRealtime() - this.j) - this.f)) / ((float) this.g), 0.0f, 1.0f);
     }
 
     public final float c() {
         if (this.i) {
             long elapsedRealtime = SystemClock.elapsedRealtime();
-            float a = xye.a(((float) ((elapsedRealtime - this.j) - this.f)) / ((float) this.g), 0.0f, 1.0f);
+            float a = aze.a(((float) ((elapsedRealtime - this.j) - this.f)) / ((float) this.g), 0.0f, 1.0f);
             if (elapsedRealtime - this.j >= this.f) {
                 Interpolator interpolator = this.h;
                 float f = this.k;

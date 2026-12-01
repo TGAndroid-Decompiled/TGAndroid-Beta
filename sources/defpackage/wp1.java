@@ -3,11 +3,11 @@ package defpackage;
 import android.app.Activity;
 import java.util.ArrayList;
 import org.telegram.ui.ActionBar.e;
-public final class wp1 extends tz3 {
+public final class wp1 extends uz3 {
     public final xp1 M1;
 
-    public wp1(xp1 xp1Var, e eVar, Activity activity, vsb vsbVar, ArrayList arrayList) {
-        super(eVar, activity, vsbVar, arrayList);
+    public wp1(xp1 xp1Var, e eVar, Activity activity, ysb ysbVar, ArrayList arrayList) {
+        super(eVar, activity, ysbVar, arrayList);
         this.M1 = xp1Var;
     }
 

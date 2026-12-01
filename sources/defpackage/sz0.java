@@ -38,14 +38,14 @@ public final class sz0 implements Runnable {
                 return;
             case 4:
                 j01 j01Var2 = this.b;
-                r64[] r64VarArr = j01Var2.z;
+                s64[] s64VarArr = j01Var2.z;
                 j01Var2.n = null;
                 byte b2 = j01Var2.c;
                 if (b2 != 4) {
                     TreeMap treeMap = j01Var2.d;
                     if (b2 == 2 && j01Var2.t) {
-                        r64 r64Var = r64VarArr[j01Var2.y ? 1 : 0];
-                        if (j01Var2.o(r64Var)) {
+                        s64 s64Var = s64VarArr[j01Var2.y ? 1 : 0];
+                        if (j01Var2.o(s64Var)) {
                             long h = j01Var2.a.h();
                             if (!j01Var2.F) {
                                 ArrayList arrayList = new ArrayList();
@@ -59,7 +59,7 @@ public final class sz0 implements Runnable {
                                     Object obj = arrayList.get(i);
                                     i++;
                                     zz0 zz0Var2 = (zz0) obj;
-                                    int a = j01Var2.a(r64Var, h, zz0Var2.f, zz0Var2.b, 1, zz0Var2.a);
+                                    int a = j01Var2.a(s64Var, h, zz0Var2.f, zz0Var2.b, 1, zz0Var2.a);
                                     if (a >= 0) {
                                         zz0Var2.c.cancel();
                                         zz0Var2.c = null;
@@ -89,12 +89,12 @@ public final class sz0 implements Runnable {
                                         int i4 = i3 + 1;
                                         h01 h01Var2 = (h01) arrayList3.get(i3);
                                         g01 l2 = j01Var2.l(h01Var2.a);
-                                        r64 r64Var2 = r64VarArr[j01Var2.y ? 1 : 0];
+                                        s64 s64Var2 = s64VarArr[j01Var2.y ? 1 : 0];
                                         long j = h01Var2.g;
                                         int i5 = size3;
                                         int i6 = h01Var2.c;
                                         l2.getClass();
-                                        int a2 = j01Var2.a(r64Var2, h, j, i6, 0, zz0Var3.a);
+                                        int a2 = j01Var2.a(s64Var2, h, j, i6, 0, zz0Var3.a);
                                         if (a2 >= 0) {
                                             j01Var2.g(h01Var2);
                                             h01Var2.c = a2;

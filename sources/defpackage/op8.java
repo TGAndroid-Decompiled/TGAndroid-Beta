@@ -1,108 +1,140 @@
 package defpackage;
 
-import android.graphics.Bitmap;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
 import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
-import org.telegram.messenger.a;
-public final class op8 {
-    public static op8 j;
-    public final np8 a;
-    public final Paint b;
-    public Paint c;
-    public final Drawable d;
-    public final Drawable e;
-    public mp8 f;
-    public mp8 g;
-    public final mp8 h;
-    public int i;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public class op8 extends FrameLayout {
+    public final dra a;
+    public final TextView b;
+    public final ImageView c;
+    public final ImageView d;
+    public boolean e;
+    public jq8 f;
+    public tl h;
+    public Drawable n;
 
-    public op8() {
-        np8 np8Var = new np8(zsb.Ck, zsb.Dk, zsb.Ek, zsb.Fk, null);
-        this.a = np8Var;
-        np8 np8Var2 = new np8(zsb.Wk, zsb.Xk, -1, -1, null);
-        this.b = np8Var.f;
-        this.e = a.b.getDrawable(2131232315).mutate();
-        this.f = c(a.b.getDrawable(2131232370), np8Var);
-        this.h = c(a.b.getDrawable(2131232370), np8Var2);
-        this.g = c(a.b.getDrawable(2131232317), np8Var);
-        this.d = a.b.getDrawable(2131232315).mutate();
-        np8Var.a();
-        b();
+    public op8(Context context, ysb ysbVar) {
+        super(context);
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        setClipChildren(false);
+        linearLayout.setClipChildren(false);
+        dra draVar = new dra(context);
+        this.a = draVar;
+        draVar.setTypeface(gl.o());
+        draVar.setTextSize(15);
+        aub.W(draVar, ctb.G6, ysbVar);
+        linearLayout.addView(draVar, uxe.o(-1, -2));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setTextSize(1, 14.0f);
+        aub.X(textView, ctb.y6, ysbVar);
+        textView.setLineSpacing(gl.M(2.0f), 1.0f);
+        linearLayout.addView(textView, uxe.q(-1, -2, 0.0f, 0, 0, 1, 0, 0));
+        addView(linearLayout, uxe.d(-1, -2.0f, 0, 62.0f, 8.0f, 48.0f, 9.0f));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER_INSIDE;
+        imageView.setScaleType(scaleType);
+        addView(imageView, uxe.d(28, 28.0f, 0, 18.0f, 12.0f, 0.0f, 0.0f));
+        ImageView imageView2 = new ImageView(context);
+        this.d = imageView2;
+        imageView2.setScaleType(scaleType);
+        imageView2.setImageResource(2131232067);
+        aub.s(imageView2, ctb.M6, ysbVar, PorterDuff.Mode.SRC_ATOP);
+        addView(imageView2, uxe.d(24, 24.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
     }
 
-    public static mp8 c(Drawable drawable, np8 np8Var) {
-        if (drawable == null) {
-            return null;
-        }
-        int intrinsicWidth = drawable.getIntrinsicWidth();
-        int minimumHeight = drawable.getMinimumHeight();
-        Bitmap createBitmap = Bitmap.createBitmap(intrinsicWidth, minimumHeight, Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(createBitmap);
-        drawable.setBounds(0, 0, intrinsicWidth, minimumHeight);
-        drawable.draw(canvas);
-        np8Var.f.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
-        np8Var.d(0, -intrinsicWidth, 0, intrinsicWidth, 0.0f, minimumHeight);
-        canvas.drawRect(0.0f, 0.0f, intrinsicWidth, minimumHeight, np8Var.f);
-        np8Var.f.setXfermode(null);
-        int[] iArr = np8Var.l;
-        ?? bitmapDrawable = new BitmapDrawable(a.b.getResources(), createBitmap);
-        bitmapDrawable.b = drawable;
-        int[] iArr2 = new int[iArr.length];
-        bitmapDrawable.a = iArr2;
-        System.arraycopy(iArr, 0, iArr2, 0, iArr.length);
-        return bitmapDrawable;
-    }
-
-    public static op8 d() {
-        op8 op8Var = j;
-        if (op8Var == null) {
-            op8 op8Var2 = new op8();
-            j = op8Var2;
-            return op8Var2;
-        }
-        return op8Var;
-    }
-
-    public final mp8 a(mp8 mp8Var) {
-        np8 np8Var = this.a;
-        int[] iArr = np8Var.l;
-        int i = iArr[0];
-        int[] iArr2 = mp8Var.a;
-        if (i == iArr2[0] && iArr[1] == iArr2[1] && iArr[2] == iArr2[2] && iArr[3] == iArr2[3]) {
-            return mp8Var;
-        }
-        return c(mp8Var.b, np8Var);
-    }
-
-    public final void b() {
-        int i = zsb.z9;
-        if (zsb.w0(null, i, false) != this.i) {
-            this.i = zsb.w0(null, i, false);
-            this.e.setColorFilter(new PorterDuffColorFilter(this.i, PorterDuff.Mode.MULTIPLY));
-        }
-        this.f = a(this.f);
-        this.g = a(this.g);
-    }
-
-    public final Paint e() {
-        if (fg7.s1(yfc.t0).M3()) {
-            Paint paint = this.c;
-            if (paint == null) {
-                paint = new Paint(1);
-                this.c = paint;
+    public final void a(jq8 jq8Var, boolean z) {
+        long longValue;
+        boolean p = bgc.h(bgc.t0).p();
+        ImageView imageView = this.d;
+        if (p && jq8Var.a == 12 && jq8Var.b == 2131231155) {
+            imageView.setVisibility(8);
+            if (this.h == null) {
+                this.h = new tl(gl.M(24.0f), 13, this, false);
+                if (isAttachedToWindow()) {
+                    this.h.a();
+                }
             }
-            paint.setColor(zsb.w0(null, zsb.Fi, false));
-            return this.c;
+            Long i = ogc.i(bgc.h(bgc.t0).f());
+            if (i == null) {
+                longValue = 0;
+            } else {
+                longValue = i.longValue();
+            }
+            b(longValue, false);
+        } else {
+            imageView.setVisibility(0);
+            tl tlVar = this.h;
+            if (tlVar != null) {
+                tlVar.b();
+                this.h = null;
+            }
         }
-        return this.b;
+        this.f = jq8Var;
+        this.a.l(jq8Var.c, false);
+        this.b.setText(jq8Var.d);
+        this.c.setImageResource(jq8Var.b);
+        this.e = z;
     }
 
-    public final void f(float f, float f2, int i, int i2) {
-        this.a.d(0, f, 0, i, f2, i2);
+    public final void b(long j, boolean z) {
+        if (this.h == null) {
+            this.h = new tl(gl.M(24.0f), 13, this, false);
+            if (isAttachedToWindow()) {
+                this.h.a();
+            }
+        }
+        if (j == 0) {
+            if (this.n == null) {
+                Drawable mutate = getContext().getResources().getDrawable(2131232318).mutate();
+                this.n = mutate;
+                aub.x(this, mutate, ctb.v6, null, PorterDuff.Mode.SRC_IN);
+            }
+            this.h.g(this.n, z);
+            return;
+        }
+        this.h.j(j, z);
+    }
+
+    public final void c() {
+        this.h.setBounds((getWidth() - this.h.s) - gl.M(21.0f), (getHeight() - this.h.s) / 2, getWidth() - gl.M(21.0f), (getHeight() + this.h.s) / 2);
+    }
+
+    @Override
+    public void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        if (this.h != null) {
+            c();
+            this.h.k(Integer.valueOf(ctb.w0(null, ctb.v6, false)));
+            this.h.draw(canvas);
+        }
+        if (this.e) {
+            canvas.drawRect(gl.M(62.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight(), ctb.j0);
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        tl tlVar = this.h;
+        if (tlVar != null) {
+            tlVar.a();
+        }
+        super.onAttachedToWindow();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        tl tlVar = this.h;
+        if (tlVar != null) {
+            tlVar.b();
+        }
+        super.onDetachedFromWindow();
     }
 }

@@ -1,33 +1,49 @@
 package defpackage;
-public final class u5c implements Runnable {
-    public final byte a;
-    public final l6c b;
 
-    public u5c(l6c l6cVar, byte b) {
-        this.a = b;
-        this.b = l6cVar;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.os.Build;
+import android.util.Log;
+import java.util.concurrent.TimeUnit;
+public final class u5c extends BroadcastReceiver {
+    public v5c a;
+    public final v5c b;
+
+    public u5c(v5c v5cVar, v5c v5cVar2) {
+        this.b = v5cVar;
+        this.a = v5cVar2;
+    }
+
+    public final void a() {
+        if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
+            Log.d("FirebaseMessaging", "Connectivity change received registered");
+        }
+        this.b.a.registerReceiver(this, new IntentFilter("android.net.conn.CONNECTIVITY_CHANGE"));
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        l6c l6cVar = this.b;
-        switch (b) {
-            case 0:
-                if (l6cVar.i()) {
-                    l6cVar.j();
-                    return;
-                }
-                return;
-            default:
-                b6c b6cVar = l6cVar.K;
-                b6cVar.F1(true);
-                z5c z5cVar = l6cVar.y;
-                z5cVar.F1(true);
-                l6cVar.N.a(true, true);
-                gl.W3(z5cVar);
-                gl.W3(b6cVar);
-                return;
+    public final synchronized void onReceive(Context context, Intent intent) {
+        boolean z;
+        v5c v5cVar = this.a;
+        if (v5cVar == null) {
+            return;
         }
+        if (!v5cVar.d()) {
+            return;
+        }
+        if (!Log.isLoggable("FirebaseMessaging", 3) && (Build.VERSION.SDK_INT != 23 || !Log.isLoggable("FirebaseMessaging", 3))) {
+            z = false;
+        } else {
+            z = true;
+        }
+        if (z) {
+            Log.d("FirebaseMessaging", "Connectivity changed. Starting background sync.");
+        }
+        v5c v5cVar2 = this.a;
+        v5cVar2.d.e.schedule(v5cVar2, 0L, TimeUnit.SECONDS);
+        context.unregisterReceiver(this);
+        this.a = null;
     }
 }

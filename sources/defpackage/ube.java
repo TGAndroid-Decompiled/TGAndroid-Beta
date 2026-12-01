@@ -1,79 +1,56 @@
 package defpackage;
-
-import java.util.ArrayList;
-public final class ube extends txe {
-    private static final ube zzg;
-    private static volatile i6f zzh;
+public final class ube extends wxe {
+    private static final ube zzj;
+    private static volatile l6f zzk;
     private int zzc;
-    private xbe zzd;
-    private zbe zze;
-    private qze zzf = z6f.d;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private boolean zzg;
+    private boolean zzh;
+    private float zzi;
 
     static {
-        ube ubeVar = new ube();
-        zzg = ubeVar;
-        txe.g(ube.class, ubeVar);
-    }
-
-    public static tbe l() {
-        return (tbe) ((pxe) zzg.d(5));
+        ?? wxeVar = new wxe();
+        zzj = wxeVar;
+        wxe.g(ube.class, wxeVar);
     }
 
     @Override
     public final Object d(int i) {
-        i6f i6fVar;
-        switch (rce.a[i - 1]) {
+        l6f l6fVar;
+        switch (uce.a[i - 1]) {
             case 1:
-                return new ube();
+                return new wxe();
             case 2:
-                return new pxe(zzg);
+                return new sxe(zzj);
             case 3:
-                return new x6f(zzg, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003\u001b", new Object[]{"zzc", "zzd", "zze", "zzf", nbe.class});
+                return new a7f(zzj, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0000\u0000\u0001ဌ\u0000\u0002ဌ\u0001\u0003ဌ\u0002\u0004ဇ\u0003\u0005ဇ\u0004\u0006ခ\u0005", new Object[]{"zzc", "zzd", kde.f, "zze", kde.e, "zzf", kde.d, "zzg", "zzh", "zzi"});
             case 4:
-                return zzg;
+                return zzj;
             case 5:
-                i6f i6fVar2 = zzh;
-                if (i6fVar2 == null) {
+                l6f l6fVar2 = zzk;
+                if (l6fVar2 == null) {
                     synchronized (ube.class) {
-                        i6f i6fVar3 = zzh;
-                        i6fVar = i6fVar3;
-                        if (i6fVar3 == null) {
+                        l6f l6fVar3 = zzk;
+                        l6fVar = l6fVar3;
+                        if (l6fVar3 == null) {
                             ?? obj = new Object();
-                            zzh = obj;
-                            i6fVar = obj;
+                            zzk = obj;
+                            l6fVar = obj;
                         }
                     }
-                    return i6fVar;
+                    return l6fVar;
                 }
-                return i6fVar2;
+                return l6fVar2;
             case 6:
                 return (byte) 1;
             case 7:
                 break;
             default:
-                p5d.b();
+                s5d.b();
                 break;
         }
         return null;
-    }
-
-    public final void j(xbe xbeVar) {
-        this.zzd = xbeVar;
-        this.zzc |= 1;
-    }
-
-    public final void k(ArrayList arrayList) {
-        int i;
-        qze qzeVar = this.zzf;
-        if (!qzeVar.zza()) {
-            int size = qzeVar.size();
-            if (size == 0) {
-                i = 10;
-            } else {
-                i = size << 1;
-            }
-            this.zzf = qzeVar.zza(i);
-        }
-        vne.a(arrayList, this.zzf);
     }
 }

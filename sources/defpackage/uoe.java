@@ -1,8 +1,17 @@
 package defpackage;
+public final class uoe implements gv7 {
+    public static final uoe a = new Object();
 
-import java.io.IOException;
-public final class uoe extends IOException {
-    public uoe(Exception exc) {
-        super("Error in decoding CborValue from bytes", exc);
+    static {
+        nsb.z(nsb.r(uud.class, nsb.v(nsb.r(uud.class, nsb.v(nsb.r(uud.class, nsb.v(nsb.r(uud.class, new mtd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hv7 hv7Var = (hv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

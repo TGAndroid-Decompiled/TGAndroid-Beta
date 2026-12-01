@@ -1,36 +1,98 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
-public final class dn7 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final en7 b;
+import j$.util.DesugarCollections;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.atomic.AtomicBoolean;
+public final class dn7 {
+    public final LinkedHashMap a;
+    public final yl6 b;
 
-    public dn7(en7 en7Var, byte b) {
-        this.a = b;
-        this.b = en7Var;
+    public dn7(LinkedHashMap linkedHashMap, boolean z) {
+        this.a = linkedHashMap;
+        this.b = new yl6(z);
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        en7 en7Var = this.b;
-        switch (b) {
-            case 0:
-                en7Var.d.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            default:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                en7Var.n = floatValue;
-                View view = en7Var.b;
-                view.setAlpha(1.0f - floatValue);
-                view.setScaleX(1.0f - en7Var.n);
-                view.setScaleY(1.0f - en7Var.n);
-                en7Var.c.setColorFilter(new PorterDuffColorFilter(yn2.f(en7Var.n, -1, -2960428), PorterDuff.Mode.SRC_IN));
-                en7Var.a.invalidate();
-                return;
+    public final Map a() {
+        z18 z18Var;
+        Set<Map.Entry> entrySet = this.a.entrySet();
+        int b = bo6.b(xm2.c(entrySet, 10));
+        if (b < 16) {
+            b = 16;
         }
+        LinkedHashMap linkedHashMap = new LinkedHashMap(b);
+        for (Map.Entry entry : entrySet) {
+            Object value = entry.getValue();
+            if (value instanceof byte[]) {
+                byte[] bArr = (byte[]) value;
+                z18Var = new z18(entry.getKey(), Arrays.copyOf(bArr, bArr.length));
+            } else {
+                z18Var = new z18(entry.getKey(), entry.getValue());
+            }
+            linkedHashMap.put(z18Var.a, z18Var.b);
+        }
+        Map unmodifiableMap = DesugarCollections.unmodifiableMap(linkedHashMap);
+        unmodifiableMap.getClass();
+        return unmodifiableMap;
+    }
+
+    public final void b() {
+        if (!((AtomicBoolean) this.b.b).get()) {
+            return;
+        }
+        qmb.g("Do mutate preferences once returned to DataStore.");
+    }
+
+    public final void c(po8 po8Var, Object obj) {
+        po8Var.getClass();
+        d(po8Var, obj);
+    }
+
+    public final void d(po8 po8Var, Object obj) {
+        po8Var.getClass();
+        b();
+        LinkedHashMap linkedHashMap = this.a;
+        if (obj == null) {
+            b();
+            linkedHashMap.remove(po8Var);
+        } else if (obj instanceof Set) {
+            Set unmodifiableSet = DesugarCollections.unmodifiableSet(vm2.m((Set) obj));
+            unmodifiableSet.getClass();
+            linkedHashMap.put(po8Var, unmodifiableSet);
+        } else if (obj instanceof byte[]) {
+            byte[] bArr = (byte[]) obj;
+            linkedHashMap.put(po8Var, Arrays.copyOf(bArr, bArr.length));
+        } else {
+            linkedHashMap.put(po8Var, obj);
+        }
+    }
+
+    public final boolean equals(java.lang.Object r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dn7.equals(java.lang.Object):boolean");
+    }
+
+    public final int hashCode() {
+        int hashCode;
+        int i = 0;
+        for (Map.Entry entry : this.a.entrySet()) {
+            Object value = entry.getValue();
+            if (value instanceof byte[]) {
+                hashCode = Arrays.hashCode((byte[]) value);
+            } else {
+                hashCode = value.hashCode();
+            }
+            i += hashCode;
+        }
+        return i;
+    }
+
+    public final String toString() {
+        return vm2.f(this.a.entrySet(), ",\n", "{\n", "\n}", xe4.d, 24);
+    }
+
+    public dn7(boolean z) {
+        this(new LinkedHashMap(), z);
     }
 }

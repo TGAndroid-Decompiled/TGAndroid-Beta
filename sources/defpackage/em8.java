@@ -1,33 +1,31 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.ActionMode;
-import android.view.Menu;
-public final class em8 extends lm8 {
-    public final gm8 G;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class em8 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final lm8 b;
 
-    public em8(gm8 gm8Var, Context context, int i) {
-        super(context, i, null, null);
-        this.G = gm8Var;
+    public em8(lm8 lm8Var, byte b) {
+        this.a = b;
+        this.b = lm8Var;
     }
 
     @Override
-    public final void h(bz bzVar, ActionMode actionMode) {
-        if (bzVar.isFocused() && bzVar.hasSelection()) {
-            Menu menu = actionMode.getMenu();
-            if (menu.findItem(16908321) != null) {
-                ov1.D6(menu, this.G.d.f.h, false, true, true, true);
-            }
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        lm8 lm8Var = this.b;
+        switch (b) {
+            case 0:
+                lm8Var.S.setTranslationY(0.0f);
+                return;
+            case 1:
+                lm8Var.S.setTranslationY(0.0f);
+                return;
+            default:
+                lm8Var.S.setTranslationY(0.0f);
+                lm8Var.m0();
+                return;
         }
-    }
-
-    @Override
-    public final void j(boolean z) {
-        this.G.d.n0(this, z);
-    }
-
-    @Override
-    public final void k(lm8 lm8Var) {
-        this.G.d.o0(lm8Var);
     }
 }

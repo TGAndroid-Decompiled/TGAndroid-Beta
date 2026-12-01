@@ -4,7 +4,7 @@ import android.os.Bundle;
 import android.view.View;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class ei3 implements eb9 {
+public final class ei3 implements hb9 {
     public final byte a;
     public final yk3 b;
 
@@ -21,27 +21,27 @@ public final class ei3 implements eb9 {
         switch (b) {
             case 0:
                 Object obj = yk3Var.D0.y0.G(i).H;
-                if (obj instanceof z77) {
-                    z77 z77Var = (z77) obj;
+                if (obj instanceof a87) {
+                    a87 a87Var = (a87) obj;
                     Bundle bundle = new Bundle();
-                    int i2 = (z77.B0(z77Var.k) > 0L ? 1 : (z77.B0(z77Var.k) == 0L ? 0 : -1));
-                    TLRPC.Message message = z77Var.k;
+                    int i2 = (a87.B0(a87Var.k) > 0L ? 1 : (a87.B0(a87Var.k) == 0L ? 0 : -1));
+                    TLRPC.Message message = a87Var.k;
                     if (i2 >= 0) {
-                        bundle.putLong("user_id", z77.B0(message));
+                        bundle.putLong("user_id", a87.B0(message));
                     } else {
-                        bundle.putLong("chat_id", -z77.B0(message));
+                        bundle.putLong("chat_id", -a87.B0(message));
                     }
-                    bundle.putInt("message_id", z77Var.e1());
+                    bundle.putInt("message_id", a87Var.e1());
                     ov1 ov1Var = new ov1(bundle);
-                    yk3.B3(ov1Var, z77Var);
+                    yk3.B3(ov1Var, a87Var);
                     yk3Var.presentFragment(ov1Var);
                     return;
-                } else if (obj instanceof oab) {
-                    oab oabVar = (oab) obj;
-                    Bundle j = rw6.j(3, "type");
-                    j.putString("hashtag", oabVar.C);
-                    j.putInt("storiesCount", oabVar.J);
-                    yk3Var.presentFragment(new jp6(j, null));
+                } else if (obj instanceof rab) {
+                    rab rabVar = (rab) obj;
+                    Bundle j = sw6.j(3, "type");
+                    j.putString("hashtag", rabVar.C);
+                    j.putInt("storiesCount", rabVar.J);
+                    yk3Var.presentFragment(new kp6(j, null));
                     return;
                 } else {
                     return;

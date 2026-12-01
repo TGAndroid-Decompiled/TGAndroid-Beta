@@ -1,50 +1,48 @@
 package defpackage;
+public final class mtd implements uud {
+    public final byte a;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class mtd extends tsd {
-    public final utd s;
-
-    public mtd(utd utdVar) {
-        super((byte) 4);
-        this.s = utdVar;
+    public mtd(int i) {
+        this.a = i;
     }
 
     @Override
-    public final dsd B() {
-        return new gtd(this);
+    public final Class annotationType() {
+        return uud.class;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object obj2 = this.s.get(entry.getKey());
-            if (obj2 != null && obj2.equals(entry.getValue())) {
-                return true;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof uud) {
+                uud uudVar = (uud) obj;
+                if (this.a == uudVar.zza() && oud.a.equals(uudVar.zzb())) {
+                    return true;
+                }
+                return false;
             }
             return false;
         }
-        return false;
+        return true;
     }
 
     @Override
     public final int hashCode() {
-        return mbf.a(this.s.entrySet());
+        return (this.a ^ 14552422) + (oud.a.hashCode() ^ 2041407134);
     }
 
     @Override
-    public final Iterator iterator() {
-        return A().listIterator(0);
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + oud.a + ')';
     }
 
     @Override
-    public final int size() {
-        return this.s.d.size();
+    public final int zza() {
+        return this.a;
     }
 
     @Override
-    public final vec u() {
-        return A().listIterator(0);
+    public final oud zzb() {
+        return oud.a;
     }
 }

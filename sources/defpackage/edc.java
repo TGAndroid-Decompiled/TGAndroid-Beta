@@ -1,29 +1,57 @@
 package defpackage;
 
-import android.net.Uri;
-import android.text.TextPaint;
-import android.text.style.URLSpan;
+import android.content.Context;
+import android.util.LongSparseArray;
 import android.view.View;
-public final class edc extends URLSpan {
-    public final rrb a;
+import java.util.HashMap;
+public abstract class edc {
+    public final int a;
 
-    public edc(String str, rrb rrbVar) {
-        super(str != null ? str.replace((char) 8238, ' ') : str);
-        this.a = rrbVar;
+    public edc() {
+        int i = fdc.K;
+        fdc.K = i + 1;
+        this.a = i;
     }
 
-    @Override
-    public final void onClick(View view) {
-        y01.r(view.getContext(), Uri.parse(getURL()), true, true);
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        super.updateDrawState(textPaint);
-        rrb rrbVar = this.a;
-        if (rrbVar != null) {
-            rrbVar.a(textPaint);
+    public static void h(edc edcVar) {
+        if (fdc.M == null) {
+            fdc.M = new HashMap();
         }
-        textPaint.setUnderlineText(true);
+        if (fdc.L == null) {
+            fdc.L = new LongSparseArray();
+        }
+        Class<?> cls = edcVar.getClass();
+        if (!fdc.M.containsKey(cls)) {
+            fdc.M.put(cls, edcVar);
+            fdc.L.put(edcVar.a, edcVar);
+        }
+    }
+
+    public boolean c(fdc fdcVar, fdc fdcVar2) {
+        return fdcVar.J(fdcVar2);
+    }
+
+    public View d(Context context, tb9 tb9Var, int i, ysb ysbVar) {
+        o5 o5Var = new o5(i, ysbVar, context);
+        o5Var.setLayoutParams(uxe.c(-2.0f, -1));
+        return o5Var;
+    }
+
+    public boolean e(fdc fdcVar, fdc fdcVar2) {
+        return fdcVar.K(fdcVar2);
+    }
+
+    public boolean f() {
+        return !(this instanceof qo9);
+    }
+
+    public boolean g() {
+        return this instanceof r22;
+    }
+
+    public void a(tb9 tb9Var, View view, fdc fdcVar) {
+    }
+
+    public void b(View view, fdc fdcVar, boolean z, oec oecVar, tec tecVar) {
     }
 }

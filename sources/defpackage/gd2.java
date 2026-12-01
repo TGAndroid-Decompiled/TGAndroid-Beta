@@ -7,35 +7,35 @@ import android.graphics.drawable.Drawable;
 import android.view.MotionEvent;
 import android.view.View;
 import java.util.HashSet;
-public final class gd2 extends View implements ssb {
-    public final ffc a;
-    public final vsb b;
+public final class gd2 extends View implements vsb {
+    public final ifc a;
+    public final ysb b;
     public int c;
     public int d;
     public sc2 e;
     public float f;
     public int h;
 
-    public gd2(Context context, vsb vsbVar) {
+    public gd2(Context context, ysb ysbVar) {
         super(context);
-        this.b = vsbVar;
-        ffc ffcVar = new ffc();
-        this.a = ffcVar;
-        ffcVar.setCallback(this);
-        ffcVar.n = ue6.M0(2131743474, null);
-        ffcVar.o = ue6.M0(2131743475, null);
-        ffcVar.p = ue6.M0(2131743473, null);
-        ffcVar.j = new no1(this, (byte) 29);
+        this.b = ysbVar;
+        ifc ifcVar = new ifc();
+        this.a = ifcVar;
+        ifcVar.setCallback(this);
+        ifcVar.n = ve6.M0(2131743474, null);
+        ifcVar.o = ve6.M0(2131743475, null);
+        ifcVar.p = ve6.M0(2131743473, null);
+        ifcVar.j = new no1(this, (byte) 29);
     }
 
     public final void a(Canvas canvas) {
         Paint paint;
         boolean b1;
-        vsb vsbVar = this.b;
-        if (vsbVar != null) {
-            vsbVar.c(0.0f, this.f, getMeasuredWidth(), this.h);
+        ysb ysbVar = this.b;
+        if (ysbVar != null) {
+            ysbVar.c(0.0f, this.f, getMeasuredWidth(), this.h);
         } else {
-            zsb.q(0.0f, this.f, getMeasuredWidth(), this.h);
+            ctb.q(0.0f, this.f, getMeasuredWidth(), this.h);
         }
         float M = gl.M(18.0f);
         float M2 = gl.M(6.0f);
@@ -43,22 +43,22 @@ public final class gd2 extends View implements ssb {
         float M4 = gl.M(6.0f) + this.d;
         float M5 = gl.M(18.0f);
         float M6 = gl.M(18.0f);
-        if (vsbVar != null) {
-            paint = vsbVar.e("paintChatActionBackground");
+        if (ysbVar != null) {
+            paint = ysbVar.e("paintChatActionBackground");
         } else {
             paint = null;
         }
         if (paint == null) {
-            paint = zsb.T0("paintChatActionBackground");
+            paint = ctb.T0("paintChatActionBackground");
         }
         canvas.drawRoundRect(M, M2, M3, M4, M5, M6, paint);
-        if (vsbVar != null) {
-            b1 = vsbVar.h();
+        if (ysbVar != null) {
+            b1 = ysbVar.h();
         } else {
-            b1 = zsb.b1();
+            b1 = ctb.b1();
         }
         if (b1) {
-            canvas.drawRoundRect(gl.M(18.0f), gl.M(6.0f), gl.M(18.0f) + this.c, gl.M(6.0f) + this.d, gl.M(18.0f), gl.M(18.0f), zsb.h2);
+            canvas.drawRoundRect(gl.M(18.0f), gl.M(6.0f), gl.M(18.0f) + this.c, gl.M(6.0f) + this.d, gl.M(18.0f), gl.M(18.0f), ctb.h2);
         }
     }
 
@@ -69,9 +69,9 @@ public final class gd2 extends View implements ssb {
 
     @Override
     public final void onDraw(Canvas canvas) {
-        ffc ffcVar = this.a;
-        ffcVar.setBounds(gl.M(18.0f), gl.M(6.0f), gl.M(18.0f) + this.c, gl.M(6.0f) + this.d);
-        ffcVar.draw(canvas);
+        ifc ifcVar = this.a;
+        ifcVar.setBounds(gl.M(18.0f), gl.M(6.0f), gl.M(18.0f) + this.c, gl.M(6.0f) + this.d);
+        ifcVar.draw(canvas);
     }
 
     @Override

@@ -10,9 +10,9 @@ public final class gf7 extends n71 {
     }
 
     @Override
-    public final void e(int i, Object obj, ihc ihcVar) {
+    public final void e(int i, Object obj, lhc lhcVar) {
         Void r3 = (Void) obj;
-        ui7.a0(i).a.c(new lm3(i, ihcVar, (byte) 27));
+        vi7.a0(i).a.c(new lm3(i, lhcVar, (byte) 27));
     }
 
     @Override
@@ -20,13 +20,13 @@ public final class gf7 extends n71 {
         Void r2 = (Void) obj;
         TL_account.getWebBrowserSettings getwebbrowsersettings = new TL_account.getWebBrowserSettings();
         getwebbrowsersettings.hash = j;
-        this.e.getConnectionsManager().sendRequestTyped(getwebbrowsersettings, new hc((byte) 0), new ew4(m71Var, (byte) 21));
+        this.e.getConnectionsManager().sendRequestTyped(getwebbrowsersettings, new hc((byte) 0), new fw4(m71Var, (byte) 21));
     }
 
     @Override
     public final void g(int i, Object obj, Object obj2) {
         Void r3 = (Void) obj;
-        ui7.a0(i).a.c(new lm3(i, (TL_account.TL_webBrowserSettings) obj2, (byte) 28));
+        vi7.a0(i).a.c(new lm3(i, (TL_account.TL_webBrowserSettings) obj2, (byte) 28));
     }
 
     @Override

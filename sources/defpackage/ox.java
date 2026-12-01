@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.os.HandlerThread;
-public final class ox implements lkb {
+public final class ox implements okb {
     public final byte a;
     public final int b;
 

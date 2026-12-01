@@ -27,7 +27,7 @@ public final class b52 implements TextWatcher {
                     if (isEmpty) {
                         i = 2131746040;
                     }
-                    textView.setText(ue6.M0(i, null));
+                    textView.setText(ve6.M0(i, null));
                     return;
                 }
                 return;
@@ -38,7 +38,7 @@ public final class b52 implements TextWatcher {
                     if (isEmpty2) {
                         i = 2131746040;
                     }
-                    textView.setText(ue6.M0(i, null));
+                    textView.setText(ve6.M0(i, null));
                     return;
                 }
                 return;

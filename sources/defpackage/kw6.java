@@ -1,30 +1,23 @@
 package defpackage;
 
-import android.os.Bundle;
-public final class kw6 {
-    public static final String a;
-    public static final String b;
-    public static final String c;
-    public static final String d;
+import java.util.HashSet;
+public abstract class kw6 {
+    public static final HashSet a = new HashSet();
+    public static String b = "media3.common";
 
-    static {
-        String str = ghc.a;
-        a = "0";
-        b = "1";
-        c = "2";
-        d = "3";
+    public static synchronized void a(String str) {
+        synchronized (kw6.class) {
+            if (a.add(str)) {
+                b += ", " + str;
+            }
+        }
     }
 
-    public static kw6 a(Bundle bundle) {
-        Bundle o = ghc.o(bundle.getBundle(a));
-        bundle.getBoolean(b, false);
-        bundle.getBoolean(c, false);
-        bundle.getBoolean(d, false);
-        if (o == null) {
-            o = Bundle.EMPTY;
+    public static synchronized String b() {
+        String str;
+        synchronized (kw6.class) {
+            str = b;
         }
-        ?? obj = new Object();
-        new Bundle(o);
-        return obj;
+        return str;
     }
 }

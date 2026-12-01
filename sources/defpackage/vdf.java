@@ -1,30 +1,24 @@
 package defpackage;
+public enum vdf implements csd {
+    UNKNOWN_FORMAT(0),
+    NV16(1),
+    NV21(2),
+    YV12(3),
+    YUV_420_888(7),
+    JPEG(8),
+    BITMAP(4),
+    CM_SAMPLE_BUFFER_REF(5),
+    UI_IMAGE(6),
+    CV_PIXEL_BUFFER_REF(9);
+    
+    public final byte a;
 
-import java.util.Arrays;
-public final class vdf {
-    public final sdf a;
-    public final Integer b;
-
-    public vdf(mob mobVar) {
-        this.a = (sdf) mobVar.b;
-        this.b = (Integer) mobVar.c;
+    vdf(int i) {
+        this.a = i;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof vdf)) {
-            return false;
-        }
-        vdf vdfVar = (vdf) obj;
-        if (o0f.a(this.a, vdfVar.a) && o0f.a(this.b, vdfVar.b) && o0f.a(null, null) && o0f.a(null, null)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
+    @Override
+    public final int zza() {
+        return this.a;
     }
 }

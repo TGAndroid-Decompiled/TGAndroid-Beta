@@ -81,9 +81,9 @@ public final class dx1 extends AnimatorListenerAdapter {
                     recordCircle.P = false;
                     recordCircle.invalidate();
                 }
-                i0b i0bVar = chatActivityEnterView.L5;
-                if (i0bVar != null) {
-                    i0bVar.a();
+                l0b l0bVar = chatActivityEnterView.L5;
+                if (l0bVar != null) {
+                    l0bVar.a();
                 }
                 Bitmap bitmap = chatActivityEnterView.O5;
                 if (bitmap != null) {

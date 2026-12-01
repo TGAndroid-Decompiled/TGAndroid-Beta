@@ -1,252 +1,519 @@
 package defpackage;
 
-import android.graphics.Color;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class trb extends c4 {
-    public static final Parcelable.Creator<trb> CREATOR = new wzd((byte) 6);
-    public float a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int h;
-    public int n;
-    public String r;
-    public int s;
-    public int w;
-    public String x;
-    public JSONObject y;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.RectF;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.ArrayList;
+public final class trb extends FrameLayout {
+    public byte E;
+    public boolean F;
+    public int G;
+    public Paint H;
+    public boolean I;
+    public final ysb a;
+    public final TextView b;
+    public final hn c;
+    public final u69 d;
+    public ne0 e;
+    public final ImageView f;
+    public boolean h;
+    public boolean n;
+    public boolean r;
+    public final byte s;
+    public boolean w;
+    public float x;
+    public float y;
 
-    public trb(float f, int i, int i2, int i3, int i4, int i5, int i6, int i7, String str, int i8, int i9, String str2) {
-        this.a = f;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
-        this.f = i5;
-        this.h = i6;
-        this.n = i7;
-        this.r = str;
-        this.s = i8;
-        this.w = i9;
-        this.x = str2;
-        if (str2 != null) {
-            try {
-                this.y = new JSONObject(this.x);
-                return;
-            } catch (JSONException unused) {
-                this.y = null;
-                this.x = null;
-                return;
-            }
-        }
-        this.y = null;
-    }
-
-    public static final int c(String str) {
-        if (str != null && str.length() == 9 && str.charAt(0) == '#') {
-            try {
-                return Color.argb(Integer.parseInt(str.substring(7, 9), 16), Integer.parseInt(str.substring(1, 3), 16), Integer.parseInt(str.substring(3, 5), 16), Integer.parseInt(str.substring(5, 7), 16));
-            } catch (NumberFormatException unused) {
-            }
-        }
-        return 0;
-    }
-
-    public static final String d(int i) {
-        return String.format("#%02X%02X%02X%02X", Integer.valueOf(Color.red(i)), Integer.valueOf(Color.green(i)), Integer.valueOf(Color.blue(i)), Integer.valueOf(Color.alpha(i)));
-    }
-
-    public final JSONObject b() {
-        JSONObject jSONObject = new JSONObject();
-        try {
-            jSONObject.put("fontScale", this.a);
-            int i = this.b;
-            if (i != 0) {
-                jSONObject.put("foregroundColor", d(i));
-            }
-            int i2 = this.c;
-            if (i2 != 0) {
-                jSONObject.put("backgroundColor", d(i2));
-            }
-            int i3 = this.d;
-            if (i3 != 0) {
-                if (i3 != 1) {
-                    if (i3 != 2) {
-                        if (i3 != 3) {
-                            if (i3 == 4) {
-                                jSONObject.put("edgeType", "DEPRESSED");
-                            }
-                        } else {
-                            jSONObject.put("edgeType", "RAISED");
-                        }
-                    } else {
-                        jSONObject.put("edgeType", "DROP_SHADOW");
-                    }
-                } else {
-                    jSONObject.put("edgeType", "OUTLINE");
-                }
-            } else {
-                jSONObject.put("edgeType", "NONE");
-            }
-            int i4 = this.e;
-            if (i4 != 0) {
-                jSONObject.put("edgeColor", d(i4));
-            }
-            int i5 = this.f;
-            if (i5 != 0) {
-                if (i5 != 1) {
-                    if (i5 == 2) {
-                        jSONObject.put("windowType", "ROUNDED_CORNERS");
-                    }
-                } else {
-                    jSONObject.put("windowType", "NORMAL");
-                }
-            } else {
-                jSONObject.put("windowType", "NONE");
-            }
-            int i6 = this.h;
-            if (i6 != 0) {
-                jSONObject.put("windowColor", d(i6));
-            }
-            if (this.f == 2) {
-                jSONObject.put("windowRoundedCornerRadius", this.n);
-            }
-            String str = this.r;
-            if (str != null) {
-                jSONObject.put("fontFamily", str);
-            }
-            switch (this.s) {
-                case 0:
-                    jSONObject.put("fontGenericFamily", "SANS_SERIF");
-                    break;
-                case 1:
-                    jSONObject.put("fontGenericFamily", "MONOSPACED_SANS_SERIF");
-                    break;
-                case 2:
-                    jSONObject.put("fontGenericFamily", "SERIF");
-                    break;
-                case 3:
-                    jSONObject.put("fontGenericFamily", "MONOSPACED_SERIF");
-                    break;
-                case 4:
-                    jSONObject.put("fontGenericFamily", "CASUAL");
-                    break;
-                case 5:
-                    jSONObject.put("fontGenericFamily", "CURSIVE");
-                    break;
-                case 6:
-                    jSONObject.put("fontGenericFamily", "SMALL_CAPITALS");
-                    break;
-            }
-            int i7 = this.w;
-            if (i7 != 0) {
-                if (i7 != 1) {
-                    if (i7 != 2) {
-                        if (i7 == 3) {
-                            jSONObject.put("fontStyle", "BOLD_ITALIC");
-                        }
-                    } else {
-                        jSONObject.put("fontStyle", "ITALIC");
-                    }
-                } else {
-                    jSONObject.put("fontStyle", "BOLD");
-                }
-            } else {
-                jSONObject.put("fontStyle", "NORMAL");
-            }
-            JSONObject jSONObject2 = this.y;
-            if (jSONObject2 != null) {
-                jSONObject.put("customData", jSONObject2);
-            }
-        } catch (JSONException unused) {
-        }
-        return jSONObject;
-    }
-
-    public final boolean equals(Object obj) {
-        boolean z;
-        boolean z2;
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof trb)) {
-            return false;
-        }
-        trb trbVar = (trb) obj;
-        JSONObject jSONObject = this.y;
-        if (jSONObject != null) {
-            z = false;
+    public trb(int i, ysb ysbVar, Context context) {
+        super(context);
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        boolean z = r11.a;
+        this.I = false;
+        this.a = ysbVar;
+        this.s = (byte) 21;
+        TextView textView = new TextView(context);
+        this.b = textView;
+        yo8.w(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        if (ve6.a0) {
+            i2 = 5;
         } else {
-            z = true;
+            i2 = 3;
         }
-        JSONObject jSONObject2 = trbVar.y;
-        if (jSONObject2 != null) {
-            z2 = false;
+        textView.setGravity(i2 | 16);
+        aub.X(textView, ctb.G6, ysbVar);
+        if (ve6.a0) {
+            i3 = 5;
         } else {
-            z2 = true;
+            i3 = 3;
         }
-        if (z != z2) {
-            return false;
+        addView(textView, uxe.d(-1, -1.0f, i3 | 48, 21.0f, 0.0f, 21.0f, 0.0f));
+        hn hnVar = new hn(context, true, true, !ve6.a0);
+        this.c = hnVar;
+        hnVar.b(0.55f, 320L, q53.h);
+        hnVar.setTextSize(gl.M(16.0f));
+        if (ve6.a0) {
+            i4 = 3;
+        } else {
+            i4 = 5;
         }
-        if ((jSONObject == null || jSONObject2 == null || b06.a(jSONObject, jSONObject2)) && this.a == trbVar.a && this.b == trbVar.b && this.c == trbVar.c && this.d == trbVar.d && this.e == trbVar.e && this.f == trbVar.f && this.h == trbVar.h && this.n == trbVar.n && ee1.d(this.r, trbVar.r) && this.s == trbVar.s && this.w == trbVar.w) {
-            return true;
+        hnVar.setGravity(i4 | 16);
+        aub.U(hnVar, ctb.I6, ysbVar);
+        if (ve6.a0) {
+            i5 = 3;
+        } else {
+            i5 = 5;
         }
-        return false;
+        addView(hnVar, uxe.d(-2, -1.0f, i5 | 48, 17.0f, 0.0f, 17.0f, 0.0f));
+        ?? imageView = new ImageView(context);
+        this.d = imageView;
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
+        imageView.setScaleType(scaleType);
+        int i7 = ctb.m6;
+        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+        aub.s(imageView, i7, ysbVar, mode);
+        imageView.setVisibility(8);
+        if (ve6.a0) {
+            i6 = 5;
+        } else {
+            i6 = 3;
+        }
+        addView((View) imageView, uxe.d(-2, -2.0f, i6 | 16, 16.0f, 0.0f, 16.0f, 0.0f));
+        ImageView imageView2 = new ImageView(context);
+        this.f = imageView2;
+        imageView2.setScaleType(scaleType);
+        imageView2.setVisibility(4);
+        aub.s(imageView2, i7, ysbVar, mode);
+        addView(imageView2, uxe.d(-2, -2.0f, (ve6.a0 ? 3 : 5) | 16, 21.0f, 0.0f, 21.0f, 0.0f));
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Float.valueOf(this.a), Integer.valueOf(this.b), Integer.valueOf(this.c), Integer.valueOf(this.d), Integer.valueOf(this.e), Integer.valueOf(this.f), Integer.valueOf(this.h), Integer.valueOf(this.n), this.r, Integer.valueOf(this.s), Integer.valueOf(this.w), String.valueOf(this.y)});
+    public final void a(ArrayList arrayList, boolean z) {
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        setEnabled(z);
+        ImageView imageView = this.f;
+        hn hnVar = this.c;
+        float f5 = 0.5f;
+        TextView textView = this.b;
+        if (arrayList != null) {
+            if (z) {
+                f3 = 1.0f;
+            } else {
+                f3 = 0.5f;
+            }
+            arrayList.add(ObjectAnimator.ofFloat(textView, "alpha", f3));
+            if (hnVar.getVisibility() == 0) {
+                if (z) {
+                    f4 = 1.0f;
+                } else {
+                    f4 = 0.5f;
+                }
+                arrayList.add(ObjectAnimator.ofFloat(hnVar, "alpha", f4));
+            }
+            if (imageView.getVisibility() == 0) {
+                if (z) {
+                    f5 = 1.0f;
+                }
+                arrayList.add(ObjectAnimator.ofFloat(imageView, "alpha", f5));
+                return;
+            }
+            return;
+        }
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.5f;
+        }
+        textView.setAlpha(f);
+        if (hnVar.getVisibility() == 0) {
+            if (z) {
+                f2 = 1.0f;
+            } else {
+                f2 = 0.5f;
+            }
+            hnVar.setAlpha(f2);
+        }
+        if (imageView.getVisibility() == 0) {
+            if (z) {
+                f5 = 1.0f;
+            }
+            imageView.setAlpha(f5);
+        }
+    }
+
+    public final void b(CharSequence charSequence, boolean z) {
+        this.b.setText(charSequence);
+        this.c.setVisibility(4);
+        this.f.setVisibility(4);
+        this.h = z;
+        setWillNotDraw(!z);
+    }
+
+    public final void c(CharSequence charSequence, CharSequence charSequence2, boolean z, boolean z2) {
+        this.b.setText(charSequence);
+        this.f.setVisibility(4);
+        hn hnVar = this.c;
+        if (charSequence2 != null) {
+            hnVar.c(charSequence2, z, true);
+            hnVar.setVisibility(0);
+        } else {
+            hnVar.setVisibility(4);
+        }
+        this.h = z2;
+        setWillNotDraw(!z2);
+        requestLayout();
+    }
+
+    public final void d() {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6 = 3;
+        if (ve6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        TextView textView = this.b;
+        textView.setGravity(i | 16);
+        removeView(textView);
+        if (ve6.a0) {
+            i2 = 5;
+        } else {
+            i2 = 3;
+        }
+        float f = this.s;
+        addView(textView, uxe.d(-1, -1.0f, i2 | 48, f, 0.0f, f, 0.0f));
+        if (ve6.a0) {
+            i3 = 3;
+        } else {
+            i3 = 5;
+        }
+        hn hnVar = this.c;
+        hnVar.setGravity(i3 | 16);
+        removeView(hnVar);
+        if (ve6.a0) {
+            i4 = 3;
+        } else {
+            i4 = 5;
+        }
+        addView(hnVar, uxe.d(-2, -1.0f, i4 | 48, f, 0.0f, f, 0.0f));
+        View view = this.d;
+        removeView(view);
+        if (ve6.a0) {
+            i5 = 5;
+        } else {
+            i5 = 3;
+        }
+        addView(view, uxe.d(-2, -2.0f, i5 | 16, 21.0f, 0.0f, 21.0f, 0.0f));
+        View view2 = this.f;
+        removeView(view2);
+        if (!ve6.a0) {
+            i6 = 5;
+        }
+        addView(view2, uxe.d(-2, -2.0f, i6 | 16, f, 0.0f, f, 0.0f));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        String jSONObject;
-        JSONObject jSONObject2 = this.y;
-        if (jSONObject2 == null) {
-            jSONObject = null;
-        } else {
-            jSONObject = jSONObject2.toString();
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        float f2;
+        int i = 0;
+        float f3 = 0.0f;
+        if (this.r || this.y != 0.0f) {
+            if (this.H == null) {
+                Paint paint = new Paint(1);
+                this.H = paint;
+                paint.setColor(ctb.v0(ctb.O5, this.a));
+            }
+            boolean z = this.w;
+            float f4 = this.x;
+            if (z) {
+                f = f4 + 0.016f;
+                this.x = f;
+                if (f > 1.0f) {
+                    this.x = 1.0f;
+                    this.w = false;
+                    f = 1.0f;
+                }
+            } else {
+                f = f4 - 0.016f;
+                this.x = f;
+                if (f < 0.0f) {
+                    this.x = 0.0f;
+                    this.w = true;
+                    f = 0.0f;
+                }
+            }
+            int i2 = this.G;
+            if (i2 > 0) {
+                this.G = i2 - 15;
+            } else {
+                boolean z2 = this.r;
+                float f5 = this.y;
+                if (z2) {
+                    if (f5 != 1.0f) {
+                        float f6 = f5 + 0.10666667f;
+                        this.y = f6;
+                        if (f6 > 1.0f) {
+                            this.y = 1.0f;
+                        }
+                    }
+                } else if (f5 != 0.0f) {
+                    float f7 = f5 - 0.10666667f;
+                    this.y = f7;
+                    if (f7 < 0.0f) {
+                        this.y = 0.0f;
+                    }
+                }
+            }
+            this.H.setAlpha((int) (((f * 0.4f) + 0.6f) * this.y * 255.0f));
+            int measuredHeight = getMeasuredHeight() >> 1;
+            RectF rectF = gl.P;
+            int measuredWidth = getMeasuredWidth();
+            float f8 = this.s;
+            rectF.set((measuredWidth - gl.M(f8)) - gl.M(this.E), measuredHeight - gl.M(3.0f), getMeasuredWidth() - gl.M(f8), gl.M(3.0f) + measuredHeight);
+            if (ve6.a0) {
+                rectF.left = getMeasuredWidth() - rectF.left;
+                rectF.right = getMeasuredWidth() - rectF.right;
+            }
+            canvas.drawRoundRect(rectF, gl.M(3.0f), gl.M(3.0f), this.H);
+            invalidate();
         }
-        this.x = jSONObject;
-        int r = u3f.r(parcel, 20293);
-        float f = this.a;
-        u3f.q(parcel, 2, 4);
-        parcel.writeFloat(f);
-        int i2 = this.b;
-        u3f.q(parcel, 3, 4);
-        parcel.writeInt(i2);
-        int i3 = this.c;
-        u3f.q(parcel, 4, 4);
-        parcel.writeInt(i3);
-        int i4 = this.d;
-        u3f.q(parcel, 5, 4);
-        parcel.writeInt(i4);
-        int i5 = this.e;
-        u3f.q(parcel, 6, 4);
-        parcel.writeInt(i5);
-        int i6 = this.f;
-        u3f.q(parcel, 7, 4);
-        parcel.writeInt(i6);
-        int i7 = this.h;
-        u3f.q(parcel, 8, 4);
-        parcel.writeInt(i7);
-        int i8 = this.n;
-        u3f.q(parcel, 9, 4);
-        parcel.writeInt(i8);
-        u3f.l(parcel, 10, this.r);
-        int i9 = this.s;
-        u3f.q(parcel, 11, 4);
-        parcel.writeInt(i9);
-        int i10 = this.w;
-        u3f.q(parcel, 12, 4);
-        parcel.writeInt(i10);
-        u3f.l(parcel, 13, this.x);
-        u3f.s(parcel, r);
+        this.c.setAlpha(1.0f - this.y);
+        super.dispatchDraw(canvas);
+        if (this.h) {
+            if (this.d.getVisibility() == 0) {
+                f2 = 58.0f;
+            } else {
+                f2 = 20.0f;
+            }
+            int M = gl.M(f2);
+            if (!ve6.a0) {
+                f3 = M;
+            }
+            float f9 = f3;
+            float measuredHeight2 = getMeasuredHeight() - 1;
+            int measuredWidth2 = getMeasuredWidth();
+            if (ve6.a0) {
+                i = M;
+            }
+            canvas.drawLine(f9, measuredHeight2, measuredWidth2 - i, getMeasuredHeight() - 1, ctb.j0);
+        }
+    }
+
+    public TextView getTextView() {
+        return this.b;
+    }
+
+    public ne0 getValueBackupImageView() {
+        int i;
+        if (this.e == null) {
+            ne0 ne0Var = new ne0(getContext());
+            this.e = ne0Var;
+            if (ve6.a0) {
+                i = 3;
+            } else {
+                i = 5;
+            }
+            float f = this.s - 4;
+            addView(ne0Var, uxe.d(24, 24.0f, i | 16, f, 0.0f, f, 0.0f));
+        }
+        return this.e;
+    }
+
+    public ImageView getValueImageView() {
+        return this.f;
+    }
+
+    public hn getValueTextView() {
+        return this.c;
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        ne0 ne0Var = this.e;
+        if (ne0Var != null && ne0Var.getImageReceiver() != null && (this.e.getImageReceiver().t() instanceof vl)) {
+            ((vl) this.e.getImageReceiver().t()).o(this);
+        }
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        String str;
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        StringBuilder sb = new StringBuilder();
+        sb.append((Object) this.b.getText());
+        hn hnVar = this.c;
+        if (hnVar != null && hnVar.getVisibility() == 0) {
+            str = "\n" + ((Object) hnVar.getText());
+        } else {
+            str = "";
+        }
+        sb.append(str);
+        accessibilityNodeInfo.setText(sb.toString());
+        accessibilityNodeInfo.setEnabled(isEnabled());
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (this.F && getParent() != null) {
+            this.G = (int) ((getTop() / ((View) getParent()).getMeasuredHeight()) * 150.0f);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        setMeasuredDimension(View.MeasureSpec.getSize(i), gl.M(50.0f) + (this.h ? 1 : 0));
+        int measuredWidth = ((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - gl.M(34.0f);
+        if (this.I) {
+            i3 = measuredWidth;
+        } else {
+            i3 = measuredWidth / 2;
+        }
+        ImageView imageView = this.f;
+        if (imageView.getVisibility() == 0) {
+            imageView.measure(View.MeasureSpec.makeMeasureSpec(i3, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824));
+        }
+        u69 u69Var = this.d;
+        if (u69Var.getVisibility() == 0) {
+            u69Var.measure(View.MeasureSpec.makeMeasureSpec(i3, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), Integer.MIN_VALUE));
+            if (this.I) {
+                i3 = yo8.B(8.0f, u69Var.getMeasuredWidth(), i3);
+            }
+        }
+        ne0 ne0Var = this.e;
+        if (ne0Var != null) {
+            ne0Var.measure(View.MeasureSpec.makeMeasureSpec(ne0Var.getLayoutParams().height, 1073741824), View.MeasureSpec.makeMeasureSpec(this.e.getLayoutParams().width, 1073741824));
+            if (this.I) {
+                i3 = yo8.B(8.0f, this.e.getMeasuredWidth(), i3);
+            }
+        }
+        hn hnVar = this.c;
+        if (hnVar.getVisibility() == 0) {
+            hnVar.measure(View.MeasureSpec.makeMeasureSpec(i3, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824));
+            if (this.I) {
+                measuredWidth = yo8.B(8.0f, hnVar.getMeasuredWidth(), i3);
+            } else {
+                measuredWidth = (measuredWidth - hnVar.getMeasuredWidth()) - gl.M(8.0f);
+            }
+            if (imageView.getVisibility() == 0) {
+                ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) imageView.getLayoutParams();
+                boolean z = ve6.a0;
+                int i4 = this.s + 4;
+                if (z) {
+                    marginLayoutParams.leftMargin = hnVar.getMeasuredWidth() + gl.M(i4);
+                } else {
+                    marginLayoutParams.rightMargin = hnVar.getMeasuredWidth() + gl.M(i4);
+                }
+            }
+        }
+        this.b.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, 1073741824), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824));
+    }
+
+    public void setBetterLayout(boolean z) {
+        this.I = z;
+    }
+
+    public void setCanDisable(boolean z) {
+        this.n = z;
+    }
+
+    @Override
+    public void setEnabled(boolean z) {
+        float f;
+        float f2;
+        super.setEnabled(z);
+        float f3 = 1.0f;
+        if (!z && this.n) {
+            f = 0.5f;
+        } else {
+            f = 1.0f;
+        }
+        this.b.setAlpha(f);
+        hn hnVar = this.c;
+        if (hnVar.getVisibility() == 0) {
+            if (!z && this.n) {
+                f2 = 0.5f;
+            } else {
+                f2 = 1.0f;
+            }
+            hnVar.setAlpha(f2);
+        }
+        ImageView imageView = this.f;
+        if (imageView.getVisibility() == 0) {
+            if (!z && this.n) {
+                f3 = 0.5f;
+            }
+            imageView.setAlpha(f3);
+        }
+    }
+
+    public void setIcon(int i) {
+        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) this.b.getLayoutParams();
+        u69 u69Var = this.d;
+        if (i == 0) {
+            u69Var.setVisibility(8);
+            boolean z = ve6.a0;
+            float f = this.s;
+            if (z) {
+                marginLayoutParams.rightMargin = gl.M(f);
+                return;
+            } else {
+                marginLayoutParams.leftMargin = gl.M(f);
+                return;
+            }
+        }
+        u69Var.setImageResource(i);
+        aub.s(u69Var, ctb.m6, this.a, PorterDuff.Mode.MULTIPLY);
+        u69Var.setBackground(null);
+        u69Var.setVisibility(0);
+        if (ve6.a0) {
+            marginLayoutParams.rightMargin = gl.M(58.0f);
+        } else {
+            marginLayoutParams.leftMargin = gl.M(58.0f);
+        }
+    }
+
+    public void setTextColor(int i) {
+        TextView textView = this.b;
+        aub.q(textView);
+        textView.setTextColor(i);
+    }
+
+    public void setTextValueColor(int i) {
+        hn hnVar = this.c;
+        aub.q(hnVar);
+        hnVar.setTextColor(i);
+    }
+
+    public trb(Context context) {
+        this(0, null, context);
+    }
+
+    public trb(Context context, ysb ysbVar) {
+        this(0, ysbVar, context);
     }
 }
